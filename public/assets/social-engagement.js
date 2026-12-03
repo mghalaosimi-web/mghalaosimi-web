@@ -189,5 +189,6 @@ function setup(){addFollowPanel();positionHomeEngagement();projectCards();projec
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 // Rebuild idempotent engagement widgets after browser back/forward cache restores or history navigation.
 window.addEventListener('pageshow',setup);
+window.addEventListener('mghal:route-change',()=>{window.setTimeout(setup,0)});
 window.addEventListener('popstate',()=>{window.setTimeout(setup,0)});
 })();
