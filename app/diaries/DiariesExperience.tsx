@@ -42,7 +42,7 @@ export default function DiariesExperience({ posts, en = false, compact = false }
 
   const visiblePosts = useMemo(() => filter === "all" ? posts : posts.filter((post) => post.tag === filter), [filter, posts]);
   const diaryStories: StoryViewerItem[] = posts.filter((post) => post.isStory).map((post) => ({
-    id: \`diary-\${post.id}\`, src: post.imageUrl || fallbackDiaryImage,
+    id: `diary-${post.id}`, src: post.imageUrl || fallbackDiaryImage,
     titleAr: post.title, titleEn: post.title, altAr: post.body.slice(0, 180), altEn: post.body.slice(0, 180),
   }));
   const storyItems: StoryViewerItem[] = [
@@ -68,7 +68,7 @@ export default function DiariesExperience({ posts, en = false, compact = false }
     const next = new Set(liked); next.add(post.id); setLiked(next); writeSet(likedKey, next);
     setFeedback((current) => ({ ...current, [post.id]: "" }));
     try {
-      const response = await fetch(\`/api/diaries/\${encodeURIComponent(post.id)}/like\`, { method: "POST", cache: "no-store" });
+      const response = await fetch(`/api/diaries/${encodeURIComponent(post.id)}/like`, { method: "POST", cache: "no-store" });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.success !== true) throw new Error(data.error?.message || "تعذر تسجيل الإعجاب");
       setCounts((current) => ({ ...current, [post.id]: Number(data.likesCount) }));
@@ -81,7 +81,7 @@ export default function DiariesExperience({ posts, en = false, compact = false }
     const next = new Set(saved); next.has(id) ? next.delete(id) : next.add(id); setSaved(next); writeSet(savedKey, next);
   }
   async function sharePost(post: DailyPost) {
-    const url = \`\${window.location.origin}/diaries#\${encodeURIComponent(post.slug)}\`;
+    const url = `${window.location.origin}/diaries#${encodeURIComponent(post.slug)}`;
     try {
       if (navigator.share) await navigator.share({ title: post.title, text: post.body.slice(0, 180), url });
       else if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
@@ -94,7 +94,7 @@ export default function DiariesExperience({ posts, en = false, compact = false }
   }
 
   return (
-    <section className={\`mghal-diaries \${compact ? "mghal-diaries-compact" : ""}\`} aria-label={en ? "Daily posts and stories" : "اليوميات والقصص"}>
+    <section className={`mghal-diaries ${compact ? "mghal-diaries-compact" : ""}`} aria-label={en ? "Daily posts and stories" : "اليوميات والقصص"}>
       <div className="mghal-diaries-heading">
         <div><span className="mghal-diaries-kicker">M.GH.AL / DAILY JOURNAL</span>
           <h2>{en ? "Notes from the journey" : "من يومياتي ومسيرتي"}</h2>
