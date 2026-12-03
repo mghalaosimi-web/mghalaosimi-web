@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 const header = readFileSync(new URL("../app/components/SiteHeader.tsx", import.meta.url), "utf8");
 const shell = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+const mobileControls = readFileSync(new URL("../app/components/SiteMobileControls.tsx", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../public/assets/design-tokens.css", import.meta.url), "utf8");
 const legacyNav = readFileSync(new URL("../public/assets/section-rail.js", import.meta.url), "utf8");
 const legacyCss = readFileSync(new URL("../public/assets/section-rail.css", import.meta.url), "utf8");
@@ -60,6 +61,17 @@ for (const [name, value] of [
   assert.ok(tokens.includes(`${name}: ${value};`), `The shared ${name} token is required.`);
 }
 assert.ok(layout.includes('<SiteHeader isEn={isEn}/>'), "The shared navigation must be mounted globally.");
+assert.ok(layout.includes('<SiteMobileControls isEn={isEn}/>'), "Mobile controls must be mounted in the shared layout.");
+assert.ok(layout.includes("suppressHydrationWarning"), "The pre-hydration theme attribute must not cause a hydration mismatch.");
+assert.ok(layout.includes("localStorage.getItem('mghal-theme')"), "The saved theme must be applied before first paint when storage is available.");
+assert.ok(mobileControls.includes("localStorage.setItem('mghal-theme', nextTheme)"), "Theme preference must be persisted.");
+assert.ok(mobileControls.includes("window.history.length > 1") && mobileControls.includes("router.back()"), "Back navigation must be history-aware.");
+assert.ok(mobileControls.includes("aria-current={item.active ? 'page' : undefined}"), "Mobile navigation must expose its active route.");
+assert.ok(mobileControls.includes("اليوميات/الصور") && mobileControls.includes("المشاريع") && mobileControls.includes("الشهادات") && mobileControls.includes("المزيد"), "The five mobile navigation destinations must be present.");
+assert.ok(shell.includes(".mghal-mobile-nav-item") && shell.includes("min-height:56px"), "Mobile navigation touch targets must exceed the 44px minimum.");
+assert.ok(shell.includes("@media(max-width:767px)") && shell.includes("@media(min-width:768px)"), "Mobile navigation must be hidden at the desktop breakpoint.");
+assert.ok(shell.includes("#0B1220") && shell.includes("#D4AF37") && shell.includes("#FFFFFF") && shell.includes("#0F2958") && shell.includes("#1E3A8A") && shell.includes("#E5850A"), "Both approved theme palettes must be defined.");
+
 
 assert.ok(legacyNav.includes("nav.querySelector('.navlinks, .links, .cert-nav-links')"), "Legacy Arabic/English pages must reuse their existing header navigation.");
 assert.ok(legacyNav.includes("aria-current"), "Legacy routes must expose the active navigation item.");
