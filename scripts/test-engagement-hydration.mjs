@@ -9,6 +9,8 @@ const tracking = read('../public/assets/visitor-tracking.js');
 const legacyArabicHome = read('../public/index.html');
 const legacyEnglishHome = read('../public/en/index.html');
 const nextHome = read('../app/page.tsx');
+const api = read('../mghal-backend/api-handler.mjs');
+const socialCss = read('../public/assets/social-engagement.css');
 
 // React must own a stable, empty mount point; legacy scripts must not be injected
 // by Next Script during the initial server render.
@@ -40,6 +42,27 @@ assert.ok(legacyArabicHome.includes('class="home-project-card"') && legacyEnglis
 assert.ok(nextHome.includes('className="home-v2"'), 'The React homepage must remain identifiable for the exclusion guard.');
 assert.ok(engagement.includes('if(window.__mghalSocialEngagement)return;'),
   'The engagement script must be idempotent across repeated loads.');
+assert.ok(engagement.includes("isCard=pathname==='/photos'||pathname==='/contact'"),
+  'The compact follow card must be limited to photos and contact pages.');
+assert.ok(engagement.includes("if(!isHome&&!isCard){existing?.remove();return}"),
+  'The duplicated follow panel must be removed from all other public pages.');
+assert.ok(engagement.includes("mghal-compact-follow-bar") && engagement.includes("mghal-follow-card"),
+  'Homepage and secondary pages must use distinct compact community variants.');
+assert.ok(engagement.includes("quickFollow:'متابعة سريعة'") && engagement.includes("namedFollow:'متابعة باسمك'"),
+  'The follow mode switch must be bilingual and explicit.');
+assert.ok(engagement.includes("nameLabel.hidden=!named") && engagement.includes("consentLabel.hidden=!named"),
+  'The public-name input and consent checkbox must remain hidden until named following is selected.');
+assert.ok(engagement.includes("words.followAction") && engagement.includes("متابعة M.GH.AL"),
+  'The named-follow action must clearly identify M.GH.AL.');
+assert.ok(!engagement.includes("clap.hidden=true"),
+  'The homepage must expose both like and clap reactions.');
+assert.ok(api.includes("event_type='reaction_clap'") && api.includes('counts={like:0,clap:0}'),
+  'Homepage clap reactions must be persisted and read from the existing analytics_events table.');
+assert.ok(api.includes('!["like","clap"].includes(b.reaction)') && api.includes('reaction_clap'),
+  'The homepage reaction API must accept, deduplicate, and remove both reaction types.');
+assert.ok(socialCss.includes('.mghal-compact-follow-bar') && socialCss.includes('.mghal-follow-card'),
+  'Compact home and reduced-height card styles must exist.');
+
 assert.ok(tracking.includes('window.__mghalVisitorPromise') || tracking.includes('__mghalVisitor'),
   'Visitor tracking must expose a shared initialization promise for dependent widgets.');
 
