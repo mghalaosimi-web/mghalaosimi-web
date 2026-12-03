@@ -36,7 +36,7 @@ assert.ok(experience.includes("document.body.appendChild(script)"), 'Scripts mus
 
 // The external widgets must mount outside React-owned page content and must not
 // enhance homepage project cards by mutating React-managed DOM.
-assert.ok(engagement.includes("const main=$('main.home-v2')"), 'The follow and reaction bar must target the homepage only.');
+assert.ok(engagement.includes('function HomeCompactFollowBar()') && engagement.includes("const main=$('main.home-v2')"), 'HomeCompactFollowBar must target the homepage only.');
 assert.ok(!engagement.includes("const main=$('main');if(!main"), 'The follow form must never mount on secondary pages.');
 assert.ok(engagement.includes('nameLabel.hidden=true') && engagement.includes('nameOption.textContent'), 'The public-name field must remain hidden until the visitor explicitly requests name-based following.');
 assert.ok(engagement.includes("section.insertBefore(reactions,form)"), 'Homepage bar must include the like and applaud counters.');
