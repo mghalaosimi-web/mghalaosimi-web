@@ -1,51 +1,66 @@
 # M.GH.AL — Production Release and Audit Report
-- Date: 2026-12-03
-- Production commit: `cfd1175e272cefefbc5398f4a60833eb3496be60`
-- PR #80: merged
-- Vercel Production deployment: `dpl_6bZW1MMvpsM4fciXG5ZAj9GoCVmk` — READY
-- Quality CI: 47161952794 — success
-- Production live verification: 47161952653 — success
+
+- Audit date: 2026-12-03
+- Current main / Production code commit: `a3dcb74efff66e9157b356d3aebf14955a23428d`
+- Official site: https://mghalaosimi-web.vercel.app
+- PR #80: SEO/profile consolidation — merged
+- PR #81: operational documentation + stale backend test correction — merged
+- PR #82: search-index/profile/privacy correction — merged
+- Current Vercel Production deployment: `dpl_E7hYwTkLbztERrW6c6ahxamhEwkh` — READY, official alias attached
+- Main quality workflow: run `47172734094` — success
 
 ## Release outcome
-The SEO and navigation release is deployed on the official domain. It consolidates identity on the homepage, redirects legacy Arabic and English profile paths to the localized home, removes legacy paths from the sitemap, corrects generated project navigation, and adds Photos to shared navigation.
 
-## Live production checks
-- Homepage, /photos, /sitemap.xml, /robots.txt, /api/health and /api/ready returned HTTP 200.
-- API health/readiness report database connected.
-- Production sitemap contains 66 URLs; /photos and /labs are present; /profile and /en/profile are absent.
-- /profile and /profile.html resolve to the Arabic homepage canonical.
-- /en/profile and /en/profile.html resolve to the English homepage canonical.
-- The HTTP fetch integration follows redirects and reports final 200; it did not expose intermediate status/Location. Automated route tests assert 301 behavior.
-- Quality and Production live smoke workflows both passed.
+The homepage remains the single official profile. Legacy Arabic and English profile routes resolve to their localized home. The current search route map now directs Arabic legacy profile entries to `/` and English legacy entries to `/en`. The duplicate profile search result was removed from both search indexes. Private Humanity System and M.GH.AL ESDP records were removed from the root legacy search index. The PWA cache version is now `mghal-pwa-v7`.
 
-## Google Search Console — important timing qualification
-Search Console has not yet recrawled the release:
-- Sitemap last downloaded 2026-11-29; zero processing errors/warnings; old submitted totals 68 web URLs and 25 image entries.
-- Google still reports /profile and /en/profile indexed with self-canonicals, but last crawls were 2026-12-01 and 2026-11-21, before deployment.
-- /photos and /labs remain unknown to Google in the last inspection; no fetch/robots failure was reported.
-- Current live sitemap is 66 URLs. GSC has not downloaded this version yet.
-- Search Console integration is read-only; no manual Request Indexing or sitemap resubmission was sent.
-- Latest finalized Web Search performance, 2026-11-03 through 2026-11-30: 54 clicks, 117 impressions, 46.15% CTR, average position 2.91.
+## Live Production checks
 
-## Credentials, skills and media
-- 26 native credential records: 14 Cisco, 6 Edraak, 1 OpenJS JSNAD, 5 EMC Shiraa.
-- 34 technologies/practices across five skills domains, with learning interests distinguished from demonstrated project practice.
-- Photo gallery contains 12 image entries; all referenced image files exist and have Arabic/English alt text.
-- Human visual media review and issuer-side verification of records without individual Credly links remain open.
+On the current READY deployment:
+- `/`, `/photos`, `/sitemap.xml`, `/robots.txt`, `/api/ready`, and the public search-index and service-worker assets returned HTTP 200.
+- `/api/ready` returned `status: ready` and `database: connected`.
+- Sitemap contains exactly 66 URL locations; it includes `/photos` and `/labs`, and has no exact `/profile`, `/profile.html`, `/en/profile`, or `/en/profile.html` locations.
+- Search index at `/assets/search-index.json` contains 25 records and no legacy profile result or private project marker.
+- Service worker reports `mghal-pwa-v7`.
+- `/profile` and `/en/profile` return the localized homepage content after redirect-following fetch. The fetch integration does not expose intermediate status/Location headers; automated route tests assert permanent redirects.
+- Main Next.js quality workflow passed on commit `a3dcb74`.
 
-## Connected-provider findings
-- Neon portfolio main branch READY; no DB writes or migrations performed.
-- Cloudflare account inventory: two Workers, no D1 databases, one unrelated Pages project.
-- Render inventory: 15 portfolio-linked services remain provisioned, unsuspended and auto-deploy enabled; sampled latest builds failed. No Render resource changed.
-- Production DATABASE_URL exists in Vercel environment-name inventory, but its value was not read; exact target linkage remains unverified.
-- No secrets retrieved.
+## Google Search Console — recrawl still pending
 
-## Remaining work
-1. Submit current sitemap and request indexing through Search Console UI; monitor Google recrawl and canonical consolidation.
-2. Monitor /photos and /labs discovery and inspect project-detail/English routes.
-3. Complete human visual media review and issuer-side credential verification.
-4. Review GitHub PR backlog and branch protection.
-5. Confirm Production DB target, authoritative migration runner and backup recoverability.
-6. Check Render traffic/DNS/rollback dependencies before requesting explicit approval to retire legacy services.
+- Sitemap last submitted: 2026-11-20.
+- Sitemap last downloaded: 2026-11-29, before the current release; zero errors and zero warnings.
+- Google still reports `/profile` and `/en/profile` indexed with old self-canonicals; last crawls were 2026-12-01 and 2026-11-21, both before the redirect release.
+- `/photos`, `/labs`, and the inspected sample `/projects/waynah` remain unknown to Google. No robots or fetch failure was reported for these unknown URLs.
+- Current live sitemap has 66 URLs; GSC's old submitted sitemap report still shows 68 web URLs and 25 image entries.
+- Search Console integration is read-only. No sitemap resubmission or Request Indexing action was sent.
+- Finalized performance window 2026-11-03 through 2026-11-30: 54 clicks, 117 impressions, CTR 46.15%, average position 2.91.
 
-No Production DB migration/write, secret retrieval, environment-variable change, DNS change, or resource deletion occurred.
+## GitHub governance and Phase 1 proposal
+
+- Current inventory: 91 branches; 21 open PRs; 62 closed PRs; 49 merged; 13 closed without merge.
+- PR #83 proposes a mobile navigation/theme/back shell. Its Next.js quality workflow passed, but its Preview deployment remains queued and it is not merged or in Production.
+- The new `docs/MGHAL_UPGRADE_PLAN_V2.md` states the broader plan is approval-gated. PR #83's claim that shared-layout work is approved conflicts with that document; owner approval is not independently established.
+- PR #83 review found a possible back-navigation loop: fallback uses `router.push(parentPath)`, then the pathname effect marks that fallback as internal history, so a subsequent back action may return to the original nested page. Its Photos destination is labelled “Stories/اليوميات” despite targeting `/photos`; keyboard Escape/outside-click/focus behavior for the More menu also needs review.
+- PR #72 is an older mobile navigation proposal; do not merge both #72 and #83.
+
+## Database, media, and legacy infrastructure
+
+- Neon Production: 29 public application tables and 9 applied migration ledger rows. Backup branch `phase1-pre-migration-backup-2026-11-21` reports READY; no restore test was performed. No DB writes or migrations were executed.
+- Migration SQL remains split between `mghal-backend/migrations/` and `mghal-backend/postgres/`; 0006 is duplicated by filename and a canonical checked-in runner was not established.
+- Credentials: 26 native records (14 Cisco, 6 Edraak, 1 OpenJS JSNAD, 5 EMC Shiraa). Skills: 34 technologies/practices across five domains.
+- Gallery: 12 files exist with bilingual alt text and distinct Git blob SHAs; human visual review remains open.
+- Three Cisco records still need issuer-side verification because individual Credly badge image/verification fields are absent.
+- Render: 15 services remain provisioned, unsuspended, and auto-deploy enabled; latest deployment history shows 9 live and 6 build_failed. `mghal-official` is a live static site tracking `main`; its latest deployment is commit `a3dcb74`. No Render settings or lifecycle actions were changed.
+- The root legacy search index was cleaned in the same commit, but direct external content retrieval from the Render URL was unavailable through the connected fetch path; deployment state is confirmed live, not a separate content-body fetch.
+- No secrets were read, no environment variables or DNS were changed, and no resource was suspended or deleted.
+
+## Remaining owner actions
+
+1. In Search Console UI, submit `https://mghalaosimi-web.vercel.app/sitemap.xml` and request indexing for `/`, `/photos`, `/labs`, and a representative project detail; reinspect both legacy profile URLs after Google recrawls.
+2. Resolve the PR #83 / Upgrade Plan V2 approval conflict; fix its back fallback loop and accessibility/label issues before any merge.
+3. Identify the authoritative PostgreSQL migration runner and checksum policy; do not replay baseline SQL.
+4. Confirm the Production `DATABASE_URL` target without exposing its value.
+5. Verify Render DNS, inbound traffic, API references, and rollback dependencies before requesting explicit approval to retire its live mirror/services.
+6. Complete human visual media review and issuer-side Cisco credential verification.
+7. Complete authenticated browser/mobile acceptance and Core Web Vitals review.
+
+No Production DB migration/write, secret retrieval/rotation, environment-variable change, DNS change, Render suspension/deletion, D1 provisioning, or force-push occurred.
