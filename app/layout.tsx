@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import {cookies} from 'next/headers';
 import './globals.css';
 import './mghal-portfolio.css';
+import './certificates/certificate-ui.css';
 import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
 import MobileBottomNav from './components/MobileBottomNav';
