@@ -4,6 +4,7 @@ import './globals.css';
 import './mghal-portfolio.css';
 import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
+import SiteMobileControls from './components/SiteMobileControls';
 import {siteJsonLd} from '../lib/structured-data';
 
 const profilePortrait='/assets/images/mghal-profile-primary.jpg';
@@ -47,8 +48,9 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
   const structuredData=JSON.stringify(siteJsonLd()).replace(/</g,'\\u003c');
 
   return (
-    <html lang={locale} dir={isEn?'ltr':'rtl'} data-mghal-theme="dark">
+    <html lang={locale} dir={isEn?'ltr':'rtl'} data-mghal-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{__html: "try{var savedTheme=localStorage.getItem('mghal-theme');if(savedTheme==='light'||savedTheme==='dark'){document.documentElement.setAttribute('data-mghal-theme',savedTheme)}}catch(e){}"}} />
         <link rel="stylesheet" href="/assets/design-tokens.css"/>
         <link rel="stylesheet" href="/assets/social-engagement.css"/>
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData}}/>
@@ -57,6 +59,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
         <a className="skip-link" href="#main">{isEn?'Skip to content':'تجاوز إلى المحتوى'}</a>
         <SiteExperience/>
         <SiteHeader isEn={isEn}/>
+        <SiteMobileControls isEn={isEn}/>
         {children}
         <div id="mghal-engagement-slot" suppressHydrationWarning />
         <footer className="mghal-footer">
