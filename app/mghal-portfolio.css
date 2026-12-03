@@ -782,3 +782,9 @@ html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{co
  .mghal-diary-tabs button{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.mghal-reels-feed{scroll-behavior:auto}.mghal-diary-story-ring{transition:none}}
+
+/* Story rail sizing fix: keep every story badge perfectly circular at all breakpoints. */
+.mghal-diary-story{gap:0;}
+.mghal-diary-story-ring{box-sizing:border-box;flex:0 0 4rem;width:4rem;height:4rem;min-width:4rem;min-height:4rem;aspect-ratio:1/1;overflow:hidden;border-radius:50%;padding:3px;}
+.mghal-diary-story-ring img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:50%;}
+.mghal-diary-story>span:last-child{display:block;margin-top:.375rem;line-height:1.35;}
