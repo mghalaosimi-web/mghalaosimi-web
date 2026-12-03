@@ -2,14 +2,14 @@
 
 - Audit date: 2026-12-03
 - Repository: `mghalaosimi-web/mghalaosimi-web`
-- Branch reviewed: `main` at `60da3d39fd6dd8e771a96eb3c6f448ea7c8977fe`
+- Branch reviewed: `main` at `3db774cff2c6ae01d6eb4ac09be91a9855e556a4`
 - Application release in Production: `cfd1175e272cefefbc5398f4a60833eb3496be60`
 - Scope: current GitHub backlog, Production runtime, Search Console, Neon schema/migration ledger, media inventory, and Render legacy services.
 - This is a read-only operational audit except for the documentation updates in this branch.
 
 ## 1. Release state
 
-PR #80 consolidated the public identity on the homepage and was merged. Its verified application-code head produced Production release `cfd1175e272cefefbc5398f4a60833eb3496be60`. A later main commit `60da3d3...` updated documentation only; it did not introduce further application-code changes.
+PR #80 consolidated the public identity on the homepage and was merged. Its verified application-code head produced Production release `cfd1175e272cefefbc5398f4a60833eb3496be60`. A later main commit `3db774c...` added an approval-gated upgrade-plan document only; it did not introduce further application-code changes. Main also contains `docs/MGHAL_UPGRADE_PLAN_V2.md`, an approval-gated additive proposal. It confirms `/credentials` is the current canonical and `/certificates` redirects there; no diary or credential-detail implementation is authorized by that document.
 
 Production checks on 2026-12-03:
 - `/`, `/photos`, `/sitemap.xml`, `/robots.txt`, and `/api/ready` returned HTTP 200.
