@@ -18,17 +18,6 @@
     ]
   },
   {
-    "title": "الملف الشخصي | Professional Profile",
-    "url": "/profile",
-    "description": "النبذة المهنية والتعليمية والاهتمامات التقنية.",
-    "keywords": [
-      "profile",
-      "about",
-      "نبذة",
-      "تعريف"
-    ]
-  },
-  {
     "title": "الشهادات والإنجازات | Certificates",
     "url": "/credentials",
     "description": "سجل الشهادات المهنية والتعليمية وروابط التحقق المتاحة.",
