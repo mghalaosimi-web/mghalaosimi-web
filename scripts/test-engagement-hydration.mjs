@@ -9,12 +9,19 @@ const tracking = read('../public/assets/visitor-tracking.js');
 const legacyArabicHome = read('../public/index.html');
 const legacyEnglishHome = read('../public/en/index.html');
 const nextHome = read('../app/page.tsx');
+const mobileNav = read('../app/components/MobileBottomNav.tsx');
+const portfolioStyles = read('../app/mghal-portfolio.css');
 
 // React must own a stable, empty mount point; legacy scripts must not be injected
 // by Next Script during the initial server render.
 assert.ok(layout.includes('<SiteExperience/>'), 'The post-hydration experience component must be mounted.');
 assert.ok(layout.includes('id="mghal-engagement-slot"'), 'A stable engagement mount point must exist.');
 assert.ok(layout.includes('suppressHydrationWarning'), 'The externally populated mount point must suppress expected hydration noise.');
+assert.ok(layout.includes('pb-20 md:pb-0'), 'Main page content must clear the fixed mobile navigation.');
+assert.ok(layout.includes('<MobileBottomNav isEn={isEn}/>'), 'The fixed mobile navigation must be mounted in the global layout.');
+assert.ok(mobileNav.includes("href: '/diaries'") && mobileNav.includes("href: '/certificates'") && mobileNav.includes("href: '/projects'") && mobileNav.includes("href: '/photos'"), 'Mobile navigation must include all five required destinations.');
+assert.ok(portfolioStyles.includes('.mghal-mobile-bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:40') && portfolioStyles.includes('height:64px'), 'Mobile navigation must be fixed, high priority, and 64px tall.');
+assert.ok(portfolioStyles.includes('html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{color:#0F2958') && portfolioStyles.includes('.mghal-mobile-bottom-nav-item[aria-current=page]{color:#D4AF37'), 'Active navigation colors must adapt to dark and light themes.');
 assert.ok(!layout.includes("from 'next/script'") && !layout.includes('visitor-tracking.js') && !layout.includes('social-engagement.js'),
   'Legacy engagement scripts must not be injected from the server-rendered root layout.');
 
@@ -29,7 +36,11 @@ assert.ok(experience.includes("document.body.appendChild(script)"), 'Scripts mus
 
 // The external widgets must mount outside React-owned page content and must not
 // enhance homepage project cards by mutating React-managed DOM.
-assert.ok(engagement.includes("const main=$('main.home-v2')"), 'The homepage like panel must target the current homepage shell.');
+assert.ok(engagement.includes("const main=$('main.home-v2')"), 'The follow and reaction bar must target the homepage only.');
+assert.ok(!engagement.includes("const main=$('main');if(!main"), 'The follow form must never mount on secondary pages.');
+assert.ok(engagement.includes('nameLabel.hidden=true') && engagement.includes('nameOption.textContent'), 'The public-name field must remain hidden until the visitor explicitly requests name-based following.');
+assert.ok(engagement.includes("section.insertBefore(reactions,form)"), 'Homepage bar must include the like and applaud counters.');
+assert.ok(engagement.includes("window.addEventListener('mghal:route-change'"), 'Homepage engagement must remount after client-side navigation.');
 assert.ok(engagement.includes("$('#mghal-engagement-slot')||main"), 'Engagement panels must prefer the stable external mount point.');
 assert.ok(engagement.includes('main:not(.home-v2) .grid .card[data-project-slug]') &&
   engagement.includes('main:not(.home-v2) .grid .card') &&
@@ -43,4 +54,4 @@ assert.ok(engagement.includes('if(window.__mghalSocialEngagement)return;'),
 assert.ok(tracking.includes('window.__mghalVisitorPromise') || tracking.includes('__mghalVisitor'),
   'Visitor tracking must expose a shared initialization promise for dependent widgets.');
 
-console.log('Engagement hydration tests passed: stable mount point, post-hydration script order, idempotency, and React DOM ownership guards.');
+console.log('Engagement hydration tests passed: stable mount point, mobile navigation, homepage-only compact engagement, post-hydration script order, idempotency, and React DOM ownership guards.');
