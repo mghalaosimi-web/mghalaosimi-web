@@ -14,6 +14,9 @@ const post = {
   location: "Yemen",
   imageUrl: null,
   isStory: true,
+  mediaType: "image",
+  isReel: false,
+  projectUrl: null,
   likesCount: 0,
   createdAt: "2026-12-03T00:00:00.000Z",
 };
@@ -42,7 +45,7 @@ function makeEnvironment() {
       if (sql.includes("SELECT 1 FROM daily_posts WHERE slug=$1")) return { rows: [] };
       if (sql.includes("INSERT INTO daily_posts")) return { rows: [{ ...post, ...{
         id: params[0], slug: params[1], title: params[2], body: params[3], tag: params[4],
-        location: params[5], imageUrl: params[6], isStory: params[7],
+        location: params[5], imageUrl: params[6], isStory: params[7], mediaType: params[8], isReel: params[9], projectUrl: params[10],
       }}] };
       if (sql.includes("UPDATE daily_posts SET likes_count=likes_count+1")) return { rows: [{ likes_count: 1 }] };
       if (sql.includes("FROM daily_posts ORDER BY created_at DESC")) return { rows: [post] };
@@ -78,7 +81,7 @@ test("public diary GET uses a bound limit and returns diary rows", async () => {
 });
 
 test("diary POST rejects anonymous callers and accepts an authorized admin", async () => {
-  const payload = { slug: "engineering-notes", title: "Engineering notes", body: "A test post stored through the diary API.", tag: "تطوير", location: "Yemen", imageUrl: "", isStory: true };
+  const payload = { slug: "engineering-notes", title: "Engineering notes", body: "A test post stored through the diary API.", tag: "تطوير", location: "Yemen", imageUrl: "/assets/reel.mp4", isStory: true, mediaType: "video", isReel: true, projectUrl: "/projects/waynah" };
   const anonymous = await call("/api/diaries", { method: "POST", body: payload });
   assert.equal(anonymous.response.status, 401);
 
@@ -87,8 +90,8 @@ test("diary POST rejects anonymous callers and accepts an authorized admin", asy
   assert.equal(data.slug, payload.slug);
   const insert = queries.find((item) => item.sql.includes("INSERT INTO daily_posts"));
   assert.ok(insert);
-  assert.match(insert.sql, /VALUES\(\$1,\$2,\$3,\$4,\$5,\$6,\$7,\$8\)/);
-  assert.deepEqual(insert.params.slice(1, 6), [payload.slug, payload.title, payload.body, payload.tag, payload.location]);
+  assert.match(insert.sql, /VALUES\(\$1,\$2,\$3,\$4,\$5,\$6,\$7,\$8,\$9,\$10,\$11\)/);
+  assert.deepEqual(insert.params.slice(1), [payload.slug, payload.title, payload.body, payload.tag, payload.location, payload.imageUrl, payload.isStory, payload.mediaType, payload.isReel, payload.projectUrl]);
 });
 
 test("diary like increments the count with one atomic parameterized update", async () => {
