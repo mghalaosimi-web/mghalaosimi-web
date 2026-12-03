@@ -134,3 +134,7 @@ html[data-mghal-theme=light] .mghal-home-compact-follow>.mghal-reactions .mghal-
  .mghal-home-compact-follow .mghal-follow-form .mghal-guest-follow{flex:1 1 auto}
  .mghal-home-compact-follow .mghal-follow-by-name{flex:0 0 auto}
 }
+
+
+/* Respect the hidden state for controls whose base styles declare display. */
+.mghal-home-compact-follow [hidden]{display:none!important}
