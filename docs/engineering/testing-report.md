@@ -9,7 +9,7 @@
 - Production deployment: `dpl_6bZW1MMvpsM4fciXG5ZAj9GoCVmk`, state READY, official alias attached.
 - Quality workflow: run `47161952794` — success.
 - Production live verification workflow: run `47161952653` — success.
-- Main HEAD subsequently advanced to `60da3d39fd6dd8e771a96eb3c6f448ea7c8977fe` with a documentation-only commit. The latest Vercel Production deployment for that commit is READY; it does not change the application-code release.
+- Main HEAD subsequently advanced to `3db774cff2c6ae01d6eb4ac09be91a9855e556a4` with a documentation-only commit. The latest Vercel Production deployment for that commit is READY; it does not change the application-code release.
 
 ## Live Production checks — 2026-12-03
 
