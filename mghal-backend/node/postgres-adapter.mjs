@@ -89,6 +89,10 @@ export class PgPreparedDatabase {
     return new PgPreparedStatement(this.pool, sql);
   }
 
+  async query(sql, params = []) {
+    return this.pool.query(sql, params);
+  }
+
   async batch(statements) {
     const client = await this.pool.connect();
     const results = [];

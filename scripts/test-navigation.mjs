@@ -8,7 +8,7 @@ const tokens = readFileSync(new URL("../public/assets/design-tokens.css", import
 const legacyNav = readFileSync(new URL("../public/assets/section-rail.js", import.meta.url), "utf8");
 const legacyCss = readFileSync(new URL("../public/assets/section-rail.css", import.meta.url), "utf8");
 
-const routes = ["/", "/about", "/skills", "/projects", "/labs", "/research", "/credentials", "/photos", "/contact"];
+const routes = ["/", "/about", "/skills", "/projects", "/labs", "/research", "/credentials", "/photos", "/diaries", "/contact"];
 for (const route of routes) {
   assert.ok(header.includes(`href: '${route}'`), `Navigation is missing route ${route}`);
 }

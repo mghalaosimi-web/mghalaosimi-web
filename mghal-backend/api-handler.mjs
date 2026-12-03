@@ -60,7 +60,7 @@ export default {
    return Response.redirect(target.toString(),302);
   };
   const actor=async()=>{const raw=request.headers.get("Authorization")||"",t=raw.startsWith("Bearer ")?raw.slice(7):"";if(!t||t.length>200)return null;return q("SELECT u.id,u.email FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1",await hash(t),new Date().toISOString()).first()};
-  const admin=path.startsWith("/api/admin/");
+  const admin=path.startsWith("/api/admin/")||(path==="/api/diaries"&&method==="POST");
   const setupRoute=path==="/api/admin/bootstrap/status"||path==="/api/admin/bootstrap"||path==="/api/admin/bootstrap/rotate"||path==="/api/admin/auth/login";
   const resources={
    projects:{table:"projects",cols:["id","slug","name","name_ar","locale","short_description","short_description_ar","description","description_ar","status","repository_url","live_url","cover_media_id","started_at","completed_at","sort_order","is_published","created_at","updated_at"],fields:["slug","name","name_ar","locale","short_description","short_description_ar","description","description_ar","status","repository_url","live_url","cover_media_id","started_at","completed_at","sort_order","is_published"],permission:"content"},
@@ -138,6 +138,47 @@ export default {
   }
   let current=null;if(admin&&!setupRoute){current=await actor();if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");}
   const can=async code=>!!(await q("SELECT 1 FROM admin_user_roles ur JOIN role_permissions rp ON rp.role_id=ur.role_id JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=? AND p.code=? LIMIT 1",current?.id||"",code).first());
+
+  if(path==="/api/diaries"&&method==="GET"){
+   const requestedTag=url.searchParams.get("tag"),allowedTags=["يوميات","تطوير","مشاريع"];
+   if(requestedTag&&!allowedTags.includes(requestedTag))return fail(400,"VALIDATION_ERROR","Invalid diary tag");
+   const rawLimit=Number(url.searchParams.get("limit")||20),limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(50,Math.trunc(rawLimit))):20;
+   const params=requestedTag?[requestedTag,limit]:[limit];
+   const sql=requestedTag
+    ?'SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt" FROM daily_posts WHERE tag=$1 ORDER BY created_at DESC LIMIT $2'
+    :'SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt" FROM daily_posts ORDER BY created_at DESC LIMIT $1';
+   const result=await env.DB.query(sql,params);
+   return out({data:result.rows,total:result.rows.length});
+  }
+  if(path==="/api/diaries"&&method==="POST"){
+   if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");
+   if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");
+   const b=await json(),allowedKeys=["slug","title","body","tag","location","imageUrl","isStory"];
+   if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(b).some(key=>!allowedKeys.includes(key)))return fail(400,"VALIDATION_ERROR","Invalid diary payload");
+   const slug=typeof b.slug==="string"?b.slug.trim().toLowerCase():"";
+   const title=typeof b.title==="string"?b.title.trim():"";
+   const body=typeof b.body==="string"?b.body.trim():"";
+   const tag=typeof b.tag==="string"?b.tag:"";
+   const location=typeof b.location==="string"?b.location.trim():"";
+   const imageUrl=typeof b.imageUrl==="string"?b.imageUrl.trim():"";
+   const isStory=b.isStory===true;
+   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>100||title.length<2||title.length>160||body.length<1||body.length>8000||!["يوميات","تطوير","مشاريع"].includes(tag)||location.length>160||typeof b.isStory!=="boolean")return fail(400,"VALIDATION_ERROR","Check slug, title, body, tag, location and story fields");
+   if(imageUrl&&(!imageUrl.startsWith("/")||imageUrl.startsWith("//")||imageUrl.includes("\\")||imageUrl.length>500))return fail(400,"VALIDATION_ERROR","Image URL must be a same-site absolute path");
+   const duplicate=await env.DB.query("SELECT 1 FROM daily_posts WHERE slug=$1 LIMIT 1",[slug]);
+   if(duplicate.rows.length)return fail(409,"SLUG_EXISTS","A diary with this slug already exists");
+   const id=crypto.randomUUID();
+   const result=await env.DB.query(
+    'INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt"',
+    [id,slug,title,body,tag,location||null,imageUrl||null,isStory]
+   );
+   return out(result.rows[0],201);
+  }
+  const diaryLikeMatch=path.match(/^\/api\/diaries\/([0-9a-f-]{36})\/like$/i);
+  if(diaryLikeMatch&&method==="POST"){
+   const result=await env.DB.query("UPDATE daily_posts SET likes_count=likes_count+1 WHERE id=$1 RETURNING likes_count",[diaryLikeMatch[1]]);
+   if(!result.rows.length)return fail(404,"DIARY_NOT_FOUND","Diary not found");
+   return out({success:true,likesCount:Number(result.rows[0].likes_count)});
+  }
   if(path==="/api/admin/auth/logout"&&method==="POST"){const t=(request.headers.get("Authorization")||"").slice(7);await q("UPDATE admin_sessions SET revoked_at=? WHERE user_id=? AND token_hash=? AND revoked_at IS NULL",new Date().toISOString(),current.id,await hash(t)).run();return out({success:true});}
   if(path==="/api/public/auth/google/config"&&method==="GET"){
    const enabled=env.GOOGLE_AUTH_ENABLED==="true"&&!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET&&env.GOOGLE_REDIRECT_URI&&env.PUBLIC_SITE_URL);

@@ -53,3 +53,13 @@ This confirms the branch currently exists and is in READY state; it does not pro
 - No Production row or schema was modified.
 - No baseline replay, drop, truncate, restore, or credential operation was performed.
 - Before any future migration: identify the authoritative runner, test the reviewed additive SQL on an isolated Neon branch, verify the resulting schema and ledger, and obtain explicit Production migration approval.
+
+
+## Staged migration — 0010_daily_posts
+
+- Source: `mghal-backend/postgres/0010_daily_posts.sql`.
+- Scope: one new `public.daily_posts` table and two new indexes; no existing table or column is altered.
+- Ledger identifier: `0010_daily_posts`.
+- Expected checksum: `postgres-daily-posts-v1-2026-12-03`.
+- State at Phase 5 implementation: staged in the feature branch; Production application is not claimed.
+- Required verification: isolated Neon branch, schema/index/ledger inspection, sample insert and atomic like update, then discard the temporary branch.

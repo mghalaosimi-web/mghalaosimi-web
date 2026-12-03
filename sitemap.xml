@@ -619,4 +619,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/showcase"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/showcase"/>
   </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/diaries</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/diaries"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/diaries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/diaries"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/diaries</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/diaries"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/diaries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/diaries"/>
+  </url>
 </urlset>

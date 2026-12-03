@@ -21,6 +21,8 @@ import HomePageEnglish from './HomePageEnglish';
 import './home.css';
 import {projects} from '../data/projects';
 import {localizedAlternates,localizedSocialMetadata} from '../lib/seo';
+import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
+import {getDailyPosts} from '../lib/mghal-api-runtime.mjs';
 
 export async function generateMetadata():Promise<Metadata>{
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
@@ -89,7 +91,7 @@ function ProjectArtwork({slug,name,stack}:{slug:string;name:string;stack:string[
   </div>;
 }
 
-function HomeArabic(){
+function HomeArabic({posts}:{posts:DailyPost[]}){
   const featured=projects.filter(project=>project.featured).slice(0,3);
   return (
     <main id="main" className="home-v2">
@@ -141,6 +143,8 @@ function HomeArabic(){
         </div>
         <div className="hv-scroll-cue"><span/> SCROLL TO EXPLORE</div>
       </section>
+
+      <DiariesExperience posts={posts} compact/>
 
       <section className="hv-biography" aria-labelledby="biography-title">
         <div className="hv-section-top"><span>01 / PROFESSIONAL PROFILE</span><span>ABOUT THE ENGINEER</span></div>
@@ -277,5 +281,6 @@ function HomeArabic(){
 
 export default async function Home(){
   const locale=(await cookies()).get('portfolio-locale')?.value;
-  return locale==='en' ? <HomePageEnglish/> : <HomeArabic/>;
+  const posts=await getDailyPosts(3);
+  return locale==='en' ? <HomePageEnglish posts={posts}/> : <HomeArabic posts={posts}/>;
 }

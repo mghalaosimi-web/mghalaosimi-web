@@ -18,7 +18,7 @@ const skillGroups=[
  {title:'Web Development',detail:'JavaScript · TypeScript · React · Next.js · Node.js'},
  {title:'Data & Systems',detail:'PostgreSQL · SQLite · Prisma · Firebase · Supabase · Docker'}
 ];
-export default function HomePageEnglish(){
+export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
  const featured=projects.filter(project=>project.featured).slice(0,3);
  return <main id="main" className="home-v2" dir="ltr">
   <section className="hv-hero" aria-labelledby="home-title">
@@ -46,6 +46,7 @@ export default function HomePageEnglish(){
    </div>
    <div className="hv-scroll-cue"><span/> SCROLL TO EXPLORE</div>
   </section>
+  <DiariesExperience posts={posts} compact en/>
   <section className="hv-biography" aria-labelledby="biography-title">
    <div className="hv-section-top"><span>01 / PROFESSIONAL PROFILE</span><span>ABOUT THE ENGINEER</span></div>
    <div className="hv-biography-grid">

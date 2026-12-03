@@ -69,6 +69,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
             <a href="/labs">{isEn?'Labs':'المعامل'}</a>
             <a href="/research">{isEn?'Research':'الأبحاث'}</a>
             <a href={isEn?'/en/photos':'/photos'}>{isEn?'Photo Gallery':'معرض الصور'}</a>
+            <a href={isEn?'/en/diaries':'/diaries'}>{isEn?'Daily Diaries':'اليوميات'}</a>
             <a href="/credentials">{isEn?'Credentials':'الشهادات'}</a>
             <a href="/contact">{isEn?'Contact':'التواصل'}</a>
           </nav>

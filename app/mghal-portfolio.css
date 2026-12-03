@@ -571,3 +571,41 @@ html[dir="rtl"] .mghal-reading-progress{transform-origin:right}
 .mghal-story-caption button.is-active{color:#e9a4aa;border-color:#e9a4aa}.mghal-story-nav{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:42px;height:52px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}.mghal-story-prev{inset-inline-start:12px}.mghal-story-next{inset-inline-end:12px}
 @media(max-width:600px){.mghal-photo-page{padding:18px 12px 70px}.mghal-photo-toolbar{align-items:stretch}.mghal-photo-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.mghal-photo-tabs button{justify-content:center;padding:9px 8px;font-size:11px}.mghal-photo-story-launch{width:100%;justify-content:center}.mghal-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mghal-photo-card{border-radius:11px}.mghal-photo-caption{padding:8px}.mghal-photo-caption strong{font-size:11px}.mghal-photo-caption span{font-size:10px}.mghal-photo-like{width:32px;height:32px;top:7px;inset-inline-end:7px}.mghal-story-overlay{padding-inline:8px}.mghal-story-image{height:66dvh}.mghal-story-nav{width:34px;height:44px}.mghal-story-prev{inset-inline-start:5px}.mghal-story-next{inset-inline-end:5px}}
 @media(prefers-reduced-motion:reduce){.mghal-story-progress i{transition:none}}
+
+
+/* Phase 5 — public daily diaries and story rail */
+.mghal-diaries{max-width:1160px;margin:0 auto;padding:clamp(24px,4vw,52px) 20px;color:var(--mghal-ivory);direction:inherit}
+.mghal-diaries-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.mghal-diaries-heading h2{margin:7px 0;color:var(--mghal-ivory);font-size:clamp(24px,3vw,36px)}
+.mghal-diaries-heading p{margin:0;color:var(--mghal-muted);line-height:1.8}
+.mghal-diaries-heading>a{color:var(--mghal-color-focus);font-weight:700;text-decoration:none;white-space:nowrap}
+.mghal-diaries-kicker{color:var(--mghal-color-focus);font:700 10px/1.6 ui-monospace,monospace;letter-spacing:.14em}
+.mghal-diary-stories{display:flex;gap:20px;overflow-x:auto;padding:8px 2px 18px;scrollbar-width:thin}
+.mghal-diary-story{display:flex;flex:0 0 82px;flex-direction:column;align-items:center;gap:8px;border:0;background:transparent;color:var(--mghal-ivory);font-size:12px;cursor:pointer}
+.mghal-diary-story-ring{display:grid;place-items:center;width:76px;height:76px;padding:3px;border:2px solid var(--mghal-color-focus);border-radius:50%;background:linear-gradient(145deg,#315a85,#172b4d);box-shadow:0 5px 18px #0005}
+.mghal-diary-story-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#172b4d}
+.mghal-diary-filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}
+.mghal-diary-filters button{padding:8px 15px;border:1px solid var(--mghal-shell-line);border-radius:22px;background:transparent;color:var(--mghal-muted);cursor:pointer}
+.mghal-diary-filters button.is-active{border-color:var(--mghal-color-focus);background:var(--mghal-color-surface-raised);color:var(--mghal-ivory)}
+.mghal-diary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mghal-diary-card{min-width:0;padding:20px;border:1px solid var(--mghal-shell-line);border-radius:14px;background:var(--mghal-ink);box-shadow:0 10px 30px #0002;scroll-margin-top:90px}
+.mghal-diary-card-image{position:relative;overflow:hidden;aspect-ratio:16/9;margin:-20px -20px 16px;border-radius:14px 14px 0 0;background:#172b4d}
+.mghal-diary-card-image img{object-fit:cover}
+.mghal-diary-card-meta{display:flex;flex-wrap:wrap;gap:8px 12px;color:var(--mghal-muted);font-size:11px}
+.mghal-diary-card-meta span:first-child{color:var(--mghal-color-focus);font-weight:700}
+.mghal-diary-card h3{margin:10px 0;color:var(--mghal-ivory);font-size:20px}
+.mghal-diary-body{margin:0;color:var(--mghal-muted);font-size:14px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}
+.mghal-diary-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--mghal-shell-line)}
+.mghal-diary-card-actions button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid transparent;border-radius:8px;background:var(--mghal-color-surface-raised);color:var(--mghal-ivory);font-size:12px;cursor:pointer}
+.mghal-diary-card-actions button[aria-pressed=true]{color:var(--mghal-color-focus)}
+.mghal-diary-card-actions button:disabled{opacity:.85;cursor:default}
+.mghal-diary-feedback{display:block;margin-top:10px;color:var(--mghal-color-focus)}
+.mghal-diary-empty{padding:30px;border:1px dashed var(--mghal-shell-line);border-radius:12px;color:var(--mghal-muted);text-align:center;line-height:1.9}
+.mghal-diaries-compact{padding:32px 20px 42px}
+.mghal-diaries-compact .mghal-diary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mghal-diaries-compact .mghal-diary-card{padding:16px}
+.mghal-diaries-compact .mghal-diary-card-image{margin:-16px -16px 13px}
+.mghal-diaries-page{padding-top:34px}
+.mghal-diaries-page>.mghal-diaries{padding-inline:0}
+@media(max-width:760px){.mghal-diary-grid,.mghal-diaries-compact .mghal-diary-grid{grid-template-columns:1fr}.mghal-diaries-heading{align-items:flex-start;flex-direction:column}.mghal-diaries-compact{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.mghal-diary-story-ring,.mghal-diary-card-actions button{transition:none}}
