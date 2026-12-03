@@ -62,6 +62,8 @@ describe("bilingual navigation contracts",()=>{
  it("marks the active route and preserves the current path when switching language",()=>{
   expect(header).toContain("usePathname");
   expect(header).toContain("aria-current={active ? 'page' : undefined}");
-  expect(header).toContain("encodeURIComponent(pathname)");
+  expect(header).toContain("encodeURIComponent(localePathname)");
+  expect(header).toContain("const localePathname = pathname === '/en' || pathname === '/en/'");
+  expect(header).toContain("pathname.startsWith('/en/') ? pathname.slice(3) : pathname");
  });
 });
