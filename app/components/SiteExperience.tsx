@@ -1,8 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function SiteExperience() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    window.dispatchEvent(new Event('mghal:route-change'));
+  }, [pathname]);
+
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production') return;
 
