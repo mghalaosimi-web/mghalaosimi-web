@@ -1,30 +1,11 @@
-# Audit Changelog
+# Operations Changelog
 
-## 2026-12-03 — Initial connected-provider audit
-- Confirmed GitHub repository and main baseline b08744478ee05f6f829d3533bc19f8913c9f20ea.
-- Enumerated 87 branches and 80 PRs after creating PR #80; 21 PRs are open.
-- Confirmed latest main CI run 46079746633 succeeded.
-- Confirmed Vercel Production deployment READY and official alias.
-- Confirmed no Vercel runtime error clusters in preceding seven days.
-- Read Vercel environment variable names with decryption disabled.
-- Confirmed Neon PostgreSQL 17, READY main, 29 public tables, nine migration rows.
-- Confirmed Cloudflare: two Workers, no D1 databases, one Pages project.
-- Confirmed Search Console sitemap processing and sampled URL inspection results.
-- Identified duplicate legacy profile URLs and stale homepage sitemap lastmod.
-- Created branch fix/seo-consolidate-profile-route-2026-12-03.
-- No merge, production deployment, database mutation, resource deletion, or secret read.
-
-## 2026-12-03 — Render inventory
-- Render workspace contains 15 provisioned services tied to the portfolio repository; all are unsuspended with auto-deploy enabled.
-- The latest mghal-official main-branch deployment and four sampled legacy service deployments report build_failed.
-- No M.GH.AL Render Postgres database was found; the workspace's Render Postgres instance belongs to Debwan.
-- No Render resource was suspended, deleted, or modified; cleanup requires owner approval after dependency/traffic checks.
-- Confirmed Vercel production API health/readiness return HTTP 200 with database connected and unauthenticated admin API returns 401.
-
-## 2026-12-03 — Final verification snapshot
-- PR #80 head `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`; quality run 47155654246 and live smoke run 47155654118 passed.
-- Vercel Preview deployment `dpl_D4S6q3u4TFnY7RMyWCVcfHJwwU65` READY.
-- GitHub inventory: 80 PRs (21 open), 87 branches, zero issues; no rulesets returned, direct branch protection query denied.
-- Render inventory: 15 portfolio services provisioned, unsuspended, auto-deploy enabled; sampled latest builds failed. No Render resource changed.
-
-- Documentation-only follow-up commits updated the final report and test evidence; tested application code remains at ad708c092495808a4865bcbb4cf9ffaa19d7fabd.
+## 2026-12-03 — Connected-provider audit and SEO correction
+- Inspected GitHub, Vercel, Neon, Cloudflare, Render, and Google Search Console using connected read-only integrations.
+- Identified the sitemap normalizer and project-page generator as sources reintroducing legacy profile URLs.
+- Prepared PR #80 with localized 301 redirects, sitemap cleanup, navigation correction, and regression tests.
+- Quality CI 47155654246 and Production smoke 47155654118 passed on application-code head `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`.
+- Refreshed Search Console findings: 54 clicks, 117 impressions, 46.15% CTR, average position 2.91 for 2026-11-03 through 2026-11-30; /profile and /en/profile remain indexed in Production.
+- Audited credential, skill, and image inventories: 26 credentials, 34 skills/practices, 12 gallery image files.
+- Render inventory: 15 legacy services remain provisioned and auto-deploy enabled; no Render resource changed.
+- No PR merge, Production deployment, DB write/migration, secret retrieval, or resource deletion.

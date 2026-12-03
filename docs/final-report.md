@@ -1,39 +1,50 @@
 # M.GH.AL — Audit Delivery Report
 - Date: 2026-12-03
-- Baseline: main / b08744478ee05f6f829d3533bc19f8913c9f20ea
-- Fix branch: fix/seo-consolidate-profile-route-2026-12-03
-- Final branch head: `502b137851c8235c3e1523b683dc2111b9a9a55e8`
+- Production baseline: main / `b08744478ee05f6f829d3533bc19f8913c9f20ea`
+- Fix branch: `fix/seo-consolidate-profile-route-2026-12-03`
+- Branch snapshot before this documentation refresh: `5515e366b401fe98f3c695a7e52eee6f858d3647`
 - Application-code head validated by CI: `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`
-- Subsequent PR commits only update audit documentation; no application code changed after the validated code head.
 - PR: #80 (open, unmerged, mergeable)
 
 ## Delivery status
-Initial connected-provider audit and scoped corrective change set. Not a final Production release. The correction is on a separate branch; CI passed and PR review/merge approval remain required.
+The SEO correction is implemented on a separate branch and passed quality CI plus live Production smoke checks. This is not a Production release. Owner review and explicit merge/deployment approval remain required.
 
-## Original state
-GitHub repository and Vercel project connected. Latest Production deployment READY and official alias attached. Main CI succeeded. Neon portfolio main branch READY with nine migration rows. Cloudflare has two Workers, no D1 databases, and one unrelated Pages project. Render has 15 provisioned portfolio services, all unsuspended with auto-deploy enabled; sampled latest deployments failed, and no Render Postgres database belongs to M.GH.AL. Search Console sitemap processing reports zero errors/warnings.
+## Connected-provider findings
+- GitHub repository and Vercel project are connected.
+- Vercel Production deployment is READY on main and the official domain alias is attached.
+- Production API health/readiness returned HTTP 200 with database connected; unauthenticated admin access returned HTTP 401.
+- Neon portfolio main branch is READY; no DB writes or migrations were performed.
+- Cloudflare account contains two Workers, no D1 databases, and one unrelated Pages project.
+- Render has 15 portfolio-linked services, all unsuspended with auto-deploy enabled; sampled latest builds failed. No Render resource was changed.
+- No secrets were retrieved.
 
-## Confirmed findings
-- /profile and /en/profile remain separately indexable and self-canonicalized.
-- Both legacy paths are listed in sitemap.
-- Homepage sitemap lastmod trails latest identity metadata commit.
-- /labs is listed in sitemap but unknown to Google.
-- Vercel Production DATABASE_URL variable exists; value intentionally not read.
-- Migration SQL split between backend directories.
-- GitHub inventory: 80 PRs (21 open, 59 closed; 46 merged, 13 closed-unmerged), 87 branches, zero issues. No rulesets were returned; direct main branch protection query was denied (403), so protection status is not fully verified.
+## SEO and Search Console — live snapshot
+- Sitemap submitted 2026-11-20, last downloaded 2026-11-29, zero errors/warnings, 68 submitted web URLs and 25 image entries.
+- The sitemap `indexed: 0` field is not a valid indexed-page count.
+- Search performance 2026-11-03 to 2026-11-30: 54 clicks, 117 impressions, 46.15% CTR, average position 2.91.
+- Homepage generated 50 clicks / 100 impressions. Legacy /profile generated 5 clicks / 10 impressions.
+- Homepage, /projects, /credentials, /skills and /en are indexed.
+- /profile and /en/profile remain indexed with self-canonicals in Production.
+- /labs and /photos are unknown to Google, not confirmed fetch failures.
 
-## Root cause: the CI sitemap normalizer automatically appended legacy static page URLs, including profile, and the project-page generator emitted navigation links to that route. The first CI run exposed this regression; the follow-up removes profile from the normalizer's legacy sitemap list and changes generated project navigation to the homepage.
+## Confirmed engineering root cause and correction
+The CI sitemap normalizer automatically re-added legacy profile URLs and generated project-page navigation linked to /profile. The branch corrects both sources, adds 301 redirects for four legacy path variants, removes legacy sitemap entries, updates homepage lastmod to 2026-11-27, and adds regression tests.
 
-Corrective changes prepared
-301 redirects for legacy profile paths; middleware guard; removal of two sitemap entries; homepage lastmod correction; regression tests; engineering and operational documentation.
+Quality CI run 47155654246 and Production live smoke run 47155654118 passed on application-code head `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`. Later commits were documentation-only. Preview sitemap was verified at 66 URLs without legacy profile entries. The Preview fetch integration follows same-origin redirects and returned final localized canonical pages; intermediate HTTP status and Location headers were not directly captured.
 
-## Validation
-Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. Final branch quality CI run 47155654246 passed all steps on commit `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`; live smoke run 47155654118 passed. Application-code Preview `dpl_D4S6q3u4TFnY7RMyWCVcfHJwwU65` is READY. The final commit is documentation-only and its Preview deployment was still building at the final status check. Preview requests for all four legacy profile paths resolved to the correct localized homepage canonical. The tool follows same-origin redirects, so direct intermediate HTTP status is not asserted. No local lint/build executed in this connector-only pass.
+## Credentials, skills, and media
+- Native credentials route: 26 records (14 Cisco, 6 Edraak, 1 OpenJS JSNAD, 5 EMC Shiraa).
+- Skills directory: 34 technologies/practices in five domains, with learning interests clearly distinguished.
+- Photo gallery: 12 entries; all 12 referenced repository files exist and have Arabic/English alt text.
+- Credential/certificate CI checks passed. Human visual media review and issuer-side verification of records without individual Credly links remain open.
 
-## Safety
-No PR merged. No Production deployment created/promoted. Fifteen legacy Render services remain provisioned and require owner-approved cleanup; none were changed. No Neon writes or migrations. No Cloudflare or Render resources created/deleted/modified. No secret values read.
+## Governance and database
+- GitHub inventory snapshot: 80 PRs (21 open; 13 closed-unmerged), 87 branches, zero issues. No rulesets were returned; direct main branch protection query was denied (403), so protection status is not conclusively verified.
+- Migration SQL is split across backend directories; canonical runner and backup recoverability remain open.
+- Vercel Production DATABASE_URL variable exists, but its value was not retrieved; exact target project linkage is not proven by variable-name inventory alone.
+
+## Safety and release
+No PR merge, Production deployment, Production DB migration/write, secret retrieval, environment-variable change, DNS change, or resource deletion occurred. Render services remain provisioned pending traffic/DNS/dependency checks and explicit approval.
 
 ## Conclusion
-The Production API health and readiness endpoints both returned HTTP 200 with database connected; an unauthenticated admin-projects request returned HTTP 401. Security headers were present. The application is deployed and sampled primary pages are indexed. The principal confirmed SEO inconsistency is the separately indexed legacy profile route. The targeted fix passed CI and is ready for owner review. PR #80 remains open; explicit merge and Production deployment authorization are still required before it can affect Production.
-
-See [pending tasks](operations/pending-tasks.md).
+The SEO fix is ready for owner review, not Production. The principal remaining SEO issue is the live indexed duplicate profile route. The immediate next work is to complete the PR review, verify release authorization, and continue discovery for /labs and /photos. See [pending tasks](operations/pending-tasks.md).
