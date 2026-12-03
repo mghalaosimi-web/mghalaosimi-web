@@ -71,13 +71,11 @@ const seoRefreshedPaths = [
   '/research', '/en/research',
   '/contact', '/en/contact',
   '/labs', '/en/labs',
-  '/certificates', '/en/certificates',
   '/photos', '/en/photos',
   ...all.flatMap(slug => ['/projects/' + slug, '/en/projects/' + slug]),
 ];
 const nov24RefreshedPaths = [
   '/about', '/en/about',
-  '/certificates', '/en/certificates',
   '/projects/mghal-content-os', '/en/projects/mghal-content-os',
 ];
 const identityRefreshedPaths = ['/', '/en'];
