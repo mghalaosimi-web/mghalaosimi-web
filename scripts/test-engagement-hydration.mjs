@@ -39,6 +39,7 @@ assert.ok(experience.includes("document.body.appendChild(script)"), 'Scripts mus
 assert.ok(engagement.includes('function HomeCompactFollowBar()') && engagement.includes("const main=$('main.home-v2')"), 'HomeCompactFollowBar must target the homepage only.');
 assert.ok(!engagement.includes("const main=$('main');if(!main"), 'The follow form must never mount on secondary pages.');
 assert.ok(engagement.includes('nameLabel.hidden=true') && engagement.includes('nameOption.textContent'), 'The public-name field must remain hidden until the visitor explicitly requests name-based following.');
+assert.ok(portfolioStyles.includes('.mghal-home-compact-follow [hidden]{display:none!important}'), 'Hidden follow fields must remain visually hidden despite component display styles.');
 assert.ok(engagement.includes("section.insertBefore(reactions,form)"), 'Homepage bar must include the like and applaud counters.');
 assert.ok(engagement.includes("window.addEventListener('mghal:route-change'"), 'Homepage engagement must remount after client-side navigation.');
 assert.ok(engagement.includes("$('#mghal-engagement-slot')||main"), 'Engagement panels must prefer the stable external mount point.');
