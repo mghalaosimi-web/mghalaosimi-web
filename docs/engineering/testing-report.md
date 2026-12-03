@@ -1,64 +1,66 @@
 # Testing Report
 
 - Audit date: 2026-12-03
-- Scope: GitHub Actions quality CI, Vercel Production, Search Console, Neon read-only inspection, and repository audits.
+- Current main / Production commit: `a3dcb74efff66e9157b356d3aebf14955a23428d`
+- Production deployment: `dpl_E7hYwTkLbztERrW6c6ahxamhEwkh` — READY.
 
-## Release and CI
+## CI
 
-- PR #80 was merged; application-code release: `cfd1175e272cefefbc5398f4a60833eb3496be60`.
-- Production deployment: `dpl_6bZW1MMvpsM4fciXG5ZAj9GoCVmk`, state READY, official alias attached.
-- Quality workflow: run `47161952794` — success.
-- Production live verification workflow: run `47161952653` — success.
-- Main HEAD subsequently advanced to `3db774cff2c6ae01d6eb4ac09be91a9855e556a4` with a documentation-only commit. The latest Vercel Production deployment for that commit is READY; it does not change the application-code release.
+- Main Next.js quality: run `47172734094` — success.
+- PR #81: Next.js quality `47172379317`, Backend CI `47172379285`, Node API CI `47172379278` — all success.
+- PR #82: Next.js quality `47172304431`, Backend CI `47172304713` — both success.
+- PR #83: Next.js quality `47173026994` — success; preview is queued, not Production.
+- The stale backend test expecting `encodeURIComponent(pathname)` was corrected to assert the current `encodeURIComponent(localePathname)` behavior.
 
 ## Live Production checks — 2026-12-03
 
-The authenticated Vercel fetch integration returned HTTP 200 for:
-
+HTTP 200:
 - `/`
 - `/photos`
 - `/sitemap.xml`
 - `/robots.txt`
 - `/api/ready`
+- `/assets/search-index.json`
+- `/sw.js`
 
-The `/api/ready` body reported `status: ready` and `database: connected`. The robots file allows crawling and declares the official sitemap URL. The sitemap contains 66 URL locations, includes `/photos` and `/labs`, and excludes `/profile` and `/en/profile`.
+The readiness body reports `status: ready` and `database: connected`. Robots allows crawling and advertises the official sitemap. The sitemap has exactly 66 URL locations, includes `/photos` and `/labs`, and excludes exact legacy profile URLs. The public search index contains 25 records, with no profile result or private project marker. The service worker reports `mghal-pwa-v7`.
 
-The four legacy profile variants resolve to the appropriate localized homepage canonical in the release verification. The Vercel fetch integration follows same-origin redirects and reports the final 200 response; it did not expose intermediate status/Location headers. Automated route/configuration tests assert the permanent redirect behavior.
+The redirect-following fetch returns the localized homepage body for `/profile` and `/en/profile`. It does not expose intermediate status/Location headers; automated route tests assert permanent redirect behavior.
 
 ## Search Console
 
 Property: `https://mghalaosimi-web.vercel.app/`.
 
-- Google knows the sitemap URL `https://mghalaosimi-web.vercel.app/sitemap.xml`.
-- Last submission: 2026-11-20.
-- Last download: 2026-11-29T13:20:55Z — before the 2026-12-03 Production release.
-- Google reports 68 submitted web URLs and 25 image entries, with zero processing errors and zero warnings. The sitemap has not yet been re-downloaded after this release.
-- Homepage: Submitted and indexed; last crawl 2026-12-01T11:22:15Z; Google canonical is the homepage.
-- `/profile`: still Submitted and indexed with Google and user canonicals pointing to `/profile`; last crawl 2026-12-01T23:10:00Z. This crawl predates the release redirects.
-- `/photos` and `/labs`: URL is unknown to Google; inspection has no page fetch, robots, or indexing verdict because Google has not inspected these URLs yet.
-- Search Console is read-only through the connected integration. Sitemap resubmission and Request Indexing were not performed.
+- Sitemap last submitted 2026-11-20; last downloaded 2026-11-29T13:20:55Z, before the current release.
+- Google reports the old submitted sitemap totals as 68 web URLs and 25 image entries, with zero errors and warnings. Current live sitemap has 66 URLs.
+- Homepage remains indexed; last crawl 2026-12-01T11:22:15Z.
+- `/profile` remains indexed with old self-canonical; last crawl 2026-12-01T23:10:00Z.
+- `/en/profile` remains indexed with old self-canonical; last crawl 2026-11-21T01:15:09Z.
+- `/photos`, `/labs`, and sample `/projects/waynah` are unknown to Google. Their inspection has unspecified fetch/robots/indexing states, not a blocked verdict.
+- No sitemap resubmission or Request Indexing was performed; connected Search Console integration is read-only.
+
+Finalized Web Search performance for 2026-11-03 through 2026-11-30: 54 clicks, 117 impressions, CTR 46.15%, average position 2.91.
 
 ## Neon read-only inspection
 
 - Production public application tables: 29.
 - `public._mghal_migrations`: nine applied ledger rows, IDs 0001–0009.
-- Backup branch `phase1-pre-migration-backup-2026-11-21` currently reports state READY. No restore was attempted.
+- Backup branch `phase1-pre-migration-backup-2026-11-21` reports READY. No restore was attempted.
 - No Production SQL write, migration, or data mutation was performed.
 
-## Credentials, skills, and media
+## Render legacy services
 
-- Native credentials page: 26 records (14 Cisco, 6 Edraak, 1 OpenJS JSNAD, 5 EMC Shiraa).
-- Skills page: 34 technologies/practices across five domains.
-- Photo gallery: 12 referenced image files exist and each has Arabic/English alt text.
-- Repository tree shows 12 distinct blob SHAs for those 12 gallery files; this rules out exact byte-identical duplicates only, not visual similarity.
-- Human visual review and issuer-side verification for three Cisco records without individual Credly badge image/verification fields remain open.
+- 15 services linked to the repository, all unsuspended and auto-deploy enabled.
+- Latest deployment history: 9 live, 6 build_failed.
+- `mghal-official` static service tracks main and latest deployment from `a3dcb74` is live.
+- Root legacy search index is cleaned in the same release; external direct body retrieval for Render URL was unavailable through the connected fetch path.
 
-## Limitations and outstanding tests
+## Outstanding tests
 
-- No authenticated interactive browser session or mobile device viewport was available for a full visual/console/network acceptance pass in this audit.
-- Core Web Vitals field data and a current lab performance profile were not obtained.
-- Search Console does not expose the full Page Indexing URL inventory through the connected read-only methods.
-- Production business write paths were not tested with disposable records.
-- Render dependencies, DNS traffic, and rollback reliance still need explicit verification before retirement.
+- PR #83 needs back-fallback loop regression, accurate Photos label, and keyboard/outside-click/focus behavior before approval.
+- No authenticated interactive browser/mobile viewport or full console/network acceptance was available.
+- Core Web Vitals field data and current lab performance profile were not obtained.
+- Human visual review of gallery/certificate media and issuer verification for three Cisco records remain open.
+- Render traffic/DNS/dependency/rollback status remains unverified.
 
-No secret values were read, no environment variables were changed, and no Production database writes or migrations were performed.
+No secrets were read, no environment variables were changed, and no Production database writes/migrations occurred.
