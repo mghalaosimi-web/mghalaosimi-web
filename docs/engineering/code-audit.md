@@ -1,0 +1,20 @@
+# Code Audit
+- Audit date: 2026-12-03
+- Baseline: main at `b08744478ee05f6f829d3533bc19f8913c9f20ea`
+
+## Confirmed
+Next.js 15.5.29, React 19.1.2, TypeScript 5.8.3. Root scripts include lint, typecheck, comprehensive build, accessibility, SEO, sitemap, clean URL, image optimization, project page, API runtime, and contact inbox checks. App Router includes home, About, Contact, Credentials, Labs, Photos, Projects, Research, Skills, and API/language routes. Backend lives under mghal-backend/.
+
+## Findings
+1. Legacy profile slug is explicitly preserved by middleware and Next rewrites.
+2. Public profile HTML declares self canonicals and ProfilePage structured data.
+3. Sitemap and tests expect legacy profile URLs to be indexable.
+4. Migration SQL is split between mghal-backend/migrations/ and mghal-backend/postgres/; ledger has nine applied IDs.
+5. GitHub reports 86 branches and none protected; review rulesets/branch protection.
+6. Large PR/branch backlog requires ancestry-aware classification.
+
+## Prepared change
+Audit branch updates middleware, Vercel redirects, sitemap copies, and regression tests to consolidate identity on homepage. It does not delete legacy HTML, alter APIs, modify database code, or change production environment.
+
+## Not verified
+No local checkout/build was run through GitHub API. New branch CI is required. Full visual browser and route interaction acceptance remains outstanding.

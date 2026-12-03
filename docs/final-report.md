@@ -1,0 +1,33 @@
+# M.GH.AL — Audit Delivery Report
+- Date: 2026-12-03
+- Baseline: main / b08744478ee05f6f829d3533bc19f8913c9f20ea
+- Fix branch: fix/seo-consolidate-profile-route-2026-12-03
+
+## Delivery status
+Initial connected-provider audit and scoped corrective change set. Not a final Production release. The correction is on a separate branch; CI and PR review are required.
+
+## Original state
+GitHub repository and Vercel project connected. Latest Production deployment READY and official alias attached. Main CI succeeded. Neon portfolio main branch READY with nine migration rows. Cloudflare has two Workers, no D1 databases, and one unrelated Pages project. Search Console sitemap processing reports zero errors/warnings.
+
+## Confirmed findings
+- /profile and /en/profile remain separately indexable and self-canonicalized.
+- Both legacy paths are listed in sitemap.
+- Homepage sitemap lastmod trails latest identity metadata commit.
+- /labs is listed in sitemap but unknown to Google.
+- Vercel Production DATABASE_URL variable exists; value intentionally not read.
+- Migration SQL split between backend directories.
+- GitHub inventory: 20 open PRs, 13 closed-unmerged PRs.
+
+## Corrective changes prepared
+301 redirects for legacy profile paths; middleware guard; removal of two sitemap entries; homepage lastmod correction; regression tests; engineering and operational documentation.
+
+## Validation
+Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. New branch CI pending at authoring time. No local lint/build executed in this connector-only pass.
+
+## Safety
+No PR merged. No Production deployment created/promoted. No Neon writes or migrations. No Cloudflare resources created/deleted. No secret values read.
+
+## Conclusion
+The application is deployed and sampled primary pages are indexed. The principal confirmed SEO inconsistency is the separately indexed legacy profile route. A targeted fix is prepared but must pass CI, receive review, and have explicit merge/deployment authorization before affecting Production.
+
+See [pending tasks](operations/pending-tasks.md).

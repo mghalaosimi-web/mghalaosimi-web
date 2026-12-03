@@ -2,6 +2,26 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/profile",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/profile",
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/profile.html",
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
       "source": "/certificates.html",
       "destination": "/credentials",
       "statusCode": 301
