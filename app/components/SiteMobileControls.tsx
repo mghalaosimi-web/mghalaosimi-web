@@ -114,7 +114,21 @@ export default function SiteMobileControls({ isEn }: { isEn: boolean }) {
     { href: `${localePrefix}/contact`, label: isEn ? 'Contact' : 'التواصل' },
   ];
 
+  const themeToggle = (
+    <>
+      {theme === 'dark'
+        ? <Sun aria-hidden="true" size={18} />
+        : <Moon aria-hidden="true" size={18} />}
+      <span>
+        {theme === 'dark'
+          ? (isEn ? 'Light appearance' : 'الوضع الفاتح')
+          : (isEn ? 'Dark appearance' : 'الوضع الداكن')}
+      </span>
+    </>
+  );
+
   return (
+    <>
     <div className="mghal-mobile-controls">
       {!isHome && (
         <button
@@ -170,18 +184,22 @@ export default function SiteMobileControls({ isEn }: { isEn: boolean }) {
                 ? (isEn ? 'Switch to light theme' : 'التبديل إلى الوضع الفاتح')
                 : (isEn ? 'Switch to dark theme' : 'التبديل إلى الوضع الداكن')}
             >
-              {theme === 'dark'
-                ? <Sun aria-hidden="true" size={18} />
-                : <Moon aria-hidden="true" size={18} />}
-              <span>
-                {theme === 'dark'
-                  ? (isEn ? 'Light appearance' : 'الوضع الفاتح')
-                  : (isEn ? 'Dark appearance' : 'الوضع الداكن')}
-              </span>
+              {themeToggle}
             </button>
           </div>
         )}
       </nav>
     </div>
+    <button
+      className="mghal-desktop-theme"
+      type="button"
+      onClick={toggleTheme}
+      aria-label={theme === 'dark'
+        ? (isEn ? 'Switch to light theme' : 'التبديل إلى الوضع الفاتح')
+        : (isEn ? 'Switch to dark theme' : 'التبديل إلى الوضع الداكن')}
+    >
+      {themeToggle}
+    </button>
+    </>
   );
 }
