@@ -28,6 +28,11 @@ assert.ok(experience.includes("await loadScript('/assets/visitor-tracking.js');"
   experience.includes("await loadScript('/assets/social-engagement.js');"),
   'Visitor initialization must load before social engagement.');
 assert.ok(experience.includes("document.body.appendChild(script)"), 'Scripts must be appended client-side after hydration.');
+assert.ok(experience.includes("usePathname") && experience.includes("mghal:route-change"),
+  'The shared client shell must notify the external widgets after Next.js client-side navigation.');
+assert.ok(engagement.includes("window.addEventListener('mghal:route-change'"),
+  'External community widgets must remount or clean up after client-side navigation.');
+
 
 // The external widgets must mount outside React-owned page content and must not
 // enhance homepage project cards by mutating React-managed DOM.
