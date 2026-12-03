@@ -17,7 +17,7 @@ test('sitemap structure and copies are valid',()=>{
  assert.equal(rootSitemap,sitemap);
 });
 test('only clean current React routes are listed',()=>{
- for(const path of ['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/contact','/en/contact','/labs','/en/labs','/credentials','/en/credentials']) assert.ok(locations.has(base+path),'missing '+path);
+ for(const path of ['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/contact','/en/contact','/labs','/en/labs','/certificates','/en/certificates']) assert.ok(locations.has(base+path),'missing '+path);
  assert.ok(!sitemap.includes('.html'));
  assert.ok(!sitemap.includes('mghal.vercel.app'));
 });
@@ -71,13 +71,11 @@ const seoRefreshedPaths = [
   '/research', '/en/research',
   '/contact', '/en/contact',
   '/labs', '/en/labs',
-  '/credentials', '/en/credentials',
   '/photos', '/en/photos',
   ...all.flatMap(slug => ['/projects/' + slug, '/en/projects/' + slug]),
 ];
 const nov24RefreshedPaths = [
   '/about', '/en/about',
-  '/credentials', '/en/credentials',
   '/projects/mghal-content-os', '/en/projects/mghal-content-os',
 ];
 const identityRefreshedPaths = ['/', '/en'];

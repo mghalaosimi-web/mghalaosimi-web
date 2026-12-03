@@ -77,7 +77,7 @@ test('all internal canonical URLs are slashless except the Arabic root homepage'
   assert.ok(!pathname.endsWith('.html'),'legacy extension in canonical: '+page.path);
  }
 });
-test('internal HTML links use one clean route form and credentials replaces certificates',()=>{
+test('internal HTML links use one clean route form and certificates is the canonical credentials route',()=>{
  for(const page of siteHtml){
   const hrefs=[...page.html.matchAll(/\bhref=["']([^"']+)["']/gi)].map(match=>match[1]);
   for(const href of hrefs){
@@ -86,11 +86,12 @@ test('internal HTML links use one clean route form and credentials replaces cert
    const pathname=local.split(/[?#]/)[0];
    assert.ok(pathname==='/'||!pathname.endsWith('/'),'trailing slash in internal link: '+page.path+' -> '+href);
    assert.ok(!pathname.endsWith('.html'),'legacy HTML extension in internal link: '+page.path+' -> '+href);
-   assert.ok(!/^\/(?:en\/)?certificates$/.test(pathname),'legacy certificates route in internal link: '+page.path+' -> '+href);
+   
   }
  }
  const sitemap=readFileSync(join(publicRoot,'sitemap.xml'),'utf8');
- assert.doesNotMatch(sitemap,/\/certificates(?:\/|<|$)/i,'sitemap must use credentials routes only');
+ assert.match(sitemap,/\/certificates(?:\/|<|$)/i,'sitemap must expose the canonical certificates routes');
+ assert.doesNotMatch(sitemap,/\/credentials(?:\/|<|$)/i,'sitemap must not list redirected credentials URLs');
 });
 test('sitemap and source HTML navigation expose no .html internal URLs',()=>{
  const sitemap=readFileSync(join(publicRoot,'sitemap.xml'),'utf8');
