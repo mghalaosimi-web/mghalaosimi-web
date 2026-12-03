@@ -11,7 +11,7 @@
     "test:certificates": "node scripts/test-certificate-sync.mjs",
     "audit:profile": "node scripts/audit-profile-content.mjs",
     "lint": "npm --prefix mghal-backend run lint",
-    "test:api-runtime": "node --test mghal-backend/node/tests/vercel-runtime.node-test.mjs",
+    "test:api-runtime": "node --test mghal-backend/node/tests/vercel-runtime.node-test.mjs mghal-backend/node/tests/diaries-api.node-test.mjs",
     "test:accessibility": "node scripts/test-accessibility.mjs",
     "test:project-navigation-accessibility": "node scripts/test-project-navigation-accessibility.mjs",
     "test:seo": "node --test scripts/test-seo-alternates.test.mjs",
