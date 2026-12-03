@@ -1,137 +1,57 @@
 "use client";
-
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { Bookmark, Heart, Share2 } from "lucide-react";
-import StoryViewer, { type StoryViewerItem } from "../components/StoryViewer";
+import {useEffect,useMemo,useState} from "react";
+import {Bookmark,ExternalLink,Heart,Play,Share2} from "lucide-react";
+import StoryViewer,{type StoryViewerItem} from "../components/StoryViewer";
 
-export type DailyPost = {
-  id: string; slug: string; title: string; body: string;
-  tag: "يوميات" | "تطوير" | "مشاريع"; location: string | null;
-  imageUrl: string | null; isStory: boolean; likesCount: number; createdAt: string;
+export type DailyPost={
+ id:string;slug:string;title:string;body:string;tag:"يوميات"|"تطوير"|"مشاريع";location:string|null;
+ imageUrl:string|null;isStory:boolean;likesCount:number;createdAt:string;
+ mediaType?:"image"|"video";isReel?:boolean;projectUrl?:string|null;isDemo?:boolean;
 };
-type Props = { posts: DailyPost[]; en?: boolean; compact?: boolean };
-const fallbackDiaryImage = "/profile-gallery/mghal-reading-portrait-2026.jpg";
-const savedKey = "mghal:diary-saves:v1";
-const likedKey = "mghal:diary-likes:v1";
-
-function readSet(key: string): Set<string> {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(key) || "[]");
-    return new Set(Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []);
-  } catch { return new Set(); }
-}
-function writeSet(key: string, values: Set<string>) {
-  try { localStorage.setItem(key, JSON.stringify([...values])); } catch { /* Storage can be unavailable. */ }
-}
-function formatDate(value: string, en: boolean) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(en ? "en" : "ar", { dateStyle: "medium" }).format(date);
-}
-
-export default function DiariesExperience({ posts, en = false, compact = false }: Props) {
-  const [filter, setFilter] = useState<"all" | DailyPost["tag"]>("all");
-  const [liked, setLiked] = useState<Set<string>>(new Set());
-  const [saved, setSaved] = useState<Set<string>>(new Set());
-  const [counts, setCounts] = useState<Record<string, number>>({});
-  const [storyIndex, setStoryIndex] = useState(0);
-  const [storyOpen, setStoryOpen] = useState(false);
-  const [feedback, setFeedback] = useState<Record<string, string>>({});
-  useEffect(() => { setLiked(readSet(likedKey)); setSaved(readSet(savedKey)); }, []);
-
-  const visiblePosts = useMemo(() => filter === "all" ? posts : posts.filter((post) => post.tag === filter), [filter, posts]);
-  const diaryStories: StoryViewerItem[] = posts.filter((post) => post.isStory).map((post) => ({
-    id: `diary-${post.id}`, src: post.imageUrl || fallbackDiaryImage,
-    titleAr: post.title, titleEn: post.title, altAr: post.body.slice(0, 180), altEn: post.body.slice(0, 180),
-  }));
-  const storyItems: StoryViewerItem[] = [
-    ...(diaryStories.length ? diaryStories : [{
-      id: "story-diaries", src: fallbackDiaryImage, titleAr: "يومياتي", titleEn: "My diaries",
-      altAr: "مساحة اليوميات والتحديثات الشخصية لمحمد غالب العصيمي.",
-      altEn: "Personal diary updates by Mohammed Ghaleb Alaosimi.",
-    }]),
-    { id: "story-credentials", src: "/profile-gallery/mghal-professional-poster-01.png", titleAr: "الشهادات", titleEn: "Credentials", altAr: "أرشيف الشهادات والاعتمادات المهنية.", altEn: "Professional credentials and certificates archive." },
-    { id: "story-photos", src: "/profile-gallery/mghal-cultural-portrait-2026.png", titleAr: "الصور", titleEn: "Photos", altAr: "معرض الصور الشخصية والهوية البصرية.", altEn: "Personal photos and visual identity gallery." },
-    { id: "story-waynah", src: "/assets/projects/waynah.svg", titleAr: "وَيْنَه؟", titleEn: "WAYNAH?", altAr: "مشروع وَيْنَه؟ للدليل المحلي والاكتشاف داخل اليمن.", altEn: "WAYNAH? local discovery and guide project for Yemen." },
-  ];
-  const credentialsStart = Math.max(1, diaryStories.length);
-  const storyCategories = [
-    { id: "diaries", label: en ? "My diaries" : "يومياتي", src: diaryStories[0]?.src || fallbackDiaryImage, index: 0 },
-    { id: "credentials", label: en ? "Credentials" : "الشهادات", src: "/profile-gallery/mghal-professional-poster-01.png", index: credentialsStart },
-    { id: "photos", label: en ? "Photos" : "الصور", src: "/profile-gallery/mghal-cultural-portrait-2026.png", index: credentialsStart + 1 },
-    { id: "waynah", label: "وَيْنَه؟", src: "/assets/projects/waynah.svg", index: credentialsStart + 2 },
-  ];
-
-  async function likePost(post: DailyPost) {
-    if (liked.has(post.id)) return;
-    const next = new Set(liked); next.add(post.id); setLiked(next); writeSet(likedKey, next);
-    setFeedback((current) => ({ ...current, [post.id]: "" }));
-    try {
-      const response = await fetch(`/api/diaries/${encodeURIComponent(post.id)}/like`, { method: "POST", cache: "no-store" });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.success !== true) throw new Error(data.error?.message || "تعذر تسجيل الإعجاب");
-      setCounts((current) => ({ ...current, [post.id]: Number(data.likesCount) }));
-    } catch (error) {
-      const rollback = new Set(next); rollback.delete(post.id); setLiked(rollback); writeSet(likedKey, rollback);
-      setFeedback((current) => ({ ...current, [post.id]: error instanceof Error ? error.message : "تعذر تسجيل الإعجاب" }));
-    }
-  }
-  function toggleSave(id: string) {
-    const next = new Set(saved); next.has(id) ? next.delete(id) : next.add(id); setSaved(next); writeSet(savedKey, next);
-  }
-  async function sharePost(post: DailyPost) {
-    const url = `${window.location.origin}/diaries#${encodeURIComponent(post.slug)}`;
-    try {
-      if (navigator.share) await navigator.share({ title: post.title, text: post.body.slice(0, 180), url });
-      else if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
-      else throw new Error(en ? "Sharing is unavailable" : "المشاركة غير متاحة");
-      setFeedback((current) => ({ ...current, [post.id]: en ? "Link ready to share." : "تم تجهيز رابط المشاركة." }));
-    } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") return;
-      setFeedback((current) => ({ ...current, [post.id]: error instanceof Error ? error.message : (en ? "Could not share." : "تعذرت المشاركة.") }));
-    }
-  }
-
-  return (
-    <section className={`mghal-diaries ${compact ? "mghal-diaries-compact" : ""}`} aria-label={en ? "Daily posts and stories" : "اليوميات والقصص"}>
-      <div className="mghal-diaries-heading">
-        <div><span className="mghal-diaries-kicker">M.GH.AL / DAILY JOURNAL</span>
-          <h2>{en ? "Notes from the journey" : "من يومياتي ومسيرتي"}</h2>
-          <p>{en ? "Short updates, learning notes, and project milestones." : "تحديثات قصيرة، وملاحظات تعلّم، ومحطات من تطوير المشاريع."}</p>
-        </div>
-        {compact && <a href="/diaries">{en ? "All diaries ↗" : "كل اليوميات ←"}</a>}
-      </div>
-      <div className="mghal-diary-stories" aria-label={en ? "Story categories" : "تصنيفات القصص"}>
-        {storyCategories.map((story) => <button type="button" className="mghal-diary-story" key={story.id} onClick={() => { setStoryIndex(story.index); setStoryOpen(true); }}>
-          <span className="mghal-diary-story-ring"><Image src={story.src} alt="" width={68} height={68} unoptimized/></span><span>{story.label}</span>
-        </button>)}
-      </div>
-      {!compact && <div className="mghal-diary-filters" role="group" aria-label={en ? "Filter diaries" : "تصفية اليوميات"}>
-        {[
-          { value: "all" as const, ar: "الكل", en: "All" },
-          { value: "يوميات" as const, ar: "يوميات", en: "Diaries" },
-          { value: "تطوير" as const, ar: "تطوير", en: "Development" },
-          { value: "مشاريع" as const, ar: "مشاريع", en: "Projects" },
-        ].map((item) => <button type="button" key={item.value} className={filter === item.value ? "is-active" : ""} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{en ? item.en : item.ar}</button>)}
-      </div>}
-      {visiblePosts.length ? <div className="mghal-diary-grid">
-        {visiblePosts.map((post) => {
-          const isLiked = liked.has(post.id), isSaved = saved.has(post.id);
-          return <article className="mghal-diary-card" id={post.slug} key={post.id}>
-            {post.imageUrl && <div className="mghal-diary-card-image"><Image src={post.imageUrl} alt={post.title} fill sizes={compact ? "(max-width:640px) 90vw, 33vw" : "(max-width:640px) 90vw, 50vw"} unoptimized/></div>}
-            <div className="mghal-diary-card-meta"><span>{post.tag}</span>{post.location && <span>{post.location}</span>}<time dateTime={post.createdAt}>{formatDate(post.createdAt, en)}</time></div>
-            <h3>{post.title}</h3><p className="mghal-diary-body">{post.body}</p>
-            <div className="mghal-diary-card-actions">
-              <button type="button" onClick={() => likePost(post)} aria-pressed={isLiked} disabled={isLiked}><Heart size={16} fill={isLiked ? "currentColor" : "none"}/> {en ? "Like" : "إعجاب"} <strong>{counts[post.id] ?? post.likesCount}</strong></button>
-              <button type="button" onClick={() => toggleSave(post.id)} aria-pressed={isSaved}><Bookmark size={16} fill={isSaved ? "currentColor" : "none"}/> {en ? (isSaved ? "Saved" : "Save") : (isSaved ? "محفوظة" : "حفظ")}</button>
-              <button type="button" onClick={() => sharePost(post)}><Share2 size={16}/>{en ? "Share" : "مشاركة"}</button>
-            </div>
-            {feedback[post.id] && <small className="mghal-diary-feedback" role="status">{feedback[post.id]}</small>}
-          </article>;
-        })}
-      </div> : <div className="mghal-diary-empty">{en ? "No diary posts have been published yet." : "لم تُنشر يوميات بعد. ستظهر التحديثات هنا عند نشرها."}</div>}
-      {storyOpen && <StoryViewer items={storyItems} startIndex={storyIndex} onClose={() => setStoryOpen(false)} en={en}/>}
-    </section>
-  );
+type Props={posts:DailyPost[];en?:boolean;compact?:boolean};
+const fallbackDiaryImage="/profile-gallery/mghal-reading-portrait-2026.jpg";
+const savedKey="mghal:diary-saves:v2",likedKey="mghal:diary-likes:v2";
+const demoPosts:DailyPost[]=[
+ {id:"demo-mghal-identity",slug:"mghal-digital-identity",title:"M.GH.AL — هوية رقمية توثّق العمل الهندسي",body:"مساحة رقمية تجمع التعريف المهني والمشاريع والمهارات والشهادات، وتعرض العمل البرمجي ضمن بنية ثنائية اللغة وتجربة عربية واضحة.",tag:"تطوير",location:"M.GH.AL · اليمن",imageUrl:"/assets/images/mghal-profile-primary.jpg",isStory:true,likesCount:0,createdAt:"2026-12-04T08:00:00.000Z",mediaType:"image",isReel:false,isDemo:true},
+ {id:"demo-waynah",slug:"waynah-yemen-guide",title:"وَيْنَه؟ — دليل محلي يبدأ من اليمن",body:"تصوّر منتج رقمي يربط المحافظات والمديريات والعُزل بالأماكن والخدمات، مع اهتمام بالبيانات الموثوقة وتجربة تعمل بكفاءة مع الاتصال المحدود.",tag:"مشاريع",location:"مشروع وَيْنَه؟ · اليمن",imageUrl:"/assets/projects/waynah.svg",isStory:true,likesCount:0,createdAt:"2026-12-03T08:00:00.000Z",mediaType:"image",isReel:true,projectUrl:"/projects/waynah",isDemo:true},
+ {id:"demo-almanar",slug:"almanar-it-journey",title:"محطة أكاديمية — تقنية المعلومات في كلية المنار",body:"توثيق المسار الأكاديمي في تقنية المعلومات، وربط دراسة تحليل النظم وتطوير البرمجيات والحوسبة السحابية بالتطبيق العملي وبناء المنتجات.",tag:"يوميات",location:"كلية المنار للعلوم والتكنولوجيا · اليمن",imageUrl:"/profile-gallery/mghal-professional-poster-01.png",isStory:true,likesCount:0,createdAt:"2026-12-02T08:00:00.000Z",mediaType:"image",isReel:true,projectUrl:"/about",isDemo:true},
+];
+function readSet(key:string):Set<string>{try{const value:unknown=JSON.parse(localStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value.filter((item):item is string=>typeof item==="string"):[])}catch{return new Set()}}
+function writeSet(key:string,values:Set<string>){try{localStorage.setItem(key,JSON.stringify([...values]))}catch{/* Storage can be unavailable. */}}
+function formatDate(value:string,en:boolean){const date=new Date(value);if(Number.isNaN(date.getTime()))return"";return new Intl.DateTimeFormat(en?"en":"ar",{dateStyle:"medium"}).format(date)}
+export default function DiariesExperience({posts,en=false,compact=false}:Props){
+ const [filter,setFilter]=useState<"all"|DailyPost["tag"]>("all"),[tab,setTab]=useState<"diaries"|"reels">("diaries");
+ const [liked,setLiked]=useState<Set<string>>(new Set()),[saved,setSaved]=useState<Set<string>>(new Set()),[counts,setCounts]=useState<Record<string,number>>({});
+ const [storyIndex,setStoryIndex]=useState(0),[storyOpen,setStoryOpen]=useState(false),[feedback,setFeedback]=useState<Record<string,string>>({});
+ useEffect(()=>{setLiked(readSet(likedKey));setSaved(readSet(savedKey))},[]);
+ const contentPosts=posts.length?posts:demoPosts;
+ const visiblePosts=useMemo(()=>filter==="all"?contentPosts:contentPosts.filter(post=>post.tag===filter),[filter,contentPosts]);
+ const diaryStories:StoryViewerItem[]=contentPosts.filter(post=>post.isStory).map(post=>({id:"diary-"+post.id,src:post.imageUrl||fallbackDiaryImage,titleAr:post.title,titleEn:post.title,altAr:post.body.slice(0,180),altEn:post.body.slice(0,180),mediaType:post.mediaType||"image",shareUrl:"/diaries#"+post.slug,detailUrl:"/diaries#"+post.slug}));
+ const storyItems:StoryViewerItem[]=[
+  ...(diaryStories.length?diaryStories:[{id:"story-diaries",src:fallbackDiaryImage,titleAr:"يومياتي",titleEn:"My diaries",altAr:"مساحة اليوميات والتحديثات الشخصية.",altEn:"Personal diary updates.",detailUrl:"/diaries"}]),
+  {id:"story-credentials",src:"/profile-gallery/mghal-professional-poster-01.png",titleAr:"الشهادات",titleEn:"Credentials",altAr:"أرشيف الشهادات والاعتمادات المهنية.",altEn:"Professional credentials and certificates.",detailUrl:"/certificates",shareUrl:"/certificates"},
+  {id:"story-photos",src:"/profile-gallery/mghal-cultural-portrait-2026.png",titleAr:"الصور",titleEn:"Photos",altAr:"معرض الصور والهوية البصرية.",altEn:"Photo gallery and visual identity.",detailUrl:"/photos",shareUrl:"/photos"},
+  {id:"story-waynah",src:"/assets/projects/waynah.svg",titleAr:"وَيْنَه؟",titleEn:"WAYNAH?",altAr:"مشروع الدليل المحلي والاكتشاف داخل اليمن.",altEn:"Local discovery guide project for Yemen.",detailUrl:"/projects/waynah",shareUrl:"/projects/waynah"},
+ ];
+ const credentialsStart=Math.max(1,diaryStories.length);
+ const storyCategories=[
+  {id:"diaries",label:en?"My diaries":"يومياتي",src:diaryStories[0]?.src||fallbackDiaryImage,index:0},
+  {id:"credentials",label:en?"Credentials":"الشهادات",src:"/profile-gallery/mghal-professional-poster-01.png",index:credentialsStart},
+  {id:"photos",label:en?"Photos":"الصور",src:"/profile-gallery/mghal-cultural-portrait-2026.png",index:credentialsStart+1},
+  {id:"waynah",label:"وَيْنَه؟",src:"/assets/projects/waynah.svg",index:credentialsStart+2},
+ ];
+ async function likePost(post:DailyPost){if(post.isDemo||liked.has(post.id))return;const next=new Set(liked);next.add(post.id);setLiked(next);writeSet(likedKey,next);try{const response=await fetch("/api/diaries/"+encodeURIComponent(post.id)+"/like",{method:"POST",cache:"no-store"});const data=await response.json().catch(()=>({}));if(!response.ok||data.success!==true)throw new Error(data.error?.message||"تعذر تسجيل الإعجاب");setCounts(current=>({...current,[post.id]:Number(data.likesCount)}))}catch(error){const rollback=new Set(next);rollback.delete(post.id);setLiked(rollback);writeSet(likedKey,rollback);setFeedback(current=>({...current,[post.id]:error instanceof Error?error.message:"تعذر تسجيل الإعجاب"}))}}
+ function toggleSave(id:string){const next=new Set(saved);next.has(id)?next.delete(id):next.add(id);setSaved(next);writeSet(savedKey,next)}
+ async function sharePost(post:DailyPost){const url=window.location.origin+"/diaries#"+encodeURIComponent(post.slug);try{if(navigator.share)await navigator.share({title:post.title,text:post.body.slice(0,180),url});else if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(url);else throw new Error("share unavailable");setFeedback(current=>({...current,[post.id]:en?"Link ready to share.":"تم تجهيز رابط المشاركة."}))}catch(error){if(error instanceof Error&&error.name==="AbortError")return;setFeedback(current=>({...current,[post.id]:en?"Could not share.":"تعذرت المشاركة."}))}}
+ const reels=contentPosts.filter(post=>post.isReel);
+ return <section className={"mghal-diaries "+(compact?"mghal-diaries-compact":"")} aria-label={en?"Daily posts and stories":"اليوميات والقصص"}>
+  <div className="mghal-diaries-heading"><div><span className="mghal-diaries-kicker">M.GH.AL / DAILY JOURNAL</span><h2>{en?"Notes from the journey":"من يومياتي ومسيرتي"}</h2><p>{en?"Short updates, learning notes, and project milestones.":"تحديثات قصيرة، وملاحظات تعلّم، ومحطات من تطوير المشاريع."}</p></div>{compact&&<a href="/diaries">{en?"All diaries ↗":"كل اليوميات ←"}</a>}</div>
+  <div className="mghal-diary-stories" aria-label={en?"Story categories":"تصنيفات القصص"}>{storyCategories.map(story=><button type="button" className="mghal-diary-story" key={story.id} onClick={()=>{setStoryIndex(story.index);setStoryOpen(true)}}><span className="mghal-diary-story-ring"><Image src={story.src} alt="" width={68} height={68} unoptimized/></span><span>{story.label}</span></button>)}</div>
+  {!compact&&<div className="mghal-diary-tabs" role="tablist" aria-label={en?"Journal views":"طرق عرض اليوميات"}><button type="button" role="tab" aria-selected={tab==="diaries"} className={tab==="diaries"?"is-active":""} onClick={()=>setTab("diaries")}>{en?"Diaries":"اليوميات"}</button><button type="button" role="tab" aria-selected={tab==="reels"} className={tab==="reels"?"is-active":""} onClick={()=>setTab("reels")}>{en?"Reels":"الريلز (Reels)"}</button></div>}
+  {!compact&&tab==="diaries"&&<div className="mghal-diary-filters" role="group" aria-label={en?"Filter diaries":"تصفية اليوميات"}>{[{value:"all" as const,ar:"الكل",en:"All"},{value:"يوميات" as const,ar:"يوميات",en:"Diaries"},{value:"تطوير" as const,ar:"تطوير",en:"Development"},{value:"مشاريع" as const,ar:"مشاريع",en:"Projects"}].map(item=><button type="button" key={item.value} className={filter===item.value?"is-active":""} aria-pressed={filter===item.value} onClick={()=>setFilter(item.value)}>{en?item.en:item.ar}</button>)}</div>}
+  {!compact&&tab==="reels"?<div className="mghal-reels-feed" aria-label={en?"Vertical reels":"الريلز العمودية"}>{reels.length?reels.map(post=><article className="mghal-reel-card" key={post.id}><div className="mghal-reel-media">{post.mediaType==="video"&&post.imageUrl?<video src={post.imageUrl} autoPlay muted loop playsInline controls preload="metadata"/>:post.imageUrl?<Image src={post.imageUrl} alt={post.title} fill sizes="(max-width:640px) 92vw,420px" unoptimized/>:<div className="mghal-reel-art"><Play size={42}/><b>M.GH.AL</b></div>}</div><div className="mghal-reel-shade"/><div className="mghal-reel-copy"><span>{post.isDemo?(en?"DEMO PREVIEW":"عرض توضيحي"):post.tag}</span><h3>{post.title}</h3><p>{post.body}</p><small>{post.location||""} · {formatDate(post.createdAt,en)}</small>{post.isDemo&&<em>{en?"Illustrative content · not a published database post":"محتوى توضيحي · ليس منشورًا في قاعدة البيانات"}</em>}</div><aside className="mghal-reel-actions"><button type="button" onClick={()=>likePost(post)} aria-label={en?"Like":"إعجاب"} aria-pressed={liked.has(post.id)}><Heart/></button><button type="button" onClick={()=>toggleSave(post.id)} aria-label={en?"Save":"حفظ"} aria-pressed={saved.has(post.id)}><Bookmark/></button><button type="button" onClick={()=>sharePost(post)} aria-label={en?"Share":"مشاركة"}><Share2/></button>{post.projectUrl&&<a href={post.projectUrl} aria-label={en?"Open project":"فتح المشروع"}><ExternalLink/></a>}</aside></article>):<p className="mghal-diary-empty">{en?"No reels have been added yet.":"لا توجد ريلز منشورة بعد."}</p>}</div>:null}
+  {(compact||tab==="diaries")&&(visiblePosts.length?<div className="mghal-diary-grid">{visiblePosts.map(post=>{const isLiked=liked.has(post.id),isSaved=saved.has(post.id);return <article className="mghal-diary-card" id={post.slug} key={post.id}>{post.imageUrl&&<div className="mghal-diary-card-image">{post.mediaType==="video"?<video src={post.imageUrl} controls muted playsInline preload="metadata"/>:<Image src={post.imageUrl} alt={post.title} fill sizes={compact?"(max-width:640px) 90vw,33vw":"(max-width:640px) 90vw,50vw"} unoptimized/>}</div>}<div className="mghal-diary-card-meta"><span>{post.isDemo?(en?"Demo preview":"عرض توضيحي"):post.tag}</span>{post.location&&<span>{post.location}</span>}<time dateTime={post.createdAt}>{formatDate(post.createdAt,en)}</time></div><h3>{post.title}</h3><p className="mghal-diary-body">{post.body}</p>{post.isDemo&&<small className="mghal-demo-note">{en?"Illustrative preview; not a database post.":"محتوى عرض توضيحي وليس منشورًا محفوظًا في قاعدة البيانات."}</small>}<div className="mghal-diary-card-actions"><button type="button" onClick={()=>likePost(post)} aria-pressed={isLiked} disabled={isLiked||post.isDemo}><Heart size={16} fill={isLiked?"currentColor":"none"}/>{en?"Like":"إعجاب"}<strong>{counts[post.id]??post.likesCount}</strong></button><button type="button" onClick={()=>toggleSave(post.id)} aria-pressed={isSaved}><Bookmark size={16} fill={isSaved?"currentColor":"none"}/>{en?(isSaved?"Saved":"Save"):(isSaved?"محفوظة":"حفظ")}</button><button type="button" onClick={()=>sharePost(post)}><Share2 size={16}/>{en?"Share":"مشاركة"}</button></div>{feedback[post.id]&&<small className="mghal-diary-feedback" role="status">{feedback[post.id]}</small>}</article>})}</div>:<div className="mghal-diary-empty">{en?"No diary posts have been published yet.":"لم تُنشر يوميات بعد."}</div>)}
+  {storyOpen&&<StoryViewer items={storyItems} startIndex={storyIndex} onClose={()=>setStoryOpen(false)} en={en}/>}
+ </section>;
 }
