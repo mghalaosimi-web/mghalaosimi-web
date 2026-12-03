@@ -2,7 +2,7 @@
 
 - Audit date: 2026-12-03
 - Repository: `mghalaosimi-web/mghalaosimi-web`
-- Current main HEAD: `60da3d39fd6dd8e771a96eb3c6f448ea7c8977fe` (documentation-only commit)
+- Current main HEAD: `3db774cff2c6ae01d6eb4ac09be91a9855e556a4` (documentation-only commit)
 - Current Production application-code release: `cfd1175e272cefefbc5398f4a60833eb3496be60`
 - Current stack: Next.js 15.5.29, React 19.1.2, TypeScript 5.8.3, PostgreSQL driver `pg`.
 
@@ -12,7 +12,7 @@ The App Router includes the homepage, About, Contact, Credentials, Labs, Photos,
 
 Root quality scripts cover profile and credential audits, accessibility, project navigation accessibility, design/PWA, contact inbox, navigation/search, security headers, structured data, SEO, sitemap, clean URLs, image optimization, project pages, engagement hydration, API runtime, and the Next.js production build.
 
-PR #80 was merged. Its application-code head `e6e062d1c5b4967160b0d4ca2e39cb3223a8edd0` produced Production release `cfd1175e272cefefbc5398f4a60833eb3496be60`. The latest main commit `60da3d3...` only updates documentation; Vercel also created a READY Production deployment for that documentation-only commit. This does not mean a new application-code change was introduced after the release.
+PR #80 was merged. Its application-code head `e6e062d1c5b4967160b0d4ca2e39cb3223a8edd0` produced Production release `cfd1175e272cefefbc5398f4a60833eb3496be60`. The latest main commit `60da3d3...` only updates documentation; Vercel also created a READY Production deployment for that documentation-only commit. This does not mean a new application-code change was introduced after the release. main HEAD advanced with the documentation-only `docs/MGHAL_UPGRADE_PLAN_V2.md` approval-gated proposal. The plan explicitly preserves the current `/credentials` canonical and does not authorize implementation of new diary or credential-detail routes.
 
 ## Database architecture
 
