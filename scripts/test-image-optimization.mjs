@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const config = read('../next.config.ts');
 const credentials = read('../app/credentials/page.tsx');
-const photos = read('../app/photos/page.tsx');
+const photos = read('../app/photos/PhotosGalleryClient.tsx');
 const home = read('../app/page.tsx');
 
 assert.doesNotMatch(
