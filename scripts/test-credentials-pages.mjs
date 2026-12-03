@@ -16,5 +16,5 @@ assert.match(detail,/generateMetadata/);
 assert.match(detail,/generateStaticParams/);
 assert.match(detail,/EducationalOccupationalCredential/);
 assert.match(detail,/alternates:\{canonical/);
-for(const file of ['../public/sitemap.xml','../sitemap.xml']){const xml=readFileSync(new URL(file,import.meta.url),'utf8');for(const slug of slugs)assert.ok(xml.includes('https://mghalaosimi-web.vercel.app/certificates/'+slug),'missing '+slug);}
+for(const file of ['../public/sitemap.xml','../sitemap.xml']){const xml=readFileSync(new URL(file,import.meta.url),'utf8');for(const slug of slugs){const url='https://mghalaosimi-web.vercel.app/certificates/'+slug;assert.ok(xml.includes(url),'missing '+slug);const block=xml.split('<url>').find(entry=>entry.includes('<loc>'+url+'</loc>'));assert.ok(block?.includes('<lastmod>2026-12-03</lastmod>'),'incorrect lastmod for '+slug);}}
 console.log('Credential archive/detail/story tests passed for 26 records.');
