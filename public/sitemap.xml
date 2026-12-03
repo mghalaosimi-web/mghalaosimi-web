@@ -1,6 +1,492 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/jsnad-node-js-application-developer-01</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/jsnad-node-js-application-developer-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/jsnad-node-js-application-developer-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/jsnad-node-js-application-developer-01"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/jsnad-node-js-application-developer-01</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/jsnad-node-js-application-developer-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/jsnad-node-js-application-developer-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/jsnad-node-js-application-developer-01"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/hardware-and-upgrade-support-02</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/hardware-and-upgrade-support-02"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/hardware-and-upgrade-support-02"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/hardware-and-upgrade-support-02"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/hardware-and-upgrade-support-02</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/hardware-and-upgrade-support-02"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/hardware-and-upgrade-support-02"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/hardware-and-upgrade-support-02"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/cybersecurity-defense-analyst-career-path-03</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/cybersecurity-defense-analyst-career-path-03"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/cybersecurity-defense-analyst-career-path-03"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/cybersecurity-defense-analyst-career-path-03"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/cybersecurity-defense-analyst-career-path-03</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/cybersecurity-defense-analyst-career-path-03"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/cybersecurity-defense-analyst-career-path-03"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/cybersecurity-defense-analyst-career-path-03"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/operating-systems-support-04</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/operating-systems-support-04"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/operating-systems-support-04"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/operating-systems-support-04"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/operating-systems-support-04</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/operating-systems-support-04"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/operating-systems-support-04"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/operating-systems-support-04"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/english-for-it-1-05</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/english-for-it-1-05"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/english-for-it-1-05"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/english-for-it-1-05"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/english-for-it-1-05</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/english-for-it-1-05"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/english-for-it-1-05"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/english-for-it-1-05"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/junior-cybersecurity-analyst-career-path-06</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/junior-cybersecurity-analyst-career-path-06"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/junior-cybersecurity-analyst-career-path-06"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/junior-cybersecurity-analyst-career-path-06"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/junior-cybersecurity-analyst-career-path-06</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/junior-cybersecurity-analyst-career-path-06"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/junior-cybersecurity-analyst-career-path-06"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/junior-cybersecurity-analyst-career-path-06"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/networking-basics-07</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/networking-basics-07"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/networking-basics-07"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/networking-basics-07"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/networking-basics-07</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/networking-basics-07"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/networking-basics-07"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/networking-basics-07"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/security-and-connectivity-support-08</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/security-and-connectivity-support-08"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/security-and-connectivity-support-08"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/security-and-connectivity-support-08"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/security-and-connectivity-support-08</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/security-and-connectivity-support-08"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/security-and-connectivity-support-08"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/security-and-connectivity-support-08"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/python-essentials-1-09</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/python-essentials-1-09"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/python-essentials-1-09"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/python-essentials-1-09"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/python-essentials-1-09</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/python-essentials-1-09"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/python-essentials-1-09"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/python-essentials-1-09"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/operating-systems-basics-10</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/operating-systems-basics-10"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/operating-systems-basics-10"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/operating-systems-basics-10"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/operating-systems-basics-10</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/operating-systems-basics-10"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/operating-systems-basics-10"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/operating-systems-basics-10"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/it-customer-support-basics-11</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/it-customer-support-basics-11"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/it-customer-support-basics-11"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/it-customer-support-basics-11"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/it-customer-support-basics-11</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/it-customer-support-basics-11"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/it-customer-support-basics-11"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/it-customer-support-basics-11"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/introduction-to-modern-ai-12</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/introduction-to-modern-ai-12"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/introduction-to-modern-ai-12"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/introduction-to-modern-ai-12"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/introduction-to-modern-ai-12</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/introduction-to-modern-ai-12"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/introduction-to-modern-ai-12"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/introduction-to-modern-ai-12"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/ui-ux-design-13</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/ui-ux-design-13"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/ui-ux-design-13"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/ui-ux-design-13"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/ui-ux-design-13</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/ui-ux-design-13"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/ui-ux-design-13"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/ui-ux-design-13"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/communications-skills-14</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/communications-skills-14"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/communications-skills-14"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/communications-skills-14"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/communications-skills-14</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/communications-skills-14"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/communications-skills-14"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/communications-skills-14"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/interaction-design-fundamentals-15</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/interaction-design-fundamentals-15"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/interaction-design-fundamentals-15"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/interaction-design-fundamentals-15"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/interaction-design-fundamentals-15</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/interaction-design-fundamentals-15"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/interaction-design-fundamentals-15"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/interaction-design-fundamentals-15"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/ux-research-16</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/ux-research-16"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/ux-research-16"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/ux-research-16"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/ux-research-16</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/ux-research-16"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/ux-research-16"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/ux-research-16"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/ux-design-17</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/ux-design-17"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/ux-design-17"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/ux-design-17"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/ux-design-17</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/ux-design-17"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/ux-design-17"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/ux-design-17"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/user-interface-design-principles-18</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/user-interface-design-principles-18"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/user-interface-design-principles-18"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/user-interface-design-principles-18"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/user-interface-design-principles-18</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/user-interface-design-principles-18"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/user-interface-design-principles-18"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/user-interface-design-principles-18"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/data-science-essentials-with-python-19</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/data-science-essentials-with-python-19"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/data-science-essentials-with-python-19"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/data-science-essentials-with-python-19"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/data-science-essentials-with-python-19</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/data-science-essentials-with-python-19"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/data-science-essentials-with-python-19"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/data-science-essentials-with-python-19"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/endpoint-security-20</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/endpoint-security-20"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/endpoint-security-20"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/endpoint-security-20"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/endpoint-security-20</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/endpoint-security-20"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/endpoint-security-20"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/endpoint-security-20"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/it-support-specialist-career-path-21</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/it-support-specialist-career-path-21"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/it-support-specialist-career-path-21"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/it-support-specialist-career-path-21"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/it-support-specialist-career-path-21</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/it-support-specialist-career-path-21"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/it-support-specialist-career-path-21"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/it-support-specialist-career-path-21"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/artificial-intelligence-real-world-problem-solving-22</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/artificial-intelligence-real-world-problem-solving-22"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/artificial-intelligence-real-world-problem-solving-22"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/artificial-intelligence-real-world-problem-solving-22"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/artificial-intelligence-real-world-problem-solving-22</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/artificial-intelligence-real-world-problem-solving-22"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/artificial-intelligence-real-world-problem-solving-22"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/artificial-intelligence-real-world-problem-solving-22"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/the-age-of-ai-agents-23</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/the-age-of-ai-agents-23"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/the-age-of-ai-agents-23"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/the-age-of-ai-agents-23"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/the-age-of-ai-agents-23</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/the-age-of-ai-agents-23"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/the-age-of-ai-agents-23"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/the-age-of-ai-agents-23"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/intelligent-automation-and-ai-agents-24</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/intelligent-automation-and-ai-agents-24"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/intelligent-automation-and-ai-agents-24"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/intelligent-automation-and-ai-agents-24"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/intelligent-automation-and-ai-agents-24</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/intelligent-automation-and-ai-agents-24"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/intelligent-automation-and-ai-agents-24"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/intelligent-automation-and-ai-agents-24"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/risk-management-in-entrepreneurial-projects-25</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/risk-management-in-entrepreneurial-projects-25"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/risk-management-in-entrepreneurial-projects-25"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/risk-management-in-entrepreneurial-projects-25"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/risk-management-in-entrepreneurial-projects-25</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/risk-management-in-entrepreneurial-projects-25"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/risk-management-in-entrepreneurial-projects-25"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/risk-management-in-entrepreneurial-projects-25"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/certificates/programming-and-programming-languages-26</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/programming-and-programming-languages-26"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/programming-and-programming-languages-26"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/programming-and-programming-languages-26"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/certificates/programming-and-programming-languages-26</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/certificates/programming-and-programming-languages-26"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/certificates/programming-and-programming-languages-26"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/certificates/programming-and-programming-languages-26"/>
+  </url>
+  <url>
     <loc>https://mghalaosimi-web.vercel.app/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -126,24 +612,6 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/labs"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/labs"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/labs"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/credentials</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/credentials</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials"/>
   </url>
   <url>
     <loc>https://mghalaosimi-web.vercel.app/photos</loc>
