@@ -2,6 +2,8 @@
 - Date: 2026-12-03
 - Baseline: main / b08744478ee05f6f829d3533bc19f8913c9f20ea
 - Fix branch: fix/seo-consolidate-profile-route-2026-12-03
+- Final head: `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`
+- PR: #80 (open, unmerged, mergeable)
 
 ## Delivery status
 Initial connected-provider audit and scoped corrective change set. Not a final Production release. The correction is on a separate branch; CI passed and PR review/merge approval remain required.
@@ -16,13 +18,13 @@ GitHub repository and Vercel project connected. Latest Production deployment REA
 - /labs is listed in sitemap but unknown to Google.
 - Vercel Production DATABASE_URL variable exists; value intentionally not read.
 - Migration SQL split between backend directories.
-- GitHub inventory: 21 open PRs, 13 closed-unmerged PRs; 87 branches listed and none marked protected.
+- GitHub inventory: 80 PRs (21 open, 59 closed; 46 merged, 13 closed-unmerged), 87 branches, zero issues. No rulesets were returned; direct main branch protection query was denied (403), so protection status is not fully verified.
 
 ## Root cause: the CI sitemap normalizer automatically appended legacy static page URLs, including profile, and the project-page generator emitted navigation links to that route. The first CI run exposed this regression; the follow-up removes profile from the normalizer's legacy sitemap list and changes generated project navigation to the homepage.\n\nCorrective changes prepared
 301 redirects for legacy profile paths; middleware guard; removal of two sitemap entries; homepage lastmod correction; regression tests; engineering and operational documentation.
 
 ## Validation
-Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. Final branch quality CI run 47154276046 passed all steps on commit `266e8759102b35664f15a2d5e57f9ea9742fa4fc`; live smoke run 47154275932 passed. Preview deployment `dpl_4pS3SBdANCm5T4VK5qaUZFUUqZJH` is READY. Preview requests for all four legacy profile paths resolved to the correct localized homepage canonical. The tool follows same-origin redirects, so direct intermediate HTTP status is not asserted. No local lint/build executed in this connector-only pass.
+Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. Final branch quality CI run 47155654246 passed all steps on commit `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`; live smoke run 47155654118 passed. Preview deployment `dpl_D4S6q3u4TFnY7RMyWCVcfHJwwU65` is READY. Preview requests for all four legacy profile paths resolved to the correct localized homepage canonical. The tool follows same-origin redirects, so direct intermediate HTTP status is not asserted. No local lint/build executed in this connector-only pass.
 
 ## Safety
 No PR merged. No Production deployment created/promoted. Fifteen legacy Render services remain provisioned and require owner-approved cleanup; none were changed. No Neon writes or migrations. No Cloudflare or Render resources created/deleted/modified. No secret values read.

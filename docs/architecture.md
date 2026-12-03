@@ -30,4 +30,4 @@ The only Render Postgres instance in the workspace is `debwan-live-db`, associat
 No Render service was suspended, deleted, or modified. Review public traffic, DNS, historical deployment needs, and owner intent before approving cleanup.
 
 ## Constraints
-Vercel remains production host; Neon remains primary PostgreSQL provider. No D1 created, Render dependency added, database/environment setting changed, production deployment or merge performed.
+Vercel remains production host; Neon remains primary PostgreSQL provider. No D1 created, no Render dependency added, no database/environment setting changed, and no Production deployment or merge performed.

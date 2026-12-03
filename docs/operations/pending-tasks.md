@@ -3,8 +3,8 @@
 
 ## P1 — Profile consolidation
 - [x] Fix the sitemap normalizer and generated project navigation so they no longer restore the legacy profile path.
-- [x] Pass quality CI on final branch head (run 47153129365).
-- [x] Pass live Production HTTP/SEO/security smoke (run 47153129368).
+- [x] Pass quality CI on final audit branch head (run 47155654246).
+- [x] Pass live Production HTTP/SEO/security smoke (run 47155654118).
 - [x] Confirm Vercel Preview READY and inspect all four legacy paths resolving to localized homepage canonicals.
 - [x] Confirm sitemap source copies are identical and exclude both legacy profile URLs.
 - [ ] Obtain owner review and explicit merge approval for PR #80.
@@ -20,7 +20,7 @@
 ## P2 — GitHub governance
 - [ ] Classify 21 open PRs as active, superseded, duplicate, or blocked.
 - [ ] Review 13 closed-unmerged PRs before archival.
-- [ ] Review branch rulesets; branch API marked none of 86 branches protected.
+- [ ] Review branch protection: 87 branches listed, no rulesets returned, direct main protection query denied (403).
 - [ ] Avoid wholesale merges of old recovery branches.
 
 ## P2 — Database and runtime

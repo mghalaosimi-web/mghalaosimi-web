@@ -10,11 +10,11 @@ Next.js 15.5.29, React 19.1.2, TypeScript 5.8.3. Root scripts include lint, type
 2. Public profile HTML declares self canonicals and ProfilePage structured data.
 3. The sitemap normalizer re-added profile routes during CI, and the project-page generator emitted links to /profile.
 4. Migration SQL is split between mghal-backend/migrations/ and mghal-backend/postgres/; ledger has nine applied IDs.
-5. GitHub reports 86 branches and none protected; review rulesets/branch protection.
+5. GitHub lists 87 branches with none marked protected; no repository rulesets were returned. Direct main branch protection inspection was denied (403), so branch protection cannot be conclusively determined. GitHub returned zero issues and 80 PRs (21 open).
 6. Large PR/branch backlog requires ancestry-aware classification.
 
 ## Prepared change
-Audit branch updates middleware, Vercel redirects, sitemap copies, and regression tests to consolidate identity on homepage. It does not delete legacy HTML, alter APIs, modify database code, or change production environment.
+Audit branch updates middleware, Vercel redirects, sitemap copies, normalizer, project-page generator, and regression tests to consolidate identity on homepage. It does not delete legacy HTML, alter APIs, modify database code, or change production environment. Final branch quality and live smoke workflows passed; Preview is READY. PR #80 remains open.
 
 ## Not verified
 No local checkout/build was run through GitHub API. New branch CI is required. Full visual browser and route interaction acceptance remains outstanding.
