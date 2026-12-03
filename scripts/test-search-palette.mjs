@@ -5,6 +5,7 @@ const component = readFileSync(new URL("../app/components/SiteSearch.tsx", impor
 const header = readFileSync(new URL("../app/components/SiteHeader.tsx", import.meta.url), "utf8");
 const css = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 const index = JSON.parse(readFileSync(new URL("../public/assets/search-index.json", import.meta.url), "utf8"));
+const legacyIndex = JSON.parse(readFileSync(new URL("../assets/search-index.json", import.meta.url), "utf8"));
 
 assert.ok(header.includes("import SiteSearch from './SiteSearch'"), "The shared header must import the search component.");
 assert.ok(header.includes("<SiteSearch isEn={isEn}/>"), "The shared header must mount the bilingual search component.");
@@ -27,10 +28,15 @@ assert.ok(component.includes("return prefix + slug;"), "Search results must use 
 assert.ok(component.includes("'/certificates.html': '/credentials'"), "Legacy certificate results must map to the current credentials route.");
 assert.ok(component.includes("'/skills.html': '/skills'"), "Legacy skill results must map to the current Next.js route.");
 assert.ok(component.includes("'/contact.html': '/contact'"), "Legacy contact results must map to the current Next.js route.");
+assert.ok(component.includes("'/profile': '/'") && component.includes("'/profile.html': '/'"), "Arabic legacy profile results must resolve to the official homepage.");
+assert.ok(component.includes("'/en/profile': '/en'") && component.includes("'/en/profile.html': '/en'"), "English legacy profile results must resolve to the English homepage.");
 assert.ok(!component.includes("href: record.url"), "Search must not navigate to stale legacy HTML paths.");
 assert.ok(css.includes(".mghal-search-dialog::backdrop"), "The search dialog must have a styled backdrop.");
 assert.ok(css.includes("prefers-reduced-motion:reduce"), "Search controls must respect reduced motion.");
 assert.ok(index.some((record) => record.title.includes("WAYNAH")), "The indexed project data must remain available to search.");
+assert.ok(!index.some((record) => ["/profile", "/profile.html", "/en/profile", "/en/profile.html"].includes(record.url)), "The current search index must not advertise a separate profile route.");
+assert.ok(!legacyIndex.some((record) => ["/profile", "/profile.html", "/en/profile", "/en/profile.html"].includes(record.url)), "The legacy search index must not advertise a separate profile route.");
+assert.ok(!legacyIndex.some((record) => /humanity-system|mghal-esdp|humanity system|m\\.g\\.h\\.al esdp/i.test(JSON.stringify(record))), "The legacy public search index must not expose private project records.");
 const projectRecords = index.filter((record) => /^\/projects\/[a-z0-9-]+$/.test(record.url));
 assert.equal(projectRecords.length, 19, "All nineteen public projects must be searchable by their clean detail routes.");
 assert.ok(projectRecords.every((record) => !record.url.endsWith("/")), "Project search-index URLs must not contain trailing slashes.");
