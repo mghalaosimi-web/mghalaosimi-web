@@ -1,4 +1,4 @@
-const CACHE_NAME = "mghal-pwa-v6";
+const CACHE_NAME = "mghal-pwa-v7";
 const CORE_ASSETS = [
   "/index.html",
   "/offline.html",
