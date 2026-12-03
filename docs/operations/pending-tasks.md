@@ -8,6 +8,7 @@
 
 - [x] Merge PR #80 profile consolidation.
 - [x] Merge PR #82 search route/index privacy fix.
+- [x] Merge PR #84 final-state documentation reconciliation.
 - [x] Verify Production READY, official alias, and readiness database connection.
 - [x] Verify 66-URL sitemap excludes exact legacy profile routes and includes Photos/Labs.
 - [x] Verify public search index contains 25 records with no legacy profile result/private marker.

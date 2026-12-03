@@ -30,10 +30,10 @@ Production verification:
 
 ## Repository governance
 
-- Current GitHub inventory: 91 branches; 21 open PRs; 62 closed PRs; 49 merged; 13 closed without merge.
+- Current GitHub inventory: 93 branches; 21 open PRs; 63 closed PRs; 50 merged; 13 closed without merge.
 - Branch API records report `protected: false`; rulesets endpoint returned empty; direct branch-protection read returned HTTP 403. Effective branch protection is not conclusively verified.
 - PR #78 is superseded: its confirmed fixes were incorporated in PR #80. Do not merge separately.
-- PR #81 and #82 are merged.
+- PR #81, #82, and #84 are merged. PR #84 reconciled final-state documentation.
 - PR #83 is open: `feat/phase-1-mobile-shell-theme-back-v2`, 4 files, 456 additions/1 deletion. It adds a mobile-only bottom navigation, persistent light/dark theme, and history-aware back control. Its Next.js quality workflow `47173026994` passed. Preview deployment `dpl_AF1rMGunTciQptMGTDKtWCskbsma` remains QUEUED; it is not in Production.
 - The Upgrade Plan V2 document explicitly states that implementation is approval-gated. PR #83's description claims shared-layout work is approved, but that approval is not independently established. Keep PR #83 unmerged until the owner resolves this conflict.
 - PR #83 code review: fallback back navigation uses `router.push(parentPath)`; after the route changes, the effect marks the fallback as internal history, so the next back action can return to the original nested route. Fix with explicit fallback-history tracking/replace behavior and a regression test. Add Escape/outside-click/focus handling for the More menu.

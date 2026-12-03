@@ -7,6 +7,8 @@
 
 ## Executive status
 
+GitHub inventory after PR #84: 93 branches, 21 open PRs, 63 closed PRs (50 merged, 13 closed without merge).
+
 The current application release is deployed to Vercel Production and READY. Deployment `dpl_E7hYwTkLbztERrW6c6ahxamhEwkh` has the official alias attached and no alias error. Main quality workflow run `47172734094` succeeded.
 
 The homepage is the single official profile. Legacy Arabic and English profile URLs resolve to localized home. Search indexes no longer advertise a separate profile result; private Humanity System and M.GH.AL ESDP records were removed from the root legacy search index. The PWA cache is `mghal-pwa-v7`.
@@ -15,7 +17,7 @@ The homepage is the single official profile. Legacy Arabic and English profile U
 
 | Area | Current state | Evidence |
 |---|---|---|
-| GitHub | PR #80, #81, #82 merged; PR #83 remains open | Current PR inventory |
+| GitHub | PR #80, #81, #82, #84 merged; PR #83 remains open | Current PR inventory |
 | Main CI | Success on current commit | Run 47172734094 |
 | Vercel | Production READY, official alias attached | `dpl_E7hYwTkLbztERrW6c6ahxamhEwkh` |
 | Live routes | Homepage, photos, sitemap, robots, readiness return HTTP 200 | Vercel live fetch |

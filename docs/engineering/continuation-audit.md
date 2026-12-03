@@ -34,11 +34,12 @@ Property: `https://mghalaosimi-web.vercel.app/`.
 
 ## 3. GitHub inventory and PR classification
 
-Current inventory: 91 branches, 21 open PRs, 62 closed PRs, 49 merged, 13 closed without merge.
+Current inventory: 93 branches, 21 open PRs, 63 closed PRs, 50 merged, 13 closed without merge.
 
 - PR #80: merged SEO/profile consolidation.
 - PR #81: merged operational documentation and stale backend test correction.
 - PR #82: merged search-index/profile/privacy correction.
+- PR #84: merged final-state documentation reconciliation.
 - PR #78: superseded by #80; do not merge separately.
 - PR #83: open mobile navigation/theme/back proposal. Four files, 456 additions/1 deletion; Next.js quality run `47173026994` succeeded. Preview deployment `dpl_AF1rMGunTciQptMGTDKtWCskbsma` is QUEUED; not Production.
 - PR #83 conflicts with the current `docs/MGHAL_UPGRADE_PLAN_V2.md` approval gate: PR description says shared-layout work is approved, but the plan document says implementation awaits owner approval. No independent owner approval was found.

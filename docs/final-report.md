@@ -6,6 +6,7 @@
 - PR #80: SEO/profile consolidation — merged
 - PR #81: operational documentation + stale backend test correction — merged
 - PR #82: search-index/profile/privacy correction — merged
+- PR #84: final-state documentation reconciliation — merged
 - Current Vercel Production deployment: `dpl_E7hYwTkLbztERrW6c6ahxamhEwkh` — READY, official alias attached
 - Main quality workflow: run `47172734094` — success
 
@@ -36,7 +37,7 @@ On the current READY deployment:
 
 ## GitHub governance and Phase 1 proposal
 
-- Current inventory: 91 branches; 21 open PRs; 62 closed PRs; 49 merged; 13 closed without merge.
+- Current inventory: 93 branches; 21 open PRs; 63 closed PRs; 50 merged; 13 closed without merge.
 - PR #83 proposes a mobile navigation/theme/back shell. Its Next.js quality workflow passed, but its Preview deployment remains queued and it is not merged or in Production.
 - The new `docs/MGHAL_UPGRADE_PLAN_V2.md` states the broader plan is approval-gated. PR #83's claim that shared-layout work is approved conflicts with that document; owner approval is not independently established.
 - PR #83 review found a possible back-navigation loop: fallback uses `router.push(parentPath)`, then the pathname effect marks that fallback as internal history, so a subsequent back action may return to the original nested page. keyboard Escape/outside-click/focus behavior for the More menu also needs review.

@@ -10,6 +10,7 @@
 - PR #81: Next.js quality `47172379317`, Backend CI `47172379285`, Node API CI `47172379278` — all success.
 - PR #82: Next.js quality `47172304431`, Backend CI `47172304713` — both success.
 - PR #83: Next.js quality `47173026994` — success; preview is queued, not Production.
+- PR #84 documentation reconciliation: Next.js quality run `47174052956` — success.
 - The stale backend test expecting `encodeURIComponent(pathname)` was corrected to assert the current `encodeURIComponent(localePathname)` behavior.
 
 ## Live Production checks — 2026-12-03
