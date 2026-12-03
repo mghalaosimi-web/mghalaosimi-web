@@ -609,3 +609,119 @@ html[dir="rtl"] .mghal-reading-progress{transform-origin:right}
 .mghal-diaries-page>.mghal-diaries{padding-inline:0}
 @media(max-width:760px){.mghal-diary-grid,.mghal-diaries-compact .mghal-diary-grid{grid-template-columns:1fr}.mghal-diaries-heading{align-items:flex-start;flex-direction:column}.mghal-diaries-compact{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){.mghal-diary-story-ring,.mghal-diary-card-actions button{transition:none}}
+
+
+/* Theme switch: dark remains the server-rendered default; light is a full token set. */
+.mghal-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-height:38px;padding:7px 11px;border:1px solid var(--mghal-color-border-strong);border-radius:8px;background:var(--mghal-color-surface-raised);color:var(--mghal-color-text);font-size:11px;font-weight:700;cursor:pointer}
+.mghal-theme-toggle:hover{border-color:var(--mghal-color-focus);background:var(--mghal-color-hover)}
+.mghal-theme-toggle:focus-visible{outline:3px solid var(--mghal-color-focus);outline-offset:3px}
+@media(max-width:1050px){.mghal-header{grid-template-columns:minmax(0,1fr) auto auto auto auto;grid-template-areas:"brand language search theme cta" "nav nav nav nav nav"}.mghal-header>.mghal-theme-toggle{grid-area:theme}}
+@media(max-width:600px){.mghal-theme-toggle{min-height:36px;padding:6px 8px;font-size:10px;gap:4px}.mghal-theme-toggle svg{width:15px;height:15px}}
+
+/* WAYNAH-inspired light palette: white canvas, royal navy and amber; no green accents. */
+html[data-mghal-theme="light"]{
+ color-scheme:light;
+ --mghal-brand-navy:#0F2958;--mghal-brand-blue:#1E3A8A;--mghal-brand-gold:#E5850A;
+ --mghal-brand-gold-ink:#854400;--mghal-brand-gold-soft:#854400;
+ --mghal-dark-bg:#FFFFFF;--mghal-dark-surface:#F8FAFC;--mghal-dark-surface-raised:#F1F5F9;
+ --mghal-dark-surface-deep:#FFFFFF;--mghal-dark-surface-alt:#E8EEF6;--mghal-dark-surface-contrast:#DCE5F0;
+ --mghal-dark-text:#172033;--mghal-dark-muted:#475569;--mghal-dark-muted-strong:#334155;--mghal-dark-text-soft:#26364D;
+ --mghal-dark-border-cool:#CBD5E1;--mghal-dark-border:#CBD5E1;--mghal-dark-border-soft:#E2E8F0;
+ --mghal-dark-border-strong:#64748B;--mghal-dark-hover:#E8EEF6;--mghal-focus-ring:#0F2958;
+ --mghal-state-success:#1E3A8A;--mghal-state-warning:#854400;--mghal-state-danger:#9F1239;--mghal-state-info:#1E3A8A;
+ --mghal-state-disabled:#64748B;--mghal-disabled-surface:#F1F5F9;--mghal-shadow-dark:0 8px 24px rgba(15,41,88,.08);
+ --mghal-ink:#FFFFFF;--mghal-ivory:#172033;--mghal-muted:#475569;--mghal-shell-line:#CBD5E1;background:#FFFFFF
+}
+html[data-mghal-theme="light"] body,html[data-mghal-theme="light"] body:before{background:#FFFFFF;color:#172033}
+html[data-mghal-theme="light"] .mghal-header{background:rgba(255,255,255,.97);border-bottom-color:#CBD5E1;box-shadow:0 5px 18px rgba(15,41,88,.07)}
+html[data-mghal-theme="light"] .mghal-header .mghal-logo,html[data-mghal-theme="light"] .mghal-primary-nav a,html[data-mghal-theme="light"] .mghal-language a,html[data-mghal-theme="light"] .mghal-footer,html[data-mghal-theme="light"] .mghal-footer p,html[data-mghal-theme="light"] .mghal-footer a{color:#0F2958}
+html[data-mghal-theme="light"] .mghal-primary-nav a:hover,html[data-mghal-theme="light"] .mghal-primary-nav a:focus-visible{background:#E8EEF6;color:#0F2958;border-color:#94A3B8}
+html[data-mghal-theme="light"] .mghal-primary-nav a[aria-current=page]{background:#DBEAFE;border-color:#1E3A8A;color:#0F2958}
+html[data-mghal-theme="light"] .mghal-header-cta{background:#0F2958;border-color:#0F2958;color:#FFFFFF;box-shadow:0 3px 0 #1E3A8A,0 7px 15px rgba(15,41,88,.12)}
+html[data-mghal-theme="light"] .mghal-theme-toggle{background:#F1F5F9;color:#0F2958;border-color:#64748B}
+html[data-mghal-theme="light"] .mghal-footer{background:#F8FAFC;border-top-color:#CBD5E1}
+html[data-mghal-theme="light"] .mghal-archive,html[data-mghal-theme="light"] .mghal-archive h1,html[data-mghal-theme="light"] .mghal-archive h2,html[data-mghal-theme="light"] .mghal-archive h3,html[data-mghal-theme="light"] .mghal-photo-page,html[data-mghal-theme="light"] .mghal-diaries,html[data-mghal-theme="light"] .mghal-diaries-heading h2,html[data-mghal-theme="light"] .mghal-diary-story{color:#172033}
+html[data-mghal-theme="light"] .mghal-archive-hero{background:linear-gradient(135deg,#F8FAFC,#FFFFFF 70%);border-color:#CBD5E1;box-shadow:0 10px 28px rgba(15,41,88,.07)}
+html[data-mghal-theme="light"] .mghal-archive-hero p,html[data-mghal-theme="light"] .mghal-diaries-heading p,html[data-mghal-theme="light"] .mghal-diary-body,html[data-mghal-theme="light"] .mghal-photo-header>p:last-child,html[data-mghal-theme="light"] .mghal-photo-rights{color:#475569;opacity:1}
+html[data-mghal-theme="light"] .mghal-stat,html[data-mghal-theme="light"] .mghal-card,html[data-mghal-theme="light"] .mghal-diary-card,html[data-mghal-theme="light"] .mghal-photo-card{background:#FFFFFF;border-color:#CBD5E1;color:#172033;box-shadow:0 5px 18px rgba(15,41,88,.06)}
+html[data-mghal-theme="light"] .mghal-stat strong,html[data-mghal-theme="light"] .mghal-card h3,html[data-mghal-theme="light"] .mghal-card p,html[data-mghal-theme="light"] .mghal-card a,html[data-mghal-theme="light"] .mghal-diary-card h3{color:#0F2958}
+html[data-mghal-theme="light"] .mghal-tags span,html[data-mghal-theme="light"] .mghal-status,html[data-mghal-theme="light"] .mghal-skill-list span{background:#EFF6FF;color:#0F2958;border-color:#93C5FD}
+html[data-mghal-theme="light"] .mghal-photo-tabs button,html[data-mghal-theme="light"] .mghal-photo-story-launch,html[data-mghal-theme="light"] .mghal-diary-filters button,html[data-mghal-theme="light"] .mghal-diary-card-actions button{background:#F8FAFC;color:#0F2958;border-color:#94A3B8}
+html[data-mghal-theme="light"] .mghal-photo-tabs button.is-active,html[data-mghal-theme="light"] .mghal-photo-story-launch,html[data-mghal-theme="light"] .mghal-diary-filters button.is-active{background:#0F2958;color:#FFFFFF;border-color:#0F2958}
+html[data-mghal-theme="light"] .mghal-diary-story-ring{background:linear-gradient(145deg,#1E3A8A,#0F2958);border-color:#E5850A}
+html[data-mghal-theme="light"] .mghal-diary-story-ring img{background:#FFFFFF}
+html[data-mghal-theme="light"] .mghal-photo-open{background:#F1F5F9}
+html[data-mghal-theme="light"] .mghal-photo-like{background:rgba(15,41,88,.92);color:#FFFFFF}
+html[data-mghal-theme="light"] .mghal-story-overlay{background:#FFFFFF;color:#172033}
+html[data-mghal-theme="light"] .mghal-story-progress span{background:#CBD5E1}
+html[data-mghal-theme="light"] .mghal-story-progress i{background:#E5850A}
+html[data-mghal-theme="light"] .mghal-story-top button,html[data-mghal-theme="light"] .mghal-story-caption button,html[data-mghal-theme="light"] .mghal-story-nav{background:#EFF6FF;color:#0F2958;border-color:#94A3B8}
+html[data-mghal-theme="light"] .mghal-story-caption p{color:#475569;opacity:1}
+html[data-mghal-theme="light"] .mghal-story-caption button.is-active{color:#0F2958;border-color:#0F2958}
+html[data-mghal-theme="light"] .mghal-photo-kicker,html[data-mghal-theme="light"] .mghal-diaries-kicker{color:#854400}
+html[data-mghal-theme="light"] .mghal-diary-card-meta{color:#475569}
+html[data-mghal-theme="light"] .mghal-diary-card-actions button:hover{background:#DBEAFE}
+html[data-mghal-theme="light"] .mghal-search{background:#FFFFFF;color:#334155;border-color:#94A3B8}
+html[data-mghal-theme="light"] .mghal-search input{color:#172033}
+
+/* Light theme refinements for the homepage editorial system and credential wallet. */
+html[data-mghal-theme="light"] .home-v2{
+  --hv-bg:#FFFFFF;--hv-panel:#F8FAFC;--hv-line:#CBD5E1;--hv-muted:#475569;
+  --hv-text:#172033;--hv-cyan:#854400;--hv-blue:#1E3A8A;
+  background:#FFFFFF;color:#172033;
+}
+html[data-mghal-theme="light"] .home-v2 .hv-hero-visual{
+  background:linear-gradient(145deg,#F8FAFC,#E8EEF6);border-color:#94A3B8;
+}
+html[data-mghal-theme="light"] .home-v2 .hv-monogram{background:linear-gradient(145deg,#FFFFFF,#E8EEF6);border-color:#64748B}
+html[data-mghal-theme="light"] .home-v2 .hv-monogram strong,
+html[data-mghal-theme="light"] .home-v2 .hv-project-copy h3,
+html[data-mghal-theme="light"] .home-v2 .hv-discipline-card h3,
+html[data-mghal-theme="light"] .home-v2 .hv-skill-row h3,
+html[data-mghal-theme="light"] .home-v2 .hv-biography-heading h2,
+html[data-mghal-theme="light"] .home-v2 .hv-contact h2{color:#0F2958}
+html[data-mghal-theme="light"] .home-v2 .hv-discipline-card,
+html[data-mghal-theme="light"] .home-v2 .hv-project-card,
+html[data-mghal-theme="light"] .home-v2 .hv-credentials{background:#F8FAFC;border-color:#CBD5E1}
+html[data-mghal-theme="light"] .home-v2 .hv-portrait-visual{background:#0F2958}
+html[data-mghal-theme="light"] .home-v2 .hv-biography{background:linear-gradient(135deg,#F8FAFC,#FFFFFF 70%)}
+html[data-mghal-theme="light"] .home-v2 .hv-portrait-stamp{background:rgba(15,41,88,.88);color:#FFFFFF}
+html[data-mghal-theme="light"] .home-v2 .hv-portrait-stamp span{color:#FFFFFF}
+html[data-mghal-theme="light"] .home-v2 .hv-button-ghost{background:#FFFFFF;color:#0F2958;border-color:#64748B}
+html[data-mghal-theme="light"] .home-v2 .hv-button-primary{background:#0F2958;color:#FFFFFF;border-color:#0F2958}
+html[data-mghal-theme="light"] .credentials-page{color:#172033}
+html[data-mghal-theme="light"] .credentials-page .credentials-hero{background:linear-gradient(135deg,#FFFFFF,#F8FAFC);border-color:#CBD5E1;box-shadow:0 10px 28px rgba(15,41,88,.07)}
+html[data-mghal-theme="light"] .credentials-page .credentials-hero-copy h1,
+html[data-mghal-theme="light"] .credentials-page .credentials-section-heading h2{color:#0F2958}
+html[data-mghal-theme="light"] .credentials-page .credentials-hero-copy p{color:#475569}
+html[data-mghal-theme="light"] .credentials-page .credentials-hero-copy .eyebrow,
+html[data-mghal-theme="light"] .credentials-page .credentials-section-heading .eyebrow{color:#854400}
+html[data-mghal-theme="light"] .credentials-page .credentials-count{border-color:#CBD5E1;background:#EFF6FF;color:#0F2958}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet{border-color:#CBD5E1;background:#FFFFFF;box-shadow:0 8px 24px rgba(15,41,88,.07)}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet:before{background:linear-gradient(115deg,transparent 20%,rgba(229,133,10,.035) 50%,transparent 80%)}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet:after{border-color:#E2E8F0}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet-head{background:#F8FAFC;border-bottom-color:#CBD5E1}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet .credential-index,
+html[data-mghal-theme="light"] .credentials-page .wallet-panel-heading>span,
+html[data-mghal-theme="light"] .credentials-page .wallet-document-heading{color:#854400}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet .credential-title-block h3,
+html[data-mghal-theme="light"] .credentials-page .wallet-panel-heading h4{color:#0F2958;text-shadow:none}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet .credential-title-block p,
+html[data-mghal-theme="light"] .credentials-page .wallet-issuer-logo small,
+html[data-mghal-theme="light"] .credentials-page .wallet-facts span{color:#475569}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet .credential-status{background:#FFF7ED;border-color:#E5850A;color:#854400}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet-skills,
+html[data-mghal-theme="light"] .credentials-page .credential-wallet-verification,
+html[data-mghal-theme="light"] .credentials-page .credential-wallet-document{background:#F8FAFC;border-color:#CBD5E1;box-shadow:none}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet .credential-skill-list span{background:#EFF6FF;border-color:#BFDBFE;color:#0F2958}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet .credential-skill-list i{background:#FFEDD5;color:#854400}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet .certificate-document-preview{background:#F1F5F9}
+html[data-mghal-theme="light"] .credentials-page .credential-wallet .certificate-actions a{background:#0F2958;border-color:#0F2958;color:#FFFFFF}
+html[data-mghal-theme="light"] .credentials-page .wallet-issuer-logo,
+html[data-mghal-theme="light"] .credentials-page .wallet-badge-logo{background:#FFFFFF;border-color:#CBD5E1}
+html[data-mghal-theme="light"] .credentials-page .wallet-badge-logo .credential-panel-label{color:#854400}
+html[data-mghal-theme="light"] .credentials-page .wallet-facts>div{background:#FFFFFF;border-color:#CBD5E1}
+html[data-mghal-theme="light"] .credentials-page .wallet-facts strong{color:#172033}
+html[data-mghal-theme="light"] .credentials-page .wallet-facts code{color:#854400}
+html[data-mghal-theme="light"] .credentials-page .wallet-verify-button{background:#0F2958;border-color:#0F2958;color:#FFFFFF;box-shadow:none}
+html[data-mghal-theme="light"] .credentials-page .disclaimer{color:#475569}
