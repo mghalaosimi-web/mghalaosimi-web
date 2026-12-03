@@ -7,11 +7,11 @@ import { Award, BookOpen, FolderKanban, House, Images } from 'lucide-react';
 type Item = { href: string; labelAr: string; labelEn: string; icon: typeof House };
 
 const items: Item[] = [
-  { href: '/', labelAr: 'الرئيسية', labelEn: 'الرئيسية', icon: House },
-  { href: '/diaries', labelAr: 'اليوميات', labelEn: 'اليوميات', icon: BookOpen },
-  { href: '/certificates', labelAr: 'الشهادات', labelEn: 'الشهادات', icon: Award },
-  { href: '/projects', labelAr: 'المشاريع', labelEn: 'المشاريع', icon: FolderKanban },
-  { href: '/photos', labelAr: 'الصور', labelEn: 'الصور', icon: Images },
+  { href: '/', labelAr: 'الرئيسية', labelEn: 'Home', icon: House },
+  { href: '/diaries', labelAr: 'اليوميات', labelEn: 'Diaries', icon: BookOpen },
+  { href: '/certificates', labelAr: 'الشهادات', labelEn: 'Credentials', icon: Award },
+  { href: '/projects', labelAr: 'المشاريع', labelEn: 'Projects', icon: FolderKanban },
+  { href: '/photos', labelAr: 'الصور', labelEn: 'Photos', icon: Images },
 ];
 
 export default function MobileBottomNav({ isEn = false }: { isEn?: boolean }) {
