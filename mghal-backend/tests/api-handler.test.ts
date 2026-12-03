@@ -71,30 +71,53 @@ function engagementDb() {
 
 
 function siteReactionDb() {
+  let likeExists = true;
+  let clapExists = false;
   return {
     prepare(sql: string) {
       return {
-        bind() {
+        bind(...params: unknown[]) {
           return {
-            async run() { return { success: true, meta: { changes: 1 } }; },
+            async run() {
+              if (sql.includes("INSERT INTO analytics_events")) {
+                if (params[1] === "reaction") likeExists = true;
+                if (params[1] === "reaction_clap") clapExists = true;
+              }
+              return { success: true, meta: { changes: 1 } };
+            },
             async first() {
               if (sql.includes("SELECT id,status,display_name,consent_at FROM followers")) {
                 return { id: "follower-1", status: "unsubscribed", display_name: null, consent_at: null };
               }
               if (sql.includes("UPDATE followers SET status='active',display_name=NULL")) return { id: "follower-1", status: "active" };
-              if (sql.includes("COUNT(DISTINCT session_hash)")) return { count: 9 };
-              if (sql.includes("SELECT id FROM analytics_events")) return { id: "site-like-1" };
-              if (sql.includes("DELETE FROM analytics_events")) return { id: "site-like-1" };
+              if (sql.includes("SELECT id FROM analytics_events WHERE event_type='reaction_clap'")) return clapExists ? { id: "site-clap-1" } : null;
+              if (sql.includes("SELECT id FROM analytics_events WHERE event_type='reaction'")) return likeExists ? { id: "site-like-1" } : null;
+              if (sql.includes("SELECT id FROM analytics_events WHERE event_type=?")) {
+                return (params[0] === "reaction" ? likeExists : clapExists) ? { id: "site-reaction-1" } : null;
+              }
+              if (sql.includes("DELETE FROM analytics_events WHERE event_type=?")) {
+                const exists = params[0] === "reaction" ? likeExists : clapExists;
+                if (params[0] === "reaction") likeExists = false;
+                else clapExists = false;
+                return exists ? { id: "site-reaction-1" } : null;
+              }
               return null;
             },
-            async all() { return { results: [] }; },
+            async all() {
+              if (sql.includes("event_type IN ('reaction','reaction_clap')")) {
+                return { results: [
+                  ...(likeExists ? [{ event_type: "reaction", count: 9 }] : []),
+                  ...(clapExists ? [{ event_type: "reaction_clap", count: 1 }] : []),
+                ] };
+              }
+              return { results: [] };
+            },
           };
         },
       };
     },
   };
 }
-
 function googleIdentityDb() {
   const base = engagementDb();
   return {
@@ -727,28 +750,48 @@ describe("Vercel API handler security contract", () => {
     expect(await response.json()).toMatchObject({ success: true, following: false });
   });
 
-  it("records and returns a durable homepage like for the visitor identity", async () => {
+  it("records and returns durable homepage like and clap reactions for the visitor identity", async () => {
     const token = "a".repeat(64);
     const db = siteReactionDb();
     const get = await apiHandler.fetch(new Request("https://api.example.test/api/public/site-reactions?targetId=mghal-home", {
       headers: { "X-Visitor-Token": token },
     }), { DB: db } as never);
     expect(get.status).toBe(200);
-    expect(await get.json()).toMatchObject({ targetType: "page", targetId: "mghal-home", counts: { like: 9 }, viewerReactions: { like: true } });
+    expect(await get.json()).toMatchObject({ targetType: "page", targetId: "mghal-home", counts: { like: 9, clap: 0 }, viewerReactions: { like: true, clap: false } });
 
-    const post = await apiHandler.fetch(new Request("https://api.example.test/api/public/site-reactions", {
+    const postLike = await apiHandler.fetch(new Request("https://api.example.test/api/public/site-reactions", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ visitorToken: token, targetId: "mghal-home", reaction: "like" }),
     }), { DB: db } as never);
-    expect(post.status).toBe(200);
-    expect(await post.json()).toMatchObject({ success: true, created: false });
+    expect(postLike.status).toBe(200);
+    expect(await postLike.json()).toMatchObject({ success: true, created: false });
 
-    const remove = await apiHandler.fetch(new Request("https://api.example.test/api/public/site-reactions", {
+    const removeLike = await apiHandler.fetch(new Request("https://api.example.test/api/public/site-reactions", {
       method: "DELETE", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ visitorToken: token, targetId: "mghal-home", reaction: "like" }),
     }), { DB: db } as never);
-    expect(remove.status).toBe(200);
-    expect(await remove.json()).toMatchObject({ success: true, removed: true });
+    expect(removeLike.status).toBe(200);
+    expect(await removeLike.json()).toMatchObject({ success: true, removed: true });
+
+    const postClap = await apiHandler.fetch(new Request("https://api.example.test/api/public/site-reactions", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorToken: token, targetId: "mghal-home", reaction: "clap" }),
+    }), { DB: db } as never);
+    expect(postClap.status).toBe(200);
+    expect(await postClap.json()).toMatchObject({ success: true, created: true });
+
+    const getClap = await apiHandler.fetch(new Request("https://api.example.test/api/public/site-reactions?targetId=mghal-home", {
+      headers: { "X-Visitor-Token": token },
+    }), { DB: db } as never);
+    expect(getClap.status).toBe(200);
+    expect(await getClap.json()).toMatchObject({ counts: { like: 0, clap: 1 }, viewerReactions: { like: false, clap: true } });
+
+    const removeClap = await apiHandler.fetch(new Request("https://api.example.test/api/public/site-reactions", {
+      method: "DELETE", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorToken: token, targetId: "mghal-home", reaction: "clap" }),
+    }), { DB: db } as never);
+    expect(removeClap.status).toBe(200);
+    expect(await removeClap.json()).toMatchObject({ success: true, removed: true });
   });
 
   it("returns viewer-specific like and clap state for a visitor", async () => {
