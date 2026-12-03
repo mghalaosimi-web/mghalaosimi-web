@@ -14,7 +14,7 @@ for _ in $(seq 1 45); do
 done
 if [ "$ready" -ne 1 ]; then cat /tmp/mghal-next-start.log; echo "Next.js server did not become ready." >&2; exit 1; fi
 PLAYWRIGHT="npx --yes playwright@1.57.0"
-$PLAYWRIGHT screenshot --browser chromium --viewport-size="375,900" --wait-for-timeout=1200 "$BASE_URL/diaries#mghal-diary-tabs" "$OUT_DIR/diaries-375.png"
-$PLAYWRIGHT screenshot --browser chromium --viewport-size="375,900" --wait-for-timeout=1200 "$BASE_URL/diaries?view=reels#mghal-diary-tabs" "$OUT_DIR/diaries-reels-375.png"
+$PLAYWRIGHT screenshot --browser chromium --viewport-size="375,900" --wait-for-timeout=1200 "$BASE_URL/diaries#mghal-diary-grid" "$OUT_DIR/diaries-375.png"
+$PLAYWRIGHT screenshot --browser chromium --viewport-size="375,900" --wait-for-timeout=1200 "$BASE_URL/diaries?view=reels#mghal-reels-feed" "$OUT_DIR/diaries-reels-375.png"
 $PLAYWRIGHT screenshot --browser chromium --viewport-size="375,900" --wait-for-timeout=1200 "$BASE_URL/" "$OUT_DIR/home-375.png"
 for image in "$OUT_DIR"/*.png; do test -s "$image"; done
