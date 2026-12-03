@@ -17,4 +17,4 @@ Next.js 15.5.29, React 19.1.2, TypeScript 5.8.3. Root scripts include lint, type
 Audit branch updates middleware, Vercel redirects, sitemap copies, normalizer, project-page generator, and regression tests to consolidate identity on homepage. It does not delete legacy HTML, alter APIs, modify database code, or change production environment. Final branch quality and live smoke workflows passed; Preview is READY. PR #80 remains open.
 
 ## Not verified
-No local checkout/build was run through GitHub API. New branch CI is required. Full visual browser and route interaction acceptance remains outstanding.
+No local checkout/build was run through GitHub API; however, the exact code head passed the full GitHub Actions quality workflow and live smoke checks. Full authenticated visual browser, viewport, and route interaction acceptance remains outstanding.

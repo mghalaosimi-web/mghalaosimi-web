@@ -20,7 +20,9 @@ GitHub repository and Vercel project connected. Latest Production deployment REA
 - Migration SQL split between backend directories.
 - GitHub inventory: 80 PRs (21 open, 59 closed; 46 merged, 13 closed-unmerged), 87 branches, zero issues. No rulesets were returned; direct main branch protection query was denied (403), so protection status is not fully verified.
 
-## Root cause: the CI sitemap normalizer automatically appended legacy static page URLs, including profile, and the project-page generator emitted navigation links to that route. The first CI run exposed this regression; the follow-up removes profile from the normalizer's legacy sitemap list and changes generated project navigation to the homepage.\n\nCorrective changes prepared
+## Root cause: the CI sitemap normalizer automatically appended legacy static page URLs, including profile, and the project-page generator emitted navigation links to that route. The first CI run exposed this regression; the follow-up removes profile from the normalizer's legacy sitemap list and changes generated project navigation to the homepage.
+
+Corrective changes prepared
 301 redirects for legacy profile paths; middleware guard; removal of two sitemap entries; homepage lastmod correction; regression tests; engineering and operational documentation.
 
 ## Validation
@@ -30,6 +32,6 @@ Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled 
 No PR merged. No Production deployment created/promoted. Fifteen legacy Render services remain provisioned and require owner-approved cleanup; none were changed. No Neon writes or migrations. No Cloudflare or Render resources created/deleted/modified. No secret values read.
 
 ## Conclusion
-The Production API health and readiness endpoints both returned HTTP 200 with database connected; an unauthenticated admin-projects request returned HTTP 401. Security headers were present. The application is deployed and sampled primary pages are indexed. The principal confirmed SEO inconsistency is the separately indexed legacy profile route. A targeted fix is prepared but must pass CI, receive review, and have explicit merge/deployment authorization before affecting Production.
+The Production API health and readiness endpoints both returned HTTP 200 with database connected; an unauthenticated admin-projects request returned HTTP 401. Security headers were present. The application is deployed and sampled primary pages are indexed. The principal confirmed SEO inconsistency is the separately indexed legacy profile route. The targeted fix passed CI and is ready for owner review. PR #80 remains open; explicit merge and Production deployment authorization are still required before it can affect Production.
 
 See [pending tasks](operations/pending-tasks.md).
