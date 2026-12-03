@@ -40,6 +40,8 @@ jobs:
       - run: npm run test:seo
       - run: npm run test:sitemap
       - run: npm run test:clean-urls
+      - run: npm run test:diaries
+      - run: npm run test:certificate-pages
       - run: npm run test:project-pages
       - run: npm run test:navigation
       - run: npm run test:search
@@ -52,11 +54,20 @@ jobs:
         run: npx --yes playwright@1.57.0 install --with-deps chromium
       - name: Capture certificate archive and detail at 375px and 1440px
         run: bash scripts/capture-mobile-acceptance.sh
+      - name: Capture diaries, reels and homepage at 375px
+        run: bash scripts/capture-diaries-acceptance.sh
       - name: Upload certificate acceptance screenshots
         uses: actions/upload-artifact@v6
         with:
           name: mghal-certificate-acceptance-375-1440
           path: artifacts/certificate-acceptance/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload diaries and homepage acceptance screenshots
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-diaries-acceptance-375
+          path: artifacts/diaries-acceptance/*.png
           if-no-files-found: error
           retention-days: 7
 
