@@ -4,6 +4,7 @@ import './globals.css';
 import './mghal-portfolio.css';
 import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
+import MobileBottomNav from './components/MobileBottomNav';
 import {siteJsonLd} from '../lib/structured-data';
 
 const profilePortrait='/assets/images/mghal-profile-primary.jpg';
@@ -57,7 +58,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
         <a className="skip-link" href="#main">{isEn?'Skip to content':'تجاوز إلى المحتوى'}</a>
         <SiteExperience/>
         <SiteHeader isEn={isEn}/>
-        {children}
+        <div className="pb-20 md:pb-0">{children}</div>
         <div id="mghal-engagement-slot" suppressHydrationWarning />
         <footer className="mghal-footer">
           <a className="mghal-logo" href="/">M.GH.AL<span>.</span></a>
@@ -80,6 +81,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
             <a href="mailto:m.gh.alaosimi@gmail.com">Email</a>
           </div>
         </footer>
+        <MobileBottomNav isEn={isEn}/>
       </body>
     </html>
   );
