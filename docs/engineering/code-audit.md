@@ -37,7 +37,9 @@ PR #80 was merged. Its application-code head `e6e062d1c5b4967160b0d4ca2e39cb3223
 
 ## Render legacy infrastructure
 
-The Render workspace currently contains 15 services linked to the M.GH.AL repository, including the old `main` static service and numerous preview/release services. All 15 are currently unsuspended and configured for automatic deploy. This is not evidence that they receive production traffic or that they are safe to delete. No Render resource was changed. Verify DNS, inbound traffic, API dependencies, and rollback requirements before any retirement, and obtain explicit owner approval before suspension or deletion.
+The Render workspace contains 15 services linked to the M.GH.AL repository. All 15 are unsuspended and have auto-deploy enabled. Latest-deployment history shows 9 services in `live` state and 6 in `build_failed` state. The `mghal-official` static service tracks `main` and its latest deployment from commit `60da3d3...` is `live`; it exposes `https://mghal-official.onrender.com`. This is a still-live secondary deployment surface, although actual traffic, DNS, canonical behavior, and dependency status have not been established. No Render resource was changed.
+
+Before retirement, inspect DNS, inbound traffic, client/API references, and rollback requirements. Obtain explicit owner approval before disabling auto-deploy, suspending, archiving, or deleting any service.
 
 ## Media and content inventory
 
