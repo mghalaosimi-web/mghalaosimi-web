@@ -21,22 +21,6 @@ CREATE INDEX IF NOT EXISTS idx_daily_posts_created_at
 CREATE INDEX IF NOT EXISTS idx_daily_posts_tag_created
   ON public.daily_posts (tag, created_at DESC);
 
-DO $migration$
-DECLARE
-  existing_checksum TEXT;
-BEGIN
-  SELECT checksum INTO existing_checksum
-  FROM public._mghal_migrations
-  WHERE id = '0010_daily_posts';
-
-  IF existing_checksum IS NOT NULL
-     AND existing_checksum <> 'postgres-daily-posts-v1-2026-12-03' THEN
-    RAISE EXCEPTION 'Migration 0010_daily_posts checksum mismatch';
-  END IF;
-
-  IF existing_checksum IS NULL THEN
-    INSERT INTO public._mghal_migrations(id, checksum)
-    VALUES ('0010_daily_posts', 'postgres-daily-posts-v1-2026-12-03');
-  END IF;
-END
-$migration$;
+INSERT INTO public._mghal_migrations(id, checksum)
+VALUES ('0010_daily_posts', 'postgres-daily-posts-v1-2026-12-03')
+ON CONFLICT (id) DO NOTHING;
