@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const data=readFileSync(new URL('../app/certificates/credentials-data.ts',import.meta.url),'utf8');
+const archive=readFileSync(new URL('../app/certificates/page.tsx',import.meta.url),'utf8');
+const client=readFileSync(new URL('../app/certificates/CredentialArchive.tsx',import.meta.url),'utf8');
+const detail=readFileSync(new URL('../app/certificates/[slug]/page.tsx',import.meta.url),'utf8');
+const slugs=[...data.matchAll(/'([a-z0-9-]+)':'([a-z0-9-]+)'/g)].map(x=>x[2]);
+assert.equal(slugs.length,26,'26 credentials should have stable slugs');
+assert.equal(new Set(slugs).size,26,'credential slugs must be unique');
+assert.match(archive,/localizedAlternates\('\/certificates'/);
+assert.match(client,/href=\{'\/certificates\/'\+item\.slug\}/);
+assert.match(client,/Thumbnail of credential/);
+assert.match(client,/عرض الشهادات كقصص/);
+assert.match(client,/setPaused/);
+assert.match(detail,/generateMetadata/);
+assert.match(detail,/generateStaticParams/);
+assert.match(detail,/EducationalOccupationalCredential/);
+assert.match(detail,/alternates:\{canonical/);
+for(const file of ['../public/sitemap.xml','../sitemap.xml']){const xml=readFileSync(new URL(file,import.meta.url),'utf8');for(const slug of slugs)assert.ok(xml.includes('https://mghalaosimi-web.vercel.app/certificates/'+slug),'missing '+slug);}
+console.log('Credential archive/detail/story tests passed for 26 records.');
