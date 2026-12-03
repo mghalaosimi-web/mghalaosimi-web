@@ -8,7 +8,7 @@ Next.js 15.5.29, React 19.1.2, TypeScript 5.8.3. Root scripts include lint, type
 ## Findings
 1. Legacy profile slug is explicitly preserved by middleware and Next rewrites.
 2. Public profile HTML declares self canonicals and ProfilePage structured data.
-3. Sitemap and tests expect legacy profile URLs to be indexable.
+3. The sitemap normalizer re-added profile routes during CI, and the project-page generator emitted links to /profile.
 4. Migration SQL is split between mghal-backend/migrations/ and mghal-backend/postgres/; ledger has nine applied IDs.
 5. GitHub reports 86 branches and none protected; review rulesets/branch protection.
 6. Large PR/branch backlog requires ancestry-aware classification.

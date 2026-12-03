@@ -18,7 +18,7 @@ GitHub repository and Vercel project connected. Latest Production deployment REA
 - Migration SQL split between backend directories.
 - GitHub inventory: 20 open PRs, 13 closed-unmerged PRs.
 
-## Corrective changes prepared
+## Root cause: the CI sitemap normalizer automatically appended legacy static page URLs, including profile, and the project-page generator emitted navigation links to that route. The first CI run exposed this regression; the follow-up removes profile from the normalizer's legacy sitemap list and changes generated project navigation to the homepage.\n\nCorrective changes prepared
 301 redirects for legacy profile paths; middleware guard; removal of two sitemap entries; homepage lastmod correction; regression tests; engineering and operational documentation.
 
 ## Validation

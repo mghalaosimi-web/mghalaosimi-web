@@ -8,7 +8,7 @@ Latest main workflow: M.GH.AL Next.js quality checks, run 46079746633, commit b0
 Root build runs profile audit, accessibility, project-navigation accessibility, credential/design audits, contact inbox, PWA, navigation/search, security headers, structured data, SEO alternates, sitemap, clean URLs, image optimization, project pages, engagement hydration, API runtime tests, and Next build.
 
 ## Proposed branch
-Modified: middleware, vercel.json, both sitemap copies, public English homepage, and three SEO/route tests. Branch CI pending at authoring time; green main run is not validation of this change.
+Modified: middleware, vercel.json, both sitemap copies, public English homepage, sitemap normalizer, project-page generator, and four route/SEO tests. First PR CI run 47152510115 failed at test:sitemap because normalize-legacy-html-links.mjs re-added /profile and /en/profile. The independent live HTTP/SEO/security smoke test 47152510142 passed. Follow-up fix removes profile from the normalizer and project-page generator; rerun pending.
 
 ## Required gates
 1. GitHub Actions on exact PR head.

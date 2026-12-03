@@ -52,6 +52,8 @@ test('Next.js permanently redirects HTML file URLs and rewrites clean legacy pag
  }
  const middleware=readFileSync(join(root,'middleware.ts'),'utf8');
  assert.ok(middleware.includes("'/en/profile.html'"),'middleware must guard the English legacy profile URL');
+ const normalizer=readFileSync(join(root,'scripts/normalize-legacy-html-links.mjs'),'utf8');
+ assert.doesNotMatch(normalizer,/const legacyPages=\[[^\]]*'profile'/s,'normalizer must not re-add the retired profile route to the sitemap');
  for(const slug of ['achievements','education','knowledge','resume','showcase']){
   assert.ok(config.includes("'"+slug+"'"),'missing clean legacy route slug: '+slug);
  }
