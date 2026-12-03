@@ -27,6 +27,8 @@ assert.match(archive, /Bookmark/);
 assert.match(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 assert.match(css, /@media\(max-width:600px\)\{[\s\S]*?\.certificate-compact-grid\{grid-template-columns:1fr/);
 assert.match(css, /width:56px;height:56px/);
+assert.match(css, /certificate-compact-card\\{min-height:68px/);
+assert.match(css, /certificate-archive-hero p\\{display:none/);
 assert.match(page, /generateStaticParams/);
 assert.match(page, /generateMetadata/);
 assert.match(page, /robots: \{ index: true, follow: true \}/);
