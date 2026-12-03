@@ -42,7 +42,7 @@ Current inventory: 91 branches, 21 open PRs, 62 closed PRs, 49 merged, 13 closed
 - PR #78: superseded by #80; do not merge separately.
 - PR #83: open mobile navigation/theme/back proposal. Four files, 456 additions/1 deletion; Next.js quality run `47173026994` succeeded. Preview deployment `dpl_AF1rMGunTciQptMGTDKtWCskbsma` is QUEUED; not Production.
 - PR #83 conflicts with the current `docs/MGHAL_UPGRADE_PLAN_V2.md` approval gate: PR description says shared-layout work is approved, but the plan document says implementation awaits owner approval. No independent owner approval was found.
-- PR #83 code review: fallback back action uses `router.push(parentPath)`, then the pathname effect marks it as internal history; a subsequent back can return to the original nested page. Add explicit fallback-history handling and a regression test. The Photos destination is labelled “Stories/اليوميات” while targeting `/photos`; use an accurate Photos label until a diary route exists. More menu also needs Escape/outside-click/focus handling.
+- PR #83 code review: fallback back action uses `router.push(parentPath)`, then the pathname effect marks it as internal history; a subsequent back can return to the original nested page. Add explicit fallback-history handling and a regression test. More menu also needs Escape/outside-click/focus handling.
 - PR #72 is an older mobile navigation proposal; do not merge alongside #83.
 - PR #70 remains Figma/public-page audit work; PR #47 remains future-scope Knowledge Hub work.
 - PRs #41, #31, #26, #22, #21, #16, #15, #14, #13, #12, #11, #10, #9, #8, #5, and #4 are stale/chained/superseded/future-scope. Review individually before closure or archive; do not batch merge.
