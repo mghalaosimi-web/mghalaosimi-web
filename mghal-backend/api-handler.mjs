@@ -271,22 +271,27 @@ export default {
   if(path==="/api/public/site-reactions"&&method==="GET"){
    const targetId=url.searchParams.get("targetId")||"mghal-home";if(targetId!=="mghal-home")return fail(404,"TARGET_NOT_FOUND","Unknown site reaction target");
    const visitorToken=request.headers.get("X-Visitor-Token")||url.searchParams.get("visitorToken");if(visitorToken&&!validVisitorToken(visitorToken))return fail(400,"VALIDATION_ERROR","Invalid visitor token");
-   let viewerLiked=false;if(visitorToken){const f=await followerForVisitor(visitorToken);if(f&&f.status!=="blocked"){const identityHash=await hash(f.id);viewerLiked=!!(await q("SELECT id FROM analytics_events WHERE event_type='reaction' AND target_type='page' AND target_id=? AND session_hash=? LIMIT 1",targetId,identityHash).first());}}
-   const count=await q("SELECT COUNT(DISTINCT session_hash) count FROM analytics_events WHERE event_type='reaction' AND target_type='page' AND target_id=? AND session_hash IS NOT NULL",targetId).first();
-   return out({targetType:"page",targetId,counts:{like:Number(count?.count||0)},viewerReactions:{like:viewerLiked},reacted:viewerLiked});
+   let viewerReactions={like:false,clap:false};
+   if(visitorToken){const f=await followerForVisitor(visitorToken);if(f&&f.status!=="blocked"){const identityHash=await hash(f.id);const [like,clap]=await Promise.all([
+    q("SELECT id FROM analytics_events WHERE event_type='reaction' AND target_type='page' AND target_id=? AND session_hash=? LIMIT 1",targetId,identityHash).first(),
+    q("SELECT id FROM analytics_events WHERE event_type='reaction_clap' AND target_type='page' AND target_id=? AND session_hash=? LIMIT 1",targetId,identityHash).first()
+   ]);viewerReactions={like:!!like,clap:!!clap};}}
+   const rows=await q("SELECT event_type,COUNT(DISTINCT session_hash) count FROM analytics_events WHERE event_type IN ('reaction','reaction_clap') AND target_type='page' AND target_id=? AND session_hash IS NOT NULL GROUP BY event_type",targetId).all();
+   const counts={like:0,clap:0};for(const row of rows.results||[]){if(row.event_type==="reaction")counts.like=Number(row.count)||0;if(row.event_type==="reaction_clap")counts.clap=Number(row.count)||0;}
+   return out({targetType:"page",targetId,counts,viewerReactions,reacted:viewerReactions.like});
   }
   if(path==="/api/public/site-reactions"&&method==="POST"){
-   const b=await json();if(!b||b.targetId!=="mghal-home"||b.reaction!=="like"||!validVisitorToken(b.visitorToken)||Object.keys(b).some(key=>!["visitorToken","targetId","reaction"].includes(key)))return fail(400,"VALIDATION_ERROR","Invalid site reaction");
+   const b=await json();if(!b||b.targetId!=="mghal-home"||!["like","clap"].includes(b.reaction)||!validVisitorToken(b.visitorToken)||Object.keys(b).some(key=>!["visitorToken","targetId","reaction"].includes(key)))return fail(400,"VALIDATION_ERROR","Invalid site reaction");
    const f=await followerForVisitor(b.visitorToken);if(!f||!["active","unverified","unsubscribed"].includes(f.status))return fail(401,"VISITOR_SESSION_REQUIRED","Register visitor session first");
-   const identityHash=await hash(f.id),existing=await q("SELECT id FROM analytics_events WHERE event_type='reaction' AND target_type='page' AND target_id=? AND session_hash=? LIMIT 1",b.targetId,identityHash).first();
+   const eventType=b.reaction==="like"?"reaction":"reaction_clap",identityHash=await hash(f.id),existing=await q("SELECT id FROM analytics_events WHERE event_type=? AND target_type='page' AND target_id=? AND session_hash=? LIMIT 1",eventType,b.targetId,identityHash).first();
    if(existing)return out({success:true,created:false});
-   await q("INSERT INTO analytics_events(id,event_type,path,target_type,target_id,session_hash) VALUES(?,'reaction','/','page',?,?)",crypto.randomUUID(),b.targetId,identityHash).run();
+   await q("INSERT INTO analytics_events(id,event_type,path,target_type,target_id,session_hash) VALUES(?,?, '/','page',?,?)",crypto.randomUUID(),eventType,b.targetId,identityHash).run();
    return out({success:true,created:true});
   }
   if(path==="/api/public/site-reactions"&&method==="DELETE"){
-   const b=await json();if(!b||b.targetId!=="mghal-home"||!validVisitorToken(b.visitorToken)||Object.keys(b).some(key=>!["visitorToken","targetId","reaction"].includes(key))||(b.reaction!==undefined&&b.reaction!=="like"))return fail(400,"VALIDATION_ERROR","Invalid site reaction removal");
+   const b=await json();if(!b||b.targetId!=="mghal-home"||!validVisitorToken(b.visitorToken)||Object.keys(b).some(key=>!["visitorToken","targetId","reaction"].includes(key))||(b.reaction!==undefined&&!["like","clap"].includes(b.reaction)))return fail(400,"VALIDATION_ERROR","Invalid site reaction removal");
    const f=await followerForVisitor(b.visitorToken);if(!f)return fail(401,"VISITOR_SESSION_REQUIRED","Register visitor session first");
-   const identityHash=await hash(f.id),removed=await q("DELETE FROM analytics_events WHERE event_type='reaction' AND target_type='page' AND target_id=? AND session_hash=? RETURNING id",b.targetId,identityHash).first();
+   const eventType=(b.reaction||"like")==="like"?"reaction":"reaction_clap",identityHash=await hash(f.id),removed=await q("DELETE FROM analytics_events WHERE event_type=? AND target_type='page' AND target_id=? AND session_hash=? RETURNING id",eventType,b.targetId,identityHash).first();
    return out({success:true,removed:!!removed});
   }
   if(path==="/api/public/reactions"&&method==="GET"){
