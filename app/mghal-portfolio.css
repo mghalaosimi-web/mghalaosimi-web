@@ -663,7 +663,10 @@ body,.mghal-header,.mghal-footer,.mghal-mobile-nav,.mghal-mobile-more,.mghal-mob
     border-radius:9px;
     background:transparent;
     color:var(--mghal-color-muted);
-    font:700 10px/1.3 inherit;
+    font-family:inherit;
+    font-size:10px;
+    font-weight:700;
+    line-height:1.3;
     text-align:center;
     text-decoration:none;
     cursor:pointer;
@@ -753,4 +756,35 @@ body,.mghal-header,.mghal-footer,.mghal-mobile-nav,.mghal-mobile-more,.mghal-mob
 }
 @media(min-width:768px){
   .mghal-mobile-controls{display:none!important}
+}
+
+
+/* Desktop theme control stays separate from the existing desktop header. */
+.mghal-desktop-theme{
+  position:fixed;
+  inset-inline-end:22px;
+  bottom:22px;
+  z-index:300;
+  display:inline-flex;
+  min-width:46px;
+  min-height:46px;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:10px 14px;
+  border:1px solid var(--mghal-color-border-strong);
+  border-radius:999px;
+  background:var(--mghal-color-surface);
+  color:var(--mghal-color-focus);
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  font-size:12px;
+  font-weight:750;
+  cursor:pointer;
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+@media(max-width:767px){
+  .mghal-desktop-theme{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .mghal-desktop-theme{transition:none!important}
 }
