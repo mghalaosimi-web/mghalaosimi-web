@@ -2,7 +2,11 @@
 
 - Updated: 2026-12-03
 - Production application-code release: `cfd1175e272cefefbc5398f4a60833eb3496be60` (Vercel READY).
-- Latest main HEAD: `60da3d39fd6dd8e771a96eb3c6f448ea7c8977fe` (documentation-only change).
+- Latest main HEAD: `3db774cff2c6ae01d6eb4ac09be91a9855e556a4` (documentation-only change).
+
+## Upgrade proposal gate
+
+- [ ] Review and explicitly approve or reject `docs/MGHAL_UPGRADE_PLAN_V2.md` before implementing diaries or credential-detail routes. Current canonical remains `/credentials`; `/certificates` is a legacy redirect.
 
 ## P1 — Google recrawl and profile consolidation
 
