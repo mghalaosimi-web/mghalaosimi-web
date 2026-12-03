@@ -15,7 +15,7 @@ export default function StoryRail({en=false}:Props){
  return <section className="mghal-story-rail-shell" aria-label={en?"Featured stories":"القصص المميزة"}>
   <div className="mghal-diary-stories">
    {stories.map((story,i)=><button type="button" className="mghal-diary-story" key={story.id} onClick={()=>{setIndex(i);setOpen(true)}}>
-    <span className="mghal-diary-story-ring"><Image src={story.src} alt="" width={68} height={68} unoptimized/></span><span>{en?story.titleEn:story.titleAr}</span>
+    <span className="mghal-diary-story-ring w-16 h-16 aspect-square shrink-0 rounded-full overflow-hidden"><Image className="w-full h-full object-cover" src={story.src} alt="" width={64} height={64} unoptimized/></span><span className="mt-1.5">{en?story.titleEn:story.titleAr}</span>
    </button>)}
   </div>
   {open&&<StoryViewer items={stories} startIndex={index} onClose={()=>setOpen(false)} en={en}/>}
