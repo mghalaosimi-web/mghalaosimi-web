@@ -13,6 +13,7 @@ const links = [
   { href: '/labs', ar: 'المعامل', en: 'Labs' },
   { href: '/research', ar: 'الأبحاث', en: 'Research' },
   { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
+  { href: '/photos', ar: 'الصور', en: 'Photos' },
   { href: '/contact', ar: 'التواصل', en: 'Contact' },
 ];
 
