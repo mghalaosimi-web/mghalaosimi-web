@@ -9,7 +9,10 @@ function readSet(key:string):Set<string>{try{const x=JSON.parse(localStorage.get
 function writeSet(key:string,x:Set<string>){try{localStorage.setItem(key,JSON.stringify([...x]))}catch{/* Storage can be unavailable. */}}
 export default function StoryViewer({items,startIndex=0,onClose,en=false}:Props){
  const [index,setIndex]=useState(Math.max(0,Math.min(startIndex,items.length-1))),[paused,setPaused]=useState(false),[progress,setProgress]=useState(0),[liked,setLiked]=useState<Set<string>>(new Set()),[saved,setSaved]=useState<Set<string>>(new Set());
- const item=items[index];useEffect(()=>{setLiked(readSet(LIKE_KEY));setSaved(readSet(SAVE_KEY))},[]);useEffect(()=>setProgress(0),[index]);
+ const item=items[index];
+ useEffect(()=>{setLiked(readSet(LIKE_KEY));setSaved(readSet(SAVE_KEY))},[]);
+ useEffect(()=>setProgress(0),[index]);
+ useEffect(()=>{const previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previousOverflow}},[]);
  const next=useCallback(()=>setIndex(i=>(i+1)%items.length),[items.length]),prev=useCallback(()=>setIndex(i=>(i-1+items.length)%items.length),[items.length]);
  useEffect(()=>{if(paused||!items.length)return;const timer=window.setInterval(()=>setProgress(p=>{if(p>=96){next();return 0}return p+4}),160);return()=>window.clearInterval(timer)},[paused,next,items.length]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();if(e.key==='ArrowRight')en?next():prev();if(e.key==='ArrowLeft')en?prev():next();if(e.key===' '){e.preventDefault();setPaused(p=>!p)}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[en,next,onClose,prev]);
