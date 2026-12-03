@@ -98,14 +98,21 @@ Do not run migrations or consolidate these directories until the operational run
 
 ## 6. Render legacy services
 
-The current Render workspace has 15 services linked to this repository. All 15 are unsuspended and configured for automatic deployment. Their existence does not prove live production traffic or a required dependency. No Render service was modified.
+The Render workspace has 15 services linked to this repository. All 15 are currently unsuspended and configured for automatic deployment. Read-only deployment history for the latest deployment of each service showed:
+
+- 9 latest deployments in `live` state.
+- 6 latest deployments in `build_failed` state: `mghal-final-web`, `mghal-final-site`, `mghal-final-preview`, `mghal-node-api-preview`, `mghal-developer-live-preview`, and `m.gh.al`.
+- Importantly, `mghal-official` is a static site tracking `main`, has auto-deploy enabled, and its latest deployment from main commit `60da3d3...` is `live`. Its public Render URL is `https://mghal-official.onrender.com`.
+- Several older preview/release deployments are also still in `live` state.
+
+This is a real legacy deployment surface, not merely a list of dormant service records. Deployment state does not establish actual visitor traffic, custom DNS use, or a runtime dependency. The public Render URL could be a duplicate site surface, but reachability and canonical/traffic behavior were not confirmed in this audit. No Render service was modified.
 
 Before any retirement:
 1. Inspect DNS records and domain mappings.
 2. Check inbound traffic and access logs for every Render URL.
 3. Search current Vercel code/configuration and connected clients for Render API references.
 4. Confirm rollback and operational dependencies with the owner.
-5. Obtain explicit approval before suspension, archival, or deletion.
+5. Obtain explicit approval before disabling auto-deploy, suspending, archiving, or deleting services.
 
 Separate Debwan services and databases are not M.GH.AL portfolio infrastructure.
 
