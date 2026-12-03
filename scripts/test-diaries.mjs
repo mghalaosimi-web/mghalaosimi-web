@@ -5,6 +5,7 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf
 const migration = read("mghal-backend/postgres/0010_daily_posts.sql");
 const mediaMigration = read("mghal-backend/postgres/0011_daily_posts_media_reels.sql");
 const storyViewer = read("app/components/StoryViewer.tsx");
+const storyRail = read("app/diaries/StoryRail.tsx");
 const api = read("mghal-backend/api-handler.mjs");
 const runtime = read("lib/mghal-api-runtime.mjs");
 const page = read("app/diaries/page.tsx");
@@ -47,6 +48,10 @@ assert.ok(client.includes("StoryViewer"));
 for (const label of ["الكل", "يوميات", "تطوير", "مشاريع", "الشهادات", "الصور", "وَيْنَه؟"]) assert.ok(client.includes(label), "missing UI label: " + label);
 for (const action of ["likePost", "toggleSave", "sharePost"]) assert.ok(client.includes(action), "missing post action: " + action);
 
+assert.ok(storyRail.includes("story-credentials") && storyRail.includes("story-waynah"));
+assert.ok(home.indexOf("<StoryRail/>") < home.indexOf('<section className="hv-hero"'));
+assert.ok(homeEn.includes("<StoryRail en/>"));
+assert.ok(page.includes("<StoryRail en={en}/>"));
 assert.ok(home.includes("DiariesExperience posts={posts} compact"));
 assert.ok(homeEn.includes("DiariesExperience posts={posts} compact en"));
 assert.ok(home.includes("getDailyPosts(3)"));
