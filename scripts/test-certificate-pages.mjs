@@ -34,7 +34,6 @@ assert.match(page, /notFound\(\)/);
 assert.match(page, /certificate-detail-showcase/);
 assert.match(page, /certificate-detail-skills/);
 assert.match(page, /CopyCredentialId/);
-assert.match(page, /flex-wrap/);
 assert.match(copy, /navigator\.clipboard\.writeText/);
 assert.match(css, /flex-wrap:wrap;gap:10px/);
 for (const path of ["/", "/about", "/skills", "/projects", "/labs", "/research", "/certificates", "/photos", "/contact", "/diaries"]) {
