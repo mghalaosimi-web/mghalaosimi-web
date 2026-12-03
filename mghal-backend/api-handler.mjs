@@ -144,16 +144,17 @@ export default {
    if(requestedTag&&!allowedTags.includes(requestedTag))return fail(400,"VALIDATION_ERROR","Invalid diary tag");
    const rawLimit=Number(url.searchParams.get("limit")||20),limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(50,Math.trunc(rawLimit))):20;
    const params=requestedTag?[requestedTag,limit]:[limit];
+   const columns='id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl"';
    const sql=requestedTag
-    ?'SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt" FROM daily_posts WHERE tag=$1 ORDER BY created_at DESC LIMIT $2'
-    :'SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt" FROM daily_posts ORDER BY created_at DESC LIMIT $1';
+    ?`SELECT ${columns} FROM daily_posts WHERE tag=$1 ORDER BY created_at DESC LIMIT $2`
+    :`SELECT ${columns} FROM daily_posts ORDER BY created_at DESC LIMIT $1`;
    const result=await env.DB.query(sql,params);
    return out({data:result.rows,total:result.rows.length});
   }
   if(path==="/api/diaries"&&method==="POST"){
    if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");
    if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");
-   const b=await json(),allowedKeys=["slug","title","body","tag","location","imageUrl","isStory"];
+   const b=await json(),allowedKeys=["slug","title","body","tag","location","imageUrl","isStory","mediaType","isReel","projectUrl"];
    if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(b).some(key=>!allowedKeys.includes(key)))return fail(400,"VALIDATION_ERROR","Invalid diary payload");
    const slug=typeof b.slug==="string"?b.slug.trim().toLowerCase():"";
    const title=typeof b.title==="string"?b.title.trim():"";
@@ -162,14 +163,18 @@ export default {
    const location=typeof b.location==="string"?b.location.trim():"";
    const imageUrl=typeof b.imageUrl==="string"?b.imageUrl.trim():"";
    const isStory=b.isStory===true;
-   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>100||title.length<2||title.length>160||body.length<1||body.length>8000||!["يوميات","تطوير","مشاريع"].includes(tag)||location.length>160||typeof b.isStory!=="boolean")return fail(400,"VALIDATION_ERROR","Check slug, title, body, tag, location and story fields");
-   if(imageUrl&&(!imageUrl.startsWith("/")||imageUrl.startsWith("//")||imageUrl.includes("\\")||imageUrl.length>500))return fail(400,"VALIDATION_ERROR","Image URL must be a same-site absolute path");
+   const mediaType=b.mediaType==="video"?"video":"image";
+   const isReel=b.isReel===true;
+   const projectUrl=typeof b.projectUrl==="string"?b.projectUrl.trim():"";
+   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>100||title.length<2||title.length>160||body.length<1||body.length>8000||!["يوميات","تطوير","مشاريع"].includes(tag)||location.length>160||typeof b.isStory!=="boolean"||(b.mediaType!==undefined&&!["image","video"].includes(b.mediaType))||(b.isReel!==undefined&&typeof b.isReel!=="boolean"))return fail(400,"VALIDATION_ERROR","Check slug, title, body, tag, location and media fields");
+   if(imageUrl&&(!imageUrl.startsWith("/")||imageUrl.startsWith("//")||imageUrl.includes("\\")||imageUrl.length>500))return fail(400,"VALIDATION_ERROR","Media URL must be a same-site absolute path");
+   if(projectUrl&&(!projectUrl.startsWith("/")||projectUrl.startsWith("//")||projectUrl.includes("\\")||projectUrl.length>300))return fail(400,"VALIDATION_ERROR","Project URL must be a same-site absolute path");
    const duplicate=await env.DB.query("SELECT 1 FROM daily_posts WHERE slug=$1 LIMIT 1",[slug]);
    if(duplicate.rows.length)return fail(409,"SLUG_EXISTS","A diary with this slug already exists");
    const id=crypto.randomUUID();
    const result=await env.DB.query(
-    'INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt"',
-    [id,slug,title,body,tag,location||null,imageUrl||null,isStory]
+    'INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story,media_type,is_reel,project_url) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl"',
+    [id,slug,title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null]
    );
    return out(result.rows[0],201);
   }
