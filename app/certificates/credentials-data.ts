@@ -86,4 +86,5 @@ export const credentialSlugs:Record<string,string>={
 'emc-04':'risk-management-in-entrepreneurial-projects-25',
 'emc-05':'programming-and-programming-languages-26'
 };
-export const credentials:Credential[]=credentialRecords.map(item=>({...item,slug:credentialSlugs[item.id]}));
+export type CredentialWithSlug=Credential & {slug:string};
+export const credentials:CredentialWithSlug[]=credentialRecords.map(item=>({...item,slug:credentialSlugs[item.id]}));
