@@ -1,53 +1,64 @@
 # Testing Report
+
 - Audit date: 2026-12-03
-- Scope: GitHub Actions quality CI, Production smoke, Vercel Preview, Search Console inspection, and repository audit scripts.
+- Scope: GitHub Actions quality CI, Vercel Production, Search Console, Neon read-only inspection, and repository audits.
 
-## Main baseline
-- Main quality workflow: run 46079746633, commit b08744478ee05f6f829d3533bc19f8913c9f20ea, succeeded.
+## Release and CI
 
-## Audit branch CI history
-- Initial quality run 47152510115 failed at test:sitemap: normalize-legacy-html-links.mjs re-added /profile and /en/profile.
-- Root cause fixed by removing profile from the normalizer's legacy sitemap list and changing generated project-page navigation to localized home.
-- Follow-up quality run 47153129365 passed on commit 36b01438f3ff287f46f9c09d73aa673fef7315b3.
-- Initial corrected application-code head ad708c092495808a4865bcbb4cf9ffaa19d7fabd passed quality run 47155654246 and live smoke run 47155654118.
-- Latest application-code head c187adfa26182bdd468631ed3cd119a62bc2130d adds Photos to the shared primary navigation; quality run 47159920382 and live smoke run 47159920505 both passed.
-- Latest quality job completed all substantive steps: lockfile checks, npm ci, production dependency audits, credential/certificate/profile/design/PWA audits, API runtime tests, security headers, structured data, project-page generation, SEO alternates, sitemap, clean URLs, navigation/search, backend install/audit/lint, TypeScript typecheck, and Next.js production build.
+- PR #80 was merged; application-code release: `cfd1175e272cefefbc5398f4a60833eb3496be60`.
+- Production deployment: `dpl_6bZW1MMvpsM4fciXG5ZAj9GoCVmk`, state READY, official alias attached.
+- Quality workflow: run `47161952794` — success.
+- Production live verification workflow: run `47161952653` — success.
+- Main HEAD subsequently advanced to `3db774cff2c6ae01d6eb4ac09be91a9855e556a4` with a documentation-only commit. The latest Vercel Production deployment for that commit is READY; it does not change the application-code release.
 
-## Credential, image, and skill audits
-- npm run audit:credentials passed.
-- npm run test:certificates passed.
-- npm run audit:profile passed.
-- npm run audit:design and npm run audit:pwa passed.
-- npm run test:image-optimization is configured but was not listed as a separate step in the observed quality job; do not claim that this individual test ran.
-- Repository inventory confirms all 12 gallery image paths referenced by app/photos/page.tsx exist.
-- Native credentials route contains 26 records: 14 Cisco, 6 Edraak, 1 OpenJS JSNAD, and 5 EMC Shiraa workshops.
-- Skills directory has 34 technologies/practices across five domains; it distinguishes learning interests from project-practice labels.
+## Live Production checks — 2026-12-03
 
-## Live Production checks
-- /api/health: HTTP 200, status ok, database connected.
-- /api/ready: HTTP 200, ready, database connected.
-- /api/admin/projects without credentials: HTTP 401 UNAUTHENTICATED.
-- Security headers passed live smoke.
-- Production has not received PR #80 changes.
+The authenticated Vercel fetch integration returned HTTP 200 for:
 
-## Vercel Preview checks
-- Latest Preview deployment for application-code head c187adfa26182bdd468631ed3cd119a62bc2130d: dpl_4uLFqKPMQ19UoyeKxKcNWbY9YbCt, READY.
-- Preview homepage returned HTTP 200 and contains the Photos link in primary navigation.
-- Preview /photos returned HTTP 200, correct canonical, RTL document direction, and 12 image elements with alt attributes.
-- Preview sitemap returned HTTP 200, 66 URL locations, contains /photos and /labs, excludes /profile and /en/profile, homepage lastmod 2026-11-27.
-- All four legacy profile URL variants resolved to the correct localized homepage canonical in Preview. The fetch integration follows same-origin redirects and exposes final 200; intermediate status/Location were not directly captured. Automated configuration tests assert 301.
-- Core Arabic routes /, /about, /skills, /projects, /labs, /research, /credentials, /contact, /photos and sampled English routes returned HTML; no 404 title was detected.
+- `/`
+- `/photos`
+- `/sitemap.xml`
+- `/robots.txt`
+- `/api/ready`
 
-## Google Search Console
-- Sitemap: 68 submitted web URLs, 25 image entries, zero processing errors/warnings, last downloaded 2026-11-29.
-- Search performance 2026-11-03 to 2026-11-30: 54 clicks, 117 impressions, CTR 46.15%, average position 2.91.
-- Homepage, /projects, /credentials, /skills and /en indexed; /profile and /en/profile still indexed with self canonicals.
-- /labs and /photos are unknown to Google in Production; Preview changes do not alter this until release.
+The `/api/ready` body reported `status: ready` and `database: connected`. The robots file allows crawling and declares the official sitemap URL. The sitemap contains 66 URL locations, includes `/photos` and `/labs`, and excludes `/profile` and `/en/profile`.
 
-## Remaining validation
-- After owner-authorized merge/deployment, verify direct HTTP 301 responses and re-inspect both legacy profile URLs.
-- Reinspect /labs and /photos after the Preview navigation change reaches Production.
-- Complete authenticated visual/device/browser acceptance and Core Web Vitals review.
-- Obtain the complete Page Indexing report for sitewide totals; connector cannot expose the full report URL list.
+The four legacy profile variants resolve to the appropriate localized homepage canonical in the release verification. The Vercel fetch integration follows same-origin redirects and reports the final 200 response; it did not expose intermediate status/Location headers. Automated route/configuration tests assert the permanent redirect behavior.
 
-No PR merge or Production deployment was performed.
+## Search Console
+
+Property: `https://mghalaosimi-web.vercel.app/`.
+
+- Google knows the sitemap URL `https://mghalaosimi-web.vercel.app/sitemap.xml`.
+- Last submission: 2026-11-20.
+- Last download: 2026-11-29T13:20:55Z — before the 2026-12-03 Production release.
+- Google reports 68 submitted web URLs and 25 image entries, with zero processing errors and zero warnings. The sitemap has not yet been re-downloaded after this release.
+- Homepage: Submitted and indexed; last crawl 2026-12-01T11:22:15Z; Google canonical is the homepage.
+- `/profile`: still Submitted and indexed with Google and user canonicals pointing to `/profile`; last crawl 2026-12-01T23:10:00Z. This crawl predates the release redirects.
+- `/photos` and `/labs`: URL is unknown to Google; inspection has no page fetch, robots, or indexing verdict because Google has not inspected these URLs yet.
+- Search Console is read-only through the connected integration. Sitemap resubmission and Request Indexing were not performed.
+
+## Neon read-only inspection
+
+- Production public application tables: 29.
+- `public._mghal_migrations`: nine applied ledger rows, IDs 0001–0009.
+- Backup branch `phase1-pre-migration-backup-2026-11-21` currently reports state READY. No restore was attempted.
+- No Production SQL write, migration, or data mutation was performed.
+
+## Credentials, skills, and media
+
+- Native credentials page: 26 records (14 Cisco, 6 Edraak, 1 OpenJS JSNAD, 5 EMC Shiraa).
+- Skills page: 34 technologies/practices across five domains.
+- Photo gallery: 12 referenced image files exist and each has Arabic/English alt text.
+- Repository tree shows 12 distinct blob SHAs for those 12 gallery files; this rules out exact byte-identical duplicates only, not visual similarity.
+- Human visual review and issuer-side verification for three Cisco records without individual Credly badge image/verification fields remain open.
+
+## Limitations and outstanding tests
+
+- No authenticated interactive browser session or mobile device viewport was available for a full visual/console/network acceptance pass in this audit.
+- Core Web Vitals field data and a current lab performance profile were not obtained.
+- Search Console does not expose the full Page Indexing URL inventory through the connected read-only methods.
+- Production business write paths were not tested with disposable records.
+- Render dependencies, DNS traffic, and rollback reliance still need explicit verification before retirement.
+
+No secret values were read, no environment variables were changed, and no Production database writes or migrations were performed.
