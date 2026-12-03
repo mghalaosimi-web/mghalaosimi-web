@@ -36,7 +36,7 @@ assert.ok(css.includes("prefers-reduced-motion:reduce"), "Search controls must r
 assert.ok(index.some((record) => record.title.includes("WAYNAH")), "The indexed project data must remain available to search.");
 assert.ok(!index.some((record) => ["/profile", "/profile.html", "/en/profile", "/en/profile.html"].includes(record.url)), "The current search index must not advertise a separate profile route.");
 assert.ok(!legacyIndex.some((record) => ["/profile", "/profile.html", "/en/profile", "/en/profile.html"].includes(record.url)), "The legacy search index must not advertise a separate profile route.");
-assert.ok(!legacyIndex.some((record) => /humanity-system|mghal-esdp|humanity system|m\\.g\\.h\\.al esdp/i.test(JSON.stringify(record))), "The legacy public search index must not expose private project records.");
+assert.ok(!legacyIndex.some((record) => { const value = JSON.stringify(record).toLowerCase(); return ["humanity-system", "mghal-esdp", "humanity system", "m.gh.al esdp"].some((marker) => value.includes(marker)); }), "The legacy public search index must not expose private project records.");
 const projectRecords = index.filter((record) => /^\/projects\/[a-z0-9-]+$/.test(record.url));
 assert.equal(projectRecords.length, 19, "All nineteen public projects must be searchable by their clean detail routes.");
 assert.ok(projectRecords.every((record) => !record.url.endsWith("/")), "Project search-index URLs must not contain trailing slashes.");
