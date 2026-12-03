@@ -48,5 +48,16 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Install Chromium for mobile acceptance captures
+        run: npx --yes playwright@1.57.0 install --with-deps chromium
+      - name: Capture 375px acceptance screenshots
+        run: bash scripts/capture-mobile-acceptance.sh
+      - name: Upload mobile acceptance screenshots
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-mobile-acceptance-375px
+          path: artifacts/mobile-acceptance/*.png
+          if-no-files-found: error
+          retention-days: 7
 
 
