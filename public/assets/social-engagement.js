@@ -77,7 +77,7 @@ function reactionWidget(type,id){
   });
   buttons[reaction]=button;return button;
  };
- const like=make('like',type==='page'?words.pageLike:words.like),clap=make('clap',words.clap);if(type==='page'){help.textContent=words.reactionHelp}box.append(help,like,clap,feedback);
+ const like=make('like',words.like),clap=make('clap',words.clap);if(type==='page'){help.textContent=words.reactionHelp}box.append(help,like,clap,feedback);
  async function refresh(){
   try{
    let token=null;if(navigator.doNotTrack!=='1'){try{token=await visitor()}catch{}}
