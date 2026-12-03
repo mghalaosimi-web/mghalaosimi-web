@@ -25,9 +25,10 @@ Branch fix/seo-consolidate-profile-route-2026-12-03, PR #80:
 - Removes both profile URLs from the sitemap and prevents the normalizer from reintroducing them.
 - Changes generated project-page navigation to localized home.
 - Adds Photos to the shared primary navigation to improve internal discovery.
+- Integrates PR #78 fixes for locale-switch destination normalization, search accessible name, dark-theme contrast, Cisco logo semantics, and corrected raw certificate file revisions.
 - Updates root and English homepage sitemap lastmod to 2026-11-27.
-- Latest application-code commit c187adfa26182bdd468631ed3cd119a62bc2130d passed quality CI 47159920382 and live smoke 47159920505.
-- Vercel Preview dpl_4uLFqKPMQ19UoyeKxKcNWbY9YbCt is READY. Preview homepage and /photos return HTTP 200; /photos canonical is correct; sitemap has 66 URLs, includes /photos and /labs, excludes /profile and /en/profile.
+- Latest application-code commit e6e062d1c5b4967160b0d4ca2e39cb3223a8edd0 passed quality CI 47161623151 and live smoke 47161623161.
+- Vercel Preview dpl_6NS8BcHHrbCHnUtt2wnirAB2xSKW is READY. Arabic /photos and English /en/photos return HTTP 200 with correct localized canonicals; Preview sitemap has 66 URLs, includes /photos and /labs, excludes /profile and /en/profile.
 - PR #80 remains open and unmerged; Production still has the old indexed legacy routes.
 
 ## Limits
