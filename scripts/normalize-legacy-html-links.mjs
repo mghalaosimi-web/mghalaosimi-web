@@ -3,7 +3,7 @@ import {join,relative,sep} from 'node:path';
 
 const root=process.cwd();
 const origin='https://mghalaosimi-web.vercel.app';
-const legacyPages=['achievements','education','knowledge','profile','resume','showcase'];
+const legacyPages=['achievements','education','knowledge','resume','showcase'];
 const legacyProjects=['waynah','yemen-ai','mghal-content-os','manar-schedule-system','ciphersphere','focusflow','mghal-official-website','almanar-schedule-system'];
 const ignored=new Set(['.git','node_modules','.next','.vercel','coverage','artifacts','mghal-backend']);
 

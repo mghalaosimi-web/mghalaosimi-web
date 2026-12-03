@@ -33,7 +33,7 @@ test('dynamic React project pages expose clean reciprocal bilingual alternates',
  assert.equal(en.languages?.ar,ar.canonical);
 });
 test('legacy static pages expose reciprocal clean locale alternates',()=>{
- const slugs=['achievements','education','knowledge','profile','resume','showcase'];
+ const slugs=['achievements','education','knowledge','resume','showcase'];
  for(const slug of slugs){
   const ar=resolveLocalizedAlternates('/'+slug,'ar');
   const en=resolveLocalizedAlternates('/'+slug,'en');
@@ -43,6 +43,12 @@ test('legacy static pages expose reciprocal clean locale alternates',()=>{
   assert.equal(en.languages?.ar,ar.canonical);
   assert.equal(en.languages?.['x-default'],ar.canonical);
  }
+});
+test('legacy profile URLs are no longer treated as standalone localized profile pages',()=>{
+ const middleware=readFileSync(new URL('../middleware.ts',import.meta.url),'utf8');
+ assert.ok(middleware.includes("'/profile'"));
+ assert.ok(middleware.includes("'/en/profile'"));
+ assert.doesNotMatch(middleware,/LEGACY_STATIC_PAGE_SLUGS=new Set\(\[[^\]]*'profile'/s);
 });
 test('unmapped routes are normalized',()=>{
  assert.deepEqual(resolveLocalizedAlternates('/unknown/route/','en'),{canonical:'/en/unknown/route'});

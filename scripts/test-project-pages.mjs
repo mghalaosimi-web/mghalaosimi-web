@@ -84,6 +84,7 @@ for (const project of catalog.projects) {
     const file = path.join(publicRoot, relative);
     assert.ok(existsSync(file), "Generated page missing: " + relative);
     const html = readFileSync(file, "utf8");
+    assert.doesNotMatch(html,/href=['"]\/(?:en\/)?profile['"]/,'generated project navigation must not link to a standalone profile route: '+relative);
     assert.match(html, new RegExp("<html lang='" + language + "'"));
     assert.match(html, new RegExp("dir='" + (language === "ar" ? "rtl" : "ltr") + "'"));
     const canonical = catalog.siteOrigin + "/" + (language === "en" ? "en/" : "") + "projects/" + project.slug;
