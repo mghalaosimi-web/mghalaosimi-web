@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 const read=(path)=>readFileSync(new URL(path,import.meta.url),'utf8');
 const page=read('../app/photos/page.tsx'),client=read('../app/photos/PhotosGalleryClient.tsx'),viewer=read('../app/components/StoryViewer.tsx'),css=read('../app/mghal-portfolio.css'),aboutAr=read('../app/about/AboutTabs.tsx'),aboutEn=read('../app/about/AboutTabsEnglish.tsx'),home=read('../app/page.tsx');
 const ids=[...page.matchAll(/"id": "([^"]+)"/g)].map(x=>x[1]);
@@ -7,11 +7,12 @@ const srcs=[...page.matchAll(/"src": "([^"]+)"/g)].map(x=>x[1]);
 assert.equal(ids.length,8,'Gallery should retain eight curated images');
 assert.equal(new Set(ids).size,8,'Photo ids must be unique');
 assert.equal(new Set(srcs).size,8,'Gallery must not repeat image assets');
+for(const src of srcs)assert.ok(existsSync(new URL('../public'+src,import.meta.url)),'Missing gallery image asset: '+src);
 assert.equal((page.match(/"kind": "personal"/g)||[]).length,5,'Five personal photos should remain');
 assert.equal((page.match(/"kind": "identity"/g)||[]).length,3,'Three identity designs should remain');
 for(const removed of ['mghal-brand-visual-02.png','mghal-professional-poster-02.png','mghal-photo-2026-07-22.jpg','mghal-photo-2026-07-28-a.jpg'])assert.ok(!page.includes(removed),'Duplicate must be excluded from gallery: '+removed);
 assert.match(page,/ImageObject/,'Gallery should expose image metadata in JSON-LD');
-assert.match(page,/localizedAlternates\('\\/photos'/,'Existing /photos canonical and locale alternates must remain');
+assert.ok(page.includes("localizedAlternates('/photos'"),'Existing /photos canonical and locale alternates must remain');
 assert.match(client,/صور شخصية/,'Personal photos tab should be visible');
 assert.match(client,/تصاميم الهوية والمشاريع/,'Identity and projects tab should be visible');
 assert.match(client,/تشغيل كقصص/,'Story launch button should be present');
@@ -24,4 +25,4 @@ assert.match(aboutEn,/mghal-cultural-portrait-2026\.png/,'English About page sho
 assert.match(home,/mghal-profile-primary\.jpg/,'Homepage primary portrait should remain unchanged');
 assert.doesNotMatch(aboutAr,/src="\/assets\/images\/mghal-profile-primary\.jpg"/,'About portrait should no longer duplicate homepage portrait');
 assert.doesNotMatch(aboutEn,/src="\/assets\/images\/mghal-profile-primary\.jpg"/,'English About portrait should no longer duplicate homepage portrait');
-console.log('Photo gallery tests passed: 8 unique images, 5 personal, 3 identity, two-column grid, tabs, reactions, StoryViewer and distinct About portrait.');
+console.log('Photo gallery tests passed: 8 unique existing images, 5 personal, 3 identity, two-column grid, tabs, reactions, StoryViewer and distinct About portrait.');
