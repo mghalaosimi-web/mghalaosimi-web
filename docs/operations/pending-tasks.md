@@ -1,23 +1,25 @@
 # Pending Tasks
 - Updated: 2026-12-03
+- Production release: `cfd1175e272cefefbc5398f4a60833eb3496be60` (Vercel READY)
 
-## P1 — Profile consolidation
-- [x] Fix sitemap normalizer and generated project navigation so they no longer restore the legacy profile path.
-- [x] Pass quality CI on latest application-code head (run 47159920382).
-- [x] Pass live Production HTTP/SEO/security smoke (run 47159920505).
-- [x] Confirm Preview sitemap has 66 URLs and excludes /profile and /en/profile.
-- [x] Inspect Production Search Console: /profile and /en/profile remain indexed with self-canonicals.
-- [ ] Obtain owner review and explicit merge authorization for PR #80.
-- [ ] After authorized deployment, verify direct HTTP 301 responses and re-inspect legacy URLs in Search Console.
+## P1 — Google recrawl and profile consolidation
+- [x] Merge approved SEO and navigation correction (PR #80).
+- [x] Verify Production deployment READY and official alias.
+- [x] Verify 66-URL Production sitemap excludes /profile and /en/profile, and includes /photos and /labs.
+- [x] Verify root, photos, sitemap, robots, health and readiness endpoints return HTTP 200.
+- [x] Verify all four legacy profile paths resolve to the correct localized homepage canonical.
+- [ ] Submit current sitemap again in Search Console UI if needed.
+- [ ] Request indexing for homepage, /photos, /labs, and legacy profile URLs through Search Console UI.
+- [ ] Reinspect after Google recrawls; confirm Google-selected canonical is / or /en.
+- [ ] Monitor sitemap Last read; GSC still reports last download 2026-11-29, before this release.
 
-## P2 — SEO discovery and indexing
-- [x] Refresh sitemap status: 68 submitted web URLs, 25 image entries, zero processing errors/warnings, last downloaded 2026-11-29.
-- [x] Refresh finalized Search performance (2026-11-03 to 2026-11-30): 54 clicks, 117 impressions, 46.15% CTR, average position 2.91.
-- [x] Inspect /, /profile, /en/profile, /labs, /photos, /credentials, /skills, /projects, and /en.
-- [x] Add /photos to shared primary navigation and verify in Preview; /photos returns HTTP 200 with correct canonical and sitemap inclusion.
-- [ ] After Production release, reinspect /labs and /photos and assess whether Google discovers/crawls them.
+## P2 — SEO discovery
+- [x] Add /photos to shared primary navigation.
+- [x] Verify /photos and /labs appear in the current sitemap.
+- [ ] Monitor /photos and /labs discovery; GSC still reports both unknown as of the latest pre-release crawl snapshot.
 - [ ] Inspect representative project-detail URLs and additional English routes.
-- [ ] Obtain full Page Indexing report from Search Console UI; connector does not expose complete report URL lists/counts.
+- [ ] Obtain full Page Indexing report from Search Console UI; connected API does not expose complete URL list/counts.
+- [ ] Obtain Core Web Vitals and field/lab performance measurements.
 
 ## P2 — Credentials and media
 - [x] Audit 26 native credential records: 14 Cisco, 6 Edraak, 1 OpenJS JSNAD, 5 EMC Shiraa.
@@ -27,27 +29,26 @@
 - [ ] Verify issuer-side status for three Cisco records without individual Credly badge images/verification links.
 
 ## P2 — GitHub governance
-- [ ] Classify 21 open PRs as active, superseded, duplicate, or blocked.
-- [ ] Review 13 closed-unmerged PRs before archival.
-- [ ] Confirm branch protection: 87 branches listed; no rulesets returned; direct main protection query denied (403).
+- [ ] Classify open PRs as active, superseded, duplicate, or blocked.
+- [ ] Review closed-unmerged PRs before archival.
+- [ ] Confirm branch protection; direct main protection query previously denied (403).
 - [ ] Avoid wholesale merges of old recovery branches.
 
 ## P2 — Database and runtime
 - [ ] Confirm Production DATABASE_URL target without exposing its value.
 - [ ] Identify canonical migration runner and reconcile split directories.
 - [ ] Verify backup branch recoverability without restoring it.
-- [ ] Exercise production health/API endpoints with non-destructive requests.
+- [ ] Continue non-destructive production API/runtime checks.
 
 ## P2 — Render legacy infrastructure
-- [ ] Review 15 provisioned M.GH.AL Render services; all are unsuspended with auto-deploy enabled.
 - [ ] Confirm no DNS, inbound traffic, or required rollback dependency remains on public Render URLs.
-- [ ] Obtain explicit owner approval before suspending or archiving any service. No Render resource was modified.
+- [ ] Obtain explicit owner approval before suspending or archiving any legacy service. No Render resource was modified.
 - [ ] Confirm separate mghal-digital-os service and Debwan Postgres are not part of portfolio scope.
 
 ## P3 — Performance and browser acceptance
-- [ ] Obtain Lighthouse/lab measurements and field Core Web Vitals.
 - [ ] Review frontend console/network errors in authenticated browser.
+- [ ] Perform human visual review of gallery and credential previews.
 - [ ] Review route analytics and server logs.
 
-## Explicitly excluded without separate approval
-Production deployment/promotion, PR merge, Production migrations/data writes, D1 recreation, new database creation, resource deletion, secret retrieval/rotation, and environment-variable changes.
+## Explicitly excluded
+No Production DB migrations/writes, D1 recreation, new database creation, resource deletion, secret retrieval/rotation, or environment-variable changes without separate approval.

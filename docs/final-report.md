@@ -1,51 +1,51 @@
-# M.GH.AL — Audit Delivery Report
+# M.GH.AL — Production Release and Audit Report
 - Date: 2026-12-03
-- Production baseline: main / b08744478ee05f6f829d3533bc19f8913c9f20ea
-- Fix branch: fix/seo-consolidate-profile-route-2026-12-03
-- Latest application-code head: c187adfa26182bdd468631ed3cd119a62bc2130d
-- Quality CI: 47159920382 (success)
-- Production live smoke: 47159920505 (success)
-- PR: #80 (open, unmerged, mergeable)
+- Production commit: `cfd1175e272cefefbc5398f4a60833eb3496be60`
+- PR #80: merged
+- Vercel Production deployment: `dpl_6bZW1MMvpsM4fciXG5ZAj9GoCVmk` — READY
+- Quality CI: 47161952794 — success
+- Production live verification: 47161952653 — success
 
-## Delivery status
-The SEO correction is implemented on a separate branch and passed quality CI plus live Production smoke checks. Preview is READY. This is not a Production release. Owner review and explicit merge/deployment approval remain required.
+## Release outcome
+The SEO and navigation release is deployed on the official domain. It consolidates identity on the homepage, redirects legacy Arabic and English profile paths to the localized home, removes legacy paths from the sitemap, corrects generated project navigation, and adds Photos to shared navigation.
+
+## Live production checks
+- Homepage, /photos, /sitemap.xml, /robots.txt, /api/health and /api/ready returned HTTP 200.
+- API health/readiness report database connected.
+- Production sitemap contains 66 URLs; /photos and /labs are present; /profile and /en/profile are absent.
+- /profile and /profile.html resolve to the Arabic homepage canonical.
+- /en/profile and /en/profile.html resolve to the English homepage canonical.
+- The HTTP fetch integration follows redirects and reports final 200; it did not expose intermediate status/Location. Automated route tests assert 301 behavior.
+- Quality and Production live smoke workflows both passed.
+
+## Google Search Console — important timing qualification
+Search Console has not yet recrawled the release:
+- Sitemap last downloaded 2026-11-29; zero processing errors/warnings; old submitted totals 68 web URLs and 25 image entries.
+- Google still reports /profile and /en/profile indexed with self-canonicals, but last crawls were 2026-12-01 and 2026-11-21, before deployment.
+- /photos and /labs remain unknown to Google in the last inspection; no fetch/robots failure was reported.
+- Current live sitemap is 66 URLs. GSC has not downloaded this version yet.
+- Search Console integration is read-only; no manual Request Indexing or sitemap resubmission was sent.
+- Latest finalized Web Search performance, 2026-11-03 through 2026-11-30: 54 clicks, 117 impressions, 46.15% CTR, average position 2.91.
+
+## Credentials, skills and media
+- 26 native credential records: 14 Cisco, 6 Edraak, 1 OpenJS JSNAD, 5 EMC Shiraa.
+- 34 technologies/practices across five skills domains, with learning interests distinguished from demonstrated project practice.
+- Photo gallery contains 12 image entries; all referenced image files exist and have Arabic/English alt text.
+- Human visual media review and issuer-side verification of records without individual Credly links remain open.
 
 ## Connected-provider findings
-- GitHub repository and Vercel project are connected.
-- Vercel Production deployment is READY on main and official domain alias is attached.
-- Production API health/readiness returned HTTP 200 with database connected; unauthenticated admin access returned HTTP 401.
-- Neon portfolio main branch is READY; no DB writes or migrations were performed.
-- Cloudflare account contains two Workers, no D1 databases, and one unrelated Pages project.
-- Render has 15 portfolio-linked services, all unsuspended with auto-deploy enabled; sampled latest builds failed. No Render resource was changed.
-- No secrets were retrieved.
+- Neon portfolio main branch READY; no DB writes or migrations performed.
+- Cloudflare account inventory: two Workers, no D1 databases, one unrelated Pages project.
+- Render inventory: 15 portfolio-linked services remain provisioned, unsuspended and auto-deploy enabled; sampled latest builds failed. No Render resource changed.
+- Production DATABASE_URL exists in Vercel environment-name inventory, but its value was not read; exact target linkage remains unverified.
+- No secrets retrieved.
 
-## SEO and Search Console — live snapshot
-- Sitemap submitted 2026-11-20, last downloaded 2026-11-29, zero errors/warnings, 68 submitted web URLs and 25 image entries.
-- Sitemap indexed: 0 is not a valid indexed-page count.
-- Search performance 2026-11-03 to 2026-11-30: 54 clicks, 117 impressions, 46.15% CTR, average position 2.91.
-- Homepage generated 50 clicks / 100 impressions. Legacy /profile generated 5 clicks / 10 impressions.
-- Homepage, /projects, /credentials, /skills and /en are indexed.
-- /profile and /en/profile remain indexed with self-canonicals in Production.
-- /labs and /photos are unknown to Google in Production, not confirmed fetch failures.
+## Remaining work
+1. Submit current sitemap and request indexing through Search Console UI; monitor Google recrawl and canonical consolidation.
+2. Monitor /photos and /labs discovery and inspect project-detail/English routes.
+3. Complete human visual media review and issuer-side credential verification.
+4. Review GitHub PR backlog and branch protection.
+5. Confirm Production DB target, authoritative migration runner and backup recoverability.
+6. Check Render traffic/DNS/rollback dependencies before requesting explicit approval to retire legacy services.
 
-## Confirmed engineering root cause and correction
-The CI sitemap normalizer automatically re-added legacy profile URLs and generated project-page navigation linked to /profile. The branch corrects both sources, adds 301 redirects for four legacy path variants, removes legacy sitemap entries, updates homepage lastmod to 2026-11-27, adds regression tests, and adds Photos to shared primary navigation.
-
-Latest application-code commit c187adfa26182bdd468631ed3cd119a62bc2130d passed quality CI 47159920382 and live smoke 47159920505. Preview deployment dpl_4uLFqKPMQ19UoyeKxKcNWbY9YbCt is READY. Preview sitemap contains 66 URLs without legacy profile entries; /photos and /labs are present. Preview /photos returns HTTP 200 with correct canonical and RTL markup. The Preview fetch integration follows same-origin redirects and returned final localized canonical pages; intermediate HTTP status and Location headers were not directly captured.
-
-## Credentials, skills, and media
-- Native credentials route: 26 records (14 Cisco, 6 Edraak, 1 OpenJS JSNAD, 5 EMC Shiraa).
-- Skills directory: 34 technologies/practices in five domains, with learning interests clearly distinguished.
-- Photo gallery: 12 entries; all 12 referenced repository files exist and have Arabic/English alt text.
-- Credential/certificate CI checks passed. Human visual media review and issuer-side verification of records without individual Credly links remain open.
-
-## Governance and database
-- GitHub inventory snapshot: 80 PRs (21 open; 13 closed-unmerged), 87 branches, zero issues. No rulesets were returned; direct main branch protection query was denied (403), so protection status is not conclusively verified.
-- Migration SQL is split across backend directories; canonical runner and backup recoverability remain open.
-- Vercel Production DATABASE_URL variable exists, but its value was not retrieved; exact target project linkage is not proven by variable-name inventory alone.
-
-## Safety and release
-No PR merge, Production deployment, Production DB migration/write, secret retrieval, environment-variable change, DNS change, or resource deletion occurred. Render services remain provisioned pending traffic/DNS/dependency checks and explicit approval.
-
-## Conclusion
-The SEO fix and Photos navigation update are validated in Preview and ready for owner review, not Production. The principal remaining SEO issue is the live indexed duplicate profile route. The immediate next work is owner review and release authorization, then Search Console reinspection of the consolidated profile, /labs and /photos. See pending tasks.
+No Production DB migration/write, secret retrieval, environment-variable change, DNS change, or resource deletion occurred.

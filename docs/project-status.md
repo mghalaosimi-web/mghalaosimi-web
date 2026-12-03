@@ -1,41 +1,43 @@
 # M.GH.AL — Project Status
 - Audit date: 2026-12-03
-- Baseline: main at `b08744478ee05f6f829d3533bc19f8913c9f20ea`
+- Production commit: `cfd1175e272cefefbc5398f4a60833eb3496be60`
 - Repository: https://github.com/mghalaosimi-web/mghalaosimi-web
 - Official site: https://mghalaosimi-web.vercel.app/
 
 ## Executive status
-The site is deployed on Vercel; its official domain is an alias of a READY production deployment. The latest main-branch GitHub Actions quality workflow succeeded. Search Console confirms the homepage and sampled primary content routes are crawlable and indexed. The submitted sitemap is processed with zero reported errors or warnings.
+The latest release is merged to main and deployed to Vercel Production. Deployment `dpl_6bZW1MMvpsM4fciXG5ZAj9GoCVmk` is READY and the official domain alias is attached. GitHub quality and Production smoke workflows both succeeded.
 
-A live legacy identity route was found: `/profile` and `/en/profile` remain in public HTML, middleware, rewrite rules, and sitemap. Search Console reports both as indexed with self canonicals. This conflicts with the product rule that the homepage is the one official profile. A scoped fix is implemented on branch `fix/seo-consolidate-profile-route-2026-12-03`; it is not merged or deployed to Production. Vercel Preview is READY.
+The homepage remains the single official profile. Legacy profile paths now resolve to localized home. The production sitemap contains 66 URLs, excludes the retired profile routes, and includes /photos and /labs. Photos is in shared primary navigation.
+
+Google Search Console has not yet caught up with this release: its sitemap last download is 2026-11-29 and legacy URL inspections reflect crawls before the 2026-12-03 release. /photos and /labs remain unknown to Google in the last inspection. This is a recrawl/discovery follow-up, not evidence of blocked indexing.
 
 ## Provider state
 | Area | Observed state | Evidence |
 |---|---|---|
-| GitHub | Connected; public repository; default branch main | Repository API |
-| Branches | 87 listed; none marked protected by branch listing; rulesets empty; direct main protection query denied (403) | Branch/rulesets APIs |
-| Issues | 0 open or closed issues returned | GitHub Issues API |
-| Pull requests | 80 total: 21 open, 59 closed; 46 merged, 13 closed unmerged | Pull request API |
-| Main CI | Latest workflow run succeeded | Run 46079746633 |
-| Vercel | Latest production deployment READY; official alias attached | Project/deployment APIs |
-| Runtime errors | No clusters in preceding 7 days | Vercel runtime errors |
-| Neon | mghal-portfolio-db, PostgreSQL 17, main ready | Neon APIs |
-| Migrations | Nine ledger rows on main | Read-only query |
-| Cloudflare | Two Workers; no D1 databases; Pages project edunivora | Cloudflare inventory |
-| Render | 15 M.GH.AL repository services provisioned, all unsuspended with auto-deploy enabled; sampled latest builds failed | Render service/deploy inventory |
-| Production API | `/api/health` and `/api/ready` return 200/database connected; unauthenticated admin projects returns 401 | Vercel live HTTP checks |
-| Search Console | Connected property, siteOwner permission | GSC property listing |
+| GitHub | PR #80 merged to main | Merge commit cfd1175e272cefefbc5398f4a60833eb3496be60 |
+| Main CI | Quality workflow success | Run 47161952794 |
+| Production smoke | Success | Run 47161952653 |
+| Vercel | Production READY; official alias attached | Deployment dpl_6bZW1MMvpsM4fciXG5ZAj9GoCVmk |
+| Live routes | Homepage, photos, sitemap, robots, health, readiness return HTTP 200 | Vercel fetch |
+| Sitemap | 66 URLs; no legacy profile URLs; /photos and /labs included | Production sitemap |
+| Search Console | Property owner; crawl data predates release | GSC URL inspection |
+| Neon | Portfolio DB main branch READY; no writes/migrations | Neon APIs and read-only SQL |
+| Cloudflare | Two Workers; no D1 databases; unrelated Pages project | Cloudflare inventory |
+| Render | 15 legacy services remain provisioned and auto-deploy enabled; no changes | Render inventory |
 
-## Priority findings
-1. Retire duplicate /profile identity routes and remove them from sitemap.
-2. Update homepage sitemap lastmod to 2026-11-27, matching latest identity metadata commit.
-3. Investigate why /labs, listed in sitemap, remains unknown to Google.
-4. Reconcile 21 open PRs and 13 closed-unmerged PRs; do not bulk-close or merge.
-5. Confirm Production DATABASE_URL target without exposing its value. The variable exists, but its value was not read.
-6. Reconcile migration file placement and document the authoritative runner.
-7. Review and retire stale Render services only after explicit owner approval and traffic/dependency checks.
+## SEO status
+- Historical finalized performance 2026-11-03 to 2026-11-30: 54 clicks, 117 impressions, CTR 46.15%, average position 2.91.
+- Search Console sitemap last downloaded 2026-11-29; old submitted totals are 68 web URLs and 25 image entries.
+- /profile and /en/profile still appear indexed with self-canonicals, but Google last crawled them before the Production release.
+- /photos and /labs remain unknown to Google; no robots or fetch failure was reported.
+- Connector is read-only; sitemap resubmission and Request Indexing require Search Console UI.
 
-## Validation
-The final branch quality workflow passed on commit `ad708c092495808a4865bcbb4cf9ffaa19d7fabd` (run 47155654246); live HTTP/SEO/security smoke passed (run 47155654118). Preview deployment `dpl_D4S6q3u4TFnY7RMyWCVcfHJwwU65` is READY. No Production deployment, PR merge, database migration, data deletion, secret read, or Cloudflare mutation was performed.
+## Outstanding work
+1. Submit the new sitemap and request indexing from Search Console UI, then wait for Google recrawl and confirm canonical consolidation.
+2. Monitor /photos and /labs discovery and inspect project-detail and English routes.
+3. Human visual review of gallery/certificate images and issuer verification of records lacking individual Credly references.
+4. Reconcile GitHub open/closed-unmerged PRs and verify branch protection.
+5. Confirm Production DATABASE_URL target without revealing its value; document canonical migration runner and backup recoverability.
+6. Check Render traffic/DNS/rollback dependencies before asking for explicit retirement approval.
 
-See [pending tasks](operations/pending-tasks.md) and [final report](final-report.md).
+No Production database migration/write, secret retrieval, environment-variable change, DNS change, or resource deletion occurred.
