@@ -5,76 +5,76 @@ import { localizedAlternates, localizedSocialMetadata } from '../../lib/seo';
 const site = 'https://mghalaosimi-web.vercel.app';
 const photos = [
   {
-    "id": "eid-portrait",
-    "src": "/profile-gallery/mghal-eid-portrait-2026.png",
-    "kind": "personal",
-    "titleAr": "صورة شخصية في مناسبة العيد",
-    "titleEn": "Eid occasion portrait",
-    "altAr": "محمد غالب العصيمي في صورة شخصية خلال مناسبة العيد",
-    "altEn": "Mohammed Ghaleb Alaosimi in a personal portrait during an Eid celebration"
+    id: "eid-portrait",
+    src: "/profile-gallery/mghal-eid-portrait-2026.png",
+    kind: "personal",
+    titleAr: "صورة شخصية في مناسبة العيد",
+    titleEn: "Eid occasion portrait",
+    altAr: "محمد غالب العصيمي في صورة شخصية خلال مناسبة العيد",
+    altEn: "Mohammed Ghaleb Alaosimi in a personal portrait during an Eid celebration"
   },
   {
-    "id": "cultural-portrait",
-    "src": "/profile-gallery/mghal-cultural-portrait-2026.png",
-    "kind": "personal",
-    "titleAr": "بورتريه بطابع تراثي",
-    "titleEn": "Heritage-style portrait",
-    "altAr": "بورتريه لمحمد غالب العصيمي ضمن جلسة تصوير بطابع تراثي",
-    "altEn": "A heritage-inspired portrait of Mohammed Ghaleb Alaosimi"
+    id: "cultural-portrait",
+    src: "/profile-gallery/mghal-cultural-portrait-2026.png",
+    kind: "personal",
+    titleAr: "بورتريه بطابع تراثي",
+    titleEn: "Heritage-style portrait",
+    altAr: "بورتريه لمحمد غالب العصيمي ضمن جلسة تصوير بطابع تراثي",
+    altEn: "A heritage-inspired portrait of Mohammed Ghaleb Alaosimi"
   },
   {
-    "id": "reading-portrait",
-    "src": "/profile-gallery/mghal-reading-portrait-2026.jpg",
-    "kind": "personal",
-    "titleAr": "لحظة قراءة",
-    "titleEn": "Reading moment",
-    "altAr": "محمد غالب العصيمي أثناء القراءة في لحظة شخصية هادئة",
-    "altEn": "Mohammed Ghaleb Alaosimi reading in a quiet personal moment"
+    id: "reading-portrait",
+    src: "/profile-gallery/mghal-reading-portrait-2026.jpg",
+    kind: "personal",
+    titleAr: "لحظة قراءة",
+    titleEn: "Reading moment",
+    altAr: "محمد غالب العصيمي أثناء القراءة في لحظة شخصية هادئة",
+    altEn: "Mohammed Ghaleb Alaosimi reading in a quiet personal moment"
   },
   {
-    "id": "with-companion",
-    "src": "/profile-gallery/mghal-with-companion-2026.jpg",
-    "kind": "personal",
-    "titleAr": "صورة من مناسبة",
-    "titleEn": "Event photograph",
-    "altAr": "محمد غالب العصيمي برفقة شخص آخر في صورة من مناسبة اجتماعية",
-    "altEn": "Mohammed Ghaleb Alaosimi with another person in an event photograph"
+    id: "with-companion",
+    src: "/profile-gallery/mghal-with-companion-2026.jpg",
+    kind: "personal",
+    titleAr: "صورة من مناسبة",
+    titleEn: "Event photograph",
+    altAr: "محمد غالب العصيمي برفقة شخص آخر في صورة من مناسبة اجتماعية",
+    altEn: "Mohammed Ghaleb Alaosimi with another person in an event photograph"
   },
   {
-    "id": "july-portrait",
-    "src": "/profile-gallery/mghal-photo-2026-07-28-b.jpg",
-    "kind": "personal",
-    "titleAr": "صورة شخصية — يوليو 2026",
-    "titleEn": "Personal portrait — July 2026",
-    "altAr": "صورة شخصية لمحمد غالب العصيمي من أرشيف يوليو 2026 بالملابس البنية",
-    "altEn": "Mohammed Ghaleb Alaosimi in a brown-jacket portrait from the July 2026 photo archive"
+    id: "july-portrait",
+    src: "/profile-gallery/mghal-photo-2026-07-28-b.jpg",
+    kind: "personal",
+    titleAr: "صورة شخصية — يوليو 2026",
+    titleEn: "Personal portrait — July 2026",
+    altAr: "صورة شخصية لمحمد غالب العصيمي من أرشيف يوليو 2026 بالملابس البنية",
+    altEn: "Mohammed Ghaleb Alaosimi in a brown-jacket portrait from the July 2026 photo archive"
   },
   {
-    "id": "professional-poster",
-    "src": "/profile-gallery/mghal-professional-poster-01.png",
-    "kind": "identity",
-    "titleAr": "ملصق الهوية المهنية",
-    "titleEn": "Professional identity poster",
-    "altAr": "ملصق تعريفي للهوية المهنية M.GH.AL يتضمن اسم محمد غالب العصيمي وصورته",
-    "altEn": "M.GH.AL professional identity poster featuring the name and portrait of Mohammed Ghaleb Alaosimi"
+    id: "professional-poster",
+    src: "/profile-gallery/mghal-professional-poster-01.png",
+    kind: "identity",
+    titleAr: "ملصق الهوية المهنية",
+    titleEn: "Professional identity poster",
+    altAr: "ملصق تعريفي للهوية المهنية M.GH.AL يتضمن اسم محمد غالب العصيمي وصورته",
+    altEn: "M.GH.AL professional identity poster featuring the name and portrait of Mohammed Ghaleb Alaosimi"
   },
   {
-    "id": "brand-visual",
-    "src": "/profile-gallery/mghal-brand-visual-01.png",
-    "kind": "identity",
-    "titleAr": "بانر الهوية البصرية M.GH.AL",
-    "titleEn": "M.GH.AL visual identity banner",
-    "altAr": "تصميم بانر أزرق لهوية M.GH.AL يعرض الاسم والعناصر البصرية للعلامة الشخصية",
-    "altEn": "Blue M.GH.AL visual identity banner presenting the personal brand name and graphic elements"
+    id: "brand-visual",
+    src: "/profile-gallery/mghal-brand-visual-01.png",
+    kind: "identity",
+    titleAr: "بانر الهوية البصرية M.GH.AL",
+    titleEn: "M.GH.AL visual identity banner",
+    altAr: "تصميم بانر أزرق لهوية M.GH.AL يعرض الاسم والعناصر البصرية للعلامة الشخصية",
+    altEn: "Blue M.GH.AL visual identity banner presenting the personal brand name and graphic elements"
   },
   {
-    "id": "brand-portrait",
-    "src": "/profile-gallery/mghal-brand-portrait-visual.png",
-    "kind": "identity",
-    "titleAr": "بورتريه الهوية البصرية",
-    "titleEn": "Brand portrait visual",
-    "altAr": "تصميم بورتريه فني ضمن الهوية البصرية الشخصية M.GH.AL",
-    "altEn": "Artistic portrait artwork created for the M.GH.AL personal visual identity"
+    id: "brand-portrait",
+    src: "/profile-gallery/mghal-brand-portrait-visual.png",
+    kind: "identity",
+    titleAr: "بورتريه الهوية البصرية",
+    titleEn: "Brand portrait visual",
+    altAr: "تصميم بورتريه فني ضمن الهوية البصرية الشخصية M.GH.AL",
+    altEn: "Artistic portrait artwork created for the M.GH.AL personal visual identity"
   }
 ] as const;
 export async function generateMetadata(): Promise<Metadata> {
