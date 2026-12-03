@@ -57,8 +57,10 @@
 ## P2 — Render legacy infrastructure
 
 - [x] Inventory 15 Render services linked to the M.GH.AL repository.
+- [x] Inspect the latest deployment status for all 15 services: 9 are `live`, 6 are `build_failed`.
+- [x] Identify `mghal-official` as a live static deployment tracking `main`, with auto-deploy enabled and URL `https://mghal-official.onrender.com`.
 - [ ] Confirm no DNS, inbound traffic, external API dependency, or required rollback dependency remains on Render URLs.
-- [ ] Obtain explicit owner approval before suspending, archiving, or deleting any legacy service. All 15 inventoried services were unsuspended and auto-deploy enabled; no Render resource was modified.
+- [ ] Obtain explicit owner approval before disabling auto-deploy, suspending, archiving, or deleting any legacy service. All 15 inventoried services were unsuspended and auto-deploy enabled; no Render resource was modified.
 - [x] Distinguish the separate Debwan services/database and the separate Neon `mghal-digital-os` project from the M.GH.AL portfolio scope.
 
 ## P3 — Browser and human acceptance
