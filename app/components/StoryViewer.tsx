@@ -13,7 +13,7 @@ export default function StoryViewer({items,startIndex=0,onClose,en=false}:Props)
  const next=useCallback(()=>setIndex(i=>(i+1)%items.length),[items.length]),prev=useCallback(()=>setIndex(i=>(i-1+items.length)%items.length),[items.length]);
  useEffect(()=>{if(paused||!items.length)return;const timer=window.setInterval(()=>setProgress(p=>{if(p>=96){next();return 0}return p+4}),160);return()=>window.clearInterval(timer)},[paused,next,items.length]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();if(e.key==='ArrowRight')en?next():prev();if(e.key==='ArrowLeft')en?prev():next();if(e.key===' '){e.preventDefault();setPaused(p=>!p)}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[en,next,onClose,prev]);
- const toggle=(key:string,id:string,setter:(v:Set<string>)=>void,current:Set<string>)=>{const n=new Set(current);n.has(id)?n.delete(id):n.add(id);setter(n);writeSet(key,n)};
+ const toggle=(key:string,id:string,setter:(v:Set<string>)=>void,current:Set<string>)=>{const n=new Set(current);n.has(id)?n.delete(id):n.add(id);setter(n);writeSet(key,n);if(key===LIKE_KEY)window.dispatchEvent(new Event('mghal:photo-like-change'))};
  if(!item)return null;
  return <div className="mghal-story-overlay" role="dialog" aria-modal="true" aria-label={en?'Photo stories':'قصص الصور'}>
   <div className="mghal-story-progress">{items.map((x,i)=><span key={x.id}><i style={{width:i<index?'100%':i===index?progress+'%':'0%'}}/></span>)}</div>
