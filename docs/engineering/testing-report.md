@@ -9,7 +9,7 @@ Latest main workflow: M.GH.AL Next.js quality checks, run 46079746633, commit b0
 - Initial quality run 47152510115 failed at test:sitemap because normalize-legacy-html-links.mjs re-added /profile and /en/profile.
 - Root cause fixed by removing profile from the normalizer's legacy sitemap list and changing the project-page generator navigation to the localized homepage.
 - Follow-up quality run 47153129365 passed on commit 36b01438f3ff287f46f9c09d73aa673fef7315b3.
-- Application-code head `ad708c092495808a4865bcbb4cf9ffaa19d7fabd` passed quality run 47155654246; live smoke run 47155654118 also passed. Final PR head `502b137851c8235c3e1523b683dc2111b9a9a55e` is a documentation-only follow-up with no application-code changes.
+- Application-code head `ad708c092495808a4865bcbb4cf9ffaa19d7fabd` passed quality run 47155654246; live smoke run 47155654118 also passed. Subsequent PR-head commits only update audit documentation; no application code changed after the tested application-code head.
 - Latest Vercel Preview deployment `dpl_D4S6q3u4TFnY7RMyWCVcfHJwwU65` is READY.
 
 ## Final quality workflow

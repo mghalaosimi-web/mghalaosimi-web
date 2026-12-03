@@ -27,4 +27,4 @@
 - GitHub inventory: 80 PRs (21 open), 87 branches, zero issues; no rulesets returned, direct branch protection query denied.
 - Render inventory: 15 portfolio services provisioned, unsuspended, auto-deploy enabled; sampled latest builds failed. No Render resource changed.
 
-- Final PR head advanced to 502b137851c8235c3e1523b683dc2111b9a9a55e with documentation-only corrections; tested application code remains at ad708c092495808a4865bcbb4cf9ffaa19d7fabd.
+- Documentation-only follow-up commits updated the final report and test evidence; tested application code remains at ad708c092495808a4865bcbb4cf9ffaa19d7fabd.

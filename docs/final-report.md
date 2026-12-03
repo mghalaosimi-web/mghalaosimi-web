@@ -4,6 +4,7 @@
 - Fix branch: fix/seo-consolidate-profile-route-2026-12-03
 - Final branch head: `502b137851c8235c3e1523b683dc2111b9a9a55e8`
 - Application-code head validated by CI: `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`
+- Subsequent PR commits only update audit documentation; no application code changed after the validated code head.
 - PR: #80 (open, unmerged, mergeable)
 
 ## Delivery status
