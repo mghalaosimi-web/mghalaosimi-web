@@ -81,6 +81,8 @@ assert.doesNotMatch(mediaMigration, /\b(?:DROP|TRUNCATE)\s+(?:TABLE|COLUMN|INDEX
 assert.ok(client.includes("الريلز (Reels)"));
 assert.ok(client.includes("snap-y snap-mandatory"));
 assert.ok(client.includes("isDemo"));
+assert.ok(client.includes("disabled={isLiked}"));
+assert.ok(!client.includes("disabled={isLiked||post.isDemo}"));
 assert.ok(client.includes('mediaType==="video"'));
 assert.ok(client.includes("projectUrl"));
 assert.ok(storyViewer.includes("Share2"));
