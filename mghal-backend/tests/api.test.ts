@@ -25,7 +25,8 @@ describe("public social client invariants",()=>{
   expect(source).toContain("consent:consent.checked");
   expect(source).toContain("/api/public/followers/guest");
   expect(source).toContain("guestFollow:'تابع كمستخدم مجهول'");
-  expect(source).toContain("guestFollow.hidden=false");
+  expect(source).toContain("setMode('quick')");
+  expect(source).toContain("quickFollow:'متابعة سريعة'");
  });
  it("exposes accessible loading, pressed, status, and explanatory states",()=>{
   expect(source).toContain("aria-busy");
