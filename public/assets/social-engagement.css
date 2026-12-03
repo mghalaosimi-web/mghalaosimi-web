@@ -182,7 +182,8 @@ html[data-mghal-theme="dark"] .mghal-reaction-like{
   color:inherit;
   box-shadow:none;
 }
-.mghal-compact-follow-bar .mghal-follow-copy{display:none}
+.mghal-compact-follow-bar .mghal-follow-copy{display:block;flex:0 0 auto;min-width:0}
+.mghal-compact-follow-bar .mghal-follow-copy>*:not(.mghal-follower-counts){display:none!important}
 .mghal-compact-follow-bar .mghal-follow-form{
   width:100%;
   display:flex;
