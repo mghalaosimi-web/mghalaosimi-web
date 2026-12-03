@@ -3,8 +3,8 @@
 
 ## P1 — Profile consolidation
 - [x] Fix sitemap normalizer and generated project navigation so they no longer restore the legacy profile path.
-- [x] Pass quality CI on application-code head (run 47155654246).
-- [x] Pass live Production HTTP/SEO/security smoke (run 47155654118).
+- [x] Pass quality CI on latest application-code head (run 47159920382).
+- [x] Pass live Production HTTP/SEO/security smoke (run 47159920505).
 - [x] Confirm Preview sitemap has 66 URLs and excludes /profile and /en/profile.
 - [x] Inspect Production Search Console: /profile and /en/profile remain indexed with self-canonicals.
 - [ ] Obtain owner review and explicit merge authorization for PR #80.
@@ -14,7 +14,8 @@
 - [x] Refresh sitemap status: 68 submitted web URLs, 25 image entries, zero processing errors/warnings, last downloaded 2026-11-29.
 - [x] Refresh finalized Search performance (2026-11-03 to 2026-11-30): 54 clicks, 117 impressions, 46.15% CTR, average position 2.91.
 - [x] Inspect /, /profile, /en/profile, /labs, /photos, /credentials, /skills, /projects, and /en.
-- [ ] Improve contextual internal links to /labs and /photos, then request user-side indexing and reinspect.
+- [x] Add /photos to shared primary navigation and verify in Preview; /photos returns HTTP 200 with correct canonical and sitemap inclusion.
+- [ ] After Production release, reinspect /labs and /photos and assess whether Google discovers/crawls them.
 - [ ] Inspect representative project-detail URLs and additional English routes.
 - [ ] Obtain full Page Indexing report from Search Console UI; connector does not expose complete report URL lists/counts.
 
