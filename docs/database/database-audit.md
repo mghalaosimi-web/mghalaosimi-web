@@ -15,4 +15,6 @@ Migration ledger columns: id, checksum, applied_at. Only IDs and timestamps were
 ## Production connection limitation
 Vercel confirms a Production DATABASE_URL variable exists, but its value was not decrypted. This confirms presence, not that it points to this Neon project. Verify via safe health check or non-secret project identifier.
 
+Render workspace inventory showed only one Render Postgres instance, `debwan-live-db`, associated with the separate Debwan service. No Render Postgres database for M.GH.AL was found.
+
 All Neon inspection was read-only. No writes, migrations, schema/role changes, restores, resets, branch creation, or deletions occurred.

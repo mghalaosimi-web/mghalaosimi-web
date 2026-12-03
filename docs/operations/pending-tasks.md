@@ -18,7 +18,7 @@
 - [ ] Run authenticated mobile/desktop browser and accessibility acceptance.
 
 ## P2 — GitHub governance
-- [ ] Classify 20 open PRs as active, superseded, duplicate, or blocked.
+- [ ] Classify 21 open PRs as active, superseded, duplicate, or blocked.
 - [ ] Review 13 closed-unmerged PRs before archival.
 - [ ] Review branch rulesets; branch API marked none of 86 branches protected.
 - [ ] Avoid wholesale merges of old recovery branches.
@@ -28,6 +28,12 @@
 - [ ] Identify canonical migration runner and reconcile split directories.
 - [ ] Verify backup branch recoverability without restoring it.
 - [ ] Exercise production health/API endpoints with non-destructive requests.
+
+## P2 — Render legacy infrastructure
+- [ ] Review 15 provisioned M.GH.AL Render services; all are unsuspended with auto-deploy enabled.
+- [ ] Confirm no DNS, inbound traffic, or required rollback dependency remains on the public Render URLs.
+- [ ] Obtain explicit owner approval before suspending or archiving any service. No Render resource was modified in this audit.
+- [ ] Confirm the separate mghal-digital-os service and Debwan Postgres are not part of the portfolio scope.
 
 ## P3 — Performance
 - [ ] Obtain Lighthouse/lab measurements and field Core Web Vitals.

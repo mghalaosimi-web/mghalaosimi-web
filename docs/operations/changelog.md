@@ -2,7 +2,7 @@
 
 ## 2026-12-03 — Initial connected-provider audit
 - Confirmed GitHub repository and main baseline b08744478ee05f6f829d3533bc19f8913c9f20ea.
-- Enumerated 86 branches and 79 PRs.
+- Enumerated 87 branches and 80 PRs after creating PR #80; 21 PRs are open.
 - Confirmed latest main CI run 46079746633 succeeded.
 - Confirmed Vercel Production deployment READY and official alias.
 - Confirmed no Vercel runtime error clusters in preceding seven days.
@@ -13,3 +13,10 @@
 - Identified duplicate legacy profile URLs and stale homepage sitemap lastmod.
 - Created branch fix/seo-consolidate-profile-route-2026-12-03.
 - No merge, production deployment, database mutation, resource deletion, or secret read.
+
+## 2026-12-03 — Render inventory
+- Render workspace contains 15 provisioned services tied to the portfolio repository; all are unsuspended with auto-deploy enabled.
+- The latest mghal-official main-branch deployment and four sampled legacy service deployments report build_failed.
+- No M.GH.AL Render Postgres database was found; the workspace's Render Postgres instance belongs to Debwan.
+- No Render resource was suspended, deleted, or modified; cleanup requires owner approval after dependency/traffic checks.
+- Confirmed Vercel production API health/readiness return HTTP 200 with database connected and unauthenticated admin API returns 401.

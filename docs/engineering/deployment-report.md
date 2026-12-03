@@ -17,5 +17,8 @@ Project metadata also reports live:false, conflicting with READY deployment and 
 ## Runtime and environment
 No runtime error clusters returned for preceding seven days. Environment variable inventory read with decryption disabled: DATABASE_URL exists for Production; MGHAL_API_BASE appeared only for Development. No secret values read. Exact database target is unverified.
 
+## Render legacy inventory
+The Render workspace contains 15 provisioned services tied to this repository. All 15 are unsuspended and have auto-deploy enabled, but the latest deployment of the main-branch `mghal-official` static site failed on 2026-11-27; four sampled older service deployments also report `build_failed`. The only Render Postgres database belongs to the separate Debwan product. No evidence shows Render is in the current Production request path: the official site is on Vercel, Production `MGHAL_API_BASE` is absent from the environment-name inventory, and the Vercel API reports PostgreSQL connected. No Render resources were changed.
+
 ## Release decision
 No deployment created or promoted. Proposed fix is on a dedicated branch and requires CI, PR review, and owner authorization. No merge or Production deployment performed.

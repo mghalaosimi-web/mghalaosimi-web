@@ -13,14 +13,16 @@ A live legacy identity route was found: `/profile` and `/en/profile` remain in p
 | Area | Observed state | Evidence |
 |---|---|---|
 | GitHub | Connected; public repository; default branch main | Repository API |
-| Branches | 86 listed; none marked protected | Branch API |
-| Pull requests | 79 total: 20 open, 59 closed; 46 merged, 13 closed unmerged | Pull request API |
+| Branches | 87 listed; none marked protected | Branch API |
+| Pull requests | 80 total: 21 open, 59 closed; 46 merged, 13 closed unmerged | Pull request API |
 | Main CI | Latest workflow run succeeded | Run 46079746633 |
 | Vercel | Latest production deployment READY; official alias attached | Project/deployment APIs |
 | Runtime errors | No clusters in preceding 7 days | Vercel runtime errors |
 | Neon | mghal-portfolio-db, PostgreSQL 17, main ready | Neon APIs |
 | Migrations | Nine ledger rows on main | Read-only query |
 | Cloudflare | Two Workers; no D1 databases; Pages project edunivora | Cloudflare inventory |
+| Render | 15 M.GH.AL repository services provisioned, all unsuspended with auto-deploy enabled; sampled latest builds failed | Render service/deploy inventory |
+| Production API | `/api/health` and `/api/ready` return 200/database connected; unauthenticated admin projects returns 401 | Vercel live HTTP checks |
 | Search Console | Connected property, siteOwner permission | GSC property listing |
 
 ## Priority findings
@@ -30,8 +32,9 @@ A live legacy identity route was found: `/profile` and `/en/profile` remain in p
 4. Reconcile 20 open PRs and 13 closed-unmerged PRs; do not bulk-close or merge.
 5. Confirm Production DATABASE_URL target without exposing its value. The variable exists, but its value was not read.
 6. Reconcile migration file placement and document the authoritative runner.
+7. Review and retire stale Render services only after explicit owner approval and traffic/dependency checks.
 
 ## Validation
-The branch quality workflow passed on final commit `36b01438f3ff287f46f9c09d73aa673fef7315b3` (run 47153129365); live HTTP/SEO/security smoke passed (run 47153129368). Preview deployment `dpl_EieBiwBx6QYZwHbigvmn68dbvSmb` is READY. No Production deployment, PR merge, database migration, data deletion, secret read, or Cloudflare mutation was performed.
+The final branch quality workflow passed on commit `266e8759102b35664f15a2d5e57f9ea9742fa4fc` (run 47154276046); live HTTP/SEO/security smoke passed (run 47154275932). Preview deployment `dpl_4pS3SBdANCm5T4VK5qaUZFUUqZJH` is READY. No Production deployment, PR merge, database migration, data deletion, secret read, or Cloudflare mutation was performed.
 
 See [pending tasks](operations/pending-tasks.md) and [final report](final-report.md).

@@ -9,6 +9,7 @@
 | OPS-001 | P2 | Vercel project reports live:false with READY deployment and alias | Project/deployment APIs | Clarify provider semantics | Open |
 | OPS-002 | P2 | 20 open and 13 closed-unmerged PRs | GitHub PR API | Classify; no bulk actions | Open |
 | DB-001 | P2 | Migration SQL split across two directories | Repository tree and Neon ledger | Identify authoritative runner and reconcile layout | Open |
-| GOV-001 | P2 | No branch marked protected among 86 | GitHub branches API | Review rulesets and CI requirements | Open |
+| GOV-001 | P2 | No branch marked protected among 87 | GitHub branches API | Review rulesets and CI requirements | Open |
+| OPS-003 | P2 | 15 Render services for the portfolio remain provisioned, unsuspended, and auto-deploy enabled; sampled recent deploys failed | Render workspace/service/deploy APIs | Owner-approved suspension/archive after traffic, DNS, and dependency checks | Open |
 
 No production or database changes were performed.

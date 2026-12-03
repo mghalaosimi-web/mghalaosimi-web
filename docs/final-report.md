@@ -7,7 +7,7 @@
 Initial connected-provider audit and scoped corrective change set. Not a final Production release. The correction is on a separate branch; CI passed and PR review/merge approval remain required.
 
 ## Original state
-GitHub repository and Vercel project connected. Latest Production deployment READY and official alias attached. Main CI succeeded. Neon portfolio main branch READY with nine migration rows. Cloudflare has two Workers, no D1 databases, and one unrelated Pages project. Search Console sitemap processing reports zero errors/warnings.
+GitHub repository and Vercel project connected. Latest Production deployment READY and official alias attached. Main CI succeeded. Neon portfolio main branch READY with nine migration rows. Cloudflare has two Workers, no D1 databases, and one unrelated Pages project. Render has 15 provisioned portfolio services, all unsuspended with auto-deploy enabled; sampled latest deployments failed, and no Render Postgres database belongs to M.GH.AL. Search Console sitemap processing reports zero errors/warnings.
 
 ## Confirmed findings
 - /profile and /en/profile remain separately indexable and self-canonicalized.
@@ -16,18 +16,18 @@ GitHub repository and Vercel project connected. Latest Production deployment REA
 - /labs is listed in sitemap but unknown to Google.
 - Vercel Production DATABASE_URL variable exists; value intentionally not read.
 - Migration SQL split between backend directories.
-- GitHub inventory: 20 open PRs, 13 closed-unmerged PRs.
+- GitHub inventory: 21 open PRs, 13 closed-unmerged PRs; 87 branches listed and none marked protected.
 
 ## Root cause: the CI sitemap normalizer automatically appended legacy static page URLs, including profile, and the project-page generator emitted navigation links to that route. The first CI run exposed this regression; the follow-up removes profile from the normalizer's legacy sitemap list and changes generated project navigation to the homepage.\n\nCorrective changes prepared
 301 redirects for legacy profile paths; middleware guard; removal of two sitemap entries; homepage lastmod correction; regression tests; engineering and operational documentation.
 
 ## Validation
-Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. Final branch quality CI run 47153129365 passed all steps on commit `36b01438f3ff287f46f9c09d73aa673fef7315b3`; live smoke run 47153129368 passed. Preview deployment `dpl_EieBiwBx6QYZwHbigvmn68dbvSmb` is READY. Preview requests for all four legacy profile paths resolved to the correct localized homepage canonical. The tool follows same-origin redirects, so direct intermediate HTTP status is not asserted. No local lint/build executed in this connector-only pass.
+Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. Final branch quality CI run 47154276046 passed all steps on commit `266e8759102b35664f15a2d5e57f9ea9742fa4fc`; live smoke run 47154275932 passed. Preview deployment `dpl_4pS3SBdANCm5T4VK5qaUZFUUqZJH` is READY. Preview requests for all four legacy profile paths resolved to the correct localized homepage canonical. The tool follows same-origin redirects, so direct intermediate HTTP status is not asserted. No local lint/build executed in this connector-only pass.
 
 ## Safety
-No PR merged. No Production deployment created/promoted. No Neon writes or migrations. No Cloudflare resources created/deleted. No secret values read.
+No PR merged. No Production deployment created/promoted. Fifteen legacy Render services remain provisioned and require owner-approved cleanup; none were changed. No Neon writes or migrations. No Cloudflare or Render resources created/deleted/modified. No secret values read.
 
 ## Conclusion
-The application is deployed and sampled primary pages are indexed. The principal confirmed SEO inconsistency is the separately indexed legacy profile route. A targeted fix is prepared but must pass CI, receive review, and have explicit merge/deployment authorization before affecting Production.
+The Production API health and readiness endpoints both returned HTTP 200 with database connected; an unauthenticated admin-projects request returned HTTP 401. Security headers were present. The application is deployed and sampled primary pages are indexed. The principal confirmed SEO inconsistency is the separately indexed legacy profile route. A targeted fix is prepared but must pass CI, receive review, and have explicit merge/deployment authorization before affecting Production.
 
 See [pending tasks](operations/pending-tasks.md).
