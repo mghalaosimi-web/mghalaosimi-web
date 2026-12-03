@@ -50,13 +50,13 @@ jobs:
       - run: npm run build
       - name: Install Chromium for mobile acceptance captures
         run: npx --yes playwright@1.57.0 install --with-deps chromium
-      - name: Capture 375px acceptance screenshots
+      - name: Capture certificate archive and detail at 375px and 1440px
         run: bash scripts/capture-mobile-acceptance.sh
-      - name: Upload mobile acceptance screenshots
+      - name: Upload certificate acceptance screenshots
         uses: actions/upload-artifact@v6
         with:
-          name: mghal-mobile-acceptance-375px
-          path: artifacts/mobile-acceptance/*.png
+          name: mghal-certificate-acceptance-375-1440
+          path: artifacts/certificate-acceptance/*.png
           if-no-files-found: error
           retention-days: 7
 
