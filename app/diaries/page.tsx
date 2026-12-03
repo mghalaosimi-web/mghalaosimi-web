@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import DiariesExperience from "./DiariesExperience";
+import StoryRail from "./StoryRail";
 import { getDailyPosts } from "../../lib/mghal-api-runtime.mjs";
 import { localizedAlternates, localizedSocialMetadata } from "../../lib/seo";
 
@@ -24,11 +25,12 @@ export default async function DiariesPage() {
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const posts = await getDailyPosts(50);
   return <main className="mghal-archive mghal-diaries-page" id="main">
+    <StoryRail en={en}/>
     <header className="mghal-archive-hero">
       <span className="mghal-eyebrow">M.GH.AL / PERSONAL JOURNAL</span>
       <h1>{en ? "Daily Diaries" : "يومياتي"}</h1>
       <p>{en ? "A public journal of learning, building, and documenting meaningful milestones." : "مساحة عامة لتوثيق التعلّم والعمل ومحطات التطوير والمشاريع."}</p>
     </header>
-    <DiariesExperience posts={posts} en={en}/>
+    <DiariesExperience posts={posts} en={en} hideStories/>
   </main>;
 }
