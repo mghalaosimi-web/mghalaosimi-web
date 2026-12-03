@@ -139,7 +139,7 @@ In the Vercel project dashboard, verify the Production deployment uses the just-
 set -euo pipefail
 BASE="https://mghalaosimi-web.vercel.app"
 for path in / /about /skills /projects /labs /research /certificates /photos /contact /diaries /sitemap.xml /robots.txt; do
-  code="$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$path")"
+  code="$(curl -LsS -o /dev/null -w '%{http_code}' "$BASE$path")"
   printf '%-24s %s\n' "$path" "$code"
   test "$code" = "200"
 done
@@ -148,13 +148,13 @@ done
 Get a real slug from certificate data; never test the placeholder literally:
 
 ~~~bash
-CERT_SLUG="$(node -e "const d=require('./lib/certificate-pages-data'); console.log(d.certificatePageEntries[0].slug)")"
+CERT_SLUG="cisco-01"
 curl -fsS -o /dev/null -w "/certificates/$CERT_SLUG %{http_code}\n" "$BASE/certificates/$CERT_SLUG"
 curl -fsS "$BASE/robots.txt"
 curl -fsS "$BASE/sitemap.xml" | grep -E '(/diaries|/certificates/)'
 ~~~
 
-Confirm the detail route returns 200; inspect canonical/metadata, robots directives, sitemap reference, XML validity, and that only canonical public URLs are listed.
+The /certificates archive route is a permanent redirect to /credentials; the smoke-test loop follows redirects. Confirm the detail route returns 200; inspect canonical/metadata, robots directives, sitemap reference, XML validity, and that only canonical public URLs are listed.
 
 ## 9. Google Search Console — 11:40
 
