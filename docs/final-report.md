@@ -4,7 +4,7 @@
 - Fix branch: fix/seo-consolidate-profile-route-2026-12-03
 
 ## Delivery status
-Initial connected-provider audit and scoped corrective change set. Not a final Production release. The correction is on a separate branch; CI and PR review are required.
+Initial connected-provider audit and scoped corrective change set. Not a final Production release. The correction is on a separate branch; CI passed and PR review/merge approval remain required.
 
 ## Original state
 GitHub repository and Vercel project connected. Latest Production deployment READY and official alias attached. Main CI succeeded. Neon portfolio main branch READY with nine migration rows. Cloudflare has two Workers, no D1 databases, and one unrelated Pages project. Search Console sitemap processing reports zero errors/warnings.
@@ -22,7 +22,7 @@ GitHub repository and Vercel project connected. Latest Production deployment REA
 301 redirects for legacy profile paths; middleware guard; removal of two sitemap entries; homepage lastmod correction; regression tests; engineering and operational documentation.
 
 ## Validation
-Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. New branch CI pending at authoring time. No local lint/build executed in this connector-only pass.
+Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. Final branch quality CI run 47153129365 passed all steps on commit `36b01438f3ff287f46f9c09d73aa673fef7315b3`; live smoke run 47153129368 passed. Preview deployment `dpl_EieBiwBx6QYZwHbigvmn68dbvSmb` is READY. Preview requests for all four legacy profile paths resolved to the correct localized homepage canonical. The tool follows same-origin redirects, so direct intermediate HTTP status is not asserted. No local lint/build executed in this connector-only pass.
 
 ## Safety
 No PR merged. No Production deployment created/promoted. No Neon writes or migrations. No Cloudflare resources created/deleted. No secret values read.

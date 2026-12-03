@@ -2,12 +2,13 @@
 - Updated: 2026-12-03
 
 ## P1 — Profile consolidation
-- [ ] Wait for GitHub Actions on fix/seo-consolidate-profile-route-2026-12-03.
-- [ ] Fix CI failures and rerun on final PR head.
-- [ ] Review PR diff and verify all four legacy URL redirects.
-- [ ] Confirm sitemap copies match and contain 66 URLs.
-- [ ] Obtain owner review and merge approval.
-- [ ] After authorized deployment, verify production redirects and inspect legacy URLs in Search Console.
+- [x] Fix the sitemap normalizer and generated project navigation so they no longer restore the legacy profile path.
+- [x] Pass quality CI on final branch head (run 47153129365).
+- [x] Pass live Production HTTP/SEO/security smoke (run 47153129368).
+- [x] Confirm Vercel Preview READY and inspect all four legacy paths resolving to localized homepage canonicals.
+- [x] Confirm sitemap source copies are identical and exclude both legacy profile URLs.
+- [ ] Obtain owner review and explicit merge approval for PR #80.
+- [ ] After authorized deployment, verify direct HTTP 301 responses on Production and inspect legacy URLs in Search Console.
 
 ## P2 — SEO
 - [ ] Investigate internal discovery and crawl signals for /labs.

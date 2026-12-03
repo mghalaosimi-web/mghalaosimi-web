@@ -7,7 +7,7 @@
 ## Executive status
 The site is deployed on Vercel; its official domain is an alias of a READY production deployment. The latest main-branch GitHub Actions quality workflow succeeded. Search Console confirms the homepage and sampled primary content routes are crawlable and indexed. The submitted sitemap is processed with zero reported errors or warnings.
 
-A live legacy identity route was found: `/profile` and `/en/profile` remain in public HTML, middleware, rewrite rules, and sitemap. Search Console reports both as indexed with self canonicals. This conflicts with the product rule that the homepage is the one official profile. A scoped fix is prepared on branch `fix/seo-consolidate-profile-route-2026-12-03`; it is not merged or deployed.
+A live legacy identity route was found: `/profile` and `/en/profile` remain in public HTML, middleware, rewrite rules, and sitemap. Search Console reports both as indexed with self canonicals. This conflicts with the product rule that the homepage is the one official profile. A scoped fix is implemented on branch `fix/seo-consolidate-profile-route-2026-12-03`; it is not merged or deployed.
 
 ## Provider state
 | Area | Observed state | Evidence |
@@ -32,6 +32,6 @@ A live legacy identity route was found: `/profile` and `/en/profile` remain in p
 6. Reconcile migration file placement and document the authoritative runner.
 
 ## Validation
-Existing main CI is green. New branch CI has not completed at authoring time. No Production deployment, PR merge, database migration, data deletion, secret read, or Cloudflare mutation was performed.
+The branch quality workflow passed on final commit `36b01438f3ff287f46f9c09d73aa673fef7315b3` (run 47153129365); live HTTP/SEO/security smoke passed (run 47153129368). Preview deployment `dpl_EieBiwBx6QYZwHbigvmn68dbvSmb` is READY. No Production deployment, PR merge, database migration, data deletion, secret read, or Cloudflare mutation was performed.
 
 See [pending tasks](operations/pending-tasks.md) and [final report](final-report.md).
