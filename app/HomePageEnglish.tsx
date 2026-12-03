@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {ArrowUpRight,Code2,GraduationCap,Layers3,Github,Linkedin,Award,MessageCircle,Phone} from 'lucide-react';
 import {projects} from '../data/projects';
+import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 
 const projectCopy:Record<string,{label:string;summary:string}>={
 'waynah':{label:'Local Geographic Discovery',summary:'A Yemen-focused platform for trusted local geographic information and discovery.'},
