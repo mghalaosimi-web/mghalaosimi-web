@@ -127,6 +127,9 @@ for (const slug of ["humanity-system", "mghal-esdp"]) {
   for (const language of ["ar", "en"]) assert.ok(!existsSync(new URL("../public/" + (language === "en" ? "en/" : "") + "projects/" + slug + "/index.html", import.meta.url)), "Private static project page must not exist: " + slug + " / " + language);
 }
 
+for (const [name, records] of [["public search index", publicSearchIndex], ["legacy root search index", legacySearchIndex]]) {
+  assert.ok(!records.some(record => ["/profile", "/profile.html", "/en/profile", "/en/profile.html"].includes(record.url)), name + ": a separate profile result must not be indexed.");
+}
 const indexedPublicProjects = publicSearchIndex.filter(record => /^\/projects\/[a-z0-9-]+$/.test(record.url));
 assert.equal(indexedPublicProjects.length, 19, "All public project records must be present in the public search index.");
 assert.ok(indexedPublicProjects.some(record => record.title === "CryptoLab-X"), "CryptoLab-X must be indexed as a separate public project.");
