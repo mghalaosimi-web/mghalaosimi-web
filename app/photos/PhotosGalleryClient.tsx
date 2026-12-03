@@ -9,7 +9,7 @@ function readLikes():Set<string>{try{const x=JSON.parse(localStorage.getItem(LIK
 function saveLikes(x:Set<string>){try{localStorage.setItem(LIKE_KEY,JSON.stringify([...x]))}catch{/* Storage can be unavailable. */}}
 export default function PhotosGalleryClient({photos,en}:{photos:readonly Photo[];en:boolean}){
  const [tab,setTab]=useState<'personal'|'identity'>('personal'),[storyOpen,setStoryOpen]=useState(false),[storyStart,setStoryStart]=useState(0),[likes,setLikes]=useState<Set<string>>(new Set());
- useEffect(()=>setLikes(readLikes()),[]);
+ useEffect(()=>{setLikes(readLikes());const sync=()=>setLikes(readLikes());window.addEventListener('mghal:photo-like-change',sync);return()=>window.removeEventListener('mghal:photo-like-change',sync)},[]);
  const filtered=useMemo(()=>photos.filter(p=>p.kind===tab),[photos,tab]);
  const toggle=(id:string)=>{const next=new Set(likes);next.has(id)?next.delete(id):next.add(id);setLikes(next);saveLikes(next)};
  const open=(id?:string)=>{setStoryStart(id?Math.max(0,filtered.findIndex(p=>p.id===id)):0);setStoryOpen(true)};
