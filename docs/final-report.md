@@ -2,7 +2,8 @@
 - Date: 2026-12-03
 - Baseline: main / b08744478ee05f6f829d3533bc19f8913c9f20ea
 - Fix branch: fix/seo-consolidate-profile-route-2026-12-03
-- Final head: `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`
+- Final branch head: `502b137851c8235c3e1523b683dc2111b9a9a55e8`
+- Application-code head validated by CI: `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`
 - PR: #80 (open, unmerged, mergeable)
 
 ## Delivery status
@@ -26,7 +27,7 @@ Corrective changes prepared
 301 redirects for legacy profile paths; middleware guard; removal of two sitemap entries; homepage lastmod correction; regression tests; engineering and operational documentation.
 
 ## Validation
-Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. Final branch quality CI run 47155654246 passed all steps on commit `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`; live smoke run 47155654118 passed. Preview deployment `dpl_D4S6q3u4TFnY7RMyWCVcfHJwwU65` is READY. Preview requests for all four legacy profile paths resolved to the correct localized homepage canonical. The tool follows same-origin redirects, so direct intermediate HTTP status is not asserted. No local lint/build executed in this connector-only pass.
+Main CI run 46079746633 succeeded. Search Console confirms homepage and sampled primary routes indexed; Labs unknown; legacy profile indexed. Vercel error aggregation returned no clusters in preceding seven days. Final branch quality CI run 47155654246 passed all steps on commit `ad708c092495808a4865bcbb4cf9ffaa19d7fabd`; live smoke run 47155654118 passed. Application-code Preview `dpl_D4S6q3u4TFnY7RMyWCVcfHJwwU65` is READY. The final commit is documentation-only and its Preview deployment was still building at the final status check. Preview requests for all four legacy profile paths resolved to the correct localized homepage canonical. The tool follows same-origin redirects, so direct intermediate HTTP status is not asserted. No local lint/build executed in this connector-only pass.
 
 ## Safety
 No PR merged. No Production deployment created/promoted. Fifteen legacy Render services remain provisioned and require owner-approved cleanup; none were changed. No Neon writes or migrations. No Cloudflare or Render resources created/deleted/modified. No secret values read.
