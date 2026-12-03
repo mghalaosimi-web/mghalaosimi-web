@@ -191,4 +191,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 // Rebuild idempotent engagement widgets after browser back/forward cache restores or history navigation.
 window.addEventListener('pageshow',setup);
 window.addEventListener('popstate',()=>{window.setTimeout(setup,0)});
+window.addEventListener('mghal:route-change',()=>{window.setTimeout(setup,0)});
 })();
