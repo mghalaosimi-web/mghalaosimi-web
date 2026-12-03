@@ -22,6 +22,8 @@ The latest GSC data has **not yet caught up with the 2026-12-03 Production relea
 - `/profile` remains reported as indexed with Google canonical `/profile`, last crawled 2026-12-01.
 - `/en/profile` remains reported as indexed with Google canonical `/en/profile`, last crawled 2026-11-21.
 - `/photos` and `/labs` remain “URL is unknown to Google”; their fetch/robots/indexing states are unspecified, not blocked or failed.
+- A sample detail URL, `/projects/waynah`, also returned “URL is unknown to Google” on 2026-12-03. This is one inspected project URL, not a complete project-route inventory.
+- `/en` remains indexed with its localized canonical; last crawl 2026-12-01T21:35:48Z.
 - `/credentials`, `/skills`, and `/projects` remain indexed; last crawls are 2026-11-21, 2026-11-21, and 2026-11-20 respectively.
 - The inspection of `/en/` reports “Page with redirect”; Google canonical is `/en`, which is the intended localized landing page.
 
@@ -37,7 +39,7 @@ Google Web Search, finalized 2026-11-03 to 2026-11-30:
 - Google exposed only two query rows; anonymized queries mean these are not exhaustive.
 
 ## Next actions
-1. In Search Console UI, submit the current sitemap URL `https://mghalaosimi-web.vercel.app/sitemap.xml` again if the interface allows, then use URL Inspection → Request Indexing for the homepage, `/photos`, `/labs`, and the legacy profile URLs after confirming Googlebot sees the new redirects.
+1. In Search Console UI, submit the current sitemap URL `https://mghalaosimi-web.vercel.app/sitemap.xml` again if the interface allows, then use URL Inspection → Request Indexing for the homepage, `/photos`, `/labs`, and a representative detail URL such as `/projects/waynah`, then inspect the legacy profile URLs after confirming Googlebot sees the new redirects.
 2. Reinspect the four legacy paths after Google recrawls; expected final canonicals are `/` and `/en`.
 3. Monitor sitemap Last read and URL Inspection crawl dates; do not report indexing completion until Google returns updated crawl data.
 4. Obtain the full Page Indexing report from Search Console UI; the connected API does not expose the complete URL list or sitewide reason counts.
