@@ -1,5 +1,6 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import SiteSearch from './SiteSearch';
@@ -24,6 +25,25 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     ? '/'
     : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
   const router = useRouter();
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem('mghal:theme');
+      const next = stored === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-mghal-theme', next);
+      setTheme(next);
+    } catch {
+      document.documentElement.setAttribute('data-mghal-theme', 'dark');
+    }
+  }, []);
+
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-mghal-theme', next);
+    setTheme(next);
+    try { window.localStorage.setItem('mghal:theme', next); } catch { /* Storage may be disabled. */ }
+  }
 
   useEffect(() => {
     const activeLink = document.querySelector<HTMLElement>('.mghal-primary-nav a[aria-current="page"]');
@@ -102,6 +122,13 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
         })}
       </nav>
       <SiteSearch isEn={isEn}/>
+      <button type="button" className="mghal-theme-toggle" onClick={toggleTheme}
+        aria-label={theme === 'dark' ? (isEn ? 'Switch to light mode' : 'التبديل إلى الوضع الفاتح') : (isEn ? 'Switch to dark mode' : 'التبديل إلى الوضع الداكن')}
+        aria-pressed={theme === 'light'}
+        title={theme === 'dark' ? (isEn ? 'Light mode' : 'الوضع الفاتح') : (isEn ? 'Dark mode' : 'الوضع الداكن')}>
+        {theme === 'dark' ? <Sun size={17} aria-hidden="true"/> : <Moon size={17} aria-hidden="true"/>}
+        <span>{theme === 'dark' ? (isEn ? 'Light' : 'فاتح') : (isEn ? 'Dark' : 'داكن')}</span>
+      </button>
       <div className="mghal-language" aria-label={isEn ? 'Language' : 'اللغة'}>
         <a href={`/language/ar?next=${encodeURIComponent(localePathname)}`} aria-current={!isEn ? 'page' : undefined} lang="ar">AR</a>
         <span aria-hidden="true">/</span>
