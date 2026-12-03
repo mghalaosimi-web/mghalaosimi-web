@@ -90,7 +90,9 @@ test('internal HTML links use one clean route form and credentials replaces cert
   }
  }
  const sitemap=readFileSync(join(publicRoot,'sitemap.xml'),'utf8');
- assert.doesNotMatch(sitemap,/\/certificates(?:\/|<|$)/i,'sitemap must use credentials routes only');
+ assert.ok(sitemap.includes('https://mghalaosimi-web.vercel.app/certificates</loc>'),'legacy certificates landing URL must remain discoverable');
+ assert.ok(sitemap.includes('https://mghalaosimi-web.vercel.app/credentials</loc>'),'credentials canonical landing URL must remain discoverable');
+ assert.match(sitemap,/https:\/\/mghalaosimi-web\\.vercel\\.app\/certificates\/[a-z0-9-]+<\\/loc>/i,'certificate detail URLs must be present in the sitemap');
 });
 test('sitemap and source HTML navigation expose no .html internal URLs',()=>{
  const sitemap=readFileSync(join(publicRoot,'sitemap.xml'),'utf8');
