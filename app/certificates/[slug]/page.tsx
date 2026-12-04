@@ -22,13 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = en ? entry.nameEn : entry.name;
   const description = en ? entry.descriptionEn : entry.description;
   const canonical = `/certificates/${entry.slug}`;
-  return {
-    title: `${title} | Certificate`,
-    description,
-    alternates: { canonical },
-    openGraph: { type: "article", url: canonical, title, description, siteName: "M.GH.AL" },
-    robots: { index: true, follow: true },
-  };
+  return { title: `${title} | Certificate`, description, alternates: { canonical }, openGraph: { type: "article", url: canonical, title, description, siteName: "M.GH.AL" }, robots: { index: true, follow: true } };
 }
 
 function assetUrl(value: string | null | undefined) {
@@ -41,121 +35,80 @@ export default async function CertificateDetailPage({ params }: { params: Promis
   const entry = getCertificatePageEntry(slug);
   if (!entry) notFound();
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
-  const index = certificatePageEntries.findIndex((item) => item.slug === entry.slug);
-  const previous = index > 0 ? certificatePageEntries[index - 1] : null;
-  const next = index >= 0 && index < certificatePageEntries.length - 1 ? certificatePageEntries[index + 1] : null;
   const title = en ? entry.nameEn : entry.name;
   const description = en ? entry.descriptionEn : entry.description;
   const issuer = entry.provider === "Cisco" ? "Cisco Networking Academy" : entry.provider === "Edraak" ? "Edraak" : entry.provider === "OpenJS" ? "OpenJS Foundation · The Linux Foundation" : "Master EMC · Shiraa 2026";
-  const isArchiveReference = entry.provider === "OpenJS";
   const reference = entry.referenceId;
   const skills = en ? entry.tagsEn : entry.tags;
   const previewHref = assetUrl(entry.preview || entry.badgeImage);
   const badgeHref = assetUrl(entry.badgeImage);
   const fileHref = assetUrl(entry.file);
   const verificationHref = entry.verification;
-  const providerMark = entry.provider === "Cisco" ? "CISCO" : entry.provider === "Edraak" ? "EDRAAK" : entry.provider === "OpenJS" ? "OpenJS" : "EMC";
-  const labels = {
-    all: en ? "All credentials" : "جميع الشهادات",
-    type: en ? (entry.provider === "EMC" ? "Completed workshop" : "Professional credential") : (entry.provider === "EMC" ? "ورشة مكتملة" : "شهادة واعتماد مهني"),
-    verified: en ? "Individual verification available" : "رابط تحقق فردي متاح",
-    notVerified: en ? "No individual verification URL is recorded for this credential." : "لا يوجد رابط تحقق فردي مسجل لهذا الاعتماد.",
-    original: en ? "Original document" : "الوثيقة الأصلية",
-    preview: en ? "Certificate preview" : "معاينة الشهادة",
-    full: en ? "Open full-size image" : "فتح الصورة بالحجم الكامل",
-    file: en ? "Open original certificate file" : "فتح ملف الشهادة الأصلي",
-    verify: en ? "Verify credential with issuer" : "التحقق من الاعتماد لدى الجهة المانحة",
-    about: en ? "About this credential" : "عن الشهادة والاعتماد",
+  const t = {
+    back: en ? "Back to credentials center" : "العودة إلى مركز الشهادات",
+    original: en ? "ORIGINAL DOCUMENT" : "الوثيقة الأصلية",
+    preview: en ? "Certificate document" : "معاينة الشهادة",
+    quality: en ? "Original source image" : "الصورة الأصلية من سجل الشهادة",
+    openImage: en ? "Open full-size image" : "فتح الصورة بالحجم الكامل",
+    openFile: en ? "Open original PDF" : "فتح ملف PDF الأصلي",
+    downloadFile: en ? "Download original PDF" : "تنزيل ملف PDF الأصلي",
+    verify: en ? "Verify with issuing organization" : "التحقق من الشهادة لدى الجهة المانحة",
+    details: en ? "CREDENTIAL DETAILS" : "تفاصيل الاعتماد",
+    about: en ? "About this credential" : "نبذة عن الشهادة",
     issuer: en ? "Issuing organization" : "الجهة المانحة",
     issued: en ? "Issue date" : "تاريخ الإصدار",
-    reference: isArchiveReference ? (en ? "Archive reference" : "مرجع الأرشيف") : (en ? "Credential reference" : "مرجع الاعتماد"),
-    expiry: en ? "Expiry date" : "تاريخ الانتهاء",
-    notProvided: en ? "Not provided in the source record" : "غير مسجل في البيانات المصدرية",
-    skills: en ? "Skills covered" : "المهارات المرتبطة بالشهادة",
+    reference: en ? "Credential reference" : "مرجع الاعتماد",
+    skills: en ? "Skills and competencies" : "المهارات والكفاءات",
     badge: en ? "Digital badge" : "الشارة الرقمية",
-    previous: en ? "Previous credential" : "الشهادة السابقة",
-    next: en ? "Next credential" : "الشهادة التالية",
-    back: en ? "Back to credentials center" : "العودة إلى مركز الشهادات",
+    noFile: en ? "No original PDF file is recorded for this credential." : "لا يوجد ملف PDF أصلي مسجل لهذا الاعتماد.",
+    noVerification: en ? "An individual verification link is not available in the source record." : "لا يتوفر رابط تحقق فردي في سجل المصدر لهذا الاعتماد.",
+    noPreview: en ? "The original certificate image is not available in the source record." : "صورة الشهادة الأصلية غير متاحة في سجل المصدر.",
   };
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "EducationalOccupationalCredential",
-    name: title,
-    credentialCategory: entry.provider,
-    description,
-    url: `${siteUrl}/certificates/${entry.slug}`,
-    recognizedBy: { "@type": "Organization", name: entry.provider },
-    ...(reference ? { identifier: reference } : {}),
-    ...(verificationHref ? { sameAs: verificationHref } : {}),
-  };
+  const jsonLd = { "@context": "https://schema.org", "@type": "EducationalOccupationalCredential", name: title, credentialCategory: entry.provider, description, url: `${siteUrl}/certificates/${entry.slug}`, recognizedBy: { "@type": "Organization", name: issuer }, ...(reference ? { identifier: reference } : {}), ...(verificationHref ? { sameAs: verificationHref } : {}) };
 
   return (
-    <main className="mghal-archive mghal-certificate-detail credential-reference-detail" id="main">
+    <main className="mghal-archive mghal-certificate-detail credential-reference-detail credential-document-page" id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav className="credential-detail-breadcrumb" aria-label={en ? "Breadcrumb" : "مسار التنقل"}>
-        <Link href="/credentials">{labels.all}</Link><span aria-hidden="true">/</span><span>{labels.type}</span>
-      </nav>
-      <header className="credential-reference-header">
-        <div className="credential-reference-kicker"><span>M.GH.AL / PROFESSIONAL CREDENTIAL</span><span className={verificationHref ? "credential-reference-status is-verified" : "credential-reference-status"}>{verificationHref ? labels.verified : (en ? "Source record" : "سجل الاعتماد")}</span></div>
-        <h1>{title}</h1>
-        <p>{description}</p>
-        <div className="credential-reference-meta">
-          <span><small>{labels.issuer}</small><strong>{issuer}</strong></span>
-          <span><small>{labels.issued}</small><strong>{en ? entry.dateEn : entry.date}</strong></span>
-          <span><small>{labels.type}</small><strong>{entry.provider}</strong></span>
+      <header className="credential-document-heading">
+        <div className="credential-document-eyebrow">M.GH.AL / PROFESSIONAL CREDENTIAL</div>
+        <h1>{title}</h1><p>{description}</p>
+        <div className="credential-document-meta">
+          <span><small>{t.issuer}</small><strong>{issuer}</strong></span>
+          <span><small>{t.issued}</small><strong>{en ? entry.dateEn : entry.date}</strong></span>
+          <span><small>{en ? "Credential type" : "نوع الاعتماد"}</small><strong>{entry.provider === "EMC" ? (en ? "Completed workshop" : "ورشة مكتملة") : (en ? "Professional credential" : "شهادة مهنية")}</strong></span>
         </div>
       </header>
 
-      <div className="credential-reference-layout">
-        <section className="credential-reference-document" aria-labelledby="credential-document-title">
-          <div className="credential-reference-section-heading"><div><span>{labels.original}</span><h2 id="credential-document-title">{labels.preview}</h2></div><span>{en ? "Original source artwork" : "الصورة الأصلية من سجل الشهادة"}</span></div>
-          {previewHref ? (
-            <a className="credential-reference-image" href={previewHref} target="_blank" rel="noopener noreferrer" aria-label={labels.full}>
-              <Image src={previewHref} alt={en ? `Certificate: ${title}` : `صورة الشهادة: ${title}`} width={1200} height={900} unoptimized={previewHref.startsWith("http")} />
-              <span>{labels.full} ↗</span>
-            </a>
-          ) : (
-            <div className="credential-reference-art-fallback"><strong>{providerMark}</strong><span>M.GH.AL · CREDENTIAL</span></div>
-          )}
-          <div className="credential-reference-document-actions">
-            {fileHref && <a href={fileHref} target="_blank" rel="noopener noreferrer">{labels.file} ↗</a>}
-            {verificationHref && <a href={verificationHref} target="_blank" rel="noopener noreferrer">{labels.verify} ↗</a>}
-          </div>
-        </section>
+      <section className="credential-document-viewer" aria-labelledby="credential-document-title">
+        <div className="credential-document-viewer-heading">
+          <div><span>{t.original}</span><h2 id="credential-document-title">{t.preview}</h2></div><span>{t.quality}</span>
+        </div>
+        {previewHref ? (
+          <a className="credential-document-image-link" href={previewHref} target="_blank" rel="noopener noreferrer" aria-label={t.openImage}>
+            <Image src={previewHref} alt={en ? `Original certificate document: ${title}` : `وثيقة الشهادة الأصلية: ${title}`} width={1600} height={1200} unoptimized={previewHref.startsWith("http")} className="credential-document-image" priority />
+            <span>{t.openImage} ↗</span>
+          </a>
+        ) : <div className="credential-document-unavailable">{t.noPreview}</div>}
+        <div className="credential-document-actions">
+          {fileHref ? <><a className="is-primary" href={fileHref} target="_blank" rel="noopener noreferrer">{t.openFile} ↗</a><a href={fileHref} download>{t.downloadFile} ↓</a></> : <p className="credential-document-note">{t.noFile}</p>}
+          {verificationHref && <a href={verificationHref} target="_blank" rel="noopener noreferrer">{t.verify} ↗</a>}
+        </div>
+        {!verificationHref && <p className="credential-document-note">{t.noVerification}</p>}
+      </section>
 
-        <aside className="credential-reference-side">
-          <section className="credential-reference-panel">
-            <span className="credential-reference-panel-kicker">{en ? "OVERVIEW" : "نبذة"}</span>
-            <h2>{labels.about}</h2>
-            <p>{description}</p>
-            <dl className="credential-reference-facts">
-              <div><dt>{labels.issuer}</dt><dd>{issuer}</dd></div>
-              <div><dt>{labels.issued}</dt><dd>{en ? entry.dateEn : entry.date}</dd></div>
-              <div><dt>{labels.reference}</dt><dd>{reference ? <CopyCredentialId value={reference} en={en} /> : labels.notProvided}</dd></div>
-              <div><dt>{labels.expiry}</dt><dd>{labels.notProvided}</dd></div>
-            </dl>
-          </section>
-
-          <section className="credential-reference-panel">
-            <span className="credential-reference-panel-kicker">{en ? "COMPETENCIES" : "الكفاءات"}</span>
-            <h2>{labels.skills}</h2>
-            <div className="credential-reference-skills">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
-          </section>
-
-          <section className="credential-reference-panel credential-reference-verification">
-            <span className="credential-reference-panel-kicker">{entry.provider.toUpperCase()} · DIGITAL CREDENTIAL</span>
-            <h2>{labels.badge}</h2>
-            {badgeHref && <a className="credential-reference-badge" href={verificationHref || badgeHref} target="_blank" rel="noopener noreferrer"><Image src={badgeHref} alt={`${entry.provider} badge`} width={120} height={120} unoptimized/><span>{entry.provider}</span></a>}
-            {verificationHref ? <a className="credential-reference-primary-action" href={verificationHref} target="_blank" rel="noopener noreferrer">{labels.verify} ↗</a> : <p className="credential-reference-no-verification">{labels.notVerified}</p>}
-          </section>
-        </aside>
-      </div>
-
-      <nav className="credential-reference-pagination" aria-label={en ? "Browse credentials" : "تصفح الشهادات"}>
-        {previous ? <Link rel="prev" href={`/certificates/${previous.slug}`}><small>{labels.previous}</small><strong>{en ? previous.nameEn : previous.name}</strong></Link> : <span />}
-        {next ? <Link rel="next" href={`/certificates/${next.slug}`}><small>{labels.next}</small><strong>{en ? next.nameEn : next.name}</strong></Link> : <span />}
-      </nav>
-      <div className="credential-reference-back"><Link href="/credentials">{labels.back}</Link></div>
+      <section className="credential-document-details" aria-labelledby="credential-details-title">
+        <div className="credential-document-viewer-heading"><div><span>{t.details}</span><h2 id="credential-details-title">{t.about}</h2></div></div>
+        <p className="credential-document-description">{description}</p>
+        <dl className="credential-document-facts">
+          <div><dt>{t.issuer}</dt><dd>{issuer}</dd></div>
+          <div><dt>{t.issued}</dt><dd>{en ? entry.dateEn : entry.date}</dd></div>
+          {reference && <div><dt>{t.reference}</dt><dd><CopyCredentialId value={reference} en={en} /></dd></div>}
+          <div><dt>{en ? "Record category" : "تصنيف السجل"}</dt><dd>{entry.provider}</dd></div>
+        </dl>
+        {skills.length > 0 && <div className="credential-document-skills"><h3>{t.skills}</h3><div>{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></div>}
+        {badgeHref && <div className="credential-document-badge"><h3>{t.badge}</h3><a href={verificationHref || badgeHref} target="_blank" rel="noopener noreferrer"><Image src={badgeHref} alt={`${entry.provider} digital badge`} width={88} height={88} unoptimized /><span>{entry.provider}</span></a></div>}
+      </section>
+      <footer className="credential-document-footer"><Link href="/credentials">← {t.back}</Link></footer>
     </main>
   );
 }
