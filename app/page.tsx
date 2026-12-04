@@ -96,7 +96,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
   const featured=projects.filter(project=>project.featured).slice(0,3);
   return (
     <main id="main" className="home-v2">
-      <StoryRail/>
+      <StoryRail posts={posts}/>
       <section className="hv-hero" aria-labelledby="home-title">
         <div className="hv-hero-grid" aria-hidden="true"/>
         <div className="hv-hero-copy">
@@ -283,6 +283,6 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
 
 export default async function Home(){
   const locale=(await cookies()).get('portfolio-locale')?.value;
-  const posts=await getDailyPosts(3);
+  const posts=await getDailyPosts(50);
   return locale==='en' ? <HomePageEnglish posts={posts}/> : <HomeArabic posts={posts}/>;
 }

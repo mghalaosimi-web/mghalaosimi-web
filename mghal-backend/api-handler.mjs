@@ -139,12 +139,30 @@ export default {
   let current=null;if(admin&&!setupRoute){current=await actor();if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");}
   const can=async code=>!!(await q("SELECT 1 FROM admin_user_roles ur JOIN role_permissions rp ON rp.role_id=ur.role_id JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=? AND p.code=? LIMIT 1",current?.id||"",code).first());
 
+   const projectFollowMatch=path.match(/^\/api\/public\/projects\/([a-z0-9-]+)\/follow$/);
+   if(projectFollowMatch&&(method==="POST"||method==="DELETE")){
+    const b=await json();
+    if(!b||!validVisitorToken(b.visitorToken)||Object.keys(b).some(key=>key!=="visitorToken"))return fail(400,"VALIDATION_ERROR","A valid visitor session is required");
+    const f=await followerForVisitor(b.visitorToken);
+    if(!f||f.status==="blocked")return fail(401,"VISITOR_SESSION_REQUIRED","Register a visitor session before following projects");
+    const projectSlug=projectFollowMatch[1];
+    if(method==="POST"){await env.DB.query("INSERT INTO follower_project_follows(follower_id,project_slug) VALUES($1,$2) ON CONFLICT(follower_id,project_slug) DO NOTHING",[f.id,projectSlug]);return out({success:true,following:true,projectSlug});}
+    await env.DB.query("DELETE FROM follower_project_follows WHERE follower_id=$1 AND project_slug=$2",[f.id,projectSlug]);
+    return out({success:true,following:false,projectSlug});
+   }
+   if(path==="/api/public/project-follows"&&method==="GET"){
+    const visitorToken=url.searchParams.get("visitorToken")||request.headers.get("X-Visitor-Token")||"";
+    if(!validVisitorToken(visitorToken))return out({data:[]});
+    const f=await followerForVisitor(visitorToken);if(!f||f.status==="blocked")return out({data:[]});
+    const result=await env.DB.query('SELECT project_slug AS "projectSlug" FROM follower_project_follows WHERE follower_id=$1 ORDER BY created_at DESC',[f.id]);
+    return out({data:result.rows.map(row=>row.projectSlug)});
+   }
   if(path==="/api/diaries"&&method==="GET"){
    const requestedTag=url.searchParams.get("tag"),allowedTags=["يوميات","تطوير","مشاريع"];
    if(requestedTag&&!allowedTags.includes(requestedTag))return fail(400,"VALIDATION_ERROR","Invalid diary tag");
    const rawLimit=Number(url.searchParams.get("limit")||20),limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(50,Math.trunc(rawLimit))):20;
    const params=requestedTag?[requestedTag,limit]:[limit];
-   const columns='id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl"';
+   const columns='id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug"';
    const sql=requestedTag
     ?`SELECT ${columns} FROM daily_posts WHERE tag=$1 ORDER BY created_at DESC LIMIT $2`
     :`SELECT ${columns} FROM daily_posts ORDER BY created_at DESC LIMIT $1`;
@@ -154,7 +172,7 @@ export default {
   if(path==="/api/diaries"&&method==="POST"){
    if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");
    if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");
-   const b=await json(),allowedKeys=["slug","title","body","tag","location","imageUrl","isStory","mediaType","isReel","projectUrl"];
+   const b=await json(),allowedKeys=["slug","title","body","tag","location","imageUrl","isStory","mediaType","isReel","projectUrl","projectSlug"];
    if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(b).some(key=>!allowedKeys.includes(key)))return fail(400,"VALIDATION_ERROR","Invalid diary payload");
    const slug=typeof b.slug==="string"?b.slug.trim().toLowerCase():"";
    const title=typeof b.title==="string"?b.title.trim():"";
@@ -166,15 +184,17 @@ export default {
    const mediaType=b.mediaType==="video"?"video":"image";
    const isReel=b.isReel===true;
    const projectUrl=typeof b.projectUrl==="string"?b.projectUrl.trim():"";
+    const projectSlug=typeof b.projectSlug==="string"?b.projectSlug.trim().toLowerCase():(projectUrl.match(/^\/projects\/([a-z0-9-]+)(?:\/|$)/)?.[1]||"");
    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>100||title.length<2||title.length>160||body.length<1||body.length>8000||!["يوميات","تطوير","مشاريع"].includes(tag)||location.length>160||typeof b.isStory!=="boolean"||(b.mediaType!==undefined&&!["image","video"].includes(b.mediaType))||(b.isReel!==undefined&&typeof b.isReel!=="boolean"))return fail(400,"VALIDATION_ERROR","Check slug, title, body, tag, location and media fields");
    if(imageUrl&&(!imageUrl.startsWith("/")||imageUrl.startsWith("//")||imageUrl.includes("\\")||imageUrl.length>500))return fail(400,"VALIDATION_ERROR","Media URL must be a same-site absolute path");
    if(projectUrl&&(!projectUrl.startsWith("/")||projectUrl.startsWith("//")||projectUrl.includes("\\")||projectUrl.length>300))return fail(400,"VALIDATION_ERROR","Project URL must be a same-site absolute path");
+    if(projectSlug&&!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(projectSlug))return fail(400,"VALIDATION_ERROR","Invalid project slug");
    const duplicate=await env.DB.query("SELECT 1 FROM daily_posts WHERE slug=$1 LIMIT 1",[slug]);
    if(duplicate.rows.length)return fail(409,"SLUG_EXISTS","A diary with this slug already exists");
    const id=crypto.randomUUID();
    const result=await env.DB.query(
-    'INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story,media_type,is_reel,project_url) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl"',
-    [id,slug,title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null]
+    'INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story,media_type,is_reel,project_url,project_slug) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug"',
+    [id,slug,title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null,projectSlug||null]
    );
    return out(result.rows[0],201);
   }

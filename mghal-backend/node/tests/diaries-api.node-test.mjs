@@ -90,8 +90,8 @@ test("diary POST rejects anonymous callers and accepts an authorized admin", asy
   assert.equal(data.slug, payload.slug);
   const insert = queries.find((item) => item.sql.includes("INSERT INTO daily_posts"));
   assert.ok(insert);
-  assert.match(insert.sql, /VALUES\(\$1,\$2,\$3,\$4,\$5,\$6,\$7,\$8,\$9,\$10,\$11\)/);
-  assert.deepEqual(insert.params.slice(1), [payload.slug, payload.title, payload.body, payload.tag, payload.location, payload.imageUrl, payload.isStory, payload.mediaType, payload.isReel, payload.projectUrl]);
+  assert.match(insert.sql, /VALUES\(\$1,\$2,\$3,\$4,\$5,\$6,\$7,\$8,\$9,\$10,\$11,\$12\)/);
+  assert.deepEqual(insert.params.slice(1), [payload.slug, payload.title, payload.body, payload.tag, payload.location, payload.imageUrl, payload.isStory, payload.mediaType, payload.isReel, payload.projectUrl, "waynah"]);
 });
 
 test("diary like increments the count with one atomic parameterized update", async () => {
