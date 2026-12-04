@@ -400,3 +400,29 @@ html[data-mghal-theme="light"] .credential-document-actions a{color:#172b4d}
  .credential-document-facts{grid-template-columns:1fr 1fr;gap:7px}
  .credential-document-facts>div{padding:8px}
 }
+
+/* Standalone credential detail page — mirrors the reference document-first composition. */
+.credential-detail-page{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,34px) clamp(12px,2.5vw,26px) 72px;color:var(--mghal-ivory,#f3f5f7)}
+.credential-detail-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.credential-detail-document{min-width:0;padding:clamp(14px,2vw,22px);border:1px solid var(--mghal-shell-line,rgba(182,154,98,.22));border-radius:14px;background:var(--mghal-dark-surface-raised,rgba(14,28,48,.76));box-shadow:0 12px 34px rgba(0,0,0,.1)}
+.credential-detail-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.credential-detail-section-heading>div>span{color:var(--mghal-color-focus,#b69a62);font-size:10px;font-weight:900;letter-spacing:.08em}
+.credential-detail-section-heading h1{margin:5px 0 0;color:var(--mghal-ivory,#f3f5f7);font-size:clamp(18px,2.2vw,24px);line-height:1.4}
+.credential-detail-section-heading>span{color:var(--mghal-muted,#9ca9ba);font-size:10px;white-space:nowrap}
+.credential-detail-image-link{display:block;overflow:hidden;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.2));border-radius:9px;background:#f6f7f9;text-align:center;text-decoration:none}
+.credential-detail-image-link img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.credential-detail-image-link>span{display:block;padding:11px;background:#172b4d;color:#fff;font-size:11px;font-weight:800}
+.credential-detail-document-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.credential-detail-document-actions>a{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:10px 16px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.28));border-radius:8px;color:var(--mghal-ivory,#f3f5f7);font-size:11px;font-weight:800;text-decoration:none;transition:background .16s ease,border-color .16s ease}
+.credential-detail-document-actions>a:first-child{border-color:var(--mghal-color-focus,#b69a62);background:var(--mghal-color-focus,#b69a62);color:#172b4d}
+.credential-detail-document-actions>a:hover{border-color:var(--mghal-color-focus,#b69a62);filter:brightness(1.06)}
+.credential-detail-unavailable{display:inline-flex;align-items:center;margin:0;padding:10px 12px;border:1px dashed var(--mghal-shell-line,rgba(182,154,98,.24));border-radius:8px;color:var(--mghal-muted,#9ca9ba);font-size:10px;line-height:1.7}
+.credential-detail-back{display:flex;justify-content:center;margin-top:18px}
+.credential-detail-back a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.25));border-radius:8px;color:var(--mghal-color-focus,#b69a62);font-size:11px;font-weight:900;text-decoration:none}
+html[data-mghal-theme="light"] .credential-detail-document{background:#fff;border-color:#dce4ed;box-shadow:0 8px 24px rgba(23,43,77,.06)}
+html[data-mghal-theme="light"] .credential-detail-section-heading h1{color:#172b4d}
+html[data-mghal-theme="light"] .credential-detail-section-heading>span{color:#64748b}
+html[data-mghal-theme="light"] .credential-detail-document-actions>a:not(:first-child){color:#172b4d}
+html[data-mghal-theme="light"] .credential-detail-unavailable{color:#64748b;border-color:#cbd5e1}
+@media(max-width:600px){.credential-detail-page{padding:12px 10px 68px}.credential-detail-document{padding:10px;border-radius:10px}.credential-detail-section-heading{gap:8px;margin-bottom:11px}.credential-detail-section-heading h1{font-size:16px}.credential-detail-section-heading>span{font-size:8px}.credential-detail-document-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:11px}.credential-detail-document-actions>a{width:100%;min-height:40px}.credential-detail-back{margin-top:12px}}
+.cc-primary-action{text-decoration:none}.cc-card-open{text-decoration:none}
