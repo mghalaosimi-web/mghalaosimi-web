@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
-const data = read("lib/certificate-pages-data.ts");
-const archive = read("app/certificates/CertificateArchive.tsx");
+const canonical = read("lib/credentials-data.ts");
+const detailData = read("lib/certificate-pages-data.ts");
 const archivePage = read("app/certificates/page.tsx");
 const page = read("app/certificates/[slug]/page.tsx");
 const copy = read("app/certificates/CopyCredentialId.tsx");
@@ -11,37 +11,23 @@ const sitemap = read("public/sitemap.xml");
 const rootSitemap = read("sitemap.xml");
 const robots = read("public/robots.txt");
 const rootRobots = read("robots.txt");
-const slugs = [...data.matchAll(/"slug": "([a-z0-9-]+)"/g)].map((m) => m[1]);
-assert.equal(slugs.length, 26, "all 26 published credential slugs must have detail pages");
-assert.equal(new Set(slugs).size, slugs.length, "certificate slugs must be unique");
-assert.match(archivePage, /<CertificateArchive\s*\/>/, "the /certificates route must render the compact archive rather than redirect");
+const slugs = [...canonical.matchAll(/\{id:'([a-z0-9-]+)'/g)].map((m) => m[1]);
+assert.equal(slugs.length, 26, "all 26 canonical credentials must have detail pages");
+assert.equal(new Set(slugs).size, 26, "credential slugs must be unique");
+assert.match(detailData, /credentials\.map/);
+assert.match(archivePage, /<CredentialsCenter en=\{en\} \/>/);
 assert.match(archivePage, /localizedAlternates\("\/certificates"/);
-assert.match(archive, /certificate-compact-grid/);
-assert.match(archive, /grid/);
-assert.match(archive, /عرض الشهادات كقصص/);
-for (const provider of ["Cisco", "Edraak", "OpenJS", "EMC"]) assert.ok(archive.includes(provider), "missing issuer " + provider);
-assert.match(archive, /التفاصيل/);
-assert.match(archive, /تحقق/);
-assert.match(archive, /Heart/);
-assert.match(archive, /Bookmark/);
-assert.match(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
-assert.match(css, /@media\(max-width:600px\)\{[\s\S]*?\.certificate-compact-grid\{grid-template-columns:1fr/);
-assert.match(css, /width:56px;height:56px/);
-assert.match(css, /certificate-compact-card\{min-height:68px/);
-assert.match(css, /certificate-archive-hero p\{display:none/);
 assert.match(page, /generateStaticParams/);
 assert.match(page, /generateMetadata/);
 assert.match(page, /robots: \{ index: true, follow: true \}/);
 assert.match(page, /notFound\(\)/);
 assert.match(page, /certificate-detail-showcase/);
 assert.match(page, /certificate-detail-skills/);
-assert.match(page, /CopyCredentialId/);
+assert.match(page, /entry\.referenceId \|\| entry\.slug/);
+assert.match(page, /certificate-detail-original-image/);
 assert.match(copy, /navigator\.clipboard\.writeText/);
-assert.match(css, /flex-wrap:wrap;gap:10px/);
-for (const path of ["/", "/about", "/skills", "/projects", "/labs", "/research", "/certificates", "/photos", "/contact", "/diaries"]) {
-  assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app" + path + "</loc>"), "missing sitemap path " + path);
-}
-for (const slug of slugs) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/certificates/" + slug + "</loc>"), "missing certificate sitemap slug " + slug);
+for (const path of ["/", "/about", "/skills", "/projects", "/labs", "/research", "/certificates", "/photos", "/contact", "/diaries"]) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app" + path + "</loc>"), "missing sitemap path " + path);
+for (const slug of slugs) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/certificates/" + slug + "</loc>"), "missing detail sitemap slug " + slug);
 assert.equal(rootSitemap, sitemap, "root and public sitemap copies must match");
 for (const content of [robots, rootRobots]) {
   assert.match(content, /^User-agent: \*\nAllow: \/$/m);
@@ -49,4 +35,4 @@ for (const content of [robots, rootRobots]) {
   assert.match(content, /^Disallow: \/api$/m);
   assert.match(content, /Sitemap: https:\/\/mghalaosimi-web\.vercel\.app\/sitemap\.xml/);
 }
-console.log("Certificate pages passed: compact archive, issuer filters/story rail, mobile card sizing, detail actions, 26 static slugs, SEO and sitemap parity.");
+console.log("Certificate detail and SEO checks passed: shared source, 26 static slugs and sitemap parity.");
