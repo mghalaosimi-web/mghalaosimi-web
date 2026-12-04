@@ -23,7 +23,7 @@ assert.match(page, /robots: \{ index: true, follow: true \}/);
 assert.match(page, /notFound\(\)/);
 assert.match(page, /credential-reference-layout/);
 assert.match(page, /credential-reference-skills/);
-assert.match(page, /entry\.referenceId \|\| entry\.slug/);
+assert.match(page, /const reference = entry\\.referenceId/);
 assert.match(page, /credential-reference-image/);
 assert.match(copy, /navigator\.clipboard\.writeText/);
 for (const path of ["/", "/about", "/skills", "/projects", "/labs", "/research", "/certificates", "/photos", "/contact", "/diaries"]) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app" + path + "</loc>"), "missing sitemap path " + path);
