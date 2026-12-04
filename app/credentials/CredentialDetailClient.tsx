@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import {
   Award, BadgeCheck, BookOpen, CalendarDays, Check, Copy, ExternalLink,
-  FileBadge, FileDown, Globe2, GraduationCap, IdCard, Link2, QrCode,
+  FileBadge, FileDown, Globe2, GraduationCap, IdCard, QrCode,
   ShieldCheck, Sparkles, ZoomIn, X
 } from "lucide-react";
 import type { CertificatePageEntry } from "../../lib/certificate-pages-data";
@@ -49,7 +49,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
   const issuer = ISSUERS[entry.provider];
   const title = en ? entry.nameEn : entry.name;
   const description = en ? entry.descriptionEn : entry.description;
-  const preview = assetUrl(entry.preview || entry.badgeImage);
+  const preview = assetUrl(entry.preview);
   const file = assetUrl(entry.file);
   const badge = assetUrl(entry.badgeImage);
   const tags = en ? entry.tagsEn : entry.tags;
@@ -86,7 +86,6 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
     description,
     credentialCategory: entry.provider,
     recognizedBy: { "@type": "Organization", name: en ? issuer.en : issuer.ar },
-    dateCreated: entry.dateEn,
     url: credentialUrl,
     ...(entry.referenceId ? { identifier: entry.referenceId } : {}),
     ...(verificationUrl ? { sameAs: verificationUrl } : {}),
@@ -187,9 +186,8 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
           <section className="cd-panel cd-side-panel" aria-labelledby="cd-additional-title">
             <div className="cd-section-head"><div><span>07 / ADDITIONAL</span><h2 id="cd-additional-title">{text("معلومات إضافية", "Additional information")}</h2></div><Award size={20}/></div>
             <dl className="cd-additional-fields">
-              <Field label={text("الجهة / البرنامج", "Issuer / program")} value={en ? issuer.en : issuer.ar}/>
-              <Field label={text("الرقم المرجعي", "Source reference")} value={entry.referenceId || null} dir="ltr"/>
-              <Field label={text("لغة العرض", "Display language")} value={en ? "English" : "العربية"}/>
+              {entry.provider === "EMC" && <Field label={text("البرنامج التدريبي", "Training program")} value={en ? "Shiraa 2026" : "شِراع 2026"}/>}
+              <Field label={text("مرجع المصدر", "Source reference")} value={entry.referenceId || null} dir="ltr"/>
             </dl>
             <p className="cd-subtle-note">{text("لم تُضف مدة تدريب أو ساعات تعلم أو مستوى أو تاريخ انتهاء لعدم توفرها في سجل المصدر.", "Training duration, learning hours, level and expiry date are omitted because they are not available in the source record.")}</p>
           </section>
