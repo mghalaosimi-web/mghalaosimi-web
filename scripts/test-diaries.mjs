@@ -63,7 +63,7 @@ assert.ok(homeEn.includes("<StoryRail en posts={posts}/>"));
 assert.ok(page.includes("<StoryRail en={en} posts={posts}/>"));
 assert.ok(home.includes("DiariesExperience posts={posts} compact"));
 assert.ok(homeEn.includes("DiariesExperience posts={posts} compact en"));
-assert.ok(home.includes("getDailyPosts(3)"));
+assert.ok(home.includes("getDailyPosts(50)"));
 assert.ok(homeEn.includes("posts:DailyPost[]"));
 assert.ok(social.includes("positionHomeEngagement"), "home follow and like widgets must sit before the diary rail");
 assert.ok(header.includes("href: '/diaries'"));
