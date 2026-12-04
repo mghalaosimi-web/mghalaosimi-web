@@ -31,7 +31,7 @@ function CredentialArtwork({ item, en, compact = false }: { item: Credential; en
 }
 function IssuerMark({ provider }: { provider: Credential["provider"] }) {
   const mark = provider === "OpenJS" ? "JS" : provider === "Cisco" ? "C" : provider === "Edraak" ? "إ" : "EMC";
-  return <span className={"cc-issuer-mark cc-issuer-" + provider.toLowerCase()} aria-hidden="true">{mark}</span>;
+  return <span className={"cc-issuer-mark cc-issuer-" + provider.toLowerCase()} role="img" aria-label={provider === "Cisco" ? "Cisco Networking Academy" : provider === "OpenJS" ? "OpenJS Foundation" : provider === "Edraak" ? "Edraak" : "Master EMC"}>{mark}</span>;
 }
 
 export default function CredentialsCenter({ en }: Props) {
