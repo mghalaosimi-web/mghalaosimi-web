@@ -27,7 +27,7 @@ export default async function DiariesPage({ searchParams }: { searchParams: Prom
   const params = await searchParams;
   const initialTab = params.view === "reels" ? "reels" : "diaries";
   return <main className="mghal-archive mghal-diaries-page" id="main">
-    <StoryRail en={en}/>
+    <StoryRail en={en} posts={posts}/>
     <header className="mghal-archive-hero">
       <span className="mghal-eyebrow">M.GH.AL / PERSONAL JOURNAL</span>
       <h1>{en ? "Daily Diaries" : "يومياتي"}</h1>
