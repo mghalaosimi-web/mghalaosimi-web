@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const config = read('../next.config.ts');
-const credentials = read('../app/credentials/page.tsx');
+const credentials = read('../app/credentials/CredentialsCenter.tsx');
 const photos = read('../app/photos/PhotosGalleryClient.tsx');
 const home = read('../app/page.tsx');
 
@@ -19,8 +19,8 @@ assert.match(
 );
 assert.match(
   credentials,
-  /unoptimized className="credential-badge-image"/,
-  'Remote Credly badge images must remain explicitly unoptimized.',
+  /item\.preview \|\| item\.badgeImage/,
+  'Credential artwork must preserve the original preview and badge image sources.',
 );
 assert.match(photos, /<Image[\s\S]*?fill[\s\S]*?sizes=/, 'The gallery must use responsive Next.js image sizing.');
 assert.match(home, /<Image[\s\S]*?priority[\s\S]*?sizes=/, 'The primary profile image must retain priority and responsive sizing.');
