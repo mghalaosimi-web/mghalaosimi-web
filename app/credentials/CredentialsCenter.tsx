@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Award, BadgeCheck, CalendarDays, ChevronLeft, ChevronRight, ExternalLink, FileText, Filter, Search, ShieldCheck, SlidersHorizontal, X, ZoomIn } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { Award, BadgeCheck, CalendarDays, ChevronRight, FileText, Filter, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import { credentials, type Credential } from "../../lib/credentials-data";
 
 type Props = { en: boolean };
@@ -19,9 +20,6 @@ function kindOf(item: Credential, en: boolean) {
 function assetUrl(value?: string) {
   if (!value) return null;
   return /^https?:\/\//i.test(value) ? value : "/assets/certificates/" + value.replace(/^\/+/, "");
-}
-function issuerName(provider: Credential["provider"]) {
-  return provider === "Cisco" ? "Cisco Networking Academy" : provider === "Edraak" ? "Edraak" : provider === "OpenJS" ? "OpenJS Foundation · The Linux Foundation" : "Master EMC · Shiraa 2026";
 }
 function CredentialArtwork({ item, en, compact = false }: { item: Credential; en: boolean; compact?: boolean }) {
   const [failed, setFailed] = useState(false);
@@ -40,10 +38,6 @@ export default function CredentialsCenter({ en }: Props) {
   const [domain, setDomain] = useState("all");
   const [kind, setKind] = useState("all");
   const [sort, setSort] = useState<SortMode>("newest");
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [zoomed, setZoomed] = useState(false);
-  const previousFocus = useRef<HTMLElement | null>(null);
-  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   const issuers = useMemo(() => {
     const map = new Map<string, number>();
@@ -80,8 +74,6 @@ export default function CredentialsCenter({ en }: Props) {
 
   const featured = filtered.find((item) => item.id === featuredId) || null;
   const results = filtered.filter((item) => item.id !== featuredId);
-  const active = activeId ? credentials.find((item) => item.id === activeId) || null : null;
-  const activeIndex = active ? filtered.findIndex((item) => item.id === active.id) : -1;
   const verificationCount = credentials.filter((item) => Boolean(item.verification)).length;
   const issuerCount = new Set(credentials.map((item) => item.provider)).size;
   const domainCount = new Set(credentials.flatMap((item) => item.tags)).size;
@@ -106,41 +98,6 @@ export default function CredentialsCenter({ en }: Props) {
   };
 
   function resetFilters() { setQuery(""); setIssuer("all"); setDomain("all"); setKind("all"); setSort("newest"); }
-  function openDetails(item: Credential, trigger?: HTMLElement) {
-    previousFocus.current = trigger || (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-    setZoomed(false); setActiveId(item.id);
-  }
-  function closeDetails() {
-    setActiveId(null); setZoomed(false);
-    window.setTimeout(() => previousFocus.current?.focus(), 0);
-  }
-  function moveDetails(direction: number) {
-    if (!active || filtered.length < 2) return;
-    const next = (activeIndex + direction + filtered.length) % filtered.length;
-    setActiveId(filtered[next].id); setZoomed(false);
-  }
-  useEffect(() => {
-    if (!active) return;
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialogRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeDetails();
-      if (event.key === "Tab" && dialogRef.current) {
-        const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')];
-        if (focusable.length) {
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-          if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) { event.preventDefault(); last.focus(); }
-          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-        }
-      }
-      if (event.key === "ArrowRight") moveDetails(document.documentElement.dir === "rtl" ? -1 : 1);
-      if (event.key === "ArrowLeft") moveDetails(document.documentElement.dir === "rtl" ? 1 : -1);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => { document.body.style.overflow = oldOverflow; window.removeEventListener("keydown", onKeyDown); };
-  }, [activeId, filtered]);
 
   return <main className="credentials-center" id="main">
     <header className="cc-hero">
@@ -155,7 +112,7 @@ export default function CredentialsCenter({ en }: Props) {
     {featured && <section className="cc-featured" aria-labelledby="cc-featured-title">
       <div className="cc-featured-copy"><span className="cc-featured-label"><BadgeCheck size={15}/> {copy.featured}</span><h2 id="cc-featured-title">{copy.featuredTitle}</h2><p>{copy.featuredCopy}</p>
         <div className="cc-featured-meta"><span><CalendarDays size={14}/> {en ? featured.dateEn : featured.date}</span><span><ShieldCheck size={14}/> {en ? "Archive reference" : "مرجع الأرشيف"}: {featured.referenceId}</span></div>
-        <button type="button" className="cc-primary-action" onClick={(event) => openDetails(featured, event.currentTarget)}>{copy.details} <ChevronRight size={16}/></button>
+        <Link className="cc-primary-action" href={`/credentials/${featured.id}`}>{copy.details} <ChevronRight size={16}/></Link>
       </div>
       <div className="cc-featured-art"><CredentialArtwork item={featured} en={en}/></div><div className="cc-featured-watermark" aria-hidden="true">JSNAD</div>
     </section>}
@@ -183,36 +140,17 @@ export default function CredentialsCenter({ en }: Props) {
       <div className="cc-results-heading"><h2>{en ? "Credentials" : "الشهادات والاعتمادات"}</h2><span>{filtered.length} / {credentials.length}</span></div>
       {featured && <div className="cc-featured-result-note"><BadgeCheck size={14}/> {en ? "The highlighted OpenJS credential is shown above." : "اعتماد OpenJS المميز ظاهر أعلاه ضمن نتائج البحث."}</div>}
       {results.length > 0 ? <div className="cc-grid">{results.map((item) => <article className="cc-card" key={item.id}>
-        <button type="button" className="cc-card-open" onClick={(event) => openDetails(item, event.currentTarget)} aria-label={(en ? "View " : "عرض ") + (en ? item.nameEn : item.name)}>
+        <Link href={`/credentials/${item.id}`} className="cc-card-open" aria-label={(en ? "View " : "عرض ") + (en ? item.nameEn : item.name)}>
           <div className="cc-card-art"><CredentialArtwork item={item} en={en} compact/></div>
           <div className="cc-card-copy"><span className="cc-card-provider"><IssuerMark provider={item.provider}/> {item.provider === "EMC" ? "EMC Shiraa" : item.provider}</span>
             <h3>{en ? item.nameEn : item.name}</h3><p>{kindOf(item,en)} · {en ? item.dateEn : item.date}</p>
             <div className="cc-card-tags">{(en ? item.tagsEn : item.tags).slice(0,3).map((tag) => <span key={tag}>{tag}</span>)}</div>
           </div>
           <span className={"cc-verification-state" + (item.verification ? " has-link" : "")}>{item.verification ? <><ShieldCheck size={13}/> {en ? "Individual verify link" : "رابط تحقق مسجل"}</> : <>{en ? "No individual verification" : "لا يوجد تحقق فردي"}</>}</span>
-        </button>
+        </Link>
       </article>)}</div> : !featured ? <div className="cc-empty"><Search size={25}/><h3>{copy.noResults}</h3><p>{copy.noResultsCopy}</p><button type="button" onClick={resetFilters}>{en ? "Clear filters" : "مسح عوامل التصفية"}</button></div> : null}
     </section>
 
-    {active && <div className="cc-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDetails(); }}>
-      <div className="cc-modal" role="dialog" aria-modal="true" aria-labelledby="cc-dialog-title" tabIndex={-1} ref={dialogRef}>
-        <div className="cc-modal-header"><div><span>{active.provider} / {kindOf(active,en)}</span><h2 id="cc-dialog-title">{en ? active.nameEn : active.name}</h2></div><button type="button" onClick={closeDetails} aria-label={copy.close}><X size={20}/></button></div>
-        <div className={"cc-modal-body" + (zoomed ? " is-zoomed" : "")}>
-          <div className="cc-modal-art-wrap"><button type="button" className="cc-zoom-toggle" onClick={() => setZoomed((value) => !value)} aria-label={copy.zoom}><ZoomIn size={17}/></button><div className="cc-modal-art" onClick={() => setZoomed((value) => !value)}><CredentialArtwork item={active} en={en}/></div></div>
-          <div className="cc-modal-info">
-            <div className="cc-fact"><span>{copy.issuerLabel}</span><strong>{issuerName(active.provider)}</strong></div>
-            <div className="cc-fact"><span>{copy.issued}</span><strong>{en ? active.dateEn : active.date}</strong></div>
-            <div className="cc-fact"><span>{active.provider === "OpenJS" ? (en ? "Archive reference" : "مرجع الأرشيف") : copy.id}</span><strong>{active.referenceId || copy.notProvided}</strong></div>
-            <div className="cc-fact"><span>{copy.expiry}</span><strong>{copy.notProvided}</strong></div>
-            <div className="cc-fact cc-description"><span>{copy.description}</span><p>{en ? active.descriptionEn : active.description}</p></div>
-            <div className="cc-skill-block"><span>{copy.skills}</span><div>{(en ? active.tagsEn : active.tags).map((tag) => <b key={tag}>{tag}</b>)}</div></div>
-            <div className="cc-modal-actions">{assetUrl(active.file) && <a href={assetUrl(active.file)!} target="_blank" rel="noopener noreferrer"><FileText size={15}/> {copy.file}</a>}
-              {active.verification ? <a href={active.verification} target="_blank" rel="noopener noreferrer" className="is-verify"><ShieldCheck size={15}/> {copy.verify} <ExternalLink size={13}/></a> : <p className="cc-no-verification">{copy.noVerify}</p>}
-            </div>
-          </div>
-        </div>
-        <footer className="cc-modal-footer"><button type="button" onClick={() => moveDetails(-1)} disabled={filtered.length < 2}><ChevronLeft size={17}/> {copy.previous}</button><span>{activeIndex + 1} / {filtered.length}</span><button type="button" onClick={() => moveDetails(1)} disabled={filtered.length < 2}>{copy.next} <ChevronRight size={17}/></button></footer>
-      </div>
-    </div>}
+
   </main>;
 }
