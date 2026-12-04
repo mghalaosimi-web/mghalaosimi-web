@@ -16,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: localizedAlternates("/credentials", en ? "en" : "ar"),
     openGraph: { type: "website", url: canonical, siteName: "M.GH.AL", title, description },
+    twitter: { card: 'summary_large_image', title, description, images: ['/assets/og-image.svg'] },
     robots: { index: true, follow: true },
   };
 }
