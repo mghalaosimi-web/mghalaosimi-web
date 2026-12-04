@@ -63,7 +63,7 @@ export default async function CertificateDetailPage({ params }: { params: Promis
       </header>
       <section className="certificate-detail-showcase" aria-label={en ? "Credential artwork and skills" : "صورة الشهادة والمهارات"}>
         <div className="certificate-detail-art">
-          {previewHref ? <Image src={previewHref} alt={title} width={1000} height={760} unoptimized className="certificate-detail-original-image" /> : <div className="certificate-detail-art-mark"><strong>{providerMark}</strong><span>{entry.provider.toUpperCase()} · CREDENTIAL</span></div>}
+          {previewHref ? <Image src={previewHref} alt={title} width={1000} height={760} unoptimized={previewHref.startsWith("http")} className="certificate-detail-original-image" /> : <div className="certificate-detail-art-mark"><strong>{providerMark}</strong><span>{entry.provider.toUpperCase()} · CREDENTIAL</span></div>}
         </div>
         <div className="certificate-detail-copy">
           <h2>{en ? "Credential overview" : "ملخص الاعتماد"}</h2>
