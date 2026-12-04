@@ -23,7 +23,7 @@ const skillGroups=[
 export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
  const featured=projects.filter(project=>project.featured).slice(0,3);
  return <main id="main" className="home-v2" dir="ltr">
-  <StoryRail en/>
+  <StoryRail en posts={posts}/>
   <section className="hv-hero" aria-labelledby="home-title">
    <div className="hv-hero-grid" aria-hidden="true"/>
    <div className="hv-hero-copy">
