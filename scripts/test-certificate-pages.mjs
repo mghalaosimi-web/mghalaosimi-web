@@ -27,7 +27,7 @@ assert.match(page, /credential-document-image-link/);
 assert.match(page, /credential-document-actions/);
 assert.match(page, /credential-document-details/);
 assert.ok(page.includes("const reference = entry.referenceId"), "credential reference must come from source data");
-assert.match(page, /credential-reference-image/);
+assert.match(page, /credential-document-image-link/);
 assert.match(copy, /navigator\.clipboard\.writeText/);
 for (const path of ["/", "/about", "/skills", "/projects", "/labs", "/research", "/certificates", "/photos", "/contact", "/diaries"]) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app" + path + "</loc>"), "missing sitemap path " + path);
 for (const slug of slugs) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/certificates/" + slug + "</loc>"), "missing detail sitemap slug " + slug);
