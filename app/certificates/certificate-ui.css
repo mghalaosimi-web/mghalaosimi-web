@@ -341,3 +341,62 @@ html[data-mghal-theme="light"] .credential-reference-document-actions a,html[dat
  .credential-reference-pagination strong{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.credential-reference-detail *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Document-first individual certificate view, aligned with the supplied reference. */
+.credential-document-page{max-width:1120px;padding:26px 22px 76px}
+.credential-document-heading{padding:0 0 20px;border-bottom:1px solid var(--mghal-shell-line,rgba(182,154,98,.22))}
+.credential-document-eyebrow{color:var(--mghal-color-focus,#b69a62);font-size:10px;font-weight:900;letter-spacing:.1em}
+.credential-document-heading h1{margin:9px 0 6px;color:var(--mghal-ivory,#f3f5f7);font-size:clamp(24px,3.3vw,36px);line-height:1.35}
+.credential-document-heading>p{max-width:850px;margin:0;color:var(--mghal-muted,#9ca9ba);font-size:12px;line-height:1.9}
+.credential-document-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:15px}
+.credential-document-meta>span{display:flex;flex-direction:column;gap:4px}
+.credential-document-meta small{color:var(--mghal-muted,#9ca9ba);font-size:9px}
+.credential-document-meta strong{color:var(--mghal-ivory,#f3f5f7);font-size:10px}
+.credential-document-viewer,.credential-document-details{margin-top:18px;padding:18px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.2));border-radius:10px;background:var(--mghal-dark-surface-raised,rgba(14,28,48,.76))}
+.credential-document-viewer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.credential-document-viewer-heading>div>span{color:var(--mghal-color-focus,#b69a62);font-size:9px;font-weight:900;letter-spacing:.1em}
+.credential-document-viewer-heading h2{margin:4px 0 0;color:var(--mghal-ivory,#f3f5f7);font-size:18px}
+.credential-document-viewer-heading>span{color:var(--mghal-muted,#9ca9ba);font-size:9px}
+.credential-document-image-link{display:block;overflow:hidden;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.2));border-radius:8px;background:#f5f7fa;text-align:center}
+.credential-document-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.credential-document-image-link>span{display:block;padding:10px;background:#172b4d;color:#fff;font-size:10px;font-weight:800}
+.credential-document-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.credential-document-actions a{display:inline-flex;min-height:40px;align-items:center;justify-content:center;padding:9px 14px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.28));border-radius:7px;color:var(--mghal-ivory,#f3f5f7);font-size:10px;font-weight:800;text-decoration:none}
+.credential-document-actions a.is-primary{border-color:#b69a62;background:#b69a62;color:#172b4d}
+.credential-document-note,.credential-document-unavailable{margin:10px 0 0;padding:11px;border:1px dashed var(--mghal-shell-line,rgba(182,154,98,.24));border-radius:7px;color:var(--mghal-muted,#9ca9ba);font-size:10px;line-height:1.8}
+.credential-document-description{margin:0;color:var(--mghal-muted,#9ca9ba);font-size:12px;line-height:1.9}
+.credential-document-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 0}
+.credential-document-facts>div{min-width:0;padding:11px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.17));border-radius:7px;background:rgba(49,90,133,.07)}
+.credential-document-facts dt{margin-bottom:5px;color:var(--mghal-muted,#9ca9ba);font-size:9px}
+.credential-document-facts dd{margin:0;color:var(--mghal-ivory,#f3f5f7);font-size:11px;font-weight:800;overflow-wrap:anywhere}
+.credential-document-skills,.credential-document-badge{margin-top:17px}
+.credential-document-skills h3,.credential-document-badge h3{margin:0 0 9px;color:var(--mghal-ivory,#f3f5f7);font-size:13px}
+.credential-document-skills>div{display:flex;flex-wrap:wrap;gap:7px}
+.credential-document-skills span{padding:7px 10px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.2));border-radius:6px;background:rgba(49,90,133,.08);color:var(--mghal-ivory,#f3f5f7);font-size:9px}
+.credential-document-badge>a{display:inline-flex;align-items:center;gap:10px;color:var(--mghal-ivory,#f3f5f7);font-size:10px;font-weight:800;text-decoration:none}
+.credential-document-badge img{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff}
+.credential-document-footer{margin-top:17px;text-align:center}
+.credential-document-footer a{color:var(--mghal-color-focus,#b69a62);font-size:11px;font-weight:900;text-decoration:none}
+html[data-mghal-theme="light"] .credential-document-heading{border-color:#dce4ed}
+html[data-mghal-theme="light"] .credential-document-heading h1,html[data-mghal-theme="light"] .credential-document-viewer-heading h2,html[data-mghal-theme="light"] .credential-document-facts dd,html[data-mghal-theme="light"] .credential-document-skills h3,html[data-mghal-theme="light"] .credential-document-badge h3,html[data-mghal-theme="light"] .credential-document-skills span{color:#172b4d}
+html[data-mghal-theme="light"] .credential-document-viewer,html[data-mghal-theme="light"] .credential-document-details{background:#fff;border-color:#dce4ed;box-shadow:0 6px 18px rgba(23,43,77,.045)}
+html[data-mghal-theme="light"] .credential-document-heading>p,html[data-mghal-theme="light"] .credential-document-meta small,html[data-mghal-theme="light"] .credential-document-viewer-heading>span,html[data-mghal-theme="light"] .credential-document-description,html[data-mghal-theme="light"] .credential-document-facts dt{color:#64748b}
+html[data-mghal-theme="light"] .credential-document-meta strong{color:#315a85}
+html[data-mghal-theme="light"] .credential-document-facts>div{background:#f8fafc;border-color:#e2e8f0}
+html[data-mghal-theme="light"] .credential-document-actions a{color:#172b4d}
+@media(max-width:600px){
+ .credential-document-page{padding:15px 11px 72px}
+ .credential-document-heading{padding-bottom:14px}
+ .credential-document-heading h1{font-size:23px}
+ .credential-document-heading>p{font-size:10px}
+ .credential-document-meta{gap:10px 16px;margin-top:12px}
+ .credential-document-meta strong{font-size:9px}
+ .credential-document-viewer,.credential-document-details{margin-top:11px;padding:11px;border-radius:8px}
+ .credential-document-viewer-heading h2{font-size:15px}
+ .credential-document-viewer-heading>span{font-size:8px}
+ .credential-document-actions{display:grid;grid-template-columns:1fr}
+ .credential-document-actions a{width:100%}
+ .credential-document-facts{grid-template-columns:1fr 1fr;gap:7px}
+ .credential-document-facts>div{padding:8px}
+}
