@@ -87,17 +87,18 @@ assert.equal(enExisting.skipLink.dataset.focusBound, "true");
 assertFocusBehavior(enExisting);
 
 
-const credentialsPage = readFileSync(new URL("../app/credentials/page.tsx", import.meta.url), "utf8");
+const credentialsPage = readFileSync(new URL("../app/credentials/CredentialsCenter.tsx", import.meta.url), "utf8");
+const credentialData = readFileSync(new URL("../lib/credentials-data.ts", import.meta.url), "utf8");
 const searchComponent = readFileSync(new URL("../app/components/SiteSearch.tsx", import.meta.url), "utf8");
 const galleryPage = readFileSync(new URL("../app/photos/page.tsx", import.meta.url), "utf8");
 const socialStyles = readFileSync(new URL("../public/assets/social-engagement.css", import.meta.url), "utf8");
 
 assert.ok(
-  credentialsPage.includes('<div className="cisco-brand-mark" role="img" aria-label="Cisco">'),
+  credentialsPage.includes('role="img" aria-label={provider === "Cisco" ? "Cisco Networking Academy"'),
   "Cisco issuer artwork must expose its accessible image role on the wrapper.",
 );
 assert.ok(
-  credentialsPage.includes("99144d9ad3c56fc205df69df79af323dbc93519a") && !credentialsPage.includes("f71427766ef253271121310e5069e7744e9faa52"),
+  credentialData.includes("99144d9ad3c56fc205df69df79af323dbc93519a") && !credentialData.includes("f71427766ef253271121310e5069e7744e9faa52"),
   "Credential source links must use the current verified asset revision, not a stale commit.",
 );
 assert.match(
