@@ -97,3 +97,44 @@ html[data-mghal-theme="dark"] .mghal-social-eyebrow{
 html[data-mghal-theme="dark"] .mghal-reaction-like{
   color:#9BBCE0;
 }
+
+
+/* Homepage-only compact follow and reaction bar */
+.mghal-home-compact-follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px auto 20px;padding:10px 14px;max-width:1180px;border-color:rgba(212,175,55,.32);border-radius:13px;background:linear-gradient(105deg,rgba(23,43,77,.82),rgba(17,27,38,.96))}
+.mghal-home-compact-follow .mghal-follow-copy{display:flex;flex:1 1 180px;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}
+.mghal-home-compact-follow .mghal-follow-copy>.mghal-social-eyebrow{display:none}
+.mghal-home-compact-follow .mghal-follow-copy h2{margin:0;font-size:13px;white-space:nowrap}
+.mghal-home-compact-follow .mghal-follow-intro,.mghal-home-compact-follow .mghal-guest-notice,.mghal-home-compact-follow .mghal-follow-privacy{display:none!important}
+.mghal-home-compact-follow .mghal-follower-counts{display:flex;flex-wrap:wrap;gap:5px}
+.mghal-home-compact-follow .mghal-follower-counts span{padding:3px 7px;border:1px solid rgba(212,175,55,.2);border-radius:999px;font-size:10px;white-space:nowrap}
+.mghal-home-compact-follow>.mghal-reactions{display:flex;flex:0 1 auto;align-items:center;gap:6px}
+.mghal-home-compact-follow>.mghal-reactions .mghal-social-help,.mghal-home-compact-follow>.mghal-reactions .mghal-reaction-feedback{display:none}
+.mghal-home-compact-follow>.mghal-reactions .mghal-social-btn{min-height:40px;padding:7px 10px;font-size:11px}
+.mghal-home-compact-follow .mghal-follow-form{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
+.mghal-home-compact-follow .mghal-follow-form .mghal-guest-follow{min-height:40px;padding:7px 12px;border-color:#D4AF37;background:#D4AF37;color:#172B4D;font-size:11px}
+.mghal-home-compact-follow .mghal-follow-by-name{min-height:40px;padding:7px 9px;border:1px solid rgba(212,175,55,.38);border-radius:9px;background:transparent;color:#E4D3A2;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.mghal-home-compact-follow .mghal-follow-form .mghal-follow-submit,.mghal-home-compact-follow .mghal-follow-form .mghal-unfollow,.mghal-home-compact-follow .mghal-follow-form .mghal-google-login{min-height:40px;font-size:11px}
+.mghal-home-compact-follow .mghal-follow-form .mghal-name-label{flex:1 1 150px}
+.mghal-home-compact-follow .mghal-follow-form .mghal-consent{flex:1 1 100%;font-size:10px}
+.mghal-home-compact-follow .mghal-follow-status{flex:1 1 100%;min-height:0;font-size:10px}
+.mghal-home-compact-follow .mghal-follow-action-hint{display:none}
+html[data-mghal-theme=light] .mghal-home-compact-follow{border-color:#d7e0ec;background:#fff;color:#172033;box-shadow:0 8px 22px rgba(15,41,88,.07)}
+html[data-mghal-theme=light] .mghal-home-compact-follow .mghal-follow-copy h2{color:#0F2958}
+html[data-mghal-theme=light] .mghal-home-compact-follow .mghal-follower-counts span{border-color:#dbe2ec;background:#f8fafc;color:#172033}
+html[data-mghal-theme=light] .mghal-home-compact-follow .mghal-follow-by-name{border-color:#0F2958;color:#0F2958}
+html[data-mghal-theme=light] .mghal-home-compact-follow>.mghal-reactions .mghal-social-btn{background:#f8fafc;color:#0F2958;border-color:#dbe2ec}
+@media(max-width:767px){
+ .mghal-home-compact-follow{margin:12px 12px 18px;padding:10px;gap:8px}
+ .mghal-home-compact-follow .mghal-follow-copy{flex:1 1 100%;gap:5px}
+ .mghal-home-compact-follow .mghal-follow-copy h2{font-size:12px}
+ .mghal-home-compact-follow .mghal-follower-counts span{font-size:9px;padding:3px 6px}
+ .mghal-home-compact-follow>.mghal-reactions{flex:1 1 auto;gap:5px}
+ .mghal-home-compact-follow>.mghal-reactions .mghal-social-btn{flex:1 1 0;min-width:0;min-height:40px;padding:6px 5px;font-size:10px}
+ .mghal-home-compact-follow .mghal-follow-form{flex:1 1 100%;gap:5px}
+ .mghal-home-compact-follow .mghal-follow-form .mghal-guest-follow{flex:1 1 auto}
+ .mghal-home-compact-follow .mghal-follow-by-name{flex:0 0 auto}
+}
+
+
+/* Respect the hidden state for controls whose base styles declare display. */
+.mghal-home-compact-follow [hidden]{display:none!important}

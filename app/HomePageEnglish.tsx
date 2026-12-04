@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {ArrowUpRight,Code2,GraduationCap,Layers3,Github,Linkedin,Award,MessageCircle,Phone} from 'lucide-react';
 import {projects} from '../data/projects';
+import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
+import StoryRail from './diaries/StoryRail';
 
 const projectCopy:Record<string,{label:string;summary:string}>={
 'waynah':{label:'Local Geographic Discovery',summary:'A Yemen-focused platform for trusted local geographic information and discovery.'},
@@ -18,9 +20,10 @@ const skillGroups=[
  {title:'Web Development',detail:'JavaScript · TypeScript · React · Next.js · Node.js'},
  {title:'Data & Systems',detail:'PostgreSQL · SQLite · Prisma · Firebase · Supabase · Docker'}
 ];
-export default function HomePageEnglish(){
+export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
  const featured=projects.filter(project=>project.featured).slice(0,3);
  return <main id="main" className="home-v2" dir="ltr">
+  <StoryRail en/>
   <section className="hv-hero" aria-labelledby="home-title">
    <div className="hv-hero-grid" aria-hidden="true"/>
    <div className="hv-hero-copy">
@@ -46,6 +49,7 @@ export default function HomePageEnglish(){
    </div>
    <div className="hv-scroll-cue"><span/> SCROLL TO EXPLORE</div>
   </section>
+  <DiariesExperience posts={posts} compact en hideStories/>
   <section className="hv-biography" aria-labelledby="biography-title">
    <div className="hv-section-top"><span>01 / PROFESSIONAL PROFILE</span><span>ABOUT THE ENGINEER</span></div>
    <div className="hv-biography-grid">

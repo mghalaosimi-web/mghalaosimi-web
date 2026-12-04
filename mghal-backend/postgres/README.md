@@ -62,3 +62,10 @@ The Vercel runtime uses a Neon pooled endpoint with `pg.Pool` cached per warm fu
 ## Data safety
 
 The existing administrator, followers, engagement data, content, certificates, projects, and identity records must be preserved. Production smoke tests should use non-mutating health checks or isolated test data; do not create disposable records in the live Production database.
+
+
+## Daily diaries — migration 0010
+
+`mghal-backend/postgres/0010_daily_posts.sql` adds only the new `public.daily_posts` table and two indexes. It records migration ID `0010_daily_posts` with checksum `postgres-daily-posts-v1-2026-12-03` in `_mghal_migrations`. The table and indexes use `IF NOT EXISTS`; the ledger insert uses `ON CONFLICT (id) DO NOTHING`, so rerunning the migration preserves the existing ledger entry.
+
+The migration is staged in source control and is not considered applied to Production until it has been tested on an isolated Neon branch, the resulting table/index/ledger state has been verified, and Production migration approval has been explicitly confirmed. Do not replay `0001_initial.sql`.

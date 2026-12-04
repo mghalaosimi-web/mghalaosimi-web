@@ -77,7 +77,7 @@ function reactionWidget(type,id){
   });
   buttons[reaction]=button;return button;
  };
- const like=make('like',type==='page'?words.pageLike:words.like),clap=make('clap',words.clap);if(type==='page'){clap.hidden=true;help.textContent=words.pageLikeHelp}box.append(help,like,clap,feedback);
+ const like=make('like',words.like),clap=make('clap',words.clap);if(type==='page'){help.textContent=words.reactionHelp}box.append(help,like,clap,feedback);
  async function refresh(){
   try{
    let token=null;if(navigator.doNotTrack!=='1'){try{token=await visitor()}catch{}}
@@ -102,14 +102,16 @@ function addHomeLikePanel(){
  copy.append(eyebrow,title,detail);section.append(copy,reactionWidget('page','mghal-home'));
  const mount=$('#mghal-engagement-slot')||main;mount.append(section);
 }
-function addFollowPanel(){
- const main=$('main');if(!main||$('#mghal-follow-panel'))return;
- const section=document.createElement('section');section.id='mghal-follow-panel';section.className='mghal-follow-panel';
+function HomeCompactFollowBar(){
+ const main=$('main.home-v2');if(!main||$('#mghal-home-compact-follow-bar'))return;
+ const section=document.createElement('section');section.id='mghal-home-compact-follow-bar';section.className='mghal-follow-panel mghal-home-compact-follow';
  section.innerHTML='<div class="mghal-follow-copy"><p class="mghal-social-eyebrow">M.GH.AL COMMUNITY</p><h2></h2><p class="mghal-follow-intro"></p><p class="mghal-guest-notice" role="status"></p><small class="mghal-follow-privacy"></small><div class="mghal-follower-counts" aria-live="polite"></div></div><form class="mghal-follow-form"><label class="mghal-name-label"></label><label class="mghal-consent"><input type="checkbox" name="consent"><span></span></label><button class="mghal-social-btn mghal-google-login" type="button" hidden></button><button class="mghal-social-btn mghal-guest-follow" type="button"></button><button class="mghal-social-btn mghal-follow-submit" type="submit"></button><button class="mghal-social-btn mghal-unfollow" type="button" hidden></button><small class="mghal-follow-action-hint"></small><p class="mghal-follow-status" role="status" aria-live="polite"></p></form>';
  $('h2',section).textContent=words.followTitle;$('.mghal-follow-intro',section).textContent=words.followCopy;$('.mghal-guest-notice',section).textContent=words.guest;$('.mghal-follow-privacy',section).textContent=words.privacy;
- const form=$('.mghal-follow-form',section),submit=$('.mghal-follow-submit',section),guestFollow=$('.mghal-guest-follow',section),google=$('.mghal-google-login',section),unfollow=$('.mghal-unfollow',section),status=$('.mghal-follow-status',section),hint=$('.mghal-follow-action-hint',section),nameLabel=$('.mghal-name-label',section),name=document.createElement('input'),consent=$('input[name="consent"]',form);let actionInFlight=false;
- name.name='displayName';name.minLength=2;name.maxLength=80;name.autocomplete='nickname';name.placeholder=en?'Your name':'اكتب الاسم الذي تريد إظهاره';name.required=true;nameLabel.append(document.createTextNode(words.name),name);
- $('.mghal-consent span',section).textContent=words.consent;hint.id='mghal-follow-action-hint';hint.textContent=words.followActionHint;submit.setAttribute('aria-describedby',hint.id);unfollow.setAttribute('aria-describedby',hint.id);submit.textContent=words.follow;guestFollow.textContent=words.guestFollow;google.textContent=words.google;unfollow.textContent=words.unfollow;const setStatus=(text,stateName='idle')=>{status.textContent=text;status.dataset.state=stateName};
+ const form=$('.mghal-follow-form',section),submit=$('.mghal-follow-submit',section),guestFollow=$('.mghal-guest-follow',section),google=$('.mghal-google-login',section),unfollow=$('.mghal-unfollow',section),status=$('.mghal-follow-status',section),hint=$('.mghal-follow-action-hint',section),nameLabel=$('.mghal-name-label',section),consentLabel=$('.mghal-consent',section),name=document.createElement('input'),consent=$('input[name="consent"]',form),nameOption=document.createElement('button');let actionInFlight=false;
+ nameOption.type='button';nameOption.className='mghal-follow-by-name';nameOption.textContent=en?'Follow by name':'متابعة باسمك';form.insertBefore(nameOption,submit);nameLabel.hidden=true;consentLabel.hidden=true;submit.hidden=true;
+ name.name='displayName';name.minLength=2;name.maxLength=80;name.autocomplete='nickname';name.placeholder=en?'Your name':'اكتب الاسم الذي تريد إظهاره';name.required=false;nameLabel.append(document.createTextNode(words.name),name);
+ nameOption.addEventListener('click',()=>{const open=nameLabel.hidden;nameLabel.hidden=!open;consentLabel.hidden=!open;submit.hidden=!open;name.required=open;if(open)name.focus()});
+ $('.mghal-consent span',section).textContent=words.consent;hint.id='mghal-follow-action-hint';hint.textContent=words.followActionHint;submit.setAttribute('aria-describedby',hint.id);unfollow.setAttribute('aria-describedby',hint.id);submit.textContent=en?'Follow with my name':'متابعة باسمي';guestFollow.textContent=en?'Follow M.GH.AL':'متابعة M.GH.AL';google.textContent=words.google;unfollow.textContent=words.unfollow;const setStatus=(text,stateName='idle')=>{status.textContent=text;status.dataset.state=stateName};
  async function configureGoogle(){try{const cfg=await json('/api/public/auth/google/config');googleEnabled=!!cfg.enabled;google.hidden=!googleEnabled;if(googleEnabled)state()}catch{googleEnabled=false;google.hidden=true}}
  google.addEventListener('click',async()=>{if(actionInFlight)return;google.disabled=true;google.setAttribute('aria-busy','true');google.textContent=words.googleConnecting;setStatus(words.googleConnecting,'pending');try{const token=await visitor(),data=await json('/api/public/auth/google/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorToken:token,returnPath:location.pathname+location.search})});location.assign(data.authorizationUrl)}catch(error){setStatus(error.message||words.error,'error')}finally{google.disabled=false;google.setAttribute('aria-busy','false');google.textContent=words.google}});
  async function state(){
@@ -118,9 +120,9 @@ function addFollowPanel(){
    const following=!!data.following,publicFollowing=following&&!!data.displayName;
    if(identity.connected){if(!publicFollowing&&!name.value&&identity.suggestedName)name.value=identity.suggestedName;setStatus(words.googleConnected,'success')} 
    form.classList.toggle('is-following',following);form.classList.toggle('is-guest-following',following&&!publicFollowing);
-   if(publicFollowing){guestFollow.hidden=true;name.value=data.displayName;name.disabled=true;consent.checked=true;consent.disabled=true;submit.hidden=true;submit.textContent=words.follow;unfollow.hidden=false;hint.textContent=words.unfollowHint;$('.mghal-guest-notice',section).hidden=true;setStatus(words.following,'success')}
-   else if(following){guestFollow.hidden=true;name.value='';name.disabled=false;consent.checked=false;consent.disabled=false;submit.hidden=false;submit.textContent=words.follow;unfollow.hidden=false;hint.textContent=words.followActionHint;$('.mghal-guest-notice',section).hidden=false;setStatus(words.guest,'idle')}
-   else{guestFollow.hidden=false;name.disabled=false;consent.disabled=false;consent.checked=false;submit.hidden=false;submit.textContent=words.follow;unfollow.hidden=true;hint.textContent=words.followActionHint;$('.mghal-guest-notice',section).hidden=true;setStatus(words.notFollowing,'idle')}
+   if(publicFollowing){guestFollow.hidden=true;nameOption.hidden=true;nameLabel.hidden=false;consentLabel.hidden=false;submit.hidden=true;name.value=data.displayName;name.disabled=true;consent.checked=true;consent.disabled=true;submit.hidden=true;submit.textContent=words.follow;unfollow.hidden=false;hint.textContent=words.unfollowHint;$('.mghal-guest-notice',section).hidden=true;setStatus(words.following,'success')}
+   else if(following){guestFollow.hidden=true;nameOption.hidden=false;nameLabel.hidden=true;consentLabel.hidden=true;submit.hidden=true;name.required=false;name.value='';name.disabled=false;consent.checked=false;consent.disabled=false;submit.textContent=en?'Follow with my name':'متابعة باسمي';unfollow.hidden=false;hint.textContent=words.followActionHint;$('.mghal-guest-notice',section).hidden=false;setStatus(words.guest,'idle')}
+   else{guestFollow.hidden=false;nameOption.hidden=false;nameLabel.hidden=true;consentLabel.hidden=true;submit.hidden=true;name.required=false;name.disabled=false;consent.disabled=false;consent.checked=false;submit.textContent=en?'Follow with my name':'متابعة باسمي';unfollow.hidden=true;hint.textContent=words.followActionHint;$('.mghal-guest-notice',section).hidden=true;setStatus(words.notFollowing,'idle')}
   }catch(error){if(error.code==='PREVIEW_API_NOT_CONFIGURED'){submit.disabled=true;guestFollow.disabled=true;unfollow.disabled=true;google.disabled=true;setStatus(words.previewDisabled,'error')}else setStatus(error.message||words.error,'error');$('.mghal-guest-notice',section).hidden=true}
  }
  guestFollow.addEventListener('click',async()=>{
@@ -158,6 +160,7 @@ function addFollowPanel(){
   }catch{return false}
   return true;
  }
+ const reactions=reactionWidget('page','mghal-home');section.insertBefore(reactions,form);
  const mount=$('#mghal-engagement-slot')||main;mount.append(section);configureGoogle();state();refreshCount();
  const identityResult=new URLSearchParams(location.search).get('identity');if(identityResult){const messages={connected:words.googleConnected,cancelled:en?'Google sign-in was cancelled.':'تم إلغاء تسجيل Google.',expired:en?'The sign-in link expired. Please try again.':'انتهت صلاحية رابط تسجيل الدخول. حاول مجدداً.',blocked:en?'This follower account is blocked and cannot be linked.':'حساب المتابعة هذا محظور ولا يمكن ربطه.',unverified:en?'Google did not return a verified email.':'لم يُرجع Google بريداً موثقاً.', 'account-conflict':en?'This email is linked to a different Google identity.':'هذا البريد مرتبط بهوية Google مختلفة.',failed:words.error};status.textContent=messages[identityResult]||words.error;const clean=new URL(location.href);clean.searchParams.delete('identity');history.replaceState({},'',clean.pathname+clean.search+clean.hash);state()}
  window.addEventListener('mghal:visitor-ready',state);
@@ -181,9 +184,11 @@ async function projectDetail(){
   const heading=document.createElement('h2');heading.textContent=en?'Support this project':'تفاعل مع المشروع';const row=document.createElement('div');row.className='mghal-card-social';row.append(reactionWidget('project',project.id),shareButton(location.href,project.name||project.name_ar));section.append(heading,row);hero.after(section);
  }catch{}
 }
-function setup(){addHomeLikePanel();addFollowPanel();projectCards();projectDetail();const grid=$('main .grid');if(grid&&'MutationObserver'in window)new MutationObserver(()=>projectCards()).observe(grid,{childList:true,subtree:true})}
+function positionHomeEngagement(){const main=$('main.home-v2'),hero=main?.querySelector('.hv-hero'),like=$('#mghal-home-like'),follow=$('#mghal-home-compact-follow-bar');if(!hero)return;if(like)hero.after(like);if(follow)(like||hero).after(follow)}
+function setup(){HomeCompactFollowBar();positionHomeEngagement();projectCards();projectDetail();const grid=$('main .grid');if(grid&&'MutationObserver'in window)new MutationObserver(()=>projectCards()).observe(grid,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 // Rebuild idempotent engagement widgets after browser back/forward cache restores or history navigation.
 window.addEventListener('pageshow',setup);
+window.addEventListener('mghal:route-change',()=>{window.setTimeout(setup,0)});
 window.addEventListener('popstate',()=>{window.setTimeout(setup,0)});
 })();

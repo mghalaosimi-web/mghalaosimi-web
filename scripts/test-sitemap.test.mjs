@@ -17,7 +17,7 @@ test('sitemap structure and copies are valid',()=>{
  assert.equal(rootSitemap,sitemap);
 });
 test('only clean current React routes are listed',()=>{
- for(const path of ['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/contact','/en/contact','/labs','/en/labs','/credentials','/en/credentials']) assert.ok(locations.has(base+path),'missing '+path);
+ for(const path of ['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/contact','/en/contact','/labs','/en/labs','/credentials','/en/credentials','/diaries','/en/diaries']) assert.ok(locations.has(base+path),'missing '+path);
  assert.ok(!sitemap.includes('.html'));
  assert.ok(!sitemap.includes('mghal.vercel.app'));
 });
@@ -123,4 +123,13 @@ test('sitemap lastmod reflects the 2026-11-24 Phase 1 content and structured-dat
       'stale lastmod for route updated on 2026-11-24: ' + url,
     );
   }
+});
+
+test('daily diaries route is present as a bilingual canonical pair',()=>{
+ const ar=base+'/diaries',en=base+'/en/diaries';
+ assert.ok(locations.has(ar),'missing '+ar);
+ assert.ok(locations.has(en),'missing '+en);
+ for(const [lang,url] of [['ar',ar],['en',en],['x-default',ar]]){
+  assert.ok(sitemap.includes('hreflang="'+lang+'" href="'+url+'"'),'missing '+lang+' diary alternate');
+ }
 });

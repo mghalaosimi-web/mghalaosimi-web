@@ -8,7 +8,7 @@ test('home page exposes clean Arabic and English canonicals',()=>{
  assert.deepEqual(resolveLocalizedAlternates('/','en'),{canonical:'/en',languages:{ar:'/',en:'/en','x-default':'/'}});
 });
 test('primary React pages expose matching bilingual canonicals',()=>{
- const pairs=[['/about','/about','/en/about'],['/projects','/projects','/en/projects'],['/skills','/skills','/en/skills'],['/research','/research','/en/research'],['/contact','/contact','/en/contact'],['/labs','/labs','/en/labs'],['/credentials','/credentials','/en/credentials']];
+ const pairs=[['/about','/about','/en/about'],['/projects','/projects','/en/projects'],['/skills','/skills','/en/skills'],['/research','/research','/en/research'],['/contact','/contact','/en/contact'],['/labs','/labs','/en/labs'],['/credentials','/credentials','/en/credentials'],['/diaries','/diaries','/en/diaries']];
  for(const [path,ar,en] of pairs){
   assert.equal(resolveLocalizedAlternates(path,'ar').canonical,ar);
   assert.equal(resolveLocalizedAlternates(path,'en').canonical,en);
