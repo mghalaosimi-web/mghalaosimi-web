@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function assetUrl(value: string | null | undefined) {
   if (!value) return null;
-  return /^https?:\\/\\//i.test(value) ? value : `/assets/certificates/${value.replace(/^\\/+/, "")}`;
+  return value.startsWith("http://") || value.startsWith("https://") ? value : `/assets/certificates/${value.replace(/^\\/+/, "")}`;
 }
 
 export default async function CertificateDetailPage({ params }: { params: Promise<{ slug: string }> }) {
