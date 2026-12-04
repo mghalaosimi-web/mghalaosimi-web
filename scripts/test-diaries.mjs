@@ -36,7 +36,7 @@ assert.ok(api.includes('path==="/api/diaries"&&method==="GET"'));
 assert.ok(api.includes('path==="/api/diaries"&&method==="POST"'));
 assert.ok(api.includes('can("content.write")'), "diary publishing must require content.write");
 assert.ok(api.includes("env.DB.query("), "diary API must use direct parameterized PostgreSQL queries");
-assert.ok(api.includes("VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)"));
+assert.ok(api.includes("VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)"));
 assert.ok(api.includes("WHERE id=$1 RETURNING likes_count"));
 assert.ok(api.includes('path.match(/^\\/api\\/diaries\\/'));
 assert.ok(runtime.includes("route === 'diaries' || route.startsWith('diaries/')"));
