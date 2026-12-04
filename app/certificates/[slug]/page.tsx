@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { certificatePageEntries, getCertificatePageEntry } from "../../../lib/certificate-pages-data";
@@ -30,19 +31,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const skillMap: Record<string, string[]> = {
-  "cisco-01": ["Hardware Support", "Upgrade Support", "Troubleshooting"],
-  "cisco-02": ["Cybersecurity", "Security Analysis", "Threat Monitoring"],
-  "cisco-06": ["Networking", "IP Addressing", "Protocols"],
-  "cisco-08": ["Python", "Programming Fundamentals"],
-  "jsnad-01": ["Node.js", "JavaScript", "Application Development"],
-  "emc-01": ["Artificial Intelligence", "Problem Solving"],
-  "emc-02": ["AI Agents", "Artificial Intelligence"],
-  "emc-03": ["Intelligent Automation", "AI Agents"],
-  "emc-04": ["Risk Management", "Entrepreneurship"],
-  "emc-05": ["Programming", "Programming Languages"],
-};
-
 export default async function CertificateDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const entry = getCertificatePageEntry(slug);
@@ -52,8 +40,10 @@ export default async function CertificateDetailPage({ params }: { params: Promis
   const title = en ? entry.nameEn : entry.name;
   const description = en ? entry.descriptionEn : entry.description;
   const providerMark = entry.provider === "Cisco" ? "CISCO" : entry.provider === "Edraak" ? "إدراك" : entry.provider === "OpenJS" ? "OpenJS" : "EMC";
-  const reference = entry.slug;
-  const skills = skillMap[entry.slug] || [entry.provider, en ? "Professional Learning" : "تعلم مهني"];
+  const reference = entry.referenceId || entry.slug;
+  const skills = en ? entry.tagsEn : entry.tags;
+  const preview = entry.preview || entry.badgeImage;
+  const previewHref = preview?.startsWith("http") ? preview : preview ? `/assets/certificates/${preview}` : null;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationalOccupationalCredential",
@@ -73,7 +63,7 @@ export default async function CertificateDetailPage({ params }: { params: Promis
       </header>
       <section className="certificate-detail-showcase" aria-label={en ? "Credential artwork and skills" : "صورة الشهادة والمهارات"}>
         <div className="certificate-detail-art">
-          <div className="certificate-detail-art-mark"><strong>{providerMark}</strong><span>{entry.provider.toUpperCase()} · CREDENTIAL</span></div>
+          {previewHref ? <Image src={previewHref} alt={title} width={1000} height={760} unoptimized className="certificate-detail-original-image" /> : <div className="certificate-detail-art-mark"><strong>{providerMark}</strong><span>{entry.provider.toUpperCase()} · CREDENTIAL</span></div>}
         </div>
         <div className="certificate-detail-copy">
           <h2>{en ? "Credential overview" : "ملخص الاعتماد"}</h2>
@@ -87,11 +77,12 @@ export default async function CertificateDetailPage({ params }: { params: Promis
           <div><dt>{en ? "Issuer" : "الجهة المصدرة"}</dt><dd>{entry.provider}</dd></div>
           <div><dt>{en ? "Date" : "التاريخ"}</dt><dd>{en ? entry.dateEn : entry.date}</dd></div>
           <div><dt>{en ? "Reference" : "المعرّف"}</dt><dd>{reference}</dd></div>
+          <div><dt>{en ? "Expiry date" : "تاريخ الانتهاء"}</dt><dd>{en ? "Not provided" : "غير مسجل في البيانات الحالية"}</dd></div>
         </dl>
         <div className="mghal-archive-actions">
           {fileHref && <a href={fileHref} target="_blank" rel="noopener noreferrer">{en ? "View certificate file" : "عرض ملف الشهادة"}</a>}
           {entry.verification && <a href={entry.verification} target="_blank" rel="noopener noreferrer">{en ? "Verify credential" : "التحقق من الاعتماد"}</a>}
-          <Link href="/certificates">{en ? "All certificates" : "العودة إلى الشهادات"}</Link>
+          <Link href="/credentials">{en ? "All credentials" : "العودة إلى مركز الشهادات"}</Link>
         </div>
       </section>
     </main>
