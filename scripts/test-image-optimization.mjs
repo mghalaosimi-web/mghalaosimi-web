@@ -14,8 +14,8 @@ assert.doesNotMatch(
 );
 assert.match(
   credentials,
-  /unoptimized=\{\(credential\.preview\|\|credential\.badgeImage\)!\.startsWith\('https:\/\/'\)\}/,
-  'Remote credential previews must remain explicitly unoptimized.',
+  /unoptimized=\{src\.startsWith\("http"\)\}/,
+  'Remote credential previews must remain unoptimized while local assets use the image optimizer.',
 );
 assert.match(
   credentials,
