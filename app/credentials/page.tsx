@@ -6,6 +6,7 @@ import CredentialsCenter from "./CredentialsCenter";
 
 export async function generateMetadata(): Promise<Metadata> {
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
+  const canonical = en ? "/en/credentials" : "/credentials";
   const title = en ? "Professional Credentials | Mohammed Ghaleb Alaosimi" : "مركز الشهادات والاعتمادات";
   const description = en
     ? "Explore 26 professional and learning credentials from Cisco, Edraak, OpenJS and EMC Shiraa."
@@ -14,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: localizedAlternates("/credentials", en ? "en" : "ar"),
-    openGraph: { type: "website", url: "/credentials", siteName: "M.GH.AL", title, description },
+    openGraph: { type: "website", url: canonical, siteName: "M.GH.AL", title, description },
     robots: { index: true, follow: true },
   };
 }
