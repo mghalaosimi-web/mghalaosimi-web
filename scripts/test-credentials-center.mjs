@@ -20,6 +20,7 @@ assert.match(center, /setSort/);
 assert.match(center, /ArrowRight/);
 assert.match(center, /ArrowLeft/);
 assert.match(center, /Escape/);
+assert.match(center, /event\.key === "Tab"/);
 assert.match(center, /aria-modal="true"/);
 assert.match(center, /aria-live="polite"/);
 assert.match(center, /window\.setTimeout/);
