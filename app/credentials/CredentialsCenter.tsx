@@ -126,6 +126,15 @@ export default function CredentialsCenter({ en }: Props) {
     dialogRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeDetails();
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+        if (focusable.length) {
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      }
       if (event.key === "ArrowRight") moveDetails(document.documentElement.dir === "rtl" ? -1 : 1);
       if (event.key === "ArrowLeft") moveDetails(document.documentElement.dir === "rtl" ? 1 : -1);
     };
@@ -145,7 +154,7 @@ export default function CredentialsCenter({ en }: Props) {
 
     {featured && <section className="cc-featured" aria-labelledby="cc-featured-title">
       <div className="cc-featured-copy"><span className="cc-featured-label"><BadgeCheck size={15}/> {copy.featured}</span><h2 id="cc-featured-title">{copy.featuredTitle}</h2><p>{copy.featuredCopy}</p>
-        <div className="cc-featured-meta"><span><CalendarDays size={14}/> {en ? featured.dateEn : featured.date}</span><span><ShieldCheck size={14}/> {featured.referenceId}</span></div>
+        <div className="cc-featured-meta"><span><CalendarDays size={14}/> {en ? featured.dateEn : featured.date}</span><span><ShieldCheck size={14}/> {en ? "Archive reference" : "مرجع الأرشيف"}: {featured.referenceId}</span></div>
         <button type="button" className="cc-primary-action" onClick={(event) => openDetails(featured, event.currentTarget)}>{copy.details} <ChevronRight size={16}/></button>
       </div>
       <div className="cc-featured-art"><CredentialArtwork item={featured} en={en}/></div><div className="cc-featured-watermark" aria-hidden="true">JSNAD</div>
@@ -193,7 +202,7 @@ export default function CredentialsCenter({ en }: Props) {
           <div className="cc-modal-info">
             <div className="cc-fact"><span>{copy.issuerLabel}</span><strong>{issuerName(active.provider)}</strong></div>
             <div className="cc-fact"><span>{copy.issued}</span><strong>{en ? active.dateEn : active.date}</strong></div>
-            <div className="cc-fact"><span>{copy.id}</span><strong>{active.referenceId || copy.notProvided}</strong></div>
+            <div className="cc-fact"><span>{active.provider === "OpenJS" ? (en ? "Archive reference" : "مرجع الأرشيف") : copy.id}</span><strong>{active.referenceId || copy.notProvided}</strong></div>
             <div className="cc-fact"><span>{copy.expiry}</span><strong>{copy.notProvided}</strong></div>
             <div className="cc-fact cc-description"><span>{copy.description}</span><p>{en ? active.descriptionEn : active.description}</p></div>
             <div className="cc-skill-block"><span>{copy.skills}</span><div>{(en ? active.tagsEn : active.tags).map((tag) => <b key={tag}>{tag}</b>)}</div></div>
