@@ -27,7 +27,7 @@ function CredentialArtwork({ item, en, compact = false }: { item: Credential; en
   const [failed, setFailed] = useState(false);
   const src = assetUrl(item.preview || item.badgeImage);
   if (!src || failed) return <div className={"cc-art-fallback" + (compact ? " is-compact" : "")} aria-label={en ? "Credential image unavailable" : "صورة الاعتماد غير متاحة"}><Award size={compact ? 24 : 38}/><strong>{item.provider === "OpenJS" ? "JSNAD" : item.provider === "Cisco" ? "CISCO" : item.provider === "Edraak" ? "EDRAAK" : "EMC"}</strong><span>M.GH.AL CREDENTIAL</span></div>;
-  return <div className={"cc-art-frame" + (compact ? " is-compact" : "")}><Image src={src} alt={(en ? "Credential image: " : "صورة الاعتماد: ") + (en ? item.nameEn : item.name)} fill sizes={compact ? "(max-width: 680px) 42vw, 180px" : "(max-width: 680px) 92vw, 560px"} unoptimized loading="lazy" onError={() => setFailed(true)} className="cc-art-image"/></div>;
+  return <div className={"cc-art-frame" + (compact ? " is-compact" : "")}><Image src={src} alt={(en ? "Credential image: " : "صورة الاعتماد: ") + (en ? item.nameEn : item.name)} fill sizes={compact ? "(max-width: 680px) 42vw, 180px" : "(max-width: 680px) 92vw, 560px"} unoptimized={src.startsWith("http")} loading="lazy" onError={() => setFailed(true)} className="cc-art-image"/></div>;
 }
 function IssuerMark({ provider }: { provider: Credential["provider"] }) {
   const mark = provider === "OpenJS" ? "JS" : provider === "Cisco" ? "C" : provider === "Edraak" ? "إ" : "EMC";
