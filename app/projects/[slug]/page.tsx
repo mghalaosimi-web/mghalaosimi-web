@@ -38,12 +38,13 @@ const galleryBySlug:Record<string,{src:string;alt:string;caption:string}[]>={
   {src:'https://raw.githubusercontent.com/mghalaosimi-web/almanar-schedule-system/main/frontend/public/portal_services_light.png',alt:'واجهة خدمات البوابة الأكاديمية',caption:'خدمات البوابة — من المستودع العام'}
  ]
 };
-export async function generateStaticParams(){return items.map(item=>({slug:item.slug}));}
-export async function generateMetadata({params}:Props):Promise<Metadata>{
+export async function getProjectStaticParams(){return items.map(item=>({slug:item.slug}));}
+export async function generateStaticParams(){return getProjectStaticParams();}
+export async function generateProjectMetadata({params}:Props,forcedLocale?:'ar'|'en'):Promise<Metadata>{
  const {slug}=await params;
  const p=items.find(x=>x.slug===slug);
  if(!p)return {title:'Project not found',robots:{index:false,follow:false}};
- const en=(await cookies()).get('portfolio-locale')?.value==='en';
+ const en=forcedLocale?forcedLocale==='en':(await cookies()).get('portfolio-locale')?.value==='en';
  const locale=en?'en':'ar';
  const description=en?p.summary:p.summaryAr;
  return {
@@ -53,6 +54,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   ...localizedSocialMetadata(`/projects/${slug}`,locale,p.name,description),
  };
 }
+export async function generateMetadata(props:Props):Promise<Metadata>{return generateProjectMetadata(props);}
 const chapterLabels={
  ar:['نظرة عامة','السياق والمشكلة','النطاق والقدرات','التصميم والبنية','التقنيات المستخدمة','حالة التنفيذ','الأدلة والمصادر','الحدود والخطوات التالية'],
  en:['Overview','Context & problem','Scope & capabilities','Design & architecture','Technology stack','Implementation status','Evidence & sources','Limitations & next validation']
@@ -61,10 +63,10 @@ function ProjectChapters({en}:{en:boolean}){
  const labels=en?chapterLabels.en:chapterLabels.ar;
  return <nav className="p2-chapter-nav" aria-label={en?'Jump to chapter':'الانتقال إلى فصل'}>{labels.map((label,i)=><a key={label} href={'#project-chapter-'+(i+1)}>{String(i+1).padStart(2,'0')}</a>)}</nav>;
 }
-export default async function ProjectDetail({params}:Props){
+export default async function ProjectDetail({params,localeOverride}:Props & {localeOverride?:'ar'|'en'}){
  const {slug}=await params,p=items.find(x=>x.slug===slug);if(!p)notFound();
  const gallery=galleryBySlug[slug]??[]; const currentIndex=items.findIndex(x=>x.slug===slug); const previous=items[currentIndex-1],next=items[currentIndex+1];
- const en=(await cookies()).get('portfolio-locale')?.value==='en';
+ const en=localeOverride?localeOverride==='en':(await cookies()).get('portfolio-locale')?.value==='en';
  const labels=en?chapterLabels.en:chapterLabels.ar;
  const description=en?p.summary:p.summaryAr;
  const chapterBody=en?[
