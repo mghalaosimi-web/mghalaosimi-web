@@ -150,3 +150,5 @@ html[data-mghal-theme="light"] .p2-detail .p2-chapter summary b,html[data-mghal-
 html[data-mghal-theme="light"] .projects-v2 .p2-view-more{background:#0F2958;color:#fff}
 
 .projects-v2 .p2-sort{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 14px;color:var(--mghal-color-text);font-size:11px;font-weight:700}.projects-v2 .p2-sort select{min-width:190px;max-width:100%;padding:9px 12px;border:1px solid rgba(212,175,55,.55);border-radius:7px;background:var(--mghal-color-surface,#121C2E);color:var(--mghal-color-text);font:inherit}.projects-v2 .p2-sort select:focus-visible{outline:2px solid #D4AF37;outline-offset:2px}.projects-v2 .p2-sort option{background:#121C2E;color:#fff}
+
+.projects-v2 .p2-date-meta{margin:5px 0 7px;color:var(--mghal-color-muted,#64748B);font-size:9px;line-height:1.5}
