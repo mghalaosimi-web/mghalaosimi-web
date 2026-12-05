@@ -9,9 +9,11 @@ const tracking = read('../public/assets/visitor-tracking.js');
 const legacyArabicHome = read('../public/index.html');
 const legacyEnglishHome = read('../public/en/index.html');
 const nextHome = read('../app/page.tsx');
+const nextHomeEn = read('../app/HomePageEnglish.tsx');
 const mobileNav = read('../app/components/MobileBottomNav.tsx');
 const portfolioStyles = read('../app/mghal-portfolio.css');
 const engagementStyles = read('../public/assets/social-engagement.css');
+const storyRail = read('../app/diaries/StoryRail.tsx');
 
 // React must own a stable, empty mount point; legacy scripts must not be injected
 // by Next Script during the initial server render.
@@ -55,5 +57,12 @@ assert.ok(engagement.includes('if(window.__mghalSocialEngagement)return;'),
   'The engagement script must be idempotent across repeated loads.');
 assert.ok(tracking.includes('window.__mghalVisitorPromise') || tracking.includes('__mghalVisitor'),
   'Visitor tracking must expose a shared initialization promise for dependent widgets.');
+
+const portraitAr = nextHome.indexOf('hv-portrait-visual');
+const portraitEn = nextHomeEn.indexOf('hv-portrait-visual');
+const followSlotAr = nextHome.indexOf('id="mghal-home-follow-slot"');
+const followSlotEn = nextHomeEn.indexOf('id="mghal-home-follow-slot"');
+assert.ok(engagement.includes("mountSlot=main?.querySelector('#mghal-home-follow-slot')") && portraitAr >= 0 && portraitEn >= 0 && followSlotAr > portraitAr && followSlotEn > portraitEn, 'The compact follow bar must mount in a stable homepage-only slot immediately after the personal portrait in both locales.');
+assert.ok(storyRail.includes('leading-normal py-0.5 mb-1'), 'Story labels must reserve vertical line-height and padding so Arabic glyphs are not clipped.');
 
 console.log('Engagement hydration tests passed: stable mount point, mobile navigation, homepage-only compact engagement, post-hydration script order, idempotency, and React DOM ownership guards.');

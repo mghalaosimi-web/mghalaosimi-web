@@ -21,6 +21,7 @@ const social = read("public/assets/social-engagement.js");
 const seo = read("lib/seo-paths.mjs");
 const sitemap = read("public/sitemap.xml");
 const rootSitemap = read("sitemap.xml");
+const portfolioStyles = read("app/mghal-portfolio.css");
 
 assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.daily_posts/);
 for (const column of ["id TEXT PRIMARY KEY", "slug TEXT NOT NULL UNIQUE", "title TEXT NOT NULL", "body TEXT NOT NULL", "tag TEXT NOT NULL", "location TEXT", "image_url TEXT", "is_story BOOLEAN", "likes_count INTEGER", "created_at TIMESTAMPTZ"]) {
@@ -93,4 +94,8 @@ assert.ok(client.includes("projectUrl"));
 assert.ok(storyViewer.includes("Share2"));
 assert.ok(storyViewer.includes("detailUrl"));
 assert.ok(storyViewer.includes('mediaType==="video"'));
+assert.match(portfolioStyles, /@media\s*\(max-width:\s*640px\)[\s\S]*?\.mghal-diaries-page\s+\.mghal-archive-hero\s*\{[^}]*padding:\s*16px 18px/);
+assert.match(portfolioStyles, /\.mghal-diaries-page\s+\.mghal-diaries-heading\s*\{[^}]*margin-bottom:\s*8px/);
+assert.match(portfolioStyles, /\.mghal-diaries-page\s+\.mghal-diary-tabs\s*\{[^}]*margin:\s*4px 0 14px/);
+
 console.log("Daily diaries checks passed: additive migration, parameterized API, protected publishing, SSR SEO, stories, filters, home integration, admin form, and bilingual sitemap.");
