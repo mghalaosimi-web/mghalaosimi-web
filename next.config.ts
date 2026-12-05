@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/projects/:slug/index.html', destination: '/projects/:slug', permanent: true },
+      { source: '/projects/al-manar-university-schedule-system', destination: '/projects/manar-schedule-system', permanent: true },
+      { source: '/en/projects/al-manar-university-schedule-system', destination: '/en/projects/manar-schedule-system', permanent: true },
       { source: '/en/projects/:slug/index.html', destination: '/en/projects/:slug', permanent: true },
       { source: '/projects/:slug.html', destination: '/projects/:slug', permanent: true },
       { source: '/en/projects/:slug.html', destination: '/en/projects/:slug', permanent: true },
