@@ -86,6 +86,10 @@ for (const project of catalog.projects) {
     const html = readFileSync(file, "utf8");
     assert.doesNotMatch(html,/href=['"]\/(?:en\/)?profile['"]/,'generated project navigation must not link to a standalone profile route: '+relative);
     assert.match(html, new RegExp("<html lang='" + language + "'"));
+    assert.equal((html.match(/<details class='detail-section chapter'/g) || []).length, 8, "Every bilingual static detail page must expose eight collapsible chapters: " + relative);
+    assert.ok(html.includes("<nav class='chapter-nav'") && html.includes("href='#chapter-08'"), "Every bilingual static detail page must expose the 01–08 chapter jump bar: " + relative);
+    assert.ok(html.includes("class='project-mobile-bottom-nav'"), "Static detail pages must include the fixed mobile navigation: " + relative);
+    assert.ok(html.includes("class='project-detail-page'"), "Static detail pages must opt into the navy/gold theme scope: " + relative);
     assert.match(html, new RegExp("dir='" + (language === "ar" ? "rtl" : "ltr") + "'"));
     const canonical = catalog.siteOrigin + "/" + (language === "en" ? "en/" : "") + "projects/" + project.slug;
     const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
