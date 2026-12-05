@@ -30,6 +30,9 @@ assert.match(credentialRoute, /generateStaticParams/, "reference-style /credenti
 assert.match(credentialRoute, /canonical/);
 assert.match(detailClient, /cd-document-frame/, "detail page must display the original certificate in its own frame");
 assert.match(detailClient, /cd-lightbox/, "detail page must support expanded image viewing");
+assert.match(detailClient, /event.key === "Escape"/, "expanded image viewer must close with Escape");
+assert.match(detailClient, /zoomTriggerRef/, "expanded image viewer must restore focus to its trigger");
+assert.match(detailClient, /cd-badge-caption/, "issuer identity and digital badge must be distinct");
 assert.match(detailClient, /cd-fields/, "detail page must expose structured credential information");
 assert.match(detailClient, /cd-competency-list/, "detail page must include evidence-led competencies");
 assert.match(detailClient, /cd-skill-list/, "detail page must include skills and domains");
