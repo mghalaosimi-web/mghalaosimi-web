@@ -20,9 +20,9 @@ try{
  await mkdir(out,{recursive:true});
  await waitForServer();
  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
- const viewports=[{name:'mobile-375',width:375,height:844},{name:'desktop-1440',width:1440,height:1000}];
+ const viewports=[{name:'mobile-375',width:375,height:812},{name:'desktop-1440',width:1440,height:900}];
  const themes=['dark','light'];
- const pages=[{name:'projects',url:'/projects',expectedChapters:0},{name:'project-waynah',url:'/projects/waynah',expectedChapters:8}];
+ const pages=[{name:'projects',url:'/projects',expectedChapters:0},{name:'project-waynah',url:'/projects/waynah',expectedChapters:8},{name:'project-al-manar',url:'/projects/al-manar-university-schedule-system',expectedChapters:8}];
  for(const viewport of viewports){
   for(const theme of themes){
    const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,colorScheme:theme});
@@ -48,7 +48,7 @@ try{
    await context.close();
   }
  }
- await writeFile(path.join(out,'README.txt'),'M.GH.AL Projects Center v2 acceptance screenshots\nViewports: mobile-375 (375x844), desktop-1440 (1440x1000)\nThemes: dark, light\nRoutes: /projects, /projects/waynah\nCaptured from the local production build on the pull-request branch.\n');
+ await writeFile(path.join(out,'README.txt'),'M.GH.AL Projects Center v2 acceptance screenshots\nViewports: mobile-375 (375x812), desktop-1440 (1440x900)\nThemes: dark, light\nRoutes: /projects, /projects/waynah, /projects/al-manar-university-schedule-system\nCaptured from the local production build on the pull-request branch.\n');
  execFileSync('zip',['-qr',zipPath,'projects-center-v2'],{cwd:path.join(root,'artifacts')});
  console.log('Captured eight screenshots and created '+zipPath);
 }finally{
