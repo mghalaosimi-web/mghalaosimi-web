@@ -50,7 +50,7 @@ try{
  }
  await writeFile(path.join(out,'README.txt'),'M.GH.AL Projects Center v2 acceptance screenshots\nViewports: mobile-375 (375x812), desktop-1440 (1440x900)\nThemes: dark, light\nRoutes: /projects, /projects/waynah, /projects/al-manar-university-schedule-system\nCaptured from the local production build on the pull-request branch.\n');
  execFileSync('zip',['-qr',zipPath,'projects-center-v2'],{cwd:path.join(root,'artifacts')});
- console.log('Captured eight screenshots and created '+zipPath);
+ console.log('Captured twelve screenshots and created '+zipPath);
 }finally{
  if(browser)await browser.close();
  server.kill('SIGTERM');
