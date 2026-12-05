@@ -27,6 +27,17 @@ const items=[
 {slug:'cryptolab-x',name:'CryptoLab-X',status:'Completed per owner confirmation · public evidence unavailable',statusAr:'مكتمل وفق إفادة المالك · التوثيق العام غير متاح',summary:'A separate project, distinct from CipherSphere, which its owner confirms as completed. No public source repository, implementation screenshots or release artifact were available in the reviewed evidence; technologies and implementation details are therefore not asserted.',summaryAr:'مشروع مستقل منفصل عن CipherSphere، أكد صاحبه اكتماله. لم يتوفر ضمن الأدلة التي تمت مراجعتها مستودع عام أو لقطات تنفيذ أو حزمة إصدار؛ لذلك لا تُنسب إليه تقنيات أو تفاصيل تنفيذ غير موثقة.',stack:[]},
 ];
 type Props={params:Promise<{slug:string}>};
+const galleryBySlug:Record<string,{src:string;alt:string;caption:string}[]>={
+ waynah:[
+  {src:'https://raw.githubusercontent.com/mghalaosimi-web/waynah/main/docs/images/web_app.png',alt:'واجهة تطبيق WAYNAH من توثيق المستودع',caption:'واجهة التطبيق — مصدرها docs/images في المستودع العام'},
+  {src:'https://raw.githubusercontent.com/mghalaosimi-web/waynah/main/docs/images/admin_dashboard.png',alt:'لوحة إدارة WAYNAH',caption:'لوحة الإدارة — صورة توثيقية'},
+  {src:'https://raw.githubusercontent.com/mghalaosimi-web/waynah/main/docs/images/geographic_hierarchy.png',alt:'مخطط التسلسل الجغرافي في WAYNAH',caption:'التسلسل الجغرافي — مخطط توثيقي'}
+ ],
+ 'manar-schedule-system':[
+  {src:'https://raw.githubusercontent.com/mghalaosimi-web/almanar-schedule-system/main/frontend/public/organized_portal_ui.png',alt:'واجهة البوابة الأكاديمية في Manar Schedule System',caption:'واجهة البوابة الأكاديمية — من المستودع العام'},
+  {src:'https://raw.githubusercontent.com/mghalaosimi-web/almanar-schedule-system/main/frontend/public/portal_services_light.png',alt:'واجهة خدمات البوابة الأكاديمية',caption:'خدمات البوابة — من المستودع العام'}
+ ]
+};
 export async function generateStaticParams(){return items.map(item=>({slug:item.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug}=await params;
@@ -52,6 +63,7 @@ function ProjectChapters({en}:{en:boolean}){
 }
 export default async function ProjectDetail({params}:Props){
  const {slug}=await params,p=items.find(x=>x.slug===slug);if(!p)notFound();
+ const gallery=galleryBySlug[slug]??[]; const currentIndex=items.findIndex(x=>x.slug===slug); const previous=items[currentIndex-1],next=items[currentIndex+1];
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
  const labels=en?chapterLabels.en:chapterLabels.ar;
  const description=en?p.summary:p.summaryAr;
@@ -77,11 +89,12 @@ export default async function ProjectDetail({params}:Props){
  const jsonLd=JSON.stringify({'@context':'https://schema.org','@type':'CreativeWork','name':p.name,'description':description,'url':'https://mghalaosimi-web.vercel.app/projects/'+p.slug,'inLanguage':en?'en':'ar','author':{'@type':'Person','name':'Mohammed Ghaleb Alaosimi'},'isPartOf':{'@type':'WebSite','name':'M.GH.AL','url':'https://mghalaosimi-web.vercel.app'}}).replace(/</g,'\\u003c');
  return <main className="mghal-archive p2-detail" dir={en?'ltr':'rtl'}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd}}/>
-  <section className="mghal-archive-hero"><span className="mghal-eyebrow">M.GH.AL / PROJECT DETAIL</span><h1>{p.name}</h1><p>{description}</p><span className="mghal-status">{en?p.status:p.statusAr}</span></section>
+  <section className="mghal-archive-hero"><span className="mghal-eyebrow">M.GH.AL / PROJECT DETAIL</span><h1>{p.name}</h1><p>{description}</p><span className="mghal-status">{en?p.status:p.statusAr}</span>{p.url&&<a href={p.url} target="_blank" rel="noreferrer">{en?'GitHub / primary source':'GitHub / المصدر الأساسي'} ↗</a>}</section>
+  <section className="p2-project-gallery" aria-label={en?'Project screenshots':'صور واجهات المشروع'}><h2>{en?'Real project interface and evidence':'واجهات المشروع والأدلة المرئية'}</h2>{gallery.length>0?<div className="p2-gallery-grid">{gallery.map(item=><figure key={item.src}><a href={item.src} target="_blank" rel="noreferrer"><img src={item.src} alt={item.alt} loading="lazy"/></a><figcaption>{item.caption}</figcaption></figure>)}</div>:<p>{en?'No verified public interface screenshots are linked for this project yet.':'لا تتوفر حالياً لقطات واجهة عامة موثقة لهذا المشروع؛ لن نستبدلها بصورة مصطنعة.'}</p>}</section>
   <div className="p2-detail-top"><div><span className="mghal-eyebrow">PROJECT DOCUMENTATION / 08 CHAPTERS</span><h2>{en?'Project technical file':'الملف الهندسي للمشروع'}</h2></div><Link href="/projects">{en?'Back to projects':'العودة إلى المشاريع'} ↗</Link></div>
   <ProjectChapters en={en}/>
   <section className="p2-chapters">{labels.map((label,i)=><details className="p2-chapter" id={'project-chapter-'+(i+1)} key={label} open={i===0}><summary><span>{String(i+1).padStart(2,'0')}</span><b>{label}</b><i>+</i></summary><div><p>{chapterBody[i]}</p>{i===4&&p.stack.length>0&&<div className="mghal-tags">{p.stack.map(x=><span key={x}>{x}</span>)}</div>}{i===6&&p.url&&<a href={p.url} target="_blank" rel="noreferrer">{en?'Open primary source':'فتح المصدر الأساسي'} ↗</a>}</div></details>)}</section>
   <section className="p2-evidence-note"><b>{en?'Evidence boundary':'حدود التوثيق'}</b><p>{en?'This page separates documented project information from claims that still require independent verification. No production status, user count, test result or individual contribution is inferred beyond the cited project record.':'تفصل هذه الصفحة بين المعلومات الموثقة والادعاءات التي ما زالت تحتاج إلى تحقق مستقل. لا يتم استنتاج حالة إنتاج أو عدد مستخدمين أو نتائج اختبارات أو مساهمة فردية خارج سجل المشروع المتاح.'}</p></section>
-  <p style={{marginTop:28}}><Link href="/projects">{en?'← Back to all projects':'← العودة إلى جميع المشاريع'}</Link></p>
+  <nav className="p2-project-pager" aria-label={en?'Adjacent projects':'التنقل بين المشاريع'}>{previous?<Link href={'/projects/'+previous.slug}>← {en?'Previous project':'المشروع السابق'}: {previous.name}</Link>:<span/>}{next?<Link href={'/projects/'+next.slug}>{en?'Next project':'المشروع التالي'}: {next.name} →</Link>:<span/>}</nav><p style={{marginTop:20}}><Link href="/projects">{en?'← Back to all projects':'← العودة إلى جميع المشاريع'}</Link></p>
  </main>;
 }
