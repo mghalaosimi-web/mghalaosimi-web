@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {projects,ProjectCategory} from '../../data/projects';
 import {Bookmark,Code2,FolderGit2,GraduationCap,Heart,Search,ShieldCheck} from 'lucide-react';
 import './projects.css';
+import './projects-v2.css';
 type Locale='ar'|'en';
 const cats:{id:'all'|ProjectCategory;ar:string;en:string}[]=[{id:'all',ar:'كل المشاريع',en:'All projects'},{id:'software',ar:'هندسة البرمجيات',en:'Software engineering'},{id:'academic',ar:'الأكاديمية',en:'Academic'},{id:'cyber-defense',ar:'الأمن والتشفير',en:'Security & cryptography'}];
 const featuredSlugs=['waynah','mghal-digital-os','alnasr-supermarket-erp','manar-schedule-system'];
