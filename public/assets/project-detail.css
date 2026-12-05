@@ -54,7 +54,7 @@
 @media print{.project-top{position:static;box-shadow:none}.project-actions a{border:1px solid #999}.cover-frame,.info-grid article,.gallery-grid figure{box-shadow:none;break-inside:avoid}}
 
 /* Projects Center v2: restrained navy / blue / gold theme, with no green accents. */
-body.project-detail-page{background:#0B1117!important;color:#EEE9DF!important;font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif!important}
+body.project-detail-page{background:#0B1117!important;color:#EEE9DF!important;font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif!important}body.project-detail-page ::selection{background:#315A85;color:#FFFFFF}
 .project-detail-page .top,.project-detail-page header.top{background:rgba(11,17,23,.96)!important;border-bottom:1px solid rgba(182,154,98,.24)!important}
 .project-detail-page .brand,.project-detail-page .navlinks a[aria-current=page]{color:#D2BD91!important}
 .project-detail-page .navlinks{color:#AEB8BB!important}
