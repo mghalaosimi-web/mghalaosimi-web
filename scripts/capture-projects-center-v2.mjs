@@ -43,6 +43,7 @@ try{
     const file=path.join(out,viewport.name,theme,target.name+'.png');
     await mkdir(path.dirname(file),{recursive:true});
     await page.screenshot({path:file,fullPage:true,animations:'disabled'});
+    console.log('Captured '+viewport.name+' / '+theme+' / '+target.name);
    }
    await context.close();
   }
