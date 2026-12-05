@@ -138,3 +138,10 @@ html[data-mghal-theme="light"] .projects-v2 .p2-featured-card,html[data-mghal-th
 html[data-mghal-theme="dark"] .p2-detail .p2-project-gallery{background:#121C2E;color:#fff}
 html[data-mghal-theme="light"] .p2-detail .p2-project-gallery{background:#fff;color:#0F2958}
 @media(max-width:700px){.p2-detail .p2-gallery-grid{grid-template-columns:1fr}.p2-detail .p2-project-pager{font-size:10px}}
+
+
+@media(min-width:701px) and (max-width:1023px){.projects-v2 .p2-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html[data-mghal-theme="dark"] .p2-detail .p2-chapter{background:#121C2E;border-color:#31415D;color:#fff}
+html[data-mghal-theme="dark"] .p2-detail .p2-chapter summary b,html[data-mghal-theme="dark"] .p2-detail .p2-chapter p{color:#fff}
+html[data-mghal-theme="light"] .p2-detail .p2-chapter{background:#fff;border-color:#DCE2E8;color:#0F2958}
+html[data-mghal-theme="light"] .p2-detail .p2-chapter summary b,html[data-mghal-theme="light"] .p2-detail .p2-chapter p{color:#0F2958}
