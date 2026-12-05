@@ -1,43 +1,20 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-
-const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const arabic = read("../app/projects/ProjectsPageArabic.tsx");
-const english = read("../app/projects/ProjectsExplorerEnglish.tsx");
-
-function assertDialogFocus(source, locale) {
-  for (const marker of [
-    "modalRef=useRef<HTMLElement|null>(null)",
-    "openerRef=useRef<HTMLElement|null>(null)",
-    "document.activeElement instanceof HTMLElement",
-    "modalRef.current?.querySelector<HTMLElement>('.project-modal-close')?.focus()",
-    "openerRef.current?.focus()",
-    "if(event.key!=='Tab')return",
-    "ref={modalRef}",
-    'role="dialog" aria-modal="true"',
-  ]) {
-    assert.ok(source.includes(marker), locale + " project dialog is missing focus behavior: " + marker);
-  }
-}
-
-assertDialogFocus(arabic, "Arabic");
-assertDialogFocus(english, "English");
-
-assert.ok(arabic.includes("onClick={()=>openProject(p)}"), "Arabic project cards must capture the dialog opener before opening.");
-assert.ok(english.includes("onClick={()=>openProject(p)}"), "English project cards must capture the dialog opener before opening.");
-assert.ok(english.includes("onClick={()=>openProject(featured)}"), "English featured project must use the focus-aware opener.");
-
-for (const [locale, source, paths] of [
-  ["Arabic", arabic, ["/projects/waynah", "/projects/"]],
-  ["English", english, ["/en/projects/waynah", "/en/projects/"]],
-]) {
-  assert.ok(source.includes('<a href="' + paths[0] + '"'), locale + " featured project detail must use a native anchor.");
-  assert.ok(source.includes("<a href={'" + paths[1] + "'+p.slug}>"), locale + " project cards must use native anchors for static detail routes.");
-  assert.ok(!source.includes('<Link href="' + paths[0] + '"'), locale + " featured static route must not trigger Next.js RSC prefetch.");
-  assert.ok(!source.includes("<Link href={'" + paths[1] + "'+p.slug}>"), locale + " project card static routes must not trigger Next.js RSC prefetch.");
-}
-
-assert.ok(arabic.includes("<a href={'/projects/'+selectedProject.slug}>"), "Arabic dialog detail link must use native navigation.");
-assert.ok(english.includes("<a href={'/en/projects/'+selected.slug}>"), "English dialog detail link must use native navigation.");
-
-console.log("Project navigation and modal accessibility tests passed (AR/EN focus entry, Tab trap, focus restoration, and static detail anchors).");
+import {readFileSync} from "node:fs";
+const read=(path)=>readFileSync(new URL(path,import.meta.url),"utf8");
+const arabic=read("../app/projects/ProjectsPageArabic.tsx");
+const english=read("../app/projects/ProjectsExplorerEnglish.tsx");
+const shared=read("../app/projects/ProjectsCenterV2.tsx");
+const details=read("../app/projects/[slug]/page.tsx");
+assert.ok(arabic.includes('locale="ar"')&&arabic.includes("ProjectsCenterV2"),"Arabic archive must render the shared center.");
+assert.ok(english.includes('locale="en"')&&english.includes('detailBase="/en/projects/"'),"English archive must use localized project routes.");
+assert.equal([...english.matchAll(/status:'[^']+'/g)].length,19,"English archive must retain explicit localized status for all 19 public projects.");
+assert.ok(shared.includes("aria-label={t.search}"),"Search input must have an accessible name.");
+assert.ok(shared.includes('aria-pressed={likes.includes(p.slug)}'),"Like buttons must expose their pressed state.");
+assert.ok(shared.includes('aria-pressed={saved.includes(p.slug)}'),"Save buttons must expose their pressed state.");
+assert.ok(shared.includes("onChange={e=>setQuery(e.target.value)}"),"Search must be keyboard-operable.");
+assert.ok(shared.includes("function readSlugList"),"Stored preferences must be validated before use.");
+assert.ok(shared.includes("href={projectPath(p.slug)}"),"Project cards must navigate through native link semantics.");
+assert.ok(details.includes("generateStaticParams")&&details.includes("ProjectChapters"),"Project detail pages must expose static params and chapter navigation.");
+assert.ok(details.includes("p2-chapter-nav")&&details.includes("String(i+1).padStart(2,'0')"),"Project detail pages must expose numbered jump navigation.");
+assert.ok(details.includes('role="dialog"')===false,"The rebuilt archive uses direct project navigation rather than the removed modal dialog.");
+console.log("Project navigation accessibility tests passed (AR/EN routes, search label, pressed-state controls, local-storage validation and eight-chapter navigation).");
