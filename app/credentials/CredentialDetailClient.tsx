@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Award, BadgeCheck, BookOpen, CalendarDays, Check, Copy, ExternalLink,
   FileBadge, FileDown, Globe2, GraduationCap, IdCard, QrCode,
@@ -45,6 +45,8 @@ function Field({ label, value, dir }: { label: string; value?: string | null; di
 export default function CredentialDetailClient({ entry, en, backHref }: Props) {
   const [zoomOpen, setZoomOpen] = useState(false);
   const [copied, setCopied] = useState<"id" | "url" | null>(null);
+  const zoomTriggerRef = useRef<HTMLButtonElement>(null);
+  const zoomCloseRef = useRef<HTMLButtonElement>(null);
   const text = (ar: string, english: string) => en ? english : ar;
   const issuer = ISSUERS[entry.provider];
   const title = en ? entry.nameEn : entry.name;
@@ -68,6 +70,22 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
   const verificationStatus = verificationUrl
     ? text("رابط تحقق رسمي مسجل — لم يُعرض كتوثيق مؤكد تلقائيًا", "Official verification URL recorded — not automatically marked as verified")
     : text("لا يتوفر رابط تحقق فردي في سجل المصدر", "No individual verification URL in the source record");
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setZoomOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    zoomCloseRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+      zoomTriggerRef.current?.focus();
+    };
+  }, [zoomOpen]);
+
   const copyValue = async (kind: "id" | "url", value: string) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -101,8 +119,9 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
           <div className="cd-title-row"><h1>{title}</h1><span className="cd-status"><BadgeCheck size={14}/>{status}</span></div>
           <p>{description}</p>
           <div className="cd-issuer-line">
-            {badge ? <Image src={badge} alt={text("شارة الاعتماد الرقمية", "Digital credential badge")} width={48} height={48} unoptimized className="cd-badge-logo"/> : <span className={"cd-issuer-logo cd-issuer-" + entry.provider.toLowerCase()}>{issuer.mark}</span>}
-            <div><span>{text("الجهة المانحة", "ISSUING ORGANIZATION")}</span><strong>{en ? issuer.en : issuer.ar}</strong></div>
+            <span className={"cd-issuer-logo cd-issuer-" + entry.provider.toLowerCase()} aria-hidden="true">{issuer.mark}</span>
+            {badge && <Image src={badge} alt={text("شارة الاعتماد الرقمية", "Digital credential badge")} width={48} height={48} unoptimized className="cd-badge-logo"/>}
+            <div><span>{text("الجهة المانحة", "ISSUING ORGANIZATION")}</span><strong>{en ? issuer.en : issuer.ar}</strong>{badge && <small className="cd-badge-caption">{text("شارة رقمية منفصلة", "Separate digital badge")}</small>}</div>
           </div>
           <div className="cd-header-meta">
             <span><CalendarDays size={14}/>{en ? entry.dateEn : entry.date}</span>
@@ -116,7 +135,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
         <div className="cd-primary-column">
           <section className="cd-panel cd-showcase" aria-labelledby="cd-showcase-title">
             <div className="cd-section-head"><div><span>01 / ORIGINAL</span><h2 id="cd-showcase-title">{text("الوثيقة الأصلية", "Original certificate")}</h2></div><span>{text("عرض مستقل دون دمج", "Individual document view")}</span></div>
-            {preview ? <button type="button" className="cd-document-frame" onClick={() => setZoomOpen(true)} aria-label={text("تكبير صورة الشهادة", "Enlarge certificate image")}>
+            {preview ? <button ref={zoomTriggerRef} type="button" className="cd-document-frame" onClick={() => setZoomOpen(true)} aria-label={text("تكبير صورة الشهادة", "Enlarge certificate image")}>
               <Image src={preview} alt={text("صورة الشهادة الأصلية", "Original certificate image")} width={1800} height={1273} unoptimized={preview.startsWith("http")} priority/>
               <span className="cd-zoom-hint"><ZoomIn size={15}/>{text("تكبير وعرض موسع", "Zoom and expand")}</span>
             </button> : <div className="cd-empty-document"><FileBadge size={34}/><p>{text("لا توجد صورة أصلية مسجلة لهذا الاعتماد.", "No original certificate image is recorded for this credential.")}</p></div>}
@@ -197,7 +216,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
       <footer className="cd-footer"><a href={backHref}>{text("العودة إلى مركز الشهادات", "Back to credentials center")}</a><span>M.GH.AL · {text("سجل الاعتمادات", "Credential archive")}</span></footer>
 
       {zoomOpen && preview && <div className="cd-lightbox" role="dialog" aria-modal="true" aria-label={text("عرض الشهادة بالحجم الموسع", "Expanded certificate view")} onClick={() => setZoomOpen(false)}>
-        <button type="button" className="cd-lightbox-close" onClick={() => setZoomOpen(false)} aria-label={text("إغلاق", "Close")}><X size={22}/></button>
+        <button ref={zoomCloseRef} type="button" className="cd-lightbox-close" onClick={() => setZoomOpen(false)} aria-label={text("إغلاق", "Close")}><X size={22}/></button>
         <div className="cd-lightbox-image" onClick={(event) => event.stopPropagation()}><Image src={preview} alt={title} width={2200} height={1600} unoptimized priority/></div>
       </div>}
     </main>

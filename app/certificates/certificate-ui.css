@@ -462,3 +462,13 @@ html[data-mghal-theme=light] .cd-page{color:#172033}html[data-mghal-theme=light]
 @media(max-width:900px){.cd-main-grid{grid-template-columns:minmax(0,1fr)}.cd-side-column{grid-template-columns:repeat(2,minmax(0,1fr))}.cd-side-column .cd-panel:last-child{grid-column:1/-1}}
 @media(max-width:600px){.cd-page{padding:12px 10px 70px}.cd-header{padding:16px;border-radius:14px}.cd-title-row{align-items:flex-start;flex-direction:column;gap:7px}.cd-title-row h1{font-size:22px}.cd-header-copy>p{font-size:11px}.cd-header-meta{gap:8px 12px;font-size:9px}.cd-main-grid,.cd-primary-column,.cd-side-column{gap:10px}.cd-side-column{grid-template-columns:1fr}.cd-side-column .cd-panel:last-child{grid-column:auto}.cd-panel{padding:13px;border-radius:12px}.cd-section-head h2{font-size:15px}.cd-document-frame{min-height:170px;padding:7px}.cd-document-frame img{max-height:420px}.cd-actions a{flex:1 1 calc(50% - 6px);font-size:9px;padding:8px 7px}.cd-fields{grid-template-columns:1fr}.cd-qr-content{align-items:flex-start;flex-direction:column}.cd-qr-image{width:140px;height:140px;flex-basis:140px}.cd-footer{align-items:flex-start;flex-direction:column}.cd-lightbox{padding:55px 8px 8px}}
 @media(prefers-reduced-motion:reduce){.cd-page *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Issuer identity and digital badge are separate evidence assets. */
+.cd-badge-caption{display:block;margin-top:3px;color:var(--mghal-muted,#9ca9ba);font-size:8px}
+.cd-issuer-line{flex-wrap:wrap}
+.cd-issuer-logo{font-family:Arial,sans-serif;letter-spacing:-.04em}
+.cd-issuer-cisco{font-weight:950;font-size:19px;letter-spacing:-.08em}
+.cd-issuer-edraak{font-weight:900;font-size:21px}
+.cd-issuer-openjs{font-size:13px;letter-spacing:-.06em}
+.cd-issuer-emc{font-size:12px;letter-spacing:-.03em}
+.cd-document-frame:focus-visible,.cd-lightbox-close:focus-visible,.cd-actions a:focus-visible,.cd-copy-actions button:focus-visible,.cd-qr-content button:focus-visible{outline:3px solid var(--mghal-color-focus,#d9bd80);outline-offset:3px}
