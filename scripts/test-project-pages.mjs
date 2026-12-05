@@ -15,6 +15,7 @@ const generator = readFileSync(path.join(root, "scripts/generate-project-pages.m
 const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8");
 const englishIndex = readFileSync(path.join(root, "app/en/projects/page.tsx"), "utf8");
 const englishDetail = readFileSync(path.join(root, "app/en/projects/[slug]/page.tsx"), "utf8");
+assert.ok(!existsSync(path.join(root, "app/en/projects/[slug]/route.ts")), "Legacy English redirect handler must not shadow the native detail page.");
 const sitemap = readFileSync(path.join(publicRoot, "sitemap.xml"), "utf8");
 
 const registrySlugs = [...registry.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
