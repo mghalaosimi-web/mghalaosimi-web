@@ -42,3 +42,16 @@ jobs:
         run: npm run test:sitemap
       - name: Full build and integrated checks
         run: npm run build
+      - name: Install Chromium for responsive screenshots
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Capture mobile and desktop dark/light project pages
+        run: node scripts/capture-projects-center-v2.mjs
+      - name: Upload project screenshots ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: projects-center-v2-screenshots
+          path: artifacts/projects-center-v2-screenshots.zip
+          if-no-files-found: error
+          retention-days: 14
