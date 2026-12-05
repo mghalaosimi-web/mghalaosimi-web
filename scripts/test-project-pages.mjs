@@ -32,7 +32,7 @@ assert.ok(!nextConfig.includes("legacyStaticProjectSlugs") && !nextConfig.includ
 assert.ok(!generator.includes("writeFileSync(path.join(dest") && generator.includes("No legacy HTML pages are generated"), "The sitemap generator must not create project HTML files.");
 assert.match(center, /const featuredSlugs=\['waynah','mghal-digital-os','alnasr-supermarket-erp','manar-schedule-system'\]/, "Featured projects must appear in the agreed order.");
 assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
-assert.ok(center.includes("libraryTab") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs and sharing.");
+assert.ok(center.includes("libraryTab") && center.includes("viewMore") && center.includes("slice(0,6)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs and sharing.");
 assert.ok(styles.includes("minmax(0,7fr) minmax(0,3fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 70/30 layout and navy/gold contrast tokens.");
 assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "The neutral project artwork fallback must exist.");
 
