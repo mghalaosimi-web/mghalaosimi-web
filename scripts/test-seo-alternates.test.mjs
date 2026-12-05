@@ -110,24 +110,19 @@ test('global footer exposes locale-correct photo gallery routes for crawl discov
  assert.ok(layout.includes(`<a href={isEn?'/en/photos':'/photos'}>{isEn?'Photo Gallery':'معرض الصور'}</a>`));
 });
 
-test('Arabic and English project cards expose crawlable detail links without removing preview dialogs',()=>{
+test('Arabic and English project center exposes crawlable localized project detail links',()=>{
  const ar=readFileSync(new URL('../app/projects/ProjectsPageArabic.tsx',import.meta.url),'utf8');
  const en=readFileSync(new URL('../app/projects/ProjectsExplorerEnglish.tsx',import.meta.url),'utf8');
- for(const source of [ar,en]){
-  assert.ok(source.includes('<article className="portfolio-project-card" key={p.slug}>'));
-  assert.match(source,/portfolio-project-actions/);
-  assert.match(source,/aria-haspopup="dialog"/);
- }
- assert.ok(ar.includes(`<a href={'/projects/'+p.slug}>`));
- assert.ok(en.includes(`<a href={'/en/projects/'+p.slug}>`));
- assert.doesNotMatch(ar,/<Link href=\{'\/projects\/\'\+p\.slug\}>/);
- assert.doesNotMatch(en,/<Link href=\{'\/en\/projects\/\'\+p\.slug\}>/);
- assert.equal((ar.match(/<article className="portfolio-project-card"/g)||[]).length,1);
- assert.equal((en.match(/<article className="portfolio-project-card"/g)||[]).length,1);
- assert.equal((en.match(/className="portfolio-archive-grid"/g)||[]).length,1);
- assert.ok(en.includes('</article>})}</div>'));
- assert.doesNotMatch(en, /<button className="portfolio-project-card"/);
- assert.equal(en.includes('<strong>Details <ArrowUpRight size={15}/></strong>'),false);
+ const shared=readFileSync(new URL('../app/projects/ProjectsCenterV2.tsx',import.meta.url),'utf8');
+ assert.ok(ar.includes('locale="ar"'));
+ assert.ok(en.includes('locale="en"')&&en.includes('detailBase="/en/projects/"'));
+ assert.ok(shared.includes('href={projectPath(p.slug)}'));
+ assert.ok(shared.includes('Link className="p2-featured-visual"'));
+ assert.ok(shared.includes('className="p2-project-card"'));
+ assert.ok(shared.includes('aria-pressed={likes.includes(p.slug)}'));
+ assert.ok(shared.includes('aria-pressed={saved.includes(p.slug)}'));
+ assert.doesNotMatch(shared,/aria-haspopup="dialog"|role="dialog"/);
+ assert.ok(shared.includes('id="p2-library"'));
 });
 
 test('semantic project archive cards retain locale-aware alignment and neutral card cursor',()=>{

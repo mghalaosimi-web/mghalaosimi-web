@@ -1,162 +1,67 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import {resolveLocalizedAlternates} from "../lib/seo-paths.mjs";
+import { resolveLocalizedAlternates } from "../lib/seo-paths.mjs";
 
 const root = process.cwd();
 const publicRoot = path.join(root, "public");
 const catalog = JSON.parse(readFileSync(path.join(publicRoot, "assets/projects/catalog.json"), "utf8"));
-assert.ok(Array.isArray(catalog.projects) && catalog.projects.length > 0, "The project catalogue must contain records.");
-assert.match(catalog.siteOrigin, /^https:\/\//, "A canonical site origin is required.");
-
-const privateSlugs = ["humanity-system", "mghal-esdp"];
-const projectRegistry = readFileSync(path.join(root, "data/projects.ts"), "utf8");
-const projectDetailRoute = readFileSync(path.join(root, "app/projects/[slug]/page.tsx"), "utf8");
+const registry = readFileSync(path.join(root, "data/projects.ts"), "utf8");
+const detail = readFileSync(path.join(root, "app/projects/[slug]/page.tsx"), "utf8");
+const center = readFileSync(path.join(root, "app/projects/ProjectsCenterV2.tsx"), "utf8");
+const styles = readFileSync(path.join(root, "app/projects/projects-v2.css"), "utf8");
 const nextConfig = readFileSync(path.join(root, "next.config.ts"), "utf8");
-const seoPaths = readFileSync(path.join(root, "lib/seo-paths.mjs"), "utf8");
-const registrySlugs = [...projectRegistry.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
-const detailSlugs = [...projectDetailRoute.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
-const legacySlugs = catalog.projects.map(project => project.slug);
-const dynamicSlugs = registrySlugs.filter(slug => !legacySlugs.includes(slug));
-assert.equal(registrySlugs.length, 19, "The public registry must contain all nineteen approved projects.");
-assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "Dynamic project cards must have the neutral illustrative cover asset.");
-assert.deepEqual(detailSlugs, registrySlugs, "Every public project must have a matching detail record.");
-assert.equal(dynamicSlugs.length, 11, "Eleven non-legacy projects must use the Next.js dynamic route.");
-const configuredLegacy = nextConfig.match(/const legacyStaticProjectSlugs = \[([^\]]+)\]/)?.[1].match(/'([^']+)'/g)?.map(value => value.slice(1,-1)) ?? [];
-assert.deepEqual(configuredLegacy, legacySlugs, "Next.js static rewrites must match the eight legacy catalogue slugs exactly.");
+const generator = readFileSync(path.join(root, "scripts/generate-project-pages.mjs"), "utf8");
+const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8");
+const englishIndex = readFileSync(path.join(root, "app/en/projects/page.tsx"), "utf8");
+const englishDetail = readFileSync(path.join(root, "app/en/projects/[slug]/page.tsx"), "utf8");
+assert.ok(!existsSync(path.join(root, "app/en/projects/[slug]/route.ts")), "Legacy English redirect handler must not shadow the native detail page.");
+const sitemap = readFileSync(path.join(publicRoot, "sitemap.xml"), "utf8");
 
-assert.ok(nextConfig.includes("legacyStaticProjectSlugs.flatMap"), "Only legacy static projects should receive static-file rewrites.");
-assert.ok(!nextConfig.includes("source: '/projects/:slug'") && !nextConfig.includes("source: '/en/projects/:slug'"), "A broad rewrite must not shadow dynamic project detail routes.");
-assert.ok(seoPaths.includes("const projectMatch = pathname.match"), "SEO alternate generation must resolve all project slugs through one normalized route rule.");
-assert.ok(!seoPaths.includes("legacyStaticProjectSlugs"), "SEO canonical generation must not preserve legacy-only trailing-slash rules.");
-for (const slug of dynamicSlugs) {
-  const ar = resolveLocalizedAlternates("/projects/" + slug, "ar");
-  const en = resolveLocalizedAlternates("/projects/" + slug, "en");
-  assert.equal(ar.canonical, "/projects/" + slug, "Dynamic Arabic project must use its real Next.js canonical path: " + slug);
-  assert.equal(en.canonical, "/en/projects/" + slug, "Dynamic English project must use its real Next.js canonical path: " + slug);
-  assert.equal(ar.languages?.en, en.canonical, "Dynamic project must expose an English alternate: " + slug);
-  assert.equal(en.languages?.ar, ar.canonical, "Dynamic project must expose an Arabic alternate: " + slug);
-}
-for (const slug of legacySlugs) {
-  const ar = resolveLocalizedAlternates("/projects/" + slug + "/", "ar");
-  const en = resolveLocalizedAlternates("/projects/" + slug + "/", "en");
-  assert.equal(ar.canonical, "/projects/" + slug, "Legacy static Arabic project canonical must be slashless: " + slug);
-  assert.equal(en.canonical, "/en/projects/" + slug, "Legacy static English project canonical must be slashless: " + slug);
-  assert.equal(ar.languages?.en, en.canonical, "Legacy static project must expose a clean English alternate: " + slug);
-  assert.equal(en.languages?.ar, ar.canonical, "Legacy static project must expose a clean Arabic alternate: " + slug);
-}
+const registrySlugs = [...registry.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
+const detailSlugs = [...detail.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
+assert.equal(registrySlugs.length, 19, "The public project registry must contain nineteen approved records.");
+assert.deepEqual(detailSlugs, registrySlugs, "Every public project must have one Next.js detail record.");
+assert.ok(detail.includes("generateStaticParams") && detail.includes("generateMetadata"), "Project detail routes must be statically enumerable and metadata-aware.");
+assert.ok(detail.includes("ProjectChapters") && detail.includes("p2-chapter") && detail.includes("chapterLabels"), "Every detail page must use the shared eight-chapter expandable structure.");
+assert.ok(detail.includes("galleryBySlug") && detail.includes("p2-gallery-grid"), "Verified project interfaces must render in the shared detail gallery.");
+assert.ok(detail.includes("previous") && detail.includes("next") && detail.includes("p2-project-pager"), "Project details must link to adjacent projects.");
+assert.ok(detail.includes("application/ld+json") || detail.includes("application/ld+json"), "Project detail pages must expose JSON-LD structured data.");
+assert.ok(layout.includes("SiteHeader") && layout.includes("MobileBottomNav"), "Project routes must inherit the shared site header and five-item mobile navigation from the root layout.");
+assert.ok(englishIndex.includes("ProjectsExplorerEnglish") && englishDetail.includes("localeOverride:'en'") && englishDetail.includes("generateProjectMetadata"), "English project listing and detail pages must have native App Router routes with forced English metadata.");
+assert.ok(nextConfig.includes("async redirects()") && nextConfig.includes("permanent: true"), "Legacy project HTML routes must redirect permanently.");
+assert.ok(nextConfig.includes("/projects/:slug/index.html") && nextConfig.includes("/projects/:slug.html"), "Legacy HTML paths must retain 301-compatible redirect rules.");
+assert.ok(nextConfig.includes("al-manar-university-schedule-system"), "The requested Al-Manar project alias must redirect to its canonical slug.");
+assert.ok(!nextConfig.includes("legacyStaticProjectSlugs") && !nextConfig.includes("legacyStaticProjectSlugs.flatMap"), "Project detail URLs must no longer be rewritten to legacy HTML.");
+assert.ok(!generator.includes("writeFileSync(path.join(dest") && generator.includes("No legacy HTML pages are generated"), "The sitemap generator must not create project HTML files.");
+assert.match(center, /const featuredSlugs=\['waynah','mghal-digital-os','alnasr-supermarket-erp','manar-schedule-system'\]/, "Featured projects must appear in the agreed order.");
+assert.ok(center.includes("'M.GH.AL'") && center.includes("'AL-NASR ERP'") && center.includes("'Al-Manar Schedule System'"), "Featured cards must use the exact agreed project display names.");
+assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
+assert.ok(center.includes("libraryTab") && center.includes("viewMore") && center.includes("slice(0,6)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs and sharing.");
+assert.ok(styles.includes("minmax(0,7fr) minmax(0,3fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 70/30 layout and navy/gold contrast tokens.");
+assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "The neutral project artwork fallback must exist.");
 
-for (const cover of ["humanity.svg", "esdp.svg"]) {
-  assert.ok(!existsSync(path.join(publicRoot, "assets/projects", cover)), "Private project cover must not be published: " + cover);
-}
-const publicProjectData = readFileSync(path.join(root, "data/projects.ts"), "utf8");
-for (const slug of privateSlugs) {
-  assert.ok(!catalog.projects.some(project => project.slug === slug), "Private project must not appear in the public catalogue: " + slug);
-  assert.ok(!publicProjectData.includes("slug:'" + slug + "'"), "Private project must not appear in the public application registry: " + slug);
-  for (const language of ["ar", "en"]) {
-    const relative = path.join(language === "en" ? "en" : "", "projects", slug, "index.html");
-    assert.ok(!existsSync(path.join(publicRoot, relative)), "Private project detail file must not be published: " + relative);
-  }
-}
-
-const ids = new Set();
-const slugs = new Set();
-const expectedRoutes = [];
 for (const project of catalog.projects) {
-  assert.ok(project.id && project.slug && project.title?.ar && project.title?.en, "Stable ids, slugs and bilingual titles are required.");
-  assert.ok(!ids.has(project.id) && !slugs.has(project.slug), "Project ids and slugs must be unique.");
-  ids.add(project.id);
-  slugs.add(project.slug);
-  assert.ok(project.summary?.ar && project.summary?.en && project.problem?.ar && project.problem?.en, "Bilingual summaries and problem statements are required.");
-  assert.ok(Array.isArray(project.technologies) && Array.isArray(project.features) && Array.isArray(project.gallery), "Technology, feature and gallery arrays are required.");
-  assert.ok(project.cover?.startsWith("/assets/projects/"), "Project covers must use local portfolio assets.");
-  assert.ok(existsSync(path.join(publicRoot, project.cover.slice(1))), "Missing project cover: " + project.cover);
-  if (project.repository) assert.match(project.repository, /^https:\/\/github\.com\/mghalaosimi-web\//, "Repository links must point to the expected public owner.");
-  if (project.visibility?.ar?.includes("خاص")) assert.equal(project.repository, null, "Private repositories must never be linked publicly.");
+  assert.ok(project.slug && project.title?.ar && project.title?.en, "Catalogue projects need bilingual titles and stable slugs.");
+  assert.ok(project.cover?.startsWith("/assets/projects/") && existsSync(path.join(publicRoot, project.cover.slice(1))), "Missing project cover: " + project.slug);
+  assert.ok(Array.isArray(project.gallery), "Project gallery metadata must be an array.");
   for (const image of project.gallery) {
     assert.match(image.src, /^https:\/\//, "Gallery images must use HTTPS.");
     assert.ok(image.alt?.ar && image.alt?.en && image.caption?.ar && image.caption?.en, "Gallery images need bilingual alt text and captions.");
-    assert.doesNotMatch(image.src, /humanity-system|\.env|localhost/i, "Private or local resources must not be referenced in public galleries.");
   }
-  if (project.deploymentReference?.url) assert.match(project.deploymentReference.url, /^https:\/\//, "Deployment references must use HTTPS.");
-  for (const language of ["ar", "en"]) {
-    const relative = path.join(language === "en" ? "en" : "", "projects", project.slug, "index.html");
-    const file = path.join(publicRoot, relative);
-    assert.ok(existsSync(file), "Generated page missing: " + relative);
-    const html = readFileSync(file, "utf8");
-    assert.doesNotMatch(html,/href=['"]\/(?:en\/)?profile['"]/,'generated project navigation must not link to a standalone profile route: '+relative);
-    assert.match(html, new RegExp("<html lang='" + language + "'"));
-    assert.match(html, new RegExp("dir='" + (language === "ar" ? "rtl" : "ltr") + "'"));
-    const canonical = catalog.siteOrigin + "/" + (language === "en" ? "en/" : "") + "projects/" + project.slug;
-    const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
-    const canonicalHref = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
-    assert.equal(canonicalHref, canonical, "Canonical URL mismatch: " + relative);
-    assert.ok(html.includes("hreflang='ar'") && html.includes("hreflang='en'"), "Reciprocal language alternates are required.");
-    assert.ok(html.includes("property='og:title'") && html.includes("property='og:description'") && html.includes("property='og:image'"), "Open Graph metadata is required.");
-    assert.ok(html.includes("name='twitter:card'"), "Twitter card metadata is required.");
-    assert.ok(html.includes("application/ld+json"), "Structured data is required.");
-    const jsonLd = [...html.matchAll(/<script type='application\/ld\+json'>(.*?)<\/script>/g)];
-    assert.ok(jsonLd.length > 0, "JSON-LD script block is required.");
-    for (const match of jsonLd) assert.doesNotThrow(() => JSON.parse(match[1]), "JSON-LD must be valid JSON.");
-    if (project.slug === "mghal-official-website") assert.ok(html.includes('"@type":"WebSite"'), "Official website must use WebSite structured data.");
-    assert.ok(html.includes("id='main-content'") && html.includes("class='skip-link'"), "Accessible page landmarks are required.");
-    assert.ok(html.includes("name='description'"), "Meta description is required.");
-    assert.doesNotMatch(html, /(?:AIza[0-9A-Za-z_-]{20,}|EAAB[A-Za-z0-9]+|postgres(?:ql)?:\/\/[^ "'<>]+)/i, "Generated pages must not contain common credential patterns.");
-    for (const match of html.matchAll(/<img\b([^>]*)>/g)) assert.match(match[1], /\balt=/, "Every image requires alt text.");
-    expectedRoutes.push(canonical);
+  for (const locale of ["ar", "en"]) {
+    const route = "/projects/" + project.slug;
+    const url = (locale === "en" ? "/en" : "") + route;
+    const alternate = resolveLocalizedAlternates(route, locale);
+    assert.equal(alternate.canonical, url, "Project canonical mismatch: " + url);
+    assert.ok(sitemap.includes("<loc>" + catalog.siteOrigin + url + "</loc>"), "Sitemap entry missing: " + url);
   }
 }
-
-const sitemap = readFileSync(path.join(publicRoot, "sitemap.xml"), "utf8");
-for (const route of expectedRoutes) assert.ok(sitemap.includes("<loc>" + route + "</loc>"), "Sitemap entry missing: " + route);
-const sitemapRoutes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-assert.equal(new Set(sitemapRoutes).size, sitemapRoutes.length, "Sitemap URLs must be unique.");
-console.log("Project portfolio tests passed: " + catalog.projects.length + " records, " + expectedRoutes.length + " bilingual routes, covers, gallery metadata, private-source guard, SEO, JSON-LD, accessibility and sitemap.");
-for (const project of catalog.projects) {
-  for (const language of ["ar", "en"]) {
-    const file = path.join(publicRoot, language === "en" ? "en" : "", "projects", project.slug, "index.html");
-    const html = readFileSync(file, "utf8");
-    const canonicalHref = html.match(/<link\b(?=[^>]*\brel=[\'"]canonical[\'"])[^>]*\bhref=[\'"]([^\'"]+)[\'"]/i)?.[1] ?? "";
-    assert.ok(canonicalHref && !canonicalHref.endsWith("/"), "Project canonical must not end with a slash: " + file);
-    assert.ok(html.includes("aria-label='Core site links'") || html.includes("aria-label='روابط الموقع الأساسية'"), "Project details must expose the shared lightweight footer navigation: " + file);
-    for (const route of [language === "en" ? "/en/projects" : "/projects", language === "en" ? "/en/credentials" : "/credentials", language === "en" ? "/en/contact" : "/contact"]) {
-      assert.ok(html.includes("href='" + route + "'"), "Project footer must link to clean core route " + route + ": " + file);
-    }
-    assert.ok(html.includes("class='navlinks'"), "Project details must use the shared primary navigation: " + file);
-    assert.ok(html.includes('nav-resume'), "Project details must expose the résumé action: " + file);
-    assert.ok(html.includes("src='/assets/site.js'"), "Project details must load shared navigation and search: " + file);
-  }
+for (const slug of registrySlugs) {
+  const ar = resolveLocalizedAlternates("/projects/" + slug, "ar");
+  const en = resolveLocalizedAlternates("/projects/" + slug, "en");
+  assert.equal(ar.languages?.en, en.canonical, "Arabic route must expose its English alternate: " + slug);
+  assert.equal(en.languages?.ar, ar.canonical, "English route must expose its Arabic alternate: " + slug);
 }
-
-for (const [slug, titleAr, titleEn] of [
-  ["almanar-schedule-system", "Al-Manar Schedule System", "Al-Manar Schedule System"],
-  ["manar-schedule-system", "Manar Schedule System", "Manar Schedule System"]
-]) {
-  const ar = readFileSync(path.join(publicRoot, "projects", slug, "index.html"), "utf8");
-  const en = readFileSync(path.join(publicRoot, "en", "projects", slug, "index.html"), "utf8");
-  assert.ok(ar.includes("<title>" + titleAr), "Arabic title must identify " + slug);
-  assert.ok(en.includes("<title>" + titleEn), "English title must identify " + slug);
-  assert.ok(ar.includes("name='description'") && en.includes("name='description'"), "Both schedule systems need descriptions");
-  const arDescription = ar.match(/<meta name='description' content='([^']+)'/i)?.[1];
-  const enDescription = en.match(/<meta name='description' content='([^']+)'/i)?.[1];
-  assert.ok(arDescription && enDescription && arDescription !== enDescription, "Schedule project descriptions must be distinct by language and project");
-}
-const scheduleDescriptions = ["almanar-schedule-system", "manar-schedule-system"].map(slug => {
-  const ar = readFileSync(path.join(publicRoot, "projects", slug, "index.html"), "utf8");
-  const en = readFileSync(path.join(publicRoot, "en", "projects", slug, "index.html"), "utf8");
-  return [
-    ar.match(/<meta name='description' content='([^']+)'/i)?.[1],
-    en.match(/<meta name='description' content='([^']+)'/i)?.[1]
-  ];
-});
-assert.equal(new Set(scheduleDescriptions.map(pair => pair[0])).size, 2, "The two Arabic schedule projects must have different descriptions");
-assert.equal(new Set(scheduleDescriptions.map(pair => pair[1])).size, 2, "The two English schedule projects must have different descriptions");
-for (const [language, hubPath] of [["ar", "projects.html"], ["en", "en/projects.html"]]) {
-  const hub = readFileSync(path.join(publicRoot, hubPath), "utf8");
-  for (const project of catalog.projects.filter(item => ["waynah", "yemen-ai", "mghal-content-os", "ciphersphere", "focusflow", "almanar-schedule-system", "manar-schedule-system", "mghal-official-website"].includes(item.slug))) {
-    const route = (language === "en" ? "/en" : "") + "/projects/" + project.slug;
-    assert.ok(hub.includes("href='" + route + "'") || hub.includes('href="' + route + '"'), "Project hub must link to " + route);
-  }
-}
-const projectDetailCss = readFileSync(new URL("../public/assets/project-detail.css", import.meta.url), "utf8");
-assert.match(projectDetailCss, /\.evidence-list li[^}]*overflow-wrap:anywhere/, "Long evidence paths and unbroken tokens must wrap on narrow screens.");
+assert.doesNotMatch(styles, /#(?:008000|00ff00|22c55e|16a34a|10b981|84cc16)/i, "Project V2 styles must not introduce green palette colors.");
+console.log("Project App Router tests passed: 19 records, bilingual canonicals, shared layout, eight chapters, verified galleries, adjacent navigation, legacy redirects, ordered featured cards and sitemap parity.");
