@@ -34,7 +34,7 @@ try{
     await page.evaluate((mode)=>{document.documentElement.setAttribute('data-mghal-theme',mode);},theme);
     await page.waitForTimeout(350);
     if(target.expectedChapters){
-     const count=await page.locator('.p2-chapter').count();
+     const count=await page.locator('details.chapter').count();
      if(count!==target.expectedChapters)throw new Error('Expected eight detail chapters on '+target.url+' but found '+count);
     }else{
      if(await page.locator('.p2-project-card').count()===0)throw new Error('Project archive did not render project cards.');
