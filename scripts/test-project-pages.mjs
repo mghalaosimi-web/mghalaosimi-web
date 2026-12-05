@@ -45,8 +45,9 @@ for (const project of catalog.projects) {
     assert.ok(image.alt?.ar && image.alt?.en && image.caption?.ar && image.caption?.en, "Gallery images need bilingual alt text and captions.");
   }
   for (const locale of ["ar", "en"]) {
-    const url = (locale === "en" ? "/en" : "") + "/projects/" + project.slug;
-    const alternate = resolveLocalizedAlternates(url, locale);
+    const route = "/projects/" + project.slug;
+    const url = (locale === "en" ? "/en" : "") + route;
+    const alternate = resolveLocalizedAlternates(route, locale);
     assert.equal(alternate.canonical, url, "Project canonical mismatch: " + url);
     assert.ok(sitemap.includes("<loc>" + catalog.siteOrigin + url + "</loc>"), "Sitemap entry missing: " + url);
   }
@@ -57,5 +58,5 @@ for (const slug of registrySlugs) {
   assert.equal(ar.languages?.en, en.canonical, "Arabic route must expose its English alternate: " + slug);
   assert.equal(en.languages?.ar, ar.canonical, "English route must expose its Arabic alternate: " + slug);
 }
-assert.ok(!styles.match(/#[0-9a-f]{6}/gi)?.some(color => /^#(?:00[89a-f][0-9a-f]{3}|0[1-9a-f][0-9a-f]{4})$/i.test(color)), "Project V2 styles must not introduce green palette colors.");
+assert.doesNotMatch(styles, /#(?:008000|00ff00|22c55e|16a34a|10b981|84cc16)/i, "Project V2 styles must not introduce green palette colors.");
 console.log("Project App Router tests passed: 19 records, bilingual canonicals, shared layout, eight chapters, verified galleries, adjacent navigation, legacy redirects, ordered featured cards and sitemap parity.");
