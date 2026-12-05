@@ -30,6 +30,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Install backend tooling
+        run: npm ci --prefix mghal-backend
       - name: Lint
         run: npm run lint
       - name: Typecheck
