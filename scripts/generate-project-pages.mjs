@@ -27,8 +27,8 @@ function render(p,l){
  ];
  const mt=title+" | "+(ar?"مشروع برمجي":"Software project")+" — M.GH.AL";
  const md=summary.length>155?summary.slice(0,152).trimEnd()+"…":summary;
- const info=(num,id,arText,enText,body)=>"<details class='detail-section chapter' id='chapter-"+num+"'"+(num===1?" open":"")+"><summary class='chapter-summary'><span>"+String(num).padStart(2,"0")+"</span><b>"+esc(ar?arText:enText)+"</b><i aria-hidden='true'>+</i></summary><div class='chapter-content'><h2 id='"+id+"'>"+(ar?arText:enText)+"</h2>"+body+"</div></details>";
- const jumpNav="<nav class='chapter-nav' aria-label='"+(ar?"الانتقال إلى فصل":"Jump to chapter")+"'>"+Array.from({length:8},(_,i)=>"<a href='#chapter-"+(i+1)+"'>"+String(i+1).padStart(2,"0")+"</a>").join("")+"</nav>";
+ const info=(num,id,arText,enText,body)=>"<details class='detail-section chapter' id='chapter-"+String(num).padStart(2,"0")+"'"+(num===1?" open":"")+"><summary class='chapter-summary'><span>"+String(num).padStart(2,"0")+"</span><b>"+esc(ar?arText:enText)+"</b><i aria-hidden='true'>+</i></summary><div class='chapter-content'><h2 id='"+id+"'>"+(ar?arText:enText)+"</h2>"+body+"</div></details>";
+ const jumpNav="<nav class='chapter-nav' aria-label='"+(ar?"الانتقال إلى فصل":"Jump to chapter")+"'>"+Array.from({length:8},(_,i)=>"<a href='#chapter-"+String(i+1).padStart(2,"0")+"'>"+String(i+1).padStart(2,"0")+"</a>").join("")+"</nav>";
  return "<!doctype html>\n<html lang='"+l+"' dir='"+(ar?"rtl":"ltr")+"'>\n<head>\n"+
  "<meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta name='theme-color' content='#172B4D'><meta name='author' content='Mohammed Ghaleb Alaosimi'>"+
  "<meta name='description' content='"+esc(md)+"'><meta name='robots' content='index,follow,max-image-preview:large'>"+
