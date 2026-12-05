@@ -13,6 +13,8 @@ const styles = readFileSync(path.join(root, "app/projects/projects-v2.css"), "ut
 const nextConfig = readFileSync(path.join(root, "next.config.ts"), "utf8");
 const generator = readFileSync(path.join(root, "scripts/generate-project-pages.mjs"), "utf8");
 const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8");
+const englishIndex = readFileSync(path.join(root, "app/en/projects/page.tsx"), "utf8");
+const englishDetail = readFileSync(path.join(root, "app/en/projects/[slug]/page.tsx"), "utf8");
 const sitemap = readFileSync(path.join(publicRoot, "sitemap.xml"), "utf8");
 
 const registrySlugs = [...registry.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
@@ -25,6 +27,7 @@ assert.ok(detail.includes("galleryBySlug") && detail.includes("p2-gallery-grid")
 assert.ok(detail.includes("previous") && detail.includes("next") && detail.includes("p2-project-pager"), "Project details must link to adjacent projects.");
 assert.ok(detail.includes("application/ld+json") || detail.includes("application/ld+json"), "Project detail pages must expose JSON-LD structured data.");
 assert.ok(layout.includes("SiteHeader") && layout.includes("MobileBottomNav"), "Project routes must inherit the shared site header and five-item mobile navigation from the root layout.");
+assert.ok(englishIndex.includes("ProjectsExplorerEnglish") && englishDetail.includes("localeOverride:'en'") && englishDetail.includes("generateProjectMetadata"), "English project listing and detail pages must have native App Router routes with forced English metadata.");
 assert.ok(nextConfig.includes("async redirects()") && nextConfig.includes("permanent: true"), "Legacy project HTML routes must redirect permanently.");
 assert.ok(nextConfig.includes("/projects/:slug/index.html") && nextConfig.includes("/projects/:slug.html"), "Legacy HTML paths must retain 301-compatible redirect rules.");
 assert.ok(nextConfig.includes("al-manar-university-schedule-system"), "The requested Al-Manar project alias must redirect to its canonical slug.");
