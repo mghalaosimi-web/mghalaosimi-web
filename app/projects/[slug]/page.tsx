@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {cookies} from 'next/headers';
 import {notFound} from 'next/navigation';
 import '../../mghal-portfolio.css';
+import '../projects-v2.css';
 import {localizedAlternates,localizedSocialMetadata} from '../../../lib/seo';
 const items=[
 {slug:'abdulmalik-erp',name:'FixTrack | Phone Repair & POS',status:'In Progress · 72 tests reported in README',statusAr:'قيد التطوير · 72 اختباراً حسب README',summary:'A Windows and Android phone-shop system for repairs, POS, IMEI inventory, wallets, accounting and offline LAN workflows. The README reports 72 tests; commercial release and live-store acceptance have not been independently verified.',summaryAr:'نظام Windows وAndroid لإدارة محلات الهواتف، يجمع الصيانة ونقاط البيع والمخزون وIMEI والمحافظ والمحاسبة والعمل دون اتصال عبر شبكة المحل. يذكر README نجاح 72 اختباراً؛ لم يتم التحقق مستقلاً من الإصدار التجاري أو قبول التشغيل الفعلي.',stack:['Flutter','Dart','SQLite','Windows','Android','POS'],url:'https://github.com/mghalaosimi-web/ABDULMALIK-ERP'},
@@ -45,27 +46,8 @@ const chapterLabels={
  ar:['نظرة عامة','السياق والمشكلة','النطاق والقدرات','التصميم والبنية','التقنيات المستخدمة','حالة التنفيذ','الأدلة والمصادر','الحدود والخطوات التالية'],
  en:['Overview','Context & problem','Scope & capabilities','Design & architecture','Technology stack','Implementation status','Evidence & sources','Limitations & next validation']
 };
-function ProjectChapters({p,en}:{p:(typeof items)[number];en:boolean}){
+function ProjectChapters({en}:{en:boolean}){
  const labels=en?chapterLabels.en:chapterLabels.ar;
- const body=en?[
-  p.summary,
-  'This section summarizes the purpose stated in the available project description. It is not an independent market or user-research claim.',
-  'The scope below is limited to capabilities explicitly described in the project record and repository documentation.',
-  'Only the documented technology choices are shown. Unverified service boundaries, deployment topology and internal diagrams are intentionally omitted.',
-  p.stack.length?p.stack.join(' · '):'No technology stack has been independently documented for this entry.',
-  p.status,
-  p.url?'The linked repository or project page is the primary public reference. README statements remain attributed to that source.':'No public repository or deployment reference is currently linked for this entry.',
-  'Production readiness, operational availability, security posture and contribution scope require independent verification where not explicitly evidenced.'
- ]:[
-  p.summary,
-  'يعرض هذا الفصل الغرض والسياق كما وردا في وصف المشروع المتاح، ولا يمثل ادعاءً بوجود دراسة سوق أو بحث مستخدمين مستقل.',
-  'يقتصر النطاق على القدرات المذكورة صراحة في سجل المشروع والتوثيق المتاح، دون إضافة وظائف غير مثبتة.',
-  'تُعرض التقنيات الموثقة فقط؛ ولا تُفترض بنية تشغيل أو خدمات داخلية أو مخططات لم تتوفر أدلتها.',
-  p.stack.length?p.stack.join(' · '):'لم يتم توثيق مجموعة تقنيات عامة لهذا السجل حتى الآن.',
-  p.status,
-  p.url?'يمثل الرابط أدناه المصدر العام الأساسي. وتظل الادعاءات الواردة في README منسوبة إلى ذلك المصدر.':'لا يوجد حالياً رابط مستودع عام أو نشر مرتبط بهذا السجل.',
-  'تحتاج جاهزية الإنتاج والتوفر التشغيلي والوضع الأمني ونطاق المساهمة إلى تحقق مستقل متى لم تتوفر أدلة صريحة عليها.'
- ];
  return <nav className="p2-chapter-nav" aria-label={en?'Jump to chapter':'الانتقال إلى فصل'}>{labels.map((label,i)=><a key={label} href={'#project-chapter-'+(i+1)}>{String(i+1).padStart(2,'0')}</a>)}</nav>;
 }
 export default async function ProjectDetail({params}:Props){
@@ -97,7 +79,7 @@ export default async function ProjectDetail({params}:Props){
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd}}/>
   <section className="mghal-archive-hero"><span className="mghal-eyebrow">M.GH.AL / PROJECT DETAIL</span><h1>{p.name}</h1><p>{description}</p><span className="mghal-status">{en?p.status:p.statusAr}</span></section>
   <div className="p2-detail-top"><div><span className="mghal-eyebrow">PROJECT DOCUMENTATION / 08 CHAPTERS</span><h2>{en?'Project technical file':'الملف الهندسي للمشروع'}</h2></div><Link href="/projects">{en?'Back to projects':'العودة إلى المشاريع'} ↗</Link></div>
-  <ProjectChapters p={p} en={en}/>
+  <ProjectChapters en={en}/>
   <section className="p2-chapters">{labels.map((label,i)=><details className="p2-chapter" id={'project-chapter-'+(i+1)} key={label} open={i===0}><summary><span>{String(i+1).padStart(2,'0')}</span><b>{label}</b><i>+</i></summary><div><p>{chapterBody[i]}</p>{i===4&&p.stack.length>0&&<div className="mghal-tags">{p.stack.map(x=><span key={x}>{x}</span>)}</div>}{i===6&&p.url&&<a href={p.url} target="_blank" rel="noreferrer">{en?'Open primary source':'فتح المصدر الأساسي'} ↗</a>}</div></details>)}</section>
   <section className="p2-evidence-note"><b>{en?'Evidence boundary':'حدود التوثيق'}</b><p>{en?'This page separates documented project information from claims that still require independent verification. No production status, user count, test result or individual contribution is inferred beyond the cited project record.':'تفصل هذه الصفحة بين المعلومات الموثقة والادعاءات التي ما زالت تحتاج إلى تحقق مستقل. لا يتم استنتاج حالة إنتاج أو عدد مستخدمين أو نتائج اختبارات أو مساهمة فردية خارج سجل المشروع المتاح.'}</p></section>
   <p style={{marginTop:28}}><Link href="/projects">{en?'← Back to all projects':'← العودة إلى جميع المشاريع'}</Link></p>
