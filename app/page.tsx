@@ -143,6 +143,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
           <div className="hv-portrait-stamp"><Code2 size={18}/><span>DESIGN<br/>BUILD<br/>DELIVER</span></div>
           <div className="hv-visual-foot"><span>MOHAMMED GHALEB ALAOSIMI</span><span>YEMEN · 2026</span></div>
         </div>
+        <div id="mghal-home-follow-slot" className="hv-home-follow-slot"/>
         <div className="hv-scroll-cue"><span/> SCROLL TO EXPLORE</div>
       </section>
 

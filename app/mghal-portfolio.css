@@ -800,3 +800,20 @@ html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{co
 .mghal-project-follow-notice{margin:0 2px 8px;color:var(--mghal-color-focus);font-size:12px}
 .mghal-story-rail-item .mghal-diary-story-ring video{width:100%;height:100%;object-fit:cover;border-radius:50%}
 @media(max-width:600px){.mghal-story-rail-shell{padding:12px 12px 6px}.mghal-story-rail-item{flex-basis:76px}.mghal-project-follow{font-size:9px;min-height:26px;padding:3px 7px}}
+
+/* Story labels keep Arabic ascenders/descenders clear of the horizontal rail clipping edge. */
+.mghal-story-rail-item,.mghal-diary-story,.mghal-diary-story>span:last-child{overflow:visible}
+.mghal-diary-story>span:last-child{line-height:1.5;padding-block:2px;margin-bottom:4px}
+
+/* Compact diary heading so the diary/reels tabs remain visible in the first mobile viewport. */
+@media(max-width:640px){
+ .mghal-diaries-page{padding:20px 14px 60px}
+ .mghal-diaries-page .mghal-archive-hero{padding:16px 18px;border-radius:14px}
+ .mghal-diaries-page .mghal-archive-hero h1{margin:8px 0;font-size:32px;line-height:1.15}
+ .mghal-diaries-page .mghal-archive-hero p{margin:0;font-size:12px;line-height:1.5}
+ .mghal-diaries-page .mghal-diaries{padding:14px 4px 50px}
+ .mghal-diaries-page .mghal-diaries-heading{margin-bottom:8px}
+ .mghal-diaries-page .mghal-diaries-heading h2{margin:4px 0;font-size:20px}
+ .mghal-diaries-page .mghal-diaries-heading p{font-size:12px;line-height:1.5}
+ .mghal-diaries-page .mghal-diary-tabs{margin:4px 0 14px}
+}
