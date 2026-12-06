@@ -9,9 +9,9 @@ const css = read("../public/assets/brand-resume.css");
 const portfolioCss = read("../app/mghal-portfolio.css");
 
 assert.match(about, /href=\{isEn\?"\/en\/resume\.html":"\/resume\.html"\}/, "About hero must link to the localized CV");
+assert.ok(ar.includes('<img class="portrait" src="/profile-gallery/mghal-cultural-portrait-2026.png"'), "Arabic CV must display the current profile portrait");
+assert.ok(en.includes('<img class="portrait" src="/profile-gallery/mghal-cultural-portrait-2026.png"'), "English CV must display the current profile portrait");
 assert.match(about, /FileText/, "About CV action must include its document icon");
-assert.match(ar, /profile-gallery\/mghal-cultural-portrait-2026\.png/, "Arabic CV must use the current profile portrait");
-assert.match(en, /profile-gallery\/mghal-cultural-portrait-2026\.png/, "English CV must use the current profile portrait");
 assert.match(ar, /26 شهادة/, "Arabic CV must reflect 26 documented credentials");
 assert.match(en, /26 documented credentials/, "English CV must reflect 26 documented credentials");
 assert.match(ar, /19 مشروع/, "Arabic CV must reflect 19 projects");
