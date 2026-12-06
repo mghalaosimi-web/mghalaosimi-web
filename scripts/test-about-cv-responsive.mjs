@@ -12,6 +12,15 @@ assert.match(about, /href=\{isEn\?"\/en\/resume\.html":"\/resume\.html"\}/, "Abo
 assert.ok(ar.includes('<img class="portrait" src="/profile-gallery/mghal-cultural-portrait-2026.png"'), "Arabic CV must display the current profile portrait");
 assert.ok(en.includes('<img class="portrait" src="/profile-gallery/mghal-cultural-portrait-2026.png"'), "English CV must display the current profile portrait");
 assert.match(about, /FileText/, "About CV action must include its document icon");
+assert.ok(about.includes('id="ab2-professional"'), "Professional journey must have a stable in-page destination");
+assert.ok(about.includes('id="ab2-personal"'), "Personal journey must have a stable in-page destination");
+assert.doesNotMatch(about, /track\s*===\s*["']professional["']\s*\?/, "Personal biography must not be hidden behind a mutually exclusive track switch");
+for (const milestone of ["28 ديسمبر 2006", "9 أغسطس 2016", "2018 – 2022", "2023 – 2024", "2024 – الحاضر"]) {
+  assert.ok(about.includes(milestone), `Full Arabic personal journey must retain milestone: ${milestone}`);
+}
+assert.ok(about.includes("timeline") && about.includes("personalAr"), "Personal journey timeline content must remain present");
+assert.match(portfolioCss, /\.ab2-milestone-card p\{[^}]*overflow:visible/s, "Biography paragraphs must not be visually clipped");
+
 assert.match(ar, /26 شهادة/, "Arabic CV must reflect 26 documented credentials");
 assert.match(en, /26 documented credentials/, "English CV must reflect 26 documented credentials");
 assert.match(ar, /19 مشروع/, "Arabic CV must reflect 19 projects");
