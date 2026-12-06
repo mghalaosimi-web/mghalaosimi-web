@@ -3,13 +3,12 @@ import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const about = read("../app/about/AboutExperience.tsx");
+assert.match(about, /href=\\{isEn\\?"\\/en\\/resume\\.html":"\\/resume\\.html"\\}/, "About hero must link to the localized CV");
 const ar = read("../public/resume.html");
 const en = read("../public/en/resume.html");
 const css = read("../public/assets/brand-resume.css");
 const portfolioCss = read("../app/mghal-portfolio.css");
 
-assert.match(about, /href="\/resume\.html"/, "About hero must link to the Arabic CV");
-assert.match(about, /href="\/en\/resume\.html"/, "About hero must link to the English CV");
 assert.match(ar, /profile-gallery\/mghal-cultural-portrait-2026\.png/, "Arabic CV must use the current profile portrait");
 assert.match(en, /profile-gallery\/mghal-cultural-portrait-2026\.png/, "English CV must use the current profile portrait");
 assert.match(ar, /26 شهادة/, "Arabic CV must reflect 26 documented credentials");
