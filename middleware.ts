@@ -20,6 +20,11 @@ function setEnglishLocale(response:NextResponse,request:NextRequest){
 
 export function middleware(request:NextRequest){
   const pathname=request.nextUrl.pathname;
+  // CI-only About screenshot harness: bypass locale rewrites for this one route only.
+  // The flag is injected at CI build time and is absent from Vercel deployments.
+  if(process.env.MGHAL_ABOUT_ACCEPTANCE==='1'&&request.headers.get('x-mghal-about-acceptance')==='1'&&pathname==='/about'){
+    return NextResponse.next();
+  }
   const englishStaticProject=pathname.match(/^\/en\/projects\/([^/]+)\/?$/);
   const englishStaticPage=pathname.match(/^\/en\/([^/]+)\/?$/);
 
