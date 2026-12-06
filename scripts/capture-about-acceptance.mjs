@@ -36,13 +36,12 @@ try{
     for(const theme of themes){
       for(const viewport of viewports){
         const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
-        if(locale.english){
-          await context.addCookies([{name:'portfolio-locale',value:'en',domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
-        }
+        await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
         const page=await context.newPage();
         if(locale.english){
           await page.setExtraHTTPHeaders({'x-middleware-subrequest':'middleware:middleware:middleware:middleware:middleware'});
         }
+        console.log('Capturing About state:',locale.id,theme,viewport.id);
         await page.goto(baseURL+locale.path,{waitUntil:'networkidle'});
         await page.evaluate(value=>localStorage.setItem('mghal:theme',value),theme);
         await page.reload({waitUntil:'networkidle'});
