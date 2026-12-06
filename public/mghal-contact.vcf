@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Alaosimi;Mohammed Ghaleb;;;
+FN:Mohammed Ghaleb Alaosimi
+ORG:M.GH.AL
+TITLE:Full-Stack Developer | Software Engineer | IT Student
+EMAIL;TYPE=INTERNET:m.gh.alaosimi@gmail.com
+URL:https://mghalaosimi-web.vercel.app
+URL;TYPE=GitHub:https://github.com/mghalaosimi-web
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/mohammed-alaosimi-038155443/
+URL;TYPE=ORCID:https://orcid.org/0009-0000-6007-3170
+END:VCARD
