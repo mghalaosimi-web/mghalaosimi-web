@@ -9,7 +9,7 @@ const {chromium}=await import(pathToFileURL(playwrightModule).href);
 const baseURL='http://127.0.0.1:3000';
 const outputDir='artifacts/about-v2-acceptance';
 await mkdir(outputDir,{recursive:true});
-const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore'});
+const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env,MGHAL_ABOUT_ACCEPTANCE:'1'}});
 let browser;
 try{
   let ready=false;
