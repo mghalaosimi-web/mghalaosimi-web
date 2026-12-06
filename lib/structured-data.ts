@@ -1,6 +1,5 @@
 const siteUrl='https://mghalaosimi-web.vercel.app';
 const personId=siteUrl+'/#person';
-const profileId=siteUrl+'/#profile';
 
 const person={
   '@type':'Person',
@@ -17,7 +16,6 @@ const person={
   ],
   identifier:{'@type':'PropertyValue',propertyID:'ORCID',value:'0009-0000-6007-3170'},
   url:siteUrl,
-  mainEntityOfPage:{'@id':profileId},
   image:siteUrl+'/assets/images/mghal-profile-primary.jpg',
   jobTitle:'Full-Stack Developer | Software Engineer | IT Student',
   description:'محمد غالب العصيمي، المعروف أيضاً باسم محمد غالب ناصر العصيمي وMohammed Ghaleb Alaosimi، طالب بكالوريوس تقنية معلومات في كلية المنار للعلوم والتكنولوجيا باليمن ومطور برمجيات شامل يعمل على بناء تطبيقات الويب والأنظمة المؤسسية ومنتجات رقمية ثنائية اللغة.',
@@ -53,17 +51,23 @@ const person={
   ]
 };
 
-export function siteJsonLd(){
+export function siteJsonLd(locale:'ar'|'en'='ar'){
+  const profilePath=locale==='en'?'/en/about':'/about';
+  const profileUrl=siteUrl+profilePath;
+  const profileId=profileUrl+'#profile';
   return {
     '@context':'https://schema.org',
     '@graph':[
-      person,
+      {
+        ...person,
+        mainEntityOfPage:{'@id':profileId}
+      },
       {
         '@type':'ProfilePage',
         '@id':profileId,
-        url:siteUrl,
-        name:'الملف الشخصي الرسمي لمحمد غالب العصيمي | M.GH.AL',
-        inLanguage:['ar','en'],
+        url:profileUrl,
+        name:locale==='en'?'About Mohammed Ghaleb Alaosimi | M.GH.AL':'الملف الشخصي الرسمي لمحمد غالب العصيمي | M.GH.AL',
+        inLanguage:locale,
         mainEntity:{'@id':personId},
         isPartOf:{'@id':siteUrl+'/#website'}
       },

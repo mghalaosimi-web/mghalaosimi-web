@@ -46,7 +46,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({children}:{children:React.ReactNode}) {
   const locale=(await cookies()).get('portfolio-locale')?.value==='en'?'en':'ar';
   const isEn=locale==='en';
-  const structuredData=JSON.stringify(siteJsonLd()).replace(/</g,'\\u003c');
+  const structuredData=JSON.stringify(siteJsonLd(isEn?'en':'ar')).replace(/</g,'\\u003c');
 
   return (
     <html lang={locale} dir={isEn?'ltr':'rtl'} data-mghal-theme="dark">
