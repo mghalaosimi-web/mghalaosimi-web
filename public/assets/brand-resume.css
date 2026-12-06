@@ -48,7 +48,8 @@ body.resume-page .navlinks a[aria-current=page]{
 }
 body.resume-page main{padding:34px 0 72px}
 body.resume-page .wrap{width:min(1100px,calc(100% - 36px));margin-inline:auto}
-body.resume-page .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px!important}
+body.resume-page .actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px!important}
+body.resume-page .cv-download-hint{flex-basis:100%;color:var(--cv-muted);font-size:11px;text-align:center}
 body.resume-page .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   min-height:46px;padding:11px 18px;border:1px solid var(--cv-navy)!important;
