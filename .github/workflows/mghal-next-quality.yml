@@ -50,6 +50,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+        env:
+          NEXT_PRIVATE_TEST_HEADERS: '1'
       - name: Install Chromium for mobile acceptance captures
         run: npx --yes playwright@1.57.0 install --with-deps chromium
       - name: Capture certificate archive and detail at 375px and 1440px
