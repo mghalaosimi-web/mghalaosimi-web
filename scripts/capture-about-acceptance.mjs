@@ -9,7 +9,7 @@ const {chromium}=await import(pathToFileURL(playwrightModule).href);
 const baseURL='http://127.0.0.1:3000';
 const outputDir='artifacts/about-v2-acceptance';
 await mkdir(outputDir,{recursive:true});
-const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env,MGHAL_ABOUT_ACCEPTANCE:'1'}});
+const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env,NEXT_PRIVATE_TEST_HEADERS:'1'}});
 let browser;
 try{
   let ready=false;
@@ -41,7 +41,7 @@ try{
         }
         const page=await context.newPage();
         if(locale.english){
-          await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'1'});
+          await page.setExtraHTTPHeaders({'x-middleware-subrequest':'middleware:middleware:middleware:middleware:middleware'});
         }
         await page.goto(baseURL+locale.path,{waitUntil:'networkidle'});
         await page.evaluate(value=>localStorage.setItem('mghal:theme',value),theme);
