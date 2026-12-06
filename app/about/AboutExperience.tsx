@@ -3,7 +3,7 @@
 import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,BriefcaseBusiness,Check,Compass,ExternalLink,GraduationCap,Layers,Lightbulb,Network,Share2,ShieldCheck,Workflow,Code2,Globe2,Target,FileCheck2} from "lucide-react";
+import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,Compass,ExternalLink,GraduationCap,Layers,Share2,Target,Workflow} from "lucide-react";
 
 type Locale="ar"|"en";
 type Track="professional"|"personal";
@@ -147,7 +147,7 @@ export default function AboutExperience({locale}:{locale:Locale}){
     <div className="ab2-section-heading"><div><span>01 / PROFESSIONAL PROFILE</span><h2>{t.professional}</h2></div><p>{t.professionalSub}</p></div>
     <div className="ab2-pills" role="tablist" aria-label={isEn?"Professional sections":"أقسام المسيرة المهنية والأكاديمية"}>{tabs.map(({id,ar,en,Icon})=><button key={id} type="button" role="tab" aria-selected={section===id} aria-controls="ab2-panel" id={"ab2-tab-"+id} tabIndex={section===id?0:-1} className={section===id?"is-active":""} onClick={()=>setSection(id)}><Icon size={16}/><span>{isEn?en:ar}</span></button>)}</div>
     <div className="ab2-panel" role="tabpanel" id="ab2-panel" aria-labelledby={"ab2-tab-"+section}>
-     {sections.filter(item=>item.id===section).map(({id,title,text,Icon})=><article key={id}><span className="ab2-panel-icon"><Icon size={22}/></span><div><span className="ab2-index">M.GH.AL / {String(tabs.findIndex(tab=>tab.id===id)+1).padStart(2,"0")}</span><h3>{title}</h3><p>{text}</p><div className="ab2-panel-links"><Link href={isEn?"/en/credentials":"/credentials"}>{t.credentials}<Arrow size={14}/></Link><Link href={isEn?"/en/projects":"/projects"}>{t.projects}<Arrow size={14}/></Link></div></div></article>)}
+     {sections.filter(item=>item.id===section).map(({id,title,text,Icon})=><article key={id}><span className="ab2-panel-icon"><Icon size={22}/></span><div><span className="ab2-index">M.GH.AL / {String(tabs.findIndex(tab=>tab.id===id)+1).padStart(2,"0")}</span><h3>{title}</h3><p>{text}</p><div className="ab2-panel-links"><Link href="/credentials">{t.credentials}<Arrow size={14}/></Link><Link href="/projects">{t.projects}<Arrow size={14}/></Link></div></div></article>)}
     </div>
    </section>:<section className="ab2-personal" aria-label={t.personal}>
     <blockquote className="ab2-quote"><span>MY JOURNEY / STATEMENT</span><p>“{t.quote}”</p></blockquote>
