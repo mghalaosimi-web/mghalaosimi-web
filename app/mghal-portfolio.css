@@ -842,3 +842,79 @@ html[data-mghal-theme="dark"] .ab2{--ab2-bg:#0B1220;--ab2-card:#121C2E;--ab2-rai
 
 html[data-mghal-theme="light"] body:has(.ab2){background:#FFFFFF!important;color:#0F2958!important}
 html[data-mghal-theme="dark"] body:has(.ab2){background:#0B1220!important;color:#F8FAFC!important}
+
+
+/* About V2 responsive refinement — generous mobile canvas and stronger hierarchy. */
+.ab2-shell{width:min(1160px,calc(100% - 48px))}
+.ab2-hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 88% 8%,color-mix(in srgb,var(--ab2-accent) 13%,transparent),transparent 32%),
+    linear-gradient(135deg,var(--ab2-card),var(--ab2-raised));
+}
+.ab2-hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+  background-image:linear-gradient(to right,var(--ab2-line) 1px,transparent 1px),linear-gradient(to bottom,var(--ab2-line) 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(135deg,#000 0%,transparent 72%);
+}
+.ab2-copy,.ab2-portrait{z-index:1}
+.ab2-copy h1{font-size:clamp(38px,5vw,64px);line-height:1.24}
+.ab2-copy>p{font-size:clamp(15px,1.25vw,17px);line-height:2.15}
+.ab2-portrait{width:min(100%,390px);padding:12px}
+.ab2-portrait img{aspect-ratio:4/4.2;object-position:center 35%}
+.ab2-portrait figcaption{font-size:10px}
+.ab2-facts span{font-size:12px;padding:10px 13px}
+.ab2-button{min-height:48px;padding:11px 15px;font-size:13px}
+.ab2-cv-link{box-shadow:0 8px 22px color-mix(in srgb,var(--ab2-accent) 22%,transparent)}
+.ab2-track button{min-height:92px}
+.ab2-track button b{font-size:16px}
+.ab2-section-heading h2{font-size:clamp(25px,3.2vw,34px)}
+.ab2-panel p,.ab2-milestone-card p{font-size:15px;line-height:2.15}
+.ab2-panel{min-height:230px}
+@media(max-width:760px){
+ .ab2-shell{width:calc(100% - 24px)}
+ .ab2{padding:22px 0 76px}
+ .ab2-hero{padding:clamp(18px,4.8vw,26px);gap:22px;border-radius:18px}
+ .ab2-portrait{width:min(90%,350px);grid-row:1}
+ .ab2-copy{grid-row:2}
+ .ab2-copy h1{font-size:clamp(36px,8vw,48px)}
+ .ab2-copy>p{font-size:15px}
+ .ab2-track{margin:16px 0 24px}
+ .ab2-track button{min-height:86px}
+ .ab2-section-heading{margin:24px 0 13px}
+}
+@media(max-width:420px){
+ .ab2-shell{width:calc(100% - 20px)}
+ .ab2-eyebrow{font-size:9px;gap:6px}
+ .ab2-hero{padding:16px;border-radius:16px;gap:18px}
+ .ab2-portrait{width:min(94%,330px);padding:10px}
+ .ab2-portrait img{aspect-ratio:1/1;object-position:center 34%}
+ .ab2-copy h1{font-size:clamp(34px,9.5vw,40px);margin:10px 0 8px}
+ .ab2-copy h2{font-size:13px;line-height:1.9}
+ .ab2-copy>p{font-size:14px;line-height:2.05;margin:13px 0}
+ .ab2-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:15px 0}
+ .ab2-facts span{width:auto;min-height:48px;justify-content:center;padding:8px 9px;font-size:10px;text-align:center;overflow-wrap:anywhere}
+ .ab2-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+ .ab2-button{width:100%;min-width:0;min-height:46px;padding:9px 8px;font-size:11px;white-space:normal;text-align:center}
+ .ab2-cv-link{grid-column:1/-1;min-height:52px;font-size:13px}
+ .ab2-track{grid-template-columns:1fr;gap:8px;margin:14px 0 22px}
+ .ab2-track button{min-height:72px;padding:12px 14px}
+ .ab2-track button b{font-size:14px}
+ .ab2-track button small{font-size:11px}
+ .ab2-section-heading h2{font-size:24px}
+ .ab2-section-heading p{font-size:12px}
+ .ab2-pills button{min-height:44px;padding:9px 12px;font-size:12px}
+ .ab2-panel{min-height:0;padding:17px}
+ .ab2-panel h3{font-size:19px}
+ .ab2-panel p,.ab2-milestone-card p{font-size:13px;line-height:2.1}
+}
+@media(max-width:340px){
+ .ab2-shell{width:calc(100% - 16px)}
+ .ab2-hero{padding:13px}
+ .ab2-portrait{width:100%}
+ .ab2-facts{grid-template-columns:1fr}
+ .ab2-actions{grid-template-columns:1fr}
+ .ab2-cv-link{grid-column:auto}
+}
