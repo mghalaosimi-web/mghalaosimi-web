@@ -61,10 +61,12 @@ try{
         assert.equal(palette.text,theme==='dark'?'rgb(248, 250, 252)':'rgb(15, 41, 88)','About text contrast color mismatch');
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
         assert.equal(overflow,false,locale.id+' '+viewport.id+' has horizontal page overflow');
+        const milestones=await page.locator('#ab2-personal .ab2-milestone').count();
+        assert.equal(milestones,5,locale.id+' personal journey must be visible with five milestones on initial page load');
+        assert.equal(await page.locator('#ab2-personal').isVisible(),true,locale.id+' full personal biography must be visible without switching tabs');
         await page.screenshot({path:outputDir+`/about-${locale.id}-professional-${viewport.id}-${theme}.png`,fullPage:true,animations:'disabled'});
-        await page.getByRole('button',{name:locale.personalName}).click();
-        const milestones=await page.locator('.ab2-milestone').count();
-        assert.equal(milestones,5,locale.id+' personal journey must show five milestones');
+        await page.getByRole('link',{name:locale.personalName}).click();
+        assert.equal(new URL(page.url()).hash,'#ab2-personal',locale.id+' personal journey navigation must target the visible biography');
         await page.screenshot({path:outputDir+`/about-${locale.id}-personal-${viewport.id}-${theme}.png`,fullPage:true,animations:'disabled'});
         await context.close();
       }

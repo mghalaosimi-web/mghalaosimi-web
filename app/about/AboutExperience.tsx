@@ -3,10 +3,9 @@
 import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,Compass,ExternalLink,GraduationCap,Layers,Share2,Target,Workflow} from "lucide-react";
+import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,Compass,ExternalLink,FileText,GraduationCap,Layers,Share2,Target,Workflow} from "lucide-react";
 
 type Locale="ar"|"en";
-type Track="professional"|"personal";
 type Section="overview"|"academic"|"focus"|"work"|"learning"|"principles";
 
 const tabs=[
@@ -40,7 +39,7 @@ const copy={
   role:"طالب تقنية معلومات · مطوّر Full-Stack · مهندس برمجيات",
   intro:"أبني أنظمة برمجية وحلولاً رقمية، وأجمع بين الدراسة الأكاديمية والتطبيق العملي، مع اهتمام بهندسة البرمجيات والأنظمة المؤسسية وتجربة المستخدم.",
   facts:["كلية المنار — المستوى الثالث ومندوب الدفعة","26 شهادة موثقة","19 مشروعاً","ORCID 0009-0000-6007-3170"],
-  contact:"تحميل بطاقة الاتصال .vcf",share:"مشاركة الملف",github:"GitHub ↗",
+  contact:"بطاقة الاتصال",cv:"تنزيل السيرة الذاتية PDF",share:"مشاركة الملف",github:"GitHub ↗",
   professional:"المسيرة المهنية والأكاديمية",personal:"مسيرتي الشخصية",
   professionalSub:"المعرفة الأكاديمية، مجالات العمل، والمشاريع",personalSub:"محطات صنعت التجربة وشكّلت الرؤية",
   quote:"لا تُقاس الأعمار بعدد السنوات التي نعيشها، بل بحجم المسؤوليات التي نحملها مبكراً، وبقدرتنا على تحويل الانكسارات إلى أنظمة متماسكة تصنع أثراً حقيقياً.",
@@ -66,7 +65,7 @@ const copy={
   role:"Information Technology Student · Full-Stack Developer · Software Engineer",
   intro:"I build software systems and digital solutions, combining academic study with practical engineering in software, enterprise systems, and user experience.",
   facts:["Al-Manar College — Level 3 & Cohort Representative","26 documented credentials","19 projects","ORCID 0009-0000-6007-3170"],
-  contact:"Download contact card (.vcf)",share:"Share profile",github:"GitHub ↗",
+  contact:"Contact card (.vcf)",cv:"Download CV (PDF)",share:"Share profile",github:"GitHub ↗",
   professional:"Professional & Academic",personal:"My Journey",
   professionalSub:"Academic learning, areas of practice, and projects",personalSub:"The milestones that shaped my experience and outlook",
   quote:"Age is not measured by the number of years we live, but by the weight of the responsibilities we carry early, and by our ability to turn setbacks into coherent systems that create real impact.",
@@ -101,7 +100,6 @@ const contentBySection=(t:typeof copy.ar)=>[
 export default function AboutExperience({locale}:{locale:Locale}){
  const isEn=locale==="en";
  const t=isEn?copy.en:copy.ar;
- const [track,setTrack]=useState<Track>("professional");
  const [section,setSection]=useState<Section>("overview");
  const [shareMessage,setShareMessage]=useState("");
  const Arrow=isEn?ArrowUpRight:ArrowUpLeft;
@@ -128,6 +126,7 @@ export default function AboutExperience({locale}:{locale:Locale}){
      <p>{t.intro}</p>
      <div className="ab2-facts">{t.facts.map((fact,i)=><span key={i}>{fact}</span>)}</div>
      <div className="ab2-actions">
+      <a className="ab2-button ab2-button-primary ab2-cv-link" href={isEn?"/en/resume.html":"/resume.html"}><FileText size={16}/>{t.cv}</a>
       <a className="ab2-button ab2-button-primary" href="/mghal-contact.vcf" download><ArrowDownToLine size={16}/>{t.contact}</a>
       <button className="ab2-button" type="button" onClick={shareProfile}><Share2 size={16}/>{t.share}</button>
       <a className="ab2-button" href="https://github.com/mghalaosimi-web" target="_blank" rel="noreferrer">{t.github}<ExternalLink size={14}/></a>
@@ -139,22 +138,23 @@ export default function AboutExperience({locale}:{locale:Locale}){
      <figcaption><b>M.GH.AL</b><span>{isEn?"SOFTWARE × SYSTEMS":"هندسة البرمجيات × الأنظمة"}</span></figcaption>
     </figure>
    </section>
-   <section className="ab2-track" aria-label={isEn?"Profile tracks":"مسارات الملف الشخصي"}>
-    <button type="button" className={track==="professional"?"is-active":""} aria-pressed={track==="professional"} onClick={()=>setTrack("professional")}><span>01</span><b>{t.professional}</b><small>{t.professionalSub}</small></button>
-    <button type="button" className={track==="personal"?"is-active":""} aria-pressed={track==="personal"} onClick={()=>setTrack("personal")}><span>02</span><b>{t.personal}</b><small>{t.personalSub}</small></button>
-   </section>
-   {track==="professional"?<section className="ab2-professional" aria-label={t.professional}>
+   <nav className="ab2-track" aria-label={isEn?"Profile sections":"أقسام الملف الشخصي"}>
+    <a className="is-active" href="#ab2-professional"><span>01</span><b>{t.professional}</b><small>{t.professionalSub}</small></a>
+    <a href="#ab2-personal"><span>02</span><b>{t.personal}</b><small>{t.personalSub}</small></a>
+   </nav>
+   <section id="ab2-professional" className="ab2-professional" aria-label={t.professional}>
     <div className="ab2-section-heading"><div><span>01 / PROFESSIONAL PROFILE</span><h2>{t.professional}</h2></div><p>{t.professionalSub}</p></div>
     <div className="ab2-pills" role="tablist" aria-label={isEn?"Professional sections":"أقسام المسيرة المهنية والأكاديمية"}>{tabs.map(({id,ar,en,Icon})=><button key={id} type="button" role="tab" aria-selected={section===id} aria-controls="ab2-panel" id={"ab2-tab-"+id} tabIndex={section===id?0:-1} className={section===id?"is-active":""} onClick={()=>setSection(id)}><Icon size={16}/><span>{isEn?en:ar}</span></button>)}</div>
     <div className="ab2-panel" role="tabpanel" id="ab2-panel" aria-labelledby={"ab2-tab-"+section}>
      {sections.filter(item=>item.id===section).map(({id,title,text,Icon})=><article key={id}><span className="ab2-panel-icon"><Icon size={22}/></span><div><span className="ab2-index">M.GH.AL / {String(tabs.findIndex(tab=>tab.id===id)+1).padStart(2,"0")}</span><h3>{title}</h3><p>{text}</p><div className="ab2-panel-links"><Link href="/credentials">{t.credentials}<Arrow size={14}/></Link><Link href="/projects">{t.projects}<Arrow size={14}/></Link></div></div></article>)}
     </div>
-   </section>:<section className="ab2-personal" aria-label={t.personal}>
+   </section>
+   <section id="ab2-personal" className="ab2-personal" aria-label={t.personal}>
     <blockquote className="ab2-quote"><span>MY JOURNEY / STATEMENT</span><p>“{t.quote}”</p></blockquote>
     <div className="ab2-section-heading"><div><span>02 / PERSONAL HISTORY</span><h2>{t.timeline}</h2></div></div>
     <div className="ab2-timeline">{(isEn?personalEn:personalAr).map((item,i)=><article className="ab2-milestone" key={item.date}><div className="ab2-marker"><span>{String(i+1).padStart(2,"0")}</span></div><div className="ab2-milestone-card"><time>{item.date}</time><h3>{item.title}</h3><p>{item.body}</p></div></article>)}</div>
     <p className="ab2-closing">{t.closing}</p>
-   </section>}
+   </section>
    <footer className="ab2-footer"><b>M.GH.AL</b><span>Building Systems. Engineering with Purpose.</span><Link href={isEn?"/en/contact":"/contact"}>{isEn?"Professional Contact":"للتواصل المهني"}<Arrow size={14}/></Link></footer>
   </div>
  </main>;
