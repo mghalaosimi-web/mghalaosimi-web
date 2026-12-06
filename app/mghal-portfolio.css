@@ -918,3 +918,38 @@ html[data-mghal-theme="dark"] body:has(.ab2){background:#0B1220!important;color:
  .ab2-actions{grid-template-columns:1fr}
  .ab2-cv-link{grid-column:auto}
 }
+
+/* About V2: both journeys remain visible; section cards are in-page navigation */
+.ab2-track a{
+ display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;
+ min-width:0;padding:18px;border:1px solid var(--ab2-line);border-radius:12px;
+ background:var(--ab2-card);color:var(--ab2-text);text-align:start;
+ text-decoration:none;transition:border-color .18s,background .18s,transform .18s;
+}
+.ab2-track a>span{grid-row:1 / span 2;color:var(--ab2-accent);font:700 12px ui-monospace,monospace}
+.ab2-track a b{font-size:15px;line-height:1.7}
+.ab2-track a small{margin-top:3px;color:var(--ab2-muted);font-size:11px;line-height:1.7}
+.ab2-track a:hover,.ab2-track a:focus-visible{border-color:var(--ab2-accent);background:color-mix(in srgb,var(--ab2-accent) 9%,var(--ab2-card));transform:translateY(-1px)}
+.ab2-professional,.ab2-personal{scroll-margin-top:90px}
+.ab2-personal{display:block!important;margin-top:38px}
+.ab2-timeline{max-width:1040px;gap:20px}
+.ab2-milestone-card{padding:clamp(20px,3vw,30px)}
+.ab2-milestone-card p{font-size:clamp(14px,1.25vw,16px);line-height:2.15;white-space:normal;overflow:visible;display:block}
+.ab2-quote p{max-width:980px}
+@media(max-width:760px){
+ .ab2-track a{padding:13px;column-gap:8px}
+ .ab2-track a b{font-size:13px}
+ .ab2-track a small{font-size:10px}
+ .ab2-personal{margin-top:30px}
+ .ab2-timeline{gap:14px}
+ .ab2-milestone-card{padding:17px}
+ .ab2-milestone-card p{font-size:14px;line-height:2.05}
+}
+@media(max-width:420px){
+ .ab2-track{grid-template-columns:1fr}
+ .ab2-track a{grid-template-columns:30px minmax(0,1fr);padding:13px}
+ .ab2-milestone{grid-template-columns:32px minmax(0,1fr);gap:9px}
+ .ab2-marker{width:32px;height:32px}
+ .ab2-timeline:before{inset-inline-start:15px}
+ .ab2-milestone-card p{font-size:13.5px;line-height:2}
+}
