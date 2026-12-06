@@ -7,7 +7,7 @@ const seo=readFileSync(new URL('../lib/seo.ts',import.meta.url),'utf8');
 
 assert.match(layout,/import \{siteJsonLd\} from '\.\.\/lib\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
 assert.match(layout,/type="application\/ld\+json"/,'The shared shell must emit structured data as JSON-LD.');
-assert.match(layout,/JSON\.stringify\(siteJsonLd\(\)\)/,'The JSON-LD graph must be serialized into the page.');
+assert.match(layout,/JSON\.stringify\(siteJsonLd\(isEn\?'en':'ar'\)\)/,'The JSON-LD graph must be serialized with the active locale.');
 assert.ok(layout.includes('replace(/</g'),'JSON-LD serialization must escape less-than characters.');
 
 for(const marker of [
@@ -31,6 +31,7 @@ for(const marker of [
 }
 
 assert.ok(schema.includes("const siteUrl='https://mghalaosimi-web.vercel.app'")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
+assert.ok(schema.includes("locale==='en'?'/en/about':'/about'"),'Localized ProfilePage JSON-LD must point to the About route for each language.');
 assert.ok(schema.includes("image:siteUrl+'/assets/images/mghal-profile-primary.jpg'"),'Person schema must point to the authentic profile portrait.');
 assert.ok(schema.includes('https://orcid.org/0009-0000-6007-3170'),'The academic identifier must be linked in sameAs.');
 assert.ok(schema.includes('https://github.com/mghalaosimi-web'),'The official GitHub organization must be linked in sameAs.');
