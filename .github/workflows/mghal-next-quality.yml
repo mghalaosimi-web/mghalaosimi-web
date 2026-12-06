@@ -57,7 +57,8 @@ jobs:
       - name: Capture diaries, reels and homepage at 375px
         run: bash scripts/capture-diaries-acceptance.sh
       - name: Capture About V2 acceptance screenshots
-        run: npx --yes playwright@1.57.0 test scripts/capture-about-acceptance.spec.mjs --reporter=line
+        run: |
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-about-acceptance.mjs'
       - name: Package About V2 acceptance screenshots
         run: |
           test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 16
