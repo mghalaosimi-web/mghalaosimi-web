@@ -3,7 +3,7 @@
 import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,Compass,ExternalLink,GraduationCap,Layers,Share2,Target,Workflow} from "lucide-react";
+import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,Compass,ExternalLink,FileText,GraduationCap,Layers,Share2,Target,Workflow} from "lucide-react";
 
 type Locale="ar"|"en";
 type Track="professional"|"personal";
@@ -40,7 +40,7 @@ const copy={
   role:"طالب تقنية معلومات · مطوّر Full-Stack · مهندس برمجيات",
   intro:"أبني أنظمة برمجية وحلولاً رقمية، وأجمع بين الدراسة الأكاديمية والتطبيق العملي، مع اهتمام بهندسة البرمجيات والأنظمة المؤسسية وتجربة المستخدم.",
   facts:["كلية المنار — المستوى الثالث ومندوب الدفعة","26 شهادة موثقة","19 مشروعاً","ORCID 0009-0000-6007-3170"],
-  contact:"تحميل بطاقة الاتصال .vcf",share:"مشاركة الملف",github:"GitHub ↗",
+  contact:"بطاقة الاتصال",cv:"تنزيل السيرة الذاتية PDF",share:"مشاركة الملف",github:"GitHub ↗",
   professional:"المسيرة المهنية والأكاديمية",personal:"مسيرتي الشخصية",
   professionalSub:"المعرفة الأكاديمية، مجالات العمل، والمشاريع",personalSub:"محطات صنعت التجربة وشكّلت الرؤية",
   quote:"لا تُقاس الأعمار بعدد السنوات التي نعيشها، بل بحجم المسؤوليات التي نحملها مبكراً، وبقدرتنا على تحويل الانكسارات إلى أنظمة متماسكة تصنع أثراً حقيقياً.",
@@ -66,7 +66,7 @@ const copy={
   role:"Information Technology Student · Full-Stack Developer · Software Engineer",
   intro:"I build software systems and digital solutions, combining academic study with practical engineering in software, enterprise systems, and user experience.",
   facts:["Al-Manar College — Level 3 & Cohort Representative","26 documented credentials","19 projects","ORCID 0009-0000-6007-3170"],
-  contact:"Download contact card (.vcf)",share:"Share profile",github:"GitHub ↗",
+  contact:"Contact card (.vcf)",cv:"Download CV (PDF)",share:"Share profile",github:"GitHub ↗",
   professional:"Professional & Academic",personal:"My Journey",
   professionalSub:"Academic learning, areas of practice, and projects",personalSub:"The milestones that shaped my experience and outlook",
   quote:"Age is not measured by the number of years we live, but by the weight of the responsibilities we carry early, and by our ability to turn setbacks into coherent systems that create real impact.",
@@ -128,6 +128,7 @@ export default function AboutExperience({locale}:{locale:Locale}){
      <p>{t.intro}</p>
      <div className="ab2-facts">{t.facts.map((fact,i)=><span key={i}>{fact}</span>)}</div>
      <div className="ab2-actions">
+      <a className="ab2-button ab2-button-primary ab2-cv-link" href={isEn?"/en/resume.html":"/resume.html"}><FileText size={16}/>{t.cv}</a>
       <a className="ab2-button ab2-button-primary" href="/mghal-contact.vcf" download><ArrowDownToLine size={16}/>{t.contact}</a>
       <button className="ab2-button" type="button" onClick={shareProfile}><Share2 size={16}/>{t.share}</button>
       <a className="ab2-button" href="https://github.com/mghalaosimi-web" target="_blank" rel="noreferrer">{t.github}<ExternalLink size={14}/></a>
