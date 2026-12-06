@@ -9,7 +9,7 @@ const {chromium}=await import(pathToFileURL(playwrightModule).href);
 const baseURL='http://127.0.0.1:3000';
 const outputDir='artifacts/about-v2-acceptance';
 await mkdir(outputDir,{recursive:true});
-const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env,NEXT_PRIVATE_TEST_HEADERS:'1'}});
+const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}});
 let browser;
 try{
   let ready=false;
@@ -39,7 +39,7 @@ try{
         await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
         const page=await context.newPage();
         if(locale.english){
-          await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'1'});
+          await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
         }
         console.log('Capturing About state:',locale.id,theme,viewport.id);
         await page.goto(baseURL+locale.path,{waitUntil:'networkidle'});
