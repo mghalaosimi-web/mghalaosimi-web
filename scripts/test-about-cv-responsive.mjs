@@ -20,6 +20,8 @@ assert.doesNotMatch(ar, /18 شهادة|18 اعتماد/, "Arabic CV must not ret
 assert.doesNotMatch(en, /18 professional credentials|18 verified professional credentials/, "English CV must not retain the obsolete credential count");
 assert.match(ar, /data-cv-download/, "Arabic CV must expose a clearly labeled PDF download/print action");
 assert.match(en, /data-cv-download/, "English CV must expose a clearly labeled PDF download/print action");
+assert.match(ar, /اختر «حفظ كملف PDF»/, "Arabic CV must explain how to save the print output as PDF");
+assert.match(en, /choose Save as PDF/, "English CV must explain how to save the print output as PDF");
 assert.match(css, /@page\s*\{[^}]*A4/s, "CV stylesheet must define A4 print output");
 assert.match(css, /#172B4D/, "CV stylesheet must use the M.GH.AL navy palette");
 assert.match(css, /#B69A62/, "CV stylesheet must use the M.GH.AL gold palette");
