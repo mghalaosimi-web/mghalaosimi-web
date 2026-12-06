@@ -58,7 +58,7 @@ body.resume-page .btn{
   box-shadow:0 8px 20px rgba(23,43,77,.13);
   cursor:pointer;
 }
-body.resume-page .btn:hover{background:var(--cv-blue)!important;color:#fff!important}
+body.resume-page .btn:hover{background:var(--cv-blue)!important;color:#fff!important}\nbody.resume-page .cv-download-hint{width:100%;color:var(--cv-muted);font-size:11px;text-align:center}
 body.resume-page .btn.alt{
   background:#fff!important;border-color:var(--cv-line)!important;
   color:var(--cv-navy)!important;box-shadow:none;
@@ -177,7 +177,7 @@ body.resume-page :focus-visible{outline:3px solid var(--cv-gold)!important;outli
 @page{size:A4;margin:13mm}
 @media print{
   html,body.resume-page{background:#fff!important;color:#172033!important}
-  body.resume-page .top,body.resume-page .screen-only,body.resume-page .actions{display:none!important}
+  body.resume-page .top,body.resume-page .screen-only,body.resume-page .actions,body.resume-page .cv-download-hint{display:none!important}
   body.resume-page main{padding:0!important}
   body.resume-page .wrap{width:100%!important;margin:0!important}
   body.resume-page .sheet{
