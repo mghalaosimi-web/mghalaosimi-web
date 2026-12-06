@@ -1,9 +1,9 @@
 name: M.GH.AL Next.js quality checks
 on:
   pull_request:
-    branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-4-photo-gallery-stories]
+    branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-4-photo-gallery-stories, feat/about-page-v2]
   push:
-    branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-5-daily-diaries]
+    branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-5-daily-diaries, feat/about-page-v2]
 permissions:
   contents: read
 jobs:
@@ -56,6 +56,13 @@ jobs:
         run: bash scripts/capture-mobile-acceptance.sh
       - name: Capture diaries, reels and homepage at 375px
         run: bash scripts/capture-diaries-acceptance.sh
+      - name: Capture About V2 acceptance screenshots
+        run: npx --yes playwright@1.57.0 test scripts/capture-about-acceptance.spec.mjs --reporter=line
+      - name: Package About V2 acceptance screenshots
+        run: |
+          test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 16
+          zip -j artifacts/about-v2-acceptance.zip artifacts/about-v2-acceptance/*.png
+          unzip -t artifacts/about-v2-acceptance.zip
       - name: Upload certificate acceptance screenshots
         uses: actions/upload-artifact@v6
         with:
@@ -68,6 +75,13 @@ jobs:
         with:
           name: mghal-diaries-acceptance-375
           path: artifacts/diaries-acceptance/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload About V2 acceptance ZIP
+        uses: actions/upload-artifact@v6
+        with:
+          name: about-v2-acceptance
+          path: artifacts/about-v2-acceptance.zip
           if-no-files-found: error
           retention-days: 7
 
