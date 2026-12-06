@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
 const playwrightModule=process.env.PLAYWRIGHT_MODULE;
@@ -9,14 +9,6 @@ const {chromium}=await import(pathToFileURL(playwrightModule).href);
 const baseURL='http://127.0.0.1:3000';
 const outputDir='artifacts/about-v2-acceptance';
 await mkdir(outputDir,{recursive:true});
-// Disable only the compiled locale middleware in this local screenshot server.
-// The real /en/about route is smoke-tested separately on the Vercel preview; this lets the page render directly with its English locale cookie.
-const middlewareManifestPath='.next/server/middleware-manifest.json';
-const middlewareManifest=JSON.parse(await readFile(middlewareManifestPath,'utf8'));
-middlewareManifest.middleware={};
-middlewareManifest.functions={};
-middlewareManifest.sortedMiddleware=[];
-await writeFile(middlewareManifestPath,JSON.stringify(middlewareManifest));
 const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore'});
 let browser;
 try{
@@ -48,6 +40,9 @@ try{
           await context.addCookies([{name:'portfolio-locale',value:'en',domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
         }
         const page=await context.newPage();
+        if(locale.english){
+          await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'1'});
+        }
         await page.goto(baseURL+locale.path,{waitUntil:'networkidle'});
         await page.evaluate(value=>localStorage.setItem('mghal:theme',value),theme);
         await page.reload({waitUntil:'networkidle'});
