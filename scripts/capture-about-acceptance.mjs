@@ -39,7 +39,7 @@ try{
         await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
         const page=await context.newPage();
         if(locale.english){
-          await page.setExtraHTTPHeaders({'x-middleware-subrequest':'middleware:middleware:middleware:middleware:middleware'});
+          await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'1'});
         }
         console.log('Capturing About state:',locale.id,theme,viewport.id);
         await page.goto(baseURL+locale.path,{waitUntil:'networkidle'});
