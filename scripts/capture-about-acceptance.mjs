@@ -41,7 +41,7 @@ try{
         }
         const page=await context.newPage();
         if(locale.english){
-          page.setExtraHTTPHeaders({'x-middleware-subrequest':'middleware:middleware:middleware:middleware:middleware'});
+          await page.setExtraHTTPHeaders({'x-middleware-subrequest':'middleware:middleware:middleware:middleware:middleware'});
         }
         await page.goto(baseURL+locale.path,{waitUntil:'networkidle'});
         await page.evaluate(value=>localStorage.setItem('mghal:theme',value),theme);
@@ -49,6 +49,17 @@ try{
         await page.waitForSelector('.ab2',{state:'visible'});
         const actualTheme=await page.locator('html').getAttribute('data-mghal-theme');
         assert.equal(actualTheme,theme,locale.id+' '+theme+' theme did not apply');
+        const heading=(await page.locator('.ab2-copy h1').textContent())?.trim();
+        assert.equal(heading,locale.english?'Mohammed Ghaleb Alaosimi':'محمد غالب العصيمي',locale.id+' locale content did not render');
+        const palette=await page.evaluate(()=>{
+          const main=getComputedStyle(document.querySelector('.ab2'));
+          const panel=getComputedStyle(document.querySelector('.ab2-panel'));
+          const heading=getComputedStyle(document.querySelector('.ab2-panel h3'));
+          return {main:main.backgroundColor,panel:panel.backgroundColor,text:heading.color};
+        });
+        assert.equal(palette.main,theme==='dark'?'rgb(11, 18, 32)':'rgb(255, 255, 255)','About canvas color mismatch');
+        assert.equal(palette.panel,theme==='dark'?'rgb(18, 28, 46)':'rgb(255, 255, 255)','About card color mismatch');
+        assert.equal(palette.text,theme==='dark'?'rgb(248, 250, 252)':'rgb(15, 41, 88)','About text contrast color mismatch');
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
         assert.equal(overflow,false,locale.id+' '+viewport.id+' has horizontal page overflow');
         await page.screenshot({path:outputDir+`/about-${locale.id}-professional-${viewport.id}-${theme}.png`,fullPage:true,animations:'disabled'});
