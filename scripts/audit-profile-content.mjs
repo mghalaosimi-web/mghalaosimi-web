@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const arAbout = read("../app/about/AboutTabs.tsx");
 const enAbout = read("../app/about/AboutTabsEnglish.tsx");
+const aboutExperience = read("../app/about/AboutExperience.tsx");
 const arContact = read("../app/contact/page.tsx");
 const enContact = read("../app/contact/ContactPageEnglish.tsx");
 const enHome = read("../app/HomePageEnglish.tsx");
@@ -39,19 +40,24 @@ const enListing = read("../public/en/projects.html");
 const arRootListing = read("../projects.html");
 const enRootListing = read("../en/projects.html");
 
-assert.ok(arAbout.includes("محمد غالب العصيمي"), "Arabic profile must use the owner's exact name.");
-assert.ok(arAbout.includes("بكالوريوس تقنية المعلومات"), "Arabic profile must state the confirmed IT degree.");
-assert.ok(enAbout.includes("Mohammed Ghaleb") && enAbout.includes("Alaosimi"), "English profile must use the owner's exact name.");
-assert.ok(enAbout.includes("Bachelor’s in Information Technology"), "English profile must state the confirmed IT degree.");
-assert.ok(enAbout.includes("Al-Manar College for Science and Technology"), "English profile must use the official college name.");
+assert.ok(aboutExperience.includes("محمد غالب العصيمي"), "Arabic profile must use the owner's exact name.");
+assert.ok(aboutExperience.includes("بكالوريوس تقنية المعلومات"), "Arabic profile must state the confirmed IT degree.");
+assert.ok(aboutExperience.includes("Mohammed Ghaleb Alaosimi"), "English profile must use the owner's exact name.");
+assert.ok(aboutExperience.includes("Bachelor’s degree in Information Technology"), "English profile must state the confirmed IT degree.");
+assert.ok(aboutExperience.includes("Al-Manar College for Science and Technology"), "English profile must use the official college name.");
+assert.ok(aboutExperience.includes("الأمن السيبراني مجال اهتمام وتعلّم"), "Arabic profile must distinguish cybersecurity interest from the academic degree.");
+assert.ok(aboutExperience.includes("not my academic degree specialization"), "English profile must distinguish cybersecurity interest from the academic degree.");
+assert.ok(['overview','academic','focus','work','learning','principles'].every(id => aboutExperience.includes('id:"'+id+'"')), "The six professional profile sections must remain available.");
+assert.ok(aboutExperience.includes("9 أغسطس 2016") && aboutExperience.includes("18 يوماً") && aboutExperience.includes("عرفات الكاملي"), "The owner-supplied Arabic personal milestones must remain present.");
+assert.ok(aboutExperience.includes("9 August 2016") && aboutExperience.includes("18 days") && aboutExperience.includes("Arafat Al-Kamali"), "The English personal timeline must translate the supplied milestones.");
 
 const forbiddenIdentity = ["الكاملي", "أمن سيبراني وشبكات", "بكالوريوس الأمن السيبراني", "Arfat", "Alkamli", "Cybersecurity and Networks", "Bachelor’s in Cybersecurity", "AEGIS-TITAN", "Offline Academic Assistant"];
 for (const [name, source] of [["Arabic about", arAbout], ["English about", enAbout], ["Arabic home", arHome], ["English home", enHome], ["Arabic projects", arProjects], ["English projects", enProjects], ["Research", research], ["Arabic labs", arLabs], ["English labs", enLabs]]) {
   for (const term of forbiddenIdentity) assert.ok(!source.includes(term), name + ": unsupported/reference-owner content leaked: " + term);
 }
-assert.ok(arAbout.includes("الأمن السيبراني اهتمام معرفي إضافي"), "Cybersecurity may only be represented as an additional learning interest.");
-assert.ok(enAbout.includes("not as my academic degree specialization"), "English profile must distinguish cybersecurity interest from academic degree.");
-assert.ok(arAbout.includes("active==='learning'?<Learning/>") && enAbout.includes("active==='learning'?<Learning/>"), "Unverified leadership tab must be replaced by learning content.");
+assert.ok(aboutExperience.includes("الأمن السيبراني مجال اهتمام وتعلّم"), "Cybersecurity may only be represented as an additional learning interest.");
+assert.ok(aboutExperience.includes("not my academic degree specialization"), "English profile must distinguish cybersecurity interest from academic degree.");
+assert.ok(aboutExperience.includes('id:"learning"'), "The learning section must remain available in the professional track.");
 
 const expectedSlugs = ["abdulmalik-erp","abdulmalik-store-pro","ramzei-erp","manar-schedule-system","waynah","mghal-digital-os","mghal-content-os","debwan-live","alnasr-supermarket-erp","yemen-ai","academic-os2","ciphersphere","abdulmalik-store-management","academicos","almanar-schedule-system","focusflow","mghal-digital-automation","mghal-official-website","cryptolab-x"];
 const actualSlugs = [...projects.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
@@ -104,7 +110,7 @@ for (const [name, source] of [["English about", enAbout], ["English home", enHom
   assert.ok(!/href=["']\/en\/(?!projects\/)/.test(source), name + ": only the explicit /en/projects/:slug static detail route is allowed; other English navigation must use locale-cookie root routes.");
 }
 assert.ok(enHome.includes("/en/projects/") && enProjects.includes("/en/projects/"), "English project detail links must use the English static detail route.");
-assert.ok(enAbout.includes('href="/en/projects/waynah"'), "English profile project links must preserve English detail routing.");
+assert.ok(aboutExperience.includes('href="/projects"') && aboutExperience.includes('href="/credentials"'), "Both profile tracks must link to the projects and credentials centers.");
 for (const [name, source] of [["Arabic home", arHome], ["English home", enHome]]) {
   for (const oldPath of ["/projects.html","/skills.html","/certificates.html","/contact.html"]) assert.ok(!source.includes(oldPath), name + ": legacy static route remains in Next.js navigation: " + oldPath);
 }
