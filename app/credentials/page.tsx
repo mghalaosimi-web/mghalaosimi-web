@@ -43,5 +43,5 @@ export default async function CredentialsPage() {
     })),
   };
   const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><CredentialsCenter en={en} /><SiteEditorialDepth section="credentials" locale={en?"en":"ar"}/></>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><CredentialsCenter en={en}><SiteEditorialDepth section="credentials" locale={en?"en":"ar"}/></CredentialsCenter></>;
 }
