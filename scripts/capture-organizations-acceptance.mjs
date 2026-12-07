@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 const playwrightModule = process.env.PLAYWRIGHT_MODULE;
 if (!playwrightModule) throw new Error('PLAYWRIGHT_MODULE must point to the installed Playwright package entry.');
 const { chromium } = await import(pathToFileURL(playwrightModule).href);
-const baseURL = 'http://127.0.0.1:3000';
+const baseURL = 'http://localhost:3000';
 const outputDir = 'artifacts/organizations-acceptance';
 await mkdir(outputDir, { recursive: true });
 const server = spawn('npm', ['start', '--', '--hostname', '127.0.0.1'], { stdio: 'ignore', env: { ...process.env } });
