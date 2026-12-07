@@ -170,3 +170,27 @@ A source inspection can identify layout risks and existing responsive/a11y test 
 
 ### Current implementation boundary
 This is a shared-shell and existing-card polish pass, not a full redesign of every route. Page-specific editorial layouts, dropdown behavior, bespoke illustrations, and verified content expansion remain separate tasks requiring their own component-level evidence and visual QA.
+
+
+## 10. Bilingual content and evidence pass — 2026-12-07
+
+### Editorial and source decisions
+- Reviewed the existing Arabic/English content implementations for Home, About, Skills, Projects, Labs, Research, Credentials, Diaries, and Contact.
+- Preserved the page-specific visual systems and localized components rather than replacing them with a generic content template.
+- Added `docs/site-content-evidence-ledger.md` to map each section to its source files, public evidence, and publication boundaries.
+- Corrected English homepage featured-project descriptions to match the currently selected repository records. The copy now preserves development status, documented scope, contribution boundaries, and unverified release limitations.
+- Added a bilingual research references section linking to NIST AI RMF, OWASP LLM Top 10, OWASP Agentic Applications Top 10 (2026), OWASP AISVS, and NIST SSDF. The page explicitly says these sources inform proposed research and do not prove completed work or formal alignment.
+- Kept diaries dynamic and database-driven; no invented entries, dates, milestones, or media were seeded.
+- Existing Skills and Labs content distinguishes practical technologies from learning interests and proposed learning paths. Those distinctions are retained.
+- Credentials remain sourced from the canonical `lib/credentials-data.ts` catalogue and its individual verification links. No new credentials were added.
+
+### Visual acceptance coverage
+- Added `scripts/capture-content-matrix.mjs` and a CI step to capture the nine requested route families in Arabic and English, dark and light themes, at 375px and 1440px (72 screenshots total).
+- The matrix asserts HTTP success, document locale/direction, no horizontal document overflow, and no uncaught browser page errors. Screenshots are uploaded as a dedicated Actions artifact.
+- This supplements the existing certificate, diaries/home, and About V2 screenshot jobs.
+
+### Scope and safety
+- No route rename/removal, database change, migration, API schema change, or production deployment was made.
+- No new human portrait, stock photograph, or generated event image was introduced.
+- Existing owner-provided biography remains owner-provided; the evidence ledger prohibits adding unsupported personal details.
+- Research entries remain proposals/directions, not published papers or peer-reviewed findings.
