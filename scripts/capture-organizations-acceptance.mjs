@@ -42,13 +42,14 @@ try {
     for (const theme of themes) {
       for (const viewport of viewports) {
         const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
-        await context.addCookies([{ name: 'portfolio-locale', value: locale.id, domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Lax' }]);
+        await context.addCookies([{ name: 'portfolio-locale', value: locale.id, url: baseURL, httpOnly: true, sameSite: 'Lax' }]);
         await context.addInitScript((value) => localStorage.setItem('mghal:theme', value), theme);
         const page = await context.newPage();
         await page.emulateMedia({ reducedMotion: 'reduce' });
 
         await page.goto(baseURL + '/organizations', { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.org-page', { state: 'visible' });
+        await page.waitForFunction((value) => document.documentElement.lang === value, locale.id);
         await page.waitForFunction((value) => document.documentElement.getAttribute('data-mghal-theme') === value, theme);
         assert.equal(await page.locator('html').getAttribute('data-mghal-theme'), theme, locale.id + ' directory theme did not apply');
         assert.ok((await page.locator('h1').first().textContent()).includes(locale.heading), locale.id + ' directory heading did not render');
