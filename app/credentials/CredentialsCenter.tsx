@@ -1,3 +1,4 @@
+import SiteEditorialDepth from '../components/SiteEditorialDepth';
 "use client";
 
 import Image from "next/image";
@@ -148,7 +149,9 @@ export default function CredentialsCenter({ en }: Props) {
           </div>
           <span className={"cc-verification-state" + (item.verification ? " has-link" : "")}>{item.verification ? <><ShieldCheck size={13}/> {en ? "Individual verify link" : "رابط تحقق مسجل"}</> : <>{en ? "No individual verification" : "لا يوجد تحقق فردي"}</>}</span>
         </Link>
-      </article>)}</div> : !featured ? <div className="cc-empty"><Search size={25}/><h3>{copy.noResults}</h3><p>{copy.noResultsCopy}</p><button type="button" onClick={resetFilters}>{en ? "Clear filters" : "مسح عوامل التصفية"}</button></div> : null}
+      </article>)}</div> : !featured ? <div className="cc-empty"><Search size={25}/><h3>{copy.noResults}</h3><p>{copy.noResultsCopy}</p><button type="button" onClick={resetFilters}>{en ? "Clear filters
+    <SiteEditorialDepth section="credentials" locale={en?'en':'ar'}/>
+  " : "مسح عوامل التصفية"}</button></div> : null}
     </section>
 
 
