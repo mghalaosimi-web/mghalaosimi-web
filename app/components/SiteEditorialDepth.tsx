@@ -199,9 +199,23 @@ export default function SiteEditorialDepth({section,locale}:{section:Section;loc
     </div>
    </div>
    <div className="mghal-editorial-grid">
-    {entry.blocks.map((block,index)=><article className="mghal-editorial-card" key={block.heading}>
+    {entry.blocks.map((block,index)=><article className="mghal-editorial-card" data-visual={index%5} key={block.heading}>
      <span className="mghal-editorial-index">{String(index+1).padStart(2,'0')}</span>
-     <div><h3>{block.heading}</h3><p>{block.body}</p></div>
+     <div className="mghal-editorial-card-content">
+      <div className="mghal-editorial-card-art" aria-hidden="true">
+       <svg viewBox="0 0 150 112" role="presentation">
+        <path d="M10 56H140M75 8V104M22 22L128 90M22 90L128 22" fill="none" stroke="currentColor" strokeOpacity=".22" strokeWidth="1"/>
+        <rect x="49" y="30" width="52" height="52" rx="9" fill="currentColor" fillOpacity=".08" stroke="currentColor" strokeOpacity=".55"/>
+        <circle cx="75" cy="56" r="8" fill="currentColor"/>
+        <circle className="mghal-card-orbit" cx="75" cy="56" r="30" fill="none" stroke="currentColor" strokeOpacity=".65" strokeDasharray="4 5"/>
+        <circle cx="22" cy="22" r="5" fill="currentColor" fillOpacity=".7"/>
+        <circle cx="128" cy="22" r="5" fill="currentColor" fillOpacity=".7"/>
+        <circle cx="22" cy="90" r="5" fill="currentColor" fillOpacity=".7"/>
+        <circle cx="128" cy="90" r="5" fill="currentColor" fillOpacity=".7"/>
+       </svg>
+      </div>
+      <div className="mghal-editorial-card-copy"><h3>{block.heading}</h3><p>{block.body}</p></div>
+     </div>
     </article>)}
    </div>
   </div>
