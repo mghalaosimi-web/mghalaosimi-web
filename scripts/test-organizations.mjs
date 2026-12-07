@@ -38,4 +38,8 @@ assert.match(styles, /:focus-visible/);
 assert.match(styles, /max-width:390px/);
 assert.match(header, /href: '\/organizations'/);
 assert.match(layout, /href="\/organizations"/);
+assert.match(capture, /24, 'Expected 24 organization screenshots/);
+assert.match(capture, /reducedMotion: 'reduce'/);
+assert.match(workflow, /Capture Organizations directory and details/);
+assert.match(workflow, /organizations-acceptance/);
 console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
