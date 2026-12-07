@@ -35,6 +35,22 @@ These are external methodological references used to frame proposed research; th
 - OWASP, [AI Security Verification Standard](https://owasp.org/projects/artificial-intelligence-security-verification-standard-aisvs-docs).
 - NIST, [Secure Software Development Framework](https://csrc.nist.gov/Projects/ssdf).
 
+
+## Expanded editorial layer
+
+A substantial bilingual editorial layer is rendered on all nine public section families through `app/components/SiteEditorialDepth.tsx` and `app/site-editorial-depth.css`. It adds five narrative blocks to Home, About, Projects, Diaries, Contact, Credentials and Research, and seven blocks to Skills and Labs, in both Arabic and English. The copy is explanatory rather than keyword-stuffed and is appended without replacing each route's existing page-specific experience.
+
+Editorial boundaries retained in the expanded copy:
+
+- Biography and academic context remain owner-provided; course names are presented as study context, not as independently verified academic awards.
+- Skills are described as areas of practice and technologies used or explored, not as proficiency percentages or expert certifications.
+- Project discussion explains domain problems and engineering considerations while preserving the project catalogue's status, collaboration, and verification caveats.
+- Labs describe methods and expected evidence, not completed tests or security assessments.
+- Research remains directions in preparation, not published papers or peer-reviewed findings.
+- Credentials are interpreted according to issuer and scope; no new credentials or verification links are introduced.
+- Diaries remain database-driven; the new copy explains the purpose and standards of documentation without seeding invented entries.
+- Contact copy avoids response-time promises and limits privacy statements to what the actual policy and implementation establish.
+
 ## Changes in this content pass
 
 - Added bilingual primary-reference cards to the research page, with an explicit statement that references inform proposed methods and do not prove completed research or formal alignment.
