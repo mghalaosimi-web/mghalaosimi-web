@@ -140,3 +140,33 @@ These scripts were inventoried from source; they have **not** been executed in t
 ## 8. Visual QA limitation
 
 A source inspection can identify layout risks and existing responsive/a11y test coverage, but it cannot certify how the deployed pages render on physical mobile devices or desktop browsers. Do not label visual QA “passed” until screenshots/browser tests have actually been captured and reviewed.
+
+
+## 9. V1 implementation update — 2026-12-07
+
+### Changes committed on the isolated branch
+- Added `app/site-experience-v1.css` as a final, shared experience layer rather than rewriting page-specific styles.
+- Loaded the layer from `app/layout.tsx` after the existing application styles.
+- Refined the shared shell: translucent sticky header, quieter active-navigation indicator, footer hierarchy, and safe-area-aware mobile bottom navigation.
+- Added a consistent surface/elevation treatment for the existing editorial archive cards and statistics; hover elevation is limited to devices with hover/fine pointer support.
+- Added explicit keyboard focus-visible rings and a more prominent fixed skip-link focus state.
+- Added a light-theme treatment using the established navy/blue/amber direction while retaining the dark navy/gold treatment.
+- Used logical properties and existing document `dir` to keep shared spacing and alignment compatible with RTL/LTR.
+- Added compact-screen spacing and text containment rules for narrow mobile widths.
+- Added a global reduced-motion override covering animations, transitions, and smooth scrolling.
+
+### Deliberate non-changes
+- No routes, route metadata, canonical URLs, hreflang, sitemap entries, structured data, or page content were changed.
+- No database, migrations, API contracts, authentication, or business logic were changed.
+- No portrait or personal image was replaced, generated, or represented as a real photograph.
+- No stock image was added. The existing site already contains real project and credential assets; this shell-focused pass avoids introducing unrelated imagery or licensing ambiguity.
+- No menu/drawer was introduced: the existing navigation uses a tested horizontal rail, and the current navigation regression suite explicitly guards against restoring the former expanding menu.
+
+### Verification status
+- Source-level review confirmed the shared stylesheet is imported after the existing global and portfolio styles.
+- The existing `scripts/test-navigation.mjs` asserts route presence, active-route semantics, RTL/LTR swipe direction, scroll-surface guards, mobile horizontal-rail behavior, and reduced-motion support. It was inspected but **not executed** in this remote GitHub-only session.
+- No local dependency installation, TypeScript check, production build, browser screenshot, or 375px/1440px visual comparison was available in this session. Therefore those checks remain **not run**, not passed.
+- CI must run on this branch before merge. Review should include Arabic and English, dark and light themes, 375px and 1440px viewports, keyboard-only navigation, and `prefers-reduced-motion: reduce`.
+
+### Current implementation boundary
+This is a shared-shell and existing-card polish pass, not a full redesign of every route. Page-specific editorial layouts, dropdown behavior, bespoke illustrations, and verified content expansion remain separate tasks requiring their own component-level evidence and visual QA.
