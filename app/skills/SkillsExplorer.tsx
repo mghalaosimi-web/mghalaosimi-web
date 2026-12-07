@@ -1,4 +1,3 @@
-import SiteEditorialDepth from '../components/SiteEditorialDepth';
 "use client";
 
 import {useMemo,useState} from 'react';
@@ -290,9 +289,7 @@ export default function SkillsExplorer({locale='ar'}:{locale?:Locale}){
         ?'Skill labels describe technologies and areas of practice, not proficiency percentages or professional certifications. Practical depth varies by project and continues to evolve.'
         :'أسماء المهارات تصف التقنيات ومجالات الممارسة، ولا تمثل نسب إتقان أو شهادات مهنية. يختلف مستوى التطبيق بحسب المشروع ويتطور باستمرار.'}</p>
     </aside>
-
-    <SiteEditorialDepth section="skills" locale={en?'en':'ar'}/>
-  <footer className="sk-footer">
+<footer className="sk-footer">
       <span>M.GH.AL / SKILLS DIRECTORY</span>
       <b>Building Systems. Engineering with Purpose.</b>
       <Link href="/contact">{en?'Professional contact':'تواصل مهني'} <ArrowUpLeft/></Link>
