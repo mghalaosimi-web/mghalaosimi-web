@@ -59,6 +59,11 @@ jobs:
       - name: Capture About V2 acceptance screenshots
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-about-acceptance.mjs'
+      - name: Capture Organizations directory and details (AR/EN × dark/light × 375/1440)
+        run: |
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-organizations-acceptance.mjs'
+      - name: Verify Organizations review evidence
+        run: test "$(find artifacts/organizations-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 24
       - name: Verify About V2 review evidence
         run: |
           test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 19
@@ -77,6 +82,13 @@ jobs:
         with:
           name: mghal-diaries-acceptance-375
           path: artifacts/diaries-acceptance/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload Organizations acceptance screenshots
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-organizations-acceptance-ar-en-dark-light-375-1440
+          path: artifacts/organizations-acceptance/*.png
           if-no-files-found: error
           retention-days: 7
       - name: Upload About V2 review screenshots (flat archive, no nested ZIP)
