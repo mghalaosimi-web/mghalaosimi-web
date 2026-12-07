@@ -1,0 +1,49 @@
+# M.GH.AL bilingual content evidence ledger
+
+## Editorial rule
+
+This portfolio distinguishes four kinds of statements:
+
+1. **Publicly verifiable identity links** — official GitHub, ORCID, LinkedIn, Credly, and the published portfolio.
+2. **Repository-documented project facts** — scope, stack, README status, and stated limitations. A README claim is attributed to the repository; it is not represented as an independent acceptance test.
+3. **Owner-provided biography and study context** — personal and academic details supplied by the profile owner. These are presented as first-person biography, not third-party-verified records.
+4. **Planned or exploratory work** — clearly labelled as learning paths, research directions, prototypes, or work in progress. It must not be phrased as a shipped capability or published result.
+
+Arabic and English versions should carry equivalent meaning and limitations. Avoid unsupported superlatives, invented metrics, invented publication records, and SEO-only paragraphs.
+
+## Section-by-section evidence map
+
+| Section | Content scope | Evidence / source | Publication boundary |
+|---|---|---|---|
+| Home | Professional identity, study context, selected work, capabilities, contact links | [Official GitHub organization](https://github.com/mghalaosimi-web), [ORCID record](https://orcid.org/0009-0000-6007-3170), `app/page.tsx`, `app/HomePageEnglish.tsx`, `data/projects.ts` | Biography is owner-provided; project summaries must match each repository record. |
+| About | Professional profile, academic path, CV/contact downloads, personal journey | `app/about/AboutExperience.tsx`, official CV assets, [ORCID](https://orcid.org/0009-0000-6007-3170) | Personal timeline is owner-provided. Do not add medical, family, employment, or date claims beyond the approved biography. Do not infer credentials from interests. |
+| Skills | Technologies, engineering domains, working practices, learning interests | `app/skills/SkillsExplorer.tsx`, project stacks in `data/projects.ts` | Technology presence means used or explored in the documented project context; it does not claim expert proficiency. Learning interests remain explicitly labelled. |
+| Projects | Project scope, technology stack, status, contribution, repository | `data/projects.ts` and each linked GitHub repository README/source | Preserve per-project caveats. Distinguish team contribution, forks, mirrors, prototypes, and unverified production status. README test counts must be attributed to the README. |
+| Labs | Learning tracks, objectives, proposed environments, tools, safety boundaries | `app/labs/LabsExplorer.tsx`, `app/labs/LabsExplorerEnglish.tsx` | A lab roadmap or learning path is not evidence of a completed experiment. Never claim a result, assessment, or security certification without an artifact. |
+| Research | Research questions, proposed methods, expected outputs, research status | `app/research/page.tsx`; primary references listed below | The current entries are research directions/proposals, not peer-reviewed papers, completed theses, or published findings. |
+| Credentials | Issuer, credential title, date, badge/reference ID, verification URL | `lib/credentials-data.ts`, individual [Credly profile](https://www.credly.com/users/mohammed-ghaleb-al-aosimi), individual issuer/verification links in records | Display only records in the canonical catalogue. A missing individual verification URL must remain visibly unverified. |
+| Diaries | Public journal entries and short-form stories | Runtime data returned by `getDailyPosts` in `lib/mghal-api-runtime.mjs` | Entries are dynamic database content. Do not seed invented posts, dates, milestones, or media captions as biography. |
+| Contact | Professional channels, public profile links, contact form | `app/contact/page.tsx`, `app/contact/ContactPageEnglish.tsx`, official profile URLs and configured contact endpoint | Do not promise response times or privacy/security properties beyond what the server implementation and policy actually enforce. |
+
+## Primary research references
+
+These are external methodological references used to frame proposed research; they do not imply endorsement, certification, or completed alignment:
+
+- NIST, [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
+- OWASP, [Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+- OWASP, [Top 10 for Agentic Applications (2026)](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
+- OWASP, [AI Security Verification Standard](https://owasp.org/projects/artificial-intelligence-security-verification-standard-aisvs-docs).
+- NIST, [Secure Software Development Framework](https://csrc.nist.gov/Projects/ssdf).
+
+## Changes in this content pass
+
+- Added bilingual primary-reference cards to the research page, with an explicit statement that references inform proposed methods and do not prove completed research or formal alignment.
+- Corrected English homepage featured-project descriptions so the currently selected records no longer fall through to a generic and potentially misleading “Personal & Academic Project” label. Each known featured record now describes its repository-documented scope and limitations.
+- Kept dynamic diary content database-driven; no fabricated journal entries were added.
+- Retained existing page-specific layouts and localized page implementations.
+
+## QA notes
+
+- Source-level review is not a substitute for independent verification of every external repository or issuer record.
+- The GitHub Actions workflow and screenshot evidence must be checked against the final commit SHA after the content changes; earlier successful checks do not validate later commits.
+- Required visual matrix: Arabic and English × dark and light × 375px and 1440px, for Home, About, Skills, Projects, Labs, Research, Credentials, Diaries, and Contact.
