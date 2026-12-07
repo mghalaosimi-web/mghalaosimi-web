@@ -72,6 +72,8 @@ try {
         await page.locator('.org-filters button').first().click();
 
         await page.locator('.org-action-primary').first().focus();
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Shift+Tab');
         const focus = await page.locator('.org-action-primary').first().evaluate((node) => {
           const style = getComputedStyle(node);
           return { outlineStyle: style.outlineStyle, outlineWidth: parseFloat(style.outlineWidth) };
