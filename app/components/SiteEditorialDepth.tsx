@@ -207,7 +207,7 @@ export default function SiteEditorialDepth({section,locale}:{section:Section;loc
       <text x="260" y="162" textAnchor="middle" fill="currentColor" fontSize="9" opacity=".75" fontFamily="monospace">M.GH.AL / {section.toUpperCase()}</text>
       <circle className="mghal-art-pulse" cx="260" cy="150" r="31" fill="none" stroke="currentColor" strokeOpacity=".6"/>
      </svg>
-     <div className="mghal-editorial-code"><span>const</span> workflow = <b>{diagrams[section].code}</b>;<br/><span>return</span> workflow.<b>verified</b> ? "ready" : "review";<i>_</i></div>
+     <div className="mghal-editorial-code" dir="ltr"><span>const</span> workflow = <b>{diagrams[section].code}</b>;<br/><span>return</span> workflow.<b>verified</b> ? "ready" : "review";<i>_</i></div>
     </div>
    </div>
    <div className="mghal-editorial-grid">
