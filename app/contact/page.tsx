@@ -4,6 +4,7 @@ import ContactPageEnglish from './ContactPageEnglish';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 import {ArrowLeft,ArrowUpLeft,ArrowUpRight,BrainCircuit,Code2,Github,GraduationCap,Instagram,Layers3,Linkedin,LockKeyhole,Mail,MessageSquareText,Microscope,ShieldCheck,Video,MessageCircle,Phone} from 'lucide-react';
 import ContactForm from '../../components/ContactForm';
+import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import styles from './contact.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -86,5 +87,5 @@ function ContactPageArabic(){
 
 export default async function ContactPage(){
  const en = (await cookies()).get('portfolio-locale')?.value === 'en';
- return en ? <ContactPageEnglish /> : <ContactPageArabic />;
+ return <>{en ? <ContactPageEnglish /> : <ContactPageArabic />}<SiteEditorialDepth section="contact" locale={en?'en':'ar'}/></>;
 }
