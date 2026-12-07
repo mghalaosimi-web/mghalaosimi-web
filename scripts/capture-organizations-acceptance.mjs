@@ -57,9 +57,10 @@ try {
         const directoryOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
         assert.equal(directoryOverflow, false, locale.id + ' directory has horizontal overflow at ' + viewport.id + 'px');
 
-        const logoImages = await page.locator('.org-organization-brand img').evaluateAll((nodes) =>
-          Promise.all(nodes.map((node) => node.decode().then(() => node.naturalWidth > 0).catch(() => false))),
-        );
+        const logoImages = await page.locator('.org-organization-brand img').evaluateAll((nodes) => {
+          nodes.forEach((node) => { node.loading = 'eager'; });
+          return Promise.all(nodes.map((node) => node.decode().then(() => node.naturalWidth > 0).catch(() => false)));
+        });
         assert.ok(logoImages.every(Boolean), locale.id + ' organization logos must load from the official .github assets');
 
         const search = page.getByRole('textbox', { name: locale.id === 'en' ? 'Search projects' : 'البحث في المشاريع' });
