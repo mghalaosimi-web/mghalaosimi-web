@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import DiariesExperience from "./DiariesExperience";
 import StoryRail from "./StoryRail";
+import SiteEditorialDepth from "../components/SiteEditorialDepth";
 import { getDailyPosts } from "../../lib/mghal-api-runtime.mjs";
 import { localizedAlternates, localizedSocialMetadata } from "../../lib/seo";
 
@@ -26,7 +27,7 @@ export default async function DiariesPage({ searchParams }: { searchParams: Prom
   const posts = await getDailyPosts(50);
   const params = await searchParams;
   const initialTab = params.view === "reels" ? "reels" : "diaries";
-  return <main className="mghal-archive mghal-diaries-page" id="main">
+  return <><main className="mghal-archive mghal-diaries-page" id="main">
     <StoryRail en={en} posts={posts}/>
     <header className="mghal-archive-hero">
       <span className="mghal-eyebrow">M.GH.AL / PERSONAL JOURNAL</span>
@@ -34,5 +35,5 @@ export default async function DiariesPage({ searchParams }: { searchParams: Prom
       <p>{en ? "A public journal of learning, building, and documenting meaningful milestones." : "مساحة عامة لتوثيق التعلّم والعمل ومحطات التطوير والمشاريع."}</p>
     </header>
     <DiariesExperience posts={posts} en={en} hideStories initialTab={initialTab}/>
-  </main>;
+  </main><SiteEditorialDepth section="diaries" locale={en?'en':'ar'}/></>;
 }
