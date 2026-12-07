@@ -1,4 +1,5 @@
 import React from 'react';
+import '../site-editorial-depth.css';
 
 type Locale = 'ar' | 'en';
 type Section = 'home' | 'about' | 'skills' | 'projects' | 'labs' | 'research' | 'credentials' | 'diaries' | 'contact';
