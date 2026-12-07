@@ -69,9 +69,10 @@ Editorial boundaries retained in the expanded copy:
 The editorial layer is now rendered inside each page's existing primary content flow rather than as a sibling section after the page shell. Where a page has a contact/footer transition, the editorial chapter is positioned before that transition. It inherits the route's typography, content width, palette, and RTL/LTR direction; it no longer paints a separate full-width dark band.
 
 The visual language is code-generated and intentionally explanatory:
-- A large SVG system-flow illustration accompanies each section introduction.
-- Every editorial block includes its own compact SVG node/orbit diagram generated from React markup.
-- CSS keyframe motion animates data paths, orbit traces, and a code-caret motif. Motion is disabled under `prefers-reduced-motion`.
+- A distinct large SVG diagram is assigned to each section: product architecture (Home), learning timeline (About), capability network (Skills), delivery pipeline (Projects), experimental signal (Labs), evidence graph (Research), credential seal (Credentials), milestone timeline (Diaries), and collaboration hub (Contact).
+- Every editorial block includes a compact SVG micro-diagram with five alternating visual grammars rather than a repeated decorative icon.
+- CSS keyframe motion animates each diagram's paths, node pulse, orbit traces, and a section-specific code motif. Motion is disabled under `prefers-reduced-motion`.
+- The editorial chapter is passed as a server-rendered child into each existing client page component and placed inside its existing `<main>` before the page footer, preserving the original page shell rather than creating a second layout.
 - SVG and CSS are decorative only; the editorial text remains available as semantic HTML and does not depend on animation.
 - The illustration system uses the existing M.GH.AL navy/gold identity in dark mode and navy/blue/amber treatment in light mode. No raster stock imagery or generated human portraits are introduced.
 
