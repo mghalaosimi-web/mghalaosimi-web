@@ -1,4 +1,3 @@
-import SiteEditorialDepth from '../components/SiteEditorialDepth';
 "use client";
 
 import Image from "next/image";
@@ -151,9 +150,5 @@ export default function CredentialsCenter({ en }: Props) {
         </Link>
       </article>)}</div> : !featured ? <div className="cc-empty"><Search size={25}/><h3>{copy.noResults}</h3><p>{copy.noResultsCopy}</p><button type="button" onClick={resetFilters}>{en ? "Clear filters" : "مسح عوامل التصفية"}</button></div> : null}
     </section>
-
-
-  
-    <SiteEditorialDepth section="credentials" locale={en?'en':'ar'}/>
 </main>;
 }
