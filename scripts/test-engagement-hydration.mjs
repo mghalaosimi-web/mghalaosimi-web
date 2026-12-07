@@ -35,6 +35,10 @@ assert.ok(experience.includes('data-mghal-experience'), 'Script loading must det
 assert.ok(experience.includes("await loadScript('/assets/visitor-tracking.js');") &&
   experience.includes("await loadScript('/assets/social-engagement.js');"),
   'Visitor initialization must load before social engagement.');
+assert.ok(experience.includes("document.readyState === 'complete'") && experience.includes("window.addEventListener('load', launchEngagement, { once: true })"),
+  'DOM-mutating engagement scripts must wait until the document load event.');
+assert.ok(experience.includes('}, 1500);') && experience.includes('window.clearTimeout(launchTimer)'),
+  'DOM-mutating engagement scripts must be deferred after load and their pending timer must be cleaned up.');
 assert.ok(experience.includes("document.body.appendChild(script)"), 'Scripts must be appended client-side after hydration.');
 
 // The external widgets must mount outside React-owned page content and must not
