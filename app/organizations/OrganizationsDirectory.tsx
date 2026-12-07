@@ -62,7 +62,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
               <a className="org-action org-action-quiet" href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer">GitHub <ExternalLink size={14}/></a>
             </div>
           </div>
-          <div className="org-hero-visual" aria-label={isEn ? 'Two organizations connected within the M.GH.AL ecosystem' : 'منظمتان مترابطتان ضمن منظومة M.GH.AL'}>
+          <div className="org-hero-visual" role="img" aria-label={isEn ? 'Two organizations connected within the M.GH.AL ecosystem' : 'منظمتان مترابطتان ضمن منظومة M.GH.AL'}>
             <div className="org-orbit org-orbit-one"/><div className="org-orbit org-orbit-two"/>
             <div className="org-visual-core"><b>M.GH.AL</b><span>{isEn ? 'ECOSYSTEM' : 'المنظومة التقنية'}</span></div>
             <div className="org-visual-node org-visual-node-business"><Building2 size={17}/><span>BUSINESS</span></div>
