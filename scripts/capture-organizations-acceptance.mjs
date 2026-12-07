@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const playwrightModule = process.env.PLAYWRIGHT_MODULE;
@@ -49,6 +49,7 @@ try {
 
         await page.goto(baseURL + '/organizations', { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.org-page', { state: 'visible' });
+        await page.waitForFunction((value) => document.documentElement.getAttribute('data-mghal-theme') === value, theme);
         assert.equal(await page.locator('html').getAttribute('data-mghal-theme'), theme, locale.id + ' directory theme did not apply');
         assert.ok((await page.locator('h1').first().textContent()).includes(locale.heading), locale.id + ' directory heading did not render');
         assert.equal(await page.locator('.org-organization-card').count(), 2, 'Exactly two organization cards must render');
@@ -90,9 +91,10 @@ try {
           assert.equal(await page.locator('html').getAttribute('data-mghal-theme'), theme, organization.slug + ' detail theme did not apply');
           const detailOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
           assert.equal(detailOverflow, false, organization.slug + ' has horizontal overflow at ' + viewport.id + 'px');
-          const sourceImages = await page.locator('.org-detail-brand img, .org-detail-project-image img').evaluateAll((nodes) =>
-            Promise.all(nodes.map((node) => node.decode().then(() => node.naturalWidth > 0).catch(() => false))),
-          );
+          const sourceImages = await page.locator('.org-detail-brand img, .org-detail-project-image img').evaluateAll((nodes) => {
+            nodes.forEach((node) => { node.loading = 'eager'; });
+            return Promise.all(nodes.map((node) => node.decode().then(() => node.naturalWidth > 0).catch(() => false)));
+          });
           assert.ok(sourceImages.every(Boolean), organization.slug + ' organization and documented project images must load');
           await page.screenshot({ path: outputDir + '/organization-' + organization.id + '-' + locale.id + '-' + theme + '-' + viewport.id + '.png', fullPage: true, animations: 'disabled' });
         }
@@ -100,7 +102,7 @@ try {
       }
     }
   }
-  const screenshots = (await (await import('node:fs/promises')).readdir(outputDir)).filter((name) => name.endsWith('.png'));
+  const screenshots = (await readdir(outputDir)).filter((name) => name.endsWith('.png'));
   assert.equal(screenshots.length, 24, 'Expected 24 organization screenshots (AR/EN × dark/light × 375/1440 × directory + two detail pages).');
   console.log('Organizations browser acceptance passed: 24 screenshots, 2 organizations, 10 projects, search/filter, images, dark/light, RTL/LTR, 375px/1440px, keyboard focus, and reduced motion.');
 } finally {
