@@ -24,6 +24,7 @@ import {localizedAlternates,localizedSocialMetadata} from '../lib/seo';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
 import {getDailyPosts} from '../lib/mghal-api-runtime.mjs';
+import SiteEditorialDepth from './components/SiteEditorialDepth';
 
 export async function generateMetadata():Promise<Metadata>{
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
@@ -285,5 +286,5 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
 export default async function Home(){
   const locale=(await cookies()).get('portfolio-locale')?.value;
   const posts=await getDailyPosts(50);
-  return locale==='en' ? <HomePageEnglish posts={posts}/> : <HomeArabic posts={posts}/>;
+  return locale==='en' ? <><HomePageEnglish posts={posts}/><SiteEditorialDepth section="home" locale="en"/></> : <><HomeArabic posts={posts}/><SiteEditorialDepth section="home" locale="ar"/></>;
 }
