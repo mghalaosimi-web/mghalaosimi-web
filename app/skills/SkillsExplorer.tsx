@@ -295,8 +295,9 @@ export default function SkillsExplorer({locale='ar'}:{locale?:Locale}){
       <span>M.GH.AL / SKILLS DIRECTORY</span>
       <b>Building Systems. Engineering with Purpose.</b>
       <Link href="/contact">{en?'Profess
-    <SiteEditorialDepth section="skills" locale={en?'en':'ar'}/>
-  ional contact':'تواصل مهني'} <ArrowUpLeft/></Link>
+ional contact':'تواصل مهني'} <ArrowUpLeft/></Link>
     </footer>
-  </main>;
+  
+    <SiteEditorialDepth section="skills" locale={en?'en':'ar'}/>
+</main>;
 }
