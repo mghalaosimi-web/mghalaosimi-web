@@ -86,7 +86,7 @@ const researchPrograms=[
 
 export default async function ResearchPage(){
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
-  return <><main className="content-page rs-page">
+  return (<><main className="content-page rs-page">
     <div className="rs-topline">
       <span>M.GH.AL / RESEARCH OFFICE</span>
       <span>APPLIED AI · SOFTWARE ENGINEERING · ENTERPRISE SYSTEMS</span>
