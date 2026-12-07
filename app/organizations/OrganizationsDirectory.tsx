@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpLeft, ArrowUpRight, Building2, ExternalLink, GitBranch, Layers3, Search, ShieldCheck } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight, Building2, ExternalLink, Layers3, Search, ShieldCheck } from 'lucide-react';
 import { organizations } from '../../data/organizations';
 
 type Props = { isEn: boolean };
