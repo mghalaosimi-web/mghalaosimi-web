@@ -1,3 +1,4 @@
+import SiteEditorialDepth from "../components/SiteEditorialDepth";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { localizedAlternates } from "../../lib/seo";
@@ -42,5 +43,5 @@ export default async function CredentialsPage() {
     })),
   };
   const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><CredentialsCenter en={en} /></>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><CredentialsCenter en={en} /><SiteEditorialDepth section="credentials" locale={en?"en":"ar"}/></>;
 }
