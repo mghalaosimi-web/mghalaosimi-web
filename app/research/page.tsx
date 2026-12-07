@@ -224,13 +224,14 @@ export default async function ResearchPage(){
       </div>
     </aside>
 
-    <footer className="rs-footer">
+    <SiteEditorialDepth section="research" locale={en?'en':'ar'}/>
+  <footer className="rs-footer">
       <span>M.GH.AL / RESEARCH PORTFOLIO</span>
       <b>Building Knowledge. Engineering with Purpose.</b>
       <Link href="/contact">{en?'Professional contact':'التواصل المهني'} <ArrowUpLeft size={14}/></Link>
     </footer>
   
-    <SiteEditorialDepth section="research" locale={en?'en':'ar'}/>
+    
 </main>
   );
 }
