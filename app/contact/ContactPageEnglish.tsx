@@ -40,8 +40,7 @@ export default function ContactPageEnglish(){
    <div className={styles.messageIntro}><span className={styles.sectionIndex}>02 / SEND A MESSAGE</span><div className={styles.messageIcon}><MessageSquareText size={22}/></div><h2>Have an idea or<br/><em>something to discuss?</em></h2><p>Share the details of your message. Please clarify the topic and include only the information needed to respond.</p><div className={styles.privacyNote}><LockKeyhole size={17}/><span><b>Privacy & security</b><small>We do not request access to your email or files. Your message is stored in a secure database inbox and is visible only to authorized administrators.</small></span></div><div className={styles.messageTopics}><span><Code2 size={14}/> Software Engineering</span><span><Layers3 size={14}/> Enterprise Systems</span><span><BrainCircuit size={14}/> Applied AI</span><span><Microscope size={14}/> Research</span></div></div>
    <div className={styles.formPanel}><div className={styles.formPanelHead}><span>CONTACT FORM</span><span><i/> SECURE INBOX</span></div><ContactForm locale="en"/></div>
   </section>
-  <footer className={styles.footer}><span>M.GH.AL</span><span>Building Systems. Engineering with Purpose.</
-span><a href="/">Back to home <ArrowLeft size={14}/></a></footer>
+  <footer className={styles.footer}><span>M.GH.AL</span><span>Building Systems. Engineering with Purpose.</span><a href="/">Back to home <ArrowLeft size={14}/></a></footer>
  
     <SiteEditorialDepth section="contact" locale={'en'}/>
 </main>;
