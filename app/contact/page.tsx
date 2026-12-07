@@ -80,9 +80,10 @@ function ContactPageArabic(){
    <div className={styles.formPanel}><div className={styles.formPanelHead}><span>CONTACT FORM</span><span><i/> SECURE INBOX</span></div><ContactForm locale="ar"/></div>
   </section>
 
+  <SiteEditorialDepth section="contact" locale={en?'en':'ar'}/>
   <footer className={styles.footer}><span>M.GH.AL</span><span>Building Systems. Engineering with Purpose.</span><a href="/">العودة إلى الرئيسية <ArrowLeft size={14}/></a></footer>
  
-    <SiteEditorialDepth section="contact" locale={en?'en':'ar'}/>
+    
 </main>;
 }
 
