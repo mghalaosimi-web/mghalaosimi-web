@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { Award, BadgeCheck, CalendarDays, ChevronRight, FileText, Filter, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import { credentials, type Credential } from "../../lib/credentials-data";
 
-type Props = { en: boolean };
+type Props = { en: boolean; children?: import('react').ReactNode };
 type SortMode = "newest" | "oldest" | "name";
 const featuredId = "jsnad-01";
 
@@ -32,7 +32,7 @@ function IssuerMark({ provider }: { provider: Credential["provider"] }) {
   return <span className={"cc-issuer-mark cc-issuer-" + provider.toLowerCase()} role="img" aria-label={provider === "Cisco" ? "Cisco Networking Academy" : provider === "OpenJS" ? "OpenJS Foundation" : provider === "Edraak" ? "Edraak" : "Master EMC"}>{mark}</span>;
 }
 
-export default function CredentialsCenter({ en }: Props) {
+export default function CredentialsCenter({ en, children }: Props) {
   const [query, setQuery] = useState("");
   const [issuer, setIssuer] = useState("all");
   const [domain, setDomain] = useState("all");
@@ -150,5 +150,6 @@ export default function CredentialsCenter({ en }: Props) {
         </Link>
       </article>)}</div> : !featured ? <div className="cc-empty"><Search size={25}/><h3>{copy.noResults}</h3><p>{copy.noResultsCopy}</p><button type="button" onClick={resetFilters}>{en ? "Clear filters" : "مسح عوامل التصفية"}</button></div> : null}
     </section>
+{children}
 </main>;
 }
