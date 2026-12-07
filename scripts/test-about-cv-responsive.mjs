@@ -45,8 +45,8 @@ assert.match(css, /--cv-gold:#E5850A/, "CV print palette must use amber #E5850A"
 assert.match(css, /body\.resume-page \.top,[\s\S]{0,300}display:none!important/, "CV print output must hide the site navigation header");
 assert.match(css, /background:#FFFFFF!important;color:#172033!important/, "CV print output must use a pure white page and readable ink");
 assert.match(css, /box-shadow:none!important/, "CV print output must not waste ink on heavy shadows");
-assert.match(css, /body\\.resume-page \\.foot\\{[^}]*background:#FFFFFF!important/s, "CV print footer must remain pure white");
-assert.match(css, /body\\.resume-page \\.item\\{background:#FFFFFF!important/, "CV print content cards must remain pure white");
+assert.match(css, /body\.resume-page \.foot\{[^}]*background:#FFFFFF!important/s, "CV print footer must remain pure white");
+assert.match(css, /body\.resume-page \.item\{background:#FFFFFF!important/, "CV print content cards must remain pure white");
 assert.match(css, /body\.resume-page \.portrait\{display:block!important/, "CV portrait must remain visible in print output");
 assert.match(portfolioCss, /ab2-cv-link/, "About styles must include the CV action treatment");
 
