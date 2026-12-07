@@ -291,12 +291,13 @@ export default function SkillsExplorer({locale='ar'}:{locale?:Locale}){
         :'أسماء المهارات تصف التقنيات ومجالات الممارسة، ولا تمثل نسب إتقان أو شهادات مهنية. يختلف مستوى التطبيق بحسب المشروع ويتطور باستمرار.'}</p>
     </aside>
 
-    <footer className="sk-footer">
+    <SiteEditorialDepth section="skills" locale={en?'en':'ar'}/>
+  <footer className="sk-footer">
       <span>M.GH.AL / SKILLS DIRECTORY</span>
       <b>Building Systems. Engineering with Purpose.</b>
       <Link href="/contact">{en?'Professional contact':'تواصل مهني'} <ArrowUpLeft/></Link>
     </footer>
   
-    <SiteEditorialDepth section="skills" locale={en?'en':'ar'}/>
+    
 </main>;
 }
