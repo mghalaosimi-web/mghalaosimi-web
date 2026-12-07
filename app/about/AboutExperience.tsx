@@ -88,7 +88,7 @@ const contentBySection=(t:typeof copy.ar)=>[
  {id:"principles",title:t.principlesTitle,text:t.principlesText,Icon:Target}
 ];
 
-export default function AboutExperience({locale,initialTrack}:{locale:Locale;initialTrack:Track}){
+export default function AboutExperience({locale,initialTrack,children}:{locale:Locale;initialTrack:Track;children?:import('react').ReactNode}){
  const isEn=locale==="en";
  const t=isEn?copy.en:copy.ar;
  const [track,setTrack]=useState<Track>(initialTrack);
@@ -158,6 +158,7 @@ export default function AboutExperience({locale,initialTrack}:{locale:Locale;ini
      <p className="ab2-closing">{t.closing}</p>
     </section>
    )}
+{children}
 <footer className="ab2-footer"><b>M.GH.AL</b><span>Building Systems. Engineering with Purpose.</span><Link href={isEn?"/en/contact":"/contact"}>{isEn?"Professional Contact":"للتواصل المهني"}<Arrow size={14}/></Link></footer>
   </div>
  
