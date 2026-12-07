@@ -42,7 +42,7 @@ assert.match(en, /choose Save as PDF/, "English CV must explain how to save the 
 assert.match(css, /@page\{size:A4 portrait;margin:12mm\}/, "CV stylesheet must define clean A4 portrait output");
 assert.match(css, /--cv-navy:#0F2958/, "CV print palette must use royal navy #0F2958");
 assert.match(css, /--cv-gold:#E5850A/, "CV print palette must use amber #E5850A");
-assert.match(css, /body\\.resume-page \\.top,[\\s\\S]{0,300}display:none!important/, "CV print output must hide the site navigation header");
+assert.match(css, /body\.resume-page \.top,[\s\S]{0,300}display:none!important/, "CV print output must hide the site navigation header");
 assert.match(css, /background:#FFFFFF!important;color:#172033!important/, "CV print output must use a pure white page and readable ink");
 assert.match(css, /box-shadow:none!important/, "CV print output must not waste ink on heavy shadows");
 assert.match(css, /body\.resume-page \.portrait\{display:block!important/, "CV portrait must remain visible in print output");
