@@ -1,12 +1,13 @@
 "use client";
 
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,Compass,ExternalLink,FileText,GraduationCap,Layers,Share2,Target,Workflow} from "lucide-react";
 
 type Locale="ar"|"en";
 type Section="overview"|"academic"|"focus"|"work"|"learning"|"principles";
+type Track="professional"|"personal";
 
 const tabs=[
  {id:"overview" as const,ar:"نظرة عامة",en:"Overview",Icon:Compass},
@@ -97,13 +98,26 @@ const contentBySection=(t:typeof copy.ar)=>[
  {id:"principles",title:t.principlesTitle,text:t.principlesText,Icon:Target}
 ];
 
-export default function AboutExperience({locale}:{locale:Locale}){
+export default function AboutExperience({locale,initialTrack}:{locale:Locale;initialTrack:Track}){
  const isEn=locale==="en";
  const t=isEn?copy.en:copy.ar;
  const [section,setSection]=useState<Section>("overview");
+ const [track,setTrack]=useState<Track>(initialTrack);
  const [shareMessage,setShareMessage]=useState("");
  const Arrow=isEn?ArrowUpRight:ArrowUpLeft;
  const sections=contentBySection(t);
+ useEffect(()=>{
+  const syncTrack=()=>setTrack(new URL(window.location.href).searchParams.get("track")==="journey"?"personal":"professional");
+  window.addEventListener("popstate",syncTrack);
+  return ()=>window.removeEventListener("popstate",syncTrack);
+ },[]);
+ function selectTrack(next:Track){
+  setTrack(next);
+  const url=new URL(window.location.href);
+  if(next==="personal")url.searchParams.set("track","journey");
+  else url.searchParams.delete("track");
+  window.history.pushState({track:next},"",url);
+ }
  async function shareProfile(){
   const url=window.location.href;
   try{
@@ -138,23 +152,26 @@ export default function AboutExperience({locale}:{locale:Locale}){
      <figcaption><b>M.GH.AL</b><span>{isEn?"SOFTWARE × SYSTEMS":"هندسة البرمجيات × الأنظمة"}</span></figcaption>
     </figure>
    </section>
-   <nav className="ab2-track" aria-label={isEn?"Profile sections":"أقسام الملف الشخصي"}>
-    <a className="is-active" href="#ab2-professional"><span>01</span><b>{t.professional}</b><small>{t.professionalSub}</small></a>
-    <a href="#ab2-personal"><span>02</span><b>{t.personal}</b><small>{t.personalSub}</small></a>
+   <nav className="ab2-track" aria-label={isEn?"Choose profile journey":"اختر المسار الذي تريد عرضه"}>
+    <button type="button" className={track==="professional"?"is-active":""} aria-pressed={track==="professional"} onClick={()=>selectTrack("professional")}><span>01</span><b>{t.professional}</b><small>{t.professionalSub}</small></button>
+    <button type="button" className={track==="personal"?"is-active":""} aria-pressed={track==="personal"} onClick={()=>selectTrack("personal")}><span>02</span><b>{t.personal}</b><small>{t.personalSub}</small></button>
    </nav>
-   <section id="ab2-professional" className="ab2-professional" aria-label={t.professional}>
-    <div className="ab2-section-heading"><div><span>01 / PROFESSIONAL PROFILE</span><h2>{t.professional}</h2></div><p>{t.professionalSub}</p></div>
-    <div className="ab2-pills" role="tablist" aria-label={isEn?"Professional sections":"أقسام المسيرة المهنية والأكاديمية"}>{tabs.map(({id,ar,en,Icon})=><button key={id} type="button" role="tab" aria-selected={section===id} aria-controls="ab2-panel" id={"ab2-tab-"+id} tabIndex={section===id?0:-1} className={section===id?"is-active":""} onClick={()=>setSection(id)}><Icon size={16}/><span>{isEn?en:ar}</span></button>)}</div>
-    <div className="ab2-panel" role="tabpanel" id="ab2-panel" aria-labelledby={"ab2-tab-"+section}>
-     {sections.filter(item=>item.id===section).map(({id,title,text,Icon})=><article key={id}><span className="ab2-panel-icon"><Icon size={22}/></span><div><span className="ab2-index">M.GH.AL / {String(tabs.findIndex(tab=>tab.id===id)+1).padStart(2,"0")}</span><h3>{title}</h3><p>{text}</p><div className="ab2-panel-links"><Link href="/credentials">{t.credentials}<Arrow size={14}/></Link><Link href="/projects">{t.projects}<Arrow size={14}/></Link></div></div></article>)}
-    </div>
-   </section>
-   <section id="ab2-personal" className="ab2-personal" aria-label={t.personal}>
-    <blockquote className="ab2-quote"><span>MY JOURNEY / STATEMENT</span><p>“{t.quote}”</p></blockquote>
-    <div className="ab2-section-heading"><div><span>02 / PERSONAL HISTORY</span><h2>{t.timeline}</h2></div></div>
-    <div className="ab2-timeline">{(isEn?personalEn:personalAr).map((item,i)=><article className="ab2-milestone" key={item.date}><div className="ab2-marker"><span>{String(i+1).padStart(2,"0")}</span></div><div className="ab2-milestone-card"><time>{item.date}</time><h3>{item.title}</h3><p>{item.body}</p></div></article>)}</div>
-    <p className="ab2-closing">{t.closing}</p>
-   </section>
+   {track==="professional"?(
+    <section id="ab2-professional" className="ab2-professional" aria-label={t.professional}>
+     <div className="ab2-section-heading"><div><span>01 / PROFESSIONAL PROFILE</span><h2>{t.professional}</h2></div><p>{t.professionalSub}</p></div>
+     <div className="ab2-pills" role="tablist" aria-label={isEn?"Professional sections":"أقسام المسيرة المهنية والأكاديمية"}>{tabs.map(({id,ar,en,Icon})=><button key={id} type="button" role="tab" aria-selected={section===id} aria-controls="ab2-panel" id={"ab2-tab-"+id} tabIndex={section===id?0:-1} className={section===id?"is-active":""} onClick={()=>setSection(id)}><Icon size={16}/><span>{isEn?en:ar}</span></button>)}</div>
+     <div className="ab2-panel" role="tabpanel" id="ab2-panel" aria-labelledby={"ab2-tab-"+section}>
+      {sections.filter(item=>item.id===section).map(({id,title,text,Icon})=><article key={id}><span className="ab2-panel-icon"><Icon size={22}/></span><div><span className="ab2-index">M.GH.AL / {String(tabs.findIndex(tab=>tab.id===id)+1).padStart(2,"0")}</span><h3>{title}</h3><p>{text}</p><div className="ab2-panel-links"><Link href="/credentials">{t.credentials}<Arrow size={14}/></Link><Link href="/projects">{t.projects}<Arrow size={14}/></Link></div></div></article>)}
+     </div>
+    </section>
+   ):(
+    <section id="ab2-personal" className="ab2-personal" aria-label={t.personal}>
+     <blockquote className="ab2-quote"><span>MY JOURNEY / STATEMENT</span><p>“{t.quote}”</p></blockquote>
+     <div className="ab2-section-heading"><div><span>02 / PERSONAL HISTORY</span><h2>{t.timeline}</h2></div></div>
+     <div className="ab2-timeline">{(isEn?personalEn:personalAr).map((item,i)=><article className="ab2-milestone" key={item.date}><div className="ab2-marker"><span>{String(i+1).padStart(2,"0")}</span></div><div className="ab2-milestone-card"><time dir="ltr" className="inline-block">{item.date}</time><h3>{item.title}</h3><p>{item.body}</p></div></article>)}</div>
+     <p className="ab2-closing">{t.closing}</p>
+    </section>
+   )}
    <footer className="ab2-footer"><b>M.GH.AL</b><span>Building Systems. Engineering with Purpose.</span><Link href={isEn?"/en/contact":"/contact"}>{isEn?"Professional Contact":"للتواصل المهني"}<Arrow size={14}/></Link></footer>
   </div>
  </main>;
