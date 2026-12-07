@@ -294,8 +294,7 @@ export default function SkillsExplorer({locale='ar'}:{locale?:Locale}){
     <footer className="sk-footer">
       <span>M.GH.AL / SKILLS DIRECTORY</span>
       <b>Building Systems. Engineering with Purpose.</b>
-      <Link href="/contact">{en?'Profess
-ional contact':'تواصل مهني'} <ArrowUpLeft/></Link>
+      <Link href="/contact">{en?'Professional contact':'تواصل مهني'} <ArrowUpLeft/></Link>
     </footer>
   
     <SiteEditorialDepth section="skills" locale={en?'en':'ar'}/>
