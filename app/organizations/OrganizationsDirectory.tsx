@@ -21,10 +21,10 @@ export default function OrganizationsDirectory({ isEn }: Props) {
     () => ['all', ...Array.from(new Set(allProjects.map((project) => project.category)))],
     [allProjects],
   );
-  const visibleProjects = allProjects.filter(({ projectName, repository, description, category: projectCategory, organization }) => {
+  const visibleProjects = allProjects.filter(({ productName, repository, description, category: projectCategory, organization }) => {
     const term = query.trim().toLocaleLowerCase();
     const matchesTerm = !term || [
-      projectName,
+      productName,
       repository,
       description,
       organization.name,
