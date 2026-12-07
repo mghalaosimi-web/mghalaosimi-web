@@ -59,17 +59,20 @@ jobs:
       - name: Capture About V2 acceptance screenshots
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-about-acceptance.mjs'
-      - name: Capture Organizations directory and details (AR/EN × dark/light × 375/1440)
-        run: |
-          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-organizations-acceptance.mjs'
-      - name: Verify Organizations review evidence
-        run: test "$(find artifacts/organizations-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 24
       - name: Verify About V2 review evidence
         run: |
           test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 19
           test -s artifacts/about-v2-acceptance/cv-print-preview.png
           test -s artifacts/about-v2-acceptance/header-ar-1440.png
           test -s artifacts/about-v2-acceptance/header-en-1440.png
+      - name: Capture Organizations directory and details (AR/EN × dark/light × 375/1440)
+        run: |
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-organizations-acceptance.mjs'
+      - name: Verify Organizations review evidence
+        run: test "$(find artifacts/organizations-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 24
+      - name: Capture bilingual content acceptance matrix (9 routes × 2 locales × 2 themes × 2 viewports)
+        run: |
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-content-matrix.mjs'
       - name: Upload certificate acceptance screenshots
         uses: actions/upload-artifact@v6
         with:
@@ -82,6 +85,13 @@ jobs:
         with:
           name: mghal-diaries-acceptance-375
           path: artifacts/diaries-acceptance/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload bilingual content acceptance screenshots
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-content-acceptance-ar-en-dark-light-375-1440
+          path: artifacts/content-acceptance/*.png
           if-no-files-found: error
           retention-days: 7
       - name: Upload Organizations acceptance screenshots
