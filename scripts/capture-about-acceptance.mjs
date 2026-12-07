@@ -87,6 +87,8 @@ try{
   assert.equal(await cv.locator('.top').evaluate(el=>getComputedStyle(el).display),'none','Site header must be hidden in print output');
   assert.equal(await cv.locator('.sheet').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)','Print sheet must have a pure white background');
   assert.equal(await cv.locator('.sheet').evaluate(el=>getComputedStyle(el).boxShadow),'none','Print sheet must not use a dark/heavy screen shadow');
+  assert.equal(await cv.locator('.foot').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)','CV footer must stay pure white in print output');
+  assert.equal(await cv.locator('.item').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)','CV content cards must stay white in print output');
   assert.equal(await cv.locator('.portrait').evaluate(el=>el.complete&&el.naturalWidth>0),true,'CV portrait must load in print preview');
   await cv.screenshot({path:outputDir+'/cv-print-preview.png',fullPage:true,animations:'disabled'});
   await cvContext.close();
