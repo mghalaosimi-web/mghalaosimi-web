@@ -216,14 +216,25 @@ export default function SiteEditorialDepth({section,locale}:{section:Section;loc
      <div className="mghal-editorial-card-content">
       <div className="mghal-editorial-card-art" aria-hidden="true">
        <svg viewBox="0 0 150 112" role="presentation">
-        <path d="M10 56H140M75 8V104M22 22L128 90M22 90L128 22" fill="none" stroke="currentColor" strokeOpacity=".22" strokeWidth="1"/>
-        <rect x="49" y="30" width="52" height="52" rx="9" fill="currentColor" fillOpacity=".08" stroke="currentColor" strokeOpacity=".55"/>
-        <circle cx="75" cy="56" r="8" fill="currentColor"/>
-        <circle className="mghal-card-orbit" cx="75" cy="56" r="30" fill="none" stroke="currentColor" strokeOpacity=".65" strokeDasharray="4 5"/>
-        <circle cx="22" cy="22" r="5" fill="currentColor" fillOpacity=".7"/>
-        <circle cx="128" cy="22" r="5" fill="currentColor" fillOpacity=".7"/>
-        <circle cx="22" cy="90" r="5" fill="currentColor" fillOpacity=".7"/>
-        <circle cx="128" cy="90" r="5" fill="currentColor" fillOpacity=".7"/>
+        {index%5===0?<g>
+         <path d="M12 56H138M75 12V100M22 22L128 90M22 90L128 22" fill="none" stroke="currentColor" strokeOpacity=".28"/>
+         <rect x="50" y="31" width="50" height="50" rx="8" fill="currentColor" fillOpacity=".1" stroke="currentColor"/>
+         <circle cx="75" cy="56" r="8" fill="currentColor"/><circle className="mghal-card-orbit" cx="75" cy="56" r="34" fill="none" stroke="currentColor" strokeDasharray="4 5"/>
+        </g>:index%5===1?<g>
+         <path d="M18 92V22H132V92M18 57H132" fill="none" stroke="currentColor" strokeOpacity=".35"/>
+         {[30,58,86,114].map((x,i)=><g key={i}><circle cx={x} cy={i%2?38:74} r="7" fill="currentColor"/><path d={`M${x} ${i%2?45:67}V${i%2?57:85}`} stroke="currentColor" strokeOpacity=".55"/></g>)}
+        </g>:index%5===2?<g>
+         <path d="M20 84L48 28L76 68L104 18L132 84" fill="none" stroke="currentColor" strokeWidth="2"/>
+         <path d="M20 94H132" stroke="currentColor" strokeOpacity=".35"/><circle className="mghal-card-orbit" cx="104" cy="18" r="15" fill="none" stroke="currentColor" strokeDasharray="3 4"/>
+        </g>:index%5===3?<g>
+         <rect x="20" y="18" width="110" height="76" rx="8" fill="none" stroke="currentColor" strokeOpacity=".55"/>
+         <path d="M20 38H130M42 18V94M76 18V94M108 18V94" stroke="currentColor" strokeOpacity=".35"/>
+         <path d="M48 57H68L80 44L96 67L114 50" fill="none" stroke="currentColor" strokeWidth="2"/>
+        </g>:<g>
+         <path d="M75 12L126 40V72L75 100L24 72V40Z" fill="none" stroke="currentColor" strokeOpacity=".6"/>
+         <path d="M75 12V100M24 40L126 72M126 40L24 72" stroke="currentColor" strokeOpacity=".35"/>
+         <circle cx="75" cy="56" r="15" fill="currentColor" fillOpacity=".16" stroke="currentColor"/><circle className="mghal-card-orbit" cx="75" cy="56" r="35" fill="none" stroke="currentColor" strokeDasharray="4 5"/>
+        </g>}
        </svg>
       </div>
       <div className="mghal-editorial-card-copy"><h3>{block.heading}</h3><p>{block.body}</p></div>
