@@ -59,11 +59,12 @@ jobs:
       - name: Capture About V2 acceptance screenshots
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-about-acceptance.mjs'
-      - name: Package About V2 acceptance screenshots
+      - name: Verify About V2 review evidence
         run: |
-          test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 16
-          zip -j artifacts/about-v2-acceptance.zip artifacts/about-v2-acceptance/*.png
-          unzip -t artifacts/about-v2-acceptance.zip
+          test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 19
+          test -s artifacts/about-v2-acceptance/cv-print-preview.png
+          test -s artifacts/about-v2-acceptance/header-ar-1440.png
+          test -s artifacts/about-v2-acceptance/header-en-1440.png
       - name: Upload certificate acceptance screenshots
         uses: actions/upload-artifact@v6
         with:
@@ -78,11 +79,11 @@ jobs:
           path: artifacts/diaries-acceptance/*.png
           if-no-files-found: error
           retention-days: 7
-      - name: Upload About V2 acceptance ZIP
+      - name: Upload About V2 review screenshots (flat archive, no nested ZIP)
         uses: actions/upload-artifact@v6
         with:
-          name: about-v2-acceptance
-          path: artifacts/about-v2-acceptance.zip
+          name: about-v2-acceptance-review
+          path: artifacts/about-v2-acceptance/*.png
           if-no-files-found: error
           retention-days: 7
 
