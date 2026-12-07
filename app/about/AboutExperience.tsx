@@ -159,10 +159,7 @@ export default function AboutExperience({locale,initialTrack}:{locale:Locale;ini
    {track==="professional"?(
     <section id="ab2-professional" className="ab2-professional" aria-label={t.professional}>
      <div className="ab2-section-heading"><div><span>01 / PROFESSIONAL PROFILE</span><h2>{t.professional}</h2></div><p>{t.professionalSub}</p></div>
-     <div className="ab2-pills" role="tablist" aria-label={isEn?"Professional sections":"أقسام المسيرة المهنية والأكاديمية"}>{tabs.map(({id,ar,en,Icon})=><button key={id} type="button" role="tab" aria-selected={section===id} aria-controls="ab2-panel" id={"ab2-tab-"+id} tabIndex={section===id?0:-1} className={section===id?"is-active":""} onClick={()=>setSection(id)}><Icon size={16}/><span>{isEn?en:ar}</span></button>)}</div>
-     <div className="ab2-panel" role="tabpanel" id="ab2-panel" aria-labelledby={"ab2-tab-"+section}>
-      {sections.filter(item=>item.id===section).map(({id,title,text,Icon})=><article key={id}><span className="ab2-panel-icon"><Icon size={22}/></span><div><span className="ab2-index">M.GH.AL / {String(tabs.findIndex(tab=>tab.id===id)+1).padStart(2,"0")}</span><h3>{title}</h3><p>{text}</p><div className="ab2-panel-links"><Link href="/credentials">{t.credentials}<Arrow size={14}/></Link><Link href="/projects">{t.projects}<Arrow size={14}/></Link></div></div></article>)}
-     </div>
+     <div className="ab2-timeline ab2-professional-timeline" aria-label={isEn?"Professional development sequence":"تسلسل المسيرة المهنية والأكاديمية"}>{sections.map(({id,title,text,Icon},i)=><article className="ab2-milestone" key={id}><div className="ab2-marker"><span>{String(i+1).padStart(2,"0")}</span></div><div className="ab2-milestone-card"><span className="ab2-stage-label">{isEn?`STAGE ${String(i+1).padStart(2,"0")}`:`المرحلة ${String(i+1).padStart(2,"0")}`}</span><div className="ab2-stage-title"><span className="ab2-panel-icon"><Icon size={20}/></span><h3>{title}</h3></div><p>{text}</p><div className="ab2-panel-links"><Link href="/credentials">{t.credentials}<Arrow size={14}/></Link><Link href="/projects">{t.projects}<Arrow size={14}/></Link></div></div></article>)}</div>
     </section>
    ):(
     <section id="ab2-personal" className="ab2-personal" aria-label={t.personal}>
