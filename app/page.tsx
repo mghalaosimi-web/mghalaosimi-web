@@ -280,7 +280,9 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <div className="hv-contact-index">M.GH.AL<span> / 2026</span></div>
       </section>
         <SiteEditorialDepth section="home" locale="ar"/>
-  </main>
+  
+    <SiteEditorialDepth section="home" locale={'ar'}/>
+</main>
   );
 }
 
