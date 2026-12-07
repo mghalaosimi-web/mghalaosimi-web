@@ -50,11 +50,11 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     if (!activeLink) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     activeLink.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
-  }, [pathname]);
+  }, [localePathname]);
 
   useEffect(() => {
     // Page swipes are limited to top-level routes; nested project/detail pages keep their context.
-    const currentIndex = links.findIndex((item) => pathname === item.href);
+    const currentIndex = links.findIndex((item) => localePathname === item.href);
     if (currentIndex < 0) return;
 
     let startX = 0;
@@ -110,14 +110,14 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
       document.removeEventListener('touchend', onTouchEnd);
       document.removeEventListener('touchcancel', onTouchCancel);
     };
-  }, [pathname, isEn, router]);
+  }, [localePathname, isEn, router]);
 
   return (
     <header className="mghal-header" data-site-header>
       <Link className="mghal-logo" href="/" aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
       <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
         {links.map((item) => {
-          const active = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href + '/'));
+          const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
       </nav>
