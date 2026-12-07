@@ -80,7 +80,7 @@ export default async function OrganizationDetailPage({ params }: Props) {
                   {project.image && <figure className="org-detail-project-image"><img src={project.image} alt={project.imageAlt || project.productName} loading="lazy"/><figcaption>{isEn ? 'Repository documentation image' : 'صورة من وثائق المستودع'}</figcaption></figure>}
                   <div className="org-project-status"><span>{isEn ? 'DOCUMENTED STATUS' : 'الحالة الموثقة'}</span><p>{isEn ? project.status : project.statusAr}</p></div>
                   {project.note && <aside className="org-project-note">{isEn ? project.note : project.noteAr || project.note}</aside>}
-                  <div className="org-detail-project-footer"><span>{isEn ? 'Public · Not archived in inspected GitHub results' : 'عام · غير مؤرشف في نتائج GitHub المفحوصة'}</span><a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'Open GitHub repository' : 'فتح مستودع GitHub'} <Arrow size={14}/></a></div>
+                  <div className="org-detail-project-footer"><span>{isEn ? 'Public · Not archived · Fork status not exposed' : 'عام · غير مؤرشف · حالة Fork غير متاحة في نتائج الفحص'}</span><a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'Open GitHub repository' : 'فتح مستودع GitHub'} <Arrow size={14}/></a></div>
                 </div>
               </article>
             ))}
@@ -88,7 +88,7 @@ export default async function OrganizationDetailPage({ params }: Props) {
         </section>
 
         <section className="org-detail-source-note">
-          <ShieldCheck size={18}/><p>{isEn ? 'Verification note: the .github profile repository is used for organization identity and assets only. It is excluded from the five-project count. Repository-to-product naming differences and unresolved relationships are disclosed above.' : 'ملاحظة التحقق: استُخدم مستودع .github للتعريف بالمنظمة وأصولها فقط، واستُبعد من عدد المشاريع الخمسة. وقد أُظهرت اختلافات أسماء المنتجات والمستودعات والعلاقات غير المحسومة بوضوح.'}</p>
+          <ShieldCheck size={18}/><p>{isEn ? 'Verification note: the .github profile repository is used for organization identity and assets only. It is excluded from the five-project count. All twelve inspected repositories are public and not archived. Fork status was not exposed by the repository lookup, so no fork classification is asserted. Repository-to-product naming differences and unresolved relationships are disclosed above.' : 'ملاحظة التحقق: استُخدم مستودع .github للتعريف بالمنظمة وأصولها فقط، واستُبعد من عدد المشاريع الخمسة. المستودعات الاثنا عشر المفحوصة عامة وغير مؤرشفة. لم تعرض نتائج الفحص حالة Fork، لذلك لا نصنف أي مستودع بهذا الوصف. وقد أُظهرت اختلافات أسماء المنتجات والمستودعات والعلاقات غير المحسومة بوضوح.'}</p>
         </section>
         <footer className="org-page-footer"><Link href="/organizations">{isEn ? '← All organizations' : 'جميع المنظمات ←'}</Link><span>M.GH.AL / {organization.slug.toUpperCase()}</span></footer>
       </div>
