@@ -41,7 +41,8 @@ export default function ContactPageEnglish(){
    <div className={styles.formPanel}><div className={styles.formPanelHead}><span>CONTACT FORM</span><span><i/> SECURE INBOX</span></div><ContactForm locale="en"/></div>
   </section>
   <footer className={styles.footer}><span>M.GH.AL</span><span>Building Systems. Engineering with Purpose.</
+span><a href="/">Back to home <ArrowLeft size={14}/></a></footer>
+ 
     <SiteEditorialDepth section="contact" locale={'en'}/>
-  span><a href="/">Back to home <ArrowLeft size={14}/></a></footer>
- </main>;
+</main>;
 }
