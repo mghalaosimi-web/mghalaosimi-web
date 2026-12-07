@@ -116,7 +116,7 @@ const workflow=[
   {Icon:FileCheck2,t:'Validate',ar:'الاختبار والتحقق',en:'Test & validate'},
 ];
 
-export default function SkillsExplorer({locale='ar'}:{locale?:Locale}){
+export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;children?:import('react').ReactNode}){
   const en=locale==='en';
   const [active,setActive]=useState('all');
   const [query,setQuery]=useState('');
@@ -289,6 +289,7 @@ export default function SkillsExplorer({locale='ar'}:{locale?:Locale}){
         ?'Skill labels describe technologies and areas of practice, not proficiency percentages or professional certifications. Practical depth varies by project and continues to evolve.'
         :'أسماء المهارات تصف التقنيات ومجالات الممارسة، ولا تمثل نسب إتقان أو شهادات مهنية. يختلف مستوى التطبيق بحسب المشروع ويتطور باستمرار.'}</p>
     </aside>
+{children}
 <footer className="sk-footer">
       <span>M.GH.AL / SKILLS DIRECTORY</span>
       <b>Building Systems. Engineering with Purpose.</b>
