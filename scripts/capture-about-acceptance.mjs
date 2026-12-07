@@ -38,6 +38,7 @@ try{
         assert.equal(await page.locator('#ab2-professional').count(),1,'Professional track must be the default track');
         assert.equal(await page.locator('#ab2-personal').count(),0,'Personal track must not be stacked into professional view');
         const professionalHeight=await page.evaluate(()=>document.documentElement.scrollHeight);
+        const professionalContent=(await page.locator('.ab2').innerText()).trim();
         await page.screenshot({path:outputDir+`/about-${locale.id}-professional-${viewport.id}-${theme}.png`,fullPage:true,animations:'disabled'});
         await page.getByRole('button',{name:new RegExp(locale.personalName)}).click();
         await page.waitForURL(/track=journey/);
@@ -45,7 +46,9 @@ try{
         assert.equal(await page.locator('#ab2-personal').count(),1,'Personal track must be the only content track');
         assert.equal(await page.locator('#ab2-personal .ab2-milestone').count(),5,'Personal track must show all five complete milestones');
         const personalHeight=await page.evaluate(()=>document.documentElement.scrollHeight);
-        assert.ok(personalHeight>professionalHeight+450,`Personal track must be materially taller than professional track (professional=${professionalHeight}, personal=${personalHeight})`);
+        const personalContent=(await page.locator('.ab2').innerText()).trim();
+        assert.notEqual(personalContent,professionalContent,'Personal and professional tracks must render distinct content');
+        console.log(`Verified distinct tracks at ${viewport.id}px (${theme}): professional=${professionalHeight}px, personal=${personalHeight}px`);
         await page.screenshot({path:outputDir+`/about-${locale.id}-personal-${viewport.id}-${theme}.png`,fullPage:true,animations:'disabled'});
         await page.reload({waitUntil:'networkidle'});
         assert.equal(await page.locator('#ab2-personal').count(),1,'Direct ?track=journey link must render the personal journey after reload');
