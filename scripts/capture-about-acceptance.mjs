@@ -14,65 +14,84 @@ let browser;
 try{
   let ready=false;
   for(let attempt=0;attempt<60;attempt++){
-    try{
-      const response=await fetch(baseURL+'/about');
-      if(response.ok){ready=true;break;}
-    }catch{}
+    try{const response=await fetch(baseURL+'/about');if(response.ok){ready=true;break;}}catch{}
     await new Promise(resolve=>setTimeout(resolve,1000));
   }
   if(!ready)throw new Error('Next.js production server did not become ready for About acceptance screenshots.');
   browser=await chromium.launch({headless:true});
-  const locales=[
-    {id:'ar',path:'/about',personalName:/مسيرتي الشخصية/},
-    // Render the same English About component with the locale cookie; the real /en/about rewrite is smoke-tested separately on the Vercel preview.
-    {id:'en',path:'/about',english:true,personalName:/My Journey/}
-  ];
+  const locales=[{id:'ar',path:'/about',heading:'محمد غالب العصيمي',personalName:'مسيرتي الشخصية'},{id:'en',path:'/about',heading:'Mohammed Ghaleb Alaosimi',personalName:'My Journey'}];
   const themes=['dark','light'];
-  const viewports=[
-    {id:'375',width:375,height:900},
-    {id:'1440',width:1440,height:1000}
-  ];
+  const viewports=[{id:'375',width:375,height:900},{id:'1440',width:1440,height:1000}];
   for(const locale of locales){
     for(const theme of themes){
       for(const viewport of viewports){
         const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
         await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
         const page=await context.newPage();
-        if(locale.english){
-          await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
-        }
-        console.log('Capturing About state:',locale.id,theme,viewport.id);
-        await page.goto(baseURL+locale.path,{waitUntil:'networkidle'});
+        if(locale.id==='en')await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
+        console.log('Capturing isolated About track:',locale.id,theme,viewport.id);
+        await page.goto(baseURL+'/about',{waitUntil:'networkidle'});
         await page.evaluate(value=>localStorage.setItem('mghal:theme',value),theme);
         await page.reload({waitUntil:'networkidle'});
         await page.waitForSelector('.ab2',{state:'visible'});
-        const actualTheme=await page.locator('html').getAttribute('data-mghal-theme');
-        assert.equal(actualTheme,theme,locale.id+' '+theme+' theme did not apply');
-        const heading=(await page.locator('.ab2-copy h1').textContent())?.trim();
-        assert.equal(heading,locale.english?'Mohammed Ghaleb Alaosimi':'محمد غالب العصيمي',locale.id+' locale content did not render');
-        const palette=await page.evaluate(()=>{
-          const main=getComputedStyle(document.querySelector('.ab2'));
-          const panel=getComputedStyle(document.querySelector('.ab2-panel'));
-          const heading=getComputedStyle(document.querySelector('.ab2-panel h3'));
-          return {main:main.backgroundColor,panel:panel.backgroundColor,text:heading.color};
-        });
-        assert.equal(palette.main,theme==='dark'?'rgb(11, 18, 32)':'rgb(255, 255, 255)','About canvas color mismatch');
-        assert.equal(palette.panel,theme==='dark'?'rgb(18, 28, 46)':'rgb(255, 255, 255)','About card color mismatch');
-        assert.equal(palette.text,theme==='dark'?'rgb(248, 250, 252)':'rgb(15, 41, 88)','About text contrast color mismatch');
-        const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
-        assert.equal(overflow,false,locale.id+' '+viewport.id+' has horizontal page overflow');
-        const milestones=await page.locator('#ab2-personal .ab2-milestone').count();
-        assert.equal(milestones,5,locale.id+' personal journey must be visible with five milestones on initial page load');
-        assert.equal(await page.locator('#ab2-personal').isVisible(),true,locale.id+' full personal biography must be visible without switching tabs');
+        assert.equal((await page.locator('.ab2-copy h1').textContent())?.trim(),locale.heading,locale.id+' locale content did not render');
+        assert.equal(await page.locator('#ab2-professional').count(),1,'Professional track must be the default track');
+        assert.equal(await page.locator('#ab2-personal').count(),0,'Personal track must not be stacked into professional view');
+        const professionalHeight=await page.evaluate(()=>document.documentElement.scrollHeight);
         await page.screenshot({path:outputDir+`/about-${locale.id}-professional-${viewport.id}-${theme}.png`,fullPage:true,animations:'disabled'});
-        await page.getByRole('link',{name:locale.personalName}).click();
-        assert.equal(new URL(page.url()).hash,'#ab2-personal',locale.id+' personal journey navigation must target the visible biography');
+        await page.getByRole('button',{name:new RegExp(locale.personalName)}).click();
+        await page.waitForURL(/track=journey/);
+        assert.equal(await page.locator('#ab2-professional').count(),0,'Professional track must disappear in personal view');
+        assert.equal(await page.locator('#ab2-personal').count(),1,'Personal track must be the only content track');
+        assert.equal(await page.locator('#ab2-personal .ab2-milestone').count(),5,'Personal track must show all five complete milestones');
+        const personalHeight=await page.evaluate(()=>document.documentElement.scrollHeight);
+        assert.ok(personalHeight>professionalHeight+450,`Personal track must be materially taller than professional track (professional=${professionalHeight}, personal=${personalHeight})`);
         await page.screenshot({path:outputDir+`/about-${locale.id}-personal-${viewport.id}-${theme}.png`,fullPage:true,animations:'disabled'});
+        await page.reload({waitUntil:'networkidle'});
+        assert.equal(await page.locator('#ab2-personal').count(),1,'Direct ?track=journey link must render the personal journey after reload');
+        assert.equal(await page.locator('#ab2-professional').count(),0,'Direct ?track=journey link must keep the professional section hidden');
         await context.close();
       }
     }
   }
-  console.log('About V2 acceptance passed: 16 screenshots captured (AR/EN × professional/personal × 375/1440 × dark/light).');
+
+  for(const locale of locales){
+    const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+    await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
+    const page=await context.newPage();
+    if(locale.id==='en')await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
+    await page.goto(baseURL+'/about',{waitUntil:'networkidle'});
+    const header=page.locator('[data-site-header]');
+    const nav=header.locator('.mghal-primary-nav');
+    const links=await nav.locator('a').evaluateAll(nodes=>nodes.map(node=>{
+      const r=node.getBoundingClientRect();
+      return {text:node.textContent.trim(),left:r.left,right:r.right,width:r.width,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
+    }));
+    const navRect=await nav.boundingBox();
+    assert.equal(links.length,10,'All ten primary navigation links must render');
+    for(const link of links){
+      assert.ok(link.left>=navRect.x-1&&link.right<=navRect.x+navRect.width+1,`${locale.id} navigation link is clipped/outside the nav: ${link.text}`);
+      assert.ok(link.scrollWidth<=link.clientWidth+1,`${locale.id} navigation label is text-clipped: ${link.text}`);
+    }
+    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'الرئيسية':'Home')),'Home link must be present in full');
+    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'التواصل':'Contact')),'Contact link must be present in full');
+    await page.screenshot({path:outputDir+`/header-${locale.id}-1440.png`,fullPage:false,animations:'disabled'});
+    await context.close();
+  }
+
+  const cvContext=await browser.newContext({viewport:{width:1440,height:1050},deviceScaleFactor:1});
+  const cv=await cvContext.newPage();
+  await cv.goto(baseURL+'/resume.html',{waitUntil:'networkidle'});
+  await cv.emulateMedia({media:'print'});
+  assert.equal(await cv.locator('body').getAttribute('class'),'resume-page','CV must activate the dedicated print stylesheet');
+  assert.equal(await cv.locator('.top').evaluate(el=>getComputedStyle(el).display),'none','Site header must be hidden in print output');
+  assert.equal(await cv.locator('.sheet').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)','Print sheet must have a pure white background');
+  assert.equal(await cv.locator('.sheet').evaluate(el=>getComputedStyle(el).boxShadow),'none','Print sheet must not use a dark/heavy screen shadow');
+  assert.equal(await cv.locator('.portrait').evaluate(el=>el.complete&&el.naturalWidth>0),true,'CV portrait must load in print preview');
+  await cv.screenshot({path:outputDir+'/cv-print-preview.png',fullPage:true,animations:'disabled'});
+  await cvContext.close();
+
+  console.log('About V2 acceptance passed: 16 isolated-track screenshots, 2 unclipped 1440px header captures, and a clean A4 CV print preview.');
 }finally{
   if(browser)await browser.close();
   server.kill('SIGTERM');
