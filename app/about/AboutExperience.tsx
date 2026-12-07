@@ -160,8 +160,9 @@ export default function AboutExperience({locale,initialTrack}:{locale:Locale;ini
     </section>
    )}
    <footer className="ab2-footer"><b>M.GH.AL</b><span>Building Systems. Engineering with Purpose.</span><Link href={isEn?"/en/contact":"/contact"}>{isEn?"Professional Cont
-    <SiteEditorialDepth section="about" locale={locale==='en'?'en':'ar'}/>
-  act":"للتواصل المهني"}<Arrow size={14}/></Link></footer>
+act":"للتواصل المهني"}<Arrow size={14}/></Link></footer>
   </div>
- </main>;
+ 
+    <SiteEditorialDepth section="about" locale={locale==='en'?'en':'ar'}/>
+</main>;
 }
