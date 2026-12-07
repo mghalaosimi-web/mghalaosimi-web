@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
-import { ArrowUpLeft, ArrowUpRight, ExternalLink, GitBranch, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight, ExternalLink, GitBranch, Globe2, Mail, ShieldCheck } from 'lucide-react';
 import { getOrganization, organizations } from '../../../data/organizations';
 import { localizedAlternates } from '../../../lib/seo';
 
@@ -50,6 +50,7 @@ export default async function OrganizationDetailPage({ params }: Props) {
           <p className="org-detail-description">{isEn ? organization.description : organization.descriptionAr}</p>
           <div className="org-detail-actions">
             <a className="org-action org-action-primary" href={organization.github} target="_blank" rel="noopener noreferrer">GitHub Organization <ExternalLink size={14}/></a>
+            <a className="org-action org-action-quiet" href="https://mghalaosimi-web.vercel.app" target="_blank" rel="noopener noreferrer"><Globe2 size={14}/>{isEn ? 'Official website' : 'الموقع الرسمي'} <ExternalLink size={12}/></a>
             <a className="org-action org-action-quiet" href={'mailto:' + organization.email}><Mail size={14}/>{isEn ? 'Public contact' : 'التواصل العام'}</a>
           </div>
           <div className="org-detail-facts">
@@ -60,9 +61,9 @@ export default async function OrganizationDetailPage({ params }: Props) {
         </section>
 
         <section className="org-detail-section" aria-labelledby="org-mission-title">
-          <div className="org-detail-section-heading"><span>01 / MISSION & FOCUS</span><h2 id="org-mission-title">{isEn ? 'Purpose and focus' : 'الرسالة ومجالات التركيز'}</h2></div>
+          <div className="org-detail-section-heading"><span>01 / ORGANIZATION OVERVIEW</span><h2 id="org-mission-title">{isEn ? 'Overview and focus' : 'نبذة ومجالات التركيز'}</h2></div>
           <div className="org-mission-grid">
-            <article><span>{isEn ? 'MISSION' : 'الرسالة'}</span><p>{isEn ? organization.mission : organization.missionAr}</p></article>
+            <article><span>{isEn ? 'OVERVIEW' : 'نبذة عن المنظمة'}</span><p>{isEn ? organization.mission : organization.missionAr}</p></article>
             <article><span>{isEn ? 'FOCUS AREAS' : 'مجالات التركيز'}</span><ul>{(isEn ? organization.focus : organization.focusAr).map((item) => <li key={item}>{item}</li>)}</ul></article>
           </div>
         </section>
