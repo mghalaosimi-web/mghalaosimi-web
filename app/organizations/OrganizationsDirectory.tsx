@@ -98,7 +98,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
                 <p className="org-organization-description">{isEn ? organization.description : organization.descriptionAr}</p>
                 <div className="org-organization-counts">
                   <div><strong>{organization.publicRepositoryCount}</strong><small>{isEn ? 'Public repositories' : 'مستودعات عامة'}</small></div>
-                  <div><strong>{organization.projectCount}</strong><small>{isEn ? 'Verified projects' : 'مشاريع مصنفة'}</small></div>
+                  <div><strong>{organization.projectCount}</strong><small>{isEn ? 'Classified projects' : 'مشاريع مصنفة'}</small></div>
                 </div>
                 <div className="org-organization-footer">
                   <Link href={'/organizations/' + organization.slug}>{isEn ? 'Explore projects' : 'استعرض المشاريع'} <Arrow size={16}/></Link>
