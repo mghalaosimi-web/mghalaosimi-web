@@ -96,6 +96,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    <div><p className="hv-kicker">LEARNING / VALIDATION</p><h2>Continuous learning,<em> documented progress.</em></h2><p>Information Technology studies, supported by technical credentials and continuous learning.</p></div>
    <Link href="/credentials" className="hv-button hv-button-ghost">Credentials & Education <ArrowUpRight size={16}/></Link>
   </section>
+  <SiteEditorialDepth section="home" locale={'en'}/>
   <section className="hv-contact">
    <div className="hv-contact-orbit" aria-hidden="true"/>
    <div className="hv-contact-content"><p className="hv-kicker">04 / CONNECT & COLLABORATE</p><h2>Let’s build something<br/><em>worth building.</em></h2><p>For professional connections, software engineering discussions, project collaboration, and technical opportunities.</p><Link href="/contact" className="hv-button hv-button-primary">Get in Touch <ArrowUpRight size={17}/></Link></div>
@@ -107,6 +108,6 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    <div className="hv-contact-index">M.GH.AL<span> / 2026</span></div>
   </section>
  
-    <SiteEditorialDepth section="home" locale={'en'}/>
+    
 </main>;
 }
