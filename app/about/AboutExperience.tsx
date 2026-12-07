@@ -6,17 +6,7 @@ import Link from "next/link";
 import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,Compass,ExternalLink,FileText,GraduationCap,Layers,Share2,Target,Workflow} from "lucide-react";
 
 type Locale="ar"|"en";
-type Section="overview"|"academic"|"focus"|"work"|"learning"|"principles";
 type Track="professional"|"personal";
-
-const tabs=[
- {id:"overview" as const,ar:"نظرة عامة",en:"Overview",Icon:Compass},
- {id:"academic" as const,ar:"المسار الأكاديمي",en:"Academic Journey",Icon:GraduationCap},
- {id:"focus" as const,ar:"مجالات الاهتمام",en:"Focus Areas",Icon:Layers},
- {id:"work" as const,ar:"المشاريع والعمل",en:"Projects & Work",Icon:Workflow},
- {id:"learning" as const,ar:"التعلم والتطوير",en:"Learning",Icon:BookOpen},
- {id:"principles" as const,ar:"الرؤية والمنهجية",en:"Principles",Icon:Target},
-];
 
 const personalAr=[
  {date:"28 ديسمبر 2006",title:"الجذور والانطلاقة المبكرة",body:"في الثامن والعشرين من ديسمبر عام 2006، بدأت قصتي في قلب الطبيعة الجبلية الصلبة بمحافظة حجة (مديرية حجة – الشراقي – عزلة الغزي). نشأتُ كأصغر إخوتي في كنف أسرة مترابطة، وتعلمت منذ خطواتي الأولى أن الطموح لا ينتظر بلوغ سن معينة. التحقت بالصف الأول الابتدائي وأنا في الخامسة من عمري فقط، ولم يكن صغر السن يوماً عائقاً، بل كان دافعاً لترسيخ عقلية لا تقبل إلا بالامتياز، ولا ترى في التحدي إلا مساحة لإثبات الذات."},
@@ -101,7 +91,6 @@ const contentBySection=(t:typeof copy.ar)=>[
 export default function AboutExperience({locale,initialTrack}:{locale:Locale;initialTrack:Track}){
  const isEn=locale==="en";
  const t=isEn?copy.en:copy.ar;
- const [section,setSection]=useState<Section>("overview");
  const [track,setTrack]=useState<Track>(initialTrack);
  const [shareMessage,setShareMessage]=useState("");
  const Arrow=isEn?ArrowUpRight:ArrowUpLeft;
