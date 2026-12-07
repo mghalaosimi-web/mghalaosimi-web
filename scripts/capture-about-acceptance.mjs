@@ -71,7 +71,8 @@ try{
       return {text:node.textContent.trim(),left:r.left,right:r.right,width:r.width,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
     }));
     const navRect=await nav.boundingBox();
-    assert.equal(links.length,10,'All ten primary navigation links must render');
+    assert.equal(links.length,11,'All eleven primary navigation links must render');
+    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'المنظمات':'Organizations')),'Organizations link must be present in full');
     for(const link of links){
       assert.ok(link.left>=navRect.x-1&&link.right<=navRect.x+navRect.width+1,`${locale.id} navigation link is clipped/outside the nav: ${link.text}`);
       assert.ok(link.scrollWidth<=link.clientWidth+1,`${locale.id} navigation label is text-clipped: ${link.text}`);
