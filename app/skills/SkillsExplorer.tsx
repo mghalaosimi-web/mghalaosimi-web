@@ -1,3 +1,4 @@
+import SiteEditorialDepth from '../components/SiteEditorialDepth';
 "use client";
 
 import {useMemo,useState} from 'react';
@@ -293,7 +294,9 @@ export default function SkillsExplorer({locale='ar'}:{locale?:Locale}){
     <footer className="sk-footer">
       <span>M.GH.AL / SKILLS DIRECTORY</span>
       <b>Building Systems. Engineering with Purpose.</b>
-      <Link href="/contact">{en?'Professional contact':'تواصل مهني'} <ArrowUpLeft/></Link>
+      <Link href="/contact">{en?'Profess
+    <SiteEditorialDepth section="skills" locale={en?'en':'ar'}/>
+  ional contact':'تواصل مهني'} <ArrowUpLeft/></Link>
     </footer>
   </main>;
 }
