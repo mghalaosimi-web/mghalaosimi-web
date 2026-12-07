@@ -32,4 +32,4 @@ export async function generateMetadata():Promise<Metadata>{
     },
   };
 }
-export default async function ProjectsPage(){const en=(await cookies()).get('portfolio-locale')?.value==='en';return <>{en?<ProjectsExplorerEnglish/>:<ProjectsPageArabic/>}<SiteEditorialDepth section="projects" locale={en?'en':'ar'}/></>;
+export default async function ProjectsPage(){const en=(await cookies()).get('portfolio-locale')?.value==='en';return en?<ProjectsExplorerEnglish><SiteEditorialDepth section="projects" locale="en"/></ProjectsExplorerEnglish>:<ProjectsPageArabic><SiteEditorialDepth section="projects" locale="ar"/></ProjectsPageArabic>;
