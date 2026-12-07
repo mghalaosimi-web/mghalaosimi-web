@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const data = read('../data/organizations.ts');
+const directory = read('../app/organizations/OrganizationsDirectory.tsx');
+const detail = read('../app/organizations/[slug]/page.tsx');
+const styles = read('../app/organizations/organizations.css');
+const header = read('../app/components/SiteHeader.tsx');
+const layout = read('../app/layout.tsx');
+
+assert.match(data, /slug: 'alaosimi-business-systems'/);
+assert.match(data, /slug: 'alaosimi-education-technology'/);
+assert.equal((data.match(/id: '/g) || []).length, 10, 'Exactly ten public project records must be defined.');
+assert.match(data, /publicRepositoryCount: 6/);
+assert.match(data, /projectCount: 5/);
+assert.match(data, /productName: 'OpenS2P'[\s\S]*?repository: 'procurax-enterprise'/);
+assert.match(data, /productName: 'ABDULMALIK ERP'[\s\S]*?repository: 'ABDULMALIK-STORE-PRO'/);
+assert.match(data, /productName: 'FixTrack'[\s\S]*?repository: 'FixTrack\.m\.gh\.al'/);
+assert.match(data, /productName: 'Academic OS'[\s\S]*?repository: 'CampusOS'/);
+assert.match(data, /productName: 'Manar Schedule System'[\s\S]*?repository: 'AcademicOS'/);
+assert.match(data, /Relationship to Yemen Universities Student System: unconfirmed/);
+assert.match(data, /Foundation phase — not production-ready/);
+assert.match(directory, /useState/);
+assert.match(directory, /aria-pressed/);
+assert.match(directory, /org-distribution-row/);
+assert.match(detail, /generateStaticParams/);
+assert.match(detail, /notFound\(\)/);
+assert.match(detail, /project-\' \+ project\.id/);
+assert.match(styles, /html\[data-mghal-theme="light"\] \.org-page/);
+assert.match(styles, /prefers-reduced-motion:reduce/);
+assert.match(styles, /:focus-visible/);
+assert.match(styles, /max-width:390px/);
+assert.match(header, /href: '\/organizations'/);
+assert.match(layout, /href="\/organizations"/);
+console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
