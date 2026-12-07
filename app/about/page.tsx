@@ -17,8 +17,8 @@ export async function generateMetadata():Promise<Metadata>{
   ...localizedSocialMetadata('/about',en?'en':'ar',title,description,'/profile-gallery/mghal-cultural-portrait-2026.png',en?'Mohammed Ghaleb Alaosimi':'محمد غالب العصيمي'),
  };
 }
-export default async function AboutPage({searchParams}:{searchParams:Promise<{track?:string}>}){
- const [locale,params]=await Promise.all([cookies(),searchParams]);
+export default async function AboutPage({searchParams}:{searchParams?:Promise<{track?:string}>}){
+ const [locale,params]=await Promise.all([cookies(),searchParams??Promise.resolve({})]);
  const isEn=locale.get('portfolio-locale')?.value==='en';
  const initialTrack=params.track==='journey'?'personal':'professional';
  return isEn?<AboutTabsEnglish initialTrack={initialTrack}/>:<AboutTabs initialTrack={initialTrack}/>;
