@@ -6,9 +6,12 @@ import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
 
 const projectCopy:Record<string,{label:string;summary:string}>={
-'waynah':{label:'Local Geographic Discovery',summary:'A Yemen-focused platform for trusted local geographic information and discovery.'},
-'mghal-content-os':{label:'Content Operations',summary:'A system for content planning, review, and supported publishing workflows.'},
-'manar-schedule-system':{label:'Academic Systems',summary:'A collaborative application for academic scheduling workflows.'}
+'abdulmalik-erp':{label:'Phone Repair & Point of Sale',summary:'A Windows and Android product under development for repair tickets, point of sale, inventory, device identifiers, customer accounts, and offline workflows. Its README reports 72 passing tests; commercial release and real-store acceptance have not been independently verified.'},
+'abdulmalik-store-pro':{label:'Phone Retail & Repair Management',summary:'A local Windows x64 system documented for repair, warranty, point of sale, accessories, inventory, purchases, customers, and reporting. Android remains experimental and cloud synchronization is disabled by default in the documented scope.'},
+'ramzei-erp':{label:'Mobile & Electronics Retail ERP',summary:'An Arabic RTL desktop application documented for product and inventory management, IMEI, barcode, point of sale, invoices, returns, customers, accounting, and reporting. The repository describes development stages 1–3; a final installer or live commercial operation is not independently verified.'},
+'waynah':{label:'Local Geographic Discovery',summary:'A Yemen-focused platform for trusted local geographic information and discovery. The project record describes a team contribution; it does not attribute sole ownership or the entire implementation to one person.'},
+'mghal-content-os':{label:'Content Operations',summary:'A system for Arabic content planning, drafting, review, and RTL-oriented visual preparation. External account publishing integrations are described as planned and are not claimed as operational.'},
+'manar-schedule-system':{label:'Academic Systems',summary:'A collaborative academic scheduling project documented with React, Node.js, PostgreSQL, and Prisma. Its live operational state and individual contribution scope have not been independently verified.'}
 };
 const disciplines=[
  {number:'01',title:'Software Engineering',text:'Designing and building maintainable applications with clear architecture, reliable APIs, and attention to code quality.'},
@@ -77,7 +80,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    <div className="hv-project-grid">{featured.map((project,index)=><div className="home-project-card" data-project-slug={project.slug} key={project.slug}><Link href={'/en/projects/'+project.slug} className={'hv-project-card hv-project-'+(index+1)}>
     <div className="hv-project-top"><span>0{index+1} / FEATURED</span><ArrowUpRight size={18}/></div>
     <div className="hv-project-art"><div className="hv-art-academic"><Layers3 size={48}/><span>{project.name}</span><small>{project.stack.slice(0,3).join(' · ')}</small></div></div>
-    <div className="hv-project-copy"><span className="hv-project-label">{projectCopy[project.slug]?.label||'Personal & Academic Project'}</span><h3>{project.name}</h3><p>{projectCopy[project.slug]?.summary||'A technical project documented with its current scope and available evidence.'}</p></div>
+    <div className="hv-project-copy"><span className="hv-project-label">{projectCopy[project.slug]?.label||'Documented Software Project'}</span><h3>{project.name}</h3><p>{projectCopy[project.slug]?.summary||'See the project record for its documented scope, repository, current status, and contribution boundaries.'}</p></div>
     <div className="hv-project-bottom"><span>{project.stack.slice(0,3).join(' / ')}</span><b>EXPLORE <ArrowUpRight size={14}/></b></div>
    </Link></div>)}</div>
   </section>
