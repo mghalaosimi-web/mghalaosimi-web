@@ -20,6 +20,10 @@ function setEnglishLocale(response:NextResponse,request:NextRequest){
 
 export function middleware(request:NextRequest){
   const pathname=request.nextUrl.pathname;
+  // Local CI content-matrix harness only; this header is never set in production.
+  if(process.env.NEXT_PRIVATE_TEST_HEADERS==='1'&&request.headers.get('x-mghal-content-acceptance')==='1'){
+    return NextResponse.next();
+  }
   // Test-only locale bypass for local About acceptance captures; normal requests are unaffected.
   if(pathname==='/about'&&request.headers.get('x-mghal-about-acceptance')==='mghal-about-v2-ci-only'){
     return NextResponse.next();
