@@ -229,5 +229,8 @@ export default async function ResearchPage(){
       <b>Building Knowledge. Engineering with Purpose.</b>
       <Link href="/contact">{en?'Professional contact':'التواصل المهني'} <ArrowUpLeft size={14}/></Link>
     </footer>
-  </main><SiteEditorialDepth section="research" locale={en?'en':'ar'}/>;
+  </main>
+    <SiteEditorialDepth section="research" locale={en?'en':'ar'}/>
+    </>
+  );
 }
