@@ -2,7 +2,6 @@ import type {Metadata} from 'next';
 import {cookies} from 'next/headers';
 import AboutTabs from './AboutTabs';
 import AboutTabsEnglish from './AboutTabsEnglish';
-import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 
 export async function generateMetadata():Promise<Metadata>{
@@ -22,5 +21,5 @@ export default async function AboutPage({searchParams}:{searchParams?:Promise<{t
  const [locale,params]=await Promise.all([cookies(),searchParams??Promise.resolve({} as {track?:string})]);
  const isEn=locale.get('portfolio-locale')?.value==='en';
  const initialTrack=params.track==='journey'?'personal':'professional';
- return <>{isEn?<AboutTabsEnglish initialTrack={initialTrack}/>:<AboutTabs initialTrack={initialTrack}/>}<SiteEditorialDepth section="about" locale={isEn?'en':'ar'}/></>;
+ return isEn?<AboutTabsEnglish initialTrack={initialTrack}/>:<AboutTabs initialTrack={initialTrack}/>;
 }
