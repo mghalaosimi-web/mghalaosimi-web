@@ -1,4 +1,3 @@
-import SiteEditorialDepth from '../components/SiteEditorialDepth';
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -441,8 +440,6 @@ export default function LabsExplorer() {
         </div>
       </section>
     </div>}
-  
-    <SiteEditorialDepth section="labs" locale={'ar'}/>
 </main>;
 }
 
