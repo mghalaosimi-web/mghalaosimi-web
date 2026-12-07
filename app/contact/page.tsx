@@ -81,7 +81,9 @@ function ContactPageArabic(){
   </section>
 
   <footer className={styles.footer}><span>M.GH.AL</span><span>Building Systems. Engineering with Purpose.</span><a href="/">العودة إلى الرئيسية <ArrowLeft size={14}/></a></footer>
- </main>;
+ 
+    <SiteEditorialDepth section="contact" locale={en?'en':'ar'}/>
+</main>;
 }
 
 
