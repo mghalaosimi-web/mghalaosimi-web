@@ -441,12 +441,13 @@ export default function LabsExplorer() {
             <article className="lx-modal-panel"><h3><ShieldCheck/> Track status</h3><p>{current.status}. These items describe expected outputs; they are not completed results without supporting evidence.</p></article>
           </div>}
           <footer className="lx-modal-foot"><span>LAB REF <b>{String(index).padStart(2,'0')}-{current.id.toUpperCase()}</b></span><span>AUTHORIZED · DOCUMENTED · REPEAT
-    <SiteEditorialDepth section="labs" locale={'en'}/>
-  ABLE</span></footer>
+ABLE</span></footer>
         </div>
       </section>
     </div>}
-  </main>;
+  
+    <SiteEditorialDepth section="labs" locale={'en'}/>
+</main>;
 }
 
 function TargetIcon() {
