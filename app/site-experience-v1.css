@@ -172,3 +172,35 @@ html[data-mghal-theme="light"] :where(a, button, input, textarea, select, summar
     scroll-behavior: auto !important;
   }
 }
+
+/* Research references: readable source cards, with clear outbound-link affordance. */
+.rs-references .rs-method-steps a {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--mghal-card-border);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--mghal-card-highlight);
+  transition: border-color var(--mghal-motion-standard) var(--mghal-ease-standard),
+    transform var(--mghal-motion-standard) var(--mghal-ease-standard);
+}
+.rs-references .rs-method-steps a b { color: var(--mghal-brand-gold, #B69A62); }
+.rs-references .rs-method-steps a strong { line-height: 1.5; overflow-wrap: anywhere; }
+.rs-references .rs-method-steps a small { color: var(--mghal-muted-text, #94A3B8); line-height: 1.7; }
+.rs-references .rs-method-steps a:focus-visible { outline-offset: 4px; }
+@media (hover:hover) and (pointer:fine) {
+  .rs-references .rs-method-steps a:hover { transform: translateY(-2px); border-color: var(--mghal-brand-gold, #B69A62); }
+}
+html[data-mghal-theme="light"] .rs-references .rs-method-steps a {
+  background: #FFFFFF;
+  border-color: rgba(15,41,88,.14);
+}
+html[data-mghal-theme="light"] .rs-references .rs-method-steps a small { color: #52627A; }
+@media (max-width: 700px) {
+  .rs-references .rs-method-steps { grid-template-columns: 1fr; }
+  .rs-references .rs-method-steps a { padding: 15px; }
+}
