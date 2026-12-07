@@ -11,7 +11,7 @@ const css = read("../public/assets/brand-resume.css");
 const portfolioCss = read("../app/mghal-portfolio.css");
 
 assert.ok(header.includes("الرئيسية") && header.includes("التواصل") && header.includes("Home") && header.includes("Contact"), "SiteHeader must preserve the full Arabic and English primary labels");
-assert.match(page, /searchParams:Promise<\{track\?:string\}>/, "About route must accept the shareable track query");
+assert.match(page, /searchParams\?:Promise<\{track\?:string\}>/, "About route must accept the shareable track query");
 assert.match(page, /params\.track==='journey'\?'personal':'professional'/, "track=journey must server-render the personal journey");
 assert.match(about, /initialTrack:Track/, "About component must accept the server-selected track");
 assert.match(about, /window\.history\.pushState\(\{track:next\}/, "Track selection must update the shareable URL");
