@@ -1,1 +1,109 @@
-.mghal-editorial-depth{position:relative;padding:clamp(52px,7vw,104px) 24px;background:#0B1117;color:#F4F6F8;border-block:1px solid rgba(182,154,98,.18)}.mghal-editorial-inner{width:min(1180px,100%);margin-inline:auto}.mghal-editorial-heading{max-width:850px;margin-block-end:32px}.mghal-editorial-heading>span{display:inline-block;margin-block-end:14px;color:var(--mghal-brand-gold,#B69A62);font-size:.76rem;font-weight:800;letter-spacing:.12em}.mghal-editorial-heading h2{margin:0 0 16px;font-size:clamp(1.8rem,4vw,3.15rem);line-height:1.28;letter-spacing:-.035em}.mghal-editorial-heading>p{margin:0;color:var(--mghal-muted-text,#A8B2BF);font-size:1.08rem;line-height:1.95;max-width:78ch}.mghal-editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mghal-editorial-card{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:22px;border:1px solid rgba(182,154,98,.2);border-radius:14px;background:rgba(255,255,255,.025);min-width:0}.mghal-editorial-index{color:var(--mghal-brand-gold,#B69A62);font-size:.78rem;font-weight:800;letter-spacing:.08em;padding-block-start:5px}.mghal-editorial-card h3{font-size:1.08rem;line-height:1.55;margin:0 0 9px;color:inherit}.mghal-editorial-card p{margin:0;color:var(--mghal-muted-text,#A8B2BF);font-size:.96rem;line-height:1.95;overflow-wrap:anywhere}.mghal-editorial-depth[dir=rtl] .mghal-editorial-heading>span{letter-spacing:0}.mghal-editorial-depth[dir=rtl] .mghal-editorial-card{grid-template-columns:minmax(0,1fr) 42px}.mghal-editorial-depth[dir=rtl] .mghal-editorial-index{grid-column:2;grid-row:1}.mghal-editorial-depth[dir=rtl] .mghal-editorial-card>div{grid-column:1;grid-row:1}.mghal-editorial-depth[dir=rtl] .mghal-editorial-heading h2{letter-spacing:0}html[data-mghal-theme=light] .mghal-editorial-depth{background:#F7F9FC;color:#0F2958;border-color:#DCE4EF}html[data-mghal-theme=light] .mghal-editorial-heading>p,html[data-mghal-theme=light] .mghal-editorial-card p{color:#52627A}html[data-mghal-theme=light] .mghal-editorial-card{background:#fff;border-color:rgba(15,41,88,.13);box-shadow:0 8px 24px rgba(15,41,88,.045)}@media(max-width:760px){.mghal-editorial-depth{padding-inline:16px}.mghal-editorial-grid{grid-template-columns:1fr}.mghal-editorial-card{padding:18px;gap:10px}.mghal-editorial-heading>p{font-size:1rem}}@media(prefers-reduced-motion:reduce){.mghal-editorial-depth *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Editorial content is an in-flow chapter of each existing page, never a detached landing section. */
+.mghal-editorial-depth{
+  position:relative;
+  isolation:isolate;
+  width:min(100%, var(--mghal-content-width, 1240px));
+  margin-inline:auto;
+  padding:clamp(44px,6vw,88px) clamp(18px,3.5vw,42px);
+  color:inherit;
+  background:transparent;
+  border:0;
+}
+.mghal-editorial-inner{width:100%;margin-inline:auto;min-width:0}
+.mghal-editorial-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+  align-items:center;
+  gap:clamp(24px,5vw,64px);
+  margin-block-end:clamp(26px,4vw,46px);
+}
+.mghal-editorial-copy{max-width:780px;min-width:0}
+.mghal-editorial-heading>div>span{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-block-end:15px;
+  color:var(--mghal-brand-gold,#B69A62);
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.mghal-editorial-heading>div>span:before{content:"";width:26px;height:1px;background:currentColor;opacity:.8}
+.mghal-editorial-heading h2{
+  margin:0 0 16px;
+  color:inherit;
+  font-size:clamp(1.8rem,4vw,3.25rem);
+  line-height:1.28;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.mghal-editorial-heading>div>p{
+  margin:0;
+  color:var(--mghal-muted-text, #A8B2BF);
+  font-size:clamp(.98rem,1.35vw,1.1rem);
+  line-height:2;
+  max-width:76ch;
+}
+.mghal-editorial-art{
+  position:relative;
+  min-width:0;
+  color:var(--mghal-brand-gold,#B69A62);
+  border:1px solid var(--mghal-card-border,rgba(182,154,98,.2));
+  border-radius:18px;
+  padding:10px;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+  box-shadow:inset 0 1px rgba(255,255,255,.04),0 18px 44px rgba(0,0,0,.08);
+}
+.mghal-editorial-art svg{display:block;width:100%;height:auto;max-height:270px}
+.mghal-art-path{stroke-dasharray:12 9;animation:mghal-circuit-flow 14s linear infinite}
+.mghal-art-path-alt{stroke-dasharray:2 12;animation:mghal-circuit-flow 9s linear infinite reverse}
+.mghal-art-pulse{transform-origin:70px 150px;animation:mghal-art-pulse 3s ease-out infinite}
+.mghal-editorial-code{
+  position:absolute;
+  inset-inline-start:22px;
+  inset-block-end:19px;
+  padding:9px 12px;
+  border:1px solid currentColor;
+  border-radius:8px;
+  background:var(--mghal-dark-surface,rgba(11,17,23,.92));
+  color:var(--mghal-text,#F4F6F8);
+  font:500 .72rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+.mghal-editorial-code span{color:#D2BD91}
+.mghal-editorial-code b{color:#83B5E8;font-weight:700}
+.mghal-editorial-code i{display:inline-block;width:6px;height:12px;margin-inline-start:3px;vertical-align:-2px;background:currentColor;animation:mghal-code-caret 1s steps(2,end) infinite}
+.mghal-editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mghal-editorial-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:14px;
+  min-width:0;
+  padding:clamp(18px,2vw,25px);
+  border:1px solid var(--mghal-card-border,rgba(182,154,98,.2));
+  border-radius:var(--mghal-card-radius,14px);
+  background:var(--mghal-card-bg,rgba(255,255,255,.025));
+  box-shadow:var(--mghal-card-shadow,0 10px 28px rgba(0,0,0,.08));
+  transition:transform 220ms cubic-bezier(.2,.72,.25,1),border-color 220ms ease,background 220ms ease;
+}
+.mghal-editorial-index{color:var(--mghal-brand-gold,#B69A62);font-size:.78rem;font-weight:800;letter-spacing:.08em;padding-block-start:5px}
+.mghal-editorial-card h3{font-size:1.08rem;line-height:1.55;margin:0 0 9px;color:inherit}
+.mghal-editorial-card p{margin:0;color:var(--mghal-muted-text,#A8B2BF);font-size:.96rem;line-height:1.95;overflow-wrap:anywhere}
+.mghal-editorial-depth[dir=rtl] .mghal-editorial-heading>div>span{letter-spacing:0}
+.mghal-editorial-depth[dir=rtl] .mghal-editorial-card{grid-template-columns:minmax(0,1fr) 42px}
+.mghal-editorial-depth[dir=rtl] .mghal-editorial-index{grid-column:2;grid-row:1}
+.mghal-editorial-depth[dir=rtl] .mghal-editorial-card>div{grid-column:1;grid-row:1}
+.mghal-editorial-depth[dir=rtl] .mghal-editorial-heading h2{letter-spacing:0}
+html[data-mghal-theme=light] .mghal-editorial-art{background:linear-gradient(145deg,rgba(30,58,138,.045),rgba(229,133,10,.025));box-shadow:0 18px 42px rgba(15,41,88,.06)}
+html[data-mghal-theme=light] .mghal-editorial-code{background:#0F2958;color:#fff}
+html[data-mghal-theme=light] .mghal-editorial-card{background:var(--mghal-card-bg,#fff);border-color:var(--mghal-card-border,rgba(15,41,88,.13));box-shadow:var(--mghal-card-shadow,0 8px 24px rgba(15,41,88,.045))}
+html[data-mghal-theme=light] .mghal-editorial-card p,html[data-mghal-theme=light] .mghal-editorial-heading>div>p{color:var(--mghal-muted-text,#52627A)}
+@media(hover:hover) and (pointer:fine){.mghal-editorial-card:hover{transform:translateY(-3px);border-color:var(--mghal-brand-gold,#B69A62)}}
+@media(max-width:850px){.mghal-editorial-heading{grid-template-columns:1fr}.mghal-editorial-art{max-width:620px;width:100%;margin-inline:auto}.mghal-editorial-art svg{max-height:230px}}
+@media(max-width:620px){.mghal-editorial-depth{padding:38px 16px}.mghal-editorial-grid{grid-template-columns:1fr}.mghal-editorial-card{padding:18px;gap:10px}.mghal-editorial-heading h2{font-size:clamp(1.65rem,8vw,2.2rem)}.mghal-editorial-heading>div>p{font-size:.98rem}.mghal-editorial-art{padding:4px}.mghal-editorial-code{inset-inline-start:12px;inset-block-end:12px;font-size:.62rem}}
+@keyframes mghal-circuit-flow{to{stroke-dashoffset:-210}}
+@keyframes mghal-art-pulse{0%{transform:scale(.7);opacity:.8}75%,100%{transform:scale(1.8);opacity:0}}
+@keyframes mghal-code-caret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.mghal-editorial-depth *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
