@@ -8,6 +8,8 @@ const detail = read('../app/organizations/[slug]/page.tsx');
 const styles = read('../app/organizations/organizations.css');
 const header = read('../app/components/SiteHeader.tsx');
 const layout = read('../app/layout.tsx');
+const capture = read('./capture-organizations-acceptance.mjs');
+const workflow = read('../.github/workflows/mghal-next-quality.yml');
 
 assert.match(data, /slug: 'alaosimi-business-systems'/);
 assert.match(data, /slug: 'alaosimi-education-technology'/);
