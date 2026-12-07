@@ -18,7 +18,7 @@ export async function generateMetadata():Promise<Metadata>{
  };
 }
 export default async function AboutPage({searchParams}:{searchParams?:Promise<{track?:string}>}){
- const [locale,params]=await Promise.all([cookies(),searchParams??Promise.resolve({})]);
+ const [locale,params]=await Promise.all([cookies(),searchParams??Promise.resolve({} as {track?:string})]);
  const isEn=locale.get('portfolio-locale')?.value==='en';
  const initialTrack=params.track==='journey'?'personal':'professional';
  return isEn?<AboutTabsEnglish initialTrack={initialTrack}/>:<AboutTabs initialTrack={initialTrack}/>;
