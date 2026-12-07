@@ -3,6 +3,7 @@ import {cookies} from 'next/headers';
 import './globals.css';
 import './mghal-portfolio.css';
 import './certificates/certificate-ui.css';
+import './site-experience-v1.css';
 import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
 import MobileBottomNav from './components/MobileBottomNav';
