@@ -36,10 +36,25 @@ export default function SiteExperience() {
       document.body.appendChild(script);
     });
 
-    void (async () => {
-      await loadScript('/assets/visitor-tracking.js');
-      await loadScript('/assets/social-engagement.js');
-    })();
+    let launchTimer: number | undefined;
+    const launchEngagement = () => {
+      // The legacy enhancer mutates DOM nodes. Defer it until the document has
+      // completed loading and React's initial hydration work has settled.
+      launchTimer = window.setTimeout(() => {
+        void (async () => {
+          await loadScript('/assets/visitor-tracking.js');
+          await loadScript('/assets/social-engagement.js');
+        })();
+      }, 1500);
+    };
+
+    if (document.readyState === 'complete') launchEngagement();
+    else window.addEventListener('load', launchEngagement, { once: true });
+
+    return () => {
+      window.removeEventListener('load', launchEngagement);
+      if (launchTimer !== undefined) window.clearTimeout(launchTimer);
+    };
   }, []);
 
   useEffect(() => {

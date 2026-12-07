@@ -50,9 +50,9 @@ export function middleware(request:NextRequest){
   }
 
   if(pathname==='/en'||pathname==='/en/'||pathname.startsWith('/en/')){
-    request.cookies.set('portfolio-locale','en');
     const requestHeaders=new Headers(request.headers);
-    requestHeaders.set('cookie',request.cookies.toString());
+    // Mark the internal rewrite so a persisted English cookie does not redirect it back to /en.
+    requestHeaders.set('x-mghal-locale-rewrite','en');
     const destination=request.nextUrl.clone();
     destination.pathname=pathname==='/en'||pathname==='/en/'?'/':pathname.slice(3);
     return setEnglishLocale(
@@ -63,7 +63,7 @@ export function middleware(request:NextRequest){
 
   const locale=request.cookies.get('portfolio-locale')?.value;
   const excluded=NON_PAGE_PATHS.has(pathname)||NON_PAGE_PREFIXES.some(prefix=>pathname.startsWith(prefix));
-  if(locale==='en'&&!excluded){
+  if(locale==='en'&&!excluded&&request.headers.get('x-mghal-locale-rewrite')!=='en'){
     const destination=request.nextUrl.clone();
     destination.pathname='/en'+(pathname==='/'?'':pathname);
     return NextResponse.redirect(destination,308);

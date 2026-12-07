@@ -225,7 +225,7 @@ const labs: Lab[] = [
 
 const filters = ['الكل', 'الدفاع والشبكات', 'التقييم الهجومي', 'التحقيق والاستجابة', 'أمن التطبيقات', 'أمن البيانات والهوية', 'الأجهزة والأنظمة المتخصصة', 'المحاكاة والتدريب'];
 
-export default function LabsExplorer() {
+export default function LabsExplorer({children}:{children?:import('react').ReactNode}) {
   const [selected, setSelected] = useState('network-defense');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('الكل');
@@ -440,7 +440,8 @@ export default function LabsExplorer() {
         </div>
       </section>
     </div>}
-  </main>;
+{children}
+</main>;
 }
 
 function TargetIcon() {

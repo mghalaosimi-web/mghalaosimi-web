@@ -4,6 +4,7 @@ import ContactPageEnglish from './ContactPageEnglish';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 import {ArrowLeft,ArrowUpLeft,ArrowUpRight,BrainCircuit,Code2,Github,GraduationCap,Instagram,Layers3,Linkedin,LockKeyhole,Mail,MessageSquareText,Microscope,ShieldCheck,Video,MessageCircle,Phone} from 'lucide-react';
 import ContactForm from '../../components/ContactForm';
+import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import styles from './contact.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -79,8 +80,11 @@ function ContactPageArabic(){
    <div className={styles.formPanel}><div className={styles.formPanelHead}><span>CONTACT FORM</span><span><i/> SECURE INBOX</span></div><ContactForm locale="ar"/></div>
   </section>
 
+  <SiteEditorialDepth section="contact" locale="ar"/>
   <footer className={styles.footer}><span>M.GH.AL</span><span>Building Systems. Engineering with Purpose.</span><a href="/">العودة إلى الرئيسية <ArrowLeft size={14}/></a></footer>
- </main>;
+ 
+    
+</main>;
 }
 
 

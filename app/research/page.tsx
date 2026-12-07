@@ -1,3 +1,4 @@
+import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import type {Metadata} from 'next';
 import {cookies} from 'next/headers';
 import Link from 'next/link';
@@ -85,7 +86,7 @@ const researchPrograms=[
 
 export default async function ResearchPage(){
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
-  return <main className="content-page rs-page">
+  return (<main className="content-page rs-page">
     <div className="rs-topline">
       <span>M.GH.AL / RESEARCH OFFICE</span>
       <span>APPLIED AI · SOFTWARE ENGINEERING · ENTERPRISE SYSTEMS</span>
@@ -181,6 +182,34 @@ export default async function ResearchPage(){
       </div>
     </section>
 
+
+    <section className="rs-method rs-references" aria-labelledby="rs-references-title">
+      <div>
+        <span className="rs-section-kicker">PRIMARY SOURCES / 03</span>
+        <h2 id="rs-references-title">{en?'Standards and primary references':'المعايير والمراجع الأولية'}</h2>
+        <p>{en
+          ?'These public standards inform the proposed study questions and evaluation design. They are reference material—not evidence that a study is completed, formally aligned, or independently validated.'
+          :'تُستخدم هذه المراجع العامة لتأطير أسئلة البحث وتصميم التقييم. وهي مصادر منهجية للاستئناس، وليست دليلاً على اكتمال بحث أو اعتماده أو تحقق مواءمة رسمية معه.'}</p>
+      </div>
+      <div className="rs-method-steps">
+        <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">
+          <b>01</b><strong>NIST AI Risk Management Framework</strong><small>{en?'Risk governance, mapping, measurement, and management':'حوكمة مخاطر الذكاء الاصطناعي وتحديدها وقياسها وإدارتها'}</small>
+        </a>
+        <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">
+          <b>02</b><strong>OWASP Top 10 for LLM Applications</strong><small>{en?'Security risks in LLM-enabled applications':'مخاطر أمن تطبيقات النماذج اللغوية الكبيرة'}</small>
+        </a>
+        <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noopener noreferrer">
+          <b>03</b><strong>OWASP Top 10 for Agentic Applications (2026)</strong><small>{en?'Agent identity, privilege, and action risks':'مخاطر هوية الوكلاء وصلاحياتهم وأفعالهم'}</small>
+        </a>
+        <a href="https://owasp.org/projects/artificial-intelligence-security-verification-standard-aisvs-docs" target="_blank" rel="noopener noreferrer">
+          <b>04</b><strong>OWASP AI Security Verification Standard</strong><small>{en?'Testable security requirements for AI systems':'متطلبات أمنية قابلة للاختبار للأنظمة المدعومة بالذكاء الاصطناعي'}</small>
+        </a>
+        <a href="https://csrc.nist.gov/Projects/ssdf" target="_blank" rel="noopener noreferrer">
+          <b>05</b><strong>NIST Secure Software Development Framework</strong><small>{en?'Secure software development practices':'ممارسات تطوير البرمجيات الآمنة'}</small>
+        </a>
+      </div>
+    </section>
+
     <aside className="rs-authorship-note">
       <div className="rs-note-icon"><Fingerprint/></div>
       <div>
@@ -195,10 +224,14 @@ export default async function ResearchPage(){
       </div>
     </aside>
 
-    <footer className="rs-footer">
+    <SiteEditorialDepth section="research" locale={en?'en':'ar'}/>
+  <footer className="rs-footer">
       <span>M.GH.AL / RESEARCH PORTFOLIO</span>
       <b>Building Knowledge. Engineering with Purpose.</b>
       <Link href="/contact">{en?'Professional contact':'التواصل المهني'} <ArrowUpLeft size={14}/></Link>
     </footer>
-  </main>;
+  
+    
+</main>
+  );
 }

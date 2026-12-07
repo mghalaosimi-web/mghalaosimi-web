@@ -1,0 +1,206 @@
+/* M.GH.AL experience layer — focused polish on the existing shared shell.
+   Keep route markup and page-specific systems intact; use logical properties for RTL/LTR. */
+:root {
+  --mghal-motion-fast: 140ms;
+  --mghal-motion-standard: 220ms;
+  --mghal-ease-standard: cubic-bezier(.2,.72,.25,1);
+  --mghal-shell-content: min(1180px, calc(100% - 48px));
+  --mghal-card-border: rgba(182,154,98,.2);
+  --mghal-card-highlight: rgba(255,255,255,.045);
+}
+
+html { scroll-padding-block-start: 88px; }
+body {
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(49,90,133,.13), transparent 34rem),
+    radial-gradient(ellipse at 8% 28%, rgba(182,154,98,.055), transparent 28rem),
+    var(--mghal-dark-bg, #0B1117);
+}
+
+.mghal-header {
+  border-color: var(--mghal-card-border);
+  background: color-mix(in srgb, var(--mghal-dark-bg, #0B1117) 91%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+}
+.mghal-primary-nav a {
+  min-height: 42px;
+  border-radius: 9px;
+  transition:
+    color var(--mghal-motion-fast) var(--mghal-ease-standard),
+    background-color var(--mghal-motion-fast) var(--mghal-ease-standard),
+    border-color var(--mghal-motion-fast) var(--mghal-ease-standard);
+}
+.mghal-primary-nav a[aria-current="page"] {
+  box-shadow: inset 0 -2px 0 var(--mghal-brand-gold, #B69A62);
+}
+.mghal-header-cta {
+  box-shadow: 0 2px 0 rgba(3,8,12,.38), 0 8px 18px rgba(0,0,0,.14);
+}
+.mghal-footer {
+  border-color: var(--mghal-card-border);
+  background: linear-gradient(180deg, var(--mghal-dark-surface, #111B26), var(--mghal-dark-bg, #0B1117));
+}
+.mghal-footer-nav a,
+.mghal-footer > div a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  transition: color var(--mghal-motion-fast) var(--mghal-ease-standard);
+}
+.mghal-mobile-bottom-nav {
+  padding-block-end: max(7px, env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--mghal-card-border);
+  background: color-mix(in srgb, var(--mghal-dark-bg, #0B1117) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+.mghal-mobile-bottom-nav-item {
+  min-height: 48px;
+  border-radius: 10px;
+  transition: color var(--mghal-motion-fast) var(--mghal-ease-standard),
+    background-color var(--mghal-motion-fast) var(--mghal-ease-standard);
+}
+.mghal-mobile-bottom-nav-item[aria-current="page"] {
+  background: rgba(182,154,98,.11);
+  color: var(--mghal-brand-gold-soft, #D2BD91);
+}
+
+.mghal-archive-hero {
+  isolation: isolate;
+  box-shadow: 0 22px 54px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.08);
+}
+.mghal-card,
+.mghal-stat,
+.mghal-skill-domain,
+.mghal-verification-card {
+  border-color: var(--mghal-card-border);
+  box-shadow: 0 10px 28px rgba(0,0,0,.11), inset 0 1px var(--mghal-card-highlight);
+}
+.mghal-card {
+  transition: transform var(--mghal-motion-standard) var(--mghal-ease-standard),
+    border-color var(--mghal-motion-standard) var(--mghal-ease-standard),
+    box-shadow var(--mghal-motion-standard) var(--mghal-ease-standard);
+}
+.mghal-card:focus-within {
+  border-color: var(--mghal-brand-gold, #B69A62);
+  box-shadow: 0 0 0 3px rgba(182,154,98,.13), 0 14px 32px rgba(0,0,0,.15);
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--mghal-focus-ring, #D2BD91);
+  outline-offset: 3px;
+}
+:where(button, a, input, textarea, select) {
+  scroll-margin-block: 96px;
+}
+.skip-link:focus {
+  position: fixed;
+  inset-block-start: max(10px, env(safe-area-inset-top));
+  inset-inline-start: 10px;
+  z-index: 1000;
+  border: 1px solid var(--mghal-brand-gold, #B69A62);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+/* The light theme uses the same hierarchy, with a deliberate navy/blue/amber palette. */
+html[data-mghal-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(30,58,138,.075), transparent 34rem),
+    var(--mghal-light-bg, #FFFFFF);
+}
+html[data-mghal-theme="light"] .mghal-header {
+  background: rgba(255,255,255,.92);
+  border-color: rgba(15,41,88,.12);
+  box-shadow: 0 8px 24px rgba(15,41,88,.07);
+}
+html[data-mghal-theme="light"] .mghal-primary-nav a[aria-current="page"] {
+  color: #0F2958;
+  background: rgba(30,58,138,.07);
+  border-color: rgba(30,58,138,.16);
+  box-shadow: inset 0 -2px 0 #E5850A;
+}
+html[data-mghal-theme="light"] .mghal-mobile-bottom-nav {
+  background: rgba(255,255,255,.95);
+  border-color: rgba(15,41,88,.13);
+}
+html[data-mghal-theme="light"] .mghal-mobile-bottom-nav-item[aria-current="page"] {
+  color: #0F2958;
+  background: rgba(229,133,10,.1);
+}
+html[data-mghal-theme="light"] .mghal-footer {
+  background: linear-gradient(180deg, #F3F5F7, #FFFFFF);
+  border-color: #DCE2E8;
+}
+html[data-mghal-theme="light"] :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline-color: #0F2958;
+}
+
+/* RTL/LTR-safe spacing and compact-screen containment. */
+[dir="rtl"] .mghal-archive,
+[dir="ltr"] .mghal-archive { margin-inline: auto; }
+.mghal-archive,
+.mghal-header,
+.mghal-footer,
+.mghal-grid,
+.mghal-card { min-width: 0; }
+@media (hover:hover) and (pointer:fine) {
+  .mghal-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(182,154,98,.42);
+    box-shadow: 0 18px 38px rgba(0,0,0,.17), inset 0 1px rgba(255,255,255,.055);
+  }
+}
+@media (max-width: 600px) {
+  :root { --mghal-shell-content: calc(100% - 28px); }
+  html { scroll-padding-block-start: 72px; }
+  .mghal-header { gap: 7px; }
+  .mghal-footer { gap: 13px; margin-block-start: 54px; }
+  .mghal-footer-nav { gap: 7px 12px; }
+  .mghal-mobile-bottom-nav { padding-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right)); }
+  .mghal-mobile-bottom-nav-item { min-width: 0; padding-inline: 3px; }
+  .mghal-mobile-bottom-nav-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Research references: readable source cards, with clear outbound-link affordance. */
+.rs-references .rs-method-steps a {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--mghal-card-border);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--mghal-card-highlight);
+  transition: border-color var(--mghal-motion-standard) var(--mghal-ease-standard),
+    transform var(--mghal-motion-standard) var(--mghal-ease-standard);
+}
+.rs-references .rs-method-steps a b { color: var(--mghal-brand-gold, #B69A62); }
+.rs-references .rs-method-steps a strong { line-height: 1.5; overflow-wrap: anywhere; }
+.rs-references .rs-method-steps a small { color: var(--mghal-muted-text, #94A3B8); line-height: 1.7; }
+.rs-references .rs-method-steps a:focus-visible { outline-offset: 4px; }
+@media (hover:hover) and (pointer:fine) {
+  .rs-references .rs-method-steps a:hover { transform: translateY(-2px); border-color: var(--mghal-brand-gold, #B69A62); }
+}
+html[data-mghal-theme="light"] .rs-references .rs-method-steps a {
+  background: #FFFFFF;
+  border-color: rgba(15,41,88,.14);
+}
+html[data-mghal-theme="light"] .rs-references .rs-method-steps a small { color: #52627A; }
+@media (max-width: 700px) {
+  .rs-references .rs-method-steps { grid-template-columns: 1fr; }
+  .rs-references .rs-method-steps a { padding: 15px; }
+}

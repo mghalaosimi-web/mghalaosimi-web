@@ -1,3 +1,4 @@
+import SiteEditorialDepth from "../components/SiteEditorialDepth";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import DiariesExperience from "./DiariesExperience";
@@ -34,5 +35,7 @@ export default async function DiariesPage({ searchParams }: { searchParams: Prom
       <p>{en ? "A public journal of learning, building, and documenting meaningful milestones." : "مساحة عامة لتوثيق التعلّم والعمل ومحطات التطوير والمشاريع."}</p>
     </header>
     <DiariesExperience posts={posts} en={en} hideStories initialTab={initialTab}/>
-  </main>;
+  
+    <SiteEditorialDepth section="diaries" locale={en?'en':'ar'}/>
+</main>;
 }

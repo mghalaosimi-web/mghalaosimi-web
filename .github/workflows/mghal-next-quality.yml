@@ -65,6 +65,9 @@ jobs:
           test -s artifacts/about-v2-acceptance/cv-print-preview.png
           test -s artifacts/about-v2-acceptance/header-ar-1440.png
           test -s artifacts/about-v2-acceptance/header-en-1440.png
+      - name: Capture bilingual content acceptance matrix (9 routes × 2 locales × 2 themes × 2 viewports)
+        run: |
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-content-matrix.mjs'
       - name: Upload certificate acceptance screenshots
         uses: actions/upload-artifact@v6
         with:
@@ -77,6 +80,13 @@ jobs:
         with:
           name: mghal-diaries-acceptance-375
           path: artifacts/diaries-acceptance/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload bilingual content acceptance screenshots
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-content-acceptance-ar-en-dark-light-375-1440
+          path: artifacts/content-acceptance/*.png
           if-no-files-found: error
           retention-days: 7
       - name: Upload About V2 review screenshots (flat archive, no nested ZIP)

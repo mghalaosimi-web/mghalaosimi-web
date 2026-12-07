@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdir} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+
+const playwrightModule=process.env.PLAYWRIGHT_MODULE;
+if(!playwrightModule) throw new Error('PLAYWRIGHT_MODULE must point to the installed Playwright package entry.');
+const {chromium}=await import(pathToFileURL(playwrightModule).href);
+const baseURL='http://127.0.0.1:3000';
+const outputDir='artifacts/content-acceptance';
+const routes=[
+  ['home','/'],['about','/about'],['skills','/skills'],['projects','/projects'],
+  ['labs','/labs'],['research','/research'],['credentials','/credentials'],
+  ['diaries','/diaries'],['contact','/contact']
+];
+const locales=['ar','en'];
+const themes=['dark','light'];
+const viewports=[{id:'375',width:375,height:900},{id:'1440',width:1440,height:1000}];
+await mkdir(outputDir,{recursive:true});
+const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}});
+let browser;
+const pageErrors=[];
+try{
+  let ready=false;
+  for(let i=0;i<60;i++){
+    try{const response=await fetch(baseURL+'/');if(response.ok){ready=true;break;}}catch{}
+    await new Promise(resolve=>setTimeout(resolve,1000));
+  }
+  if(!ready) throw new Error('Next.js production server did not become ready for content acceptance captures.');
+  browser=await chromium.launch({headless:true});
+  for(const locale of locales){
+    for(const theme of themes){
+      for(const viewport of viewports){
+        const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
+        await context.addCookies([{name:'portfolio-locale',value:locale,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
+        await context.addInitScript(value=>localStorage.setItem('mghal:theme',value),theme);
+        for(const [key,path] of routes){
+          const page=await context.newPage();
+          page.on('pageerror',error=>pageErrors.push({locale,theme,viewport:viewport.id,path,message:error.message,stack:error.stack||''}));
+          page.on('console',message=>{if(message.type()==='error'&&/hydration|did not match|server html|react error #418/i.test(message.text()))pageErrors.push({locale,theme,viewport:viewport.id,path,console:message.text()});});
+          const localizedPath=locale==='en'?'/en'+(path==='/'?'':path):path;
+          const response=await page.goto(baseURL+localizedPath,{waitUntil:'networkidle',timeout:60000});
+          assert.ok(response&&response.ok(),locale+'/'+theme+'/'+viewport.id+' '+path+' returned '+(response?.status()??'no response'));
+          await page.locator('main#main, main, [data-main-content]').first().waitFor({state:'visible',timeout:15000});
+          const metrics=await page.evaluate(()=>({
+            width:document.documentElement.clientWidth,
+            scrollWidth:document.documentElement.scrollWidth,
+            direction:document.documentElement.dir,
+            language:document.documentElement.lang
+          }));
+          assert.ok(metrics.scrollWidth<=metrics.width+1,
+            locale+'/'+theme+'/'+viewport.id+' '+path+' horizontal overflow: '+JSON.stringify(metrics));
+          assert.equal(metrics.language,locale,'Document language mismatch for '+path);
+          assert.equal(metrics.direction,locale==='ar'?'rtl':'ltr','Document direction mismatch for '+path);
+          const safeKey=key+'-'+locale+'-'+viewport.id+'-'+theme;
+          await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
+          await page.close();
+        }
+        await context.close();
+      }
+    }
+  }
+  assert.deepEqual(pageErrors,[],'Uncaught browser page errors: '+JSON.stringify(pageErrors,null,2));
+  console.log('Bilingual content acceptance passed: 72 screenshots across 9 routes × 2 locales × 2 themes × 2 viewports.');
+}finally{
+  if(browser) await browser.close();
+  server.kill('SIGTERM');
+}

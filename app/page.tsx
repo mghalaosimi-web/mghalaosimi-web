@@ -24,6 +24,7 @@ import {localizedAlternates,localizedSocialMetadata} from '../lib/seo';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
 import {getDailyPosts} from '../lib/mghal-api-runtime.mjs';
+import SiteEditorialDepth from './components/SiteEditorialDepth';
 
 export async function generateMetadata():Promise<Metadata>{
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
@@ -255,7 +256,8 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <Link href="/credentials" className="hv-button hv-button-ghost">الشهادات والمؤهلات <ArrowUpLeft size={16}/></Link>
       </section>
 
-      <section className="hv-contact" aria-labelledby="contact-title">
+      <SiteEditorialDepth section="home" locale={'ar'}/>
+  <section className="hv-contact" aria-labelledby="contact-title">
         <div className="hv-contact-orbit" aria-hidden="true"/>
         <div className="hv-contact-content">
           <p className="hv-kicker">04 / CONNECT & COLLABORATE</p>
@@ -278,7 +280,10 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         </div>
         <div className="hv-contact-index">M.GH.AL<span> / 2026</span></div>
       </section>
-    </main>
+        
+
+    
+</main>
   );
 }
 

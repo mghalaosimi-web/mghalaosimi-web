@@ -60,7 +60,9 @@ test('English static project URLs keep their locale prefix during internal rewri
  assert.ok(middleware.includes("const englishStaticProject=pathname.match(/^\\/en\\/projects\\/([^/]+)\\/?$/)"));
  assert.ok(middleware.includes("LEGACY_STATIC_PROJECT_SLUGS.has(englishStaticProject[1])"));
  assert.ok(middleware.includes("return setEnglishLocale(NextResponse.next(),request)"));
- assert.ok(middleware.includes("request.cookies.set('portfolio-locale','en')"));
+ assert.ok(middleware.includes("requestHeaders.set('x-mghal-locale-rewrite','en')"));
+ assert.ok(middleware.includes("request.headers.get('x-mghal-locale-rewrite')!=='en'"));
+ assert.doesNotMatch(middleware,/request\.cookies\.set\('portfolio-locale','en'\)/);
 });
 
 test('all English legacy static project pages are preserved as English HTML routes',()=>{
