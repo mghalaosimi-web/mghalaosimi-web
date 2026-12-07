@@ -36,7 +36,8 @@ try{
         await context.addInitScript(value=>localStorage.setItem('mghal:theme',value),theme);
         for(const [key,path] of routes){
           const page=await context.newPage();
-          page.on('pageerror',error=>pageErrors.push({locale,theme,viewport:viewport.id,path,message:error.message}));
+          page.on('pageerror',error=>pageErrors.push({locale,theme,viewport:viewport.id,path,message:error.message,stack:error.stack||''}));
+          page.on('console',message=>{if(message.type()==='error'&&/hydration|did not match|server html|react error #418/i.test(message.text()))pageErrors.push({locale,theme,viewport:viewport.id,path,console:message.text()});});
           const localizedPath=locale==='en'?'/en'+(path==='/'?'':path):path;
           const response=await page.goto(baseURL+localizedPath,{waitUntil:'networkidle',timeout:60000});
           assert.ok(response&&response.ok(),locale+'/'+theme+'/'+viewport.id+' '+path+' returned '+(response?.status()??'no response'));
