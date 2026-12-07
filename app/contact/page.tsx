@@ -87,5 +87,5 @@ function ContactPageArabic(){
 
 export default async function ContactPage(){
  const en = (await cookies()).get('portfolio-locale')?.value === 'en';
- return <>{en ? <ContactPageEnglish /> : <ContactPageArabic />}<SiteEditorialDepth section="contact" locale={en?'en':'ar'}/></>;
+ return en ? <ContactPageEnglish /> : <ContactPageArabic />;
 }
