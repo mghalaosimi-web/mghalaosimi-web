@@ -1,3 +1,4 @@
+import SiteEditorialDepth from '../components/SiteEditorialDepth';
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -436,7 +437,9 @@ export default function LabsExplorer() {
             <article className="lx-modal-panel"><h3><FileSearch/> المخرجات الفنية المتوقعة</h3><ul className="lx-modal-list">{current.outputs.map(item=><li key={item}><CheckCircle2/>{item}</li>)}</ul></article>
             <article className="lx-modal-panel"><h3><ShieldCheck/> حالة المسار</h3><p>{current.status}. المخرجات المعروضة تصف ما ينبغي إنتاجه عند التنفيذ، ولا تمثل نتائج منجزة دون أدلة فعلية.</p></article>
           </div>}
-          <footer className="lx-modal-foot"><span>LAB REF <b>{String(index).padStart(2,'0')}-{current.id.toUpperCase()}</b></span><span>AUTHORIZED · DOCUMENTED · REPEATABLE</span></footer>
+          <footer className="lx-modal-foot"><span>LAB REF <b>{String(index).padStart(2,'0')}-{current.id.toUpperCase()}</b></span><span>AUTHORIZED · DOCUMENTED · REPEAT
+    <SiteEditorialDepth section="labs" locale={'ar'}/>
+  ABLE</span></footer>
         </div>
       </section>
     </div>}
