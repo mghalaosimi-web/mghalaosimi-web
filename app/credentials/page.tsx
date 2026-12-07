@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { localizedAlternates } from "../../lib/seo";
 import { credentials } from "../../lib/credentials-data";
 import CredentialsCenter from "./CredentialsCenter";
+import SiteEditorialDepth from "../components/SiteEditorialDepth";
 
 export async function generateMetadata(): Promise<Metadata> {
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
@@ -42,5 +43,5 @@ export default async function CredentialsPage() {
     })),
   };
   const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><CredentialsCenter en={en} /></>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /><CredentialsCenter en={en} /><SiteEditorialDepth section="credentials" locale={en?'en':'ar'}/></>;
 }
