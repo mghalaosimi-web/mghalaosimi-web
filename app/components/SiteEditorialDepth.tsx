@@ -163,6 +163,18 @@ en:{eyebrow:'M.GH.AL / CONTACT & COLLABORATION',title:'Clear communication start
 }
 };
 
+type DiagramProfile={label:string;code:string;paths:string[];nodes:[number,number][]};
+const diagrams:Record<Section,DiagramProfile>={
+home:{label:'PRODUCT ARCHITECTURE',code:'compose(system, purpose)',paths:['M48 150H130L176 82H240L280 150H350L396 92H472','M130 150L176 220H240L280 150','M280 150H350L396 220H472'],nodes:[[48,150],[130,150],[176,82],[240,82],[176,220],[240,220],[350,150],[396,92],[396,220],[472,150]]},
+about:{label:'LEARNING JOURNEY',code:'grow(knowledge, practice)',paths:['M58 150H462','M120 150V92H220V150','M220 150V210H340V150','M340 150V92H430V150'],nodes:[[58,150],[120,150],[120,92],[220,92],[220,150],[220,210],[340,210],[340,150],[340,92],[430,92],[430,150],[462,150]]},
+skills:{label:'CAPABILITY NETWORK',code:'connect(skills, systems)',paths:['M260 150L130 78L70 150L130 222L260 150','M260 150L390 78L450 150L390 222L260 150','M130 78H390M130 222H390'],nodes:[[260,150],[130,78],[70,150],[130,222],[390,78],[450,150],[390,222],[260,78],[260,222]]},
+projects:{label:'SYSTEM DELIVERY PIPELINE',code:'build(project).verify()',paths:['M52 150H140L180 92H260L300 150H380L430 92H470','M140 150L180 208H260L300 150','M300 150H380L430 208H470'],nodes:[[52,150],[140,150],[180,92],[260,92],[180,208],[260,208],[300,150],[380,150],[430,92],[430,208],[470,150]]},
+labs:{label:'EXPERIMENT / OBSERVE / ITERATE',code:'measure(signal).repeat()',paths:['M48 150H105L130 150L155 80L190 220L225 112L260 176L292 150H470','M105 150H292','M190 220V252H350V150'],nodes:[[48,150],[105,150],[155,80],[190,220],[225,112],[260,176],[292,150],[350,252],[470,150]]},
+research:{label:'EVIDENCE & KNOWLEDGE GRAPH',code:'test(hypothesis, evidence)',paths:['M260 150L120 82L82 190L220 230L260 150','M260 150L400 82L438 190L300 230L260 150','M120 82H400M82 190H438'],nodes:[[260,150],[120,82],[82,190],[220,230],[400,82],[438,190],[300,230]]},
+credentials:{label:'VERIFIABLE LEARNING RECORD',code:'verify(credential.source)',paths:['M260 48L390 98V174Q390 230 260 260Q130 230 130 174V98Z','M190 150L240 198L334 104','M130 98H390'],nodes:[[260,48],[390,98],[390,174],[260,260],[130,174],[130,98],[190,150],[240,198],[334,104]]},
+diaries:{label:'MILESTONES OVER TIME',code:'record(progress, context)',paths:['M62 150H458','M120 150V88H220V150','M220 150V214H330V150','M330 150V88H420V150'],nodes:[[62,150],[120,150],[120,88],[220,88],[220,150],[220,214],[330,214],[330,150],[330,88],[420,88],[420,150],[458,150]]},
+contact:{label:'COLLABORATION NETWORK',code:'connect(people, purpose)',paths:['M260 150L110 72M260 150L410 72M260 150L110 228M260 150L410 228','M110 72H410M110 228H410'],nodes:[[260,150],[110,72],[410,72],[110,228],[410,228]]}
+};
 export default function SiteEditorialDepth({section,locale}:{section:Section;locale:Locale}){
  const entry=editorial[section][locale];
  return <section className="mghal-editorial-depth" aria-labelledby={`mghal-editorial-${section}-title`} lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
@@ -185,17 +197,17 @@ export default function SiteEditorialDepth({section,locale}:{section:Section;loc
        </pattern>
       </defs>
       <rect x="8" y="8" width="504" height="284" rx="18" fill={`url(#mghal-grid-${section})`} stroke="currentColor" strokeOpacity=".15"/>
-      <path className="mghal-art-path" d="M70 150H178L220 92H326L370 150H452M178 150L220 210H326L370 150" fill="none" stroke={`url(#mghal-flow-${section})`} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <path className="mghal-art-path mghal-art-path-alt" d="M70 150H178L220 92H326L370 150H452" fill="none" stroke="currentColor" strokeOpacity=".8" strokeWidth="2" strokeDasharray="5 9"/>
-      {[[70,150],[220,92],[326,92],[220,210],[326,210],[452,150],[370,150]].map(([x,y],i)=><g key={i}>
-       <circle cx={x} cy={y} r="19" fill="currentColor" fillOpacity=".08" stroke="currentColor" strokeOpacity=".5"/>
-       <circle cx={x} cy={y} r="5" fill="currentColor"/>
+      {diagrams[section].paths.map((path,index)=><path key={index} className={index===0?"mghal-art-path":"mghal-art-path mghal-art-path-alt"} d={path} fill="none" stroke={index===0?`url(#mghal-flow-${section})`:"currentColor"} strokeOpacity={index===0?1:.55} strokeWidth={index===0?2.7:1.8} strokeLinecap="round" strokeLinejoin="round"/>)}
+      {diagrams[section].nodes.map(([x,y],i)=><g key={i}>
+       <circle cx={x} cy={y} r="16" fill="currentColor" fillOpacity=".08" stroke="currentColor" strokeOpacity=".48"/>
+       <circle cx={x} cy={y} r="4.5" fill="currentColor"/>
       </g>)}
-      <rect x="188" y="126" width="144" height="48" rx="10" fill="currentColor" fillOpacity=".1" stroke="currentColor" strokeOpacity=".55"/>
-      <text x="260" y="155" textAnchor="middle" fill="currentColor" fontSize="12" fontFamily="monospace">M.GH.AL / SYSTEM</text>
-      <circle className="mghal-art-pulse" cx="70" cy="150" r="29" fill="none" stroke="currentColor" strokeOpacity=".65"/>
+      <rect x="174" y="124" width="172" height="52" rx="10" fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeOpacity=".65"/>
+      <text x="260" y="145" textAnchor="middle" fill="currentColor" fontSize="10" fontFamily="monospace">{diagrams[section].label}</text>
+      <text x="260" y="162" textAnchor="middle" fill="currentColor" fontSize="9" opacity=".75" fontFamily="monospace">M.GH.AL / {section.toUpperCase()}</text>
+      <circle className="mghal-art-pulse" cx="260" cy="150" r="31" fill="none" stroke="currentColor" strokeOpacity=".6"/>
      </svg>
-     <div className="mghal-editorial-code"><span>const</span> system = <b>design</b>(problem);<br/><span>await</span> system.<b>validate</b>();<i>_</i></div>
+     <div className="mghal-editorial-code"><span>const</span> workflow = <b>{diagrams[section].code}</b>;<br/><span>return</span> workflow.<b>verified</b> ? "ready" : "review";<i>_</i></div>
     </div>
    </div>
    <div className="mghal-editorial-grid">
