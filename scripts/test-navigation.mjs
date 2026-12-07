@@ -8,7 +8,7 @@ const tokens = readFileSync(new URL("../public/assets/design-tokens.css", import
 const legacyNav = readFileSync(new URL("../public/assets/section-rail.js", import.meta.url), "utf8");
 const legacyCss = readFileSync(new URL("../public/assets/section-rail.css", import.meta.url), "utf8");
 
-const routes = ["/", "/about", "/skills", "/projects", "/labs", "/research", "/credentials", "/photos", "/diaries", "/contact"];
+const routes = ["/", "/about", "/skills", "/projects", "/labs", "/research", "/credentials", "/photos", "/diaries", "/organizations", "/contact"];
 for (const route of routes) {
   assert.ok(header.includes(`href: '${route}'`), `Navigation is missing route ${route}`);
 }
@@ -76,4 +76,4 @@ assert.ok(legacyCss.includes(".site-menu-button") && legacyCss.includes("display
 
 assert.ok(header.includes("const currentIndex = links.findIndex((item) => pathname === item.href)"), "Page swipes must be limited to top-level routes and not exit nested project details.");
 assert.ok(header.includes("window.getComputedStyle(ancestor)") && header.includes("ancestor.scrollWidth > ancestor.clientWidth + 1"), "Nested horizontal scrollers must not be intercepted by page-swipe navigation.");
-console.log("Next.js navigation tests passed: 9 routes, sticky horizontal rail, RTL/LTR swipe, control guards, edge gestures, and shared brand tokens.");
+console.log("Next.js navigation tests passed: 10 routes, sticky horizontal rail, RTL/LTR swipe, control guards, edge gestures, and shared brand tokens.");
