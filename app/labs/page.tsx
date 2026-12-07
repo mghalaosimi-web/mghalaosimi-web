@@ -1,3 +1,4 @@
+import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import LabsExplorer from './LabsExplorer';
@@ -20,5 +21,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LabsPage() {
   const en = (await cookies()).get('portfolio-locale')?.value === 'en';
-  return en ? <LabsExplorerEnglish /> : <LabsExplorer />;
+  return <>{en ? <LabsExplorerEnglish /> : <LabsExplorer />}<SiteEditorialDepth section="labs" locale={en?'en':'ar'}/></>;
 }
