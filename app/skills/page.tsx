@@ -16,4 +16,4 @@ export async function generateMetadata():Promise<Metadata>{
   ...localizedSocialMetadata('/skills',en?'en':'ar',title,description),
  };
 }
-export default async function SkillsPage(){const locale=(await cookies()).get('portfolio-locale')?.value==='en'?'en':'ar';return <><SkillsExplorer locale={locale}/><SiteEditorialDepth section="skills" locale={locale}/></>}
+export default async function SkillsPage(){const locale=(await cookies()).get('portfolio-locale')?.value==='en'?'en':'ar';return <SkillsExplorer locale={locale}><SiteEditorialDepth section="skills" locale={locale}/></SkillsExplorer>}
