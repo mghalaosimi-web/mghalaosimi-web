@@ -63,3 +63,16 @@ Editorial boundaries retained in the expanded copy:
 - Source-level review is not a substitute for independent verification of every external repository or issuer record.
 - The GitHub Actions workflow and screenshot evidence must be checked against the final commit SHA after the content changes; earlier successful checks do not validate later commits.
 - Required visual matrix: Arabic and English × dark and light × 375px and 1440px, for Home, About, Skills, Projects, Labs, Research, Credentials, Diaries, and Contact.
+
+## In-flow visual integration revision
+
+The editorial layer is now rendered inside each page's existing primary content flow rather than as a sibling section after the page shell. Where a page has a contact/footer transition, the editorial chapter is positioned before that transition. It inherits the route's typography, content width, palette, and RTL/LTR direction; it no longer paints a separate full-width dark band.
+
+The visual language is code-generated and intentionally explanatory:
+- A large SVG system-flow illustration accompanies each section introduction.
+- Every editorial block includes its own compact SVG node/orbit diagram generated from React markup.
+- CSS keyframe motion animates data paths, orbit traces, and a code-caret motif. Motion is disabled under `prefers-reduced-motion`.
+- SVG and CSS are decorative only; the editorial text remains available as semantic HTML and does not depend on animation.
+- The illustration system uses the existing M.GH.AL navy/gold identity in dark mode and navy/blue/amber treatment in light mode. No raster stock imagery or generated human portraits are introduced.
+
+This is a presentation enhancement only. It adds no claims about project completion, certifications, research publication, measured performance, or independently verified outcomes.
