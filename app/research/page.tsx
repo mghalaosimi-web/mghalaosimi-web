@@ -1,7 +1,6 @@
 import type {Metadata} from 'next';
 import {cookies} from 'next/headers';
 import Link from 'next/link';
-import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import {
   ArrowUpLeft,
   ArrowUpRight,
@@ -230,7 +229,5 @@ export default async function ResearchPage(){
       <Link href="/contact">{en?'Professional contact':'التواصل المهني'} <ArrowUpLeft size={14}/></Link>
     </footer>
   </main>
-    <SiteEditorialDepth section="research" locale={en?'en':'ar'}/>
-    </>
   );
 }
