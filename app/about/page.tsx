@@ -22,5 +22,5 @@ export default async function AboutPage({searchParams}:{searchParams?:Promise<{t
  const [locale,params]=await Promise.all([cookies(),searchParams??Promise.resolve({} as {track?:string})]);
  const isEn=locale.get('portfolio-locale')?.value==='en';
  const initialTrack=params.track==='journey'?'personal':'professional';
- return <>{isEn?<AboutTabsEnglish initialTrack={initialTrack}/>:<AboutTabs initialTrack={initialTrack}/>}<SiteEditorialDepth section="about" locale={isEn?'en':'ar'}/></>;
+ return isEn?<AboutTabsEnglish initialTrack={initialTrack}><SiteEditorialDepth section="about" locale="en"/></AboutTabsEnglish>:<AboutTabs initialTrack={initialTrack}><SiteEditorialDepth section="about" locale="ar"/></AboutTabs>;
 }
