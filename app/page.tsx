@@ -279,12 +279,13 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         </div>
         <div className="hv-contact-index">M.GH.AL<span> / 2026</span></div>
       </section>
-    </main>
+        <SiteEditorialDepth section="home" locale="ar"/>
+  </main>
   );
 }
 
 export default async function Home(){
   const locale=(await cookies()).get('portfolio-locale')?.value;
   const posts=await getDailyPosts(50);
-  return locale==='en' ? <><HomePageEnglish posts={posts}/><SiteEditorialDepth section="home" locale="en"/></> : <><HomeArabic posts={posts}/><SiteEditorialDepth section="home" locale="ar"/></>;
+  return locale==='en' ? <HomePageEnglish posts={posts}/> : <HomeArabic posts={posts}/>;
 }
