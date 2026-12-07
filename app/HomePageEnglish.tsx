@@ -104,8 +104,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
     <a href="tel:+967776778675"><Phone size={18}/> Call <small>+967 776 778 675</small><ArrowUpRight size={14}/></a>
     <a href="https://wa.me/967773775747" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> WhatsApp <small>+967 773 775 747</small><ArrowUpRight size={14}/></a>
     <a href="tel:+967773775747"><Phone size={18}/> Call <small>+967 773 775 747</small><ArrowUpRight size={14}/></a></div>
-   <div className="
-hv-contact-index">M.GH.AL<span> / 2026</span></div>
+   <div className="hv-contact-index">M.GH.AL<span> / 2026</span></div>
   </section>
  
     <SiteEditorialDepth section="home" locale={'en'}/>
