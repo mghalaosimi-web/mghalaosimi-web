@@ -32,12 +32,12 @@ try{
     for(const theme of themes){
       for(const viewport of viewports){
         const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
-        await context.addCookies([{name:'portfolio-locale',value:locale,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
         await context.addInitScript(value=>localStorage.setItem('mghal:theme',value),theme);
         for(const [key,path] of routes){
           const page=await context.newPage();
           page.on('pageerror',error=>pageErrors.push({locale,theme,viewport:viewport.id,path,message:error.message}));
-          const response=await page.goto(baseURL+path,{waitUntil:'networkidle',timeout:60000});
+          const localizedPath=locale==='en'?'/en'+(path==='/'?'':path):path;
+          const response=await page.goto(baseURL+localizedPath,{waitUntil:'networkidle',timeout:60000});
           assert.ok(response&&response.ok(),locale+'/'+theme+'/'+viewport.id+' '+path+' returned '+(response?.status()??'no response'));
           await page.locator('main#main, main, [data-main-content]').first().waitFor({state:'visible',timeout:15000});
           const metrics=await page.evaluate(()=>({
