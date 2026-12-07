@@ -438,12 +438,13 @@ export default function LabsExplorer() {
             <article className="lx-modal-panel"><h3><ShieldCheck/> حالة المسار</h3><p>{current.status}. المخرجات المعروضة تصف ما ينبغي إنتاجه عند التنفيذ، ولا تمثل نتائج منجزة دون أدلة فعلية.</p></article>
           </div>}
           <footer className="lx-modal-foot"><span>LAB REF <b>{String(index).padStart(2,'0')}-{current.id.toUpperCase()}</b></span><span>AUTHORIZED · DOCUMENTED · REPEAT
-    <SiteEditorialDepth section="labs" locale={'ar'}/>
-  ABLE</span></footer>
+ABLE</span></footer>
         </div>
       </section>
     </div>}
-  </main>;
+  
+    <SiteEditorialDepth section="labs" locale={'ar'}/>
+</main>;
 }
 
 function TargetIcon() {
