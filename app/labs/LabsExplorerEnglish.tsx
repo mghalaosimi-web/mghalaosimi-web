@@ -440,8 +440,7 @@ export default function LabsExplorer() {
             <article className="lx-modal-panel"><h3><FileSearch/> Expected technical deliverables</h3><ul className="lx-modal-list">{current.outputs.map(item=><li key={item}><CheckCircle2/>{item}</li>)}</ul></article>
             <article className="lx-modal-panel"><h3><ShieldCheck/> Track status</h3><p>{current.status}. These items describe expected outputs; they are not completed results without supporting evidence.</p></article>
           </div>}
-          <footer className="lx-modal-foot"><span>LAB REF <b>{String(index).padStart(2,'0')}-{current.id.toUpperCase()}</b></span><span>AUTHORIZED · DOCUMENTED · REPEAT
-ABLE</span></footer>
+          <footer className="lx-modal-foot"><span>LAB REF <b>{String(index).padStart(2,'0')}-{current.id.toUpperCase()}</b></span><span>AUTHORIZED · DOCUMENTED · REPEATABLE</span></footer>
         </div>
       </section>
     </div>}
