@@ -1,7 +1,6 @@
 import {cookies} from 'next/headers';
 import ProjectsPageArabic from './ProjectsPageArabic';
 import ProjectsExplorerEnglish from './ProjectsExplorerEnglish';
-import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import type {Metadata} from 'next';
 import {localizedAlternates} from '../../lib/seo';
 export async function generateMetadata():Promise<Metadata>{
@@ -32,4 +31,4 @@ export async function generateMetadata():Promise<Metadata>{
     },
   };
 }
-export default async function ProjectsPage(){const en=(await cookies()).get('portfolio-locale')?.value==='en';return <>{en?<ProjectsExplorerEnglish/>:<ProjectsPageArabic/>}<SiteEditorialDepth section="projects" locale={en?'en':'ar'}/></>}
+export default async function ProjectsPage(){const en=(await cookies()).get('portfolio-locale')?.value==='en';return en?<ProjectsExplorerEnglish/>:<ProjectsPageArabic/>;}
