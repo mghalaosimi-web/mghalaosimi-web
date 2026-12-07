@@ -256,7 +256,8 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <Link href="/credentials" className="hv-button hv-button-ghost">الشهادات والمؤهلات <ArrowUpLeft size={16}/></Link>
       </section>
 
-      <section className="hv-contact" aria-labelledby="contact-title">
+      <SiteEditorialDepth section="home" locale={'ar'}/>
+  <section className="hv-contact" aria-labelledby="contact-title">
         <div className="hv-contact-orbit" aria-hidden="true"/>
         <div className="hv-contact-content">
           <p className="hv-kicker">04 / CONNECT & COLLABORATE</p>
@@ -281,7 +282,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
       </section>
         
 
-    <SiteEditorialDepth section="home" locale={'ar'}/>
+    
 </main>
   );
 }
