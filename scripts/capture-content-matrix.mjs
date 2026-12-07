@@ -17,7 +17,7 @@ const locales=['ar','en'];
 const themes=['dark','light'];
 const viewports=[{id:'375',width:375,height:900},{id:'1440',width:1440,height:1000}];
 await mkdir(outputDir,{recursive:true});
-const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}});
+const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env,NEXT_PRIVATE_TEST_HEADERS:'1'}});
 let browser;
 const pageErrors=[];
 try{
@@ -32,12 +32,13 @@ try{
     for(const theme of themes){
       for(const viewport of viewports){
         const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
+        await context.addCookies([{name:'portfolio-locale',value:locale,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
+        await context.setExtraHTTPHeaders({'x-mghal-content-acceptance':'1'});
         await context.addInitScript(value=>localStorage.setItem('mghal:theme',value),theme);
         for(const [key,path] of routes){
           const page=await context.newPage();
           page.on('pageerror',error=>pageErrors.push({locale,theme,viewport:viewport.id,path,message:error.message}));
-          const localizedPath=locale==='en'?'/en'+(path==='/'?'':path):path;
-          const response=await page.goto(baseURL+localizedPath,{waitUntil:'networkidle',timeout:60000});
+          const response=await page.goto(baseURL+path,{waitUntil:'networkidle',timeout:60000});
           assert.ok(response&&response.ok(),locale+'/'+theme+'/'+viewport.id+' '+path+' returned '+(response?.status()??'no response'));
           await page.locator('main#main, main, [data-main-content]').first().waitFor({state:'visible',timeout:15000});
           const metrics=await page.evaluate(()=>({
