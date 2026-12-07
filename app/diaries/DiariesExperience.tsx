@@ -19,7 +19,7 @@ const demoPosts:DailyPost[]=[
 ];
 function readSet(key:string):Set<string>{try{const value:unknown=JSON.parse(localStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value.filter((item):item is string=>typeof item==="string"):[])}catch{return new Set()}}
 function writeSet(key:string,values:Set<string>){try{localStorage.setItem(key,JSON.stringify([...values]))}catch{/* Storage can be unavailable. */}}
-function formatDate(value:string,en:boolean){const date=new Date(value);if(Number.isNaN(date.getTime()))return"";return new Intl.DateTimeFormat(en?"en":"ar",{dateStyle:"medium"}).format(date)}
+function formatDate(value:string,en:boolean){const date=new Date(value);if(Number.isNaN(date.getTime()))return"";return new Intl.DateTimeFormat(en?"en":"ar",{dateStyle:"medium",timeZone:"UTC"}).format(date)}
 export default function DiariesExperience({posts,en=false,compact=false,hideStories=false,initialTab="diaries"}:Props){
  const [filter,setFilter]=useState<"all"|DailyPost["tag"]>("all"),[tab,setTab]=useState<"diaries"|"reels">(initialTab);
  const [liked,setLiked]=useState<Set<string>>(new Set()),[saved,setSaved]=useState<Set<string>>(new Set()),[counts,setCounts]=useState<Record<string,number>>({});
