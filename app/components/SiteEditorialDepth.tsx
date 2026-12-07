@@ -168,9 +168,35 @@ export default function SiteEditorialDepth({section,locale}:{section:Section;loc
  return <section className="mghal-editorial-depth" aria-labelledby={`mghal-editorial-${section}-title`} lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
   <div className="mghal-editorial-inner">
    <div className="mghal-editorial-heading">
-    <span>{entry.eyebrow}</span>
-    <h2 id={`mghal-editorial-${section}-title`}>{entry.title}</h2>
-    <p>{entry.lead}</p>
+    <div className="mghal-editorial-copy">
+     <span>{entry.eyebrow}</span>
+     <h2 id={`mghal-editorial-${section}-title`}>{entry.title}</h2>
+     <p>{entry.lead}</p>
+    </div>
+    <div className="mghal-editorial-art" aria-hidden="true">
+     <svg viewBox="0 0 520 300" role="presentation">
+      <defs>
+       <linearGradient id={`mghal-flow-${section}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="currentColor" stopOpacity=".9"/>
+        <stop offset="1" stopColor="currentColor" stopOpacity=".18"/>
+       </linearGradient>
+       <pattern id={`mghal-grid-${section}`} width="22" height="22" patternUnits="userSpaceOnUse">
+        <path d="M22 0H0V22" fill="none" stroke="currentColor" strokeOpacity=".09" strokeWidth="1"/>
+       </pattern>
+      </defs>
+      <rect x="8" y="8" width="504" height="284" rx="18" fill={`url(#mghal-grid-${section})`} stroke="currentColor" strokeOpacity=".15"/>
+      <path className="mghal-art-path" d="M70 150H178L220 92H326L370 150H452M178 150L220 210H326L370 150" fill="none" stroke={`url(#mghal-flow-${section})`} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="mghal-art-path mghal-art-path-alt" d="M70 150H178L220 92H326L370 150H452" fill="none" stroke="currentColor" strokeOpacity=".8" strokeWidth="2" strokeDasharray="5 9"/>
+      {[[70,150],[220,92],[326,92],[220,210],[326,210],[452,150],[370,150]].map(([x,y],i)=><g key={i}>
+       <circle cx={x} cy={y} r="19" fill="currentColor" fillOpacity=".08" stroke="currentColor" strokeOpacity=".5"/>
+       <circle cx={x} cy={y} r="5" fill="currentColor"/>
+      </g>)}
+      <rect x="188" y="126" width="144" height="48" rx="10" fill="currentColor" fillOpacity=".1" stroke="currentColor" strokeOpacity=".55"/>
+      <text x="260" y="155" textAnchor="middle" fill="currentColor" fontSize="12" fontFamily="monospace">M.GH.AL / SYSTEM</text>
+      <circle className="mghal-art-pulse" cx="70" cy="150" r="29" fill="none" stroke="currentColor" strokeOpacity=".65"/>
+     </svg>
+     <div className="mghal-editorial-code"><span>const</span> system = <b>design</b>(problem);<br/><span>await</span> system.<b>validate</b>();<i>_</i></div>
+    </div>
    </div>
    <div className="mghal-editorial-grid">
     {entry.blocks.map((block,index)=><article className="mghal-editorial-card" key={block.heading}>
