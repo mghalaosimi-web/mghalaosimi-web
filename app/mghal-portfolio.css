@@ -998,3 +998,6 @@ html[data-mghal-theme="dark"] body:has(.ab2){background:#0B1220!important;color:
 .ab2-stage-title h3{margin:0;color:var(--ab2-text);font-size:clamp(17px,2vw,21px);line-height:1.7}
 .ab2-professional-timeline .ab2-milestone-card p{max-width:900px}
 @media(max-width:420px){.ab2-stage-title{align-items:flex-start;gap:9px}.ab2-stage-title .ab2-panel-icon{flex-basis:36px;width:36px;height:36px}}
+
+/* Organizations navigation item: preserve all primary destinations on wide desktop layouts. */
+@media(min-width:1051px){.mghal-primary-nav a{padding-inline:3px;font-size:10px;letter-spacing:-.035em}}
