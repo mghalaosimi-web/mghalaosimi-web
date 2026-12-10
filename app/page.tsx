@@ -30,7 +30,7 @@ export async function generateMetadata():Promise<Metadata>{
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
   const title=en
     ?'M.GH.AL | Full-Stack Developer & Software Engineer'
-    :'محمد غالب العصيمي | M.GH.AL';
+    :'محمد غالب ناصر العصيمي | M.GH.AL';
   const description=en
     ?'The official profile of Mohammed Ghaleb Alaosimi (محمد غالب ناصر العصيمي), known as M.GH.AL — Full-Stack Developer, Software Engineer and Information Technology student in Yemen.'
     :'الملف الشخصي الرسمي لمحمد غالب العصيمي (محمد غالب ناصر العصيمي)، مطور برمجيات شامل ومهندس برمجيات وطالب تقنية معلومات في كلية المنار باليمن، تحت الهوية المهنية M.GH.AL.';
@@ -94,7 +94,10 @@ function ProjectArtwork({slug,name,stack}:{slug:string;name:string;stack:string[
 }
 
 function HomeArabic({posts}:{posts:DailyPost[]}){
-  const featured=projects.filter(project=>project.featured).slice(0,3);
+  const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>{
+    const project=projects.find(item=>item.slug===slug);
+    return project?[project]:[];
+  });
   return (
     <main id="main" className="home-v2">
       <section className="hv-hero" aria-labelledby="home-title">
@@ -106,7 +109,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
             <span className="hv-overline-line"/>
           </div>
           <p className="hv-role">FULL-STACK DEVELOPMENT <i>×</i> SOFTWARE ENGINEERING</p>
-          <h1 id="home-title">محمد غالب <span>العصيمي</span></h1>
+          <h1 id="home-title">محمد غالب ناصر <span>العصيمي</span></h1>
           <a className="hv-hero-orcid" href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer">
             <span className="hv-orcid-mark">iD</span>
             <span>المعرّف الأكاديمي الدولي للباحث</span>
@@ -132,7 +135,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
           <div className="hv-portrait-grid" aria-hidden="true"/>
           <Image
             src="/assets/images/mghal-profile-primary.jpg"
-            alt="محمد غالب العصيمي — M.GH.AL"
+            alt="محمد غالب ناصر العصيمي — M.GH.AL"
             fill
             priority
             sizes="(max-width: 640px) 90vw, 42vw"
@@ -147,8 +150,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <div className="hv-scroll-cue"><span/> SCROLL TO EXPLORE</div>
       </section>
 
-      <StoryRail posts={posts}/>
-      <DiariesExperience posts={posts} compact hideStories/>
+
 
       <section className="hv-biography" aria-labelledby="biography-title">
         <div className="hv-section-top"><span>01 / PROFESSIONAL PROFILE</span><span>ABOUT THE ENGINEER</span></div>
@@ -159,36 +161,10 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
             <span className="hv-biography-signature">MOHAMMED GHALEB ALAOSIMI · M.GH.AL</span>
           </div>
           <div className="hv-biography-copy">
-            <p className="hv-biography-lead">أنا محمد غالب العصيمي، واسمي الكامل محمد غالب ناصر العصيمي، المعروف مهنياً باسم M.GH.AL. أدرس بكالوريوس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا باليمن، وأعمل كمطور برمجيات شامل على تحويل الأفكار والاحتياجات الواقعية إلى منتجات رقمية وأنظمة مترابطة قابلة للاستخدام والتطوير.</p>
-            <p>أتعامل مع تطوير البرمجيات باعتباره دورة هندسية متكاملة تبدأ بفهم المشكلة وتحليل المتطلبات، ثم تصميم تجربة الاستخدام وبنية النظام، وبناء الواجهات والخدمات وواجهات API، وربط قواعد البيانات، وضبط الصلاحيات، والاختبار، والنشر، ومراقبة الجودة. لا أركز على شكل الواجهة وحده؛ بل أهتم بما يحدث خلفها من منطق أعمال، واتساق بيانات، وأمان، وأداء، وقابلية للصيانة.</p>
-            <p>أهتم خصوصاً بالأنظمة المؤسسية وتطبيقات الإدارة وتخطيط موارد المؤسسات (ERP)، وبناء وحدات مترابطة لإدارة المستخدمين والأدوار والصلاحيات والعمليات والبيانات. كما أعمل على منتجات رقمية عربية تراعي اتجاه الكتابة من اليمين إلى اليسار (RTL)، وتدعم العربية والإنجليزية، وتضع سهولة الاستخدام وإمكانية الوصول في صميم التصميم.</p>
-            <p>تشمل أدوات عملي وتقنياتي JavaScript وTypeScript وReact وNext.js وNode.js، إلى جانب Python وC# وFlutter، وقواعد البيانات PostgreSQL وSQLite، وأدوات Prisma وFirebase وSupabase، وتقنيات Docker وGit وبيئات النشر السحابي. أختار التقنية وفق متطلبات المشروع، وأتعامل معها ضمن بنية واضحة واختبارات قابلة للتكرار، لا لمجرد إضافة أسماء إلى قائمة المهارات.</p>
-            <p>يمتد اهتمامي إلى الذكاء الاصطناعي التطبيقي وهندسة الأنظمة التي تستخدم الوكلاء الذكيين، خصوصاً في بيئات ERP التي تتطلب صلاحيات محدودة وتنفيذاً مضبوطاً ومراجعة بشرية للعمليات الحساسة. وأهتم كذلك بأمن التطبيقات، وتصميم قواعد البيانات، والأنظمة التي تعمل في ظروف اتصال محدودة، وتوثيق القرارات التقنية بصورة تساعد على فهم المشروع واستمراره.</p>
-            <p>أطوّر مشاريعي من خلال دورات قصيرة من التخطيط والتنفيذ والتحقق والتحسين، وأفضّل توثيق حالة كل ميزة بوضوح، والتمييز بين ما هو تجريبي وما هو منشور وما اكتمل اختباره. هدفي بناء حلول عملية موثوقة، وهوية تقنية تعكس العمل الحقيقي، وتعاون مهني قائم على الوضوح والجودة والتعلّم المستمر.</p>
-            <div className="hv-biography-tags"><span>FULL-STACK ENGINEERING</span><span>ERP & RBAC</span><span>APPLIED AI</span><span>ARABIC RTL</span><span>DATABASE DESIGN</span><span>CLOUD & DELIVERY</span></div>
+            <p className="hv-biography-lead">أنا محمد غالب ناصر العصيمي، وأستخدم الهوية المهنية M.GH.AL. أدرس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا، وأطوّر البرمجيات والأنظمة الرقمية مع اهتمام بهندسة التطبيقات والأنظمة المؤسسية.</p>
+            <p>يركّز عملي واهتمامي على فهم المتطلبات، وتصميم بنية قابلة للصيانة، وتطوير تطبيقات الويب وواجهات API، وربط قواعد البيانات، وبناء حلول ERP وتجارب عربية ثنائية اللغة تراعي RTL. أعمل بالتقنيات والأدوات المثبتة في مشاريعي، وأميّز بين ما نُشر وما يزال قيد التطوير.</p>
+            <Link href="/about" className="hv-text-link">التعرّف على السيرة والمسار الشخصي والأكاديمي <ArrowUpLeft size={16}/></Link>
           </div>
-        </div>
-      </section>
-
-      <section className="hv-disciplines" aria-labelledby="disciplines-title">
-        <div className="hv-section-top"><span>01 / PROFESSIONAL FOCUS</span><span>CORE DISCIPLINES</span></div>
-        <div className="hv-section-intro">
-          <div>
-            <p className="hv-kicker">WHAT I BUILD</p>
-            <h2 id="disciplines-title">ثلاثة مسارات،<br/><em>رؤية هندسية واحدة.</em></h2>
-          </div>
-          <p>أجمع بين هندسة البرمجيات والأنظمة المؤسسية وتجربة المستخدم لبناء حلول تقنية عملية، واضحة البنية، وقابلة للتطوير.</p>
-        </div>
-        <div className="hv-discipline-grid">
-          {disciplines.map(item=>{
-            const Icon=item.icon;
-            return <article className="hv-discipline-card" key={item.number}>
-              <div className="hv-card-head"><Icon size={23} strokeWidth={1.5}/><span>{item.number}</span></div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <div className="hv-card-rule"/>
-            </article>;
-          })}
         </div>
       </section>
 
@@ -214,6 +190,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
               <div className="hv-project-copy">
                 <span className="hv-project-label">{project.label}</span>
                 <h3>{project.name}</h3>
+                <small className="hv-project-status">{project.status}</small>
                 <p>{project.summary}</p>
               </div>
               <div className="hv-project-bottom">
@@ -222,6 +199,28 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
               </div>
             </Link></div>
           ))}
+        </div>
+      </section>
+
+<section className="hv-disciplines" aria-labelledby="disciplines-title">
+        <div className="hv-section-top"><span>01 / PROFESSIONAL FOCUS</span><span>CORE DISCIPLINES</span></div>
+        <div className="hv-section-intro">
+          <div>
+            <p className="hv-kicker">WHAT I BUILD</p>
+            <h2 id="disciplines-title">ثلاثة مسارات،<br/><em>رؤية هندسية واحدة.</em></h2>
+          </div>
+          <p>أجمع بين هندسة البرمجيات والأنظمة المؤسسية وتجربة المستخدم لبناء حلول تقنية عملية، واضحة البنية، وقابلة للتطوير.</p>
+        </div>
+        <div className="hv-discipline-grid">
+          {disciplines.map(item=>{
+            const Icon=item.icon;
+            return <article className="hv-discipline-card" key={item.number}>
+              <div className="hv-card-head"><Icon size={23} strokeWidth={1.5}/><span>{item.number}</span></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <div className="hv-card-rule"/>
+            </article>;
+          })}
         </div>
       </section>
 
@@ -256,6 +255,8 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <Link href="/credentials" className="hv-button hv-button-ghost">الشهادات والمؤهلات <ArrowUpLeft size={16}/></Link>
       </section>
 
+      <StoryRail posts={posts}/>
+      <DiariesExperience posts={posts} compact hideStories/>
       <SiteEditorialDepth section="home" locale={'ar'}/>
   <section className="hv-contact" aria-labelledby="contact-title">
         <div className="hv-contact-orbit" aria-hidden="true"/>
