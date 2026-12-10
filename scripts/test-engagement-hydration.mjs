@@ -24,6 +24,7 @@ assert.ok(engagement.includes("a.mghal-header-cta") && engagement.includes("retu
 assert.ok(engagement.includes('if(!config.enabled)throw new Error(words.googleDisabled);'), 'A disabled Google OAuth configuration must not redirect the visitor to the follow choices.');
 assert.ok(engagement.includes("feedback.setAttribute('role','status')") && engagement.includes("feedback.setAttribute('aria-live','polite')"), 'Header OAuth failures must be announced accessibly.');
 assert.ok(!engagement.includes('location.assign(link.href)'), 'The header OAuth flow must never fall back to the name/anonymous follow section.');
+assert.ok(api.includes('INSERT INTO follower_project_follows(follower_id,project_slug,created_at) SELECT ?,project_slug,created_at FROM follower_project_follows WHERE follower_id=? ON CONFLICT(follower_id,project_slug) DO NOTHING') && api.includes('DELETE FROM follower_project_follows WHERE follower_id=?'), 'Merging Google identities must preserve project follows and remove the old follower links.');
 assert.ok(layout.includes('id="mghal-engagement-slot"'), 'A stable engagement mount point must exist.');
 assert.ok(layout.includes('suppressHydrationWarning'), 'The externally populated mount point must suppress expected hydration noise.');
 assert.ok(layout.includes('pb-20 md:pb-0'), 'Main page content must clear the fixed mobile navigation.');
