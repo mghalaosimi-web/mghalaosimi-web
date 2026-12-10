@@ -57,10 +57,10 @@ try{
             .map(image=>({src:image.currentSrc||image.src,alt:image.alt})));
           assert.deepEqual(brokenImages,[],locale+'/'+theme+'/'+viewport.id+' '+path+' contains broken images: '+JSON.stringify(brokenImages));
           if(path==='/'){
-            const portraitSelector='img[src*="mghal-profile-primary.jpg"]';
+            const portraitSelector='img[alt="محمد غالب ناصر العصيمي — M.GH.AL"]';
             await page.locator(portraitSelector).first().waitFor({state:'attached',timeout:15000});
             await page.waitForFunction(()=>{
-              const image=Array.from(document.images).find(item=>item.src.includes('mghal-profile-primary.jpg'));
+              const image=Array.from(document.images).find(item=>item.alt==='محمد غالب ناصر العصيمي — M.GH.AL');
               return Boolean(image&&image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
             },null,{timeout:20000});
             const portrait=await page.locator(portraitSelector).evaluateAll(images=>images.map(image=>({
