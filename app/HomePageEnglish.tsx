@@ -27,7 +27,6 @@ const skillGroups=[
 export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
  const featured=projects.filter(project=>project.featured).slice(0,3);
  return <main id="main" className="home-v2" dir="ltr">
-  <StoryRail en posts={posts}/>
   <section className="hv-hero" aria-labelledby="home-title">
    <div className="hv-hero-grid" aria-hidden="true"/>
    <div className="hv-hero-copy">
@@ -54,6 +53,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    <div id="mghal-home-follow-slot" className="hv-home-follow-slot"/>
    <div className="hv-scroll-cue"><span/> SCROLL TO EXPLORE</div>
   </section>
+  <StoryRail en posts={posts}/>
   <DiariesExperience posts={posts} compact en hideStories/>
   <section className="hv-biography" aria-labelledby="biography-title">
    <div className="hv-section-top"><span>01 / PROFESSIONAL PROFILE</span><span>ABOUT THE ENGINEER</span></div>
