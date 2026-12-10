@@ -8,6 +8,7 @@ import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
 import MobileBottomNav from './components/MobileBottomNav';
 import {siteJsonLd} from '../lib/structured-data';
+import { Analytics } from '@vercel/analytics/next';
 
 const profilePortrait='/assets/images/mghal-profile-primary.jpg';
 
@@ -85,6 +86,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
           </div>
         </footer>
         <MobileBottomNav isEn={isEn}/>
+        <Analytics />
       </body>
     </html>
   );
