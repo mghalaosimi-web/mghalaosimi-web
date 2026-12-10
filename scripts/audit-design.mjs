@@ -15,10 +15,10 @@ const legacyThemeCss = readFileSync(new URL("../public/assets/theme.css", import
 const adminHtml = readFileSync(new URL("../public/admin/index.html", import.meta.url), "utf8");
 
 const tokens = {
-  "--mghal-brand-navy": "#172B4D",
+  "--mghal-brand-navy": "#0B1220",
   "--mghal-brand-blue": "#315A85",
-  "--mghal-brand-gold": "#B69A62",
-  "--mghal-dark-bg": "#0B1117",
+  "--mghal-brand-gold": "#D4AF37",
+  "--mghal-dark-bg": "#0B1220",
   "--mghal-dark-surface": "#111B26",
   "--mghal-dark-surface-raised": "#172431",
   "--mghal-dark-text": "#EEE9DF",
@@ -29,8 +29,8 @@ const tokens = {
   "--mghal-dark-border-cool": "rgba(174, 184, 187, .14)",
   "--mghal-dark-muted-strong": "#82929D",
   "--mghal-dark-text-soft": "#D5D0C6",
-  "--mghal-dark-border-soft": "rgba(182, 154, 98, .14)",
-  "--mghal-dark-border-strong": "rgba(182, 154, 98, .48)",
+  "--mghal-dark-border-soft": "rgba(212, 175, 55, .14)",
+  "--mghal-dark-border-strong": "rgba(212, 175, 55, .48)",
   "--mghal-state-success": "#5AAB84",
   "--mghal-state-warning": "#D0A05A",
   "--mghal-state-danger": "#D06D6D",
