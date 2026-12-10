@@ -13,11 +13,11 @@ const profilePortrait='/assets/images/mghal-profile-primary.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mghalaosimi-web.vercel.app'),
-  title: { default: 'محمد غالب العصيمي | M.GH.AL', template: '%s | M.GH.AL' },
-  description: 'الملف الشخصي الرسمي لمحمد غالب العصيمي (محمد غالب ناصر العصيمي) — مطور Full-Stack وطالب تقنية معلومات، مع المشاريع والشهادات والسيرة الذاتية والروابط المهنية.',
+  title: { default: 'محمد غالب ناصر العصيمي | M.GH.AL', template: '%s | M.GH.AL' },
+  description: 'الموقع الرسمي لمحمد غالب ناصر العصيمي (Mohammed Ghaleb Alaosimi)، المعروف مهنياً باسم M.GH.AL — Full-Stack Developer | Software Engineer | IT Student.',
   applicationName: 'M.GH.AL',
   manifest: '/manifest.json',
-  keywords: ['محمد غالب العصيمي','محمد غالب ناصر العصيمي','محمد العصيمي','المطور محمد العصيمي','المهندس محمد العصيمي','Mohammed Ghaleb Alaosimi','Mohammed Alaosimi','M.GH.AL','Full-Stack Developer','Software Engineer','Information Technology','Yemen'],
+  keywords: ['محمد غالب ناصر العصيمي','محمد غالب العصيمي','محمد العصيمي','Mohammed Ghaleb Alaosimi','Mohammed Alaosimi','M.GH.AL','Full-Stack Developer','Software Engineer','IT Student','Information Technology','Yemen'],
   authors: [{ name: 'Mohammed Ghaleb Alaosimi', url: 'https://mghalaosimi-web.vercel.app' }],
   alternates: { canonical: '/' },
   openGraph: {
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     locale: 'ar_YE',
     url: 'https://mghalaosimi-web.vercel.app',
     siteName: 'M.GH.AL',
-    title: 'محمد غالب العصيمي | M.GH.AL',
-    description: 'الملف الشخصي الرسمي لمحمد غالب العصيمي — Full-Stack Developer | Software Engineer | IT Student',
-    images: [{url:profilePortrait,alt:'الصورة الشخصية الحقيقية لمحمد غالب العصيمي — M.GH.AL'}]
+    title: 'محمد غالب ناصر العصيمي | M.GH.AL',
+    description: 'الملف الشخصي الرسمي لمحمد غالب ناصر العصيمي — Full-Stack Developer | Software Engineer | IT Student',
+    images: [{url:profilePortrait,alt:'الصورة الشخصية الحقيقية لمحمد غالب ناصر العصيمي — M.GH.AL'}]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'محمد غالب العصيمي | M.GH.AL',
-    description: 'الملف الشخصي الرسمي لمحمد غالب العصيمي.',
+    title: 'محمد غالب ناصر العصيمي | M.GH.AL',
+    description: 'الملف الشخصي الرسمي لمحمد غالب ناصر العصيمي.',
     images: [profilePortrait],
   },
   robots: { index: true, follow: true }
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#172B4D'
+  themeColor: '#0B1220'
 };
 
 export default async function RootLayout({children}:{children:React.ReactNode}) {

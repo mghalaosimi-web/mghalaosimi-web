@@ -1,14 +1,14 @@
 /* M.GH.AL design system — shared brand, surface, semantic and motion tokens. */
 :root {
   /* Brand */
-  --mghal-brand-navy: #172B4D;
+  --mghal-brand-navy: #0B1220;
   --mghal-brand-blue: #315A85;
-  --mghal-brand-gold: #B69A62;
+  --mghal-brand-gold: #D4AF37;
   --mghal-brand-gold-ink: #806333;
-  --mghal-brand-gold-soft: #D2BD91;
+  --mghal-brand-gold-soft: #E7CC72;
 
   /* Dark surfaces (Next.js application and dark components) */
-  --mghal-dark-bg: #0B1117;
+  --mghal-dark-bg: #0B1220;
   --mghal-dark-surface: #111B26;
   --mghal-dark-surface-raised: #172431;
   --mghal-dark-surface-deep: #101922;
@@ -19,10 +19,10 @@
   --mghal-dark-muted-strong: #82929D;
   --mghal-dark-text-soft: #D5D0C6;
   --mghal-dark-border-cool: rgba(174, 184, 187, .14);
-  --mghal-dark-border: rgba(182, 154, 98, .24);
-  --mghal-dark-border-soft: rgba(182, 154, 98, .14);
-  --mghal-dark-border-strong: rgba(182, 154, 98, .48);
-  --mghal-dark-hover: rgba(182, 154, 98, .11);
+  --mghal-dark-border: rgba(212, 175, 55, .24);
+  --mghal-dark-border-soft: rgba(212, 175, 55, .14);
+  --mghal-dark-border-strong: rgba(212, 175, 55, .48);
+  --mghal-dark-hover: rgba(212, 175, 55, .11);
 
   /* Light surfaces (legacy/static routes) */
   --mghal-light-bg: #FFFFFF;
@@ -40,7 +40,7 @@
   --mghal-disabled-surface: rgba(174, 184, 187, .08);
 
   /* Focus, geometry and elevation */
-  --mghal-focus-ring: #D2BD91;
+  --mghal-focus-ring: #D4AF37;
   --mghal-content-width: 1180px;
   --mghal-radius: 14px;
   --mghal-shadow-dark: 0 14px 34px rgba(0, 0, 0, .22);

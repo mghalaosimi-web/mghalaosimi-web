@@ -15,7 +15,7 @@ const routes=[
 ];
 const locales=['ar','en'];
 const themes=['dark','light'];
-const viewports=[{id:'375',width:375,height:900},{id:'1440',width:1440,height:1000}];
+const viewports=[{id:'375x812',width:375,height:812},{id:'768',width:768,height:1024},{id:'1440',width:1440,height:1000}];
 await mkdir(outputDir,{recursive:true});
 const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}});
 let browser;
@@ -52,6 +52,25 @@ try{
             locale+'/'+theme+'/'+viewport.id+' '+path+' horizontal overflow: '+JSON.stringify(metrics));
           assert.equal(metrics.language,locale,'Document language mismatch for '+path);
           assert.equal(metrics.direction,locale==='ar'?'rtl':'ltr','Document direction mismatch for '+path);
+          const brokenImages=await page.evaluate(()=>Array.from(document.images)
+            .filter(image=>image.complete&&image.naturalWidth===0)
+            .map(image=>({src:image.currentSrc||image.src,alt:image.alt})));
+          assert.deepEqual(brokenImages,[],locale+'/'+theme+'/'+viewport.id+' '+path+' contains broken images: '+JSON.stringify(brokenImages));
+          if(path==='/'){
+            const portraitAlt=locale==='ar'?'محمد غالب ناصر العصيمي — M.GH.AL':'Mohammed Ghaleb Alaosimi';
+            const portraitSelector='img[alt="'+portraitAlt+'"]';
+            await page.locator(portraitSelector).first().waitFor({state:'attached',timeout:15000});
+            await page.waitForFunction(alt=>{
+              const image=Array.from(document.images).find(item=>item.alt===alt);
+              return Boolean(image&&image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
+            },portraitAlt,{timeout:20000});
+            const portrait=await page.locator(portraitSelector).evaluateAll(images=>images.map(image=>({
+              complete:image.complete,width:image.naturalWidth,height:image.naturalHeight,alt:image.alt,src:image.currentSrc
+            })));
+            assert.ok(portrait.length>0,'The homepage must render the authentic profile portrait for '+locale+'.');
+            assert.ok(portrait.every(image=>image.complete&&image.width>0&&image.height>0),
+              'The authentic homepage portrait must load successfully: '+JSON.stringify(portrait));
+          }
           const safeKey=key+'-'+locale+'-'+viewport.id+'-'+theme;
           await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
           await page.close();
@@ -61,7 +80,7 @@ try{
     }
   }
   assert.deepEqual(pageErrors,[],'Uncaught browser page errors: '+JSON.stringify(pageErrors,null,2));
-  console.log('Bilingual content acceptance passed: 72 screenshots across 9 routes × 2 locales × 2 themes × 2 viewports.');
+  console.log('Bilingual content acceptance passed: 108 screenshots across 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000).');
 }finally{
   if(browser) await browser.close();
   server.kill('SIGTERM');
