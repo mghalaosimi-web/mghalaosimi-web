@@ -34,6 +34,12 @@ assert.ok(!component.includes("href: record.url"), "Search must not navigate to 
 assert.ok(css.includes(".mghal-search-dialog::backdrop"), "The search dialog must have a styled backdrop.");
 assert.ok(css.includes("prefers-reduced-motion:reduce"), "Search controls must respect reduced motion.");
 assert.ok(index.some((record) => record.title.includes("WAYNAH")), "The indexed project data must remain available to search.");
+const profileRecord = index.find((record) => record.url === "/");
+assert.ok(profileRecord, "The canonical identity must remain searchable at the homepage.");
+for (const alias of ["محمد العصيمي", "محمد غالب العصيمي", "محمد غالب ناصر العصيمي", "Mohammed Ghaleb Alaosimi", "Mohammed Alaosimi", "M.GH.AL"]) {
+  const searchableText = [profileRecord.title, profileRecord.description, ...(profileRecord.keywords || [])].join(" ");
+  assert.ok(searchableText.includes(alias), "The homepage identity index must include alias: " + alias);
+}
 assert.ok(!index.some((record) => ["/profile", "/profile.html", "/en/profile", "/en/profile.html"].includes(record.url)), "The current search index must not advertise a separate profile route.");
 assert.ok(!legacyIndex.some((record) => ["/profile", "/profile.html", "/en/profile", "/en/profile.html"].includes(record.url)), "The legacy search index must not advertise a separate profile route.");
 assert.ok(!legacyIndex.some((record) => { const value = JSON.stringify(record).toLowerCase(); return ["humanity-system", "mghal-esdp", "humanity system", "m.gh.al esdp"].some((marker) => value.includes(marker)); }), "The legacy public search index must not expose private project records.");
