@@ -9,7 +9,7 @@ type Item = { href: string; labelAr: string; labelEn: string; icon: typeof House
 const items: Item[] = [
   { href: '/', labelAr: 'الرئيسية', labelEn: 'Home', icon: House },
   { href: '/diaries', labelAr: 'اليوميات', labelEn: 'Diaries', icon: BookOpen },
-  { href: '/certificates', labelAr: 'الشهادات', labelEn: 'Credentials', icon: Award },
+  { href: '/credentials', labelAr: 'الشهادات', labelEn: 'Credentials', icon: Award },
   { href: '/projects', labelAr: 'المشاريع', labelEn: 'Projects', icon: FolderKanban },
   { href: '/photos', labelAr: 'الصور', labelEn: 'Photos', icon: Images },
 ];
@@ -23,8 +23,8 @@ export default function MobileBottomNav({ isEn = false }: { isEn?: boolean }) {
       {items.map(({ href, labelAr, labelEn, icon: Icon }) => {
         const active = href === '/'
           ? normalized === '/'
-          : href === '/certificates'
-            ? normalized === '/certificates' || normalized.startsWith('/certificates/') || normalized === '/credentials'
+          : href === '/credentials'
+            ? normalized === '/credentials' || normalized.startsWith('/credentials/') || normalized === '/certificates' || normalized.startsWith('/certificates/')
             : normalized === href || normalized.startsWith(href + '/');
         return (
           <Link key={href} href={href} aria-current={active ? 'page' : undefined} className="mghal-mobile-bottom-nav-item min-h-[44px]">
