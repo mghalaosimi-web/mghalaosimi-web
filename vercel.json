@@ -57,8 +57,8 @@
       "statusCode": 301
     },
     {
-      "source": "/:path*.html",
-      "destination": "/:path*",
+      "source": "/:path((?!google677712d2f2c9457a$).*)\\.html",
+      "destination": "/:path",
       "statusCode": 301
     }
   ]
