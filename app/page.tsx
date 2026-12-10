@@ -203,7 +203,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
       </section>
 
 <section className="hv-disciplines" aria-labelledby="disciplines-title">
-        <div className="hv-section-top"><span>01 / PROFESSIONAL FOCUS</span><span>CORE DISCIPLINES</span></div>
+        <div className="hv-section-top"><span>03 / PROFESSIONAL FOCUS</span><span>CORE DISCIPLINES</span></div>
         <div className="hv-section-intro">
           <div>
             <p className="hv-kicker">WHAT I BUILD</p>
@@ -225,7 +225,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
       </section>
 
       <section className="hv-capabilities" aria-labelledby="capabilities-title">
-        <div className="hv-section-top"><span>03 / TECHNICAL CAPABILITIES</span><span>TOOLS & METHODS</span></div>
+        <div className="hv-section-top"><span>04 / TECHNICAL CAPABILITIES</span><span>TOOLS & METHODS</span></div>
         <div className="hv-cap-layout">
           <div>
             <p className="hv-kicker">TECHNICAL FOUNDATION</p>
@@ -250,7 +250,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <div>
           <p className="hv-kicker">LEARNING / VALIDATION</p>
           <h2 id="credentials-title">التعلّم المستمر، <em>والتوثيق المهني.</em></h2>
-          <p>السجل الأكاديمي والشهادات التقنية والاعتمادات المهنية، مع روابط التحقق المتاحة.</p>
+          <p>دراسة بكالوريوس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا، إلى جانب الشهادات التقنية والمؤهلات وروابط التحقق المتاحة.</p>
         </div>
         <Link href="/credentials" className="hv-button hv-button-ghost">الشهادات والمؤهلات <ArrowUpLeft size={16}/></Link>
       </section>
@@ -261,7 +261,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
   <section className="hv-contact" aria-labelledby="contact-title">
         <div className="hv-contact-orbit" aria-hidden="true"/>
         <div className="hv-contact-content">
-          <p className="hv-kicker">04 / CONNECT & COLLABORATE</p>
+          <p className="hv-kicker">05 / CONNECT & COLLABORATE</p>
           <h2 id="contact-title">لنبنِ شيئًا<br/><em>يستحق أن يُبنى.</em></h2>
           <p>للتواصل المهني، ومناقشة هندسة البرمجيات والأنظمة المؤسسية والذكاء الاصطناعي وفرص التعاون التقني.</p>
           <Link href="/contact" className="hv-button hv-button-primary">ابدأ التواصل <ArrowUpLeft size={17}/></Link>
