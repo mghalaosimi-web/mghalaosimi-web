@@ -27,11 +27,11 @@ export const metadata: Metadata = {
     siteName: 'M.GH.AL',
     title: 'محمد غالب ناصر العصيمي | M.GH.AL',
     description: 'الملف الشخصي الرسمي لمحمد غالب ناصر العصيمي — Full-Stack Developer | Software Engineer | IT Student',
-    images: [{url:profilePortrait,alt:'الصورة الشخصية الحقيقية لمحمد غالب العصيمي — M.GH.AL'}]
+    images: [{url:profilePortrait,alt:'الصورة الشخصية الحقيقية لمحمد غالب ناصر العصيمي — M.GH.AL'}]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'محمد غالب العصيمي | M.GH.AL',
+    title: 'محمد غالب ناصر العصيمي | M.GH.AL',
     description: 'الملف الشخصي الرسمي لمحمد غالب ناصر العصيمي.',
     images: [profilePortrait],
   },
