@@ -28,6 +28,20 @@
 
 ---
 
+
+---
+
+## 🏢 Organizations | المنظمات
+
+My software projects are organized through two focused organizations within the **M.GH.AL Technology Ecosystem**:
+
+- **[Alaosimi Business Systems](https://github.com/M-GH-AL-Business-Systems)** — Business and enterprise software, ERP, retail, and operational management systems.
+- **[Alosimi Education & Technology](https://github.com/Alosimi-Education-Technology)** — Academic software, student systems, educational technology, and applied computing projects.
+
+Both organizations maintain distinct project portfolios and identities while connecting to the same M.GH.AL professional profile.
+
+---
+
 ## 👨‍💻 About Me | نبذة عني
 
 <p align="center">
