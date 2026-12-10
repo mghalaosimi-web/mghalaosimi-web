@@ -15,7 +15,7 @@ const routes=[
 ];
 const locales=['ar','en'];
 const themes=['dark','light'];
-const viewports=[{id:'375',width:375,height:900},{id:'1440',width:1440,height:1000}];
+const viewports=[{id:'375x812',width:375,height:812},{id:'768',width:768,height:1024},{id:'1440',width:1440,height:1000}];
 await mkdir(outputDir,{recursive:true});
 const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}});
 let browser;
@@ -61,7 +61,7 @@ try{
     }
   }
   assert.deepEqual(pageErrors,[],'Uncaught browser page errors: '+JSON.stringify(pageErrors,null,2));
-  console.log('Bilingual content acceptance passed: 72 screenshots across 9 routes × 2 locales × 2 themes × 2 viewports.');
+  console.log('Bilingual content acceptance passed: 108 screenshots across 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000).');
 }finally{
   if(browser) await browser.close();
   server.kill('SIGTERM');
