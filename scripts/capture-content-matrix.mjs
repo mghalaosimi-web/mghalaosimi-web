@@ -52,6 +52,17 @@ try{
             locale+'/'+theme+'/'+viewport.id+' '+path+' horizontal overflow: '+JSON.stringify(metrics));
           assert.equal(metrics.language,locale,'Document language mismatch for '+path);
           assert.equal(metrics.direction,locale==='ar'?'rtl':'ltr','Document direction mismatch for '+path);
+          const brokenImages=await page.evaluate(()=>Array.from(document.images)
+            .filter(image=>image.complete&&image.naturalWidth===0)
+            .map(image=>({src:image.currentSrc||image.src,alt:image.alt})));
+          assert.deepEqual(brokenImages,[],locale+'/'+theme+'/'+viewport.id+' '+path+' contains broken images: '+JSON.stringify(brokenImages));
+          if(path==='/'){
+            const portrait=await page.evaluate(()=>Array.from(document.images)
+              .filter(image=>(image.currentSrc+' '+image.src).includes('mghal-profile-primary.jpg'))
+              .map(image=>({complete:image.complete,width:image.naturalWidth,height:image.naturalHeight,alt:image.alt})));
+            assert.ok(portrait.length>0,'The homepage must render the authentic profile portrait.');
+            assert.ok(portrait.every(image=>image.complete&&image.width>0&&image.height>0),'The authentic homepage portrait must load successfully.');
+          }
           const safeKey=key+'-'+locale+'-'+viewport.id+'-'+theme;
           await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
           await page.close();
