@@ -97,7 +97,6 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
   const featured=projects.filter(project=>project.featured).slice(0,3);
   return (
     <main id="main" className="home-v2">
-      <StoryRail posts={posts}/>
       <section className="hv-hero" aria-labelledby="home-title">
         <div className="hv-hero-grid" aria-hidden="true"/>
         <div className="hv-hero-copy">
@@ -148,6 +147,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <div className="hv-scroll-cue"><span/> SCROLL TO EXPLORE</div>
       </section>
 
+      <StoryRail posts={posts}/>
       <DiariesExperience posts={posts} compact hideStories/>
 
       <section className="hv-biography" aria-labelledby="biography-title">
