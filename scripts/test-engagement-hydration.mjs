@@ -20,6 +20,7 @@ const siteHeader = read('../app/components/SiteHeader.tsx');
 // by Next Script during the initial server render.
 assert.ok(layout.includes('<SiteExperience/>'), 'The post-hydration experience component must be mounted.');
 assert.ok(siteHeader.includes('href="/#mghal-home-follow-slot"') && siteHeader.includes('Follow M.GH.AL') && siteHeader.includes('متابعة M.GH.AL'), 'The header corner CTA must open the real follow section in Arabic and English.');
+assert.ok(engagement.includes("a.mghal-header-cta") && engagement.includes("returnPath:'/#mghal-home-follow-slot'") && engagement.includes("accounts.google.com/"), 'The header follow CTA must start the Google account chooser directly when Google OAuth is configured.');
 assert.ok(layout.includes('id="mghal-engagement-slot"'), 'A stable engagement mount point must exist.');
 assert.ok(layout.includes('suppressHydrationWarning'), 'The externally populated mount point must suppress expected hydration noise.');
 assert.ok(layout.includes('pb-20 md:pb-0'), 'Main page content must clear the fixed mobile navigation.');
