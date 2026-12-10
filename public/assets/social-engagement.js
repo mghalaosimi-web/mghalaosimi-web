@@ -38,6 +38,22 @@ async function visitor(){
  try{return await visitorPromise}catch(error){visitorPromise=null;window.__mghalVisitorPromise=null;throw error}
 }
 async function json(path,options){const response=await fetch(API+path,options);const data=await response.json().catch(()=>({}));if(!response.ok){const error=new Error(data.error?.message||data.message||('HTTP '+response.status));error.code=data.error?.code;throw error}return data}
+document.addEventListener('click',async event=>{
+ const link=event.target?.closest?.('a.mghal-header-cta');
+ if(!link||link.dataset.googleStarting==='1')return;
+ event.preventDefault();link.dataset.googleStarting='1';link.setAttribute('aria-busy','true');
+ try{
+  const config=await json('/api/public/auth/google/config');
+  if(!config.enabled){location.assign(link.href);return;}
+  const visitorToken=await visitor();
+  const result=await json('/api/public/auth/google/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorToken,returnPath:'/#mghal-home-follow-slot'})});
+  if(typeof result.authorizationUrl!=='string'||!result.authorizationUrl.startsWith('https://accounts.google.com/'))throw new Error('Invalid Google authorization URL');
+  location.assign(result.authorizationUrl);
+ }catch(error){
+  link.dataset.googleStarting='0';link.removeAttribute('aria-busy');
+  location.assign(link.href);
+ }
+});
 async function track(eventType,targetType,targetId){
  if(navigator.doNotTrack==='1')return;
  try{const token=await visitor();await json('/api/public/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorToken:token,eventType,path:location.pathname,targetType:targetType||undefined,targetId:targetId||undefined})})}catch{}
