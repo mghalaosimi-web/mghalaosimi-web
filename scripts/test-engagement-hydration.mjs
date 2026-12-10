@@ -14,10 +14,12 @@ const mobileNav = read('../app/components/MobileBottomNav.tsx');
 const portfolioStyles = read('../app/mghal-portfolio.css');
 const engagementStyles = read('../public/assets/social-engagement.css');
 const storyRail = read('../app/diaries/StoryRail.tsx');
+const siteHeader = read('../app/components/SiteHeader.tsx');
 
 // React must own a stable, empty mount point; legacy scripts must not be injected
 // by Next Script during the initial server render.
 assert.ok(layout.includes('<SiteExperience/>'), 'The post-hydration experience component must be mounted.');
+assert.ok(siteHeader.includes('href="/#mghal-home-follow-slot"') && siteHeader.includes('Follow M.GH.AL') && siteHeader.includes('متابعة M.GH.AL'), 'The header corner CTA must open the real follow section in Arabic and English.');
 assert.ok(layout.includes('id="mghal-engagement-slot"'), 'A stable engagement mount point must exist.');
 assert.ok(layout.includes('suppressHydrationWarning'), 'The externally populated mount point must suppress expected hydration noise.');
 assert.ok(layout.includes('pb-20 md:pb-0'), 'Main page content must clear the fixed mobile navigation.');
