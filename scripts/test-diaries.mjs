@@ -59,7 +59,8 @@ assert.ok(storyRail.includes("projectSlug") && storyRail.includes("toggleFollow"
 assert.match(projectMigration, /ADD COLUMN IF NOT EXISTS project_slug TEXT/);
 assert.match(projectMigration, /CREATE TABLE IF NOT EXISTS public.follower_project_follows/);
 assert.ok(api.includes("follower_project_follows") && api.includes("/api/public/project-follows"));
-assert.ok(home.indexOf("<StoryRail posts={posts}/>") < home.indexOf('<section className="hv-hero"'));
+assert.ok(home.indexOf("<StoryRail posts={posts}/>") > home.indexOf('<section className="hv-hero"'), "Arabic story rail must follow the primary hero");
+assert.ok(homeEn.indexOf("<StoryRail en posts={posts}/>") > homeEn.indexOf('<section className="hv-hero"'), "English story rail must follow the primary hero");
 assert.ok(homeEn.includes("<StoryRail en posts={posts}/>"));
 assert.ok(page.includes("<StoryRail en={en} posts={posts}/>"));
 assert.ok(home.includes("DiariesExperience posts={posts} compact"));
