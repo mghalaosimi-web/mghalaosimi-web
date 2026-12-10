@@ -14,7 +14,8 @@ for(const marker of [
   "'@type':'Person'",
   "'@type':'ProfilePage'",
   "'@type':'WebSite'",
-  "name:'محمد غالب العصيمي'",
+  "name:'محمد غالب ناصر العصيمي'",
+  "'محمد غالب العصيمي'",
   "'محمد غالب ناصر العصيمي'",
   "'محمد العصيمي'",
   "'Mohammed Ghaleb Alaosimi'",
@@ -32,6 +33,7 @@ for(const marker of [
 
 assert.ok(schema.includes("const siteUrl='https://mghalaosimi-web.vercel.app'")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
 assert.ok(schema.includes("locale==='en'?'/en/about':'/about'"),'Localized ProfilePage JSON-LD must point to the About route for each language.');
+assert.ok(schema.includes("name:'محمد غالب ناصر العصيمي'"),'The canonical Person name must be the complete Arabic identity.');
 assert.ok(schema.includes("image:siteUrl+'/assets/images/mghal-profile-primary.jpg'"),'Person schema must point to the authentic profile portrait.');
 assert.ok(schema.includes('https://orcid.org/0009-0000-6007-3170'),'The academic identifier must be linked in sameAs.');
 assert.ok(schema.includes('https://github.com/mghalaosimi-web'),'The official GitHub organization must be linked in sameAs.');
