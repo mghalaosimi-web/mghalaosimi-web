@@ -16,7 +16,7 @@ const person={
   ],
   identifier:{'@type':'PropertyValue',propertyID:'ORCID',value:'0009-0000-6007-3170'},
   url:siteUrl,
-  image:siteUrl+'/assets/images/mghal-profile-primary.jpg',
+  image:siteUrl+'/profile-gallery/mghal-cultural-portrait-2026.png',
   jobTitle:'Full-Stack Developer | Software Engineer | IT Student',
   description:'محمد غالب ناصر العصيمي، المعروف أيضاً باسم محمد غالب العصيمي ومحمد العصيمي وMohammed Ghaleb Alaosimi وMohammed Alaosimi وM.GH.AL، طالب بكالوريوس تقنية معلومات في كلية المنار للعلوم والتكنولوجيا باليمن ومطور برمجيات شامل يعمل على بناء تطبيقات الويب والأنظمة المؤسسية ومنتجات رقمية ثنائية اللغة.',
   affiliation:{
