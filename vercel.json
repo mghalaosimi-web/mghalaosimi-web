@@ -1,63 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
+    { "source": "/profile", "destination": "/", "statusCode": 301 },
+    { "source": "/profile.html", "destination": "/", "statusCode": 301 },
+    { "source": "/en/profile", "destination": "/en", "statusCode": 301 },
+    { "source": "/en/profile.html", "destination": "/en", "statusCode": 301 },
+    { "source": "/certificates.html", "destination": "/credentials", "statusCode": 301 },
+    { "source": "/en/certificates.html", "destination": "/en/credentials", "statusCode": 301 },
+    { "source": "/certificates", "destination": "/credentials", "statusCode": 301 },
+    { "source": "/en/certificates", "destination": "/en/credentials", "statusCode": 301 },
+    { "source": "/index.html", "destination": "/", "statusCode": 301 },
+    { "source": "/en/index.html", "destination": "/en", "statusCode": 301 },
+    { "source": "/:path*/index.html", "destination": "/:path*", "statusCode": 301 },
     {
-      "source": "/profile",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/profile.html",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/profile",
-      "destination": "/en",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/profile.html",
-      "destination": "/en",
-      "statusCode": 301
-    },
-    {
-      "source": "/certificates.html",
-      "destination": "/credentials",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/certificates.html",
-      "destination": "/en/credentials",
-      "statusCode": 301
-    },
-    {
-      "source": "/certificates",
-      "destination": "/credentials",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/certificates",
-      "destination": "/en/credentials",
-      "statusCode": 301
-    },
-    {
-      "source": "/index.html",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/index.html",
-      "destination": "/en",
-      "statusCode": 301
-    },
-    {
-      "source": "/:path*/index.html",
-      "destination": "/:path*",
-      "statusCode": 301
-    },
-    {
-      "source": "/:path((?!google677712d2f2c9457a$).*)\\.html",
+      "source": "/:path((?!google677712d2f2c9457a\\.html$).*)\\.html",
       "destination": "/:path",
       "statusCode": 301
     }
