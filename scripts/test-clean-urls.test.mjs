@@ -80,6 +80,7 @@ test('all internal canonical URLs are slashless except the Arabic root homepage'
   const pathname=href.replace(/^https:\/\/mghalaosimi-web\.vercel\.app/,'');
   assert.ok(pathname==='/'||!pathname.endsWith('/'),'trailing slash in canonical: '+page.path+' -> '+href);
   assert.ok(!pathname.endsWith('.html'),'legacy extension in canonical: '+page.path);
+ }
 });
 test('internal HTML links use one clean route form and credentials replaces certificates',()=>{
  for(const page of siteHtml){
