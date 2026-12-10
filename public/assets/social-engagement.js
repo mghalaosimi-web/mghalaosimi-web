@@ -9,14 +9,14 @@ const words=en?{
  follow:'Become a public follower',following:'You are following M.GH.AL.',notFollowing:'You are not following yet.',
  unfollow:'Stop following',privacy:'Guest following uses a random browser token. The site cannot read your email account automatically. Add a public name only with your consent.',
  count:'Public followers',guests:'Anonymous guest follows',like:'Like',clap:'Applaud',reactionHelp:'Like or applaud to record a reaction. Select the same action again to remove it; counts come from the server.',followActionHint:'This button publishes the display name above only after you check the consent box. Anonymous guest following does not publish your name.',unfollowHint:'Stop following to remove this browser session from active follower counts. Your public name is no longer shown.',saving:'Saving…',savingShort:'…',saved:'Reaction saved.',removed:'Reaction removed.',savedCountPending:'Reaction saved; the count could not be refreshed yet.',countUnavailable:'Counts are temporarily unavailable.',previewDisabled:'Preview interactions are disabled until an isolated preview API is configured.',followSaved:'Your public follow is saved.',unfollowSaved:'You have stopped following M.GH.AL.',googleConnecting:'Connecting…',share:'Share',shared:'Link copied / ready to share',
- google:'Continue with Google',googleConnected:'Google account verified. Your email remains private.',googleDisabled:'Google sign-in is not configured yet.', error:'Could not complete the action. Please try again.',liked:'Reaction updated.',comments:'Comments',noComments:'No approved comments yet.'
+ google:'Continue with Google',googleConnected:'Google account verified. Your email remains private.',googleDisabled:'Google sign-in is not configured yet.',googleStartError:'Google sign-in could not be started. Please try again later.', error:'Could not complete the action. Please try again.',liked:'Reaction updated.',comments:'Comments',noComments:'No approved comments yet.'
 }:{followTitle:'تابع M.GH.AL',followCopy:'اختر طريقة المتابعة التي تناسبك. لن تُسجّل متابعتك لمجرد زيارة الموقع.',guestFollow:'تابع كمستخدم مجهول',guestFollowSaved:'أصبحت تتابع M.GH.AL كمستخدم مجهول.',pageLike:'أعجبني الموقع',pageLikeHelp:'سجّل إعجابك بالهوية الرقمية المهنية لـ M.GH.AL.',
  guest:'أنت تتابع الآن كضيف مجهول. لا ننشر اسمك أو بريدك الإلكتروني، ولا نرسل إليك رسائل بريدية.',
  name:'الاسم الذي سيظهر علناً',consent:'أوافق على نشر هذا الاسم ضمن قائمة متابعي M.GH.AL.',
  follow:'حوّل المتابعة إلى متابعة باسمك',following:'أنت تتابع M.GH.AL حالياً.',notFollowing:'أنت لا تتابع الموقع حالياً.',
  unfollow:'إيقاف المتابعة',privacy:'تُحفظ متابعة الضيف بمعرّف عشوائي لهذا المتصفح. لا يستطيع الموقع قراءة بريدك تلقائياً. لن يظهر اسم علني إلا بموافقتك.',
  count:'المتابعون بأسماء معلنة',guests:'متابعات الضيوف المجهولة',like:'إعجاب',clap:'أعجبني جداً',reactionHelp:'يسجل الزر تفاعلك على هذا المحتوى، ويمكنك إلغاء التفاعل بالضغط عليه مجدداً. الأعداد المعروضة تأتي من الخادم.',followActionHint:'هذا الزر ينشر الاسم المكتوب أعلاه فقط بعد تحديد مربع الموافقة. متابعة الضيف المجهولة لا تنشر اسمك.',unfollowHint:'إيقاف المتابعة يزيل هذا المتصفح من عدد المتابعين النشطين، ولن يظهر اسمك ضمن القائمة العامة.',saving:'جارٍ الحفظ…',savingShort:'…',saved:'تم حفظ التفاعل.',removed:'تم إلغاء التفاعل.',savedCountPending:'تم حفظ التفاعل، لكن تعذر تحديث العداد حالياً.',countUnavailable:'العدادات غير متاحة مؤقتاً.',previewDisabled:'التفاعلات معطّلة في المعاينة حتى إعداد API وقاعدة بيانات منفصلين.',followSaved:'تم حفظ متابعتك بالاسم المعلن.',unfollowSaved:'تم إيقاف متابعة M.GH.AL.',googleConnecting:'جارٍ الاتصال…',share:'مشاركة',shared:'تم نسخ الرابط أو تجهيزه للمشاركة',
- google:'المتابعة باستخدام Google',googleConnected:'تم توثيق حساب Google. بريدك الإلكتروني خاص ولن يُنشر.',googleDisabled:'تسجيل Google غير مفعّل حالياً.',error:'تعذر تنفيذ العملية. حاول مرة أخرى.',liked:'تم تحديث التفاعل.',comments:'التعليقات',noComments:'لا توجد تعليقات منشورة بعد.'
+ google:'المتابعة باستخدام Google',googleConnected:'تم توثيق حساب Google. بريدك الإلكتروني خاص ولن يُنشر.',googleDisabled:'تسجيل Google غير مفعّل حالياً.',googleStartError:'تعذر بدء المتابعة باستخدام Google. حاول مرة أخرى لاحقاً.',error:'تعذر تنفيذ العملية. حاول مرة أخرى.',liked:'تم تحديث التفاعل.',comments:'التعليقات',noComments:'لا توجد تعليقات منشورة بعد.'
 };
 let visitorPromise=window.__mghalVisitorPromise||null,googleEnabled=false;
 function storedToken(){try{const value=localStorage.getItem(VISITOR_KEY);return typeof value==='string'&&value.length>=32&&value.length<=128?value:null}catch{return null}}
@@ -44,14 +44,20 @@ document.addEventListener('click',async event=>{
  event.preventDefault();link.dataset.googleStarting='1';link.setAttribute('aria-busy','true');
  try{
   const config=await json('/api/public/auth/google/config');
-  if(!config.enabled){location.assign(link.href);return;}
+  if(!config.enabled)throw new Error(words.googleDisabled);
   const visitorToken=await visitor();
   const result=await json('/api/public/auth/google/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorToken,returnPath:'/#mghal-home-follow-slot'})});
   if(typeof result.authorizationUrl!=='string'||!result.authorizationUrl.startsWith('https://accounts.google.com/'))throw new Error('Invalid Google authorization URL');
   location.assign(result.authorizationUrl);
  }catch(error){
   link.dataset.googleStarting='0';link.removeAttribute('aria-busy');
-  location.assign(link.href);
+  let feedback=document.getElementById('mghal-header-google-feedback');
+  if(!feedback){
+   feedback=document.createElement('span');feedback.id='mghal-header-google-feedback';
+   feedback.className='mghal-header-google-feedback';feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+   link.insertAdjacentElement('afterend',feedback);
+  }
+  feedback.textContent=error.message&&error.message!== 'Invalid Google authorization URL'?error.message:words.googleStartError;
  }
 });
 async function track(eventType,targetType,targetId){
