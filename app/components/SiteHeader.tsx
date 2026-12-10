@@ -135,7 +135,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
         <span aria-hidden="true">/</span>
         <a href={`/language/en?next=${encodeURIComponent(localePathname)}`} aria-current={isEn ? 'page' : undefined} lang="en">EN</a>
       </div>
-      <a className="mghal-header-cta" href="https://github.com/mghalaosimi-web" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a className="mghal-header-cta" href="/#mghal-home-follow-slot" aria-label={isEn ? "Follow M.GH.AL" : "متابعة M.GH.AL"}>{isEn ? "Follow M.GH.AL" : "متابعة M.GH.AL"}</a>
     </header>
   );
 }
