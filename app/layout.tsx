@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import {cookies} from 'next/headers';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import './mghal-portfolio.css';
 import './certificates/certificate-ui.css';
@@ -85,6 +86,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
           </div>
         </footer>
         <MobileBottomNav isEn={isEn}/>
+        <SpeedInsights />
       </body>
     </html>
   );
