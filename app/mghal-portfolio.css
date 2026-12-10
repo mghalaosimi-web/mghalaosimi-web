@@ -4,9 +4,9 @@
 
 /* Shared M.GH.AL shell — single source of truth for navigation and footer. */
 :root{
-  --mghal-navy:var(--mghal-brand-navy,#172B4D);
+  --mghal-navy:var(--mghal-brand-navy,#0B1220);
   --mghal-blue:var(--mghal-brand-blue,#315A85);
-  --mghal-gold:var(--mghal-brand-gold,#B69A62);
+  --mghal-gold:var(--mghal-brand-gold,#D4AF37);
   --mghal-ink:var(--mghal-dark-bg,#0B1117);
   --mghal-ivory:var(--mghal-dark-text,#EEE9DF);
   --mghal-muted:var(--mghal-dark-muted,#AEB8BB);
@@ -255,10 +255,10 @@ body{background:var(--mghal-color-bg);color:var(--mghal-color-text)}
 /* M.GH.AL design tokens — shared across every route and interactive state. */
 :root{
   color-scheme:dark;
-  --mghal-color-navy:var(--mghal-brand-navy,#172B4D);
+  --mghal-color-navy:var(--mghal-brand-navy,#0B1220);
   --mghal-color-blue:var(--mghal-brand-blue,#315A85);
-  --mghal-color-gold:var(--mghal-brand-gold,#B69A62);
-  --mghal-color-bg:var(--mghal-dark-bg,#0B1117);
+  --mghal-color-gold:var(--mghal-brand-gold,#D4AF37);
+  --mghal-color-bg:var(--mghal-dark-bg,#0B1220);
   --mghal-color-surface:var(--mghal-dark-surface,#111B26);
   --mghal-color-surface-raised:var(--mghal-dark-surface-raised,#172431);
   --mghal-color-text:var(--mghal-dark-text,#EEE9DF);
