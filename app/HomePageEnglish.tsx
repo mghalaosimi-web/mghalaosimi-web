@@ -6,7 +6,7 @@ import {projects} from '../data/projects';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
 
-const projectCopy:Record<string,{label:string;summary:string;status:string}>={
+const projectCopy:Record<string,{label:string;summary:string;status?:string}>={
 'abdulmalik-erp':{label:'Phone Repair & Point of Sale',summary:'A Windows and Android product under development for repair tickets, point of sale, inventory, device identifiers, customer accounts, and offline workflows. Its README reports 72 passing tests; commercial release and real-store acceptance have not been independently verified.'},
 'abdulmalik-store-pro':{label:'Phone Retail & Repair Management',summary:'A local Windows x64 system documented for repair, warranty, point of sale, accessories, inventory, purchases, customers, and reporting. Android remains experimental and cloud synchronization is disabled by default in the documented scope.'},
 'ramzei-erp':{label:'Mobile & Electronics Retail ERP',summary:'An Arabic RTL desktop application documented for product and inventory management, IMEI, barcode, point of sale, invoices, returns, customers, accounting, and reporting. The repository describes development stages 1–3; a final installer or live commercial operation is not independently verified.'},
@@ -82,19 +82,19 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
   </section>
 
 <section className="hv-disciplines" aria-labelledby="disciplines-title">
-   <div className="hv-section-top"><span>01 / AREAS OF FOCUS</span><span>CORE DISCIPLINES</span></div>
+   <div className="hv-section-top"><span>03 / AREAS OF FOCUS</span><span>CORE DISCIPLINES</span></div>
    <div className="hv-section-intro"><div><p className="hv-kicker">WHAT I WORK ON</p><h2 id="disciplines-title">Three disciplines.<br/><em>One engineering mindset.</em></h2></div><p>I bring together software engineering, enterprise systems, and user experience to build practical, maintainable technical solutions.</p></div>
    <div className="hv-discipline-grid">{disciplines.map(item=><article className="hv-discipline-card" key={item.number}><div className="hv-card-head"><Code2 size={23} strokeWidth={1.5}/><span>{item.number}</span></div><h3>{item.title}</h3><p>{item.text}</p><div className="hv-card-rule"/></article>)}</div>
   </section>
   <section className="hv-capabilities" aria-labelledby="capabilities-title">
-   <div className="hv-section-top"><span>03 / TECHNICAL CAPABILITIES</span><span>TOOLS & METHODS</span></div>
+   <div className="hv-section-top"><span>04 / TECHNICAL CAPABILITIES</span><span>TOOLS & METHODS</span></div>
    <div className="hv-cap-layout"><div><p className="hv-kicker">TECHNICAL FOUNDATION</p><h2 id="capabilities-title">Technical knowledge<br/><em>put into practice.</em></h2><p className="hv-cap-intro">Areas and tools I apply in projects and practical work, while continuously developing my skills.</p><Link href="/skills" className="hv-text-link">Explore skills & technologies <ArrowUpRight size={16}/></Link></div>
     <div className="hv-skill-list">{skillGroups.map((group,index)=><div className="hv-skill-row" key={group.title}><span>0{index+1}</span><div><h3>{group.title}</h3><p>{group.detail}</p></div><ArrowUpRight size={17}/></div>)}</div>
    </div>
   </section>
   <section className="hv-credentials">
    <div className="hv-credential-icon"><Award size={29}/></div>
-   <div><p className="hv-kicker">LEARNING / VALIDATION</p><h2>Continuous learning,<em> documented progress.</em></h2><p>Information Technology studies, supported by technical credentials and continuous learning.</p></div>
+   <div><p className="hv-kicker">LEARNING / VALIDATION</p><h2>Continuous learning,<em> documented progress.</em></h2><p>Information Technology bachelor’s studies at Al-Manar College for Science and Technology, supported by documented technical credentials.</p></div>
    <Link href="/credentials" className="hv-button hv-button-ghost">Credentials & Education <ArrowUpRight size={16}/></Link>
   </section>
   <StoryRail en posts={posts}/>
@@ -102,7 +102,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
   <SiteEditorialDepth section="home" locale={'en'}/>
   <section className="hv-contact">
    <div className="hv-contact-orbit" aria-hidden="true"/>
-   <div className="hv-contact-content"><p className="hv-kicker">04 / CONNECT & COLLABORATE</p><h2>Let’s build something<br/><em>worth building.</em></h2><p>For professional connections, software engineering discussions, project collaboration, and technical opportunities.</p><Link href="/contact" className="hv-button hv-button-primary">Get in Touch <ArrowUpRight size={17}/></Link></div>
+   <div className="hv-contact-content"><p className="hv-kicker">05 / CONNECT & COLLABORATE</p><h2>Let’s build something<br/><em>worth building.</em></h2><p>For professional connections, software engineering discussions, project collaboration, and technical opportunities.</p><Link href="/contact" className="hv-button hv-button-primary">Get in Touch <ArrowUpRight size={17}/></Link></div>
    <div className="hv-social-links"><a href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer"><span className="hv-orcid-mark">iD</span><span>ORCID</span><small>0009-0000-6007-3170</small><ArrowUpRight size={14}/></a><a href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a><a href="https://www.linkedin.com/in/mohammed-alaosimi-038155443/" target="_blank" rel="noopener noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={14}/></a><a href="https://www.credly.com/users/mohammed-ghaleb-al-aosimi" target="_blank" rel="noopener noreferrer"><GraduationCap size={18}/> Credly <ArrowUpRight size={14}/></a>
     <a href="https://wa.me/967776778675" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> WhatsApp <small>+967 776 778 675</small><ArrowUpRight size={14}/></a>
     <a href="tel:+967776778675"><Phone size={18}/> Call <small>+967 776 778 675</small><ArrowUpRight size={14}/></a>
