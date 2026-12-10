@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
 const schema=readFileSync(new URL('../lib/structured-data.ts',import.meta.url),'utf8');
@@ -41,5 +41,36 @@ assert.ok(schema.includes('Al-Manar College for Science and Technology'),'The co
 assert.ok(layout.includes("images: [{url:profilePortrait,alt:"),'Root Open Graph preview must use the authentic portrait.');
 assert.ok(layout.includes("images: [profilePortrait]"),'Root Twitter preview must use the authentic portrait.');
 assert.ok(seo.includes("image='/assets/images/mghal-profile-primary.jpg'"),'Localized social previews must default to the authentic portrait.');
+
+
+const homeAr=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
+const homeEn=readFileSync(new URL('../app/HomePageEnglish.tsx',import.meta.url),'utf8');
+const designTokens=readFileSync(new URL('../public/assets/design-tokens.css',import.meta.url),'utf8');
+const sharedStyles=readFileSync(new URL('../app/mghal-portfolio.css',import.meta.url),'utf8');
+const homeStyles=readFileSync(new URL('../app/home.css',import.meta.url),'utf8');
+const profileImage=readFileSync(new URL('../public/assets/images/mghal-profile-primary.jpg',import.meta.url));
+assert.ok(profileImage.length>10000 && profileImage[0]===0xff && profileImage[1]===0xd8 && profileImage[2]===0xff,'The configured profile image must exist and contain JPEG bytes.');
+assert.ok(homeAr.includes('src="/assets/images/mghal-profile-primary.jpg"') && homeEn.includes('/assets/images/mghal-profile-primary.jpg'),'Both homepages must use the authentic repository portrait.');
+assert.ok(homeAr.includes('محمد غالب ناصر <span>العصيمي</span>'),'The Arabic homepage heading must use the full canonical name.');
+assert.ok(homeEn.includes('Mohammed Ghaleb <span>Alaosimi</span>'),'The English homepage heading must use the canonical English name.');
+for(const [source,label] of [[homeAr,'Arabic'],[homeEn,'English']]){
+  assert.ok(source.includes("featured=['waynah','mghal-digital-os','alnasr-supermarket-erp']"),label+' homepage must use the three reviewed featured projects.');
+  for(const marker of ['hv-biography','hv-work','hv-disciplines','hv-capabilities','hv-credentials','StoryRail','SiteEditorialDepth']){
+    assert.ok(source.includes(marker),label+' homepage is missing '+marker+'.');
+  }
+}
+assert.ok(homeAr.includes('{project.status}'),'Arabic featured project cards must show their documented lifecycle status.');
+assert.ok(homeEn.includes('projectCopy[project.slug]?.status'),'English featured project cards must show their documented lifecycle status.');
+assert.ok(homeAr.indexOf('className="hv-work"')<homeAr.indexOf('className="hv-disciplines"'),'Selected work must precede areas of focus on the Arabic homepage.');
+assert.ok(homeEn.indexOf('className="hv-work"')<homeEn.indexOf('className="hv-disciplines"'),'Selected work must precede areas of focus on the English homepage.');
+assert.ok(homeAr.indexOf('<StoryRail posts={posts}/>')>homeAr.indexOf('className="hv-credentials"'),'Arabic diaries must follow the profile and credentials summary.');
+assert.ok(homeEn.indexOf('<StoryRail en posts={posts}/>')>homeEn.indexOf('className="hv-credentials"'),'English diaries must follow the profile and credentials summary.');
+assert.ok(designTokens.includes('--mghal-brand-navy: #0B1220;') && designTokens.includes('--mghal-brand-gold: #D4AF37;'),'Dark brand tokens must use the approved navy and gold.');
+for(const color of ['--mghal-brand-navy:#0F2958','--mghal-brand-blue:#1E3A8A','--mghal-brand-gold:#E5850A']){
+  assert.ok(sharedStyles.includes(color),'Light theme must preserve approved brand token '+color);
+}
+assert.ok(homeStyles.includes('hv-project-status') && homeStyles.includes('max-width:640px'),'Homepage must style project status and include a mobile layout breakpoint.');
+const preserved=['about/page.tsx','skills/page.tsx','projects/page.tsx','labs/page.tsx','research/page.tsx','certificates/page.tsx','photos/page.tsx','contact/page.tsx','diaries/page.tsx'];
+for(const route of preserved)assert.ok(existsSync(new URL('../app/'+route,import.meta.url)),'Protected route must remain present: '+route);
 
 console.log('Structured-data tests passed: unified Person/ProfilePage/WebSite graph, name variants, verified profiles, academic affiliation, and authentic portrait previews.');
