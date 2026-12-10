@@ -265,6 +265,7 @@ export default {
      await q("UPDATE followers SET email_hash=?,status='unsubscribed',unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE id=?", "merged:"+token(),now,current.id).run();
     }
     await q("UPDATE follower_identities SET email=?,email_verified=1,display_name=?,updated_at=? WHERE provider='google' AND provider_subject=?",email,displayName,now,profile.sub).run();
+    await q("UPDATE followers SET status='active',unsubscribed_at=NULL WHERE id=?",targetFollowerId).run();
     await q("INSERT INTO follower_identity_sessions(visitor_hash,follower_id,created_at) VALUES(?,?,?) ON CONFLICT(visitor_hash) DO UPDATE SET follower_id=excluded.follower_id,created_at=excluded.created_at",tx.visitor_hash,targetFollowerId,now).run();
     return identityRedirect(siteUrl,tx.return_path,"connected");
    }catch(error){
