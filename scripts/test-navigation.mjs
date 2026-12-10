@@ -51,9 +51,9 @@ assert.ok(legacySiteScript.includes('a.href = prefix + "/resume"'), "The runtime
 assert.ok(!legacySiteScript.includes('["Identity", "/en/profile.html"]') && !legacySiteScript.includes('["الهوية", "/profile.html"]'), "Runtime navigation must not inject legacy .html profile links.");
 
 for (const [name, value] of [
-  ["--mghal-brand-navy", "#172B4D"],
+  ["--mghal-brand-navy", "#0B1220"],
   ["--mghal-brand-blue", "#315A85"],
-  ["--mghal-brand-gold", "#B69A62"],
+  ["--mghal-brand-gold", "#D4AF37"],
   ["--mghal-state-success", "#5AAB84"],
   ["--mghal-state-danger", "#D06D6D"],
 ]) {
