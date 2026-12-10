@@ -57,11 +57,18 @@ try{
             .map(image=>({src:image.currentSrc||image.src,alt:image.alt})));
           assert.deepEqual(brokenImages,[],locale+'/'+theme+'/'+viewport.id+' '+path+' contains broken images: '+JSON.stringify(brokenImages));
           if(path==='/'){
-            const portrait=await page.evaluate(()=>Array.from(document.images)
-              .filter(image=>(image.currentSrc+' '+image.src).includes('mghal-profile-primary.jpg'))
-              .map(image=>({complete:image.complete,width:image.naturalWidth,height:image.naturalHeight,alt:image.alt})));
+            const portraitSelector='img[src*="mghal-profile-primary.jpg"]';
+            await page.locator(portraitSelector).first().waitFor({state:'attached',timeout:15000});
+            await page.waitForFunction(()=>{
+              const image=Array.from(document.images).find(item=>item.src.includes('mghal-profile-primary.jpg'));
+              return Boolean(image&&image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
+            },null,{timeout:20000});
+            const portrait=await page.locator(portraitSelector).evaluateAll(images=>images.map(image=>({
+              complete:image.complete,width:image.naturalWidth,height:image.naturalHeight,alt:image.alt,src:image.currentSrc
+            })));
             assert.ok(portrait.length>0,'The homepage must render the authentic profile portrait.');
-            assert.ok(portrait.every(image=>image.complete&&image.width>0&&image.height>0),'The authentic homepage portrait must load successfully.');
+            assert.ok(portrait.every(image=>image.complete&&image.width>0&&image.height>0),
+              'The authentic homepage portrait must load successfully: '+JSON.stringify(portrait));
           }
           const safeKey=key+'-'+locale+'-'+viewport.id+'-'+theme;
           await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
