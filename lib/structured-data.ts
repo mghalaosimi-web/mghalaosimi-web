@@ -4,12 +4,12 @@ const personId=siteUrl+'/#person';
 const person={
   '@type':'Person',
   '@id':personId,
-  name:'محمد غالب العصيمي',
-  givenName:'Mohammed Ghaleb',
-  familyName:'Alaosimi',
+  name:'محمد غالب ناصر العصيمي',
+  givenName:'محمد غالب ناصر',
+  familyName:'العصيمي',
   alternateName:[
-    'محمد غالب ناصر العصيمي',
     'محمد العصيمي',
+    'محمد غالب العصيمي',
     'Mohammed Ghaleb Alaosimi',
     'Mohammed Alaosimi',
     'M.GH.AL'
@@ -18,7 +18,7 @@ const person={
   url:siteUrl,
   image:siteUrl+'/assets/images/mghal-profile-primary.jpg',
   jobTitle:'Full-Stack Developer | Software Engineer | IT Student',
-  description:'محمد غالب العصيمي، المعروف أيضاً باسم محمد غالب ناصر العصيمي وMohammed Ghaleb Alaosimi، طالب بكالوريوس تقنية معلومات في كلية المنار للعلوم والتكنولوجيا باليمن ومطور برمجيات شامل يعمل على بناء تطبيقات الويب والأنظمة المؤسسية ومنتجات رقمية ثنائية اللغة.',
+  description:'محمد غالب ناصر العصيمي، المعروف أيضاً باسم محمد غالب العصيمي ومحمد العصيمي وMohammed Ghaleb Alaosimi وMohammed Alaosimi وM.GH.AL، طالب بكالوريوس تقنية معلومات في كلية المنار للعلوم والتكنولوجيا باليمن ومطور برمجيات شامل يعمل على بناء تطبيقات الويب والأنظمة المؤسسية ومنتجات رقمية ثنائية اللغة.',
   affiliation:{
     '@type':'CollegeOrUniversity',
     name:'Al-Manar College for Science and Technology',
@@ -66,7 +66,7 @@ export function siteJsonLd(locale:'ar'|'en'='ar'){
         '@type':'ProfilePage',
         '@id':profileId,
         url:profileUrl,
-        name:locale==='en'?'About Mohammed Ghaleb Alaosimi | M.GH.AL':'الملف الشخصي الرسمي لمحمد غالب العصيمي | M.GH.AL',
+        name:locale==='en'?'About Mohammed Ghaleb Alaosimi | M.GH.AL':'الملف الشخصي الرسمي لمحمد غالب ناصر العصيمي | M.GH.AL',
         inLanguage:locale,
         mainEntity:{'@id':personId},
         isPartOf:{'@id':siteUrl+'/#website'}
