@@ -22,7 +22,7 @@ assert.ok(layout.includes('id="mghal-engagement-slot"'), 'A stable engagement mo
 assert.ok(layout.includes('suppressHydrationWarning'), 'The externally populated mount point must suppress expected hydration noise.');
 assert.ok(layout.includes('pb-20 md:pb-0'), 'Main page content must clear the fixed mobile navigation.');
 assert.ok(layout.includes('<MobileBottomNav isEn={isEn}/>'), 'The fixed mobile navigation must be mounted in the global layout.');
-assert.ok(mobileNav.includes("href: '/diaries'") && mobileNav.includes("href: '/certificates'") && mobileNav.includes("href: '/projects'") && mobileNav.includes("href: '/photos'"), 'Mobile navigation must include all five required destinations.');
+assert.ok(mobileNav.includes("href: '/diaries'") && mobileNav.includes("href: '/credentials'") && mobileNav.includes("normalized === '/certificates'") && mobileNav.includes("href: '/projects'") && mobileNav.includes("href: '/photos'"), 'Mobile navigation must include all five required destinations.');
 assert.ok(portfolioStyles.includes('.mghal-mobile-bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:40') && portfolioStyles.includes('height:64px'), 'Mobile navigation must be fixed, high priority, and 64px tall.');
 assert.ok(portfolioStyles.includes('html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{color:#0F2958') && portfolioStyles.includes('.mghal-mobile-bottom-nav-item[aria-current=page]{color:#D4AF37'), 'Active navigation colors must adapt to dark and light themes.');
 assert.ok(!layout.includes("from 'next/script'") && !layout.includes('visitor-tracking.js') && !layout.includes('social-engagement.js'),
