@@ -37,6 +37,8 @@ test('diary story thumbnails expose meaningful alternative text',()=>{
  const rail=readFileSync(new URL('../app/diaries/StoryRail.tsx',import.meta.url),'utf8');
  assert.ok(experience.includes('alt={story.label}'));
  assert.ok(rail.includes('alt={item.label}'));
+ assert.doesNotMatch(experience,/alt=""/);
+ assert.doesNotMatch(rail,/alt=""/);
 });
 test('dynamic credential detail pages expose reciprocal bilingual alternates',()=>{
  const ar=resolveLocalizedAlternates('/credentials/cisco-01','ar');
