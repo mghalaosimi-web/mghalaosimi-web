@@ -32,6 +32,12 @@ test('dynamic React project pages expose clean reciprocal bilingual alternates',
  assert.equal(ar.languages?.en,en.canonical);
  assert.equal(en.languages?.ar,ar.canonical);
 });
+test('diary story thumbnails expose meaningful alternative text',()=>{
+ const experience=readFileSync(new URL('../app/diaries/DiariesExperience.tsx',import.meta.url),'utf8');
+ const rail=readFileSync(new URL('../app/diaries/StoryRail.tsx',import.meta.url),'utf8');
+ assert.ok(experience.includes('alt={story.label}'));
+ assert.ok(rail.includes('alt={item.label}'));
+});
 test('dynamic credential detail pages expose reciprocal bilingual alternates',()=>{
  const ar=resolveLocalizedAlternates('/credentials/cisco-01','ar');
  const en=resolveLocalizedAlternates('/credentials/cisco-01','en');
