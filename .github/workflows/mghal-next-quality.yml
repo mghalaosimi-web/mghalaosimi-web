@@ -1,7 +1,7 @@
 name: M.GH.AL Next.js quality checks
 on:
   pull_request:
-    branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-4-photo-gallery-stories, feat/about-page-v2]
+    branches: [main, fix/official-profile-portrait-all-surfaces, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-4-photo-gallery-stories, feat/about-page-v2]
   push:
     branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-5-daily-diaries, feat/about-page-v2]
 permissions:
