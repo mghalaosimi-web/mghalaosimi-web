@@ -134,7 +134,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <div className="hv-hero-visual hv-portrait-visual" aria-label="الصورة الشخصية لمحمد غالب العصيمي">
           <div className="hv-portrait-grid" aria-hidden="true"/>
           <Image
-            src="/profile-gallery/mghal-cultural-portrait-2026.png"
+            src="/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png"
             alt="محمد غالب ناصر العصيمي — M.GH.AL"
             fill
             priority
