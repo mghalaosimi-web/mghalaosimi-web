@@ -18,10 +18,10 @@ const photos = [
     id: "cultural-portrait",
     src: "/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png",
     kind: "personal",
-    titleAr: "بورتريه بطابع تراثي",
-    titleEn: "Heritage-style portrait",
-    altAr: "بورتريه لمحمد غالب العصيمي ضمن جلسة تصوير بطابع تراثي",
-    altEn: "A heritage-inspired portrait of Mohammed Ghaleb Alaosimi"
+    titleAr: "الصورة الشخصية الرسمية المعتمدة",
+    titleEn: "Approved official profile portrait",
+    altAr: "الصورة الشخصية الرسمية المعتمدة لمحمد غالب ناصر العصيمي",
+    altEn: "The approved official profile portrait of Mohammed Ghaleb Alaosimi"
   },
   {
     id: "reading-portrait",
