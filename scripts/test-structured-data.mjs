@@ -34,13 +34,13 @@ for(const marker of [
 assert.ok(schema.includes("const siteUrl='https://mghalaosimi-web.vercel.app'")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
 assert.ok(schema.includes("locale==='en'?'/en/about':'/about'"),'Localized ProfilePage JSON-LD must point to the About route for each language.');
 assert.ok(schema.includes("name:'محمد غالب ناصر العصيمي'"),'The canonical Person name must be the complete Arabic identity.');
-assert.ok(schema.includes("image:siteUrl+'/profile-gallery/mghal-cultural-portrait-2026.png'"),'Person schema must point to the authentic profile portrait.');
+assert.ok(schema.includes("image:siteUrl+'/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png'"),'Person schema must point to the authentic profile portrait.');
 assert.ok(schema.includes('https://orcid.org/0009-0000-6007-3170'),'The academic identifier must be linked in sameAs.');
 assert.ok(schema.includes('https://github.com/mghalaosimi-web'),'The official GitHub organization must be linked in sameAs.');
 assert.ok(schema.includes('Al-Manar College for Science and Technology'),'The confirmed academic affiliation must be represented accurately.');
 assert.ok(layout.includes("images: [{url:profilePortrait,alt:"),'Root Open Graph preview must use the authentic portrait.');
 assert.ok(layout.includes("images: [profilePortrait]"),'Root Twitter preview must use the authentic portrait.');
-assert.ok(seo.includes("image='/profile-gallery/mghal-cultural-portrait-2026.png'"),'Localized social previews must default to the authentic portrait.');
+assert.ok(seo.includes("image='/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png'"),'Localized social previews must default to the authentic portrait.');
 
 
 const homeAr=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
@@ -48,9 +48,9 @@ const homeEn=readFileSync(new URL('../app/HomePageEnglish.tsx',import.meta.url),
 const designTokens=readFileSync(new URL('../public/assets/design-tokens.css',import.meta.url),'utf8');
 const sharedStyles=readFileSync(new URL('../app/mghal-portfolio.css',import.meta.url),'utf8');
 const homeStyles=readFileSync(new URL('../app/home.css',import.meta.url),'utf8');
-const profileImage=readFileSync(new URL('../public/profile-gallery/mghal-cultural-portrait-2026.png',import.meta.url));
+const profileImage=readFileSync(new URL('../public/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png',import.meta.url));
 assert.ok(profileImage.length>10000 && profileImage[0]===0x89 && profileImage[1]===0x50 && profileImage[2]===0x4e && profileImage[3]===0x47,'The configured profile image must exist and contain PNG bytes.');
-assert.ok(homeAr.includes('src="/profile-gallery/mghal-cultural-portrait-2026.png"') && homeEn.includes('/profile-gallery/mghal-cultural-portrait-2026.png'),'Both homepages must use the user-approved official PNG portrait.');
+assert.ok(homeAr.includes('src="/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png"') && homeEn.includes('/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png'),'Both homepages must use the user-approved official PNG portrait.');
 assert.ok(homeAr.includes('محمد غالب ناصر <span>العصيمي</span>'),'The Arabic homepage heading must use the full canonical name.');
 assert.ok(homeEn.includes('Mohammed Ghaleb <span>Alaosimi</span>'),'The English homepage heading must use the canonical English name.');
 for(const [source,label] of [[homeAr,'Arabic'],[homeEn,'English']]){
