@@ -21,6 +21,6 @@ assert.match(client,/mghal:photo-likes:v1/,'Grid likes should persist locally');
 assert.match(client,/StoryViewer/,'Gallery must use the shared StoryViewer component');
 for(const control of ['mghal-story-progress','setPaused','ArrowRight','ArrowLeft','Bookmark','Heart','aria-modal'])assert.ok(viewer.includes(control),'Story viewer missing '+control);
 assert.match(about,/mghal-cultural-portrait-2026\.png/,'Both localized About views should use the supplied heritage portrait');
-assert.match(home,/\/assets\/images\/file_00000000d7c48208bbd362b7e1b1e255\.png/,'Homepage must use the user-approved official JPEG portrait');
+assert.match(home,/\\/assets\\/images\\/mghal-profile-primary\\.jpg/,'Homepage must use the user-approved official JPEG portrait');
 assert.doesNotMatch(about,/src="\/assets\/images\/mghal-profile-primary\.jpg"/,'About portrait should remain distinct from the homepage primary portrait');
 console.log('Photo gallery tests passed: 8 unique existing images, 5 personal, 3 identity, two-column grid, tabs, reactions, StoryViewer and heritage About portrait.');
