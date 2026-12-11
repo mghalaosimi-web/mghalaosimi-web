@@ -12,7 +12,7 @@ export function localizedSocialMetadata(
  locale:SiteLocale,
  title:string,
  description:string,
- image='/assets/images/mghal-profile-primary.jpg',
+ image='/assets/images/mghal-profile-primary.png',
  imageAlt='Mohammed Ghaleb Alaosimi — M.GH.AL',
 ):Pick<Metadata,'openGraph'|'twitter'>{
  const localizedPath=locale==='en'?(path==='/'?'/en':`/en${path}`):path;
