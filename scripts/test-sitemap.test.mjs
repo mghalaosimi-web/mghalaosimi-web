@@ -57,7 +57,7 @@ test('robots references the official sitemap',()=>assert.ok(robots.includes('Sit
 
 test('photo gallery routes expose exactly the eight curated gallery images',()=>{
  for(const path of ['/photos','/en/photos']) assert.ok(locations.has(base+path),'missing '+path);
- const gallery=['mghal-eid-portrait-2026.png','mghal-cultural-portrait-2026.png','mghal-with-companion-2026.jpg','mghal-professional-poster-01.png','mghal-brand-visual-01.png','mghal-brand-portrait-visual.png','mghal-reading-portrait-2026.jpg','mghal-photo-2026-07-28-b.jpg'];
+ const gallery=['mghal-eid-portrait-2026.png','file_00000000d7c48208bbd362b7e1b1e255.png','mghal-with-companion-2026.jpg','mghal-professional-poster-01.png','mghal-brand-visual-01.png','mghal-brand-portrait-visual.png','mghal-reading-portrait-2026.jpg','mghal-photo-2026-07-28-b.jpg'];
  for(const image of gallery) assert.ok(sitemap.includes(base+'/profile-gallery/'+image),'missing gallery image '+image);
  for(const image of ['mghal-professional-poster-02.png','mghal-brand-visual-02.png','mghal-photo-2026-07-22.jpg','mghal-photo-2026-07-28-a.jpg']) assert.ok(!sitemap.includes(base+'/profile-gallery/'+image),'stale gallery image must not be advertised: '+image);
  assert.equal(rootSitemap,sitemap);
