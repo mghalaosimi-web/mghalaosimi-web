@@ -32,6 +32,20 @@ test('dynamic React project pages expose clean reciprocal bilingual alternates',
  assert.equal(ar.languages?.en,en.canonical);
  assert.equal(en.languages?.ar,ar.canonical);
 });
+test('dynamic credential detail pages expose reciprocal bilingual alternates',()=>{
+ const ar=resolveLocalizedAlternates('/credentials/cisco-01','ar');
+ const en=resolveLocalizedAlternates('/credentials/cisco-01','en');
+ assert.equal(ar.canonical,'/credentials/cisco-01');
+ assert.equal(en.canonical,'/en/credentials/cisco-01');
+ assert.equal(ar.languages?.en,en.canonical);
+ assert.equal(en.languages?.ar,ar.canonical);
+ const page=readFileSync(new URL('../app/credentials/[slug]/page.tsx',import.meta.url),'utf8');
+ const legacy=readFileSync(new URL('../app/certificates/[slug]/page.tsx',import.meta.url),'utf8');
+ for(const source of [page,legacy]){
+  assert.ok(source.includes('localizedAlternates(canonical, en ? "en" : "ar")'));
+  assert.ok(source.includes('const canonical = `/credentials/${entry.slug}`;'));
+ }
+});
 test('legacy static pages expose reciprocal clean locale alternates',()=>{
  const slugs=['achievements','education','knowledge','resume','showcase'];
  for(const slug of slugs){
