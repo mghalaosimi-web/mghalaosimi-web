@@ -36,6 +36,7 @@
     "test:organizations": "node scripts/test-organizations.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "lucide-react": "^0.468.0",
     "next": "15.5.29",
     "pg": "^8.23.1",
