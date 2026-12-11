@@ -49,7 +49,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    </div>
    <div className="hv-hero-visual hv-portrait-visual" aria-label="Portrait of Mohammed Ghaleb Alaosimi">
     <div className="hv-portrait-grid" aria-hidden="true"/>
-    <Image src="/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png" alt="Mohammed Ghaleb Alaosimi" fill priority sizes="(max-width: 640px) 90vw, 42vw" className="hv-portrait-image"/>
+    <Image src="/assets/images/mghal-profile-primary.jpg" alt="Mohammed Ghaleb Alaosimi" fill priority sizes="(max-width: 640px) 90vw, 42vw" className="hv-portrait-image"/>
     <div className="hv-portrait-shade"/>
     <div className="hv-visual-top"><span>M.GH.AL / 01</span><span>ENGINEERING PROFILE</span></div>
     <div className="hv-portrait-stamp"><Code2 size={18}/><span>DESIGN<br/>BUILD<br/>DELIVER</span></div>
