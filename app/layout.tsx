@@ -9,7 +9,7 @@ import SiteExperience from './components/SiteExperience';
 import MobileBottomNav from './components/MobileBottomNav';
 import {siteJsonLd} from '../lib/structured-data';
 
-const profilePortrait='/profile-gallery/mghal-cultural-portrait-2026.png';
+const profilePortrait='/assets/images/file_00000000d7c48208bbd362b7e1b1e255.png';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mghalaosimi-web.vercel.app'),
