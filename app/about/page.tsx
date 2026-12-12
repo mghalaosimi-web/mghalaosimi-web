@@ -7,10 +7,10 @@ import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 
 export async function generateMetadata():Promise<Metadata>{
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
- const title=en?'About Me':'نبذة عني';
+ const title=en?'About Mohammed Ghaleb Alaosimi':'محمد غالب ناصر العصيمي — النبذة الرسمية';
  const description=en
   ?'Mohammed Ghaleb Alaosimi: personal journey, academic path, software engineering, enterprise systems, projects, and documented credentials.'
-  :'محمد غالب العصيمي: المسيرة الشخصية والأكاديمية، هندسة البرمجيات، الأنظمة المؤسسية، المشاريع، والشهادات الموثقة.';
+  :'محمد غالب ناصر العصيمي، مهندس برمجيات ومطوّر Full-Stack ومؤسس منظومة M.GH.AL التقنية؛ أعمل على هندسة الأنظمة المؤسسية وERP والمنصات الأكاديمية والمنتجات الرقمية والذكاء الاصطناعي.';
  return {
   title,
   description,
