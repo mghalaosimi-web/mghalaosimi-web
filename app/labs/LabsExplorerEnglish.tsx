@@ -460,7 +460,7 @@ export default function LabsExplorerEnglish({children}:{children?:import('react'
       .labx-page{width:100%;max-width:1440px;margin:0 auto;padding:clamp(16px,2.4vw,34px) clamp(12px,2vw,28px) 64px;color:#e7e8e2;overflow:hidden}
       .labx-page *{box-sizing:border-box}
       .lx-mast{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0 15px;border-bottom:1px solid var(--line-cool);color:#92a3a5;font:9px ui-monospace,monospace;letter-spacing:.12em}
-      .lx-mast b{color:#cbb17d}.lx-live{display:inline-flex;align-items:center;gap:7px}.lx-live i{width:7px;height:7px;border-radius:50%;background:#76b99b;box-shadow:0 0 10px #76b99b}
+      .lx-mast b{color:#cbb17d}.lx-live{display:inline-flex;align-items:center;gap:7px}.lx-live i{width:7px;height:7px;border-radius:50%;background:#E5850A;box-shadow:0 0 10px rgba(229,133,10,.35)}
       .lx-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(18px,3vw,42px);align-items:center;padding:clamp(24px,4vw,48px) 0 28px}
       .lx-eyebrow{display:flex;align-items:center;gap:9px;color:#cbb17d;font:9px ui-monospace,monospace;letter-spacing:.12em}.lx-eyebrow svg{width:17px;height:17px}
       .lx-hero h1{margin:14px 0 10px;font-size:clamp(30px,4.5vw,54px);line-height:1.3;letter-spacing:-.04em}.lx-hero h1 em{font-style:normal;color:#cbb17d}
