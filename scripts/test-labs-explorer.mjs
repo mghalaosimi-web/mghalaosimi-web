@@ -48,7 +48,7 @@ assert.ok(english.includes('Do not scan public IP addresses')&&english.includes(
 assert.ok(!arabic.includes('#76b99b')&&!english.includes('#76b99b'),'The Labs status indicator must use the approved amber accent rather than green.');
 assert.ok(page.includes("localizedAlternates('/labs'"),'The Labs route must retain localized canonical and hreflang metadata.');
 assert.ok(page.includes('localizedSocialMetadata'),'The Labs route must retain social metadata.');
-assert.ok(capture.includes("if(path==='/labs')")&&capture.includes("const modal=page.locator('.lx-modal[role=\"dialog\"][aria-modal=\"true\"]')")&&capture.includes("focusRestored"),'Visual acceptance must exercise the Labs modal, its tabs, Escape dismissal, and focus restoration across locale, theme and viewport combinations.');
+assert.ok(capture.includes("if(path==='/labs')")&&capture.includes("fill('Purdue Model')")&&capture.includes("ICS / SCADA & OT Security")&&capture.includes("const modal=page.locator('.lx-modal[role=\"dialog\"][aria-modal=\"true\"]')")&&capture.includes("focusRestored"),'Visual acceptance must exercise detailed English search, the Labs modal, tabs, Escape dismissal, and focus restoration across locale, theme and viewport combinations.');
 assert.ok(!/cybersecurity specialist|cybersecurity expert/i.test(page+arabic+english),'The page must not label the owner as a cybersecurity specialist.');
 
 const labsStart=css.indexOf('/* Labs V2:');
