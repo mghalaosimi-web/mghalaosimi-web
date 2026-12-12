@@ -7,6 +7,7 @@ const arabic=read('../app/labs/LabsExplorer.tsx');
 const english=read('../app/labs/LabsExplorerEnglish.tsx');
 const css=read('../app/globals.css');
 const packageJson=JSON.parse(read('../package.json'));
+const capture=read('../scripts/capture-content-matrix.mjs');
 
 const extractIds=(source)=>{
   const start=source.indexOf('const labs: Lab[] = [');
@@ -46,6 +47,7 @@ assert.ok(arabic.includes('لا يُفحص أي عنوان عام')&&arabic.incl
 assert.ok(english.includes('Do not scan public IP addresses')&&english.includes('Do not send test payloads to public websites'),'English safety boundaries must remain explicit.');
 assert.ok(page.includes("localizedAlternates('/labs'"),'The Labs route must retain localized canonical and hreflang metadata.');
 assert.ok(page.includes('localizedSocialMetadata'),'The Labs route must retain social metadata.');
+assert.ok(capture.includes("if(path==='/labs')")&&capture.includes("const modal=page.locator('.lx-modal[role=\"dialog\"][aria-modal=\"true\"]')")&&capture.includes("focusRestored"),'Visual acceptance must exercise the Labs modal, its tabs, Escape dismissal, and focus restoration across locale, theme and viewport combinations.');
 assert.ok(!/cybersecurity specialist|cybersecurity expert/i.test(page+arabic+english),'The page must not label the owner as a cybersecurity specialist.');
 
 const labsStart=css.indexOf('/* Labs V2:');
