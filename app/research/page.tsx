@@ -71,7 +71,7 @@ const researchPrograms=[
     titleEn:'Architecture Patterns for Authorization and Workflow in Enterprise Systems',
     status:'اهتمام أكاديمي وتطبيقي',
     statusEn:'Academic & practical interest',
-    tone:'preparing',
+    tone:'interest',
     summary:'دراسة تصميم أنظمة مؤسسية قابلة للصيانة والتوسع، مع ربط الصلاحيات بالأدوار والموارد وسياق العملية، وتوثيق أثر القرارات على مسارات العمل.',
     summaryEn:'Studying maintainable enterprise-system architectures that connect permissions to roles, resources, and workflow context while preserving decision traceability.',
     question:'ما الأنماط التي تساعد على تحقيق توازن بين بساطة إدارة الصلاحيات، والفصل بين المهام، وقابلية التوسع والتدقيق في الأنظمة متعددة الوحدات؟',
@@ -144,6 +144,7 @@ export default async function ResearchPage(){
     <div className="rs-status-legend">
       <span><i className="active"/> {en?'Primary direction in preparation':'المسار البحثي الرئيسي قيد الإعداد'}</span>
       <span><i className="preparing"/> {en?'Exploration & development':'استكشاف وتطوير'}</span>
+      <span><i className="interest"/> {en?'Academic & practical interest':'اهتمام أكاديمي وتطبيقي'}</span>
     </div>
 
     <section className="rs-research-grid" aria-label={en?'Research directions':'المسارات البحثية'}>
@@ -155,7 +156,7 @@ export default async function ResearchPage(){
           </div>
           <span className="rs-paper-category">{en?item.categoryEn:item.category}</span>
           <h3>{en?item.titleEn:item.title}</h3>
-          <small className="rs-paper-en">{item.titleEn}</small>
+          {!en&&<small className="rs-paper-en">{item.titleEn}</small>}
           <p className="rs-paper-summary">{en?item.summaryEn:item.summary}</p>
           <div className="rs-paper-detail"><b>{en?'Research question':'الإشكالية البحثية'}</b><p>{en?item.questionEn:item.question}</p></div>
           <div className="rs-paper-detail"><b>{en?'Proposed methodology':'المنهجية المقترحة'}</b><p>{en?item.methodEn:item.method}</p></div>
@@ -228,7 +229,7 @@ export default async function ResearchPage(){
   <footer className="rs-footer">
       <span>M.GH.AL / RESEARCH PORTFOLIO</span>
       <b>Building Knowledge. Engineering with Purpose.</b>
-      <Link href="/contact">{en?'Professional contact':'التواصل المهني'} <ArrowUpLeft size={14}/></Link>
+      <Link href={en?'/en/contact':'/contact'}>{en?'Professional contact':'التواصل المهني'} {en?<ArrowUpRight size={14}/>:<ArrowUpLeft size={14}/>}</Link>
     </footer>
   
     
