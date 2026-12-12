@@ -52,6 +52,20 @@ test('URLs are unique and use the official host',()=>{
  assert.ok(urls.every(url=>url.startsWith(base+'/')));
  assert.ok(urls.every(url=>!url.endsWith('.html')));
 });
+test('all credential detail pages use canonical bilingual URLs with reciprocal alternates',()=>{
+ const slugs=['cisco-01','cisco-02','cisco-03','cisco-04','cisco-05','cisco-06','cisco-07','cisco-08','cisco-09','cisco-10','cisco-11','cisco-12','cisco-13','cisco-14','edraak-01','edraak-02','edraak-03','edraak-04','edraak-05','edraak-06','jsnad-01','emc-01','emc-02','emc-03','emc-04','emc-05'];
+ for(const slug of slugs){
+  const ar=base+'/credentials/'+slug,en=base+'/en/credentials/'+slug;
+  assert.ok(locations.has(ar),'missing Arabic credential URL '+slug);
+  assert.ok(locations.has(en),'missing English credential URL '+slug);
+  for(const [lang,url] of [['ar',ar],['en',en],['x-default',ar]]){
+   assert.ok(sitemap.includes('hreflang="'+lang+'" href="'+url+'"'),'missing '+lang+' alternate for '+slug);
+  }
+ }
+ assert.equal(urls.length,120,'68 existing canonical URLs plus 52 localized credential detail URLs');
+ assert.equal([...sitemap.matchAll(/<xhtml:link/g)].length,360,'every canonical URL must expose three language alternates');
+});
+
 test('redirected legacy certificate URLs are excluded from the sitemap',()=>{
  assert.ok(!urls.some(url=>new URL(url).pathname.startsWith('/certificates')));
  assert.equal([...sitemap.matchAll(/<image:loc>/g)].length,17,'the homepage plus two localized eight-image galleries should expose 17 image locations');
