@@ -1645,6 +1645,7 @@ html[data-mghal-theme="light"] .sk-note svg{color:#E5850A}
 .labx-page .lx-live{color:#D4AF37}
 .labx-page .lx-live i{background:#E5850A;box-shadow:0 0 10px rgba(229,133,10,.35)}
 .labx-page .lx-search input:focus-visible,.labx-page .lx-category button:focus-visible,.labx-page .lx-lab-card:focus-visible,.labx-page .lx-branch-card:focus-visible,.labx-page .lx-modal-close:focus-visible,.labx-page .lx-modal-tabs button:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.labx-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 /* Light theme: white surfaces, navy text, blue structure and amber accents. */
 html[data-mghal-theme="light"] .labx-page{color:#0F2958}
