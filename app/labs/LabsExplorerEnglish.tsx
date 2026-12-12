@@ -563,6 +563,7 @@ export default function LabsExplorerEnglish({children}:{children?:import('react'
         <label className="lx-search"><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search labs or tools..." aria-label="Search laboratories"/></label>
         <div className="lx-category" role="group" aria-label="Filter by category">{categories.map(c=><button key={c} type="button" className={category===c?'active':''} aria-pressed={category===c} onClick={()=>{setCategory(c);setSelected('');setActiveBranch(null)}}>{c}</button>)}</div>
       </div>
+      <p className="lx-result-count" aria-live="polite">{visible.length} of {labs.length} labs shown</p>
       <div className="lx-lab-grid">
         {visible.map(lab=>{const Icon=lab.Icon;return <button key={lab.id} type="button" className={'lx-lab-card'+(selected===lab.id?' active':'')} aria-pressed={selected===lab.id} onClick={()=>{setSelected(lab.id);openBranch('scope')}} aria-haspopup="dialog">
           <div className="lx-card-top"><i className="lx-card-icon"><Icon/></i><span className="lx-card-number">LAB / {String(labs.findIndex(x=>x.id===lab.id)+1).padStart(2,'0')}</span></div>
