@@ -5,9 +5,9 @@ const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
 const schema=readFileSync(new URL('../lib/structured-data.ts',import.meta.url),'utf8');
 const seo=readFileSync(new URL('../lib/seo.ts',import.meta.url),'utf8');
 
-assert.match(layout,/import \\{siteJsonLd\\} from '\\.\\.\\/lib\\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
-assert.match(layout,/type="application\\/ld\\+json"/,'The shared shell must emit structured data as JSON-LD.');
-assert.match(layout,/JSON\\.stringify\\(siteJsonLd\\(isEn\\?'en':'ar'\\)\\)/,'The JSON-LD graph must be serialized with the active locale.');
+assert.match(layout,/import \{siteJsonLd\} from '\.\.\/lib\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
+assert.match(layout,/type="application\/ld\+json"/,'The shared shell must emit structured data as JSON-LD.');
+assert.match(layout,/JSON\.stringify\(siteJsonLd\(isEn\?'en':'ar'\)\)/,'The JSON-LD graph must be serialized with the active locale.');
 assert.ok(layout.includes('replace(/</g'),'JSON-LD serialization must escape less-than characters.');
 
 for(const marker of [
