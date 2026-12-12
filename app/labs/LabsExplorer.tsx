@@ -237,7 +237,7 @@ export default function LabsExplorer({children}:{children?:import('react').React
   const categories = ['الكل', ...Array.from(new Set(labs.map(l => l.category)))];
   const visible = useMemo(() => labs.filter(l =>
     (category === 'الكل' || l.category === category) &&
-    (l.name + ' ' + l.en + ' ' + l.summary + ' ' + l.tools.join(' ') + ' ' + l.objectives.join(' ')).toLowerCase().includes(query.trim().toLowerCase())
+    ([l.name,l.en,l.category,l.summary,l.goal,l.environment,l.safety,...l.tools,...l.objectives,...l.workflow,...l.outputs].join(' ')).toLowerCase().includes(query.trim().toLowerCase())
   ), [category, query]);
   const current = visible.find(l => l.id === selected) ?? visible[0];
   const CurrentIcon = current?.Icon ?? FlaskConical;
@@ -399,6 +399,7 @@ export default function LabsExplorer({children}:{children?:import('react').React
         <label className="lx-search"><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن معمل أو أداة..." aria-label="البحث في المعامل"/></label>
         <div className="lx-category" role="group" aria-label="تصفية حسب التصنيف">{categories.map(c=><button key={c} type="button" className={category===c?'active':''} aria-pressed={category===c} onClick={()=>{setCategory(c);setSelected('');setActiveBranch(null)}}>{c}</button>)}</div>
       </div>
+      <p className="lx-result-count" aria-live="polite">عرض {visible.length} من أصل {labs.length} معملًا</p>
       <div className="lx-lab-grid">
         {visible.map(lab=>{const Icon=lab.Icon;return <button key={lab.id} type="button" className={'lx-lab-card'+(selected===lab.id?' active':'')} aria-pressed={selected===lab.id} onClick={()=>{setSelected(lab.id);openBranch('scope')}} aria-haspopup="dialog">
           <div className="lx-card-top"><i className="lx-card-icon"><Icon/></i><span className="lx-card-number">LAB / {String(labs.findIndex(x=>x.id===lab.id)+1).padStart(2,'0')}</span></div>
