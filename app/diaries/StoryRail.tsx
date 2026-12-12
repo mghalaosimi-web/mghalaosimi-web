@@ -32,7 +32,7 @@ export default function StoryRail({en=false,posts=[]}:Props){
   <div className="mghal-diary-stories">
    {rail.map(item=><div className="mghal-story-rail-item" key={item.id}>
     <button type="button" className="mghal-diary-story" onClick={()=>openStories(item.stories)} aria-label={(en?"Open stories: ":"عرض قصص: ")+item.label}>
-     <span className="mghal-diary-story-ring w-16 h-16 aspect-square shrink-0 rounded-full overflow-hidden">{item.src.match(/\.(mp4|webm|mov)(\?|$)/i)?<video src={item.src} muted playsInline/>:<Image className="w-full h-full object-cover" src={item.src} alt="" width={64} height={64} unoptimized/>}</span><span className="mt-1.5 leading-normal py-0.5 mb-1">{item.label}</span>
+     <span className="mghal-diary-story-ring w-16 h-16 aspect-square shrink-0 rounded-full overflow-hidden">{item.src.match(/\.(mp4|webm|mov)(\?|$)/i)?<video src={item.src} muted playsInline/>:<Image className="w-full h-full object-cover" src={item.src} alt={item.label} width={64} height={64} unoptimized/>}</span><span className="mt-1.5 leading-normal py-0.5 mb-1">{item.label}</span>
     </button>
     {item.slug&&<button type="button" className="mghal-project-follow" onClick={()=>toggleFollow(item.slug!)} disabled={busy===item.slug} aria-pressed={followed.has(item.slug)}>{followed.has(item.slug)?<UserCheck size={13}/>:<UserPlus size={13}/>} {followed.has(item.slug)?(en?"Following":"تتابعه"):(en?"Follow":"متابعة")}</button>}
    </div>)}

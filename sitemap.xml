@@ -8,7 +8,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/"/>
-    <image:image><image:loc>https://mghalaosimi-web.vercel.app/assets/images/mghal-profile-primary.jpg</image:loc><image:title>Mohammed Ghaleb Alaosimi — M.GH.AL</image:title></image:image>
+    <image:image><image:loc>https://mghalaosimi-web.vercel.app/assets/images/mghal-profile-primary.png</image:loc><image:title>Mohammed Ghaleb Alaosimi — M.GH.AL</image:title></image:image>
   </url>
   <url>
     <loc>https://mghalaosimi-web.vercel.app/en</loc>
@@ -154,7 +154,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/photos"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/photos"/>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-eid-portrait-2026.png</image:loc></image:image>
-    <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-cultural-portrait-2026.png</image:loc></image:image>
+    <image:image><image:loc>https://mghalaosimi-web.vercel.app/assets/images/mghal-profile-primary.png</image:loc></image:image>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-with-companion-2026.jpg</image:loc></image:image>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-professional-poster-01.png</image:loc></image:image>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-brand-visual-01.png</image:loc></image:image>
@@ -171,7 +171,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/photos"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/photos"/>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-eid-portrait-2026.png</image:loc></image:image>
-    <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-cultural-portrait-2026.png</image:loc></image:image>
+    <image:image><image:loc>https://mghalaosimi-web.vercel.app/assets/images/mghal-profile-primary.png</image:loc></image:image>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-with-companion-2026.jpg</image:loc></image:image>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-professional-poster-01.png</image:loc></image:image>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-brand-visual-01.png</image:loc></image:image>
@@ -630,165 +630,471 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/diaries"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-01</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-01"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-01</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-01</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-01"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-02</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-02</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-02"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-02"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-02"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-03</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-02</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-02"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-02"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-02"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-04</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-03</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-03"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-03"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-03"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-05</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-03</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-03"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-03"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-03"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-06</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-04</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-04"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-04"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-04"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-07</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-04</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-04"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-04"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-04"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-08</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-05</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-05"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-05"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-05"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-09</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-05</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-05"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-05"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-05"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-10</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-06</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-06"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-06"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-06"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-11</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-06</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-06"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-06"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-06"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-12</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-07</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-07"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-07"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-07"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-13</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-07</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-07"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-07"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-07"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/cisco-14</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-08</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-08"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-08"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-08"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/edraak-01</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-08</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-08"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-08"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-08"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/edraak-02</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-09</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-09"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-09"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-09"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/edraak-03</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-09</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-09"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-09"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-09"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/edraak-04</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-10</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-10"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-10"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-10"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/edraak-05</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-10</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-10"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-10"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-10"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/edraak-06</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-11</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-11"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-11"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-11"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/jsnad-01</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-11</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-11"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-11"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-11"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/emc-01</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-12</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-12"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-12"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-12"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/emc-02</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-12</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-12"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-12"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-12"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/emc-03</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-13</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-13"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-13"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-13"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/emc-04</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-13</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-13"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-13"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-13"/>
   </url>
   <url>
-    <loc>https://mghalaosimi-web.vercel.app/certificates/emc-05</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/cisco-14</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-14"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-14"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-14"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/cisco-14</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/cisco-14"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/cisco-14"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/cisco-14"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/edraak-01</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-01"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/edraak-01</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-01"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/edraak-02</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-02"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-02"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-02"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/edraak-02</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-02"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-02"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-02"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/edraak-03</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-03"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-03"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-03"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/edraak-03</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-03"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-03"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-03"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/edraak-04</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-04"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-04"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-04"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/edraak-04</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-04"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-04"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-04"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/edraak-05</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-05"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-05"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-05"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/edraak-05</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-05"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-05"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-05"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/edraak-06</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-06"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-06"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-06"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/edraak-06</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/edraak-06"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/edraak-06"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/edraak-06"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/jsnad-01</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/jsnad-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/jsnad-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/jsnad-01"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/jsnad-01</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/jsnad-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/jsnad-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/jsnad-01"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/emc-01</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-01"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/emc-01</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-01"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-01"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-01"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/emc-02</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-02"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-02"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-02"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/emc-02</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-02"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-02"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-02"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/emc-03</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-03"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-03"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-03"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/emc-03</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-03"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-03"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-03"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/emc-04</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-04"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-04"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-04"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/emc-04</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-04"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-04"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-04"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/credentials/emc-05</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-05"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-05"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-05"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/credentials/emc-05</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/credentials/emc-05"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/credentials/emc-05"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/credentials/emc-05"/>
   </url>
 </urlset>

@@ -16,12 +16,12 @@ const photos = [
   },
   {
     id: "cultural-portrait",
-    src: "/profile-gallery/mghal-cultural-portrait-2026.png",
+    src: "/assets/images/mghal-profile-primary.png",
     kind: "personal",
-    titleAr: "بورتريه بطابع تراثي",
-    titleEn: "Heritage-style portrait",
-    altAr: "بورتريه لمحمد غالب العصيمي ضمن جلسة تصوير بطابع تراثي",
-    altEn: "A heritage-inspired portrait of Mohammed Ghaleb Alaosimi"
+    titleAr: "الصورة الشخصية الرسمية المعتمدة",
+    titleEn: "Approved official profile portrait",
+    altAr: "الصورة الشخصية الرسمية المعتمدة لمحمد غالب ناصر العصيمي",
+    altEn: "The approved official profile portrait of Mohammed Ghaleb Alaosimi"
   },
   {
     id: "reading-portrait",
@@ -82,7 +82,7 @@ export async function generateMetadata(): Promise<Metadata> {
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
  const title=en?'Photo Gallery | Mohammed Ghaleb Alaosimi':'معرض صور محمد غالب العصيمي';
  const description=en?'Personal photographs and selected M.GH.AL identity and project visuals from the official digital profile of Mohammed Ghaleb Alaosimi.':'الصور الشخصية والتصاميم المختارة لهوية M.GH.AL ومشاريعه ضمن الملف الرقمي الرسمي لمحمد غالب العصيمي.';
- return {title,description,alternates:localizedAlternates('/photos', en ? 'en' : 'ar'),...localizedSocialMetadata('/photos',en?'en':'ar',title,description,`${site}/assets/images/mghal-profile-primary.jpg`,en?'Mohammed Ghaleb Alaosimi — M.GH.AL':'محمد غالب العصيمي — M.GH.AL')};
+ return {title,description,alternates:localizedAlternates('/photos', en ? 'en' : 'ar'),...localizedSocialMetadata('/photos',en?'en':'ar',title,description,`${site}/assets/images/mghal-profile-primary.png`,en?'Mohammed Ghaleb Alaosimi — M.GH.AL':'محمد غالب العصيمي — M.GH.AL')};
 }
 export default async function PhotosPage(){
  const en=(await cookies()).get('portfolio-locale')?.value==='en';

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 const origin = new URL(process.env.SITE_ORIGIN || 'https://mghalaosimi-web.vercel.app');
 const userAgent = 'M.GH.AL-Phase1-Live-Verification/1.0';
@@ -78,8 +79,9 @@ async function verifyRedirects() {
     'skills', 'projects', 'contact', 'research',
   ];
   for (const slug of legacyPageSlugs) {
-    cases.push(['/' + slug + '.html', '/' + slug]);
-    cases.push(['/en/' + slug + '.html', '/en/' + slug]);
+    const destination = slug === 'profile' ? '' : '/' + slug;
+    cases.push(['/' + slug + '.html', destination || '/']);
+    cases.push(['/en/' + slug + '.html', slug === 'profile' ? '/en' : '/en/' + slug]);
   }
   const legacyProjectSlugs = [
     'waynah', 'yemen-ai', 'mghal-content-os', 'manar-schedule-system',
@@ -142,20 +144,27 @@ async function verifySitemapAndRobots() {
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const unique = new Set(urls);
   const imageLocations = [...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
+  const expectedXml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const expectedUrls = [...expectedXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const expectedImageLocations = [...expectedXml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
+  const expectedHreflangCount = (expectedXml.match(/<xhtml:link\\b/g) || []).length;
   const hreflangCount = (xml.match(/<xhtml:link\b/g) || []).length;
 
   record(xml.startsWith('<?xml'), '/sitemap.xml: missing XML declaration');
   record(xml.includes('</urlset>'), '/sitemap.xml: missing closing urlset');
-  record(urls.length === 68, '/sitemap.xml: expected 68 URLs, received ' + urls.length);
+  record(urls.length === expectedUrls.length, '/sitemap.xml: expected ' + expectedUrls.length + ' URLs from checked-in sitemap, received ' + urls.length);
+  record(expectedUrls.every((value) => unique.has(value)), '/sitemap.xml: one or more checked-in URLs are missing');
+  record(urls.every((value) => expectedUrls.includes(value)), '/sitemap.xml: unexpected URL not present in checked-in sitemap');
   record(unique.size === urls.length, '/sitemap.xml: found ' + (urls.length - unique.size) + ' duplicate URLs');
   record(urls.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: one or more URLs do not use the official host');
   record(urls.every((value) => !/\.html(?:$|[?#])/i.test(value)),
     '/sitemap.xml: legacy .html URL found');
   record(!xml.includes('mghal.vercel.app'), '/sitemap.xml: legacy host found');
-  record(hreflangCount === 204, '/sitemap.xml: expected 204 hreflang entries, received ' + hreflangCount);
-  record(imageLocations.length === 25,
-    '/sitemap.xml: expected 25 image locations, received ' + imageLocations.length);
+  record(hreflangCount === expectedHreflangCount, '/sitemap.xml: expected ' + expectedHreflangCount + ' hreflang entries from checked-in sitemap, received ' + hreflangCount);
+  record(imageLocations.length === expectedImageLocations.length,
+    '/sitemap.xml: expected ' + expectedImageLocations.length + ' image locations from checked-in sitemap, received ' + imageLocations.length);
+  record(expectedImageLocations.every((value) => imageLocations.includes(value)), '/sitemap.xml: one or more checked-in image locations are missing');
   record(imageLocations.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: image location does not use the official host');
 
@@ -299,6 +308,29 @@ async function verifySecurityAndDatabase() {
 
   console.log('Security/API checks: security headers, admin noindex, unauthenticated admin denial, Neon readiness and CORS denial inspected.');
 }
+
+async function waitForExpectedProductionRelease() {
+  // Vercel deployment is asynchronous after main is updated; do not audit the previous release.
+  for (let attempt = 1; attempt <= 40; attempt += 1) {
+    try {
+      const response = await request('/');
+      const html = await response.text();
+      if (response.status === 200 &&
+          html.includes('/assets/images/mghal-profile-primary.png') &&
+          html.includes('محمد غالب ناصر')) {
+        console.log('Production release marker detected after ' + attempt + ' check(s).');
+        return true;
+      }
+    } catch {
+      // Ignore transient responses while the production alias is updating.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 15000));
+  }
+  console.error('Expected production release marker was not detected within 10 minutes; audit aborted.');
+  return false;
+}
+
+if (!(await waitForExpectedProductionRelease())) process.exit(1);
 
 await verifyRedirects();
 await verifySitemapAndRobots();
