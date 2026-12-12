@@ -1591,6 +1591,16 @@ html[data-mghal-theme="light"] .sk-proof>a,
 html[data-mghal-theme="light"] .sk-footer a{color:#1E3A8A}
 html[data-mghal-theme="light"] .sk-footer{border-top-color:#E2E8F0}
 html[data-mghal-theme="light"] .sk-footer span{color:#E5850A}
+html[data-mghal-theme="light"] .sk-orbit{border-color:rgba(30,58,138,.18);background:radial-gradient(circle,rgba(30,58,138,.07),transparent 68%)}
+html[data-mghal-theme="light"] .sk-orbit:before,html[data-mghal-theme="light"] .sk-orbit:after{border-color:rgba(30,58,138,.16)}
+html[data-mghal-theme="light"] .sk-orbit-core{color:#0F2958}
+html[data-mghal-theme="light"] .sk-orbit-core svg,html[data-mghal-theme="light"] .sk-orbit>i{color:#E5850A}
+html[data-mghal-theme="light"] .sk-orbit-core small{color:#52627A}
+html[data-mghal-theme="light"] .sk-empty{color:#52627A}
+html[data-mghal-theme="light"] .sk-method-flow b{color:#0F2958}
+html[data-mghal-theme="light"] .sk-project-card>span{color:#1E3A8A}
+html[data-mghal-theme="light"] .sk-project-card>.sk-project-status{color:#C26A05}
+html[data-mghal-theme="light"] .sk-note svg{color:#E5850A}
 @media(max-width:390px){.sk-hero h1{font-size:clamp(34px,10vw,42px)}.sk-hero-tags span{font-size:8px}.sk-filters button{font-size:9px}.sk-snapshot span{font-size:10px}}
 
 /* =========================================================
