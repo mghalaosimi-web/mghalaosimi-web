@@ -41,9 +41,9 @@ const arRootListing = read("../projects.html");
 const enRootListing = read("../en/projects.html");
 
 assert.ok(aboutExperience.includes("محمد غالب العصيمي"), "Arabic profile must use the owner's exact name.");
-assert.ok(aboutExperience.includes("بكالوريوس تقنية المعلومات"), "Arabic profile must state the confirmed IT degree.");
+assert.ok(aboutExperience.includes("أدرس تقنية المعلومات"), "Arabic profile must accurately state current IT studies without implying graduation.");
 assert.ok(aboutExperience.includes("Mohammed Ghaleb Alaosimi"), "English profile must use the owner's exact name.");
-assert.ok(aboutExperience.includes("Bachelor’s degree in Information Technology"), "English profile must state the confirmed IT degree.");
+assert.ok(aboutExperience.includes("I study Information Technology"), "English profile must accurately state current IT studies without implying graduation.");
 assert.ok(aboutExperience.includes("Al-Manar College for Science and Technology"), "English profile must use the official college name.");
 assert.ok(aboutExperience.includes("الأمن السيبراني مجال اهتمام وتعلّم"), "Arabic profile must distinguish cybersecurity interest from the academic degree.");
 assert.ok(aboutExperience.includes("not my academic degree specialization"), "English profile must distinguish cybersecurity interest from the academic degree.");
