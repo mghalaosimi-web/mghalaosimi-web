@@ -27,53 +27,53 @@ const personalEn=[
 const copy={
  ar:{
   eyebrow:"الملف الشخصي الرسمي · M.GH.AL",
-  role:"طالب تقنية معلومات · مطوّر Full-Stack · مهندس برمجيات",
-  intro:"أبني أنظمة برمجية وحلولاً رقمية، وأجمع بين الدراسة الأكاديمية والتطبيق العملي، مع اهتمام بهندسة البرمجيات والأنظمة المؤسسية وتجربة المستخدم.",
-  facts:["كلية المنار — المستوى الثالث ومندوب الدفعة","26 شهادة موثقة","19 مشروعاً","ORCID 0009-0000-6007-3170"],
+  role:"مهندس برمجيات · مطوّر Full-Stack · مهندس أنظمة مؤسسية · مؤسس M.GH.AL",
+  intro:"أنا محمد غالب ناصر العصيمي؛ مهندس برمجيات ومطوّر Full-Stack وطالب تقنية معلومات من اليمن. أُهندس الأنظمة الرقمية وأطوّر المنتجات البرمجية من تحليل الفكرة والمتطلبات إلى تصميم المعمارية وبناء الواجهات والخدمات وقواعد البيانات واختبار الحلول. أعمل على منظومة M.GH.AL التقنية التي تجمع مشاريعي ومؤسساتي ومبادراتي وتعاوناتي تحت هوية واحدة متعددة التخصصات.",
+  facts:["طالب تقنية معلومات — كلية المنار للعلوم والتكنولوجيا","مؤسس منظومة M.GH.AL التقنية","هندسة البرمجيات والأنظمة المؤسسية وERP","ORCID 0009-0000-6007-3170"],
   contact:"بطاقة الاتصال",cv:"تنزيل السيرة الذاتية PDF",share:"مشاركة الملف",github:"GitHub ↗",
   professional:"المسيرة المهنية والأكاديمية",personal:"مسيرتي الشخصية",
-  professionalSub:"المعرفة الأكاديمية، مجالات العمل، والمشاريع",personalSub:"محطات صنعت التجربة وشكّلت الرؤية",
-  quote:"لا تُقاس الأعمار بعدد السنوات التي نعيشها، بل بحجم المسؤوليات التي نحملها مبكراً، وبقدرتنا على تحويل الانكسارات إلى أنظمة متماسكة تصنع أثراً حقيقياً.",
-  timeline:"محطات من رحلتي",closing:"ولا زال التطوير والبناء مستمراً... يوثق هذا النص مسيرتي حتى تاريخ اليوم: 3 ديسمبر 2026 (2026/12/03).",
-  sections:["نظرة عامة","المسار الأكاديمي","مجالات الاهتمام","المشاريع والعمل","التعلم والتطوير","الرؤية والمنهجية"],
-  introTitle:"أدرس تقنية المعلومات وأبني أنظمة برمجية",
-  introText:"أنا محمد غالب العصيمي، طالب تقنية معلومات ومطوّر برمجيات شامل من اليمن. أعمل على بناء تطبيقات ويب وأنظمة مؤسسية، وأهتم بهندسة البرمجيات وقواعد البيانات والذكاء الاصطناعي التطبيقي.",
+  professionalSub:"هويتي التقنية، خلفيتي الأكاديمية، مجالات عملي، ومنظومة مشاريعي",personalSub:"محطات صنعت التجربة وشكّلت الرؤية",
+  quote:"أبني بالمعرفة، وأتقدم بالعمل، وأحوّل الأفكار والتحديات إلى أنظمة وحلول تقنية تصنع قيمة حقيقية.",
+  timeline:"محطات من رحلتي",closing:"التطوير والبناء رحلة مستمرة؛ وهذه المحطات توثق مسيرتي وتجربتي.",
+  sections:["نظرة عامة","المسار الأكاديمي","مجالات الاهتمام","المشاريع والمنظومة","التعلم والتطوير","الرؤية والمنهجية"],
+  introTitle:"أهندس الأنظمة وأحوّل الأفكار إلى منتجات رقمية",
+  introText:"أنا محمد غالب ناصر العصيمي، مهندس برمجيات ومطوّر Full-Stack وطالب تقنية معلومات. أعمل على تحليل المشكلات وتصميم الأنظمة وبناء تطبيقات الويب والحلول المؤسسية المتكاملة، مع اهتمام بجودة المعمارية وسلامة البيانات وتجربة المستخدم وقابلية التوسع.",
   academicTitle:"المسار الأكاديمي",
-  academicText:"أدرس بكالوريوس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا، وأنا في المستوى الثالث ومندوب دفعتي. أركز على تحويل المعرفة الأكاديمية إلى تطبيقات ومشاريع عملية.",
-  focusTitle:"مجالات الاهتمام",
-  focusText:"هندسة البرمجيات، تطوير Full-Stack، الأنظمة المؤسسية وERP، قواعد البيانات، الذكاء الاصطناعي التطبيقي، وتجربة المستخدم. الأمن السيبراني مجال اهتمام وتعلّم، وليس تخصص الدرجة الأكاديمية.",
-  workTitle:"المشاريع والعمل",
-  workText:"سجل عملي يضم 19 مشروعاً وفق بيانات الملف، من بينها أنظمة ومنصات وتطبيقات أعمل على بنائها وتطويرها. راجع مركز المشاريع للاطلاع على التفاصيل والحالة الحالية لكل مشروع.",
-  learningTitle:"التعلم والتطوير",
-  learningText:"أواصل تطوير مهاراتي عبر الدراسة الجامعية والتطبيق العملي والشهادات والاعتمادات الموثقة. يعرض مركز الشهادات السجل المتاح وروابط التحقق.",
-  principlesTitle:"الرؤية والمنهجية",
-  principlesText:"أبدأ بفهم المشكلة والمتطلبات، ثم تصميم النظام وتنفيذه واختباره وتوثيقه. أقدّم الدليل على الادعاء، وأبني حلولاً قابلة للصيانة والتوسع وتخدم الإنسان.",
+  academicText:"أدرس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا. أدمج دراستي الأكاديمية بالتطبيق العملي في تحليل وتصميم النظم، وتطوير البرمجيات، والحوسبة السحابية، وإدارة المشاريع التقنية، والتحقيق الجنائي الرقمي، وتطوير الويب وأمنه. وأعمل على تحويل المعرفة النظرية إلى أنظمة ومشاريع قابلة للاستخدام والتطوير.",
+  focusTitle:"مجالات الاهتمام والعمل",
+  focusText:"تشمل مجالات عملي هندسة البرمجيات وتطوير Full-Stack باستخدام JavaScript وTypeScript وReact وNext.js وNode.js، وهندسة الواجهات البرمجية، وقواعد البيانات مثل PostgreSQL وPrisma وFirebase، ومعمارية الأنظمة، وتطبيقات ERP وإدارة الأعمال، والمنصات الأكاديمية والجغرافية، والذكاء الاصطناعي التطبيقي، والحوسبة السحابية، وأمن التطبيقات.",
+  workTitle:"المشاريع والعمل — منظومة M.GH.AL",
+  workText:"أجمع أعمالي تحت M.GH.AL Technology Ecosystem، بهوية واحدة وفروع متخصصة: M.GH.AL Business Systems للأنظمة التجارية والمؤسسية، وM.GH.AL Education & Technology للتعليم والتقنية الأكاديمية، إلى جانب المنتجات والمنصات الرقمية، والذكاء الاصطناعي والبحث، والبنية التحتية الرقمية. وتشمل محفظة أعمالي: Humanity System، WAYNAH، Yemen AI، M.GH.AL Content OS، M.GH.AL Digital OS، DEBWAN LIVE، NASR MARKET PRO، FocusFlow، M.GH.AL Digital Automation، FixTrack، ABDULMALIK ERP، Abdulmalik Store Management، AL-NASR، Procurax Enterprise، Al-Manar College Portal، Yemen Universities Student System، CampusOS (مشروع مشترك مع عرفات الكاملي)، CipherSphere، وAcademicOS. أعرض هذه الأعمال ضمن منظومة واحدة مع الحفاظ على طبيعة كل مشروع ومساهميه وعلاقته بالمشاريع الأخرى.",
+  learningTitle:"التعلم والبحث والتطوير",
+  learningText:"أطوّر خبرتي باستمرار من خلال الدراسة الأكاديمية، وبناء المنتجات، والبحث والتجربة، والتوثيق المهني. أتعلم التقنيات بعمق من خلال فهم مبادئها وهندسة حلول بها، وأهتم بتوسيع معرفتي في هندسة البرمجيات والذكاء الاصطناعي والحوسبة السحابية وأمن التطبيقات والأنظمة المؤسسية.",
+  principlesTitle:"الرؤية والمنهجية الهندسية",
+  principlesText:"أبدأ بفهم المشكلة وسياقها وتحليل المتطلبات، ثم أصمم المعمارية ونموذج البيانات وتكامل المكونات، وأبني الحل وأختبره وأوثقه. أركز على جودة الكود، وسلامة البيانات، وأمن التطبيقات، والأداء، وقابلية الصيانة والتوسع. رؤيتي بناء منظومة تقنية تنطلق من اليمن وتقدم منتجات وحلولاً موثوقة تخدم الأفراد والمؤسسات.",
   credentials:"مركز الشهادات",projects:"مركز المشاريع",shareDone:"تم نسخ رابط الصفحة",shareFailed:"تعذر مشاركة الرابط من هذا المتصفح",
   locale:"ar"
  },
  en:{
   eyebrow:"OFFICIAL PROFILE · M.GH.AL",
-  role:"Information Technology Student · Full-Stack Developer · Software Engineer",
-  intro:"I build software systems and digital solutions, combining academic study with practical engineering in software, enterprise systems, and user experience.",
-  facts:["Al-Manar College — Level 3 & Cohort Representative","26 documented credentials","19 projects","ORCID 0009-0000-6007-3170"],
+  role:"Software Engineer · Full-Stack Developer · Enterprise Systems Engineer · Founder of M.GH.AL",
+  intro:"I am Mohammed Ghaleb Alaosimi, a software engineer, Full-Stack developer, and Information Technology student from Yemen. I engineer digital systems and develop software products from requirements analysis and architecture through interfaces, services, databases, testing, and continuous improvement. Through M.GH.AL, I bring my projects, organizations, initiatives, and collaborations together under one multidisciplinary technology identity.",
+  facts:["Information Technology Student — Al-Manar College","Founder of M.GH.AL Technology Ecosystem","Software Engineering · Enterprise Systems · ERP","ORCID 0009-0000-6007-3170"],
   contact:"Contact card (.vcf)",cv:"Download CV (PDF)",share:"Share profile",github:"GitHub ↗",
   professional:"Professional & Academic",personal:"My Journey",
-  professionalSub:"Academic learning, areas of practice, and projects",personalSub:"The milestones that shaped my experience and outlook",
-  quote:"Age is not measured by the number of years we live, but by the weight of the responsibilities we carry early, and by our ability to turn setbacks into coherent systems that create real impact.",
-  timeline:"Milestones along my journey",closing:"Development and building are still ongoing... This text documents my journey up to 3 December 2026 (2026/12/03).",
-  sections:["Overview","Academic Journey","Focus Areas","Projects & Work","Learning & Development","Vision & Methodology"],
-  introTitle:"Studying IT. Building software systems.",
-  introText:"I’m Mohammed Ghaleb Alaosimi, an Information Technology student and Full-Stack Developer from Yemen. I build web applications and enterprise systems, with interests in software engineering, databases, and applied AI.",
+  professionalSub:"My technical identity, academic background, areas of practice, and ecosystem",personalSub:"The milestones that shaped my experience and outlook",
+  quote:"I build through knowledge, advance through execution, and turn ideas and challenges into technology systems that create meaningful value.",
+  timeline:"Milestones along my journey",closing:"Engineering and building are continuous journeys; these milestones document my path and experience.",
+  sections:["Overview","Academic Journey","Areas of Practice","Projects & Ecosystem","Learning & Research","Vision & Methodology"],
+  introTitle:"Engineering systems. Turning ideas into digital products.",
+  introText:"I am Mohammed Ghaleb Alaosimi, a software engineer, Full-Stack developer, and Information Technology student. I analyze problems, design systems, and build web applications and integrated enterprise solutions, with a focus on architecture, data integrity, user experience, and scalability.",
   academicTitle:"Academic Journey",
-  academicText:"I am studying for a Bachelor’s degree in Information Technology at Al-Manar College for Science and Technology. I am currently in Level 3 and serve as my cohort representative, focusing on turning academic knowledge into practical work.",
-  focusTitle:"Focus Areas",
-  focusText:"Software engineering, Full-Stack development, enterprise systems and ERP, databases, applied AI, and user experience. Cybersecurity is an area of personal learning interest, not my academic degree specialization.",
-  workTitle:"Projects & Work",
-  workText:"My work record includes 19 projects, according to the profile information, spanning systems, platforms, and applications I build and develop. Visit the projects center for each project's details and current status.",
-  learningTitle:"Learning & Development",
-  learningText:"I continue to develop through university study, practical work, and documented credentials. The credentials center provides the available record and verification links.",
-  principlesTitle:"Vision & Methodology",
-  principlesText:"I begin by understanding the problem and requirements, then design, implement, test, and document the system. I value evidence over claims and build maintainable, scalable solutions that serve people.",
+  academicText:"I study Information Technology at Al-Manar College for Science and Technology. I connect academic learning with practical work in systems analysis and design, software development, cloud computing, IT project management, digital forensics, and web development and security. My goal is to turn theoretical knowledge into practical systems and products.",
+  focusTitle:"Areas of Practice",
+  focusText:"My areas of work include software engineering and Full-Stack development with JavaScript, TypeScript, React, Next.js, and Node.js; API engineering; databases including PostgreSQL, Prisma, and Firebase; system architecture; ERP and business management applications; academic and geographic platforms; applied AI; cloud computing; and application security.",
+  workTitle:"Projects & Work — M.GH.AL Ecosystem",
+  workText:"I bring my work together under M.GH.AL Technology Ecosystem: one identity with specialized branches, including M.GH.AL Business Systems for enterprise and business software, M.GH.AL Education & Technology for academic solutions, alongside digital products and platforms, AI and research, and digital infrastructure. My portfolio includes Humanity System, WAYNAH, Yemen AI, M.GH.AL Content OS, M.GH.AL Digital OS, DEBWAN LIVE, NASR MARKET PRO, FocusFlow, M.GH.AL Digital Automation, FixTrack, ABDULMALIK ERP, Abdulmalik Store Management, AL-NASR, Procurax Enterprise, Al-Manar College Portal, Yemen Universities Student System, CampusOS (a collaborative project with Arafat Al-Kamali), CipherSphere, and AcademicOS. These works are presented within one ecosystem while preserving each project's nature, contributors, and relationships.",
+  learningTitle:"Learning, Research & Development",
+  learningText:"I continuously develop my capabilities through academic study, product engineering, research, experimentation, and professional documentation. I focus on understanding technologies deeply and applying their underlying principles to software engineering, artificial intelligence, cloud computing, application security, and enterprise systems.",
+  principlesTitle:"Vision & Engineering Methodology",
+  principlesText:"I begin by understanding the problem and its context, then analyze requirements, design the architecture and data model, integrate components, and build, test, and document the solution. I prioritize code quality, data integrity, application security, performance, maintainability, and scalability. My vision is to build a technology ecosystem originating in Yemen and delivering dependable products and solutions for people and organizations.",
   credentials:"Credentials Center",projects:"Projects Center",shareDone:"Page link copied",shareFailed:"This browser could not share the link",
   locale:"en"
  }
@@ -124,7 +124,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
    <section className="ab2-hero">
     <div className="ab2-copy">
      <span className="ab2-kicker">SOFTWARE ENGINEERING · FULL-STACK · ENTERPRISE SYSTEMS</span>
-     <h1>{isEn?"Mohammed Ghaleb Alaosimi":"محمد غالب العصيمي"}</h1>
+     <h1>{isEn?"Mohammed Ghaleb Alaosimi":"محمد غالب ناصر العصيمي"}</h1>
      <h2>{t.role}</h2>
      <p>{t.intro}</p>
      <div className="ab2-facts">{t.facts.map((fact,i)=><span key={i}>{fact}</span>)}</div>
@@ -137,7 +137,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
      {shareMessage?<p className="ab2-feedback" role="status">{shareMessage}</p>:null}
     </div>
     <figure className="ab2-portrait">
-     <Image src="/profile-gallery/mghal-cultural-portrait-2026.png" alt={isEn?"Heritage-inspired portrait of Mohammed Ghaleb Alaosimi":"الصورة التراثية لمحمد غالب العصيمي"} width={640} height={640} priority/>
+     <Image src="/profile-gallery/mghal-cultural-portrait-2026.png" alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
      <figcaption><b>M.GH.AL</b><span>{isEn?"SOFTWARE × SYSTEMS":"هندسة البرمجيات × الأنظمة"}</span></figcaption>
     </figure>
    </section>
