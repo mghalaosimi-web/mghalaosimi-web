@@ -11,6 +11,7 @@ const detail = readFileSync(path.join(root, "app/projects/[slug]/page.tsx"), "ut
 const center = readFileSync(path.join(root, "app/projects/ProjectsCenterV2.tsx"), "utf8");
 const styles = readFileSync(path.join(root, "app/projects/projects-v2.css"), "utf8");
 const nextConfig = readFileSync(path.join(root, "next.config.ts"), "utf8");
+const capture = readFileSync(path.join(root, "scripts/capture-projects-center-v2.mjs"), "utf8");
 const generator = readFileSync(path.join(root, "scripts/generate-project-pages.mjs"), "utf8");
 const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8");
 const englishIndex = readFileSync(path.join(root, "app/en/projects/page.tsx"), "utf8");
@@ -42,6 +43,7 @@ assert.ok(center.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),s
 assert.ok(center.includes("<Link href={projectPath(p.slug)}>{t.open}</Link>"), "Library detail links must preserve the active locale route.");
 assert.ok(center.includes("aria-pressed={category===item.id}") && center.includes("aria-pressed={onlySaved}") && center.includes("aria-expanded={showAll}"), "Project filters and view-more controls must expose their active state.");
 assert.ok(center.includes("aria-pressed={libraryTab==="), "Project library tabs must expose their active state.");
+assert.ok(capture.includes("offline-first phone retail ERP") && capture.includes("English project search and locale-preserving library navigation passed") && capture.includes("/en/projects/abdulmalik-store-pro"), "Responsive acceptance capture must exercise English search and locale-preserving project detail navigation.");
 assert.ok(center.includes("try{localStorage.setItem("), "Local preference persistence must not break interactions when storage is unavailable.");
 assert.ok(styles.includes("minmax(0,7fr) minmax(0,3fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 70/30 layout and navy/gold contrast tokens.");
 assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "The neutral project artwork fallback must exist.");
