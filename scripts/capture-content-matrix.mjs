@@ -73,6 +73,32 @@ try{
           }
           const safeKey=key+'-'+locale+'-'+viewport.id+'-'+theme;
           await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
+          if(path==='/labs'){
+            let firstLab=page.locator('.lx-lab-card').first();
+            if(locale==='en'){
+              await page.locator('.lx-search input').fill('Purdue Model');
+              firstLab=page.locator('.lx-lab-card').filter({hasText:'ICS / SCADA & OT Security'});
+              await firstLab.waitFor({state:'visible',timeout:10000});
+              assert.equal(await page.locator('.lx-lab-card').count(),1,'English Labs search must find only the OT lab from its detailed objectives.');
+              assert.ok((await page.locator('.lx-result-count').innerText()).includes('1 of 17'),'English Labs result count must update after detailed search.');
+            }else{
+              await firstLab.waitFor({state:'visible',timeout:10000});
+            }
+            await firstLab.click();
+            const modal=page.locator('.lx-modal[role="dialog"][aria-modal="true"]');
+            await modal.waitFor({state:'visible',timeout:10000});
+            if(locale==='en')assert.ok((await modal.innerText()).includes('Purdue Model'),'English lab modal must show the selected track-specific objectives.');
+            const tabs=modal.locator('.lx-modal-tabs [role="tab"]');
+            assert.equal(await tabs.count(),3,locale+'/'+theme+'/'+viewport.id+' Labs modal must expose three tabs.');
+            await tabs.nth(1).click();
+            assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true','Labs modal method tab must become selected.');
+            await modal.locator('[role="tabpanel"]').waitFor({state:'visible',timeout:10000});
+            await page.screenshot({path:outputDir+'/'+safeKey+'-modal.png',fullPage:true,animations:'disabled',timeout:60000});
+            await page.keyboard.press('Escape');
+            await modal.waitFor({state:'hidden',timeout:10000});
+            const focusRestored=await firstLab.evaluate(element=>element===document.activeElement);
+            assert.ok(focusRestored,locale+'/'+theme+'/'+viewport.id+' Labs modal must return focus to its invoking card.');
+          }
           await page.close();
         }
         await context.close();
@@ -80,7 +106,7 @@ try{
     }
   }
   assert.deepEqual(pageErrors,[],'Uncaught browser page errors: '+JSON.stringify(pageErrors,null,2));
-  console.log('Bilingual content acceptance passed: 108 screenshots across 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000).');
+  console.log('Bilingual content acceptance passed: 108 route screenshots plus 12 Labs modal screenshots across 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000).');
 }finally{
   if(browser) await browser.close();
   server.kill('SIGTERM');

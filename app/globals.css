@@ -1603,6 +1603,102 @@ html[data-mghal-theme="light"] .sk-project-card>.sk-project-status{color:#C26A05
 html[data-mghal-theme="light"] .sk-note svg{color:#E5850A}
 @media(max-width:390px){.sk-hero h1{font-size:clamp(34px,10vw,42px)}.sk-hero-tags span{font-size:8px}.sk-filters button{font-size:9px}.sk-snapshot span{font-size:10px}}
 
+
+/* Labs V2: M.GH.AL navy, blue, gold and amber palette. */
+.labx-page .lx-architecture>small,.labx-page .lx-arch-core span,.labx-page .lx-metric span,.labx-page .lx-directory-head p,.labx-page .lx-card-number,.labx-page .lx-lab-card p,.labx-page .lx-card-bottom span,.labx-page .lx-branch-head p,.labx-page .lx-branch-card small,.labx-page .lx-empty,.labx-page .lx-modal-foot,.labx-page .lx-result-count{color:#94A3B8}
+.labx-page .lx-arch-core{border-color:rgba(212,175,55,.48);background:#121C2E;box-shadow:0 0 45px rgba(212,175,55,.12)}
+.labx-page .lx-architecture{background:radial-gradient(ellipse at 50% 50%,rgba(49,90,133,.16),transparent 65%),linear-gradient(145deg,#121C2E,#0B1220)}
+.labx-page .lx-tags span{border-color:rgba(49,90,133,.3);background:rgba(49,90,133,.08);color:#CBD5E1}
+.labx-page .lx-arch-core svg,.labx-page .lx-metric svg,.labx-page .lx-card-icon,.labx-page .lx-modal-list svg{color:#D4AF37}
+.labx-page .lx-node{border-color:rgba(49,90,133,.34);background:#121C2E;color:#CBD5E1}
+.labx-page .lx-node b,.labx-page .lx-modal-foot b{color:#D4AF37}
+.labx-page .lx-arch-line{background:linear-gradient(90deg,transparent,rgba(49,90,133,.6),transparent)}
+.labx-page .lx-metric{border-color:rgba(49,90,133,.28);background:linear-gradient(135deg,rgba(18,28,46,.94),rgba(11,18,32,.98))}
+.labx-page .lx-metric b,.labx-page .lx-directory-head small,.labx-page .lx-branch-head small,.labx-page .lx-modal-title small{color:#D4AF37}
+.labx-page .lx-directory{border-color:rgba(49,90,133,.34);background:linear-gradient(145deg,#121C2E,#0B1220)}
+.labx-page .lx-directory-head,.labx-page .lx-toolsbar{border-color:rgba(49,90,133,.28)}
+.labx-page .lx-search{border-color:rgba(49,90,133,.42);background:#0B1220}
+.labx-page .lx-search svg,.labx-page .lx-modal-panel h3 svg{color:#D4AF37}
+.labx-page .lx-search input{color:#E2E8F0}
+.labx-page .lx-search input::placeholder{color:#94A3B8}
+.labx-page .lx-category button{border-color:rgba(49,90,133,.28);background:rgba(49,90,133,.12);color:#CBD5E1}
+.labx-page .lx-category button.active{border-color:rgba(212,175,55,.62);background:rgba(212,175,55,.12);color:#F3E6C6}
+.labx-page .lx-lab-card{border-color:rgba(49,90,133,.32);background:linear-gradient(145deg,#121C2E,#0B1220);color:#E2E8F0}
+.labx-page .lx-lab-card:hover,.labx-page .lx-branch-card:hover{border-color:rgba(212,175,55,.62);background:linear-gradient(145deg,#17263D,#0F1A2A)}
+.labx-page .lx-lab-card.active{border-color:rgba(212,175,55,.72);box-shadow:inset 0 0 0 1px rgba(212,175,55,.14)}
+.labx-page .lx-card-icon{border-color:rgba(212,175,55,.32);background:rgba(212,175,55,.1)}
+.labx-page .lx-lab-card .en,.labx-page .lx-card-bottom b,.labx-page .lx-branch-card>i{color:#D4AF37}
+.labx-page .lx-card-bottom,.labx-page .lx-branch-panel{border-color:rgba(49,90,133,.3)}
+.labx-page .lx-branch-panel{background:linear-gradient(120deg,rgba(18,28,46,.78),rgba(11,18,32,.94))}
+.labx-page .lx-branch-card{border-color:rgba(49,90,133,.34);background:#121C2E;color:#E2E8F0}
+.labx-page .lx-branch-card>i{border-color:rgba(212,175,55,.3)}
+.labx-page .lx-modal{border-color:rgba(212,175,55,.34);background:linear-gradient(145deg,#121C2E,#0B1220 70%)}
+.labx-page .lx-modal-head{border-color:rgba(49,90,133,.34);background:rgba(15,27,45,.97)}
+.labx-page .lx-modal-title h2,.labx-page .lx-modal-panel h3{color:#E2E8F0}
+.labx-page .lx-modal-close{border-color:rgba(49,90,133,.4);background:#121C2E;color:#CBD5E1}
+.labx-page .lx-modal-intro,.labx-page .lx-modal-panel p,.labx-page .lx-modal-list li{color:#CBD5E1}
+.labx-page .lx-modal-tabs{border-color:rgba(49,90,133,.34)}
+.labx-page .lx-modal-tabs button{border-color:rgba(49,90,133,.28);background:#121C2E;color:#CBD5E1}
+.labx-page .lx-modal-tabs button.active{border-color:rgba(212,175,55,.72);background:rgba(212,175,55,.13);color:#F3E6C6}
+.labx-page .lx-modal-tabs button.active:after{background:#D4AF37}
+.labx-page .lx-modal-panel{border-color:rgba(49,90,133,.3);background:rgba(11,18,32,.58)}
+.labx-page .lx-modal-panel h3{color:#D4AF37}
+.labx-page .lx-modal-chips span{border-color:rgba(49,90,133,.34);background:rgba(49,90,133,.12);color:#CBD5E1}
+.labx-page .lx-live{color:#D4AF37}
+.labx-page .lx-live i{background:#E5850A;box-shadow:0 0 10px rgba(229,133,10,.35)}
+.labx-page .lx-search input:focus-visible,.labx-page .lx-category button:focus-visible,.labx-page .lx-lab-card:focus-visible,.labx-page .lx-branch-card:focus-visible,.labx-page .lx-modal-close:focus-visible,.labx-page .lx-modal-tabs button:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.labx-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Light theme: white surfaces, navy text, blue structure and amber accents. */
+html[data-mghal-theme="light"] .labx-page{color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-mast{color:#475569}
+html[data-mghal-theme="light"] .labx-page .lx-live,html[data-mghal-theme="light"] .labx-page .lx-eyebrow,html[data-mghal-theme="light"] .labx-page .lx-directory-head small,html[data-mghal-theme="light"] .labx-page .lx-branch-head small,html[data-mghal-theme="light"] .labx-page .lx-modal-title small{color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-live i{background:#E5850A;box-shadow:0 0 8px rgba(229,133,10,.25)}
+html[data-mghal-theme="light"] .labx-page .lx-tags span{border-color:#E2E8F0;background:#F8FAFC;color:#1E3A8A}
+html[data-mghal-theme="light"] .labx-page .lx-branch-head h3,html[data-mghal-theme="light"] .labx-page .lx-branch-card b{color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-modal-title>i{border-color:#E2E8F0;background:#EFF6FF;color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-modal-panel h3 svg{color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-hero h1,html[data-mghal-theme="light"] .labx-page .lx-directory-head h2,html[data-mghal-theme="light"] .labx-page .lx-lab-card h3,html[data-mghal-theme="light"] .labx-page .lx-branch-head h3,html[data-mghal-theme="light"] .labx-page .lx-modal-title h2{color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-hero h1 em,html[data-mghal-theme="light"] .labx-page .lx-card-icon,html[data-mghal-theme="light"] .labx-page .lx-metric svg,html[data-mghal-theme="light"] .labx-page .lx-modal-list svg{color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-hero p,html[data-mghal-theme="light"] .labx-page .lx-directory-head p,html[data-mghal-theme="light"] .labx-page .lx-lab-card p,html[data-mghal-theme="light"] .labx-page .lx-branch-head p,html[data-mghal-theme="light"] .labx-page .lx-branch-card small,html[data-mghal-theme="light"] .labx-page .lx-empty,html[data-mghal-theme="light"] .labx-page .lx-result-count{color:#52627A}
+html[data-mghal-theme="light"] .labx-page .lx-architecture{background:radial-gradient(circle at 50% 50%,rgba(30,58,138,.07),transparent 62%)}
+html[data-mghal-theme="light"] .labx-page .lx-arch-core{border-color:rgba(30,58,138,.24);background:#FFFFFF;box-shadow:0 8px 28px rgba(15,41,88,.08)}
+html[data-mghal-theme="light"] .labx-page .lx-arch-core b{color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-arch-core span,html[data-mghal-theme="light"] .labx-page .lx-architecture>small{color:#52627A}
+html[data-mghal-theme="light"] .labx-page .lx-node{border-color:#E2E8F0;background:#FFFFFF;color:#0F2958;box-shadow:0 5px 16px rgba(15,41,88,.04)}
+html[data-mghal-theme="light"] .labx-page .lx-node b{color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-arch-line{background:linear-gradient(90deg,transparent,rgba(30,58,138,.34),transparent)}
+html[data-mghal-theme="light"] .labx-page .lx-metric,html[data-mghal-theme="light"] .labx-page .lx-directory,html[data-mghal-theme="light"] .labx-page .lx-lab-card,html[data-mghal-theme="light"] .labx-page .lx-branch-panel,html[data-mghal-theme="light"] .labx-page .lx-branch-card{border-color:#E2E8F0;background:#FFFFFF;box-shadow:0 8px 24px rgba(15,41,88,.045)}
+html[data-mghal-theme="light"] .labx-page .lx-metric b,html[data-mghal-theme="light"] .labx-page .lx-card-bottom b,html[data-mghal-theme="light"] .labx-page .lx-branch-card>i{color:#1E3A8A}
+html[data-mghal-theme="light"] .labx-page .lx-metric span,html[data-mghal-theme="light"] .labx-page .lx-card-bottom span,html[data-mghal-theme="light"] .labx-page .lx-card-number{color:#64748B}
+html[data-mghal-theme="light"] .labx-page .lx-directory-head,html[data-mghal-theme="light"] .labx-page .lx-toolsbar,html[data-mghal-theme="light"] .labx-page .lx-card-bottom{border-color:#E2E8F0}
+html[data-mghal-theme="light"] .labx-page .lx-search{border-color:#E2E8F0;background:#FFFFFF}
+html[data-mghal-theme="light"] .labx-page .lx-search svg{color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-search input{color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-search input::placeholder{color:#64748B}
+html[data-mghal-theme="light"] .labx-page .lx-category button{border-color:#E2E8F0;background:#F8FAFC;color:#475569}
+html[data-mghal-theme="light"] .labx-page .lx-category button.active{border-color:rgba(30,58,138,.38);background:#EFF6FF;color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-lab-card:hover,html[data-mghal-theme="light"] .labx-page .lx-branch-card:hover{border-color:rgba(30,58,138,.4);background:#F8FAFC}
+html[data-mghal-theme="light"] .labx-page .lx-lab-card.active{border-color:#1E3A8A;box-shadow:inset 0 0 0 1px rgba(30,58,138,.12)}
+html[data-mghal-theme="light"] .labx-page .lx-card-icon{border-color:#E2E8F0;background:#EFF6FF;color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-lab-card .en{color:#1E3A8A}
+html[data-mghal-theme="light"] .labx-page .lx-branch-card>i{border-color:#E2E8F0;background:#F8FAFC;color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-modal{border-color:#E2E8F0;background:#FFFFFF;box-shadow:0 24px 80px rgba(15,41,88,.18)}
+html[data-mghal-theme="light"] .labx-page .lx-modal-head{border-color:#E2E8F0;background:rgba(255,255,255,.97)}
+html[data-mghal-theme="light"] .labx-page .lx-modal-close{border-color:#E2E8F0;background:#F8FAFC;color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-modal-intro,html[data-mghal-theme="light"] .labx-page .lx-modal-panel p,html[data-mghal-theme="light"] .labx-page .lx-modal-list li{color:#52627A}
+html[data-mghal-theme="light"] .labx-page .lx-modal-tabs{border-color:#E2E8F0}
+html[data-mghal-theme="light"] .labx-page .lx-modal-tabs button{border-color:#E2E8F0;background:#F8FAFC;color:#475569}
+html[data-mghal-theme="light"] .labx-page .lx-modal-tabs button.active{border-color:#1E3A8A;background:#EFF6FF;color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-modal-tabs button.active:after{background:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-modal-panel{border-color:#E2E8F0;background:#F8FAFC}
+html[data-mghal-theme="light"] .labx-page .lx-modal-panel h3{color:#0F2958}
+html[data-mghal-theme="light"] .labx-page .lx-modal-chips span{border-color:#E2E8F0;background:#FFFFFF;color:#1E3A8A}
+html[data-mghal-theme="light"] .labx-page .lx-modal-foot{border-color:#E2E8F0;color:#64748B}
+html[data-mghal-theme="light"] .labx-page .lx-modal-foot b{color:#E5850A}
+html[data-mghal-theme="light"] .labx-page .lx-search input:focus-visible,html[data-mghal-theme="light"] .labx-page .lx-category button:focus-visible,html[data-mghal-theme="light"] .labx-page .lx-lab-card:focus-visible,html[data-mghal-theme="light"] .labx-page .lx-branch-card:focus-visible,html[data-mghal-theme="light"] .labx-page .lx-modal-close:focus-visible,html[data-mghal-theme="light"] .labx-page .lx-modal-tabs button:focus-visible{outline-color:#1E3A8A}
+.labx-page .lx-result-count{margin:10px 18px 0;font-size:10px;line-height:1.6}
+
 /* =========================================================
    RESEARCH PORTFOLIO — institutional identity and proposal archive
    ========================================================= */
