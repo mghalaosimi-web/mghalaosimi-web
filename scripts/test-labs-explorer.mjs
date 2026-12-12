@@ -38,11 +38,11 @@ for(const [source,label] of [[arabic,'Arabic'],[english,'English']]){
   assert.ok(source.includes('aria-live="polite"'),'The '+label+' result count must be announced to assistive technology.');
   assert.ok(source.includes('aria-pressed={category==='),'The '+label+' category filters must expose active state.');
   assert.ok(source.includes('role="dialog"')&&source.includes('aria-modal="true"'),'The '+label+' lab profile must use an accessible modal dialog.');
-  assert.ok(source.includes("event.key==='Escape'")&&source.includes("event.key==='Tab'"),'The '+label+' modal must support Escape and focus containment.');
+  assert.ok(source.includes("event.key === 'Escape'")&&source.includes("event.key === 'Tab'"),'The '+label+' modal must support Escape and focus containment.');
   assert.ok(source.includes('role="tablist"')&&source.includes('aria-selected={panel==='),'The '+label+' modal panels must expose accessible tab state.');
   assert.ok(source.includes('aria-label="البحث في المعامل"')||source.includes('aria-label="Search laboratories"'),'Lab search must have an accessible label.');
 }
-assert.ok(arabic.includes('لا تُرسل فحوصات إلى عناوين عامة')&&arabic.includes('لا تُرسل حمولات اختبار إلى مواقع عامة'),'Arabic safety boundaries must remain explicit.');
+assert.ok(arabic.includes('لا يُفحص أي عنوان عام')&&arabic.includes('لا تُرسل حمولات اختبار إلى مواقع عامة'),'Arabic safety boundaries must remain explicit.');
 assert.ok(english.includes('Do not scan public IP addresses')&&english.includes('Do not send test payloads to public websites'),'English safety boundaries must remain explicit.');
 assert.ok(page.includes("localizedAlternates('/labs'"),'The Labs route must retain localized canonical and hreflang metadata.');
 assert.ok(page.includes('localizedSocialMetadata'),'The Labs route must retain social metadata.');
