@@ -24,6 +24,15 @@ const photos = [
     altEn: "A heritage-inspired portrait of Mohammed Ghaleb Alaosimi"
   },
   {
+    id: "official-portrait-2026",
+    src: "/profile-gallery/mghal-official-portrait-2026.png",
+    kind: "personal",
+    titleAr: "الصورة الشخصية الرسمية الجديدة",
+    titleEn: "New official portrait",
+    altAr: "الصورة الشخصية الرسمية الجديدة لمحمد غالب ناصر العصيمي — M.GH.AL",
+    altEn: "The newly approved official portrait of Mohammed Ghaleb Alaosimi — M.GH.AL"
+  },
+  {
     id: "reading-portrait",
     src: "/profile-gallery/mghal-reading-portrait-2026.jpg",
     kind: "personal",
