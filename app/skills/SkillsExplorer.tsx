@@ -267,7 +267,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
             <span className="sk-domain-count">{domain.items.length} {en?'skills':'مهارة'}</span>
             <ChevronDown className={isOpen?'rotated':''}/>
           </button>
-          {isOpen&&<div id={`sk-domain-${domain.id}`} className="sk-skill-grid" role="region" aria-label={en?domain.en:domain.title} hidden={!isOpen}>
+          <div id={`sk-domain-${domain.id}`} className="sk-skill-grid" role="region" aria-label={en?domain.en:domain.title} hidden={!isOpen}>
             {domain.items.map(skill=>(
               <div className="sk-skill" key={skill}>
                 <div>
@@ -277,7 +277,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
                 <small>{en?domain.noteEn:domain.note}</small>
               </div>
             ))}
-          </div>}
+          </div>
         </article>;
       })}
       {visible.length===0&&<div className="sk-empty">{en?'No matching skills. Try another search or select all domains.':'لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى أو اختر كل المجالات.'}</div>}
