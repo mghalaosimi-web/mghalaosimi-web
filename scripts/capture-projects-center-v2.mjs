@@ -48,7 +48,27 @@ try{
    await context.close();
   }
  }
- await writeFile(path.join(out,'README.txt'),'M.GH.AL Projects Center v2 acceptance screenshots\nViewports: mobile-375 (375x812), desktop-1440 (1440x900)\nThemes: dark, light\nRoutes: /projects, /projects/waynah, /projects/al-manar-university-schedule-system\nCaptured from the local production build on the pull-request branch.\n');
+ const englishContext=await browser.newContext({viewport:{width:375,height:812},deviceScaleFactor:1,colorScheme:'dark'});
+ await englishContext.addCookies([{name:'portfolio-locale',value:'en',url:'http://127.0.0.1:3000/'}]);
+ const englishPage=await englishContext.newPage();
+ const englishResponse=await englishPage.goto('http://127.0.0.1:3000/en/projects',{waitUntil:'networkidle',timeout:60000});
+ if(!englishResponse||!englishResponse.ok())throw new Error('English project archive did not load.');
+ const search=englishPage.locator('.p2-search input');
+ await search.fill('offline-first phone retail ERP');
+ const matchingCard=englishPage.locator('.p2-project-card').filter({hasText:'Abdulmalik Store Pro'});
+ if(await matchingCard.count()!==1)throw new Error('English project search did not find the matching localized project description.');
+ const detailHref=await matchingCard.locator('.p2-actions a').first().getAttribute('href');
+ if(detailHref!=='/en/projects/abdulmalik-store-pro')throw new Error('English project library link lost its locale prefix: '+detailHref);
+ const searchScreenshot=path.join(out,'english','mobile-375','dark','english-search-results.png');
+ await mkdir(path.dirname(searchScreenshot),{recursive:true});
+ await englishPage.screenshot({path:searchScreenshot,fullPage:true,animations:'disabled'});
+ const detailResponse=await englishPage.goto('http://127.0.0.1:3000'+detailHref,{waitUntil:'networkidle',timeout:60000});
+ if(!detailResponse||!detailResponse.ok())throw new Error('English project detail route did not load: '+detailHref);
+ const canonical=await englishPage.locator('link[rel="canonical"]').getAttribute('href');
+ if(!canonical||!canonical.endsWith('/en/projects/abdulmalik-store-pro'))throw new Error('English project detail canonical does not preserve its locale.');
+ await englishContext.close();
+ console.log('English project search and locale-preserving library navigation passed.');
+ await writeFile(path.join(out,'README.txt'),'M.GH.AL Projects Center v2 acceptance screenshots\nViewports: mobile-375 (375x812), desktop-1440 (1440x900); English mobile search smoke test\nThemes: dark, light\nRoutes: /projects, /projects/waynah, /projects/al-manar-university-schedule-system\nCaptured from the local production build on the pull-request branch.\n');
  execFileSync('zip',['-qr',zipPath,'projects-center-v2'],{cwd:path.join(root,'artifacts')});
  console.log('Captured twelve screenshots and created '+zipPath);
 }finally{
