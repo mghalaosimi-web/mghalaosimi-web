@@ -45,6 +45,7 @@ for(const [source,label] of [[arabic,'Arabic'],[english,'English']]){
 }
 assert.ok(arabic.includes('لا يُفحص أي عنوان عام')&&arabic.includes('لا تُرسل حمولات اختبار إلى مواقع عامة'),'Arabic safety boundaries must remain explicit.');
 assert.ok(english.includes('Do not scan public IP addresses')&&english.includes('Do not send test payloads to public websites'),'English safety boundaries must remain explicit.');
+assert.ok(!arabic.includes('#76b99b')&&!english.includes('#76b99b'),'The Labs status indicator must use the approved amber accent rather than green.');
 assert.ok(page.includes("localizedAlternates('/labs'"),'The Labs route must retain localized canonical and hreflang metadata.');
 assert.ok(page.includes('localizedSocialMetadata'),'The Labs route must retain social metadata.');
 assert.ok(capture.includes("if(path==='/labs')")&&capture.includes("const modal=page.locator('.lx-modal[role=\"dialog\"][aria-modal=\"true\"]')")&&capture.includes("focusRestored"),'Visual acceptance must exercise the Labs modal, its tabs, Escape dismissal, and focus restoration across locale, theme and viewport combinations.');
