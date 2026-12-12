@@ -11,6 +11,7 @@ const detail = readFileSync(path.join(root, "app/projects/[slug]/page.tsx"), "ut
 const center = readFileSync(path.join(root, "app/projects/ProjectsCenterV2.tsx"), "utf8");
 const styles = readFileSync(path.join(root, "app/projects/projects-v2.css"), "utf8");
 const nextConfig = readFileSync(path.join(root, "next.config.ts"), "utf8");
+const capture = readFileSync(path.join(root, "scripts/capture-projects-center-v2.mjs"), "utf8");
 const generator = readFileSync(path.join(root, "scripts/generate-project-pages.mjs"), "utf8");
 const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8");
 const englishIndex = readFileSync(path.join(root, "app/en/projects/page.tsx"), "utf8");
@@ -38,6 +39,12 @@ assert.match(center, /const featuredSlugs=\['waynah','mghal-digital-os','alnasr-
 assert.ok(center.includes("'M.GH.AL'") && center.includes("'AL-NASR ERP'") && center.includes("'Al-Manar Schedule System'"), "Featured cards must use the exact agreed project display names.");
 assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
 assert.ok(center.includes("libraryTab") && center.includes("viewMore") && center.includes("slice(0,6)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs and sharing.");
+assert.ok(center.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),statusFor(p),featuredTitle(p),...p.stack]"), "Project search must include localized English copy as well as the source registry.");
+assert.ok(center.includes("<Link href={projectPath(p.slug)}>{t.open}</Link>"), "Library detail links must preserve the active locale route.");
+assert.ok(center.includes("aria-pressed={category===item.id}") && center.includes("aria-pressed={onlySaved}") && center.includes("aria-expanded={showAll}"), "Project filters and view-more controls must expose their active state.");
+assert.ok(center.includes("aria-pressed={libraryTab==="), "Project library tabs must expose their active state.");
+assert.ok(capture.includes("offline-first phone retail ERP") && capture.includes("ABDULMALIK ERP | Phone Retail & Repair") && capture.includes("matchingCard.first().waitFor") && capture.includes("English project search and locale-preserving library navigation passed") && capture.includes("/en/projects/abdulmalik-store-pro"), "Responsive acceptance capture must wait for English search results and verify locale-preserving project detail navigation.");
+assert.ok(center.includes("try{localStorage.setItem("), "Local preference persistence must not break interactions when storage is unavailable.");
 assert.ok(styles.includes("minmax(0,7fr) minmax(0,3fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 70/30 layout and navy/gold contrast tokens.");
 assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "The neutral project artwork fallback must exist.");
 
@@ -64,4 +71,5 @@ for (const slug of registrySlugs) {
   assert.equal(en.languages?.ar, ar.canonical, "English route must expose its Arabic alternate: " + slug);
 }
 assert.doesNotMatch(styles, /#(?:008000|00ff00|22c55e|16a34a|10b981|84cc16)/i, "Project V2 styles must not introduce green palette colors.");
+assert.ok(styles.includes(".projects-v2 button:focus-visible") && styles.includes("prefers-reduced-motion:reduce"), "Project Center must provide keyboard focus and reduced-motion support.");
 console.log("Project App Router tests passed: 19 records, bilingual canonicals, shared layout, eight chapters, verified galleries, adjacent navigation, legacy redirects, ordered featured cards and sitemap parity.");
