@@ -52,6 +52,11 @@ test('URLs are unique and use the official host',()=>{
  assert.ok(urls.every(url=>url.startsWith(base+'/')));
  assert.ok(urls.every(url=>!url.endsWith('.html')));
 });
+test('redirected legacy certificate URLs are excluded from the sitemap',()=>{
+ assert.ok(!urls.some(url=>new URL(url).pathname.startsWith('/certificates')));
+ assert.equal([...sitemap.matchAll(/<image:loc>/g)].length,17,'the homepage plus two localized eight-image galleries should expose 17 image locations');
+});
+
 test('robots references the official sitemap',()=>assert.ok(robots.includes('Sitemap: '+base+'/sitemap.xml')));
 
 
