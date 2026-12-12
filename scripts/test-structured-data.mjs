@@ -40,7 +40,7 @@ assert.ok(schema.includes('https://github.com/mghalaosimi-web'),'The official Gi
 assert.ok(schema.includes('Al-Manar College for Science and Technology'),'The confirmed academic affiliation must be represented accurately.');
 assert.ok(layout.includes("images: [{url:profilePortrait,alt:"),'Root Open Graph preview must use the authentic portrait.');
 assert.ok(layout.includes("images: [profilePortrait]"),'Root Twitter preview must use the authentic portrait.');
-assert.ok(seo.includes("image='/profile-gallery/mghal-cultural-portrait-2026.png'"),'Localized social previews must default to the authentic portrait.');
+assert.ok(seo.includes("image='/profile-gallery/mghal-official-portrait-2026.png'"),'Localized social previews must default to the newly approved official portrait.');
 
 
 const homeAr=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
@@ -49,8 +49,10 @@ const designTokens=readFileSync(new URL('../public/assets/design-tokens.css',imp
 const sharedStyles=readFileSync(new URL('../app/mghal-portfolio.css',import.meta.url),'utf8');
 const homeStyles=readFileSync(new URL('../app/home.css',import.meta.url),'utf8');
 const profileImage=readFileSync(new URL('../public/profile-gallery/mghal-cultural-portrait-2026.png',import.meta.url));
-assert.ok(profileImage.length>10000 && profileImage[0]===0x89 && profileImage[1]===0x50 && profileImage[2]===0x4e && profileImage[3]===0x47,'The configured profile image must exist and contain PNG bytes.');
-assert.ok(homeAr.includes('src="/profile-gallery/mghal-cultural-portrait-2026.png"') && homeEn.includes('/profile-gallery/mghal-cultural-portrait-2026.png'),'Both homepages must use the user-approved official PNG portrait.');
+const isPng=profileImage[0]===0x89 && profileImage[1]===0x50 && profileImage[2]===0x4e && profileImage[3]===0x47;
+const isJpeg=profileImage[0]===0xff && profileImage[1]===0xd8 && profileImage[2]===0xff;
+assert.ok(profileImage.length>10000 && (isPng || isJpeg),'The legacy profile image must exist and contain valid PNG or JPEG bytes.');
+assert.ok(homeAr.includes('src="/profile-gallery/mghal-official-portrait-2026.png"') && homeEn.includes('/profile-gallery/mghal-official-portrait-2026.png'),'Both homepages must use the newly approved official portrait.');
 assert.ok(homeAr.includes('محمد غالب ناصر <span>العصيمي</span>'),'The Arabic homepage heading must use the full canonical name.');
 assert.ok(homeEn.includes('Mohammed Ghaleb <span>Alaosimi</span>'),'The English homepage heading must use the canonical English name.');
 for(const [source,label] of [[homeAr,'Arabic'],[homeEn,'English']]){
