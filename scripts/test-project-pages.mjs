@@ -38,6 +38,11 @@ assert.match(center, /const featuredSlugs=\['waynah','mghal-digital-os','alnasr-
 assert.ok(center.includes("'M.GH.AL'") && center.includes("'AL-NASR ERP'") && center.includes("'Al-Manar Schedule System'"), "Featured cards must use the exact agreed project display names.");
 assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
 assert.ok(center.includes("libraryTab") && center.includes("viewMore") && center.includes("slice(0,6)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs and sharing.");
+assert.ok(center.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),statusFor(p),featuredTitle(p),...p.stack]"), "Project search must include localized English copy as well as the source registry.");
+assert.ok(center.includes("<Link href={projectPath(p.slug)}>{t.open}</Link>"), "Library detail links must preserve the active locale route.");
+assert.ok(center.includes("aria-pressed={category===item.id}") && center.includes("aria-pressed={onlySaved}") && center.includes("aria-expanded={showAll}"), "Project filters and view-more controls must expose their active state.");
+assert.ok(center.includes("aria-pressed={libraryTab==="), "Project library tabs must expose their active state.");
+assert.ok(center.includes("try{localStorage.setItem("), "Local preference persistence must not break interactions when storage is unavailable.");
 assert.ok(styles.includes("minmax(0,7fr) minmax(0,3fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 70/30 layout and navy/gold contrast tokens.");
 assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "The neutral project artwork fallback must exist.");
 
