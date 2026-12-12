@@ -227,6 +227,168 @@ const filters = ['All', 'Defense & Networking', 'Offensive Assessment', 'Investi
 
 const englishLabels: Record<string, {title:string;category:string;summary:string}> = {"network-defense":{"title":"Network Security & Defense","category":"Defense & Networking","summary":"Design, segment, monitor, and harden networks through firewall policy and packet analysis."},"pentest":{"title":"Penetration Testing & Red Team","category":"Offensive Assessment","summary":"Assess systems and applications within a clearly defined, authorized testing scope."},"forensics":{"title":"Digital Forensics & Evidence","category":"Investigation & Response","summary":"Acquire, preserve, and analyze digital evidence across file systems, memory, and logs."},"malware":{"title":"Malware Analysis & Reverse Engineering","category":"Investigation & Response","summary":"Examine suspicious files safely to understand behavior and identify indicators of compromise."},"web-appsec":{"title":"Web & API Application Security","category":"Application Security","summary":"Assess web and API controls using established OWASP guidance and controlled test applications."},"soc":{"title":"SOC & Incident Response","category":"Defense & Networking","summary":"Monitor alerts, correlate events, and manage incidents through SIEM and response workflows."},"crypto":{"title":"Cryptography & Data Security","category":"Data & Identity Security","summary":"Apply established encryption, key management, digital signatures, and integrity verification."},"iot":{"title":"IoT & Embedded Device Security","category":"Specialized Systems & Devices","summary":"Assess smart-device security, communication protocols, firmware, and debugging interfaces."},"ics":{"title":"ICS / SCADA & OT Security","category":"Specialized Systems & Devices","summary":"Study industrial control security with priority given to safety and service continuity."},"range":{"title":"Cyber Range & Purple Team","category":"Simulation & Training","summary":"Build repeatable training scenarios for Red, Blue, and Purple Team exercises."},"cloud":{"title":"Cloud Security & Container Defense","category":"Defense & Networking","summary":"Review cloud identity, storage, network, and container configurations using least privilege."},"devsecops":{"title":"Secure SDLC & DevSecOps","category":"Application Security","summary":"Integrate security checks into development, dependencies, and CI/CD workflows."},"database":{"title":"Database Security & Privacy","category":"Data & Identity Security","summary":"Harden database permissions, auditing, encryption, backups, and privacy controls."},"identity":{"title":"Identity, IAM & Zero Trust","category":"Data & Identity Security","summary":"Manage identity lifecycles, multifactor authentication, privileged access, and conditional access."},"ai-security":{"title":"AI Security & LLM Red Teaming","category":"Simulation & Training","summary":"Study threats to AI applications, models, data, and tool-use pipelines."},"wireless":{"title":"Wireless & Radio Security","category":"Specialized Systems & Devices","summary":"Review wireless configuration and radio exposure in isolated, authorized environments."},"memory":{"title":"Memory & Endpoint Forensics","category":"Investigation & Response","summary":"Analyze volatile memory and endpoint artifacts to reconstruct activity during investigations."}};
 
+type EnglishLabDetails=Pick<Lab,'goal'|'environment'|'objectives'|'workflow'|'safety'|'outputs'>;
+
+const englishDetails:Record<string,EnglishLabDetails>={
+  'network-defense':{
+    goal:'Build a safe test network, apply defensive controls, monitor traffic, and identify unusual network behavior.',
+    environment:'Multi-zone virtual networks; Linux and Windows hosts; virtual routers and switches; test firewall appliances.',
+    objectives:['Design VLANs, network segments, and trust zones','Create firewall rules and verify least privilege','Understand IDS/IPS and tune detection rules','Analyze PCAP, DNS, TCP, and traffic flows','Map assets and monitor exposed services'],
+    workflow:['Draw the topology and identify assets','Apply segmentation and security policies','Generate controlled test traffic','Review alerts and validate the controls'],
+    safety:'Testing is restricted to owned or explicitly authorized virtual networks. Do not scan public IP addresses or networks outside the lab scope.',
+    outputs:['Network and trust-zone diagram','Firewall rules with rationale','PCAP summary and connection indicators','IDS/IPS validation results']
+  },
+  pentest:{
+    goal:'Follow a controlled assessment method from scoped discovery through evidence-based impact validation and actionable remediation.',
+    environment:'An isolated virtual lab; training targets such as Metasploitable and OWASP Broken Web Apps; restorable snapshots.',
+    objectives:['Define scope and rules of engagement (ROE)','Inventory services and versions inside the lab','Validate weaknesses without causing damage','Assess severity, impact, and attack paths','Write an executive and technical report with retest results'],
+    workflow:['Approve the scope and testing rules','Gather information and map the attack surface','Validate potential weaknesses safely','Document evidence and remediation steps'],
+    safety:'Simulations are limited to training targets or systems owned by the user or covered by written authorization. No third-party targeting is part of this track.',
+    outputs:['Scope and rules-of-engagement document','Findings register ranked by severity','Sanitized validation evidence','Remediation and retest report']
+  },
+  forensics:{
+    goal:'Follow repeatable forensic procedures that preserve evidence integrity and connect events into a defensible timeline.',
+    environment:'Training disk images; RAM captures; virtual machines; read-only evidence copies.',
+    objectives:['Document the chain of custody','Calculate hashes and verify forensic copies','Analyze deleted files and metadata','Examine memory, processes, and connections','Build a timeline from multiple log sources'],
+    workflow:['Secure the source and document receipt','Create a forensic copy and verify it','Analyze artifacts and relevant data','Correlate findings and write a neutral report'],
+    safety:'Use training disk and memory images, or evidence owned by the user with clear authorization. Do not extract personal data from other people’s devices.',
+    outputs:['Chain-of-custody record','Evidence hash values','Event timeline','Findings report with technical limitations']
+  },
+  malware:{
+    goal:'Understand sample structure, behavior, persistence indicators, and communications without exposing the host system or network.',
+    environment:'An isolated sandbox; clean snapshots; simulated network with outbound access disabled by default; harmless training samples.',
+    objectives:['Inspect hashes, metadata, and strings','Read PE and ELF structures and linked libraries','Understand execution flow and function calls','Monitor file, process, and network activity','Write experimental YARA rules and IOC records'],
+    workflow:['Verify isolation and restore a clean snapshot','Perform static analysis without execution','Run controlled dynamic analysis in the sandbox','Extract indicators and document findings'],
+    safety:'Never run unknown samples on a host system or connected network. Disable clipboard and folder sharing, and block external connectivity by default.',
+    outputs:['Sample identity card and hashes','Behavior diagram and indicators of compromise','Experimental YARA detection rules','Analysis report with limits on conclusions']
+  },
+  'web-appsec':{
+    goal:'Assess authentication, sessions, access control, input validation, and data protection in deliberately vulnerable training applications.',
+    environment:'OWASP Juice Shop and DVWA; local API applications; browser and proxy tools on an isolated test network.',
+    objectives:['Test broken access control and IDOR','Review authentication and session management','Validate injection and XSS risks','Inspect CORS, CSRF, and security headers','Test API authorization and rate limits'],
+    workflow:['Define the application, roles, and test data','Map entry points and API routes','Test controls with dedicated test accounts','Report findings and remediation steps'],
+    safety:'Test local, training, or explicitly authorized applications only, using test accounts and synthetic data. Do not send test payloads to public websites.',
+    outputs:['Attack-surface map','OWASP findings grouped by risk','Sanitized requests and responses','Remediation recommendations and verification tests']
+  },
+  soc:{
+    goal:'Simulate the SOC lifecycle from alert intake and triage through investigation, containment exercises, and post-incident learning.',
+    environment:'A lab network with Windows and Linux endpoints; a central log server; safe, simulated event scenarios.',
+    objectives:['Collect, normalize, and correlate logs','Build measurable detection rules and alerts','Triage alerts and reduce false positives','Create incident-response playbooks','Measure MTTD and MTTR and document lessons'],
+    workflow:['Generate controlled test events','Ingest and correlate the logs','Triage alerts and investigate','Perform simulated containment and a post-incident review'],
+    safety:'Use synthetic events or simulations inside the lab. Do not perform containment actions on production devices or real user accounts.',
+    outputs:['SIEM alert dashboard','Documented detection rules','Incident case record','Response playbook and post-incident review']
+  },
+  crypto:{
+    goal:'Understand sound cryptographic primitives and protocol use, including key-management risks, rather than inventing untrusted encryption.',
+    environment:'A local development environment; test files; experimental certificates and keys unrelated to real data.',
+    objectives:['Distinguish symmetric and asymmetric encryption','Use hashes and HMAC for integrity checks','Create and verify digital signatures','Understand PKI, certificates, and TLS','Study secure key storage, rotation, and revocation'],
+    workflow:['Define the threat model','Select established, standard primitives','Implement controlled test cases','Review results and key-lifecycle risks'],
+    safety:'Use synthetic keys and data. Never commit private keys or production secrets to repositories or reports.',
+    outputs:['Documented cryptography exercises','Signature and integrity verification results','Key-lifecycle diagram','Cryptographic design review notes']
+  },
+  iot:{
+    goal:'Understand the physical and logical attack surface of connected devices and identify secure update, boot, and communication controls.',
+    environment:'Owned development boards; training IoT devices; experimental firmware; a separate wireless test network.',
+    objectives:['Review MQTT, BLE, and Wi-Fi protocols','Inspect firmware and extract components','Review stored secrets and communication keys','Understand secure boot and signed updates','Assess authorized UART/JTAG interfaces'],
+    workflow:['Identify the device and firmware source','Extract the firmware structure and inspect settings','Review communications and exposed interfaces','Recommend hardening and secure updates'],
+    safety:'Physical inspection is limited to owned or authorized devices. Do not disrupt devices or sensors used by real services.',
+    outputs:['Firmware component inventory','Interface and protocol map','Secrets and configuration review','Secure-boot and update recommendations']
+  },
+  ics:{
+    goal:'Study industrial control protection while prioritizing safety, availability, and continuity of operations.',
+    environment:'PLC and HMI simulators; a separate virtual OT network; synthetic operational data.',
+    objectives:['Distinguish IT and OT requirements and safety constraints','Map Purdue Model zones and conduits','Understand Modbus and OPC UA at protocol level','Review remote access and change management','Map threats to defensive controls'],
+    workflow:['Create a virtual process model','Map assets and network zones','Monitor synthetic OT traffic','Assess risks and prepare a hardening plan'],
+    safety:'Virtual simulation only. Never test or send commands to a real PLC, SCADA system, or industrial facility.',
+    outputs:['OT zone architecture diagram','Asset and risk register','Protocol-analysis summary','Hardening and response plan']
+  },
+  range:{
+    goal:'Develop teamwork, measurement, and control validation through repeatable scenarios and structured exercises.',
+    environment:'Rebuildable virtual networks; training targets; centralized monitoring; predefined scenarios.',
+    objectives:['Design scenarios aligned with ATT&CK','Assign team roles and exercise rules','Measure detection and response coverage','Run Purple Team improvement sessions','Document lessons and performance indicators'],
+    workflow:['Choose a scenario and learning objectives','Prepare the network and team roles','Run a controlled simulation','Review detection, response, and improvements'],
+    safety:'Use simulations and training targets only, with explicit resource and network boundaries. No offensive traffic leaves the training environment.',
+    outputs:['Exercise scenario and plan','ATT&CK mapping matrix','Detection and response measurements','Purple Team review report']
+  },
+  cloud:{
+    goal:'Identify common misconfigurations and build controls for visibility, secrets management, and cloud workload protection.',
+    environment:'Sandbox accounts or local emulators; Docker; local Kubernetes; synthetic data and test resources.',
+    objectives:['Review IAM roles and permissions','Inspect exposed storage and network policies','Analyze container images and dependencies','Review secrets and infrastructure as code','Understand logging, monitoring, and response'],
+    workflow:['Create a limited test environment','Scan configuration and architecture','Rank risks by impact','Apply fixes and repeat the assessment'],
+    safety:'Use test accounts with spending limits and minimum permissions. Do not test cloud accounts or resources without explicit authorization.',
+    outputs:['Cloud posture report','IaC and container scan results','IAM permissions matrix','Prioritized remediation list']
+  },
+  devsecops:{
+    goal:'Make security a continuous set of controls from design and coding through builds, releases, and component monitoring.',
+    environment:'Training repositories; CI pipelines; test applications; a separate build environment.',
+    objectives:['Apply lightweight threat modeling','Run SAST, DAST, and SCA checks','Detect secrets and vulnerable dependencies','Review CI/CD permissions and artifact protection','Define secure-coding standards'],
+    workflow:['Review design and requirements','Scan code and dependencies','Integrate security gates into CI','Remediate findings and document exceptions'],
+    safety:'Assess code owned by the user or open-source code under its license. Do not publish unverified findings or exposed secrets.',
+    outputs:['Threat model','SAST/SCA/DAST report','Dependency and risk inventory','CI security rules']
+  },
+  database:{
+    goal:'Apply least privilege and protect data at rest and in transit while monitoring database activity.',
+    environment:'Local Oracle Database, PostgreSQL, and SQLite instances; synthetic data; experimental backups.',
+    objectives:['Review roles, grants, and permissions','Prevent SQL injection with parameterized queries','Enable auditing and inspect logs','Protect backups and sensitive data','Apply data masking and minimization'],
+    workflow:['Create a database with synthetic records','Review permissions and configuration','Test auditing and backup procedures','Document risks and remediation'],
+    safety:'Use synthetic data only. Do not test production databases or personal data without explicit authorization.',
+    outputs:['Database permissions matrix','Audit-review results','Backup checklist','Privacy and data-minimization recommendations']
+  },
+  identity:{
+    goal:'Design an identity model that reduces standing privileges and grants access according to context and need.',
+    environment:'A test Active Directory domain; Keycloak; test accounts; local applications.',
+    objectives:['Understand SSO, federation, and MFA','Review account provisioning and deprovisioning','Analyze privileged accounts','Apply RBAC and Zero Trust principles','Review authentication and session logs'],
+    workflow:['Map identity and application flows','Define roles and access policies','Test sign-in scenarios with lab accounts','Review privileges and authentication logs'],
+    safety:'Use test identities only. Never collect passwords or session tokens belonging to real users.',
+    outputs:['Authentication-flow diagram','Roles and permissions matrix','MFA review checklist','Least-privilege recommendations']
+  },
+  'ai-security':{
+    goal:'Assess AI application risks safely, including input and output integrity, data handling, and connected tools.',
+    environment:'Local models or test applications; synthetic datasets; evaluation tools disconnected from production systems.',
+    objectives:['Understand prompt injection and data leakage','Test trust boundaries in RAG and knowledge sources','Review tool and agent permissions','Assess output safety, bias, and privacy','Document threats and mitigations'],
+    workflow:['Map data and tool flows','Build safe test cases','Measure behavior and results','Apply controls and reassess'],
+    safety:'Use experimental models and data only. Do not send confidential information to public services or test AI systems outside the authorized scope.',
+    outputs:['AI threat model','Test-case matrix','RAG and tool-evaluation results','Governance and mitigation recommendations']
+  },
+  wireless:{
+    goal:'Harden wireless networks and understand trust boundaries between access points and connected devices.',
+    environment:'An owned access point; a test client; a compatible adapter; a separate RF test network.',
+    objectives:['Review authentication and encryption modes','Assess access-point and WPS settings','Understand open and guest-network risks','Review client isolation and firmware updates','Create a wireless security baseline'],
+    workflow:['Create a private test network','Document access-point configuration','Review connections and policies','Apply hardening and verify it'],
+    safety:'Do not capture or test neighboring or public networks. Work only with an owned access point or explicit permission.',
+    outputs:['Wi-Fi security checklist','Network-separation diagram','Access-point configuration review','WPA3 and access-management recommendations']
+  },
+  memory:{
+    goal:'Correlate process, file, connection, and event artifacts to reconstruct activity on an endpoint.',
+    environment:'Windows and Linux VMs; training memory images; Sysmon, journald, and synthetic logs.',
+    objectives:['Analyze processes and loaded modules','Review connections and file handles','Understand persistence artifacts from a defensive perspective','Correlate system logs into a timeline','Distinguish live-memory and disk-evidence limitations'],
+    workflow:['Identify the evidence source and time','Acquire the image and relevant logs','Analyze and correlate artifacts','Write evidence-supported conclusions'],
+    safety:'Use training memory images and virtual machines. Preserve evidence integrity and do not collect data from other people’s devices.',
+    outputs:['RAM analysis summary','Process and connection inventory','Endpoint event timeline','Reviewable technical report']
+  }
+};
+
+const statusLabels:Record<string,string>={
+  'مسار تعلم وتطبيق':'Learning & practice track',
+  'مسار تعلم':'Learning track',
+  'بيئة معزولة مخططة':'Planned isolated environment',
+  'مسار بحث وتطبيق':'Research & practice track',
+  'مسار تعلم مخطط':'Planned learning track',
+  'تصميم مسار متقدم':'Advanced track design',
+  'مسار تعلم متقدم':'Advanced learning track',
+  'مسار بحث وتعلم':'Research & learning track'
+};
+
+const englishLabs:Lab[]=labs.map(l=>({
+  ...l,
+  name:englishLabels[l.id]?.title??l.name,
+  category:englishLabels[l.id]?.category??l.category,
+  summary:englishLabels[l.id]?.summary??l.summary,
+  ...englishDetails[l.id],
+  tools:l.tools.map(tool=>tool.replace(' (تحليل مختبر)',' (lab analysis)').replace(' (أساسيات)',' (fundamentals)').replace(' (عينات تعليمية)',' (training samples)')),
+  status:statusLabels[l.status]??'Learning track'
+}));
+
 export default function LabsExplorerEnglish({children}:{children?:import('react').ReactNode}) {
   const [selected, setSelected] = useState('network-defense');
   const [query, setQuery] = useState('');
@@ -236,12 +398,11 @@ export default function LabsExplorerEnglish({children}:{children?:import('react'
   const modalRef = useRef<HTMLElement | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
-  const categories = ['All', ...Array.from(new Set(labs.map(l => englishLabels[l.id]?.category ?? l.category)))];
-  const visible = useMemo(() => labs.filter(l => {
-    const label=englishLabels[l.id];
-    return (category === 'All' || label?.category === category) &&
-    ((label?.title ?? l.name) + ' ' + l.en + ' ' + (label?.summary ?? l.summary) + ' ' + l.tools.join(' ')).toLowerCase().includes(query.trim().toLowerCase());
-  }).map(l=>({...l,name:englishLabels[l.id]?.title ?? l.name,category:englishLabels[l.id]?.category ?? l.category,summary:englishLabels[l.id]?.summary ?? l.summary,goal:'Define a controlled scope, establish clear objectives, and validate the relevant security controls using repeatable procedures.',environment:'A dedicated virtual or isolated test environment using the listed tools and synthetic test data.',objectives:['Define scope, assets, and security requirements','Apply the relevant assessment and validation techniques','Record observations and verify security controls','Document limitations and actionable recommendations'],workflow:['Prepare the authorized test environment','Perform controlled assessment and collect evidence','Review findings and validate results','Document recommendations and next steps'],safety:'Use owned systems, synthetic data, and isolated environments only. Testing requires explicit authorization; never target third-party systems.',outputs:['Scope and environment record','Technical observations and supporting evidence','Risk and control assessment','Documented remediation recommendations'],tools:l.tools.map(tool=>tool.replace(' (تحليل مختبر)',' (lab analysis)').replace(' (أساسيات)',' (fundamentals)').replace(' (عينات تعليمية)',' (training samples)')),status:({ 'مسار تعلم وتطبيق':'Learning & practice track','مسار تعلم':'Learning track','بيئة معزولة مخططة':'Planned isolated environment','مسار بحث وتطبيق':'Research & practice track','مسار تعلم مخطط':'Planned specialist track','تصميم مسار متقدم':'Advanced track design','مسار تعلم متقدم':'Specialist learning track','مسار بحث وتعلم':'Research & learning track' } as Record<string,string>)[l.status] ?? 'Learning track'})), [category, query]);
+  const categories = ['All', ...Array.from(new Set(englishLabs.map(l => l.category)))];
+  const visible = useMemo(() => englishLabs.filter(l =>
+    (category === 'All' || l.category === category) &&
+    ([l.name,l.en,l.category,l.summary,l.goal,l.environment,l.safety,...l.tools,...l.objectives,...l.workflow,...l.outputs].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  ), [category, query]);
   const current = visible.find(l => l.id === selected) ?? visible[0];
   const CurrentIcon = current?.Icon ?? FlaskConical;
   const index = current ? labs.findIndex(l => l.id === current.id) + 1 : 0;
