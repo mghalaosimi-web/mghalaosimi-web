@@ -148,6 +148,21 @@ const skillEvidence:Record<string,SkillEvidence>={
   'Secure Development':'learning',
 };
 
+const featuredProjectCopy:Record<string,{statusEn:string;summaryEn:string}>={
+  waynah:{
+    statusEn:'In development · v0.12.0 per project record',
+    summaryEn:'A Yemen-focused local discovery platform built around administrative geography, PostGIS, Arabic search, verified information, and low-bandwidth access. The project record documents a team contribution, not sole ownership.',
+  },
+  'mghal-digital-os':{
+    statusEn:'Published · ongoing development',
+    summaryEn:'A personal workspace for projects, tasks, knowledge, and content, with PostgreSQL, owner authentication, and audit records. Background workers and multi-user capabilities remain under development.',
+  },
+  'alnasr-supermarket-erp':{
+    statusEn:'Technical evaluation · not production-ready',
+    summaryEn:'A supermarket and retail ERP project evaluating ERPNext, Frappe v16, X POS v16, and a custom application. The project is still in technical evaluation and is not ready for production.',
+  },
+};
+
 const evidenceLabels={
   ar:{project:'ضمن سجل المشاريع',practice:'ممارسة هندسية',learning:'مجال تعلّم'},
   en:{project:'Project record',practice:'Engineering practice',learning:'Learning focus'},
@@ -311,7 +326,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
           <Link href={'/projects/'+project.slug} className="sk-project-card" key={project.slug}>
             <span>ENGINEERING PROJECT</span>
             <b>{project.name}</b>
-            <small className="sk-project-status">{project.status}</small><p>{project.summary}</p><em className="sk-project-stack">{project.stack.slice(0,4).join(' · ')}</em>
+            <small className="sk-project-status">{en?featuredProjectCopy[project.slug]?.statusEn:project.status}</small><p>{en?featuredProjectCopy[project.slug]?.summaryEn:project.summary}</p><em className="sk-project-stack">{project.stack.slice(0,4).join(' · ')}</em>
             <em>{en?'Project details':'تفاصيل المشروع'} <ArrowUpRight/></em>
           </Link>
         ))}
