@@ -147,6 +147,7 @@ async function verifySitemapAndRobots() {
   const expectedXml = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
   const expectedUrls = [...expectedXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const expectedImageLocations = [...expectedXml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
+  const expectedHreflangCount = (expectedXml.match(/<xhtml:link\\b/g) || []).length;
   const hreflangCount = (xml.match(/<xhtml:link\b/g) || []).length;
 
   record(xml.startsWith('<?xml'), '/sitemap.xml: missing XML declaration');
@@ -160,7 +161,7 @@ async function verifySitemapAndRobots() {
   record(urls.every((value) => !/\.html(?:$|[?#])/i.test(value)),
     '/sitemap.xml: legacy .html URL found');
   record(!xml.includes('mghal.vercel.app'), '/sitemap.xml: legacy host found');
-  record(hreflangCount === 204, '/sitemap.xml: expected 204 hreflang entries, received ' + hreflangCount);
+  record(hreflangCount === expectedHreflangCount, '/sitemap.xml: expected ' + expectedHreflangCount + ' hreflang entries from checked-in sitemap, received ' + hreflangCount);
   record(imageLocations.length === expectedImageLocations.length,
     '/sitemap.xml: expected ' + expectedImageLocations.length + ' image locations from checked-in sitemap, received ' + imageLocations.length);
   record(expectedImageLocations.every((value) => imageLocations.includes(value)), '/sitemap.xml: one or more checked-in image locations are missing');
