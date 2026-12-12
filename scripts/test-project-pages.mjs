@@ -69,4 +69,5 @@ for (const slug of registrySlugs) {
   assert.equal(en.languages?.ar, ar.canonical, "English route must expose its Arabic alternate: " + slug);
 }
 assert.doesNotMatch(styles, /#(?:008000|00ff00|22c55e|16a34a|10b981|84cc16)/i, "Project V2 styles must not introduce green palette colors.");
+assert.ok(styles.includes(".projects-v2 button:focus-visible") && styles.includes("prefers-reduced-motion:reduce"), "Project Center must provide keyboard focus and reduced-motion support.");
 console.log("Project App Router tests passed: 19 records, bilingual canonicals, shared layout, eight chapters, verified galleries, adjacent navigation, legacy redirects, ordered featured cards and sitemap parity.");
