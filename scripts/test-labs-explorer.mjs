@@ -23,7 +23,7 @@ assert.equal(new Set(arIds).size,17,'Lab IDs must be unique.');
 
 const detailBlock=english.match(/const englishDetails:Record<string,EnglishLabDetails>=\{([\s\S]*?)\n\};/);
 assert.ok(detailBlock,'English lab detail translations must be explicitly defined.');
-const detailKeys=[...detailBlock[1].matchAll(/^\s*'([^']+)':\{/gm)].map(match=>match[1]);
+const detailKeys=[...detailBlock[1].matchAll(/^\s*'?([a-z0-9-]+)'?:\{/gm)].map(match=>match[1]);
 assert.deepEqual([...detailKeys].sort(),[...enIds].sort(),'Every lab must have a unique, complete English detail translation.');
 for(const field of ['goal:','environment:','objectives:','workflow:','safety:','outputs:']){
   assert.ok(detailBlock[1].includes(field),'English lab details must include '+field);
@@ -48,7 +48,9 @@ assert.ok(page.includes("localizedAlternates('/labs'"),'The Labs route must reta
 assert.ok(page.includes('localizedSocialMetadata'),'The Labs route must retain social metadata.');
 assert.ok(!/cybersecurity specialist|cybersecurity expert/i.test(page+arabic+english),'The page must not label the owner as a cybersecurity specialist.');
 
-const labsCss=css.slice(css.indexOf('/* Labs V2:'),css.indexOf('RESEARCH PORTFOLIO'));
+const labsStart=css.indexOf('/* Labs V2:');
+const labsEnd=css.indexOf('RESEARCH PORTFOLIO',labsStart);
+const labsCss=css.slice(labsStart,labsEnd);
 assert.ok(labsCss.includes('html[data-mghal-theme="light"] .labx-page'),'The Labs section must support the light theme.');
 for(const color of ['#FFFFFF','#0F2958','#1E3A8A','#E5850A','#D4AF37'])assert.ok(labsCss.toLowerCase().includes(color.toLowerCase()),'Labs theme is missing approved brand color '+color+'.');
 assert.ok(labsCss.includes('.labx-page .lx-search input:focus-visible')&&labsCss.includes('prefers-reduced-motion:reduce'),'Labs controls must support keyboard focus and reduced motion.');
