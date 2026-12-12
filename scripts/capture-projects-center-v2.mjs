@@ -56,6 +56,7 @@ try{
  const search=englishPage.locator('.p2-search input');
  await search.fill('offline-first phone retail ERP');
  const matchingCard=englishPage.locator('.p2-project-card').filter({hasText:'ABDULMALIK ERP | Phone Retail & Repair'});
+ await matchingCard.first().waitFor({state:'visible',timeout:10000});
  if(await matchingCard.count()!==1)throw new Error('English project search did not find the matching localized project description.');
  const detailHref=await matchingCard.locator('.p2-actions a').first().getAttribute('href');
  if(detailHref!=='/en/projects/abdulmalik-store-pro')throw new Error('English project library link lost its locale prefix: '+detailHref);
