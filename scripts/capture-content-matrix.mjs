@@ -73,6 +73,23 @@ try{
           }
           const safeKey=key+'-'+locale+'-'+viewport.id+'-'+theme;
           await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
+          if(path==='/labs'){
+            const firstLab=page.locator('.lx-lab-card').first();
+            await firstLab.waitFor({state:'visible',timeout:10000});
+            await firstLab.click();
+            const modal=page.locator('.lx-modal[role="dialog"][aria-modal="true"]');
+            await modal.waitFor({state:'visible',timeout:10000});
+            const tabs=modal.locator('.lx-modal-tabs [role="tab"]');
+            assert.equal(await tabs.count(),3,locale+'/'+theme+'/'+viewport.id+' Labs modal must expose three tabs.');
+            await tabs.nth(1).click();
+            assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true','Labs modal method tab must become selected.');
+            await modal.locator('[role="tabpanel"]').waitFor({state:'visible',timeout:10000});
+            await page.screenshot({path:outputDir+'/'+safeKey+'-modal.png',fullPage:true,animations:'disabled',timeout:60000});
+            await page.keyboard.press('Escape');
+            await modal.waitFor({state:'hidden',timeout:10000});
+            const focusRestored=await firstLab.evaluate(element=>element===document.activeElement);
+            assert.ok(focusRestored,locale+'/'+theme+'/'+viewport.id+' Labs modal must return focus to its invoking card.');
+          }
           await page.close();
         }
         await context.close();
