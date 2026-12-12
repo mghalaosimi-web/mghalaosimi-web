@@ -27,6 +27,7 @@ assert.ok(explorer.includes('aria-live="polite"'),'Search/filter result updates 
 assert.ok(explorer.includes('aria-pressed={active===filter.id}'),'Domain filters must expose their active state.');
 assert.ok(explorer.includes('evidenceLabels[en?\'en\':\'ar\']'),'Evidence labels must be localized.');
 assert.ok(explorer.includes('className="sk-project-status"')&&explorer.includes('className="sk-project-stack"'),'Project cards must show status and technology context.');
+assert.ok(explorer.includes('featuredProjectCopy[project.slug]?.summaryEn'),'Featured project summaries and statuses must be localized in English.');
 
 assert.ok(page.includes("localizedAlternates('/skills'"),'Skills page must retain localized canonical and hreflang metadata.');
 assert.ok(page.includes('localizedSocialMetadata'), 'Skills page must retain localized social metadata.');
