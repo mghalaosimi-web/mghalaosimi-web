@@ -109,6 +109,50 @@ const pathways=[
   {Icon:CheckCircle2,title:'DELIVER',ar:'التحقق والتسليم',en:'Validate & deliver',detail:'اختبار الحلول، تنظيم الإصدارات، وتجهيز التطبيقات للنشر والتشغيل.',detailEn:'Test solutions, manage releases, and prepare applications for deployment.',tools:'Git · Docker · Vercel'},
 ];
 
+type SkillEvidence='project'|'practice'|'learning';
+
+const skillEvidence:Record<string,SkillEvidence>={
+  JavaScript:'practice',
+  TypeScript:'project',
+  Python:'project',
+  'C#':'learning',
+  Dart:'project',
+  React:'project',
+  'Next.js':'project',
+  'Node.js':'project',
+  Flutter:'project',
+  'Tailwind CSS':'practice',
+  PostgreSQL:'project',
+  SQLite:'project',
+  Prisma:'project',
+  Firebase:'practice',
+  Supabase:'practice',
+  SQL:'practice',
+  'REST APIs':'practice',
+  RBAC:'practice',
+  'ERP Systems':'practice',
+  'Offline-First':'practice',
+  'Arabic RTL':'practice',
+  'System Design':'practice',
+  'UI/UX':'practice',
+  Git:'practice',
+  GitHub:'practice',
+  'Docker Compose':'project',
+  pnpm:'practice',
+  Turborepo:'project',
+  Vercel:'project',
+  'Applied AI':'learning',
+  RAG:'learning',
+  'Cybersecurity Fundamentals':'learning',
+  'Software Testing':'practice',
+  'Secure Development':'learning',
+};
+
+const evidenceLabels={
+  ar:{project:'ضمن سجل المشاريع',practice:'ممارسة هندسية',learning:'مجال تعلّم'},
+  en:{project:'Project record',practice:'Engineering practice',learning:'Learning focus'},
+};
+
 const workflow=[
   {Icon:Network,t:'Understand',ar:'فهم المتطلبات والسياق',en:'Understand requirements'},
   {Icon:Layers3,t:'Design',ar:'تصميم البنية والتدفق',en:'Design architecture'},
@@ -132,7 +176,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
   },[active,query]);
   const total=domains.reduce((sum,domain)=>sum+domain.items.length,0);
   const toggle=(id:string)=>setExpanded(previous=>previous.includes(id)?previous.filter(value=>value!==id):[...previous,id]);
-  const featured=projects.filter(project=>project.featured).slice(0,3);
+  const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>projects.filter(project=>project.slug===slug));
 
   return <main className="content-page skills-page sk-page">
     <div className="sk-topline">
@@ -208,12 +252,12 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
       ))}
     </div>
 
-    <section className="sk-domain-list">
+    <section className="sk-domain-list" aria-live="polite" aria-relevant="additions text">
       {visible.map((domain,index)=>{
         const Icon=domain.Icon;
         const isOpen=expanded.includes(domain.id)||query.length>0;
         return <article className="sk-domain" key={domain.id}>
-          <button className="sk-domain-toggle" type="button" aria-expanded={isOpen} onClick={()=>toggle(domain.id)}>
+          <button className="sk-domain-toggle" type="button" aria-expanded={isOpen} aria-controls={`sk-domain-${domain.id}`} onClick={()=>toggle(domain.id)}>
             <span className="sk-domain-icon"><Icon/></span>
             <span className="sk-domain-title">
               <small>{String(index+1).padStart(2,'0')} / {domain.en}</small>
@@ -223,12 +267,12 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
             <span className="sk-domain-count">{domain.items.length} {en?'skills':'مهارة'}</span>
             <ChevronDown className={isOpen?'rotated':''}/>
           </button>
-          {isOpen&&<div className="sk-skill-grid">
+          {isOpen&&<div id={`sk-domain-${domain.id}`} className="sk-skill-grid" role="region" aria-label={en?domain.en:domain.title} hidden={!isOpen}>
             {domain.items.map(skill=>(
               <div className="sk-skill" key={skill}>
                 <div>
                   <b>{skill}</b>
-                  <span className={'sk-level '+(domain.learning?'is-learning':'is-practical')}>{domain.learning?(en?'Learning focus':'مجال تعلّم'):(en?'Project practice':'ضمن المشاريع')}</span>
+                  <span className={'sk-level is-'+(skillEvidence[skill]||'practice')}>{evidenceLabels[en?'en':'ar'][skillEvidence[skill]||'practice']}</span>
                 </div>
                 <small>{en?domain.noteEn:domain.note}</small>
               </div>
@@ -267,7 +311,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
           <Link href={'/projects/'+project.slug} className="sk-project-card" key={project.slug}>
             <span>ENGINEERING PROJECT</span>
             <b>{project.name}</b>
-            <small>{project.summary}</small>
+            <small className="sk-project-status">{project.status}</small><p>{project.summary}</p><em className="sk-project-stack">{project.stack.slice(0,4).join(' · ')}</em>
             <em>{en?'Project details':'تفاصيل المشروع'} <ArrowUpRight/></em>
           </Link>
         ))}
