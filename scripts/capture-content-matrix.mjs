@@ -74,11 +74,20 @@ try{
           const safeKey=key+'-'+locale+'-'+viewport.id+'-'+theme;
           await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
           if(path==='/labs'){
-            const firstLab=page.locator('.lx-lab-card').first();
-            await firstLab.waitFor({state:'visible',timeout:10000});
+            let firstLab=page.locator('.lx-lab-card').first();
+            if(locale==='en'){
+              await page.locator('.lx-search input').fill('Purdue Model');
+              firstLab=page.locator('.lx-lab-card').filter({hasText:'ICS / SCADA & OT Security'});
+              await firstLab.waitFor({state:'visible',timeout:10000});
+              assert.equal(await page.locator('.lx-lab-card').count(),1,'English Labs search must find only the OT lab from its detailed objectives.');
+              assert.ok((await page.locator('.lx-result-count').innerText()).includes('1 of 17'),'English Labs result count must update after detailed search.');
+            }else{
+              await firstLab.waitFor({state:'visible',timeout:10000});
+            }
             await firstLab.click();
             const modal=page.locator('.lx-modal[role="dialog"][aria-modal="true"]');
             await modal.waitFor({state:'visible',timeout:10000});
+            if(locale==='en')assert.ok((await modal.innerText()).includes('Purdue Model'),'English lab modal must show the selected track-specific objectives.');
             const tabs=modal.locator('.lx-modal-tabs [role="tab"]');
             assert.equal(await tabs.count(),3,locale+'/'+theme+'/'+viewport.id+' Labs modal must expose three tabs.');
             await tabs.nth(1).click();
