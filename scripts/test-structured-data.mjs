@@ -5,9 +5,9 @@ const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
 const schema=readFileSync(new URL('../lib/structured-data.ts',import.meta.url),'utf8');
 const seo=readFileSync(new URL('../lib/seo.ts',import.meta.url),'utf8');
 
-assert.match(layout,/import \{siteJsonLd\} from '\.\.\/lib\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
-assert.match(layout,/type="application\/ld\+json"/,'The shared shell must emit structured data as JSON-LD.');
-assert.match(layout,/JSON\.stringify\(siteJsonLd\(isEn\?'en':'ar'\)\)/,'The JSON-LD graph must be serialized with the active locale.');
+assert.match(layout,/import \\{siteJsonLd\\} from '\\.\\.\\/lib\\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
+assert.match(layout,/type="application\\/ld\\+json"/,'The shared shell must emit structured data as JSON-LD.');
+assert.match(layout,/JSON\\.stringify\\(siteJsonLd\\(isEn\\?'en':'ar'\\)\\)/,'The JSON-LD graph must be serialized with the active locale.');
 assert.ok(layout.includes('replace(/</g'),'JSON-LD serialization must escape less-than characters.');
 
 for(const marker of [
@@ -40,7 +40,7 @@ assert.ok(schema.includes('https://github.com/mghalaosimi-web'),'The official Gi
 assert.ok(schema.includes('Al-Manar College for Science and Technology'),'The confirmed academic affiliation must be represented accurately.');
 assert.ok(layout.includes("images: [{url:profilePortrait,alt:"),'Root Open Graph preview must use the authentic portrait.');
 assert.ok(layout.includes("images: [profilePortrait]"),'Root Twitter preview must use the authentic portrait.');
-assert.ok(seo.includes("image='/profile-gallery/mghal-cultural-portrait-2026.png'"),'Localized social previews must default to the authentic portrait.');
+assert.ok(seo.includes("image='/profile-gallery/mghal-official-portrait-2026.png'"),'Localized social previews must default to the newly approved official portrait.');
 
 
 const homeAr=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
