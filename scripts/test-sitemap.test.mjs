@@ -7,7 +7,7 @@ const rootSitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8')
 const base='https://mghalaosimi-web.vercel.app';
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 const locations=new Set(urls);
-const all=["abdulmalik-erp","abdulmalik-store-pro","ramzei-erp","manar-schedule-system","waynah","mghal-digital-os","mghal-content-os","debwan-live","alnasr-supermarket-erp","yemen-ai","academic-os2","ciphersphere","abdulmalik-store-management","academicos","almanar-schedule-system","focusflow","mghal-digital-automation","mghal-official-website","cryptolab-x"];
+const all=["waynah","debwan-live","yemen-ai","mghal-content-os","humanity-system","mghal-digital-os","nasr-market-pro","focusflow","mghal-digital-automation","fixtrack","abdulmalik-store-pro","abdulmalik-store-management","alnasr-supermarket-erp","procurax-enterprise","almanar-college-portal","yemen-universities-student-system","campusos","ciphersphere","academicos"];
 const legacy=["waynah","yemen-ai","mghal-content-os","manar-schedule-system","ciphersphere","focusflow","mghal-official-website","almanar-schedule-system"];
 test('sitemap structure and copies are valid',()=>{
  assert.match(sitemap,/xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
@@ -73,16 +73,16 @@ const seoRefreshedPaths = [
   '/contact', '/en/contact',
   '/labs', '/en/labs',
   '/credentials', '/en/credentials',
-  '/photos', '/en/photos',
+  '/diaries', '/en/diaries',
   ...all.flatMap(slug => ['/projects/' + slug, '/en/projects/' + slug]),
 ];
+const projectRefreshPaths = all.flatMap(slug => ['/projects/' + slug, '/en/projects/' + slug]);
 const nov24RefreshedPaths = [
   '/about', '/en/about',
   '/credentials', '/en/credentials',
-  '/projects/mghal-content-os', '/en/projects/mghal-content-os',
 ];
 const identityRefreshedPaths = ['/', '/en'];
-const nov19RefreshedPaths = seoRefreshedPaths.filter(path => !nov24RefreshedPaths.includes(path) && !identityRefreshedPaths.includes(path));
+const nov19RefreshedPaths = seoRefreshedPaths.filter(path => !nov24RefreshedPaths.includes(path) && !identityRefreshedPaths.includes(path) && !projectRefreshPaths.includes(path));
 const sitemapLastmodByUrl = new Map(
   [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => {
     const block = match[1];
@@ -91,6 +91,9 @@ const sitemapLastmodByUrl = new Map(
     return [url, lastmod];
   }),
 );
+test('all current GitHub project routes carry the 2026-12-13 inventory review date', () => {
+ for (const path of projectRefreshPaths) assert.equal(sitemapLastmodByUrl.get(base + path), '2026-12-13', 'stale project inventory date: ' + path);
+});
 test('sitemap lastmod reflects the 2026-11-19 SEO metadata updates for unchanged routes', () => {
   for (const path of nov19RefreshedPaths) {
     const url = base + path;
