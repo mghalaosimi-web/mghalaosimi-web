@@ -72,7 +72,7 @@ function ProjectChapters({en}:{en:boolean}){
 }
 export default async function ProjectDetail({params,localeOverride}:Props & {localeOverride?:'ar'|'en'}){
  const {slug}=await params,p=items.find(x=>x.slug===slug);if(!p)notFound();
- const gallery=galleryBySlug[slug]??[]; const currentIndex=items.findIndex(x=>x.slug===slug); const previous=items[currentIndex-1],next=items[currentIndex+1];
+ const gallery=galleryBySlug[slug]??[]; const siblingItems=items.filter(item=>item.division===p.division); const currentIndex=siblingItems.findIndex(x=>x.slug===slug); const previous=siblingItems[currentIndex-1],next=siblingItems[currentIndex+1];
  const en=localeOverride?localeOverride==='en':(await cookies()).get('portfolio-locale')?.value==='en';
  const labels=en?chapterLabels.en:chapterLabels.ar;
  const description=en?p.summary:p.summaryAr;
