@@ -711,8 +711,8 @@
         "en": "FocusFlow"
       },
       "summary": {
-        "ar": "سجل مشروع لتطبيق إنتاجية يركز على المهام وجلسات Pomodoro والعادات والتحليلات اليومية، وفق وصف README.",
-        "en": "A project record for a productivity app focused on tasks, Pomodoro sessions, habits and daily analytics, as described by its README."
+        "ar": "فكرة تطبيق إنتاجية أدرجتها ضمن خارطة مشاريعي المستقبلية، وتهدف إلى تنظيم المهام وجلسات Pomodoro وتتبع العادات والتحليلات اليومية، مع التخطيط لبدء التنفيذ في 13 سبتمبر 2027.",
+        "en": "A productivity app concept in my future development roadmap, focused on tasks, Pomodoro sessions, habit tracking and daily analytics, with implementation planned to begin on September 13, 2027."
       },
       "problem": {
         "ar": "الحاجة إلى مساحة موحدة لمتابعة المهام والتركيز والعادات اليومية.",
@@ -736,10 +736,10 @@
       },
       "categoryKey": "mobile",
       "status": {
-        "ar": "تجريبي — المستودع الحالي يحتوي README فقط",
-        "en": "Experimental — current repository contains only a README"
+        "ar": "فكرة مستقبلية — بدء التنفيذ المخطط في 13 سبتمبر 2027",
+        "en": "Future concept — implementation planned to begin September 13, 2027"
       },
-      "statusKey": "experimental",
+      "statusKey": "planned",
       "visibility": {
         "ar": "مستودع عام",
         "en": "Public repository"
