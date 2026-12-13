@@ -54,22 +54,31 @@ try{
  const englishResponse=await englishPage.goto('http://127.0.0.1:3000/en/projects',{waitUntil:'networkidle',timeout:60000});
  if(!englishResponse||!englishResponse.ok())throw new Error('English project archive did not load.');
  const search=englishPage.locator('.p2-search input');
- await search.fill('Phone retail and repair ERP');
- const matchingCard=englishPage.locator('.p2-project-card').filter({hasText:'ABDULMALIK ERP'});
+ await search.fill('WAYNAH');
+ const matchingCard=englishPage.locator('.p2-project-card').filter({hasText:'WAYNAH'});
  await matchingCard.first().waitFor({state:'visible',timeout:10000});
  if(await matchingCard.count()!==1)throw new Error('English project search did not find the matching localized project description.');
  const detailHref=await matchingCard.locator('.p2-actions a').first().getAttribute('href');
- if(detailHref!=='/en/projects/abdulmalik-store-pro')throw new Error('English project library link lost its locale prefix: '+detailHref);
+ if(detailHref!=='/en/projects/waynah')throw new Error('English project library link lost its locale prefix: '+detailHref);
  const searchScreenshot=path.join(out,'english','mobile-375','dark','english-search-results.png');
  await mkdir(path.dirname(searchScreenshot),{recursive:true});
  await englishPage.screenshot({path:searchScreenshot,fullPage:true,animations:'disabled'});
  const detailResponse=await englishPage.goto('http://127.0.0.1:3000'+detailHref,{waitUntil:'networkidle',timeout:60000});
  if(!detailResponse||!detailResponse.ok())throw new Error('English project detail route did not load: '+detailHref);
  const canonical=await englishPage.locator('link[rel="canonical"]').getAttribute('href');
- if(!canonical||!canonical.endsWith('/en/projects/abdulmalik-store-pro'))throw new Error('English project detail canonical does not preserve its locale.');
+ if(!canonical||!canonical.endsWith('/en/projects/waynah'))throw new Error('English project detail canonical does not preserve its locale.');
+ const organizationsResponse=await englishPage.goto('http://127.0.0.1:3000/organizations',{waitUntil:'networkidle',timeout:60000});
+ if(!organizationsResponse||!organizationsResponse.ok())throw new Error('Organizations directory did not load.');
+ const organizationsText=await englishPage.locator('body').innerText();
+ for(const organizationProject of ['ABDULMALIK ERP','FixTrack','CampusOS','AcademicOS']){
+  if(!organizationsText.includes(organizationProject))throw new Error('Organizations directory is missing '+organizationProject);
+ }
+ const organizationsScreenshot=path.join(out,'organizations','mobile-375','dark','organizations-directory.png');
+ await mkdir(path.dirname(organizationsScreenshot),{recursive:true});
+ await englishPage.screenshot({path:organizationsScreenshot,fullPage:true,animations:'disabled'});
  await englishContext.close();
- console.log('English project search and locale-preserving library navigation passed.');
- await writeFile(path.join(out,'README.txt'),'M.GH.AL Projects Center v2 acceptance screenshots\nViewports: mobile-375 (375x812), desktop-1440 (1440x900); English mobile search smoke test\nThemes: dark, light\nRoutes: /projects, /projects/waynah, /projects/al-manar-university-schedule-system\nCaptured from the local production build on the pull-request branch.\n');
+ console.log('English personal-project search, organization ownership listing, and locale-preserving navigation passed.');
+ await writeFile(path.join(out,'README.txt'),'M.GH.AL Projects Center v2 acceptance screenshots\nViewports: mobile-375 (375x812), desktop-1440 (1440x900); English mobile search and organizations-directory smoke test\nThemes: dark, light\nRoutes: /projects, /projects/waynah, /projects/al-manar-university-schedule-system, /organizations\nCaptured from the local production build on the pull-request branch.\n');
  execFileSync('zip',['-qr',zipPath,'projects-center-v2'],{cwd:path.join(root,'artifacts')});
  console.log('Captured twelve screenshots and created '+zipPath);
 }finally{
