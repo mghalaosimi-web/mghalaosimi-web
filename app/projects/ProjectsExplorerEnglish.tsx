@@ -21,4 +21,4 @@ const copy:Record<string,{label:string;summary:string;status:string;contribution
 'ciphersphere':{label:'Applied cryptography educational lab',summary:'An educational desktop application built with Python and PyQt6 to explore cryptographic algorithms and mathematical operations through interactive demonstrations.',status:'EDUCATIONAL PROJECT · DOCUMENTED IN README',contribution:'Developed as an educational application within M.GH.AL Education & Technology.'},
 'academicos':{label:'Manar Schedule System repository',summary:'The AcademicOS repository documents a product named Manar Schedule System: a platform for student and administrative schedules, schedule overrides, roles and notifications. It remains separate from CampusOS.',status:'SEPARATE REPOSITORY · README DESCRIBES MANAR SCHEDULE SYSTEM',contribution:'Maintained as a separate project identity from CampusOS.'}
 };
-export default function ProjectsExplorerEnglish(){return <ProjectsCenterV2 locale="en" englishCopy={copy}/>;}
+export default function ProjectsExplorerEnglish(){return <ProjectsCenterV2 locale="en" detailBase="/en/projects/" englishCopy={copy}/>;}
