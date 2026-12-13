@@ -102,7 +102,7 @@ export const organizations: OrganizationRecord[] = [
         defaultBranch: 'main',
       },
       {
-        id: 'opens2p',
+        id: 'procurax-enterprise',
         productName: 'Procurax Enterprise',
         productNameAr: 'Procurax Enterprise',
         repository: 'procurax-enterprise',
