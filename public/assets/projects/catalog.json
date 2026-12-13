@@ -706,8 +706,8 @@
         "en": "M.GH.AL Digital Automation"
       },
       "summary": {
-        "ar": "مشروع أعمل على تطويره وتخصيصه ضمن منظومة M.GH.AL لتوحيد إدارة المحتوى الرقمي وسير جدولة النشر والأتمتة.",
-        "en": "A project I develop and customize within M.GH.AL to unify digital content management, publishing workflows and automation."
+        "ar": "أخطط لإعادة هيكلة قاعدة Postiz المفتوحة المصدر وتخصيصها لتصبح أساس M.GH.AL Digital Automation ضمن المنظومة، مع توثيق مراحل التطوير والاحتفاظ بسجل المصدر وإشعارات الترخيص.",
+        "en": "I plan to restructure and customize the Postiz open-source foundation as the basis for M.GH.AL Digital Automation within the ecosystem, documenting development stages while preserving source history and license notices."
       },
       "problem": {
         "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
@@ -731,8 +731,8 @@
       },
       "categoryKey": "software",
       "status": {
-        "ar": "تطوير وتخصيص ضمن منظومة M.GH.AL",
-        "en": "Development and customization within M.GH.AL"
+        "ar": "قاعدة Postiz مفتوحة المصدر · إعادة الهيكلة والتخصيص ضمن خطة التطوير",
+        "en": "Postiz open-source foundation · restructuring and customization planned"
       },
       "statusKey": "in-development",
       "visibility": {
@@ -747,9 +747,11 @@
         "en": "Illustrative project cover; not an actual application screenshot."
       },
       "technologies": [
-        "Content Management",
-        "Publishing Automation",
-        "Social Scheduling"
+        "Next.js",
+        "NestJS",
+        "React",
+        "Prisma",
+        "PostgreSQL"
       ],
       "features": [
         {
