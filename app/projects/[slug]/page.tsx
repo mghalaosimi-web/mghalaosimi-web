@@ -6,10 +6,31 @@ import '../../mghal-portfolio.css';
 import '../projects-v2.css';
 import {localizedAlternates,localizedSocialMetadata} from '../../../lib/seo';
 import { projects as projectRegistry } from '../../../data/projects';
+const contributionEnBySlug:Record<string,string>={
+ waynah:'I develop WAYNAH within the M.GH.AL ecosystem, documenting its geographic data model, architecture, and information-verification approach.',
+ 'debwan-live':'I develop and operate DEBWAN LIVE within M.GH.AL; operational status is based on my confirmation and user feedback.',
+ 'yemen-ai':'I develop Yemen AI within M.GH.AL and document implementation boundaries, testing, and delivery planning in its repository.',
+ 'mghal-content-os':'I design and develop M.GH.AL Content Studio within the M.GH.AL technology ecosystem.',
+ 'humanity-system':'I develop Humanity System while protecting institutional privacy and internal operational records.',
+ 'mghal-digital-os':'I build M.GH.AL Digital OS as a digital operations workspace and evolve its modules incrementally.',
+ 'nasr-market-pro':'I actively develop NASR MARKET PRO while preserving data and migration history during the supermarket ERP conversion.',
+ focusflow:'I have scheduled September 13, 2027 as the planned implementation start; this entry describes the future scope, not implemented functionality.',
+ 'mghal-digital-automation':'I plan the M.GH.AL restructuring and customization of the Postiz open-source foundation, preserving upstream notices and AGPL-3.0 obligations.',
+ fixtrack:'I develop FixTrack within M.GH.AL Business Systems.',
+ 'abdulmalik-store-pro':'I develop ABDULMALIK ERP within M.GH.AL Business Systems and document release boundaries in its README.',
+ 'abdulmalik-store-management':'I develop the initial software foundation within M.GH.AL Business Systems and keep its experimental status explicit.',
+ 'alnasr-supermarket-erp':'I develop AL-NASR within M.GH.AL Business Systems, separating product work from the underlying platform components.',
+ 'procurax-enterprise':'I develop Procurax Enterprise within M.GH.AL Business Systems and document its OpenS2P technical foundation and Apache 2.0 notices.',
+ 'almanar-college-portal':'I develop Al-Manar College Portal within M.GH.AL Education & Technology as an independent software project for the academic environment.',
+ 'yemen-universities-student-system':'I develop Yemen Universities Student System within M.GH.AL Education & Technology, separating current implementation from future expansion.',
+ campusos:'I develop CampusOS as a shared project with Arafat Al-Kamali; it is not presented as individual-only work.',
+ ciphersphere:'I develop CipherSphere as an applied educational tool within M.GH.AL Education & Technology.',
+ academicos:'I maintain AcademicOS as a separate project identity from CampusOS within M.GH.AL Education & Technology.'
+};
 const items=projectRegistry.map((project)=>({
  slug:project.slug,name:project.name,status:project.statusEn,statusAr:project.status,
  summary:project.summaryEn,summaryAr:project.summary,stack:project.stack,url:project.repository,
- readme:project.readme,contribution:project.contribution,division:project.division
+ readme:project.readme,contribution:project.contribution,contributionEn:contributionEnBySlug[project.slug],division:project.division
 }));
 
 type Props={params:Promise<{slug:string}>};
@@ -81,7 +102,7 @@ export default async function ProjectDetail({params,localeOverride}:Props & {loc
   <section className="p2-project-gallery" aria-label={en?'Project screenshots':'صور واجهات المشروع'}><h2>{en?'Real project interface and evidence':'واجهات المشروع والأدلة المرئية'}</h2>{gallery.length>0?<div className="p2-gallery-grid">{gallery.map(item=><figure key={item.src}><a href={item.src} target="_blank" rel="noreferrer"><img src={item.src} alt={item.alt} loading="lazy"/></a><figcaption>{item.caption}</figcaption></figure>)}</div>:<p>{en?'No verified public interface screenshots are linked for this project yet.':'لا تتوفر حالياً لقطات واجهة عامة موثقة لهذا المشروع؛ لن نستبدلها بصورة مصطنعة.'}</p>}</section>
   <div className="p2-detail-top"><div><span className="mghal-eyebrow">PROJECT DOCUMENTATION / 08 CHAPTERS</span><h2>{en?'Project technical file':'الملف الهندسي للمشروع'}</h2></div><Link href="/projects">{en?'Back to projects':'العودة إلى المشاريع'} ↗</Link></div>
   <ProjectChapters en={en}/>
-  <section className="p2-chapters">{labels.map((label,i)=><details className="p2-chapter" id={'project-chapter-'+(i+1)} key={label} open={i===0}><summary><span>{String(i+1).padStart(2,'0')}</span><b>{label}</b><i>+</i></summary><div><p>{chapterBody[i]}</p>{i===4&&p.stack.length>0&&<div className="mghal-tags">{p.stack.map(x=><span key={x}>{x}</span>)}</div>}{i===5&&p.contribution&&<aside className="p2-contribution-note"><b>{en?'My role in this project':'دوري في هذا المشروع'}</b><p>{p.contribution}</p></aside>}{i===6&&p.readme&&<a href={p.readme} target="_blank" rel="noreferrer">{en?'Read project README':'قراءة ملف README'} ↗</a>}</div></details>)}</section>
+  <section className="p2-chapters">{labels.map((label,i)=><details className="p2-chapter" id={'project-chapter-'+(i+1)} key={label} open={i===0}><summary><span>{String(i+1).padStart(2,'0')}</span><b>{label}</b><i>+</i></summary><div><p>{chapterBody[i]}</p>{i===4&&p.stack.length>0&&<div className="mghal-tags">{p.stack.map(x=><span key={x}>{x}</span>)}</div>}{i===5&&p.contribution&&<aside className="p2-contribution-note"><b>{en?'My role in this project':'دوري في هذا المشروع'}</b><p>{en?(p.contributionEn||'Developed within the M.GH.AL Technology Ecosystem.'):p.contribution}</p></aside>}{i===6&&p.readme&&<a href={p.readme} target="_blank" rel="noreferrer">{en?'Read project README':'قراءة ملف README'} ↗</a>}</div></details>)}</section>
   <section className="p2-evidence-note"><b>{en?'Evidence boundary':'حدود التوثيق'}</b><p>{en?'This page separates documented project information from claims that still require independent verification. No production status, user count, test result or individual contribution is inferred beyond the cited project record.':'تفصل هذه الصفحة بين المعلومات الموثقة والادعاءات التي ما زالت تحتاج إلى تحقق مستقل. لا يتم استنتاج حالة إنتاج أو عدد مستخدمين أو نتائج اختبارات أو مساهمة فردية خارج سجل المشروع المتاح.'}</p></section>
   <nav className="p2-project-pager" aria-label={en?'Adjacent projects':'التنقل بين المشاريع'}>{previous?<Link href={'/projects/'+previous.slug}>← {en?'Previous project':'المشروع السابق'}: {previous.name}</Link>:<span/>}{next?<Link href={'/projects/'+next.slug}>{en?'Next project':'المشروع التالي'}: {next.name} →</Link>:<span/>}</nav><p style={{marginTop:20}}><Link href="/projects">{en?'← Back to all projects':'← العودة إلى جميع المشاريع'}</Link></p>
  </main>;
