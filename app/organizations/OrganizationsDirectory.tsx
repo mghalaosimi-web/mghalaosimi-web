@@ -92,7 +92,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
               const branchProjects = filteredByOrganization(organization);
               const branchName = isEn ? organization.name : organization.nameAr;
               return (
-                <article className={'org-branch-card org-branch-card-' + (index + 1)} key={organization.slug}>
+                <article className={'org-branch-card org-branch-card-' + (index + 1)} key={organization.slug} dir={isEn ? 'ltr' : 'rtl'}>
                   <header className="org-branch-root">
                     <div className="org-branch-index">{isEn ? (index === 0 ? 'RIGHT BRANCH / 01' : 'LEFT BRANCH / 02') : (index === 0 ? 'الفرع الأيمن / 01' : 'الفرع الأيسر / 02')}</div>
                     <div className="org-branch-brand">
