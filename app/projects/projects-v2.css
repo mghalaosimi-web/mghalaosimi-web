@@ -194,3 +194,30 @@ html[data-mghal-theme="light"] .projects-v2 .p2-github-accounts{background:#F8FA
 html[data-mghal-theme="light"] .projects-v2 .p2-account-heading h2{color:#0F2958}
 @media(max-width:760px){.projects-v2 .p2-account-grid{grid-template-columns:1fr 1fr}.projects-v2 .p2-account-card:last-child{grid-column:1/-1}}
 @media(max-width:600px){.projects-v2 .p2-account-heading{align-items:flex-start;flex-direction:column}.projects-v2 .p2-account-grid{grid-template-columns:1fr}.projects-v2 .p2-account-card:last-child{grid-column:auto}.projects-v2 .p2-account-card{min-height:145px}.projects-v2 .p2-org-pair{grid-template-columns:1fr;gap:10px}.projects-v2 .p2-org-center{grid-row:1;min-width:0;min-height:95px;border:1px solid rgba(212,175,55,.2);border-radius:10px}.projects-v2 .p2-org-center>b{width:55px;height:55px}.projects-v2 .p2-org-left,.projects-v2 .p2-org-right{min-height:130px}}
+
+
+/* Ownership separation: personal projects stay in Projects; organizations have their own directory. */
+.projects-v2 .p2-account-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.projects-v2 .p2-account-links>a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:7px 12px;border:1px solid rgba(212,175,55,.24);border-radius:9px;background:var(--mghal-color-bg);color:var(--mghal-color-text);font-size:10px;font-weight:800;text-decoration:none}
+.projects-v2 .p2-account-links img{width:32px;height:32px;object-fit:cover;border:1px solid rgba(212,175,55,.4);border-radius:8px;background:#fff}
+.projects-v2 .p2-account-links>a:hover{border-color:#D4AF37;transform:translateY(-2px)}
+.projects-v2 .p2-organization-index{margin:30px 0 40px;padding:clamp(16px,2.5vw,24px);border:1px solid rgba(212,175,55,.24);border-radius:14px;background:linear-gradient(145deg,var(--mghal-color-surface),var(--mghal-color-bg))}
+.projects-v2 .p2-organization-index-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.projects-v2 .p2-organization-index-heading>div>span,.projects-v2 .p2-organization-index-brand small{color:var(--mghal-color-gold);font:800 8px ui-monospace,monospace;letter-spacing:.1em}
+.projects-v2 .p2-organization-index-heading h2{margin:7px 0;color:var(--mghal-color-text);font-size:clamp(17px,2.2vw,22px)}
+.projects-v2 .p2-organization-index-heading p{margin:0;color:var(--mghal-color-muted);font-size:10px;line-height:1.8}
+.projects-v2 .p2-organization-index-heading>a,.projects-v2 .p2-organization-index-action{flex-shrink:0;color:var(--mghal-color-gold);font-size:10px;font-weight:800}
+.projects-v2 .p2-organization-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;direction:rtl}
+.projects-v2 .p2-organization-index-card{min-width:0;padding:16px;border:1px solid rgba(212,175,55,.24);border-radius:11px;background:var(--mghal-color-bg)}
+.projects-v2 .p2-organization-index-brand{display:flex;align-items:center;gap:12px}
+.projects-v2 .p2-organization-index-brand img{width:58px;height:58px;flex:0 0 58px;object-fit:contain;padding:4px;border:1px solid rgba(212,175,55,.35);border-radius:10px;background:#172B4D}
+.projects-v2 .p2-organization-index-brand h3{margin:5px 0;color:var(--mghal-color-text);font-size:14px}
+.projects-v2 .p2-organization-index-card>p{color:var(--mghal-color-muted);font-size:10px;line-height:1.8}
+.projects-v2 .p2-organization-index-count{padding:8px 0;border-block:1px solid rgba(212,175,55,.18);color:var(--mghal-color-gold);font-size:9px;font-weight:800}
+.projects-v2 .p2-organization-index-card ul{display:grid;gap:6px;margin:10px 0 14px;padding-inline-start:18px;color:var(--mghal-color-muted);font-size:10px}
+.projects-v2 .p2-organization-index-card li a{color:var(--mghal-color-text);text-decoration:none}
+.projects-v2 .p2-organization-index-card li a:hover{text-decoration:underline;color:var(--mghal-color-gold)}
+.projects-v2 .p2-organization-index-action{display:inline-flex;padding-top:8px}
+html[data-mghal-theme="light"] .projects-v2 .p2-organization-index{background:#F8FAFC;border-color:#DCE2E8}
+html[data-mghal-theme="light"] .projects-v2 .p2-organization-index-card{background:#fff;border-color:#DCE2E8}
+@media(max-width:680px){.projects-v2 .p2-organization-index-heading{align-items:flex-start;flex-direction:column}.projects-v2 .p2-organization-index-grid{grid-template-columns:1fr}.projects-v2 .p2-account-links{gap:7px}.projects-v2 .p2-account-links>a{flex:1 1 100%;justify-content:flex-start}}
