@@ -36,7 +36,10 @@ assert.ok(nextConfig.includes("/projects/:slug/index.html") && nextConfig.includ
 assert.ok(nextConfig.includes("al-manar-university-schedule-system"), "The requested Al-Manar project alias must redirect to its canonical slug.");
 assert.ok(!nextConfig.includes("legacyStaticProjectSlugs") && !nextConfig.includes("legacyStaticProjectSlugs.flatMap"), "Project detail URLs must no longer be rewritten to legacy HTML.");
 assert.ok(!generator.includes("writeFileSync(path.join(dest") && generator.includes("No legacy HTML pages are generated"), "The sitemap generator must not create project HTML files.");
-assert.match(center, /const featuredSlugs=\['waynah','debwan-live','yemen-ai','mghal-content-os'\]/, "Featured projects must appear in the agreed order.");
+const featuredMatch = center.match(/const featuredSlugs=\[([^\]]+)\]/);
+assert.ok(featuredMatch, "Featured project ordering must be explicit.");
+const featuredSlugs = [...featuredMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+assert.deepEqual(featuredSlugs, registrySlugs, "All nineteen registered projects must use the unified featured-card presentation in registry order.");
 assert.ok(registry.includes("name:'WAYNAH | وَيْنَه؟'") && registry.includes("name:'DEBWAN LIVE'") && registry.includes("name:'Yemen AI'") && registry.includes("name:'M.GH.AL Content Studio'"), "Featured projects must use the approved names.");
 assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
 assert.ok(center.includes("libraryTab") && center.includes("libraryItems=libraryTab==='projects'?archive:filtered.filter(p=>p.repository)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs, include featured repositories in the repository view, and support sharing.");

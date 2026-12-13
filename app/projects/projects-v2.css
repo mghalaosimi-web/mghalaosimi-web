@@ -159,3 +159,38 @@ html[data-mghal-theme="light"] .projects-v2 .p2-view-more{background:#0F2958;col
 .p2-contribution-note{margin-top:14px;padding:13px 15px;border-inline-start:3px solid var(--mghal-color-gold);border-radius:7px;background:rgba(183,155,104,.07)}
 .p2-contribution-note>b{color:var(--mghal-color-focus);font-size:10px;font-weight:800}
 .p2-contribution-note>p{margin:6px 0 0;color:var(--mghal-color-muted);font-size:11px;line-height:1.9}
+
+
+/* GitHub ownership and organization identity panels */
+.projects-v2 .p2-github-accounts{margin:26px 0 34px;padding:clamp(16px,2.5vw,25px);border:1px solid rgba(212,175,55,.24);border-radius:14px;background:linear-gradient(135deg,var(--mghal-color-surface),var(--mghal-color-bg));}
+.projects-v2 .p2-account-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.projects-v2 .p2-account-heading>div>span,.projects-v2 .p2-org-side>span,.projects-v2 .p2-org-center>span{color:var(--mghal-color-gold);font:700 8px ui-monospace,monospace;letter-spacing:.13em}
+.projects-v2 .p2-account-heading h2{margin:7px 0;color:var(--mghal-color-text);font-size:clamp(17px,2.3vw,23px)}
+.projects-v2 .p2-account-heading p{margin:0;color:var(--mghal-color-muted);font-size:11px;line-height:1.8}
+.projects-v2 .p2-account-heading>a{flex-shrink:0;padding:9px 12px;border:1px solid rgba(212,175,55,.42);border-radius:7px;color:var(--mghal-color-text);font-size:10px;font-weight:800}
+.projects-v2 .p2-account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.projects-v2 .p2-account-card{position:relative;display:flex;min-height:174px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:7px;overflow:hidden;padding:17px;border:1px solid rgba(212,175,55,.25);border-radius:10px;background:linear-gradient(145deg,#0F2958,#0B1220 75%);color:#fff;text-decoration:none;isolation:isolate}
+.projects-v2 .p2-account-card:before{position:absolute;inset:0;z-index:-1;content:"";background-image:var(--account-bg);background-position:center;background-size:cover;opacity:.2;filter:blur(1px);transform:scale(1.06)}
+.projects-v2 .p2-account-card:after{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(0deg,rgba(5,12,25,.98),rgba(5,12,25,.45) 78%)}
+.projects-v2 .p2-account-card img{position:absolute;top:15px;inset-inline-start:16px;width:54px;height:54px;object-fit:cover;border:1px solid rgba(212,175,55,.65);border-radius:12px;background:#fff;box-shadow:0 8px 25px rgba(0,0,0,.25)}
+.projects-v2 .p2-account-personal{--account-bg:url("https://github.com/mghalaosimi-web.png")}
+.projects-v2 .p2-account-business{--account-bg:url("https://github.com/M-GH-AL-Business-Systems.png")}
+.projects-v2 .p2-account-education{--account-bg:url("https://github.com/Alosimi-Education-Technology.png")}
+.projects-v2 .p2-account-card>span{margin-top:61px;color:#D4AF37;font:700 7px ui-monospace,monospace;letter-spacing:.08em}
+.projects-v2 .p2-account-card>b{max-width:100%;overflow-wrap:anywhere;color:#fff;font-size:13px}
+.projects-v2 .p2-account-card>small{color:rgba(255,255,255,.76);font-size:9px;line-height:1.6}
+.projects-v2 .p2-account-card:hover,.projects-v2 .p2-org-side:hover{transform:translateY(-3px);border-color:#D4AF37;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.projects-v2 .p2-org-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:15px;margin:22px 0 42px}
+.projects-v2 .p2-org-side{position:relative;display:flex;min-width:0;min-height:155px;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;padding:16px;border:1px solid rgba(212,175,55,.27);border-radius:11px;background:linear-gradient(135deg,#0F2958,#0B1220);color:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
+.projects-v2 .p2-org-side img{position:absolute;top:14px;width:58px;height:58px;object-fit:cover;border:1px solid rgba(212,175,55,.65);border-radius:12px;background:#fff}
+.projects-v2 .p2-org-left img{left:15px}.projects-v2 .p2-org-right img{right:15px}
+.projects-v2 .p2-org-side>span{margin-top:59px}
+.projects-v2 .p2-org-side>b{color:#fff;font-size:14px;overflow-wrap:anywhere}
+.projects-v2 .p2-org-side>small{color:rgba(255,255,255,.74);font-size:9px}
+.projects-v2 .p2-org-center{display:grid;align-content:center;justify-items:center;gap:8px;min-width:145px;padding:12px;border-inline:1px solid rgba(212,175,55,.22);text-align:center}
+.projects-v2 .p2-org-center>b{display:grid;place-items:center;width:72px;height:72px;border:1px solid rgba(212,175,55,.6);border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.17),rgba(11,18,32,.95));color:#D4AF37;font:800 13px ui-monospace,monospace}
+.projects-v2 .p2-org-center>small{max-width:140px;color:var(--mghal-color-muted);font-size:8px;line-height:1.6}
+html[data-mghal-theme="light"] .projects-v2 .p2-github-accounts{background:#F8FAFC;border-color:#DCE2E8}
+html[data-mghal-theme="light"] .projects-v2 .p2-account-heading h2{color:#0F2958}
+@media(max-width:760px){.projects-v2 .p2-account-grid{grid-template-columns:1fr 1fr}.projects-v2 .p2-account-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){.projects-v2 .p2-account-heading{align-items:flex-start;flex-direction:column}.projects-v2 .p2-account-grid{grid-template-columns:1fr}.projects-v2 .p2-account-card:last-child{grid-column:auto}.projects-v2 .p2-account-card{min-height:145px}.projects-v2 .p2-org-pair{grid-template-columns:1fr;gap:10px}.projects-v2 .p2-org-center{grid-row:1;min-width:0;min-height:95px;border:1px solid rgba(212,175,55,.2);border-radius:10px}.projects-v2 .p2-org-center>b{width:55px;height:55px}.projects-v2 .p2-org-left,.projects-v2 .p2-org-right{min-height:130px}}
