@@ -1,707 +1,619 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "siteOrigin": "https://mghalaosimi-web.vercel.app",
-  "reviewedAt": "2026-11-14",
+  "reviewedAt": "2026-12-13",
   "projects": [
     {
       "id": "waynah",
       "slug": "waynah",
       "title": {
         "ar": "WAYNAH | وَيْنَه؟",
-        "en": "WAYNAH | وَيْنَه؟"
+        "en": "WAYNAH"
       },
       "summary": {
-        "ar": "منصة للاستكشاف الجغرافي والمعلومات المحلية الموثوقة في اليمن، تربط المكان بسياقه الإداري وبياناته ودرجة التحقق منه.",
-        "en": "A Yemen-focused geographic discovery platform that connects places with administrative context, local information and explicit verification states."
+        "ar": "منصة يمنية للاكتشاف الجغرافي ودليل الأماكن المحلية، تربط المكان بسياقه الإداري وبياناته القابلة للتحقق وتجربة تراعي ضعف الاتصال.",
+        "en": "A Yemen-focused geographic discovery and local-place directory connecting places with administrative context, verifiable information and a low-bandwidth experience."
       },
       "problem": {
-        "ar": "المعلومات المحلية والعناوين غير الرسمية متفرقة، وقد تختلف كتابة الأسماء ومواقع الأماكن ومصادر بياناتها، مما يصعّب الوصول إلى معلومة مكانية موثوقة.",
-        "en": "Local information and informal addresses are fragmented; place names, locations and source records can conflict, making reliable discovery difficult."
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
       },
       "goal": {
-        "ar": "بناء بنية موحدة لاكتشاف الأماكن والخدمات في اليمن، مع هرمية جغرافية ومحرك بحث مكاني ونموذج ثقة وتحقق قابل للتدقيق.",
-        "en": "Build a unified discovery infrastructure for places and services in Yemen, combining geographic hierarchy, spatial search and auditable trust and verification."
+        "ar": "منصة يمنية للاكتشاف الجغرافي ودليل الأماكن المحلية، تربط المكان بسياقه الإداري وبياناته القابلة للتحقق وتجربة تراعي ضعف الاتصال.",
+        "en": "A Yemen-focused geographic discovery and local-place directory connecting places with administrative context, verifiable information and a low-bandwidth experience."
       },
       "audience": {
-        "ar": "الأفراد والباحثون عن الأماكن، والأنشطة المحلية، ومقدمو الخدمات، والجهات التي تحتاج إلى بيانات مكانية منظمة.",
-        "en": "People looking for places, local businesses, service providers and organizations that need structured geographic data."
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
       },
       "value": {
-        "ar": "تحويل سؤال «وينه؟» إلى اكتشاف مكاني منظم يوضح المكان وسياقه وكيفية الوصول إليه ومدى موثوقية بياناته.",
-        "en": "Turn “Where is it?” into structured discovery that explains a place, its context, how to reach it and how trustworthy its data is."
+        "ar": "منصة يمنية للاكتشاف الجغرافي ودليل الأماكن المحلية، تربط المكان بسياقه الإداري وبياناته القابلة للتحقق وتجربة تراعي ضعف الاتصال.",
+        "en": "A Yemen-focused geographic discovery and local-place directory connecting places with administrative context, verifiable information and a low-bandwidth experience."
       },
       "category": {
-        "ar": "منصة ويب جغرافية",
-        "en": "Geospatial web platform"
+        "ar": "مشروع برمجي",
+        "en": "Software project"
       },
-      "categoryKey": "web",
+      "categoryKey": "software",
       "status": {
-        "ar": "تطوير نشط — مراحل تنفيذ موثقة",
-        "en": "Active development — documented implementation phases"
+        "ar": "قيد التطوير · الإصدار الموثق v0.12.0",
+        "en": "In development · documented version v0.12.0"
       },
-      "statusKey": "active",
+      "statusKey": "in-development",
       "visibility": {
-        "ar": "مستودع عام",
-        "en": "Public repository"
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
       },
       "repository": "https://github.com/mghalaosimi-web/waynah",
       "relatedRepositories": [],
       "cover": "/assets/projects/waynah.svg",
       "coverAlt": {
-        "ar": "غلاف فني توضيحي لمشروع WAYNAH، وليس لقطة شاشة من التطبيق.",
-        "en": "WAYNAH illustrative artwork, not an application screenshot."
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
       },
       "technologies": [
-        "Next.js 16.3",
-        "Hono 4.13",
-        "TypeScript 5.8",
-        "PostgreSQL 17",
-        "PostGIS 3.3",
-        "Prisma 6.4",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "PostGIS",
+        "Hono",
+        "Prisma",
         "Turborepo"
       ],
       "features": [
         {
-          "ar": "هرمية جغرافية من المحافظة والمديرية والعزلة إلى التجمعات والمعالم والأماكن.",
-          "en": "Geographic hierarchy from governorates and districts to settlements, landmarks and places."
-        },
-        {
-          "ar": "بحث نصي ومكاني مع مراعاة اختلافات كتابة الأسماء العربية.",
-          "en": "Text and spatial discovery designed to handle Arabic name variations."
-        },
-        {
-          "ar": "حالات ثقة وتحقق وسجل تدقيق للتغييرات والبلاغات.",
-          "en": "Trust and verification states with an audit trail for changes and reports."
-        },
-        {
-          "ar": "نماذج للأماكن والأنشطة والفروع والخدمات والكتالوج.",
-          "en": "Domain models for places, businesses, branches, services and catalogues."
+          "ar": "منصة يمنية للاكتشاف الجغرافي ودليل الأماكن المحلية، تربط المكان بسياقه الإداري وبياناته القابلة للتحقق وتجربة تراعي ضعف الاتصال.",
+          "en": "A Yemen-focused geographic discovery and local-place directory connecting places with administrative context, verifiable information and a low-bandwidth experience."
         }
       ],
       "architecture": {
-        "ar": "Monorepo يضم تطبيقات الويب وواجهات API وخدمات المجال. توثيق المشروع يوضح تدفقاً من واجهات Next.js إلى بوابة Hono ثم خدمات المجال وطبقة Prisma وقاعدة PostgreSQL/PostGIS.",
-        "en": "A monorepo containing web applications, API surfaces and domain services. Project documentation describes a flow from Next.js interfaces through a Hono API gateway and domain services to Prisma and PostgreSQL/PostGIS."
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
       },
-      "gallery": [
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/waynah/main/docs/images/web_app.png",
-          "alt": {
-            "ar": "واجهة تطبيق WAYNAH كما تظهر في صورة التوثيق.",
-            "en": "WAYNAH web application interface from repository documentation."
-          },
-          "caption": {
-            "ar": "واجهة التطبيق — صورة توثيقية من المستودع العام.",
-            "en": "Web application — documentation screenshot from the public repository."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/waynah/main/docs/images/admin_dashboard.png",
-          "alt": {
-            "ar": "لوحة الإدارة في WAYNAH.",
-            "en": "WAYNAH administration dashboard."
-          },
-          "caption": {
-            "ar": "لوحة الإدارة.",
-            "en": "Administration dashboard."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/waynah/main/docs/images/geographic_hierarchy.png",
-          "alt": {
-            "ar": "مخطط التسلسل الجغرافي في WAYNAH.",
-            "en": "WAYNAH geographic hierarchy diagram."
-          },
-          "caption": {
-            "ar": "التسلسل الجغرافي.",
-            "en": "Geographic hierarchy."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/waynah/main/docs/images/trust_model.png",
-          "alt": {
-            "ar": "مخطط نموذج الثقة والتحقق.",
-            "en": "WAYNAH trust and verification model diagram."
-          },
-          "caption": {
-            "ar": "نموذج الثقة والتحقق.",
-            "en": "Trust and verification model."
-          }
-        }
-      ],
+      "gallery": [],
       "docs": "https://github.com/mghalaosimi-web/waynah/blob/main/README.md",
-      "deploymentReference": {
-        "url": "https://waynah.vercel.app",
-        "label": {
-          "ar": "عنوان نشر مذكور في README — لم يتم تأكيد استجابته الحية أثناء التدقيق",
-          "en": "Deployment URL listed in README — live response was not verified during this audit"
-        }
-      },
+      "deploymentReference": null,
       "evidence": {
         "ar": [
-          "README.md وشارات التقنيات في المستودع العام.",
-          "مجلد docs/images يتضمن واجهة التطبيق ولوحة الإدارة ومخططات النظام.",
-          "بنية monorepo ومجلدات apps وservices وواجهات API."
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
         ],
         "en": [
-          "README.md and technology badges in the public repository.",
-          "docs/images contains application, administration and architecture visuals.",
-          "Monorepo structure with apps, services and API surfaces."
+          "Project information is based on the README in the public GitHub repository."
         ]
       },
       "notes": {
         "ar": [
-          "رابط النشر موجود في توثيق المستودع، لكن لم يمكن تأكيد توفر الخدمة الحية من أداة التصفح؛ لذلك لا يُعرض كعرض حي مؤكد."
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
         ],
         "en": [
-          "The deployment URL is documented in the repository, but live availability could not be confirmed with the available browser check; it is not represented as a verified live demo."
+          "Documented status is not an independent production-readiness certification."
         ]
       },
-      "operatingSystem": "Web browser"
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "debwan-live",
+      "slug": "debwan-live",
+      "title": {
+        "ar": "DEBWAN LIVE",
+        "en": "DEBWAN LIVE"
+      },
+      "summary": {
+        "ar": "منصة وسائط ذاتية الاستضافة للبث المباشر والفيديو حسب الطلب، مع واجهة ويب وتطبيق Android TV وخدمات API ومعالجة الوسائط.",
+        "en": "A self-hosted media platform for live TV and video on demand, with web and Android TV clients, APIs and media processing."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "منصة وسائط ذاتية الاستضافة للبث المباشر والفيديو حسب الطلب، مع واجهة ويب وتطبيق Android TV وخدمات API ومعالجة الوسائط.",
+        "en": "A self-hosted media platform for live TV and video on demand, with web and Android TV clients, APIs and media processing."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "منصة وسائط ذاتية الاستضافة للبث المباشر والفيديو حسب الطلب، مع واجهة ويب وتطبيق Android TV وخدمات API ومعالجة الوسائط.",
+        "en": "A self-hosted media platform for live TV and video on demand, with web and Android TV clients, APIs and media processing."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "جاهز تشغيلياً وفق تأكيد المالك والمستخدمين · 2.4.0",
+        "en": "Operationally ready per owner and user confirmation · 2.4.0"
+      },
+      "statusKey": "ready",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/mghalaosimi-web/debwan-live",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Go",
+        "Fiber",
+        "PostgreSQL",
+        "Redis",
+        "Next.js",
+        "Kotlin",
+        "Jetpack Compose",
+        "FFmpeg"
+      ],
+      "features": [
+        {
+          "ar": "منصة وسائط ذاتية الاستضافة للبث المباشر والفيديو حسب الطلب، مع واجهة ويب وتطبيق Android TV وخدمات API ومعالجة الوسائط.",
+          "en": "A self-hosted media platform for live TV and video on demand, with web and Android TV clients, APIs and media processing."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/mghalaosimi-web/debwan-live/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
     },
     {
       "id": "yemen-ai",
       "slug": "yemen-ai",
       "title": {
-        "ar": "Yemen AI Platform",
-        "en": "Yemen AI Platform"
+        "ar": "Yemen AI",
+        "en": "Yemen AI"
       },
       "summary": {
-        "ar": "منصة ذكاء اصطناعي ثنائية اللغة تجمع واجهات المحادثة والبحث في المستندات والاسترجاع المعزز بالتوليد وإدارة النماذج.",
-        "en": "A bilingual AI platform combining assistant workflows, document research, retrieval-augmented generation and model administration."
+        "ar": "منصة ثنائية اللغة للذكاء الاصطناعي واسترجاع المعرفة والبحث في المستندات، توثق بنية RAG وتنسيق النماذج وخدمات API.",
+        "en": "A bilingual AI, knowledge-retrieval and document-intelligence platform documenting RAG, model orchestration and APIs."
       },
       "problem": {
-        "ar": "تشتت المعرفة والمستندات وأدوات الذكاء الاصطناعي، وصعوبة ضبط الوصول ومراجعة مصادر الإجابات.",
-        "en": "Knowledge, documents and AI tools are fragmented, while access control and answer-source review can be difficult."
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
       },
       "goal": {
-        "ar": "توفير منصة محلية/ذاتية التشغيل لربط المستندات بالاسترجاع والبحث وإدارة النماذج والمستخدمين.",
-        "en": "Provide a self-hostable platform connecting documents to retrieval and research workflows with model and user administration."
+        "ar": "منصة ثنائية اللغة للذكاء الاصطناعي واسترجاع المعرفة والبحث في المستندات، توثق بنية RAG وتنسيق النماذج وخدمات API.",
+        "en": "A bilingual AI, knowledge-retrieval and document-intelligence platform documenting RAG, model orchestration and APIs."
       },
       "audience": {
-        "ar": "الفرق التي تحتاج إلى مساعد معرفي ثنائي اللغة وبحث منظم في المستندات.",
-        "en": "Teams that need a bilingual knowledge assistant and structured document research."
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
       },
       "value": {
-        "ar": "جمع المساعد المعرفي وإدارة المستندات والنماذج والصلاحيات ضمن منصة واحدة.",
-        "en": "Unify knowledge assistance, document management, model controls and access management in one platform."
+        "ar": "منصة ثنائية اللغة للذكاء الاصطناعي واسترجاع المعرفة والبحث في المستندات، توثق بنية RAG وتنسيق النماذج وخدمات API.",
+        "en": "A bilingual AI, knowledge-retrieval and document-intelligence platform documenting RAG, model orchestration and APIs."
       },
       "category": {
-        "ar": "منصة ذكاء اصطناعي",
-        "en": "AI platform"
+        "ar": "مشروع برمجي",
+        "en": "Software project"
       },
-      "categoryKey": "ai",
+      "categoryKey": "software",
       "status": {
-        "ar": "نموذج متقدم قيد التطوير والتحقق",
-        "en": "Advanced prototype under development and verification"
+        "ar": "قيد التطوير · موعد التسليم المستهدف 10 أكتوبر 2027",
+        "en": "In development · target delivery October 10, 2027"
       },
-      "statusKey": "active",
+      "statusKey": "in-development",
       "visibility": {
-        "ar": "مستودع عام",
-        "en": "Public repository"
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
       },
       "repository": "https://github.com/mghalaosimi-web/yemen-ai",
       "relatedRepositories": [],
       "cover": "/assets/projects/yemen-ai.svg",
       "coverAlt": {
-        "ar": "غلاف فني توضيحي لمنصة Yemen AI، وليس لقطة شاشة من التطبيق.",
-        "en": "Yemen AI illustrative artwork, not an application screenshot."
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
       },
       "technologies": [
-        "Python 3.11–3.13",
+        "Python",
         "FastAPI",
         "RAG",
+        "Ollama",
         "SQLite",
-        "Docker",
-        "pytest"
+        "Vector Search"
       ],
       "features": [
         {
-          "ar": "مساعد ذكاء اصطناعي ثنائي اللغة.",
-          "en": "Bilingual AI assistant."
-        },
-        {
-          "ar": "مساحة عمل للبحث في المستندات واسترجاع المعرفة.",
-          "en": "Document research workspace and knowledge retrieval."
-        },
-        {
-          "ar": "إدارة النماذج والتحكم في إعداداتها.",
-          "en": "Model management and configuration controls."
-        },
-        {
-          "ar": "واجهات إدارة ومستخدمين مع ضوابط وصول.",
-          "en": "Administration and user interfaces with access controls."
+          "ar": "منصة ثنائية اللغة للذكاء الاصطناعي واسترجاع المعرفة والبحث في المستندات، توثق بنية RAG وتنسيق النماذج وخدمات API.",
+          "en": "A bilingual AI, knowledge-retrieval and document-intelligence platform documenting RAG, model orchestration and APIs."
         }
       ],
       "architecture": {
-        "ar": "تطبيق Python/FastAPI مع وحدات API وخدمات أساسية وطبقات للمعرفة والمستندات وإدارة النماذج. توثيق المستودع يتناول RAG والاستدلال المحلي ومراجعات الاستقرار والأمان.",
-        "en": "A Python/FastAPI application with API modules and core services for knowledge, documents and model management. Repository documentation covers RAG, local reasoning and stability/security reviews."
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
       },
-      "gallery": [
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/yemen-ai/main/docs/images/dashboard.png",
-          "alt": {
-            "ar": "لوحة التحكم في Yemen AI من صور توثيق المستودع.",
-            "en": "Yemen AI dashboard from repository documentation."
-          },
-          "caption": {
-            "ar": "لوحة التحكم.",
-            "en": "Dashboard."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/yemen-ai/main/docs/images/document_workspace.png",
-          "alt": {
-            "ar": "مساحة العمل الخاصة بالمستندات في Yemen AI.",
-            "en": "Yemen AI document workspace."
-          },
-          "caption": {
-            "ar": "مساحة المستندات.",
-            "en": "Document workspace."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/yemen-ai/main/docs/images/model_control.png",
-          "alt": {
-            "ar": "واجهة إدارة النماذج في Yemen AI.",
-            "en": "Yemen AI model control interface."
-          },
-          "caption": {
-            "ar": "إدارة النماذج.",
-            "en": "Model control."
-          }
-        }
-      ],
+      "gallery": [],
       "docs": "https://github.com/mghalaosimi-web/yemen-ai/blob/main/README.md",
       "deploymentReference": null,
       "evidence": {
         "ar": [
-          "README.md العام ومجلدات app وdocs.",
-          "صور لوحة التحكم ومساحة المستندات وإدارة النماذج في docs/images.",
-          "ملفات Docker وrequirements وواجهات FastAPI."
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
         ],
         "en": [
-          "Public README.md and the app and docs directories.",
-          "Dashboard, document workspace and model-control images in docs/images.",
-          "Docker, requirements and FastAPI route files."
+          "Project information is based on the README in the public GitHub repository."
         ]
       },
       "notes": {
         "ar": [
-          "رُصدت بيانات اعتماد افتراضية منشورة داخل README العام. لم تُنسخ قيمها إلى الموقع أو هذا السجل؛ يلزم تغييرها وإزالة القيم الافتراضية من التوثيق العام قبل أي استخدام إنتاجي."
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
         ],
         "en": [
-          "Default credentials were found exposed in the public README. Their values are intentionally omitted from this site and audit; rotate them and remove defaults from public documentation before production use."
+          "Documented status is not an independent production-readiness certification."
         ]
       },
-      "operatingSystem": "Windows, Linux or Docker host"
+      "operatingSystem": "As documented in repository README"
     },
     {
       "id": "mghal-content-os",
       "slug": "mghal-content-os",
       "title": {
-        "ar": "M.GH.AL Content OS",
-        "en": "M.GH.AL Content OS"
+        "ar": "M.GH.AL Content Studio",
+        "en": "M.GH.AL Content Studio"
       },
       "summary": {
-        "ar": "نظام تشغيل للمحتوى العربي يجمع التخطيط والتوليد بالذكاء الاصطناعي وتصميم الصور وإدارة المسودات والنشر عبر واجهات رسمية.",
-        "en": "An Arabic content operating system combining planning, AI generation, image design, draft workflows and publishing through official platform APIs."
+        "ar": "مساحة عمل عربية لإنشاء المحتوى وتخطيطه ومراجعته وتصميم المواد البصرية وإعداد نسخ لمنصات التواصل.",
+        "en": "An Arabic-first workspace for AI-assisted content creation, planning, review, visual design and social-platform variants."
       },
       "problem": {
-        "ar": "تجزؤ دورة إنتاج المحتوى بين أدوات الكتابة والتصميم ولوحات النشر، مع تكرار إعداد النسخ المناسبة لكل منصة.",
-        "en": "Content production is fragmented across writing, design and publishing tools, with repeated manual adaptation for each platform."
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
       },
       "goal": {
-        "ar": "توحيد دورة المحتوى من الفكرة إلى المراجعة والتصميم والجدولة والنشر مع سجل تدقيق وتكاملات رسمية.",
-        "en": "Unify the content lifecycle from idea through review, design, scheduling and publishing, with audit logs and official integrations."
+        "ar": "مساحة عمل عربية لإنشاء المحتوى وتخطيطه ومراجعته وتصميم المواد البصرية وإعداد نسخ لمنصات التواصل.",
+        "en": "An Arabic-first workspace for AI-assisted content creation, planning, review, visual design and social-platform variants."
       },
       "audience": {
-        "ar": "صنّاع المحتوى وأصحاب العلامات والحسابات الاجتماعية الذين يديرون محتوى عربياً متعدد المنصات.",
-        "en": "Creators and brand owners managing Arabic content across multiple social platforms."
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
       },
       "value": {
-        "ar": "توليد نسخ متعددة من فكرة واحدة، وإنشاء صور عربية RTL، وإدارة الموافقات والتكاملات من مساحة عمل واحدة.",
-        "en": "Generate platform-specific variants from one idea, render Arabic RTL visuals and manage approvals and integrations in one workspace."
+        "ar": "مساحة عمل عربية لإنشاء المحتوى وتخطيطه ومراجعته وتصميم المواد البصرية وإعداد نسخ لمنصات التواصل.",
+        "en": "An Arabic-first workspace for AI-assisted content creation, planning, review, visual design and social-platform variants."
       },
       "category": {
-        "ar": "منصة أتمتة محتوى بالذكاء الاصطناعي",
-        "en": "AI content automation platform"
+        "ar": "مشروع برمجي",
+        "en": "Software project"
       },
-      "categoryKey": "ai",
+      "categoryKey": "software",
       "status": {
-        "ar": "تطوير نشط — توثيق وواجهات فعلية",
-        "en": "Active development — documented interfaces and implementation"
+        "ar": "جاهز · مهام بسيطة متبقية وفق تأكيد المالك",
+        "en": "Ready · minor tasks remaining per owner confirmation"
       },
-      "statusKey": "active",
+      "statusKey": "in-development",
       "visibility": {
-        "ar": "مستودع عام",
-        "en": "Public repository"
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
       },
       "repository": "https://github.com/mghalaosimi-web/mghal-content-os",
       "relatedRepositories": [],
       "cover": "/assets/projects/content-os.svg",
       "coverAlt": {
-        "ar": "غلاف فني توضيحي لمشروع M.GH.AL Content OS، وليس لقطة شاشة.",
-        "en": "M.GH.AL Content OS illustrative artwork, not a screenshot."
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
       },
       "technologies": [
-        "Next.js 16.4.3",
+        "Next.js",
+        "React",
         "TypeScript",
-        "Google Gemini 2.5 Flash",
-        "Prisma 7.10.1",
-        "Tailwind CSS 4",
+        "Prisma",
+        "PostgreSQL",
+        "Gemini",
         "Vitest",
-        "Sharp",
-        "SVG"
+        "Sharp"
       ],
       "features": [
         {
-          "ar": "مركز قيادة للمساعد الذكي وجدولة المحتوى.",
-          "en": "AI-assisted command center and content scheduling."
-        },
-        {
-          "ar": "استوديو صور عربي يعتمد SVG وSharp لتوليد صور فعلية.",
-          "en": "Arabic image studio using SVG and Sharp to render image assets."
-        },
-        {
-          "ar": "مسودات ومراجعة وموافقة ونسخ مهيأة للمنصات.",
-          "en": "Draft, review and approval workflows with platform-specific variants."
-        },
-        {
-          "ar": "تكاملات موثقة مع Meta Graph API وTikTok Content Posting API.",
-          "en": "Documented integrations with Meta Graph API and TikTok Content Posting API."
-        },
-        {
-          "ar": "سجل تدقيق وإخفاء بيانات الاعتماد واستبعاد WhatsApp على مستوى المعمارية.",
-          "en": "Audit logs, masked credentials and an explicit WhatsApp exclusion in the architecture."
+          "ar": "مساحة عمل عربية لإنشاء المحتوى وتخطيطه ومراجعته وتصميم المواد البصرية وإعداد نسخ لمنصات التواصل.",
+          "en": "An Arabic-first workspace for AI-assisted content creation, planning, review, visual design and social-platform variants."
         }
       ],
       "architecture": {
-        "ar": "تطبيق Next.js/TypeScript مع طبقة Prisma، ومحوّل Gemini، ومحرك توليد صور عبر Sharp وSVG، وموصلات نشر للمنصات الرسمية. يذكر README PostgreSQL مع مسار fallback محلي.",
-        "en": "A Next.js/TypeScript application with Prisma, a Gemini adapter, a Sharp/SVG image renderer and publishing connectors for official platform APIs. The README documents PostgreSQL and a local fallback path."
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
       },
-      "gallery": [
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/mghal-content-os/main/docs/user-guide/images/01-dashboard-overview.png",
-          "alt": {
-            "ar": "لوحة التحكم في M.GH.AL Content OS.",
-            "en": "M.GH.AL Content OS dashboard."
-          },
-          "caption": {
-            "ar": "لوحة التحكم.",
-            "en": "Dashboard."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/mghal-content-os/main/docs/user-guide/images/04-image-studio-canvas.png",
-          "alt": {
-            "ar": "مساحة تصميم الصور العربية داخل الاستوديو.",
-            "en": "Arabic image studio canvas."
-          },
-          "caption": {
-            "ar": "استوديو الصور.",
-            "en": "Image studio."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/mghal-content-os/main/docs/user-guide/images/07-drafts-library.png",
-          "alt": {
-            "ar": "مكتبة المسودات والمحتوى.",
-            "en": "Drafts and content library."
-          },
-          "caption": {
-            "ar": "مكتبة المحتوى.",
-            "en": "Content library."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/mghal-content-os/main/docs/user-guide/images/11-connected-accounts-overview.png",
-          "alt": {
-            "ar": "لوحة الحسابات الاجتماعية المتصلة.",
-            "en": "Connected social accounts overview."
-          },
-          "caption": {
-            "ar": "الحسابات المتصلة.",
-            "en": "Connected accounts."
-          }
-        }
-      ],
+      "gallery": [],
       "docs": "https://github.com/mghalaosimi-web/mghal-content-os/blob/main/README.md",
       "deploymentReference": null,
       "evidence": {
         "ar": [
-          "README.md وdocs/PROJECT_MASTER_BLUEPRINT.md وdocs/PROJECT_STATUS.md.",
-          "صور دليل الاستخدام الفعلي في docs/user-guide/images.",
-          "package.json يثبت Next.js وTypeScript وVitest والتبعيات الأساسية."
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
         ],
         "en": [
-          "README.md, PROJECT_MASTER_BLUEPRINT.md and PROJECT_STATUS.md.",
-          "User-guide interface images in docs/user-guide/images.",
-          "package.json records Next.js, TypeScript, Vitest and core dependencies."
+          "Project information is based on the README in the public GitHub repository."
         ]
       },
       "notes": {
         "ar": [
-          "التكاملات موصوفة في التوثيق؛ لم يتم فحص حسابات Meta أو TikTok أو تنفيذ نشر حي من خلال هذا التدقيق."
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
         ],
         "en": [
-          "Integrations are documented in the repository; connected Meta/TikTok accounts and live publishing were not tested during this audit."
+          "Documented status is not an independent production-readiness certification."
         ]
       },
-      "operatingSystem": "Web browser"
+      "operatingSystem": "As documented in repository README"
     },
     {
-      "id": "manar-schedule-system",
-      "slug": "manar-schedule-system",
+      "id": "humanity-system",
+      "slug": "humanity-system",
       "title": {
-        "ar": "Manar Schedule System",
-        "en": "Manar Schedule System"
+        "ar": "Humanity System",
+        "en": "Humanity System"
       },
       "summary": {
-        "ar": "نظام لإدارة الجداول الجامعية وشؤون الطلاب والبوابات الأكاديمية، مخصص لكلية الجامعة اليمنية وفق سجل المشروع، ويتضمن مستودعه تطويرات موسعة للهوية والجلسات وتطبيق Flutter مع مزامنة محلية.",
-        "en": "A university scheduling and student-operations system assigned to Yemen University College in the M.GH.AL project registry, with expanded identity/session work and a Flutter mobile app with local synchronization."
+        "ar": "منصة عربية لإدارة العمليات الداخلية في مؤسسة إنسانية ضمن بيئة وصول مؤسسية مقيدة، مع الحفاظ على خصوصية السجلات والبيانات التشغيلية.",
+        "en": "An Arabic-first platform for internal operations at a humanitarian institution, within controlled institutional access and protected operational records."
       },
       "problem": {
-        "ar": "تحتاج إدارة الجداول والطلاب والعمليات الأكاديمية إلى بوابات مترابطة، وإدارة هوية موحدة، واستمرارية أفضل عند ضعف الاتصال.",
-        "en": "Academic scheduling and student operations need connected portals, consistent identity management, and better continuity when connectivity is limited."
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
       },
       "goal": {
-        "ar": "تطوير نسخة متكاملة من نظام الجداول تشمل واجهات الويب، طبقات الهوية والجلسات، أدوات الإدارة والإصدار، وتطبيق جوال يدعم التخزين والمزامنة المحلية.",
-        "en": "Develop a fuller scheduling-system iteration spanning web portals, identity and session layers, administration and release tooling, and a mobile app with local storage and synchronization."
+        "ar": "منصة عربية لإدارة العمليات الداخلية في مؤسسة إنسانية ضمن بيئة وصول مؤسسية مقيدة، مع الحفاظ على خصوصية السجلات والبيانات التشغيلية.",
+        "en": "An Arabic-first platform for internal operations at a humanitarian institution, within controlled institutional access and protected operational records."
       },
       "audience": {
-        "ar": "طلاب ومحاضرو وإداريو كلية الجامعة اليمنية وفق سجل المشروع؛ لا يذكر README اسم المؤسسة صراحةً.",
-        "en": "Students, lecturers and administrators at Yemen University College according to the project registry; the repository README itself does not explicitly name the institution."
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
       },
       "value": {
-        "ar": "يجمع بين إدارة الجدول والبوابات الأكاديمية وميزات الهوية والمزامنة وتوزيع إصدارات تطبيق الجوال.",
-        "en": "Combines timetable management and academic portals with identity, synchronization, and mobile-app release capabilities."
+        "ar": "منصة عربية لإدارة العمليات الداخلية في مؤسسة إنسانية ضمن بيئة وصول مؤسسية مقيدة، مع الحفاظ على خصوصية السجلات والبيانات التشغيلية.",
+        "en": "An Arabic-first platform for internal operations at a humanitarian institution, within controlled institutional access and protected operational records."
       },
       "category": {
-        "ar": "نظام أكاديمي متعدد الواجهات",
-        "en": "Multi-surface academic system"
+        "ar": "مشروع برمجي",
+        "en": "Software project"
       },
-      "categoryKey": "academic",
+      "categoryKey": "software",
       "status": {
-        "ar": "مستودع عام — نسخة تطويرية موثقة؛ التشغيل الحي غير متحقق",
-        "en": "Public repository — documented development iteration; live operation not verified"
+        "ar": "نظام مستخدم داخلياً وفق README",
+        "en": "Used internally per README"
       },
-      "statusKey": "active",
+      "statusKey": "in-development",
       "visibility": {
-        "ar": "مستودع عام مستقل",
-        "en": "Independent public repository"
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
       },
-      "repository": "https://github.com/mghalaosimi-web/almanar-schedule-system",
+      "repository": "https://github.com/mghalaosimi-web/humanity-system",
       "relatedRepositories": [],
-      "cover": "/assets/projects/schedule.svg",
+      "cover": "/assets/projects/project-placeholder.svg",
       "coverAlt": {
-        "ar": "غلاف فني توضيحي لأنظمة الجدولة الأكاديمية، وليس لقطة شاشة.",
-        "en": "Academic scheduling systems illustrative artwork, not a screenshot."
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
       },
       "technologies": [
-        "React 19",
-        "Vite 8",
-        "Node.js",
-        "Express 5",
-        "Prisma 7",
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL"
+      ],
+      "features": [
+        {
+          "ar": "منصة عربية لإدارة العمليات الداخلية في مؤسسة إنسانية ضمن بيئة وصول مؤسسية مقيدة، مع الحفاظ على خصوصية السجلات والبيانات التشغيلية.",
+          "en": "An Arabic-first platform for internal operations at a humanitarian institution, within controlled institutional access and protected operational records."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/mghalaosimi-web/humanity-system/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "mghal-digital-os",
+      "slug": "mghal-digital-os",
+      "title": {
+        "ar": "M.GH.AL Digital OS",
+        "en": "M.GH.AL Digital OS"
+      },
+      "summary": {
+        "ar": "مساحة عمل رقمية لإدارة المشاريع والمهام والمعرفة والمحتوى، مع أساس تطبيقي وواجهات API وسجل تدقيق ومسودات AI.",
+        "en": "A digital workspace for projects, tasks, knowledge and content, with an application foundation, APIs, audit trail and AI drafts."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "مساحة عمل رقمية لإدارة المشاريع والمهام والمعرفة والمحتوى، مع أساس تطبيقي وواجهات API وسجل تدقيق ومسودات AI.",
+        "en": "A digital workspace for projects, tasks, knowledge and content, with an application foundation, APIs, audit trail and AI drafts."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "مساحة عمل رقمية لإدارة المشاريع والمهام والمعرفة والمحتوى، مع أساس تطبيقي وواجهات API وسجل تدقيق ومسودات AI.",
+        "en": "A digital workspace for projects, tasks, knowledge and content, with an application foundation, APIs, audit trail and AI drafts."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "مرحلة تأسيس وقيد التطوير · غير معتمد كجاهز للإنتاج",
+        "en": "Foundation and in development · not declared production-ready"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/mghalaosimi-web/mghal-digital-os",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Prisma",
         "PostgreSQL",
+        "Upstash Redis"
+      ],
+      "features": [
+        {
+          "ar": "مساحة عمل رقمية لإدارة المشاريع والمهام والمعرفة والمحتوى، مع أساس تطبيقي وواجهات API وسجل تدقيق ومسودات AI.",
+          "en": "A digital workspace for projects, tasks, knowledge and content, with an application foundation, APIs, audit trail and AI drafts."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/mghalaosimi-web/mghal-digital-os/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "nasr-market-pro",
+      "slug": "nasr-market-pro",
+      "title": {
+        "ar": "NASR MARKET PRO",
+        "en": "NASR MARKET PRO"
+      },
+      "summary": {
+        "ar": "تطبيق مكتبي يعمل محلياً لإدارة مبيعات ومخزون السوبرماركت، ويجري تحويل قاعدة POS سابقة إلى نطاق السوبرماركت.",
+        "en": "An offline-first desktop ERP for supermarket sales and inventory, currently being converted from a previous POS application."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "تطبيق مكتبي يعمل محلياً لإدارة مبيعات ومخزون السوبرماركت، ويجري تحويل قاعدة POS سابقة إلى نطاق السوبرماركت.",
+        "en": "An offline-first desktop ERP for supermarket sales and inventory, currently being converted from a previous POS application."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "تطبيق مكتبي يعمل محلياً لإدارة مبيعات ومخزون السوبرماركت، ويجري تحويل قاعدة POS سابقة إلى نطاق السوبرماركت.",
+        "en": "An offline-first desktop ERP for supermarket sales and inventory, currently being converted from a previous POS application."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "قيد التطوير · تحويل النطاق إلى ERP سوبرماركت",
+        "en": "In development · supermarket scope conversion"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/mghalaosimi-web/NASR-MARKET-PRO-",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
         "Flutter",
         "Dart",
-        "Capacitor",
-        "JWT",
-        "Firebase",
-        "Web Push",
-        "Cron"
+        "Riverpod",
+        "Shelf",
+        "SQLite",
+        "WebSocket"
       ],
       "features": [
         {
-          "ar": "بوابات ويب للطلاب والإدارة والمحاضرين، مع إدارة الجداول والتعديلات الأكاديمية.",
-          "en": "Web portals for students, administrators and lecturers, including timetable management and academic overrides."
-        },
-        {
-          "ar": "طبقات موسعة للمصادقة والهوية والجلسات، مع أدوات ترحيل وفحص وتدقيق للبيانات.",
-          "en": "Expanded authentication, identity and session layers, with data migration, inspection and audit tooling."
-        },
-        {
-          "ar": "تطبيق جوال Flutter بهيكل ميزات مستقل وخدمات اتصال ومزامنة وتخزين محلي.",
-          "en": "A Flutter mobile app with feature-based structure, connectivity services, synchronization and local storage."
-        },
-        {
-          "ar": "إدارة إصدار التطبيق وملف APK منشور ضمن أصول المستودع؛ وجود الملف لا يثبت اعتماده أو توزيعه للمستخدمين.",
-          "en": "An app-release management interface and an APK asset are present in the repository; their presence does not prove public adoption or distribution."
+          "ar": "تطبيق مكتبي يعمل محلياً لإدارة مبيعات ومخزون السوبرماركت، ويجري تحويل قاعدة POS سابقة إلى نطاق السوبرماركت.",
+          "en": "An offline-first desktop ERP for supermarket sales and inventory, currently being converted from a previous POS application."
         }
       ],
       "architecture": {
-        "ar": "مستودع React/Vite وNode/Express وPrisma/PostgreSQL، مع تطبيق Flutter منفصل. يتضمن المستودع أدوات إضافية لخط أساس قاعدة البيانات وترحيل الهوية والجلسات وإدارة الإصدارات.",
-        "en": "A React/Vite and Node/Express application using Prisma/PostgreSQL, alongside a separate Flutter mobile app. The repository also contains database-baseline, identity/session migration, and release-management tooling."
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
       },
-      "gallery": [
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/almanar-schedule-system/main/frontend/public/organized_portal_ui.png",
-          "alt": {
-            "ar": "واجهة البوابة الأكاديمية من مستودع Manar Schedule System.",
-            "en": "Academic portal interface from the Manar Schedule System repository."
-          },
-          "caption": {
-            "ar": "واجهة البوابة الأكاديمية.",
-            "en": "Academic portal interface."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/almanar-schedule-system/main/frontend/public/portal_services_light.png",
-          "alt": {
-            "ar": "واجهة خدمات البوابة الأكاديمية.",
-            "en": "Academic portal services interface."
-          },
-          "caption": {
-            "ar": "خدمات البوابة.",
-            "en": "Portal services."
-          }
-        }
-      ],
-      "docs": "https://github.com/mghalaosimi-web/almanar-schedule-system/blob/main/README.md",
+      "gallery": [],
+      "docs": "https://github.com/mghalaosimi-web/NASR-MARKET-PRO-/blob/main/README.md",
       "deploymentReference": null,
       "evidence": {
         "ar": [
-          "README.md يصف إدارة الجداول والطلاب والمصادقة والإشعارات.",
-          "وجود تطبيق Flutter كامل ضمن mobile/lib مع خدمات للمزامنة والاتصال والتخزين المحلي.",
-          "وجود migrations لخط أساس قاعدة البيانات وتوحيد الهوية، وأدوات تدقيق واسترجاع بيانات.",
-          "وجود واجهة Release Manager وملف APK ضمن frontend/public."
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
         ],
         "en": [
-          "README.md documents timetable, student, authentication and notification management.",
-          "A full Flutter app is present under mobile/lib, including synchronization, connectivity and local-storage services.",
-          "The repository contains database-baseline and unified-identity migrations plus audit and backfill utilities.",
-          "A Release Manager interface and an APK asset are present under frontend/public."
+          "Project information is based on the README in the public GitHub repository."
         ]
       },
       "notes": {
         "ar": [
-          "سجل منصة M.GH.AL يحدد هذا المشروع لكلية الجامعة اليمنية، بينما README في المستودع يصف نظام جدولة جامعية دون تسمية المؤسسة؛ لذلك مصدر الإسناد المؤسسي هو سجل المشروع لا README.",
-          "المستودعان متقاربان في أجزاء كبيرة من الشيفرة، لكن هذا السجل يوثق خصائص مستودع almanar-schedule-system تحديداً.",
-          "لم يتم اختبار تشغيل الخدمة أو تطبيق الجوال أو صلاحية ملف APK مباشرة.",
-          "ملف ALMANAR_PROJECT_CONTEXT.md موجود بالنص نفسه في المستودعين ويصف بوابة كلية المنار؛ لذلك توجد مفارقة بين هذا الملف وسجل المنصة الذي يحدد كلية الجامعة اليمنية. يلزم حسم الجهة من صاحب المشروع قبل اعتماد النسبة المؤسسية نهائياً."
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
         ],
         "en": [
-          "The M.GH.AL project registry assigns this project to Yemen University College, while the repository README describes a university scheduling system without naming the institution; the institutional attribution therefore comes from the project registry, not the README.",
-          "The repositories share substantial code, but this record documents the almanar-schedule-system repository specifically.",
-          "Live service operation, mobile-app behavior and APK validity have not been independently tested.",
-          "ALMANAR_PROJECT_CONTEXT.md appears with identical content in both repositories and describes an Al-Manar College portal, conflicting with the platform registry's Yemen University College attribution. The project owner should confirm the institution before this attribution is treated as definitive."
+          "Documented status is not an independent production-readiness certification."
         ]
       },
-      "operatingSystem": "Web browser"
-    },
-    {
-      "id": "ciphersphere",
-      "slug": "ciphersphere",
-      "title": {
-        "ar": "CipherSphere",
-        "en": "CipherSphere"
-      },
-      "summary": {
-        "ar": "تطبيق سطح مكتب تعليمي للتشفير التطبيقي، يعرض خطوات الخوارزميات والتحويلات الرياضية بصرياً ضمن واجهة PyQt6.",
-        "en": "An educational applied-cryptography desktop application that visualizes algorithm steps and mathematical transformations in a PyQt6 interface."
-      },
-      "problem": {
-        "ar": "يصعب على المتعلم تتبع التحويلات الداخلية لخوارزميات التشفير وفهم أثر كل خطوة عند الاكتفاء بإدخال النص وعرض الناتج.",
-        "en": "Learners can struggle to understand internal cryptographic transformations when tools show only input and output."
-      },
-      "goal": {
-        "ar": "توفير مختبر تفاعلي يعرض خطوات التشفير والتحليل بصورة مرئية لأغراض التعلم والتجربة.",
-        "en": "Provide an interactive lab that exposes cryptographic steps visually for learning and experimentation."
-      },
-      "audience": {
-        "ar": "طلاب التشفير وأمن المعلومات والمتعلمون الذين يحتاجون إلى رؤية خطوات الخوارزميات.",
-        "en": "Cryptography and information-security students who need to inspect algorithm steps."
-      },
-      "value": {
-        "ar": "تحويل الخوارزميات إلى خطوات قابلة للملاحظة مع واجهة رسومية ومحركات منفصلة للخوارزميات.",
-        "en": "Make algorithm behavior inspectable through a GUI and separated cipher modules."
-      },
-      "category": {
-        "ar": "تطبيق سطح مكتب",
-        "en": "Desktop application"
-      },
-      "categoryKey": "desktop",
-      "status": {
-        "ar": "نموذج تطبيقي تعليمي",
-        "en": "Educational application prototype"
-      },
-      "statusKey": "prototype",
-      "visibility": {
-        "ar": "مستودع عام",
-        "en": "Public repository"
-      },
-      "repository": "https://github.com/mghalaosimi-web/CipherSphere",
-      "relatedRepositories": [],
-      "cover": "/assets/projects/ciphersphere.svg",
-      "coverAlt": {
-        "ar": "غلاف فني توضيحي لـ CipherSphere، وليس لقطة شاشة.",
-        "en": "CipherSphere illustrative artwork, not a screenshot."
-      },
-      "technologies": [
-        "Python 3.10+",
-        "PyQt6",
-        "Cryptographic algorithms",
-        "Windows executable build tooling"
-      ],
-      "features": [
-        {
-          "ar": "واجهة رسومية تفاعلية باستخدام PyQt6.",
-          "en": "Interactive PyQt6 graphical interface."
-        },
-        {
-          "ar": "وحدات منفصلة لخوارزميات كلاسيكية وحديثة والتجزئة والترميز.",
-          "en": "Separate modules for classical and modern ciphers, hashing and encoding."
-        },
-        {
-          "ar": "تتبع مرئي لخطوات AES وDES ومختبر نظرية الأعداد وRSA.",
-          "en": "Visual step tracking for AES and DES, plus number-theory and RSA tooling."
-        },
-        {
-          "ar": "ملفات بناء وتجهيز نسخة تنفيذية لنظام Windows.",
-          "en": "Build tooling for a Windows executable package."
-        }
-      ],
-      "architecture": {
-        "ar": "واجهة PyQt6 رئيسية تتصل بموزع/متحكم للخوارزميات، ثم وحدات Python مستقلة للتشفير الكلاسيكي والمتماثل ونظرية الأعداد والتجزئة والترميز.",
-        "en": "A PyQt6 main window connects to a cipher dispatcher/controller, which routes operations to independent Python modules for classical and symmetric ciphers, number theory, hashing and encoding."
-      },
-      "gallery": [
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/CipherSphere/main/docs/images/gui.png",
-          "alt": {
-            "ar": "واجهة مختبر CipherSphere الرسومية من صورة المستودع.",
-            "en": "CipherSphere cryptography lab GUI from the repository screenshot."
-          },
-          "caption": {
-            "ar": "واجهة التطبيق.",
-            "en": "Application interface."
-          }
-        }
-      ],
-      "docs": "https://github.com/mghalaosimi-web/CipherSphere/blob/main/README.md",
-      "deploymentReference": null,
-      "evidence": {
-        "ar": [
-          "README.md يصف واجهة PyQt6 ومجموعة الخوارزميات.",
-          "docs/images/gui.png لقطة شاشة فعلية من الواجهة.",
-          "main.py وmain_gui.py وui_main.py ومجلد ciphers يثبتان بنية التطبيق."
-        ],
-        "en": [
-          "README.md describes the PyQt6 interface and cipher suite.",
-          "docs/images/gui.png is an application screenshot.",
-          "main.py, main_gui.py, ui_main.py and the ciphers directory evidence the application structure."
-        ]
-      },
-      "notes": {
-        "ar": [
-          "لم يتم التحقق من ملف تنفيذي منشور أو إصدار موقّع؛ حالة المشروع لا تُعرض كمكتمل."
-        ],
-        "en": [
-          "No published or signed executable release was verified; the project is not labelled completed."
-        ]
-      },
-      "operatingSystem": "Windows desktop"
+      "operatingSystem": "As documented in repository README"
     },
     {
       "id": "focusflow",
@@ -711,336 +623,1024 @@
         "en": "FocusFlow"
       },
       "summary": {
-        "ar": "فكرة تطبيق إنتاجية أدرجتها ضمن خارطة مشاريعي المستقبلية، وتهدف إلى تنظيم المهام وجلسات Pomodoro وتتبع العادات والتحليلات اليومية، مع التخطيط لبدء التنفيذ في 13 سبتمبر 2027.",
-        "en": "A productivity app concept in my future development roadmap, focused on tasks, Pomodoro sessions, habit tracking and daily analytics, with implementation planned to begin on September 13, 2027."
+        "ar": "فكرة تطبيق إنتاجية أدرجتها ضمن خارطة مشاريعي المستقبلية، مع التخطيط لبدء التنفيذ في 13 سبتمبر 2027.",
+        "en": "A productivity app concept in my future roadmap, with implementation planned to begin on September 13, 2027."
       },
       "problem": {
-        "ar": "الحاجة إلى مساحة موحدة لمتابعة المهام والتركيز والعادات اليومية.",
-        "en": "The need for one place to track tasks, focus sessions and daily habits."
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
       },
       "goal": {
-        "ar": "تصميم تجربة إنتاجية موجهة للجوال تجمع إدارة المهام وجلسات التركيز والعادات.",
-        "en": "Design a mobile-first productivity experience combining tasks, focus sessions and habit tracking."
+        "ar": "فكرة تطبيق إنتاجية أدرجتها ضمن خارطة مشاريعي المستقبلية، مع التخطيط لبدء التنفيذ في 13 سبتمبر 2027.",
+        "en": "A productivity app concept in my future roadmap, with implementation planned to begin on September 13, 2027."
       },
       "audience": {
-        "ar": "الأفراد والطلاب الذين يريدون تنظيم وقتهم وعاداتهم.",
-        "en": "Individuals and students who want to organize their time and habits."
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
       },
       "value": {
-        "ar": "جمع أدوات الإنتاجية اليومية في تجربة واحدة، وفق وصف المشروع المنشور.",
-        "en": "Bring daily productivity tools into one experience, according to the published project description."
+        "ar": "فكرة تطبيق إنتاجية أدرجتها ضمن خارطة مشاريعي المستقبلية، مع التخطيط لبدء التنفيذ في 13 سبتمبر 2027.",
+        "en": "A productivity app concept in my future roadmap, with implementation planned to begin on September 13, 2027."
       },
       "category": {
-        "ar": "مشروع تطبيق جوال",
-        "en": "Mobile app project"
+        "ar": "مشروع برمجي",
+        "en": "Software project"
       },
-      "categoryKey": "mobile",
+      "categoryKey": "software",
       "status": {
-        "ar": "فكرة مستقبلية — بدء التنفيذ المخطط في 13 سبتمبر 2027",
-        "en": "Future concept — implementation planned to begin September 13, 2027"
+        "ar": "فكرة مستقبلية · بدء التنفيذ المخطط 13 سبتمبر 2027",
+        "en": "Future concept · implementation planned September 13, 2027"
       },
       "statusKey": "planned",
       "visibility": {
-        "ar": "مستودع عام",
-        "en": "Public repository"
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
       },
       "repository": "https://github.com/mghalaosimi-web/focusflow",
       "relatedRepositories": [],
       "cover": "/assets/projects/focusflow.svg",
       "coverAlt": {
-        "ar": "غلاف فني توضيحي لـ FocusFlow، وليس لقطة شاشة.",
-        "en": "FocusFlow illustrative artwork, not a screenshot."
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
       },
       "technologies": [
-        "Flutter (README claim; source not present)"
+        "Flutter",
+        "Dart"
       ],
       "features": [
         {
-          "ar": "إدارة المهام — وفق وصف README.",
-          "en": "Task management — as described by the README."
-        },
-        {
-          "ar": "جلسات Pomodoro — وفق وصف README.",
-          "en": "Pomodoro focus sessions — as described by the README."
-        },
-        {
-          "ar": "تتبع العادات والتحليلات اليومية — وفق وصف README.",
-          "en": "Habit tracking and daily analytics — as described by the README."
+          "ar": "فكرة تطبيق إنتاجية أدرجتها ضمن خارطة مشاريعي المستقبلية، مع التخطيط لبدء التنفيذ في 13 سبتمبر 2027.",
+          "en": "A productivity app concept in my future roadmap, with implementation planned to begin on September 13, 2027."
         }
       ],
       "architecture": {
-        "ar": "لم يمكن استنتاج معمارية فعلية؛ المستودع العام صغير جداً ويحتوي README فقط ولا يتضمن ملفات مصدر Flutter أو ملفات بناء أو لقطات شاشة.",
-        "en": "No implemented architecture could be established. The public repository is very small and contains only a README, with no Flutter source files, build files or screenshots."
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
       },
       "gallery": [],
       "docs": "https://github.com/mghalaosimi-web/focusflow/blob/main/README.md",
       "deploymentReference": null,
       "evidence": {
         "ar": [
-          "README.md يصف التطبيق وتقنيات Flutter.",
-          "جرد شجرة main أظهر ملف README فقط؛ لم تظهر ملفات مصدر أو صور."
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
         ],
         "en": [
-          "README.md describes the app and claims Flutter.",
-          "The main-branch tree contained only the README; no source files or images were found."
+          "Project information is based on the README in the public GitHub repository."
         ]
       },
       "notes": {
         "ar": [
-          "وصف الميزات والتقنية من README فقط، ولم تُتحقق من تنفيذها في كود مصدر.",
-          "الغلاف Artwork توضيحي؛ لا توجد لقطات شاشة حقيقية في المستودع."
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
         ],
         "en": [
-          "Features and technology are taken from the README only and were not verified in source code.",
-          "The cover is illustrative artwork; the repository contains no real screenshots."
+          "Documented status is not an independent production-readiness certification."
         ]
       },
-      "operatingSystem": "Mobile (intended; not verified)"
+      "operatingSystem": "As documented in repository README"
     },
     {
-      "id": "mghal-official-website",
-      "slug": "mghal-official-website",
+      "id": "mghal-digital-automation",
+      "slug": "mghal-digital-automation",
       "title": {
-        "ar": "M.GH.AL — الموقع الرسمي",
-        "en": "M.GH.AL Official Website"
+        "ar": "M.GH.AL Digital Automation",
+        "en": "M.GH.AL Digital Automation"
       },
       "summary": {
-        "ar": "موقع شخصي مهني ثنائي اللغة يعرض هوية M.GH.AL والملف المهني والشهادات ومحفظة المشاريع، ببنية ثابتة قابلة للفهرسة.",
-        "en": "A bilingual professional website presenting the M.GH.AL identity, profile, credentials and verified software portfolio through a static, indexable architecture."
+        "ar": "مشروع أعمل على تطويره وتخصيصه ضمن منظومة M.GH.AL لتوحيد إدارة المحتوى الرقمي وسير جدولة النشر والأتمتة.",
+        "en": "A project I develop and customize within M.GH.AL to unify digital content management, publishing workflows and automation."
       },
       "problem": {
-        "ar": "الحاجة إلى مرجع رقمي موحد يعرض الهوية المهنية والأعمال البرمجية بمعلومات قابلة للتحقق بدلاً من تشتتها عبر المنصات.",
-        "en": "The need for a single verifiable digital reference for professional identity and software work instead of fragmented profiles across platforms."
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
       },
       "goal": {
-        "ar": "تقديم موقع عربي وإنجليزي سريع ومتجاوب، مع صفحات مستقلة للمشاريع وبيانات منظمة وتهيئة لمحركات البحث.",
-        "en": "Deliver a responsive Arabic and English website with standalone project pages, structured content and search-engine metadata."
+        "ar": "مشروع أعمل على تطويره وتخصيصه ضمن منظومة M.GH.AL لتوحيد إدارة المحتوى الرقمي وسير جدولة النشر والأتمتة.",
+        "en": "A project I develop and customize within M.GH.AL to unify digital content management, publishing workflows and automation."
       },
       "audience": {
-        "ar": "الجهات المهنية وفرق التوظيف والعملاء والمطورون والمهتمون بأعمال M.GH.AL.",
-        "en": "Professional contacts, hiring teams, clients, developers and visitors interested in M.GH.AL work."
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
       },
       "value": {
-        "ar": "جمع الهوية والسيرة والمهارات والشهادات والمشاريع في مرجع رسمي واحد مع دعم RTL وLTR.",
-        "en": "Unify identity, résumé, skills, credentials and projects in one official reference with RTL and LTR support."
+        "ar": "مشروع أعمل على تطويره وتخصيصه ضمن منظومة M.GH.AL لتوحيد إدارة المحتوى الرقمي وسير جدولة النشر والأتمتة.",
+        "en": "A project I develop and customize within M.GH.AL to unify digital content management, publishing workflows and automation."
       },
       "category": {
-        "ar": "موقع ويب شخصي ثنائي اللغة",
-        "en": "Bilingual personal website"
+        "ar": "مشروع برمجي",
+        "en": "Software project"
       },
-      "categoryKey": "web",
+      "categoryKey": "software",
       "status": {
-        "ar": "تطوير نشط",
-        "en": "Active development"
+        "ar": "تطوير وتخصيص ضمن منظومة M.GH.AL",
+        "en": "Development and customization within M.GH.AL"
       },
-      "statusKey": "active",
+      "statusKey": "in-development",
       "visibility": {
-        "ar": "مستودع عام",
-        "en": "Public repository"
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
       },
-      "repository": "https://github.com/mghalaosimi-web/mghalaosimi-web",
+      "repository": "https://github.com/mghalaosimi-web/mghal-digital-automation",
       "relatedRepositories": [],
-      "cover": "/assets/projects/mghal-official-website.svg",
+      "cover": "/assets/projects/project-placeholder.svg",
       "coverAlt": {
-        "ar": "غلاف فني توضيحي للموقع الرسمي M.GH.AL، وليس لقطة شاشة.",
-        "en": "Illustrative artwork for the M.GH.AL official website, not a screenshot."
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
       },
       "technologies": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "TypeScript 7",
-        "Node.js 22+",
-        "Vercel"
+        "Content Management",
+        "Publishing Automation",
+        "Social Scheduling"
       ],
       "features": [
         {
-          "ar": "محتوى عربي RTL وإنجليزي LTR مع صفحات منفصلة.",
-          "en": "Arabic RTL and English LTR content with separate pages."
-        },
-        {
-          "ar": "محفظة مشاريع تعتمد سجل JSON موحداً وتوليد صفحات تفاصيل ثنائية اللغة.",
-          "en": "A project portfolio powered by a unified JSON catalogue and generated bilingual detail pages."
-        },
-        {
-          "ar": "بيانات SEO وOpen Graph وTwitter Cards وStructured Data وSitemap.",
-          "en": "SEO metadata, Open Graph, Twitter Cards, structured data and sitemap."
-        },
-        {
-          "ar": "دعم PWA عبر manifest وService Worker وصفحة offline.",
-          "en": "PWA support through a manifest, service worker and offline page."
-        },
-        {
-          "ar": "فحوصات TypeScript وإمكانية الوصول وجودة المحتوى والصفحات.",
-          "en": "TypeScript, accessibility, content-quality and page validation checks."
+          "ar": "مشروع أعمل على تطويره وتخصيصه ضمن منظومة M.GH.AL لتوحيد إدارة المحتوى الرقمي وسير جدولة النشر والأتمتة.",
+          "en": "A project I develop and customize within M.GH.AL to unify digital content management, publishing workflows and automation."
         }
       ],
       "architecture": {
-        "ar": "موقع ثابت يعتمد صفحات HTML وأصول CSS/JavaScript وسجل JSON للمشاريع. ينفذ Node.js مرحلة بناء تولّد صفحات المشاريع وتنسخ مخرجات النشر إلى public، مع تجميع ملفات TypeScript الخاصة بسكربتات المتصفح.",
-        "en": "A static site built from HTML pages, CSS/JavaScript assets and a JSON project catalogue. A Node.js build step generates project pages and prepares the public output directory, while TypeScript compiles browser scripts."
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
       },
       "gallery": [],
-      "docs": "https://github.com/mghalaosimi-web/mghalaosimi-web/blob/main/README.md",
-      "evidence": {
-        "ar": [
-          "README.md يعرّف المستودع كموقع شخصي ثنائي اللغة.",
-          "package.json يثبت أوامر build وtypecheck وquality وتوليد صفحات المشاريع.",
-          "بنية المستودع تتضمن صفحات HTML وملفات TypeScript وPWA manifest وService Worker."
-        ],
-        "en": [
-          "README.md identifies the repository as the bilingual personal website.",
-          "package.json defines build, typecheck, quality and project-page generation scripts.",
-          "Repository structure includes HTML pages, TypeScript scripts, a PWA manifest and service worker."
-        ]
-      },
-      "notes": {
-        "ar": [
-          "الموقع نفسه هو المنصة الحاضنة للمحفظة؛ لا تُعرض هذه الصفحة كلقطة شاشة للتطبيق.",
-          "لم يُضف رابط Demo منفصل؛ عنوان الموقع هو المرجع الرسمي نفسه."
-        ],
-        "en": [
-          "This website hosts the portfolio itself; this record does not present a screenshot as application evidence.",
-          "No separate demo URL is listed because the website is the official destination itself."
-        ]
-      },
-      "operatingSystem": "Web browser"
-    },
-    {
-      "id": "almanar-schedule-system",
-      "slug": "almanar-schedule-system",
-      "title": {
-        "ar": "Al-Manar Schedule System",
-        "en": "Al-Manar Schedule System"
-      },
-      "summary": {
-        "ar": "نظام إدارة الجداول الأكاديمية المخصص لكلية المنار الجامعية، وفق سجل المشروع واسم المستودع، مع بوابة للطلاب ولوحات إدارة ومصادقة وصلاحيات وتنبيهات مجدولة.",
-        "en": "An academic scheduling system for Al-Manar University College, as identified in the project registry and repository context, with a student portal, administration dashboards, authentication, role controls and scheduled notifications."
-      },
-      "problem": {
-        "ar": "توزع الجداول والتغييرات الأكاديمية وإدارة الطلاب والتنبيهات بين أدوات منفصلة يصعّب متابعة التحديثات وإيصالها.",
-        "en": "Scattered timetables, academic changes, student administration and notifications make updates harder to manage and communicate."
-      },
-      "goal": {
-        "ar": "توفير نظام أكاديمي مركزي لعرض الجداول وإدارة التعديلات والطلاب والصلاحيات والتنبيهات عبر بوابات مخصصة للأدوار.",
-        "en": "Provide a centralized academic system for timetables, schedule overrides, student management, access control and role-specific portals."
-      },
-      "audience": {
-        "ar": "طلاب ومحاضرو وإداريو كلية المنار الجامعية.",
-        "en": "Students, lecturers and administrators at Al-Manar University College."
-      },
-      "value": {
-        "ar": "إدارة الجداول الأسبوعية والتعديلات والتنبيهات من نظام موحد مع فصل صلاحيات الطالب والإدارة والمشرف الأعلى.",
-        "en": "Manage weekly timetables, overrides and notifications in one system with separate student, admin and super-admin access."
-      },
-      "category": {
-        "ar": "نظام إدارة أكاديمي",
-        "en": "Academic management system"
-      },
-      "categoryKey": "academic",
-      "status": {
-        "ar": "مستودع عام — تنفيذ موثق؛ التشغيل الحي غير متحقق",
-        "en": "Public repository — documented implementation; live operation not verified"
-      },
-      "statusKey": "active",
-      "visibility": {
-        "ar": "مستودع عام مستقل",
-        "en": "Independent public repository"
-      },
-      "repository": "https://github.com/mghalaosimi-web/manar-schedule-system",
-      "relatedRepositories": [],
-      "cover": "/assets/projects/schedule.svg",
-      "coverAlt": {
-        "ar": "غلاف فني توضيحي لأنظمة الجدولة الأكاديمية، وليس لقطة شاشة.",
-        "en": "Academic scheduling systems illustrative artwork, not a screenshot."
-      },
-      "technologies": [
-        "React 18",
-        "Vite",
-        "Node.js",
-        "Express",
-        "Prisma 7",
-        "PostgreSQL",
-        "JWT",
-        "CAPTCHA",
-        "WhatsApp integration",
-        "Cron",
-        "Capacitor"
-      ],
-      "features": [
-        {
-          "ar": "محرك جداول أسبوعية يعرض المقررات والمحاضرين والقاعات وتوزيع الحصص.",
-          "en": "A weekly timetable engine displaying courses, lecturers, rooms and class allocations."
-        },
-        {
-          "ar": "تعديلات إدارية على الجداول مع تنبيهات مرتبطة بالتغييرات.",
-          "en": "Administrative timetable overrides with notifications tied to schedule changes."
-        },
-        {
-          "ar": "بوابات وصلاحيات منفصلة للطلاب والإداريين والمشرف الأعلى.",
-          "en": "Separate portals and permissions for students, administrators and super administrators."
-        },
-        {
-          "ar": "مصادقة JWT مع تحقق CAPTCHA، وملخصات تنبيه مجدولة عبر WhatsApp/Cron وفق README.",
-          "en": "JWT authentication with CAPTCHA verification and scheduled WhatsApp/Cron notification digests, as documented in the README."
-        }
-      ],
-      "architecture": {
-        "ar": "واجهة React/Vite تتصل بخادم Express على Node.js، ويستخدم Prisma للوصول إلى PostgreSQL. يضم الخادم middleware للمصادقة والتحقق وRBAC وخدمة جدولة للتنبيهات.",
-        "en": "A React/Vite frontend connects to a Node.js/Express server using Prisma with PostgreSQL. The backend includes authentication, verification and RBAC middleware plus scheduled notification services."
-      },
-      "gallery": [
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/manar-schedule-system/main/docs/images/schedule_dashboard.png",
-          "alt": {
-            "ar": "لوحة الجدول الأكاديمي الأسبوعي من توثيق المستودع.",
-            "en": "Weekly academic timetable dashboard from repository documentation."
-          },
-          "caption": {
-            "ar": "لوحة جدول الطالب.",
-            "en": "Student timetable dashboard."
-          }
-        },
-        {
-          "src": "https://raw.githubusercontent.com/mghalaosimi-web/manar-schedule-system/main/docs/images/portal_overview.png",
-          "alt": {
-            "ar": "واجهة إدارة النظام الأكاديمي.",
-            "en": "Academic system administration interface."
-          },
-          "caption": {
-            "ar": "نظرة عامة على بوابة الإدارة.",
-            "en": "Administration portal overview."
-          }
-        }
-      ],
-      "docs": "https://github.com/mghalaosimi-web/manar-schedule-system/blob/main/README.md",
+      "docs": "https://github.com/mghalaosimi-web/mghal-digital-automation/blob/main/README.md",
       "deploymentReference": null,
       "evidence": {
         "ar": [
-          "README.md يسمي المشروع Al-Manar University Schedule & Academic Management System ويصفه بأنه مخصص لجامعة المنار.",
-          "README يذكر الجداول الديناميكية وتعديلات الإدارة وتنبيهات WhatsApp/Cron وJWT/CAPTCHA وRBAC.",
-          "صور توثيقية في docs/images للوحة الطالب وبوابة الإدارة.",
-          "بنية React/Vite وExpress وPrisma/PostgreSQL ظاهرة في ملفات المشروع."
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
         ],
         "en": [
-          "The README names the project “Al-Manar University Schedule & Academic Management System” and describes it as designed for Al-Manar University.",
-          "The README documents dynamic timetables, admin overrides, WhatsApp/Cron digests, JWT/CAPTCHA and RBAC.",
-          "docs/images contains student-dashboard and administration-portal screenshots.",
-          "The repository structure documents React/Vite, Express, Prisma and PostgreSQL."
+          "Project information is based on the README in the public GitHub repository."
         ]
       },
       "notes": {
         "ar": [
-          "يرتبط هذا السجل بمستودع manar-schedule-system لأن README يسمي المشروع Al-Manar University Schedule & Academic Management System، كما يصف ملف سياق المشروع بوابة كلية المنار المستقلة.",
-          "المستودع الآخر ذو الاسم المتقارب محفوظ في سجل منفصل؛ ولا نفترض أن اختلاف المستودعين وحده يثبت اختلاف الجهة التعليمية.",
-          "لم يتم اختبار الخدمة الحية أو تكامل WhatsApp فعلياً ضمن هذا التوثيق."
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
         ],
         "en": [
-          "This record links to manar-schedule-system because its README names the project Al-Manar University Schedule & Academic Management System, while its project-context document describes a standalone Al-Manar College portal.",
-          "The similarly named repository remains in a separate record; repository separation alone is not proof of a different institution.",
-          "The live service and WhatsApp integration were not tested as part of this documentation."
+          "Documented status is not an independent production-readiness certification."
         ]
       },
-      "operatingSystem": "Web browser"
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "fixtrack",
+      "slug": "fixtrack",
+      "title": {
+        "ar": "FixTrack",
+        "en": "FixTrack"
+      },
+      "summary": {
+        "ar": "نظام لإدارة ورش صيانة الهواتف ومتاجر البيع، يجمع مسارات الإصلاح ونقاط البيع والمخزون وتتبع IMEI والمحافظ والتقارير.",
+        "en": "A phone-repair and retail POS system combining repair workflows, inventory, IMEI tracking, wallets and reporting."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "نظام لإدارة ورش صيانة الهواتف ومتاجر البيع، يجمع مسارات الإصلاح ونقاط البيع والمخزون وتتبع IMEI والمحافظ والتقارير.",
+        "en": "A phone-repair and retail POS system combining repair workflows, inventory, IMEI tracking, wallets and reporting."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "نظام لإدارة ورش صيانة الهواتف ومتاجر البيع، يجمع مسارات الإصلاح ونقاط البيع والمخزون وتتبع IMEI والمحافظ والتقارير.",
+        "en": "A phone-repair and retail POS system combining repair workflows, inventory, IMEI tracking, wallets and reporting."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "الإصدار الموثق 1.0.4",
+        "en": "Documented version 1.0.4"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/M-GH-AL-Business-Systems/FixTrack.m.gh.al",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Windows",
+        "Android",
+        "SQLite",
+        "POS"
+      ],
+      "features": [
+        {
+          "ar": "نظام لإدارة ورش صيانة الهواتف ومتاجر البيع، يجمع مسارات الإصلاح ونقاط البيع والمخزون وتتبع IMEI والمحافظ والتقارير.",
+          "en": "A phone-repair and retail POS system combining repair workflows, inventory, IMEI tracking, wallets and reporting."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/M-GH-AL-Business-Systems/FixTrack.m.gh.al/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "abdulmalik-store-pro",
+      "slug": "abdulmalik-store-pro",
+      "title": {
+        "ar": "ABDULMALIK ERP",
+        "en": "ABDULMALIK ERP"
+      },
+      "summary": {
+        "ar": "نظام مكتبي يعمل محلياً لإدارة الصيانة ونقاط البيع والمخزون والمشتريات والعملاء والتقارير والنسخ الاحتياطي.",
+        "en": "An offline-first desktop ERP for repair, POS, inventory, purchasing, customers, reporting and backup."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "نظام مكتبي يعمل محلياً لإدارة الصيانة ونقاط البيع والمخزون والمشتريات والعملاء والتقارير والنسخ الاحتياطي.",
+        "en": "An offline-first desktop ERP for repair, POS, inventory, purchasing, customers, reporting and backup."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "نظام مكتبي يعمل محلياً لإدارة الصيانة ونقاط البيع والمخزون والمشتريات والعملاء والتقارير والنسخ الاحتياطي.",
+        "en": "An offline-first desktop ERP for repair, POS, inventory, purchasing, customers, reporting and backup."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "قيد التطوير · Windows x64 هو هدف الإصدار",
+        "en": "In development · Windows x64 release target"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/M-GH-AL-Business-Systems/ABDULMALIK-STORE-PRO",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "SQLite",
+        "Windows x64",
+        "Inno Setup"
+      ],
+      "features": [
+        {
+          "ar": "نظام مكتبي يعمل محلياً لإدارة الصيانة ونقاط البيع والمخزون والمشتريات والعملاء والتقارير والنسخ الاحتياطي.",
+          "en": "An offline-first desktop ERP for repair, POS, inventory, purchasing, customers, reporting and backup."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/M-GH-AL-Business-Systems/ABDULMALIK-STORE-PRO/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "abdulmalik-store-management",
+      "slug": "abdulmalik-store-management",
+      "title": {
+        "ar": "Abdulmalik Store Management System",
+        "en": "Abdulmalik Store Management System"
+      },
+      "summary": {
+        "ar": "مشروع أولي تجريبي لنظام مكتبي عربي لإدارة متجر اتصالات وإلكترونيات باستخدام Tauri وReact وSQLite وRust.",
+        "en": "An initial experimental Arabic-first desktop system for a telecommunications and electronics store using Tauri, React, SQLite and Rust."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "مشروع أولي تجريبي لنظام مكتبي عربي لإدارة متجر اتصالات وإلكترونيات باستخدام Tauri وReact وSQLite وRust.",
+        "en": "An initial experimental Arabic-first desktop system for a telecommunications and electronics store using Tauri, React, SQLite and Rust."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "مشروع أولي تجريبي لنظام مكتبي عربي لإدارة متجر اتصالات وإلكترونيات باستخدام Tauri وReact وSQLite وRust.",
+        "en": "An initial experimental Arabic-first desktop system for a telecommunications and electronics store using Tauri, React, SQLite and Rust."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "نسخة أولية تجريبية · غير جاهز للإنتاج",
+        "en": "Initial experimental version · not production-ready"
+      },
+      "statusKey": "experimental",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/M-GH-AL-Business-Systems/abdulmalik-store-management",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Tauri 2",
+        "React",
+        "TypeScript",
+        "SQLite",
+        "Rust"
+      ],
+      "features": [
+        {
+          "ar": "مشروع أولي تجريبي لنظام مكتبي عربي لإدارة متجر اتصالات وإلكترونيات باستخدام Tauri وReact وSQLite وRust.",
+          "en": "An initial experimental Arabic-first desktop system for a telecommunications and electronics store using Tauri, React, SQLite and Rust."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/M-GH-AL-Business-Systems/abdulmalik-store-management/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "alnasr-supermarket-erp",
+      "slug": "alnasr-supermarket-erp",
+      "title": {
+        "ar": "AL-NASR",
+        "en": "AL-NASR"
+      },
+      "summary": {
+        "ar": "منتج لإدارة السوبرماركت والتجزئة والجملة، يستهدف نقاط البيع والكتالوج والمخزون والمشتريات والحسابات والمستودعات والفروع.",
+        "en": "A supermarket and retail management product targeting POS, catalog, inventory, purchasing, accounting, warehouses and branches."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "منتج لإدارة السوبرماركت والتجزئة والجملة، يستهدف نقاط البيع والكتالوج والمخزون والمشتريات والحسابات والمستودعات والفروع.",
+        "en": "A supermarket and retail management product targeting POS, catalog, inventory, purchasing, accounting, warehouses and branches."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "منتج لإدارة السوبرماركت والتجزئة والجملة، يستهدف نقاط البيع والكتالوج والمخزون والمشتريات والحسابات والمستودعات والفروع.",
+        "en": "A supermarket and retail management product targeting POS, catalog, inventory, purchasing, accounting, warehouses and branches."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "مرحلة تقييم وتأسيس · غير جاهز للإنتاج وفق README",
+        "en": "Foundation evaluation · not production-ready per README"
+      },
+      "statusKey": "experimental",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/M-GH-AL-Business-Systems/alnasr-supermarket-erp",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "ERPNext",
+        "Frappe v16",
+        "X POS v16",
+        "Custom Frappe App"
+      ],
+      "features": [
+        {
+          "ar": "منتج لإدارة السوبرماركت والتجزئة والجملة، يستهدف نقاط البيع والكتالوج والمخزون والمشتريات والحسابات والمستودعات والفروع.",
+          "en": "A supermarket and retail management product targeting POS, catalog, inventory, purchasing, accounting, warehouses and branches."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/M-GH-AL-Business-Systems/alnasr-supermarket-erp/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "procurax-enterprise",
+      "slug": "procurax-enterprise",
+      "title": {
+        "ar": "Procurax Enterprise",
+        "en": "Procurax Enterprise"
+      },
+      "summary": {
+        "ar": "منصة مؤسسية لدورة المشتريات من تأهيل الموردين والعقود والطلبات حتى الفواتير والمدفوعات، ويوثق README الأساس التقني OpenS2P v0.7.0.",
+        "en": "An enterprise Source-to-Pay platform covering supplier onboarding, contracts, requisitions, invoices and payments; the README documents the OpenS2P v0.7.0 technical foundation."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "منصة مؤسسية لدورة المشتريات من تأهيل الموردين والعقود والطلبات حتى الفواتير والمدفوعات، ويوثق README الأساس التقني OpenS2P v0.7.0.",
+        "en": "An enterprise Source-to-Pay platform covering supplier onboarding, contracts, requisitions, invoices and payments; the README documents the OpenS2P v0.7.0 technical foundation."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "منصة مؤسسية لدورة المشتريات من تأهيل الموردين والعقود والطلبات حتى الفواتير والمدفوعات، ويوثق README الأساس التقني OpenS2P v0.7.0.",
+        "en": "An enterprise Source-to-Pay platform covering supplier onboarding, contracts, requisitions, invoices and payments; the README documents the OpenS2P v0.7.0 technical foundation."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "الإصدار الموثق v0.7.0 · الجاهزية الإنتاجية تحتاج تحققاً مستقلاً",
+        "en": "Documented version v0.7.0 · production readiness requires validation"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/M-GH-AL-Business-Systems/procurax-enterprise",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React 19",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "features": [
+        {
+          "ar": "منصة مؤسسية لدورة المشتريات من تأهيل الموردين والعقود والطلبات حتى الفواتير والمدفوعات، ويوثق README الأساس التقني OpenS2P v0.7.0.",
+          "en": "An enterprise Source-to-Pay platform covering supplier onboarding, contracts, requisitions, invoices and payments; the README documents the OpenS2P v0.7.0 technical foundation."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/M-GH-AL-Business-Systems/procurax-enterprise/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "almanar-college-portal",
+      "slug": "almanar-college-portal",
+      "title": {
+        "ar": "بوابة كلية المنار الأكاديمية",
+        "en": "Al-Manar College Portal"
+      },
+      "summary": {
+        "ar": "بوابة أكاديمية لجداول الطلاب والإدارة والمصادقة والصلاحيات والإشعارات المؤسسية. المشروع البرمجي لا يعني شراكة رسمية مع الكلية.",
+        "en": "An academic portal for student and administrative schedules, authentication, roles and institutional notifications. The software project does not imply an official college partnership."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "بوابة أكاديمية لجداول الطلاب والإدارة والمصادقة والصلاحيات والإشعارات المؤسسية. المشروع البرمجي لا يعني شراكة رسمية مع الكلية.",
+        "en": "An academic portal for student and administrative schedules, authentication, roles and institutional notifications. The software project does not imply an official college partnership."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "بوابة أكاديمية لجداول الطلاب والإدارة والمصادقة والصلاحيات والإشعارات المؤسسية. المشروع البرمجي لا يعني شراكة رسمية مع الكلية.",
+        "en": "An academic portal for student and administrative schedules, authentication, roles and institutional notifications. The software project does not imply an official college partnership."
+      },
+      "category": {
+        "ar": "مشروع أكاديمي",
+        "en": "Academic project"
+      },
+      "categoryKey": "academic",
+      "status": {
+        "ar": "تنفيذ موثق · جاهزية النشر تتطلب اختبار البيئة والقبول",
+        "en": "Implementation documented · deployment readiness requires testing"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/Alosimi-Education-Technology/almanar-college-portal",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "Prisma",
+        "PostgreSQL"
+      ],
+      "features": [
+        {
+          "ar": "بوابة أكاديمية لجداول الطلاب والإدارة والمصادقة والصلاحيات والإشعارات المؤسسية. المشروع البرمجي لا يعني شراكة رسمية مع الكلية.",
+          "en": "An academic portal for student and administrative schedules, authentication, roles and institutional notifications. The software project does not imply an official college partnership."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/Alosimi-Education-Technology/almanar-college-portal/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "yemen-universities-student-system",
+      "slug": "yemen-universities-student-system",
+      "title": {
+        "ar": "نظام طلاب الجامعات اليمنية",
+        "en": "Yemen Universities Student System"
+      },
+      "summary": {
+        "ar": "منصة أكاديمية توثق أساساً لإدارة سجلات الطلاب والجداول والصلاحيات الإدارية والإشعارات، مع بقاء التوسع متعدد المؤسسات ضمن التوجه المستقبلي.",
+        "en": "An academic platform documenting student records, schedules, administrative roles and notifications, with multi-institution expansion remaining future direction."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "منصة أكاديمية توثق أساساً لإدارة سجلات الطلاب والجداول والصلاحيات الإدارية والإشعارات، مع بقاء التوسع متعدد المؤسسات ضمن التوجه المستقبلي.",
+        "en": "An academic platform documenting student records, schedules, administrative roles and notifications, with multi-institution expansion remaining future direction."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "منصة أكاديمية توثق أساساً لإدارة سجلات الطلاب والجداول والصلاحيات الإدارية والإشعارات، مع بقاء التوسع متعدد المؤسسات ضمن التوجه المستقبلي.",
+        "en": "An academic platform documenting student records, schedules, administrative roles and notifications, with multi-institution expansion remaining future direction."
+      },
+      "category": {
+        "ar": "مشروع أكاديمي",
+        "en": "Academic project"
+      },
+      "categoryKey": "academic",
+      "status": {
+        "ar": "قيد التطوير · أساس النظام الأكاديمي موثق",
+        "en": "In development · academic foundation documented"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/Alosimi-Education-Technology/yemen-universities-student-system",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "JWT"
+      ],
+      "features": [
+        {
+          "ar": "منصة أكاديمية توثق أساساً لإدارة سجلات الطلاب والجداول والصلاحيات الإدارية والإشعارات، مع بقاء التوسع متعدد المؤسسات ضمن التوجه المستقبلي.",
+          "en": "An academic platform documenting student records, schedules, administrative roles and notifications, with multi-institution expansion remaining future direction."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/Alosimi-Education-Technology/yemen-universities-student-system/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "campusos",
+      "slug": "campusos",
+      "title": {
+        "ar": "CampusOS | Academic OS",
+        "en": "CampusOS | Academic OS"
+      },
+      "summary": {
+        "ar": "تطبيق Flutter لتنظيم الحياة الجامعية، ويشمل المهام والمقررات والجداول وخطط الدراسة والاختبارات والمعدل والتنبيهات. مشروع مشترك مع عرفات الكاملي.",
+        "en": "A Flutter student companion for tasks, courses, timetables, study plans, exams, GPA tools and reminders. Shared project with Arafat Al-Kamali."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "تطبيق Flutter لتنظيم الحياة الجامعية، ويشمل المهام والمقررات والجداول وخطط الدراسة والاختبارات والمعدل والتنبيهات. مشروع مشترك مع عرفات الكاملي.",
+        "en": "A Flutter student companion for tasks, courses, timetables, study plans, exams, GPA tools and reminders. Shared project with Arafat Al-Kamali."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "تطبيق Flutter لتنظيم الحياة الجامعية، ويشمل المهام والمقررات والجداول وخطط الدراسة والاختبارات والمعدل والتنبيهات. مشروع مشترك مع عرفات الكاملي.",
+        "en": "A Flutter student companion for tasks, courses, timetables, study plans, exams, GPA tools and reminders. Shared project with Arafat Al-Kamali."
+      },
+      "category": {
+        "ar": "مشروع أكاديمي",
+        "en": "Academic project"
+      },
+      "categoryKey": "academic",
+      "status": {
+        "ar": "مشروع مشترك · نطاق التطبيق موثق في README",
+        "en": "Shared project · scope documented in README"
+      },
+      "statusKey": "collaborative",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/Alosimi-Education-Technology/CampusOS",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Clean Architecture",
+        "SQLite",
+        "Secure Storage"
+      ],
+      "features": [
+        {
+          "ar": "تطبيق Flutter لتنظيم الحياة الجامعية، ويشمل المهام والمقررات والجداول وخطط الدراسة والاختبارات والمعدل والتنبيهات. مشروع مشترك مع عرفات الكاملي.",
+          "en": "A Flutter student companion for tasks, courses, timetables, study plans, exams, GPA tools and reminders. Shared project with Arafat Al-Kamali."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/Alosimi-Education-Technology/CampusOS/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "ciphersphere",
+      "slug": "ciphersphere",
+      "title": {
+        "ar": "CipherSphere",
+        "en": "CipherSphere"
+      },
+      "summary": {
+        "ar": "تطبيق مكتبي تعليمي باستخدام Python وPyQt6 لاستكشاف خوارزميات التشفير والعمليات الرياضية بصورة تفاعلية.",
+        "en": "An educational desktop application using Python and PyQt6 to explore cryptographic algorithms and mathematical operations interactively."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "تطبيق مكتبي تعليمي باستخدام Python وPyQt6 لاستكشاف خوارزميات التشفير والعمليات الرياضية بصورة تفاعلية.",
+        "en": "An educational desktop application using Python and PyQt6 to explore cryptographic algorithms and mathematical operations interactively."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "تطبيق مكتبي تعليمي باستخدام Python وPyQt6 لاستكشاف خوارزميات التشفير والعمليات الرياضية بصورة تفاعلية.",
+        "en": "An educational desktop application using Python and PyQt6 to explore cryptographic algorithms and mathematical operations interactively."
+      },
+      "category": {
+        "ar": "التشفير والحوسبة التطبيقية",
+        "en": "Cryptography and applied computing"
+      },
+      "categoryKey": "cyber-defense",
+      "status": {
+        "ar": "مشروع تعليمي · التفاصيل موثقة في README",
+        "en": "Educational project · details documented in README"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/Alosimi-Education-Technology/CipherSphere",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/ciphersphere.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Python",
+        "PyQt6",
+        "Cryptography",
+        "PyInstaller"
+      ],
+      "features": [
+        {
+          "ar": "تطبيق مكتبي تعليمي باستخدام Python وPyQt6 لاستكشاف خوارزميات التشفير والعمليات الرياضية بصورة تفاعلية.",
+          "en": "An educational desktop application using Python and PyQt6 to explore cryptographic algorithms and mathematical operations interactively."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/Alosimi-Education-Technology/CipherSphere/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "academicos",
+      "slug": "academicos",
+      "title": {
+        "ar": "AcademicOS | Manar Schedule System",
+        "en": "AcademicOS | Manar Schedule System"
+      },
+      "summary": {
+        "ar": "مستودع AcademicOS، ويعرض README المنتج باسم Manar Schedule System لإدارة جداول الطلاب والإدارة والتحديثات والصلاحيات والإشعارات. مستقل عن CampusOS.",
+        "en": "The AcademicOS repository documents Manar Schedule System for student and administrative schedules, updates, roles and notifications. It is separate from CampusOS."
+      },
+      "problem": {
+        "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
+        "en": "This section records the project context described by its README."
+      },
+      "goal": {
+        "ar": "مستودع AcademicOS، ويعرض README المنتج باسم Manar Schedule System لإدارة جداول الطلاب والإدارة والتحديثات والصلاحيات والإشعارات. مستقل عن CampusOS.",
+        "en": "The AcademicOS repository documents Manar Schedule System for student and administrative schedules, updates, roles and notifications. It is separate from CampusOS."
+      },
+      "audience": {
+        "ar": "الفئات المستفيدة المحددة في توثيق المشروع.",
+        "en": "The audiences described in the project documentation."
+      },
+      "value": {
+        "ar": "مستودع AcademicOS، ويعرض README المنتج باسم Manar Schedule System لإدارة جداول الطلاب والإدارة والتحديثات والصلاحيات والإشعارات. مستقل عن CampusOS.",
+        "en": "The AcademicOS repository documents Manar Schedule System for student and administrative schedules, updates, roles and notifications. It is separate from CampusOS."
+      },
+      "category": {
+        "ar": "مشروع أكاديمي",
+        "en": "Academic project"
+      },
+      "categoryKey": "academic",
+      "status": {
+        "ar": "مستودع مستقل · README يصف Manar Schedule System",
+        "en": "Separate repository · README describes Manar Schedule System"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/Alosimi-Education-Technology/AcademicOS",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "JWT"
+      ],
+      "features": [
+        {
+          "ar": "مستودع AcademicOS، ويعرض README المنتج باسم Manar Schedule System لإدارة جداول الطلاب والإدارة والتحديثات والصلاحيات والإشعارات. مستقل عن CampusOS.",
+          "en": "The AcademicOS repository documents Manar Schedule System for student and administrative schedules, updates, roles and notifications. It is separate from CampusOS."
+        }
+      ],
+      "architecture": {
+        "ar": "راجع ملف README في المستودع للاطلاع على البنية والتفاصيل التقنية الموثقة.",
+        "en": "See the repository README for documented architecture and technical details."
+      },
+      "gallery": [],
+      "docs": "https://github.com/Alosimi-Education-Technology/AcademicOS/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "معلومات المشروع مأخوذة من README في مستودع GitHub العام."
+        ],
+        "en": [
+          "Project information is based on the README in the public GitHub repository."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "تعكس الحالة الوصف الموثق ولا تمثل شهادة مستقلة بجاهزية الإنتاج."
+        ],
+        "en": [
+          "Documented status is not an independent production-readiness certification."
+        ]
+      },
+      "operatingSystem": "As documented in repository README"
     }
   ]
 }
