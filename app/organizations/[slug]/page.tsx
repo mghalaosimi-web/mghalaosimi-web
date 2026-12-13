@@ -81,7 +81,7 @@ export default async function OrganizationDetailPage({ params }: Props) {
                   {project.image && <figure className="org-detail-project-image"><img src={project.image} alt={project.imageAlt || project.productName} loading="lazy"/><figcaption>{isEn ? 'Repository documentation image' : 'صورة من وثائق المستودع'}</figcaption></figure>}<div className="p2-tags org-detail-tech-tags">{project.stack.map((technology) => <span key={technology}>{technology}</span>)}</div>
                   <div className="org-project-status"><span>{isEn ? 'DOCUMENTED STATUS' : 'الحالة الموثقة'}</span><p>{isEn ? project.status : project.statusAr}</p></div>
                   {project.note && <aside className="org-project-note">{isEn ? project.note : project.noteAr || project.note}</aside>}
-                  <div className="org-detail-project-footer"><span>{isEn ? 'Public repository · main branch' : 'مستودع عام · الفرع main'}</span><div><a href={project.readme} target="_blank" rel="noopener noreferrer">README ↗</a><a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'Open GitHub repository' : 'فتح مستودع GitHub'} <Arrow size={14}/></a></div></div>
+                  <div className="org-detail-project-footer"><span>{isEn ? 'Public repository · main branch' : 'مستودع عام · الفرع main'}</span><div><Link href={'/projects/' + project.id}>{isEn ? 'Project profile' : 'ملف المشروع'}</Link><a href={project.readme} target="_blank" rel="noopener noreferrer">README ↗</a><a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'Open GitHub repository' : 'فتح مستودع GitHub'} <Arrow size={14}/></a></div></div>
                 </div>
               </article>
             ))}
