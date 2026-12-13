@@ -20,9 +20,10 @@ assert.ok(!existsSync(path.join(root, "app/en/projects/[slug]/route.ts")), "Lega
 const sitemap = readFileSync(path.join(publicRoot, "sitemap.xml"), "utf8");
 
 const registrySlugs = [...registry.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
-const detailSlugs = [...detail.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
+const detailUsesCentralRegistry = detail.includes('projects as projectRegistry') && detail.includes('projectRegistry.map');
 assert.equal(registrySlugs.length, 19, "The public project registry must contain nineteen approved records.");
-assert.deepEqual(detailSlugs, registrySlugs, "Every public project must have one Next.js detail record.");
+assert.ok(detailUsesCentralRegistry, "Every project detail page must be generated from the central GitHub project registry.");
+assert.deepEqual(catalog.projects.map(project => project.slug), registrySlugs, "Public JSON catalogue and TypeScript project registry must contain the same repository slugs.");
 assert.ok(detail.includes("generateStaticParams") && detail.includes("generateMetadata"), "Project detail routes must be statically enumerable and metadata-aware.");
 assert.ok(detail.includes("ProjectChapters") && detail.includes("p2-chapter") && detail.includes("chapterLabels"), "Every detail page must use the shared eight-chapter expandable structure.");
 assert.ok(detail.includes("galleryBySlug") && detail.includes("p2-gallery-grid"), "Verified project interfaces must render in the shared detail gallery.");
@@ -35,19 +36,20 @@ assert.ok(nextConfig.includes("/projects/:slug/index.html") && nextConfig.includ
 assert.ok(nextConfig.includes("al-manar-university-schedule-system"), "The requested Al-Manar project alias must redirect to its canonical slug.");
 assert.ok(!nextConfig.includes("legacyStaticProjectSlugs") && !nextConfig.includes("legacyStaticProjectSlugs.flatMap"), "Project detail URLs must no longer be rewritten to legacy HTML.");
 assert.ok(!generator.includes("writeFileSync(path.join(dest") && generator.includes("No legacy HTML pages are generated"), "The sitemap generator must not create project HTML files.");
-assert.match(center, /const featuredSlugs=\['waynah','mghal-digital-os','alnasr-supermarket-erp','manar-schedule-system'\]/, "Featured projects must appear in the agreed order.");
-assert.ok(center.includes("'M.GH.AL'") && center.includes("'AL-NASR ERP'") && center.includes("'Al-Manar Schedule System'"), "Featured cards must use the exact agreed project display names.");
+assert.match(center, /const featuredSlugs=\['waynah','debwan-live','yemen-ai','mghal-content-os'\]/, "Featured projects must appear in the agreed order.");
+assert.ok(registry.includes("name:'WAYNAH | وَيْنَه؟'") && registry.includes("name:'DEBWAN LIVE'") && registry.includes("name:'Yemen AI'") && registry.includes("name:'M.GH.AL Content Studio'"), "Featured projects must use the approved names.");
 assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
-assert.ok(center.includes("libraryTab") && center.includes("viewMore") && center.includes("slice(0,6)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs and sharing.");
+assert.ok(center.includes("libraryTab") && center.includes("libraryItems=libraryTab==='projects'?archive:filtered.filter(p=>p.repository)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs, include featured repositories in the repository view, and support sharing.");
 assert.ok(center.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),statusFor(p),featuredTitle(p),...p.stack]"), "Project search must include localized English copy as well as the source registry.");
-assert.ok(center.includes("<Link href={projectPath(p.slug)}>{t.open}</Link>"), "Library detail links must preserve the active locale route.");
-assert.ok(center.includes("aria-pressed={category===item.id}") && center.includes("aria-pressed={onlySaved}") && center.includes("aria-expanded={showAll}"), "Project filters and view-more controls must expose their active state.");
+assert.ok(center.includes("<Link href={projectPath(p.slug)}>{t.open}</Link>") && center.includes("p.readme"), "Library detail and README links must preserve the active locale route and open project documentation.");
+assert.ok(center.includes("aria-pressed={category===item.id}") && center.includes("aria-pressed={onlySaved}"), "Project filters must expose their active state.");
 assert.ok(center.includes("aria-pressed={libraryTab==="), "Project library tabs must expose their active state.");
 assert.ok(capture.includes("offline-first phone retail ERP") && capture.includes("ABDULMALIK ERP | Phone Retail & Repair") && capture.includes("matchingCard.first().waitFor") && capture.includes("English project search and locale-preserving library navigation passed") && capture.includes("/en/projects/abdulmalik-store-pro"), "Responsive acceptance capture must wait for English search results and verify locale-preserving project detail navigation.");
 assert.ok(center.includes("try{localStorage.setItem("), "Local preference persistence must not break interactions when storage is unavailable.");
 assert.ok(styles.includes("minmax(0,7fr) minmax(0,3fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 70/30 layout and navy/gold contrast tokens.");
 assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "The neutral project artwork fallback must exist.");
 
+assert.equal(catalog.projects.length, 19, "The JSON project catalogue must contain all nineteen GitHub repositories.");
 for (const project of catalog.projects) {
   assert.ok(project.slug && project.title?.ar && project.title?.en, "Catalogue projects need bilingual titles and stable slugs.");
   assert.ok(project.cover?.startsWith("/assets/projects/") && existsSync(path.join(publicRoot, project.cover.slice(1))), "Missing project cover: " + project.slug);
