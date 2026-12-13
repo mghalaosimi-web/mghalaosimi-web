@@ -46,7 +46,8 @@ assert.ok(!legacyIndex.some((record) => { const value = JSON.stringify(record).t
 const projectRecords = index.filter((record) => /^\/projects\/[a-z0-9-]+$/.test(record.url));
 assert.equal(projectRecords.length, 19, "All nineteen public projects must be searchable by their clean detail routes.");
 assert.ok(projectRecords.every((record) => !record.url.endsWith("/")), "Project search-index URLs must not contain trailing slashes.");
-assert.ok(projectRecords.some((record) => record.title === "CryptoLab-X" && record.url === "/projects/cryptolab-x"), "CryptoLab-X must have its own clean searchable project detail route.");
-assert.ok(!index.some((record) => /humanity-system|mghal-esdp|humanity system|m\.g\.h\.al esdp/i.test(JSON.stringify(record))), "Private projects must not appear in the public search index.");
+assert.ok(projectRecords.some((record) => record.title.includes("Humanity System") && record.url === "/projects/humanity-system"), "The public Humanity System repository must have its own clean searchable project detail route.");
+assert.ok(!index.some((record) => /mghal-esdp|m\.g\.h\.al esdp/i.test(JSON.stringify(record))), "Private ESDP records must not appear in the public search index.");
+assert.ok(!JSON.stringify(index.find((record) => record.url === "/projects/humanity-system")).match(/beneficiary|patient|internal institution name/i), "The public Humanity System search entry must not expose private institutional details.");
 assert.ok(!component.includes("humanity-system") && !component.includes("mghal-esdp"), "Search code must not expose private project routes.");
 console.log(`Search palette tests passed: ${index.length} indexed records, Arabic normalization, bilingual route mapping, modal accessibility and keyboard controls.`);
