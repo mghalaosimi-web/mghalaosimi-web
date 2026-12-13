@@ -19,7 +19,7 @@ try{
   }
   if(!ready)throw new Error('Next.js production server did not become ready for About acceptance screenshots.');
   browser=await chromium.launch({headless:true});
-  const locales=[{id:'ar',path:'/about',heading:'محمد غالب العصيمي',personalName:'مسيرتي الشخصية'},{id:'en',path:'/about',heading:'Mohammed Ghaleb Alaosimi',personalName:'My Journey'}];
+  const locales=[{id:'ar',path:'/about',heading:'محمد غالب ناصر العصيمي',personalName:'مسيرتي الشخصية'},{id:'en',path:'/about',heading:'Mohammed Ghaleb Alaosimi',personalName:'My Journey'}];
   const themes=['dark','light'];
   const viewports=[{id:'375',width:375,height:900},{id:'1440',width:1440,height:1000}];
   for(const locale of locales){
