@@ -182,348 +182,44 @@
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-reading-portrait-2026.jpg</image:loc></image:image>
     <image:image><image:loc>https://mghalaosimi-web.vercel.app/profile-gallery/mghal-photo-2026-07-28-b.jpg</image:loc></image:image>
   </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/abdulmalik-erp</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-erp"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-erp"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-erp"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-erp</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-erp"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-erp"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-erp"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-pro"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-pro</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-pro"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/ramzei-erp</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/ramzei-erp"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/ramzei-erp"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/ramzei-erp"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/ramzei-erp</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/ramzei-erp"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/ramzei-erp"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/ramzei-erp"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/manar-schedule-system</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/manar-schedule-system"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/manar-schedule-system"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/manar-schedule-system"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/manar-schedule-system</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/manar-schedule-system"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/manar-schedule-system"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/manar-schedule-system"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/waynah</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/waynah"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/waynah"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/waynah"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/waynah</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/waynah"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/waynah"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/waynah"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/mghal-digital-os</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-os"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-os"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-os"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-os</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-os"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-os"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-os"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/mghal-content-os</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-content-os"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-content-os"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-content-os"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/mghal-content-os</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-content-os"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-content-os"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-content-os"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/debwan-live</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/debwan-live"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/debwan-live"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/debwan-live"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/debwan-live</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/debwan-live"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/debwan-live"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/debwan-live"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/alnasr-supermarket-erp"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/alnasr-supermarket-erp</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/alnasr-supermarket-erp"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/yemen-ai</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/yemen-ai"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/yemen-ai"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/yemen-ai"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/yemen-ai</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/yemen-ai"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/yemen-ai"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/yemen-ai"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/academic-os2</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/academic-os2"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/academic-os2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/academic-os2"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/academic-os2</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/academic-os2"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/academic-os2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/academic-os2"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/ciphersphere</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/ciphersphere"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/ciphersphere"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/ciphersphere"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/ciphersphere</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/ciphersphere"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/ciphersphere"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/ciphersphere"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-management"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-management</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-management"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/academicos</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/academicos"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/academicos"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/academicos"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/academicos</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/academicos"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/academicos"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/academicos"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/almanar-schedule-system</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/almanar-schedule-system"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/almanar-schedule-system"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/almanar-schedule-system"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/almanar-schedule-system</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/almanar-schedule-system"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/almanar-schedule-system"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/almanar-schedule-system"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/focusflow</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/focusflow"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/focusflow"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/focusflow"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/focusflow</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/focusflow"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/focusflow"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/focusflow"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-automation"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-automation</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-automation"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/mghal-official-website</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-official-website"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-official-website"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-official-website"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/mghal-official-website</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-official-website"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-official-website"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-official-website"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/projects/cryptolab-x</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/cryptolab-x"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/cryptolab-x"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/cryptolab-x"/>
-  </url>
-  <url>
-    <loc>https://mghalaosimi-web.vercel.app/en/projects/cryptolab-x</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/cryptolab-x"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/cryptolab-x"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/cryptolab-x"/>
-  </url>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   <url>
     <loc>https://mghalaosimi-web.vercel.app/achievements</loc>
     <lastmod>2026-11-17</lastmod>
@@ -794,18 +490,360 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url><loc>https://mghalaosimi-web.vercel.app/projects/humanity-system</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/en/projects/humanity-system</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/projects/nasr-market-pro</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/en/projects/nasr-market-pro</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/projects/fixtrack</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/en/projects/fixtrack</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/projects/procurax-enterprise</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/en/projects/procurax-enterprise</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/projects/almanar-college-portal</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/en/projects/almanar-college-portal</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/projects/yemen-universities-student-system</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/en/projects/yemen-universities-student-system</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/projects/campusos</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/en/projects/campusos</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/waynah</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/waynah"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/waynah"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/waynah"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/waynah</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/waynah"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/waynah"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/waynah"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/debwan-live</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/debwan-live"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/debwan-live"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/debwan-live"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/debwan-live</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/debwan-live"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/debwan-live"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/debwan-live"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/yemen-ai</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/yemen-ai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/yemen-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/yemen-ai"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/yemen-ai</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/yemen-ai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/yemen-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/yemen-ai"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/mghal-content-os</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-content-os"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-content-os"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-content-os"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/mghal-content-os</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-content-os"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-content-os"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-content-os"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/humanity-system</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/humanity-system"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/humanity-system"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/humanity-system"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/humanity-system</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/humanity-system"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/humanity-system"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/humanity-system"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/mghal-digital-os</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-os"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-os"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-os"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-os</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-os"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-os"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-os"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/nasr-market-pro</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/nasr-market-pro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/nasr-market-pro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/nasr-market-pro"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/nasr-market-pro</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/nasr-market-pro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/nasr-market-pro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/nasr-market-pro"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/focusflow</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/focusflow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/focusflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/focusflow"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/focusflow</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/focusflow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/focusflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/focusflow"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-automation</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/mghal-digital-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/mghal-digital-automation"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/fixtrack</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/fixtrack"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/fixtrack"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/fixtrack"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/fixtrack</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/fixtrack"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/fixtrack"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/fixtrack"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-pro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-pro</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-pro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-pro"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-management"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-management</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/abdulmalik-store-management"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/abdulmalik-store-management"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/alnasr-supermarket-erp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/alnasr-supermarket-erp</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/alnasr-supermarket-erp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/alnasr-supermarket-erp"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/procurax-enterprise</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/procurax-enterprise"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/procurax-enterprise"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/procurax-enterprise"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/procurax-enterprise</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/procurax-enterprise"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/procurax-enterprise"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/procurax-enterprise"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/almanar-college-portal</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/almanar-college-portal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/almanar-college-portal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/almanar-college-portal"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/almanar-college-portal</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/almanar-college-portal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/almanar-college-portal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/almanar-college-portal"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/yemen-universities-student-system</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/yemen-universities-student-system"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/yemen-universities-student-system"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/yemen-universities-student-system"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/yemen-universities-student-system</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/yemen-universities-student-system"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/yemen-universities-student-system"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/yemen-universities-student-system"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/campusos</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/campusos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/campusos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/campusos"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/campusos</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/campusos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/campusos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/campusos"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/ciphersphere</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/ciphersphere"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/ciphersphere"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/ciphersphere"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/ciphersphere</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/ciphersphere"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/ciphersphere"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/ciphersphere"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/projects/academicos</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/academicos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/academicos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/academicos"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/projects/academicos</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/projects/academicos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/projects/academicos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/projects/academicos"/>
+  </url>
 </urlset>
