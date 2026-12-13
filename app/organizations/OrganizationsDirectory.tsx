@@ -55,7 +55,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
               : 'فرعان متخصصان داخل منظومة M.GH.AL التقنية، يرتبط كل فرع بمستودعات مشاريعه العامة وملفات التوثيق الفني الخاصة بها.'}</p>
             <div className="org-hero-actions">
               <a className="org-action org-action-primary" href="#organizations">{isEn ? 'Explore the branches' : 'استكشف الفروع'} <Arrow size={16}/></a>
-              <a className="org-action org-action-quiet" href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer">GitHub <ExternalLink size={14}/></a>
+              <Link className="org-action org-action-quiet" href="/projects">{isEn ? "Personal projects" : "المشاريع الشخصية"} <Arrow size={14}/></Link><a className="org-action org-action-quiet" href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer">GitHub <ExternalLink size={14}/></a>
             </div>
           </div>
           <div className="org-hero-visual" role="img" aria-label={isEn ? 'Two connected branches within the M.GH.AL ecosystem' : 'فرعان متصلان ضمن منظومة M.GH.AL'}>
@@ -92,7 +92,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
               const branchProjects = filteredByOrganization(organization);
               const branchName = isEn ? organization.name : organization.nameAr;
               return (
-                <article className={'org-branch-card org-branch-card-' + (index + 1)} key={organization.slug} dir={isEn ? 'ltr' : 'rtl'}>
+                <article className={'org-branch-card org-branch-card-' + (index + 1)} id={'organization-' + organization.slug} key={organization.slug} dir={isEn ? 'ltr' : 'rtl'}>
                   <header className="org-branch-root">
                     <div className="org-branch-index">{isEn ? (index === 0 ? 'RIGHT BRANCH / 01' : 'LEFT BRANCH / 02') : (index === 0 ? 'الفرع الأيمن / 01' : 'الفرع الأيسر / 02')}</div>
                     <div className="org-branch-brand">
@@ -118,7 +118,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
                         <div className="org-branch-status"><b>{isEn ? 'DOCUMENTED STATUS' : 'الحالة الموثقة'}</b><p>{isEn ? project.status : project.statusAr}</p></div>
                         {project.note && <p className="org-branch-note">{isEn ? project.note : project.noteAr || project.note}</p>}
                         <div className="p2-actions">
-                          <Link href={'/projects/' + project.id}>{isEn ? 'Project profile' : 'ملف المشروع'}</Link>
+                          <Link href={'/organizations/' + organization.slug + '#project-' + project.id}>{isEn ? 'Project profile' : 'ملف المشروع'}</Link>
                           <a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub repository' : 'مستودع GitHub'} ↗</a>
                           <a href={project.readme} target="_blank" rel="noopener noreferrer">README ↗</a>
                         </div>

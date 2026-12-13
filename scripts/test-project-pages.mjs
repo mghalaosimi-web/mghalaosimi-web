@@ -20,6 +20,7 @@ assert.ok(!existsSync(path.join(root, "app/en/projects/[slug]/route.ts")), "Lega
 const sitemap = readFileSync(path.join(publicRoot, "sitemap.xml"), "utf8");
 
 const registrySlugs = [...registry.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
+const personalSlugs = ["waynah", "debwan-live", "yemen-ai", "mghal-content-os", "humanity-system", "mghal-digital-os", "nasr-market-pro", "focusflow", "mghal-digital-automation"];
 const detailUsesCentralRegistry = detail.includes('projects as projectRegistry') && detail.includes('projectRegistry.map');
 assert.equal(registrySlugs.length, 19, "The public project registry must contain nineteen approved records.");
 assert.ok(detailUsesCentralRegistry, "Every project detail page must be generated from the central GitHub project registry.");
@@ -39,15 +40,19 @@ assert.ok(!generator.includes("writeFileSync(path.join(dest") && generator.inclu
 const featuredMatch = center.match(/const featuredSlugs=\[([^\]]+)\]/);
 assert.ok(featuredMatch, "Featured project ordering must be explicit.");
 const featuredSlugs = [...featuredMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
-assert.deepEqual(featuredSlugs, registrySlugs, "All nineteen registered projects must use the unified featured-card presentation in registry order.");
+assert.equal(personalSlugs.length, 9, "The personal project registry must contain nine projects.");
+assert.deepEqual(featuredSlugs, personalSlugs, "Only personal-account projects must use featured cards on the Projects page.");
+assert.ok(center.includes("personalProjects=projects.filter(project=>project.division==='personal')") && center.includes("personalProjects.filter("), "The Projects page must filter out organization-owned repositories.");
+assert.ok(center.includes("p2-organization-index") && center.includes("organizations.map") && center.includes("p2-account-links"), "The Projects page must show account icons and a separate organization directory preview.");
+assert.ok(!center.includes("p2-org-pair"), "The Projects page must not duplicate the organization logo pair showcase.");
 assert.ok(registry.includes("name:'WAYNAH | وَيْنَه؟'") && registry.includes("name:'DEBWAN LIVE'") && registry.includes("name:'Yemen AI'") && registry.includes("name:'M.GH.AL Content Studio'"), "Featured projects must use the approved names.");
 assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
-assert.ok(center.includes("libraryTab") && center.includes("libraryItems=libraryTab==='projects'?archive:filtered.filter(p=>p.repository)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs, include featured repositories in the repository view, and support sharing.");
+assert.ok(center.includes("libraryTab") && center.includes("libraryItems=libraryTab==='projects'?filtered:filtered.filter(p=>p.repository)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs, include featured repositories in the repository view, and support sharing.");
 assert.ok(center.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),statusFor(p),featuredTitle(p),...p.stack]"), "Project search must include localized English copy as well as the source registry.");
 assert.ok(center.includes("<Link href={projectPath(p.slug)}>{t.open}</Link>") && center.includes("p.readme"), "Library detail and README links must preserve the active locale route and open project documentation.");
 assert.ok(center.includes("aria-pressed={category===item.id}") && center.includes("aria-pressed={onlySaved}"), "Project filters must expose their active state.");
 assert.ok(center.includes("aria-pressed={libraryTab==="), "Project library tabs must expose their active state.");
-assert.ok(capture.includes("Phone retail and repair ERP") && capture.includes("hasText:'ABDULMALIK ERP'") && capture.includes("matchingCard.first().waitFor") && capture.includes("English project search and locale-preserving library navigation passed") && capture.includes("/en/projects/abdulmalik-store-pro"), "Responsive acceptance capture must wait for English search results and verify locale-preserving project detail navigation.");
+assert.ok(capture.includes("WAYNAH") && capture.includes("matchingCard.first().waitFor") && capture.includes("English personal-project search, organization ownership listing, and locale-preserving navigation passed") && capture.includes("/en/projects/waynah") && capture.includes("organizations-directory.png"), "Responsive acceptance capture must verify personal-project search, organization ownership listing, and locale-preserving detail navigation.");
 assert.ok(center.includes("try{localStorage.setItem("), "Local preference persistence must not break interactions when storage is unavailable.");
 assert.ok(styles.includes("minmax(0,7fr) minmax(0,3fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 70/30 layout and navy/gold contrast tokens.");
 assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "The neutral project artwork fallback must exist.");
@@ -77,4 +82,4 @@ for (const slug of registrySlugs) {
 }
 assert.doesNotMatch(styles, /#(?:008000|00ff00|22c55e|16a34a|10b981|84cc16)/i, "Project V2 styles must not introduce green palette colors.");
 assert.ok(styles.includes(".projects-v2 button:focus-visible") && styles.includes("prefers-reduced-motion:reduce"), "Project Center must provide keyboard focus and reduced-motion support.");
-console.log("Project App Router tests passed: 19 records, bilingual canonicals, shared layout, eight chapters, verified galleries, adjacent navigation, legacy redirects, ordered featured cards and sitemap parity.");
+console.log("Project App Router tests passed: 19 total records, 9 personal projects in Projects, organization ownership separation, bilingual canonicals and sitemap parity.");
