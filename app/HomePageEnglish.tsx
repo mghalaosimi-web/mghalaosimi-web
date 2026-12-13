@@ -36,11 +36,11 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    <div className="hv-hero-grid" aria-hidden="true"/>
    <div className="hv-hero-copy">
     <div className="hv-overline"><span className="hv-live-dot"/> INDEPENDENT TECHNOLOGY PORTFOLIO <span className="hv-overline-line"/></div>
-    <p className="hv-role">FULL-STACK DEVELOPMENT <i>×</i> SOFTWARE ENGINEERING</p>
+    <p className="hv-role">FULL-STACK DEVELOPER <i>×</i> SOFTWARE ENGINEER <i>×</i> IT STUDENT</p>
     <h1 id="home-title">Mohammed Ghaleb <span>Alaosimi</span></h1>
     <a className="hv-hero-orcid" href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer"><span className="hv-orcid-mark">iD</span><span>ORCID researcher identifier</span><strong>0009-0000-6007-3170</strong><ArrowUpRight size={14}/></a>
     <h2>Building Systems.<br/><em>Engineering with Purpose.</em></h2>
-    <p className="hv-intro">Mohammed Ghaleb Alaosimi, also known by the full Arabic name محمد غالب ناصر العصيمي and the professional identity M.GH.AL, is an Information Technology bachelor’s student at Al-Manar College for Science and Technology in Yemen and a Full-Stack Developer working in software engineering and enterprise web systems.</p>
+    <p className="hv-intro">I am Mohammed Ghaleb Alaosimi (محمد غالب ناصر العصيمي), an undergraduate Information Technology student at Al-Manar College for Science and Technology in Yemen and a Full-Stack Developer focused on software engineering and enterprise systems. Through M.GH.AL, I work across requirements analysis, system architecture, web applications, APIs, and digital products.</p>
     <div className="hv-actions">
      <Link href="/projects" className="hv-button hv-button-primary">Explore Projects <ArrowUpRight size={17}/></Link>
      <Link href="/about" className="hv-button hv-button-ghost">About My Journey <ArrowUpRight size={16}/></Link>
@@ -64,8 +64,8 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    <div className="hv-biography-grid">
     <div className="hv-biography-heading"><p className="hv-kicker">WHO I AM</p><h2 id="biography-title">Engineering ideas<br/><em>into useful systems.</em></h2><span className="hv-biography-signature">MOHAMMED GHALEB ALAOSIMI · M.GH.AL</span></div>
     <div className="hv-biography-copy">
-     <p className="hv-biography-lead">I am Mohammed Ghaleb Alaosimi (محمد غالب ناصر العصيمي), professionally known as M.GH.AL. I study Information Technology at Al-Manar College for Science and Technology and develop software and digital systems with a focus on application engineering and enterprise solutions.</p>
-     <p>My work and interests include requirements analysis, maintainable architecture, web applications, APIs, database-backed workflows, ERP systems, and bilingual Arabic-English experiences with RTL support. I describe project status according to the available repository evidence and distinguish published work from projects still under development.</p>
+     <p className="hv-biography-lead">I study Information Technology at Al-Manar College for Science and Technology and build software and digital systems under the M.GH.AL identity.</p>
+     <p>My work spans requirements analysis, maintainable architecture, web applications, APIs, database-backed workflows, ERP systems, and bilingual Arabic-English experiences with RTL support. I distinguish published work from projects that remain under development.</p>
      <Link href="/about" className="hv-text-link">Explore my biography and academic journey <ArrowUpRight size={16}/></Link>
     </div>
    </div>
@@ -92,17 +92,17 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
     <div className="hv-skill-list">{skillGroups.map((group,index)=><div className="hv-skill-row" key={group.title}><span>0{index+1}</span><div><h3>{group.title}</h3><p>{group.detail}</p></div><ArrowUpRight size={17}/></div>)}</div>
    </div>
   </section>
-  <section className="hv-credentials">
+  <section className="hv-credentials" aria-labelledby="credentials-title">
    <div className="hv-credential-icon"><Award size={29}/></div>
-   <div><p className="hv-kicker">LEARNING / VALIDATION</p><h2>Continuous learning,<em> documented progress.</em></h2><p>Information Technology bachelor’s studies at Al-Manar College for Science and Technology, supported by documented technical credentials.</p></div>
+   <div><p className="hv-kicker">LEARNING / VALIDATION</p><h2 id="credentials-title">Continuous learning,<em> documented progress.</em></h2><p>Information Technology bachelor’s studies at Al-Manar College for Science and Technology, supported by documented technical credentials.</p></div>
    <Link href="/credentials" className="hv-button hv-button-ghost">Credentials & Education <ArrowUpRight size={16}/></Link>
   </section>
   <StoryRail en posts={posts}/>
   <DiariesExperience posts={posts} compact en hideStories/>
   <SiteEditorialDepth section="home" locale={'en'}/>
-  <section className="hv-contact">
+  <section className="hv-contact" aria-labelledby="contact-title">
    <div className="hv-contact-orbit" aria-hidden="true"/>
-   <div className="hv-contact-content"><p className="hv-kicker">05 / CONNECT & COLLABORATE</p><h2>Let’s build something<br/><em>worth building.</em></h2><p>For professional connections, software engineering discussions, project collaboration, and technical opportunities.</p><Link href="/contact" className="hv-button hv-button-primary">Get in Touch <ArrowUpRight size={17}/></Link></div>
+   <div className="hv-contact-content"><p className="hv-kicker">05 / CONNECT & COLLABORATE</p><h2 id="contact-title">Let’s build something<br/><em>worth building.</em></h2><p>For professional connections, software engineering discussions, project collaboration, and technical opportunities.</p><Link href="/contact" className="hv-button hv-button-primary">Get in Touch <ArrowUpRight size={17}/></Link></div>
    <div className="hv-social-links"><a href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer"><span className="hv-orcid-mark">iD</span><span>ORCID</span><small>0009-0000-6007-3170</small><ArrowUpRight size={14}/></a><a href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a><a href="https://www.linkedin.com/in/mohammed-alaosimi-038155443/" target="_blank" rel="noopener noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={14}/></a><a href="https://www.credly.com/users/mohammed-ghaleb-al-aosimi" target="_blank" rel="noopener noreferrer"><GraduationCap size={18}/> Credly <ArrowUpRight size={14}/></a>
     <a href="https://wa.me/967776778675" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> WhatsApp <small>+967 776 778 675</small><ArrowUpRight size={14}/></a>
     <a href="tel:+967776778675"><Phone size={18}/> Call <small>+967 776 778 675</small><ArrowUpRight size={14}/></a>
