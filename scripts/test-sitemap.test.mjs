@@ -8,7 +8,6 @@ const base='https://mghalaosimi-web.vercel.app';
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 const locations=new Set(urls);
 const all=["waynah","debwan-live","yemen-ai","mghal-content-os","humanity-system","mghal-digital-os","nasr-market-pro","focusflow","mghal-digital-automation","fixtrack","abdulmalik-store-pro","abdulmalik-store-management","alnasr-supermarket-erp","procurax-enterprise","almanar-college-portal","yemen-universities-student-system","campusos","ciphersphere","academicos"];
-const legacy=["waynah","yemen-ai","mghal-content-os","manar-schedule-system","ciphersphere","focusflow","mghal-official-website","almanar-schedule-system"];
 test('sitemap structure and copies are valid',()=>{
  assert.match(sitemap,/xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
  assert.match(sitemap,/xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
