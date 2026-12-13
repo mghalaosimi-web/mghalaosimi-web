@@ -1136,8 +1136,8 @@
         "en": "Procurax Enterprise"
       },
       "summary": {
-        "ar": "منصة مؤسسية لدورة المشتريات من تأهيل الموردين والعقود والطلبات حتى الفواتير والمدفوعات، ويوثق README الأساس التقني OpenS2P v0.7.0.",
-        "en": "An enterprise Source-to-Pay platform covering supplier onboarding, contracts, requisitions, invoices and payments; the README documents the OpenS2P v0.7.0 technical foundation."
+        "ar": "أطوّر Procurax Enterprise ضمن M.GH.AL Business Systems كمنصة لدورة المشتريات المؤسسية، وأعتمد في أساسها التقني الحالي على OpenS2P v0.7.0 مع الحفاظ على إشعارات المصدر وترخيص Apache 2.0.",
+        "en": "I develop Procurax Enterprise within M.GH.AL Business Systems as an enterprise Source-to-Pay platform, using OpenS2P v0.7.0 as its current technical foundation while preserving source notices and Apache 2.0 licensing."
       },
       "problem": {
         "ar": "يوثق هذا القسم السياق الذي يعالجه المشروع وفق README.",
@@ -1161,8 +1161,8 @@
       },
       "categoryKey": "software",
       "status": {
-        "ar": "الإصدار الموثق v0.7.0 · الجاهزية الإنتاجية تحتاج تحققاً مستقلاً",
-        "en": "Documented version v0.7.0 · production readiness requires validation"
+        "ar": "الأساس التقني الموثق OpenS2P v0.7.0 · جاهزية الإنتاج تحتاج تحققاً",
+        "en": "Documented OpenS2P v0.7.0 technical foundation · production readiness requires validation"
       },
       "statusKey": "in-development",
       "visibility": {
