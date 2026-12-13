@@ -73,7 +73,7 @@ const seoRefreshedPaths = [
   '/contact', '/en/contact',
   '/labs', '/en/labs',
   '/credentials', '/en/credentials',
-  '/diaries', '/en/diaries',
+  '/photos', '/en/photos', '/diaries', '/en/diaries',
   ...all.flatMap(slug => ['/projects/' + slug, '/en/projects/' + slug]),
 ];
 const projectRefreshPaths = all.flatMap(slug => ['/projects/' + slug, '/en/projects/' + slug]);
@@ -82,7 +82,7 @@ const nov24RefreshedPaths = [
   '/credentials', '/en/credentials',
 ];
 const identityRefreshedPaths = ['/', '/en'];
-const nov19RefreshedPaths = seoRefreshedPaths.filter(path => !nov24RefreshedPaths.includes(path) && !identityRefreshedPaths.includes(path) && !projectRefreshPaths.includes(path));
+const nov19RefreshedPaths = seoRefreshedPaths.filter(path => !nov24RefreshedPaths.includes(path) && !identityRefreshedPaths.includes(path) && !projectRefreshPaths.includes(path) && !['/diaries','/en/diaries'].includes(path));
 const sitemapLastmodByUrl = new Map(
   [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => {
     const block = match[1];
@@ -93,6 +93,9 @@ const sitemapLastmodByUrl = new Map(
 );
 test('all current GitHub project routes carry the 2026-12-13 inventory review date', () => {
  for (const path of projectRefreshPaths) assert.equal(sitemapLastmodByUrl.get(base + path), '2026-12-13', 'stale project inventory date: ' + path);
+});
+test('daily diary routes retain their 2026-12-03 review date', () => {
+ for (const path of ['/diaries','/en/diaries']) assert.equal(sitemapLastmodByUrl.get(base + path), '2026-12-03', 'stale diary route date: ' + path);
 });
 test('sitemap lastmod reflects the 2026-11-19 SEO metadata updates for unchanged routes', () => {
   for (const path of nov19RefreshedPaths) {
