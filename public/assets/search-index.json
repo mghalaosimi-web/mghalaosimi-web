@@ -237,14 +237,16 @@
   {
     "title": "M.GH.AL Digital Automation | M.GH.AL Digital Automation",
     "url": "/projects/mghal-digital-automation",
-    "description": "مشروع أعمل على تطويره وتخصيصه ضمن منظومة M.GH.AL لتوحيد إدارة المحتوى الرقمي وسير جدولة النشر والأتمتة.",
+    "description": "أخطط لإعادة هيكلة قاعدة Postiz المفتوحة المصدر وتخصيصها لتصبح أساس M.GH.AL Digital Automation ضمن المنظومة، مع توثيق مراحل التطوير والاحتفاظ بسجل المصدر وإشعارات الترخيص.",
     "keywords": [
       "mghal-digital-automation",
       "M.GH.AL Digital Automation",
       "M.GH.AL Digital Automation",
-      "Content Management",
-      "Publishing Automation",
-      "Social Scheduling",
+      "Next.js",
+      "NestJS",
+      "React",
+      "Prisma",
+      "PostgreSQL",
       "Software project",
       "M.GH.AL"
     ]
@@ -320,7 +322,7 @@
   {
     "title": "Procurax Enterprise | Procurax Enterprise",
     "url": "/projects/procurax-enterprise",
-    "description": "منصة مؤسسية لدورة المشتريات من تأهيل الموردين والعقود والطلبات حتى الفواتير والمدفوعات، ويوثق README الأساس التقني OpenS2P v0.7.0.",
+    "description": "أطوّر Procurax Enterprise ضمن M.GH.AL Business Systems كمنصة لدورة المشتريات المؤسسية، وأعتمد في أساسها التقني الحالي على OpenS2P v0.7.0 مع الحفاظ على إشعارات المصدر وترخيص Apache 2.0.",
     "keywords": [
       "procurax-enterprise",
       "Procurax Enterprise",
