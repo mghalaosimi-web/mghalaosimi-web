@@ -36,7 +36,6 @@ const nextConfig: NextConfig = {
       { source: '/en/projects/mghal-official-website', destination: '/', permanent: true },
       { source: '/projects/cryptolab-x', destination: '/projects', permanent: true },
       { source: '/en/projects/cryptolab-x', destination: '/en/projects', permanent: true },
-      { source: '/en/projects/al-manar-university-schedule-system', destination: '/en/projects/manar-schedule-system', permanent: true },
       { source: '/en/projects/:slug/index.html', destination: '/en/projects/:slug', permanent: true },
       { source: '/projects/:slug.html', destination: '/projects/:slug', permanent: true },
       { source: '/en/projects/:slug.html', destination: '/en/projects/:slug', permanent: true },
