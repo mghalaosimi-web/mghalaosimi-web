@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       { source: '/en/projects/abdulmalik-erp', destination: '/en/projects/fixtrack', permanent: true },
       { source: '/projects/academic-os2', destination: '/projects/campusos', permanent: true },
       { source: '/en/projects/academic-os2', destination: '/en/projects/campusos', permanent: true },
+      { source: '/projects/almanar-schedule-system', destination: '/projects/academicos', permanent: true },
+      { source: '/en/projects/almanar-schedule-system', destination: '/en/projects/academicos', permanent: true },
       { source: '/projects/manar-schedule-system', destination: '/projects/academicos', permanent: true },
       { source: '/en/projects/manar-schedule-system', destination: '/en/projects/academicos', permanent: true },
       { source: '/projects/ramzei-erp', destination: '/projects', permanent: true },
