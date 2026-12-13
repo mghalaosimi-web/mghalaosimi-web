@@ -69,7 +69,7 @@ try {
         assert.equal(await page.locator('.org-branch-project').count(), 1, 'Project search must return the matching product');
         await search.fill('');
         await page.locator('.org-filters button').nth(1).click();
-        assert.equal(await page.locator('.org-project-card').count(), 2, 'Category filter must return the two Retail & POS projects');
+        assert.equal(await page.locator('.org-branch-project').count(), 2, 'Category filter must return the two Retail & POS projects');
         await page.locator('.org-filters button').first().click();
 
         await page.locator('.org-action-primary').first().focus();
