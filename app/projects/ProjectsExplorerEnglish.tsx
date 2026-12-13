@@ -1,4 +1,5 @@
 'use client';
+import type { ReactNode } from 'react';
 import ProjectsCenterV2 from './ProjectsCenterV2';
 const copy:Record<string,{label:string;summary:string;status:string;contribution:string}>={
 'waynah':{label:'Yemen geographic discovery platform',summary:'A Yemen-focused geographic discovery and local-place directory that combines administrative and spatial context with verifiable information and a low-bandwidth experience.',status:'IN DEVELOPMENT · VERSION 0.12.0 DOCUMENTED',contribution:'Developed within the M.GH.AL ecosystem with documented geographic data, architecture and verification workflows.'},
@@ -21,4 +22,4 @@ const copy:Record<string,{label:string;summary:string;status:string;contribution
 'ciphersphere':{label:'Applied cryptography educational lab',summary:'An educational desktop application built with Python and PyQt6 to explore cryptographic algorithms and mathematical operations through interactive demonstrations.',status:'EDUCATIONAL PROJECT · DOCUMENTED IN README',contribution:'Developed as an educational application within M.GH.AL Education & Technology.'},
 'academicos':{label:'Manar Schedule System repository',summary:'The AcademicOS repository documents a product named Manar Schedule System: a platform for student and administrative schedules, schedule overrides, roles and notifications. It remains separate from CampusOS.',status:'SEPARATE REPOSITORY · README DESCRIBES MANAR SCHEDULE SYSTEM',contribution:'Maintained as a separate project identity from CampusOS.'}
 };
-export default function ProjectsExplorerEnglish(){return <ProjectsCenterV2 locale="en" detailBase="/en/projects/" englishCopy={copy}/>;}
+export default function ProjectsExplorerEnglish({children}:{children?:ReactNode}){return <><ProjectsCenterV2 locale="en" detailBase="/en/projects/" englishCopy={copy}>{children}</ProjectsCenterV2></>;}
