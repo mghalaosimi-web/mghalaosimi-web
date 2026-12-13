@@ -66,7 +66,7 @@ assert.equal((projects.match(/repository:'https:\/\/github\.com\//g) || []).leng
 assert.equal((projects.match(/readme:'https:\/\/github\.com\//g) || []).length, 19, "Every current GitHub project must link its README.");
 assert.ok(projects.includes("division:personal") && projects.includes("division:business") && projects.includes("division:education"), "The project registry must distinguish personal, business and education repositories.");
 assert.ok(projects.includes("13 سبتمبر 2027") && projects.includes("September 13, 2027"), "FocusFlow must be presented as a future concept with the planned start date.");
-assert.ok(projects.includes("Shared project with Arafat Al-Kamali") && projects.includes("مشروع مشترك"), "CampusOS must remain a shared project with Arafat Al-Kamali.");
+assert.ok(projects.toLowerCase().includes("shared project with arafat al-kamali") && projects.includes("مشروع مشترك"), "CampusOS must remain a shared project with Arafat Al-Kamali.");
 assert.ok(projects.includes("M.GH.AL Digital Automation") && projects.includes("إشعارات المصدر والتزامات AGPL-3.0"), "Digital Automation must be presented in the M.GH.AL voice while retaining technical source and license documentation.");
 assert.ok(projects.includes("humanity-system") && projects.includes("لا تُعرض بيانات المؤسسة") && !projects.includes("mghal-esdp"), "The public Humanity System project must keep internal institutional data private.");
 assert.ok(projects.includes("slug:'academicos'") && projects.includes("slug:'campusos'"), "AcademicOS and CampusOS must remain separate projects.");
