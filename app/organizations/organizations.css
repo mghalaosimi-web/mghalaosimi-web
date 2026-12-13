@@ -248,3 +248,11 @@ html[data-mghal-theme="light"] .org-page-footer{border-color:#CBD5E1}
 .org-branch-footer span:last-child{color:var(--org-accent)}
 @media(max-width:850px){.org-branch-grid{grid-template-columns:1fr;gap:16px}.org-branch-card{padding:15px}}
 @media(max-width:640px){.org-branch-brand img{width:54px;height:54px;flex-basis:54px}.org-branch-brand h3{font-size:17px}.org-branch-project{padding:13px!important}}
+
+.org-detail-project-footer>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.org-detail-project-footer>div>a{display:inline-flex;align-items:center;gap:6px;color:var(--org-accent);font-size:10px;font-weight:800}
+.org-detail-tech-tags{margin-top:12px}
+html[data-mghal-theme="light"] .org-branch-card{background:linear-gradient(155deg,#FFFFFF,#F8FAFC);box-shadow:0 10px 26px rgba(15,41,88,.06)}
+html[data-mghal-theme="light"] .org-branch-project{background:#FFFFFF!important;border-color:#CBD5E1!important}
+html[data-mghal-theme="light"] .org-branch-status{background:#FFF7ED}
+html[data-mghal-theme="light"] .org-branch-trunk:before{background:linear-gradient(#E5850A,rgba(229,133,10,.12))}
