@@ -108,17 +108,17 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
             OFFICIAL DIGITAL IDENTITY
             <span className="hv-overline-line"/>
           </div>
-          <p className="hv-role">FULL-STACK DEVELOPMENT <i>×</i> SOFTWARE ENGINEERING</p>
+          <p className="hv-role">FULL-STACK DEVELOPER <i>×</i> SOFTWARE ENGINEER <i>×</i> IT STUDENT</p>
           <h1 id="home-title">محمد غالب ناصر <span>العصيمي</span></h1>
           <a className="hv-hero-orcid" href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer">
             <span className="hv-orcid-mark">iD</span>
-            <span>المعرّف الأكاديمي الدولي للباحث</span>
+            <span>معرّف ORCID</span>
             <strong>0009-0000-6007-3170</strong>
             <ArrowUpRight size={14}/>
           </a>
           <h2>Building Systems.<br/><em>Engineering with Purpose.</em></h2>
           <p className="hv-intro">
-            أنا المطور محمد غالب العصيمي، واسمي الكامل محمد غالب ناصر العصيمي، وأستخدم الهوية المهنية M.GH.AL. أدرس بكالوريوس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا باليمن، وأعمل في تطوير البرمجيات وهندسة الأنظمة وبناء تطبيقات الويب والأنظمة المؤسسية والمنتجات الرقمية.
+            أنا محمد غالب ناصر العصيمي، مطوّر Full-Stack ومهندس برمجيات وطالب تقنية معلومات في كلية المنار للعلوم والتكنولوجيا باليمن. أعمل على تحليل المتطلبات وتصميم معمارية الأنظمة وبناء تطبيقات الويب والحلول المؤسسية والمنتجات الرقمية ضمن الهوية التقنية M.GH.AL.
           </p>
           <div className="hv-actions">
             <Link href="/projects" className="hv-button hv-button-primary">استكشف المشاريع <ArrowUpLeft size={17}/></Link>
@@ -161,8 +161,8 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
             <span className="hv-biography-signature">MOHAMMED GHALEB ALAOSIMI · M.GH.AL</span>
           </div>
           <div className="hv-biography-copy">
-            <p className="hv-biography-lead">أنا محمد غالب ناصر العصيمي، وأستخدم الهوية المهنية M.GH.AL. أدرس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا، وأطوّر البرمجيات والأنظمة الرقمية مع اهتمام بهندسة التطبيقات والأنظمة المؤسسية.</p>
-            <p>يركّز عملي واهتمامي على فهم المتطلبات، وتصميم بنية قابلة للصيانة، وتطوير تطبيقات الويب وواجهات API، وربط قواعد البيانات، وبناء حلول ERP وتجارب عربية ثنائية اللغة تراعي RTL. أعمل بالتقنيات والأدوات المثبتة في مشاريعي، وأميّز بين ما نُشر وما يزال قيد التطوير.</p>
+            <p className="hv-biography-lead">أدرس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا، وأطوّر البرمجيات والأنظمة الرقمية ضمن الهوية التقنية M.GH.AL.</p>
+            <p>أبدأ عملي بفهم المشكلة والمتطلبات، ثم أصمم بنية قابلة للصيانة وأطوّر تطبيقات الويب وواجهات API وأربط قواعد البيانات لبناء حلول عملية. وأحرص على وضوح حالة كل عمل والتمييز بين ما نُشر وما يزال قيد التطوير.</p>
             <Link href="/about" className="hv-text-link">التعرّف على السيرة والمسار الشخصي والأكاديمي <ArrowUpLeft size={16}/></Link>
           </div>
         </div>
