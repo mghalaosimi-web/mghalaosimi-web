@@ -16,7 +16,7 @@ assert.ok(shared.includes("function readSlugList"),"Stored preferences must be v
 assert.ok(shared.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),statusFor(p),featuredTitle(p),...p.stack]"),"English search must include localized labels, summaries and statuses.");
 assert.ok(shared.includes("<Link href={projectPath(p.slug)}>{t.open}</Link>"),"Library detail navigation must preserve Arabic and English route bases.");
 assert.ok(shared.includes("aria-pressed={category===item.id}")&&shared.includes("aria-pressed={onlySaved}"),"Category and saved-only filters must expose active state.");
-assert.ok(shared.includes("aria-pressed={libraryTab===")&&shared.includes("aria-expanded={showAll}"),"Library tabs and view-more control must expose their state.");
+assert.ok(shared.includes("aria-pressed={libraryTab===")&&shared.includes("visibleLibraryItems=libraryItems")&&!shared.includes("aria-expanded={showAll}"),"Library tabs must expose their state and all project records must be rendered without hidden pagination.");
 assert.ok(shared.includes("href={projectPath(p.slug)}"),"Project cards must navigate through native link semantics.");
 assert.ok(details.includes("generateStaticParams")&&details.includes("ProjectChapters"),"Project detail pages must expose static params and chapter navigation.");
 assert.ok(details.includes("p2-chapter-nav")&&details.includes("String(i+1).padStart(2,'0')"),"Project detail pages must expose numbered jump navigation.");
