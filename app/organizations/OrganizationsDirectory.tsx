@@ -118,6 +118,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
                         <div className="org-branch-status"><b>{isEn ? 'DOCUMENTED STATUS' : 'الحالة الموثقة'}</b><p>{isEn ? project.status : project.statusAr}</p></div>
                         {project.note && <p className="org-branch-note">{isEn ? project.note : project.noteAr || project.note}</p>}
                         <div className="p2-actions">
+                          <Link href={'/projects/' + project.id}>{isEn ? 'Project profile' : 'ملف المشروع'}</Link>
                           <a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub repository' : 'مستودع GitHub'} ↗</a>
                           <a href={project.readme} target="_blank" rel="noopener noreferrer">README ↗</a>
                         </div>
