@@ -9,7 +9,6 @@ const pages = [
 ];
 const requiredShared = [
   "/assets/education-page.css",
-  "Al-Manar College for Science and Technology",
   "https://mus.edu.ye/",
   "M.GH.AL Technology Ecosystem",
   "rel=\"canonical\"",
@@ -26,6 +25,7 @@ for (const page of pages) {
   assert.ok(html.includes(`lang="${page.locale}"`), `${page.path}: wrong language`);
   assert.ok(html.includes(`href="https://mghalaosimi-web.vercel.app${page.canonical}"`), `${page.path}: canonical mismatch`);
   assert.ok(html.includes("independent") || html.includes("مستقلة"), `${page.path}: institutional independence missing`);
+  assert.ok(html.includes(page.locale === "en" ? "Al-Manar College for Science and Technology" : "كلية المنار للعلوم والتكنولوجيا"), `${page.path}: institution name missing`);
   assert.ok(html.includes("aria-labelledby"), `${page.path}: semantic section labels missing`);
 }
 const ar = readFileSync("public/education.html", "utf8");
