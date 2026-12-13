@@ -237,18 +237,46 @@ Each link opens the public Credly badge record:
 
 ## 🚀 Featured Projects | أبرز المشاريع
 
-<table>
-  <thead><tr><th>Project</th><th>Description</th><th>Technologies</th></tr></thead>
-  <tbody>
-    <tr><td><a href="https://github.com/mghalaosimi-web/waynah"><b>WAYNAH | وَيْنَه؟</b></a></td><td>Trusted geographic discovery and local information platform for Yemen.</td><td>Next.js, TypeScript, PostgreSQL, PostGIS, Turborepo</td></tr>
-    <tr><td><a href="https://github.com/mghalaosimi-web/yemen-ai"><b>Yemen AI Platform</b></a></td><td>Bilingual AI platform with RAG, document research, and model orchestration.</td><td>Python, FastAPI, RAG</td></tr>
-    <tr><td><a href="https://github.com/mghalaosimi-web/mghal-content-os"><b>M.GH.AL Content OS</b></a></td><td>Arabic AI content planning, generation, review, and visual workflows; external publishing requires account integration and end-to-end verification.</td><td>Next.js, TypeScript, Gemini, Prisma</td></tr>
-    <tr><td><a href="https://github.com/mghalaosimi-web/CipherSphere"><b>CipherSphere</b></a></td><td>Interactive desktop cryptography learning and visualization lab.</td><td>Python, PyQt6</td></tr>
-    <tr><td><b>CryptoLab-X</b></td><td>Independent cryptography project, completed according to owner confirmation; public source and release evidence are not currently available.</td><td>Not documented</td></tr>
-    <tr><td><a href="https://github.com/mghalaosimi-web/focusflow"><b>FocusFlow</b></a></td><td>Mobile productivity app for tasks, Pomodoro, habits, and analytics.</td><td>Flutter, Dart, SQLite</td></tr>
-    <tr><td><a href="https://github.com/mghalaosimi-web/manar-schedule-system"><b>Manar Schedule System</b></a> / <a href="https://github.com/mghalaosimi-web/almanar-schedule-system">related repository</a></td><td>University academic scheduling and timetable management; two related repositories are listed together.</td><td>React, Node.js, Express, PostgreSQL, Prisma</td></tr>
-  </tbody>
-</table>
+| Project | Description | Technologies | Status |
+|---|---|---|---|
+| [**WAYNAH | وَيْنَه؟**](https://github.com/mghalaosimi-web/waynah) | Yemen-focused geographic discovery and local-place directory with verifiable information and low-bandwidth access. | Next.js, TypeScript, PostgreSQL, PostGIS | In development · v0.12.0 documented |
+| [**DEBWAN LIVE**](https://github.com/mghalaosimi-web/debwan-live) | Self-hosted live TV and video-on-demand platform with web and Android TV clients and media processing. | Go, PostgreSQL, Redis, Next.js, Kotlin, FFmpeg | Operationally ready per owner and user confirmation |
+| [**Yemen AI**](https://github.com/mghalaosimi-web/yemen-ai) | Bilingual AI and document-intelligence platform with RAG and model orchestration. | Python, FastAPI, RAG, Ollama | In development · target delivery October 10, 2027 |
+| [**M.GH.AL Content Studio**](https://github.com/mghalaosimi-web/mghal-content-os) | Arabic-first workspace for AI-assisted content creation, planning, review and visual workflows. | Next.js, TypeScript, Gemini, Prisma | Ready · minor tasks remain per owner confirmation |
+
+## Personal Project Repositories | مستودعات المشاريع الشخصية
+
+| Project | Description | Technologies / Status |
+|---|---|---|
+| [**Humanity System**](https://github.com/mghalaosimi-web/humanity-system) | Internal institutional operations platform. Public description intentionally excludes private institutional and beneficiary records. | Next.js, TypeScript, Prisma, PostgreSQL |
+| [**M.GH.AL Digital OS**](https://github.com/mghalaosimi-web/mghal-digital-os) | Digital workspace for projects, tasks, knowledge and content. | Next.js, Prisma, PostgreSQL, Upstash Redis · In development |
+| [**NASR MARKET PRO**](https://github.com/mghalaosimi-web/NASR-MARKET-PRO-) | Offline-first supermarket ERP, currently undergoing scope conversion from an earlier POS application. | Flutter, Dart, Riverpod, SQLite · In development |
+| [**FocusFlow**](https://github.com/mghalaosimi-web/focusflow) | Future productivity application for tasks, Pomodoro sessions, habits and daily insights. | Planned implementation start: September 13, 2027 |
+| [**M.GH.AL Digital Automation**](https://github.com/mghalaosimi-web/mghal-digital-automation) | Planned restructuring and customization of an open-source Postiz foundation for M.GH.AL content and publishing workflows. | Next.js, NestJS, Prisma, PostgreSQL · AGPL-3.0 notices retained |
+
+## Organization Branches | فروع المنظمات
+
+### M.GH.AL Business Systems
+
+| Project | Description | Technologies / Status |
+|---|---|---|
+| [**FixTrack**](https://github.com/M-GH-AL-Business-Systems/FixTrack.m.gh.al) | Phone-repair and retail POS with inventory, IMEI tracking and reporting. | Flutter, Dart, SQLite · v1.0.4 documented |
+| [**ABDULMALIK ERP**](https://github.com/M-GH-AL-Business-Systems/ABDULMALIK-STORE-PRO) | Offline-first ERP for phone retail, repair, inventory and point of sale. | Flutter, Dart, SQLite · In development |
+| [**Abdulmalik Store Management**](https://github.com/M-GH-AL-Business-Systems/abdulmalik-store-management) | Experimental desktop system for a telecommunications and electronics store. | Tauri, React, SQLite, Rust · Prototype |
+| [**AL-NASR**](https://github.com/M-GH-AL-Business-Systems/alnasr-supermarket-erp) | Supermarket and retail management foundation. | ERPNext, Frappe v16, X POS · Evaluation stage |
+| [**Procurax Enterprise**](https://github.com/M-GH-AL-Business-Systems/procurax-enterprise) | Enterprise Source-to-Pay platform. Its current technical foundation is documented as OpenS2P v0.7.0. | FastAPI, React, PostgreSQL · Apache 2.0 |
+
+### M.GH.AL Education & Technology
+
+| Project | Description | Technologies / Status |
+|---|---|---|
+| [**Al-Manar College Portal**](https://github.com/Alosimi-Education-Technology/almanar-college-portal) | Academic portal for student and administrative schedules, access control and notifications. The repository does not imply an official college partnership. | React, Node.js, Express, Prisma, PostgreSQL |
+| [**Yemen Universities Student System**](https://github.com/Alosimi-Education-Technology/yemen-universities-student-system) | Academic platform for student records, schedules, roles and notifications. | React, Node.js, Express, PostgreSQL · In development |
+| [**CampusOS**](https://github.com/Alosimi-Education-Technology/CampusOS) | Student companion for university life, courses, timetables, study plans and academic tools. Shared project with Arafat Al-Kamali. | Flutter, Dart, Clean Architecture, SQLite |
+| [**CipherSphere**](https://github.com/Alosimi-Education-Technology/CipherSphere) | Educational desktop lab for interactive cryptography and mathematical demonstrations. | Python, PyQt6 |
+| [**AcademicOS**](https://github.com/Alosimi-Education-Technology/AcademicOS) | Separate repository whose README describes the Manar Schedule System. It remains distinct from CampusOS. | React, Node.js, Express, PostgreSQL |
+
+Every project entry links to its public repository; the README in each repository is the primary source for its documented scope, technologies and current implementation boundaries.
 
 <p align="center">
   <a href="https://github.com/mghalaosimi-web?tab=repositories">
@@ -341,8 +369,8 @@ Each link opens the public Credly badge record:
 ## M.GH.AL Official Links | الروابط الرسمية الموحدة
 
 - **M.GH.AL Technology Ecosystem:** https://github.com/mghalaosimi-web
-- **Alaosimi Business Systems:** https://github.com/M-GH-AL-Business-Systems
-- **Alosimi Education & Technology:** https://github.com/Alosimi-Education-Technology
+- **M.GH.AL Business Systems:** https://github.com/M-GH-AL-Business-Systems
+- **M.GH.AL Education & Technology:** https://github.com/Alosimi-Education-Technology
 - **Official Website:** https://mghalaosimi-web.vercel.app
 - **LinkedIn:** https://www.linkedin.com/in/mohammed-alaosimi-038155443/
 - **ORCID:** https://orcid.org/0009-0000-6007-3170

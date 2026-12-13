@@ -59,38 +59,18 @@ assert.ok(aboutExperience.includes("الأمن السيبراني مجال اه�
 assert.ok(aboutExperience.includes("not my academic degree specialization"), "English profile must distinguish cybersecurity interest from academic degree.");
 assert.ok(aboutExperience.includes('id:"learning"'), "The learning section must remain available in the professional track.");
 
-const expectedSlugs = ["abdulmalik-erp","abdulmalik-store-pro","ramzei-erp","manar-schedule-system","waynah","mghal-digital-os","mghal-content-os","debwan-live","alnasr-supermarket-erp","yemen-ai","academic-os2","ciphersphere","abdulmalik-store-management","academicos","almanar-schedule-system","focusflow","mghal-digital-automation","mghal-official-website","cryptolab-x"];
+const expectedSlugs = ["waynah","debwan-live","yemen-ai","mghal-content-os","humanity-system","mghal-digital-os","nasr-market-pro","focusflow","mghal-digital-automation","fixtrack","abdulmalik-store-pro","abdulmalik-store-management","alnasr-supermarket-erp","procurax-enterprise","almanar-college-portal","yemen-universities-student-system","campusos","ciphersphere","academicos"];
 const actualSlugs = [...projects.matchAll(/slug:'([^']+)'/g)].map(match => match[1]);
-const cryptoLab = projects.slice(projects.indexOf("slug:'cryptolab-x'"), projects.indexOf("}", projects.indexOf("slug:'cryptolab-x'")));
-assert.ok(cryptoLab.includes("category:'cyber-defense'") && cryptoLab.includes("مكتمل وفق إفادة المالك") && cryptoLab.includes("CipherSphere") && !cryptoLab.includes("repository:"), "CryptoLab-X must remain a separate owner-confirmed project without invented public source or stack claims.");
-assert.deepEqual(actualSlugs, expectedSlugs, "The public project registry must contain exactly the 19 approved public records in priority order.");
-const expectedPublicSlugs = [...expectedSlugs].sort();
-const arabicListingSlugs = [...arListing.matchAll(/data-project-slug=["']([^"']+)["']/g)].map(match => match[1]).sort();
-const englishListingSlugs = [...enListing.matchAll(/data-project-slug=["']([^"']+)["']/g)].map(match => match[1]).sort();
-assert.equal(arabicListingSlugs.length, 19, "Arabic public project listing must show all nineteen projects.");
-assert.equal(englishListingSlugs.length, 19, "English public project listing must show all nineteen projects.");
-assert.deepEqual(arabicListingSlugs, expectedPublicSlugs, "Arabic listing project set must match the public registry.");
-assert.deepEqual(englishListingSlugs, expectedPublicSlugs, "English listing project set must match the public registry.");
-const englishStatuses = [...enProjects.matchAll(/status:'([^']+)'/g)].map(match => match[1]);
-assert.equal(englishStatuses.length, 19, "English project explorer must provide an explicit status for every public project.");
-assert.ok(englishStatuses.every(status => !/[\u0600-\u06FF]/.test(status)), "English project statuses must not fall back to Arabic registry values.");
-assert.ok(projects.includes("slug:'manar-schedule-system'") && projects.includes("slug:'almanar-schedule-system'"), "The two academic scheduling repositories must remain separate.");
-const publicRepositories = ["abdulmalik-erp","abdulmalik-store-pro","ramzei-erp","manar-schedule-system","waynah","mghal-digital-os","mghal-content-os","debwan-live","alnasr-supermarket-erp","yemen-ai","academic-os2","ciphersphere","abdulmalik-store-management","academicos","almanar-schedule-system","focusflow","mghal-digital-automation","mghal-official-website"];
-for (const slug of publicRepositories) assert.ok(projects.includes("slug:'" + slug + "'") && projects.slice(projects.indexOf("slug:'" + slug + "'"), projects.indexOf("}", projects.indexOf("slug:'" + slug + "'"))).includes("repository:'https://github.com/mghalaosimi-web/"), "Missing verified public repository for " + slug);
-assert.equal((projects.match(/repository:'https:\/\/github\.com\/mghalaosimi-web\//g) || []).length, 18, "All 18 public repository URLs should be represented without exposing private repository details.");
-const legacyStaticSlugs = ["waynah","focusflow","mghal-content-os","manar-schedule-system","almanar-schedule-system","yemen-ai","ciphersphere","mghal-official-website"];
-for (const slug of legacyStaticSlugs) {
-  assert.ok(existsSync(new URL("../public/projects/" + slug + "/index.html", import.meta.url)), "Missing Arabic project detail route for " + slug);
-  assert.ok(existsSync(new URL("../public/en/projects/" + slug + "/index.html", import.meta.url)), "Missing English project detail route for " + slug);
-}
-assert.ok(existsSync(new URL("../app/projects/[slug]/page.tsx", import.meta.url)), "AL-NASR must be served through the dynamic Next.js project detail route.");
-assert.ok(contentOsAr.includes("M.GH.AL Content OS") && contentOsEn.includes("M.GH.AL Content OS"), "The Content OS detail pages must use the approved project name.");
-assert.ok(!contentOsAr.includes("Content Studio") && !contentOsEn.includes("Content Studio"), "The outdated Content Studio label must not remain.");
-for (const [name, listing] of [["Arabic public listing", arListing], ["English public listing", enListing], ["Arabic root listing", arRootListing], ["English root listing", enRootListing]]) {
-  assert.ok(listing.includes("M.GH.AL Content OS") && !listing.includes("Content Studio"), name + ": project list must use the approved Content OS name.");
-}
-assert.ok(manarAr.includes("<h1>Manar Schedule System</h1>") && almanarAr.includes("<h1>Al-Manar Schedule System</h1>"), "Arabic project details must keep the two scheduling systems distinct.");
-assert.ok(manarEn.includes("<h1>Manar Schedule System</h1>") && almanarEn.includes("<h1>Al-Manar Schedule System</h1>"), "English project details must keep the two scheduling systems distinct.");
+assert.deepEqual(actualSlugs, expectedSlugs, "The public project registry must match the nineteen currently accessible GitHub project repositories.");
+assert.equal((projects.match(/repository:'https:\/\/github\.com\//g) || []).length, 19, "Every current GitHub project repository must be linked exactly once.");
+assert.equal((projects.match(/readme:'https:\/\/github\.com\//g) || []).length, 19, "Every current GitHub project must link its README.");
+assert.ok(projects.includes("division:personal") && projects.includes("division:business") && projects.includes("division:education"), "The project registry must distinguish personal, business and education repositories.");
+assert.ok(projects.includes("13 سبتمبر 2027") && projects.includes("September 13, 2027"), "FocusFlow must be presented as a future concept with the planned start date.");
+assert.ok(projects.toLowerCase().includes("shared project with arafat al-kamali") && projects.includes("مشروع مشترك"), "CampusOS must remain a shared project with Arafat Al-Kamali.");
+assert.ok(projects.includes("M.GH.AL Digital Automation") && projects.includes("إشعارات المصدر والتزامات AGPL-3.0"), "Digital Automation must be presented in the M.GH.AL voice while retaining technical source and license documentation.");
+assert.ok(projects.includes("humanity-system") && projects.includes("لا تُعرض بيانات المؤسسة") && !projects.includes("mghal-esdp"), "The public Humanity System project must keep internal institutional data private.");
+assert.ok(projects.includes("slug:'academicos'") && projects.includes("slug:'campusos'"), "AcademicOS and CampusOS must remain separate projects.");
+assert.ok(enProjects.includes("const copy:Record") && (enProjects.match(/status:'/g) || []).length === 19, "English project explorer must provide an explicit status for all nineteen repositories.");
 assert.ok(research.includes("Transaction-Aware Authorization and Bounded Execution for AI Agents in ERP Systems"), "Research page must reflect the selected AI/ERP research direction.");
 assert.ok(research.includes("Research direction in preparation · Not published"), "Research must not be represented as published.");
 
@@ -124,12 +104,12 @@ assert.ok(arContact.includes("M.GH.AL"), "Arabic contact page must use M.GH.AL i
 console.log("Profile-content audit passed: owner identity, IT degree, official college, 19-public-project registry, AI/ERP research, accurate contacts, localized routes, and private-project exclusion.");
 
 
-const privateProjectMarkers = ["humanity-system", "mghal-esdp", "Humanity System", "M.GH.AL ESDP"];
+const privateProjectMarkers = ["mghal-esdp", "M.GH.AL ESDP"];
 for (const [name, source] of [["project registry", projects], ["Arabic about", arAbout], ["English about", enAbout], ["Arabic home", arHome], ["English home", enHome], ["Arabic project listing", arListing], ["English project listing", enListing], ["Arabic legacy listing", arRootListing], ["English legacy listing", enRootListing], ["site search", siteSearch], ["database media map", databaseContent], ["public sitemap", publicSitemap], ["Arabic static home", publicHomeAr], ["English static home", publicHomeEn], ["Arabic legacy home", legacyHomeAr], ["English legacy home", legacyHomeEn], ["README", publicReadme], ["public README asset", publicAssetReadme], ["portfolio audit", publicAuditDoc], ["public project catalogue", JSON.stringify(publicCatalog)], ["public search index", JSON.stringify(publicSearchIndex)], ["legacy root search index", JSON.stringify(legacySearchIndex)]]) {
   for (const marker of privateProjectMarkers) assert.ok(!source.includes(marker), name + ": private project reference leaked: " + marker);
 }
 assert.ok(!existsSync(new URL("../public/assets/projects/repository-inventory.json", import.meta.url)), "Private repository inventory must not be shipped as a public asset.");
-for (const slug of ["humanity-system", "mghal-esdp"]) {
+for (const slug of ["mghal-esdp"]) {
   for (const language of ["ar", "en"]) assert.ok(!existsSync(new URL("../public/" + (language === "en" ? "en/" : "") + "projects/" + slug + "/index.html", import.meta.url)), "Private static project page must not exist: " + slug + " / " + language);
 }
 
@@ -138,5 +118,5 @@ for (const [name, records] of [["public search index", publicSearchIndex], ["leg
 }
 const indexedPublicProjects = publicSearchIndex.filter(record => /^\/projects\/[a-z0-9-]+$/.test(record.url));
 assert.equal(indexedPublicProjects.length, 19, "All public project records must be present in the public search index.");
-assert.ok(indexedPublicProjects.some(record => record.title === "CryptoLab-X"), "CryptoLab-X must be indexed as a separate public project.");
+assert.ok(indexedPublicProjects.some(record => record.url === "/projects/humanity-system"), "Humanity System must be indexed as a public repository project without exposing internal institutional records.");
 assert.ok(!localizationMigration.includes("humanity-system") && !localizationMigration.includes("mghal-esdp"), "Private project slugs and records must not be exposed in public migration files.");

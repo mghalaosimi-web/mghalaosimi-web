@@ -155,3 +155,7 @@ html[data-mghal-theme="light"] .projects-v2 .p2-view-more{background:#0F2958;col
 
 .projects-v2 button:focus-visible,.projects-v2 a:focus-visible,.projects-v2 input:focus-visible,.projects-v2 select:focus-visible{outline:2px solid var(--mghal-color-focus,#D4AF37);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.projects-v2 *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.p2-contribution-note{margin-top:14px;padding:13px 15px;border-inline-start:3px solid var(--mghal-color-gold);border-radius:7px;background:rgba(183,155,104,.07)}
+.p2-contribution-note>b{color:var(--mghal-color-focus);font-size:10px;font-weight:800}
+.p2-contribution-note>p{margin:6px 0 0;color:var(--mghal-color-muted);font-size:11px;line-height:1.9}

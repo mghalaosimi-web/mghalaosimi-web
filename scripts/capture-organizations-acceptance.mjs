@@ -25,8 +25,8 @@ try {
 
   browser = await chromium.launch({ headless: true });
   const locales = [
-    { id: 'ar', heading: 'المنظمات', business: 'العصيمي للأنظمة التجارية', education: 'العصيمي للتعليم والتقنية' },
-    { id: 'en', heading: 'Organizations', business: 'Alaosimi Business Systems', education: 'Alaosimi Education & Technology' },
+    { id: 'ar', heading: 'المنظمات', business: 'M.GH.AL للأنظمة التجارية', education: 'M.GH.AL للتعليم والتقنية' },
+    { id: 'en', heading: 'Organizations', business: 'M.GH.AL Business Systems', education: 'M.GH.AL Education & Technology' },
   ];
   const themes = ['dark', 'light'];
   const viewports = [
@@ -53,23 +53,23 @@ try {
         await page.waitForFunction((value) => document.documentElement.getAttribute('data-mghal-theme') === value, theme);
         assert.equal(await page.locator('html').getAttribute('data-mghal-theme'), theme, locale.id + ' directory theme did not apply');
         assert.ok((await page.locator('h1').first().textContent()).includes(locale.heading), locale.id + ' directory heading did not render');
-        assert.equal(await page.locator('.org-organization-card').count(), 2, 'Exactly two organization cards must render');
-        assert.equal(await page.locator('.org-project-card').count(), 10, 'Exactly ten project cards must render');
+        assert.equal(await page.locator('.org-branch-card').count(), 2, 'Exactly two organization branches must render');
+        assert.equal(await page.locator('.org-branch-project').count(), 10, 'Exactly ten project cards must render');
         const directoryOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
         assert.equal(directoryOverflow, false, locale.id + ' directory has horizontal overflow at ' + viewport.id + 'px');
 
-        const logoImages = await page.locator('.org-organization-brand img').evaluateAll((nodes) => {
+        const logoImages = await page.locator('.org-branch-brand img').evaluateAll((nodes) => {
           nodes.forEach((node) => { node.loading = 'eager'; });
           return Promise.all(nodes.map((node) => node.decode().then(() => node.naturalWidth > 0).catch(() => false)));
         });
         assert.ok(logoImages.every(Boolean), locale.id + ' organization logos must load from the official .github assets');
 
-        const search = page.getByRole('textbox', { name: locale.id === 'en' ? 'Search projects' : 'البحث في المشاريع' });
+        const search = page.getByRole('textbox', { name: locale.id === 'en' ? 'Search organization projects' : 'البحث في مشاريع المنظمات' });
         await search.fill('OpenS2P');
-        assert.equal(await page.locator('.org-project-card').count(), 1, 'Project search must return the matching product');
+        assert.equal(await page.locator('.org-branch-project').count(), 1, 'Project search must return the matching product');
         await search.fill('');
         await page.locator('.org-filters button').nth(1).click();
-        assert.equal(await page.locator('.org-project-card').count(), 2, 'Category filter must return the two Retail & POS projects');
+        assert.equal(await page.locator('.org-branch-project').count(), 2, 'Category filter must return the two Retail & POS projects');
         await page.locator('.org-filters button').first().click();
 
         await page.locator('.org-action-primary').first().focus();
