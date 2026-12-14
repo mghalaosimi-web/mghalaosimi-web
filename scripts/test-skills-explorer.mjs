@@ -18,8 +18,8 @@ const evidenceBlock=explorer.match(/const skillEvidence:Record<string,SkillEvide
 assert.ok(evidenceBlock,'Every skill must have an explicit evidence classification.');
 const evidenceKeys=[...evidenceBlock[1].matchAll(/^\s*'?(.*?)'?:'(project|practice|learning)'[,]?$/gm)].map(match=>match[1]);
 assert.deepEqual([...evidenceKeys].sort(),[...skills].sort(),'Every displayed skill must have exactly one evidence classification.');
-const projectStacks=[...projectData.matchAll(/stack:\\[([^\\]]*)\\]/g)].flatMap(match=>[...match[1].matchAll(/'([^']+)'/g)].map(item=>item[1]));
-const projectEvidenceKeys=[...evidenceBlock[1].matchAll(/^\\s*'?(.*?)'?:'project'[,]?$/gm)].map(match=>match[1]);
+const projectStacks=[...projectData.matchAll(/stack:\[([^\]]*)\]/g)].flatMap(match=>[...match[1].matchAll(/'([^']+)'/g)].map(item=>item[1]));
+const projectEvidenceKeys=[...evidenceBlock[1].matchAll(/^\s*'?(.*?)'?:'project'[,]?$/gm)].map(match=>match[1]);
 for(const skill of projectEvidenceKeys)assert.ok(projectStacks.includes(skill),'Project evidence must match an exact technology in at least one recorded project stack: '+skill+'.');
 assert.ok(evidenceBlock[1].includes("'C#':'learning'"),'Unverified C# proficiency must remain classified as a learning focus.');
 assert.ok(evidenceBlock[1].includes("TypeScript:'project'"),'Verified project-stack technologies must be marked as project records.');
