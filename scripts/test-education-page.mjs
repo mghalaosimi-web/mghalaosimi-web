@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 const pages = [
   { path: "public/education.html", locale: "ar", canonical: "/education" },
   { path: "public/en/education.html", locale: "en", canonical: "/en/education" },
-  { path: "education.html", locale: "ar", canonical: "/education.html" },
-  { path: "en/education.html", locale: "en", canonical: "/en/education.html" },
+  { path: "education.html", locale: "ar", canonical: "/education" },
+  { path: "en/education.html", locale: "en", canonical: "/en/education" },
 ];
 const requiredShared = [
   "/assets/education-page.css",
