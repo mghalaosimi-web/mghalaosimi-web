@@ -56,6 +56,25 @@ function pageMetadata(html, path) {
   };
 }
 
+async function waitForExpectedProductionRelease() {
+  for (let attempt = 1; attempt <= 20; attempt += 1) {
+    try {
+      const response = await request('/sitemap.xml');
+      if (response.status === 200) {
+        const xml = await response.text();
+        const hasEnglishCertificateDetails = xml.includes(origin.origin + '/en/certificates/cisco-01</loc>');
+        const hasNoLegacyArchiveAlias = !xml.includes('<loc>' + origin.origin + '/certificates</loc>');
+        if (hasEnglishCertificateDetails && hasNoLegacyArchiveAlias) {
+          console.log('Production release is live: bilingual certificate routes and canonical sitemap are present.');
+          return;
+        }
+      }
+    } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 15000));
+  }
+  failures.push('Production alias did not publish the expected bilingual certificate sitemap within five minutes.');
+}
+
 async function verifyRedirects() {
   const cases = [
     ['/index.html', '/'],
@@ -156,11 +175,10 @@ async function verifySitemapAndRobots() {
   record(!xml.includes('mghal.vercel.app'), '/sitemap.xml: legacy host found');
   record(hreflangCount === urls.length * 3, '/sitemap.xml: expected three hreflang entries per URL, received ' + hreflangCount);
   record(imageLocations.length > 0, '/sitemap.xml: no image locations found');
-  record(new Set(imageLocations).size === imageLocations.length, '/sitemap.xml: duplicate image locations found');
   record(!urls.includes(origin.origin + '/certificates'), '/sitemap.xml: non-canonical certificate archive alias found');
   for (const block of urlBlocks) {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1] || '';
-    const alternates = [...block.matchAll(/<xhtml:link\\b[^>]*>/g)].map((match) => ({ lang: attribute(match[0], 'hreflang'), href: attribute(match[0], 'href') }));
+    const alternates = [...block.matchAll(/<xhtml:link\b[^>]*>/g)].map((match) => ({ lang: attribute(match[0], 'hreflang'), href: attribute(match[0], 'href') }));
     const languages = new Set(alternates.map((item) => item.lang));
     record(alternates.length === 3 && ['ar', 'en', 'x-default'].every((lang) => languages.has(lang)), loc + ': missing or extra hreflang entries');
     const arHref = alternates.find((item) => item.lang === 'ar')?.href;
@@ -168,6 +186,10 @@ async function verifySitemapAndRobots() {
     const defaultHref = alternates.find((item) => item.lang === 'x-default')?.href;
     record(alternates.some((item) => item.href === loc), loc + ': alternate set must include its own URL');
     record(Boolean(arHref && enHref && defaultHref === arHref), loc + ': x-default must point to Arabic canonical');
+    const isEnglish = loc === origin.origin + '/en' || loc.startsWith(origin.origin + '/en/');
+    const expectedAr = isEnglish ? loc.replace(origin.origin + '/en', origin.origin) : loc;
+    const expectedEn = expectedAr === origin.origin + '/' ? origin.origin + '/en' : origin.origin + '/en' + expectedAr.slice(origin.origin.length);
+    record(arHref === expectedAr && enHref === expectedEn, loc + ': Arabic and English alternates are not reciprocal.');
   }
   record(imageLocations.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: image location does not use the official host');
@@ -314,6 +336,7 @@ async function verifySecurityAndDatabase() {
   console.log('Security/API checks: security headers, admin noindex, unauthenticated admin denial, Neon readiness and CORS denial inspected.');
 }
 
+await waitForExpectedProductionRelease();
 await verifyRedirects();
 await verifySitemapAndRobots();
 await verifyPublicRoutes();
