@@ -180,6 +180,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
   const [active,setActive]=useState('all');
   const [query,setQuery]=useState('');
   const [expanded,setExpanded]=useState<string[]>(['engineering','systems']);
+  const hasQuery=query.trim().length>0;
   const visible=useMemo(()=>{
     const term=query.trim().toLowerCase();
     return domains
@@ -270,7 +271,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
     <section className="sk-domain-list" aria-live="polite" aria-relevant="additions text">
       {visible.map((domain,index)=>{
         const Icon=domain.Icon;
-        const isOpen=expanded.includes(domain.id)||query.length>0;
+        const isOpen=expanded.includes(domain.id)||hasQuery;
         return <article className="sk-domain" key={domain.id}>
           <button className="sk-domain-toggle" type="button" aria-expanded={isOpen} aria-controls={`sk-domain-${domain.id}`} onClick={()=>toggle(domain.id)}>
             <span className="sk-domain-icon"><Icon/></span>
