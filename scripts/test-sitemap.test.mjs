@@ -53,6 +53,12 @@ test('URLs are unique and use the official host',()=>{
 });
 test('robots references the official sitemap',()=>assert.ok(robots.includes('Sitemap: '+base+'/sitemap.xml')));
 
+test('sitemap excludes the legacy certificate archive alias while preserving standalone certificate detail URLs',()=>{
+ assert.ok(!sitemap.includes('<loc>'+base+'/certificates</loc>'),'non-canonical /certificates archive alias must not be advertised.');
+ assert.ok(sitemap.includes('<loc>'+base+'/credentials</loc>'),'canonical credentials archive must remain in the sitemap.');
+ assert.ok(sitemap.includes('<loc>'+base+'/certificates/cisco-01</loc>'),'standalone certificate detail pages must remain discoverable.');
+});
+
 
 test('photo gallery routes expose exactly the nine curated gallery images',()=>{
  for(const path of ['/photos','/en/photos']) assert.ok(locations.has(base+path),'missing '+path);
