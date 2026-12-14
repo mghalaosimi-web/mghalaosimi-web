@@ -25,6 +25,8 @@ assert.ok(explorer.includes('aria-controls={`sk-domain-${domain.id}`}'),'Skill d
 assert.ok(explorer.includes('role="region" aria-label={en?domain.en:domain.title} hidden={!isOpen}'),'Expanded skill groups must expose accessible named regions and remain hidden when collapsed.');
 assert.ok(explorer.includes('aria-live="polite"'),'Search/filter result updates must be announced politely.');
 assert.ok(explorer.includes('aria-pressed={active===filter.id}'),'Domain filters must expose their active state.');
+assert.ok(explorer.includes('const hasQuery=query.trim().length>0;'),'Only a non-empty trimmed search term may force matching skill groups open.');
+assert.ok(explorer.includes('expanded.includes(domain.id)||hasQuery'),'Whitespace-only search must preserve the user's manual disclosure state.');
 assert.ok(explorer.includes('evidenceLabels[en?\'en\':\'ar\']'),'Evidence labels must be localized.');
 assert.ok(explorer.includes('className="sk-project-status"')&&explorer.includes('className="sk-project-stack"'),'Project cards must show status and technology context.');
 assert.ok(explorer.includes('featuredProjectCopy[project.slug]?.summaryEn'),'Featured project summaries and statuses must be localized in English.');
