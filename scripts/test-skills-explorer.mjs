@@ -45,6 +45,7 @@ for(const color of ['#FFFFFF','#0F2958','#1E3A8A','#E5850A','#D4AF37'])assert.ok
 assert.ok(skillsCss.includes('.sk-level.is-project')&&skillsCss.includes('.sk-level.is-practice')&&skillsCss.includes('.sk-level.is-learning'),'Evidence states must have distinct semantic styles.');
 assert.doesNotMatch(skillsCss,/rgba\(107,171,145|#(?:16a34a|22c55e|10b981)/i,'Skills status colors must not use green.');
 assert.ok(skillsCss.includes('.sk-domain-toggle:focus-visible')&&skillsCss.includes('@media(prefers-reduced-motion:reduce)'),'Keyboard focus and reduced-motion preferences must be supported.');
+assert.ok(skillsCss.includes('.sk-skill-projects>a')&&skillsCss.includes('html[data-mghal-theme="light"] .sk-skill-projects>a'),'Project evidence links must remain legible in dark and light themes.');
 assert.ok(skillsCss.includes('text-align:start'),'Domain controls must respect both RTL and LTR reading directions.');
 assert.ok(skillsCss.includes('@media(max-width:390px)'),'The skills page must include a narrow mobile layout check.');
 
