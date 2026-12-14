@@ -53,6 +53,21 @@ test('URLs are unique and use the official host',()=>{
 });
 test('robots references the official sitemap',()=>assert.ok(robots.includes('Sitemap: '+base+'/sitemap.xml')));
 
+test('all 26 certificate details are published as reciprocal Arabic and English URL pairs',()=>{
+ const source=readFileSync(new URL('../lib/credentials-data.ts',import.meta.url),'utf8');
+ const slugs=[...source.matchAll(/\{id:'([a-z0-9-]+)'/g)].map(match=>match[1]);
+ assert.equal(slugs.length,26);
+ for(const slug of slugs){
+  const ar=base+'/certificates/'+slug;
+  const en=base+'/en/certificates/'+slug;
+  assert.ok(locations.has(ar),'missing '+ar);
+  assert.ok(locations.has(en),'missing '+en);
+  for(const [lang,url] of [['ar',ar],['en',en],['x-default',ar]]){
+   assert.ok(sitemap.includes('hreflang="'+lang+'" href="'+url+'"'),'missing '+lang+' alternate for '+slug);
+  }
+ }
+});
+
 test('sitemap excludes the legacy certificate archive alias while preserving standalone certificate detail URLs',()=>{
  assert.ok(!sitemap.includes('<loc>'+base+'/certificates</loc>'),'non-canonical /certificates archive alias must not be advertised.');
  assert.ok(sitemap.includes('<loc>'+base+'/credentials</loc>'),'canonical credentials archive must remain in the sitemap.');
