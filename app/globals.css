@@ -2232,3 +2232,11 @@ a:active {
 
 /* External engagement widgets mount into this stable post-hydration slot. */
 #mghal-engagement-slot{display:contents}
+
+/* Skills: connect project-backed technologies to their recorded project details. */
+.sk-skill-projects{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sk-skill-projects>span{color:#9ba9a8;font-size:8px}
+.sk-skill-projects>a{display:inline-flex;align-items:center;padding:3px 6px;border:1px solid rgba(212,175,55,.22);border-radius:4px;color:#D4AF37;font-size:8px;text-decoration:underline;text-underline-offset:2px}
+.sk-skill-projects>a:hover{border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.07)}
+html[data-mghal-theme="light"] .sk-skill-projects>span{color:#52627A}
+html[data-mghal-theme="light"] .sk-skill-projects>a{border-color:rgba(30,58,138,.2);color:#1E3A8A}
