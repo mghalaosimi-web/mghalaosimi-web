@@ -6,8 +6,8 @@
   const english = document.documentElement.lang.toLowerCase().startsWith("en");
   const prefix = english ? "/en" : "";
   const items = english
-    ? [["Home", "/en/"], ["Identity", "/en/profile"], ["Projects", "/en/projects"], ["Credentials", "/en/credentials"], ["Skills", "/en/skills"], ["Achievements", "/en/achievements"], ["Knowledge", "/en/knowledge"], ["Education", "/en/education"], ["Contact", "/en/contact"]]
-    : [["الرئيسية", "/"], ["الهوية", "/profile"], ["المشاريع", "/projects"], ["الشهادات", "/credentials"], ["المهارات", "/skills"], ["الإنجازات", "/achievements"], ["المعرفة", "/knowledge"], ["التعليم", "/education"], ["التواصل", "/contact"]];
+    ? [["Home", "/en/"], ["About", "/en/about"], ["Skills", "/en/skills"], ["Projects", "/en/projects"], ["Organizations", "/en/organizations"], ["Labs", "/en/labs"], ["Research", "/en/research"], ["Credentials", "/en/credentials"], ["Photos", "/en/photos"], ["Diaries", "/en/diaries"], ["Contact", "/en/contact"]]
+    : [["الرئيسية", "/"], ["نبذة عني", "/about"], ["المهارات", "/skills"], ["المشاريع", "/projects"], ["المنظمات", "/organizations"], ["المعامل", "/labs"], ["الأبحاث", "/research"], ["الشهادات", "/credentials"], ["الصور", "/photos"], ["اليوميات", "/diaries"], ["التواصل", "/contact"]];
   let links = nav.querySelector(".navlinks, .links");
   if (!links) {
     links = document.createElement("nav");
@@ -39,13 +39,7 @@
       if (/^\/(?:en\/)?(?:profile|projects|skills|education|achievements|knowledge|contact|resume|showcase)$/.test(href) || a.textContent.trim() === "English" || a.textContent.trim() === "العربية") a.remove();
     }
   });
-  if (!nav.querySelector(".nav-resume")) {
-    const a = document.createElement("a");
-    a.className = "btn secondary nav-resume";
-    a.href = prefix + "/resume";
-    a.textContent = english ? "Résumé ↗" : "السيرة الذاتية ↗";
-    nav.append(a);
-  }
+
 })();
 
 ;(() => {
