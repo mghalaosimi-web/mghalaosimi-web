@@ -5,6 +5,7 @@ import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 import {ArrowLeft,ArrowUpLeft,ArrowUpRight,BrainCircuit,Code2,Github,GraduationCap,Instagram,Layers3,Linkedin,LockKeyhole,Mail,MessageSquareText,Microscope,ShieldCheck,Video,MessageCircle,Phone} from 'lucide-react';
 import ContactForm from '../../components/ContactForm';
 import SiteEditorialDepth from '../components/SiteEditorialDepth';
+import EcosystemOrganizations from '../components/EcosystemOrganizations';
 import styles from './contact.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -68,6 +69,7 @@ function ContactPageArabic(){
    </div>
   </section>
 
+  <EcosystemOrganizations locale="ar"/>
   <section className={styles.messageSection} id="send-message">
    <div className={styles.messageIntro}>
     <span className={styles.sectionIndex}>02 / SEND A MESSAGE</span>
