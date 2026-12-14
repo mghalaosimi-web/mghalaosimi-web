@@ -2233,6 +2233,29 @@ a:active {
 /* External engagement widgets mount into this stable post-hydration slot. */
 #mghal-engagement-slot{display:contents}
 
+
+/* Shared M.GH.AL organization links across homepage and contact pages. */
+.mghal-ecosystem{max-width:1240px;margin:30px auto;padding:68px 28px;border-top:1px solid var(--mghal-color-border,rgba(212,175,55,.2));color:var(--mghal-color-text,#f4f6fb)}
+.mghal-ecosystem-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.mghal-ecosystem-kicker{display:block;color:#D4AF37;font:700 9px/1.6 Arial,sans-serif;letter-spacing:.14em}
+.mghal-ecosystem-heading h2{margin:12px 0;font-size:clamp(25px,3.3vw,39px);line-height:1.35;font-weight:800}
+.mghal-ecosystem-heading h2 em{color:#D4AF37;font-style:normal}
+.mghal-ecosystem-heading p{max-width:680px;margin:0;color:var(--mghal-color-muted,#aab5c5);font-size:13px;line-height:1.9}
+.mghal-ecosystem-directory{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#D4AF37;font-size:12px}
+.mghal-ecosystem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mghal-ecosystem-card{min-width:0;padding:22px;border:1px solid rgba(212,175,55,.2);background:linear-gradient(145deg,rgba(20,37,57,.68),rgba(8,18,32,.45))}
+.mghal-ecosystem-card-top{display:flex;justify-content:space-between;align-items:center;color:#D4AF37}
+.mghal-ecosystem-card-top span{font:9px Arial,sans-serif;letter-spacing:.12em;color:var(--mghal-color-muted,#aab5c5)}
+.mghal-ecosystem-focus{display:block;margin-top:23px;color:#D4AF37;font:9px Arial,sans-serif;letter-spacing:.1em}
+.mghal-ecosystem-card h3{margin:8px 0;font-size:19px;line-height:1.5}
+.mghal-ecosystem-card p{min-height:58px;margin:0;color:var(--mghal-color-muted,#aab5c5);font-size:12px;line-height:1.9}
+.mghal-ecosystem-card>a{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding-top:13px;border-top:1px solid rgba(212,175,55,.18);color:#D4AF37;font-size:11px}
+.mghal-ecosystem-card>a svg:last-child{margin-inline-start:5px}
+html[data-mghal-theme="light"] .mghal-ecosystem-card{background:#fff;border-color:rgba(30,58,138,.16)}
+html[data-mghal-theme="light"] .mghal-ecosystem-card-top,html[data-mghal-theme="light"] .mghal-ecosystem-card>a{color:#1E3A8A}
+html[data-mghal-theme="light"] .mghal-ecosystem-kicker,html[data-mghal-theme="light"] .mghal-ecosystem-heading h2 em,html[data-mghal-theme="light"] .mghal-ecosystem-focus{color:#1E3A8A}
+@media(max-width:700px){.mghal-ecosystem{padding:48px 18px}.mghal-ecosystem-heading{align-items:start;flex-direction:column}.mghal-ecosystem-grid{grid-template-columns:1fr}.mghal-ecosystem-card p{min-height:0}}
+
 /* Skills: connect project-backed technologies to their recorded project details. */
 .sk-skill-projects{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
 .sk-skill-projects>span{color:#9ba9a8;font-size:8px}
