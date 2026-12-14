@@ -43,12 +43,13 @@ assert.ok(shell.includes("prefers-reduced-motion:reduce"), "Reduced-motion suppo
 assert.ok(shell.includes(":focus-visible"), "Visible keyboard focus styling is required.");
 
 const legacySiteScript = readFileSync(new URL("../public/assets/site.js", import.meta.url), "utf8");
-assert.ok(legacySiteScript.includes('["Identity", "/en/profile"]'), "English runtime navigation must use clean profile URLs.");
-assert.ok(legacySiteScript.includes('["Credentials", "/en/credentials"]'), "English runtime navigation must use clean credential URLs.");
-assert.ok(legacySiteScript.includes('["الهوية", "/profile"]'), "Arabic runtime navigation must use clean profile URLs.");
-assert.ok(legacySiteScript.includes('["الشهادات", "/credentials"]'), "Arabic runtime navigation must use clean credential URLs.");
-assert.ok(legacySiteScript.includes('a.href = prefix + "/resume"'), "The runtime résumé link must use its clean canonical route.");
-assert.ok(!legacySiteScript.includes('["Identity", "/en/profile.html"]') && !legacySiteScript.includes('["الهوية", "/profile.html"]'), "Runtime navigation must not inject legacy .html profile links.");
+for (const route of ["/about", "/skills", "/projects", "/organizations", "/labs", "/research", "/credentials", "/photos", "/diaries", "/contact"]) {
+  assert.ok(legacySiteScript.includes(route), `Legacy runtime navigation must contain official route ${route}.`);
+}
+for (const obsolete of ["/profile", "/resume", "/showcase", "/achievements", "/knowledge", "/education"]) {
+  assert.ok(!legacySiteScript.includes(`"${obsolete}"`), `Legacy runtime navigation must not advertise obsolete top-level route ${obsolete}.`);
+}
+assert.ok(!legacySiteScript.includes("a.className = \"btn secondary nav-resume\""), "The legacy runtime must not inject a résumé CTA into the global navigation.");
 
 for (const [name, value] of [
   ["--mghal-brand-navy", "#0B1220"],
