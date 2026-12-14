@@ -124,6 +124,14 @@ const existing=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>
 const missing=additions.filter(block=>!existing.has(block.match(/<loc>([^<]+)<\/loc>/)[1]));
 if(missing.length) sitemap=sitemap.replace('</urlset>',missing.join('\n')+'\n</urlset>');
 sitemap=sitemap.replace(/https:\/\/mghalaosimi-web\.vercel\.app\/[^<\s"]+\.html/g,url=>cleanUrl(url));
+for(const path of ['/education','/en/education']){
+  const loc='<loc>'+origin+path+'</loc>';
+  const locIndex=sitemap.indexOf(loc);
+  if(locIndex<0) continue;
+  const lastmodStart=sitemap.indexOf('<lastmod>',locIndex);
+  const lastmodEnd=sitemap.indexOf('</lastmod>',lastmodStart);
+  if(lastmodStart>=0&&lastmodEnd>=0) sitemap=sitemap.slice(0,lastmodStart)+'<lastmod>2026-12-13</lastmod>'+sitemap.slice(lastmodEnd+10);
+}
 writeFileSync(sitemapPath,sitemap);
 writeFileSync(join(root,'sitemap.xml'),sitemap);
 

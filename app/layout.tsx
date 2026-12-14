@@ -82,6 +82,8 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
             <a href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer">ORCID</a>
             <a href="https://www.linkedin.com/in/mohammed-alaosimi-038155443/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:m.gh.alaosimi@gmail.com">Email</a>
+            <a href="https://github.com/M-GH-AL-Business-Systems" target="_blank" rel="noopener noreferrer">{isEn ? 'M.GH.AL Business Systems' : 'M.GH.AL للأنظمة التجارية'}</a>
+            <a href="https://github.com/Alosimi-Education-Technology" target="_blank" rel="noopener noreferrer">{isEn ? 'M.GH.AL Education & Technology' : 'M.GH.AL للتعليم والتقنية'}</a>
           </div>
         </footer>
         <MobileBottomNav isEn={isEn}/>
