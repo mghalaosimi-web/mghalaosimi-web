@@ -291,6 +291,14 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
                   <span className={'sk-level is-'+(skillEvidence[skill]||'practice')}>{evidenceLabels[en?'en':'ar'][skillEvidence[skill]||'practice']}</span>
                 </div>
                 <small>{en?domain.noteEn:domain.note}</small>
+                {skillEvidence[skill]==='project'&&projects.some(project=>project.stack.includes(skill))&&(
+                  <div className="sk-skill-projects" aria-label={en?'Projects using this technology':'المشاريع التي تستخدم هذه التقنية'}>
+                    <span>{en?'Project evidence':'دليل من المشاريع'}</span>
+                    {projects.filter(project=>project.stack.includes(skill)).map(project=>(
+                      <Link href={'/projects/'+project.slug} key={project.slug}>{project.name}</Link>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
