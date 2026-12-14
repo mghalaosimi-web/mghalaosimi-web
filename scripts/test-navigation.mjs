@@ -45,7 +45,7 @@ assert.ok(shell.includes(":focus-visible"), "Visible keyboard focus styling is r
 const legacySiteScript = readFileSync(new URL("../public/assets/site.js", import.meta.url), "utf8");
 assert.ok(legacySiteScript.includes('script.src = "/assets/section-rail.js"'), "The legacy runtime must load the shared section-rail navigation adapter.");
 assert.ok(!legacySiteScript.includes("const items = english"), "The legacy runtime must not independently rebuild navigation; section-rail.js is the single owner.");
-assert.ok(!legacySiteScript.includes("a.className = \\"btn secondary nav-resume\\""), "The legacy runtime must not inject a résumé CTA into the global navigation.");
+assert.ok(!legacySiteScript.includes("nav-resume"), "The legacy runtime must not inject a résumé CTA into the global navigation.");
 
 for (const [name, value] of [
   ["--mghal-brand-navy", "#0B1220"],
