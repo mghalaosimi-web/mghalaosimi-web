@@ -22,6 +22,7 @@ assert.match(archivePage, /<CredentialsCenter en=\{en\} \/>/);
 assert.match(archivePage, /localizedAlternates\("\/certificates"/);
 assert.match(page, /generateStaticParams/);
 assert.match(page, /generateMetadata/);
+assert.match(page, /localizedAlternates\(path, en \? "en" : "ar"\)/, "certificate detail pages must publish localized canonical and hreflang metadata");
 assert.match(page, /robots: \{ index: true, follow: true \}/);
 assert.match(detailClient, /EducationalOccupationalCredential/, "standalone credential page must publish structured credential data");
 assert.match(detailComponent, /notFound\(\)/);
@@ -45,7 +46,15 @@ assert.match(detailClient, /not automatically marked as verified/, "a stored ver
 assert.match(copy, /navigator\.clipboard\.writeText/);
 for (const path of ["/", "/about", "/skills", "/projects", "/labs", "/research", "/credentials", "/photos", "/contact", "/diaries"]) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app" + path + "</loc>"), "missing sitemap path " + path);
 assert.ok(!sitemap.includes("<loc>https://mghalaosimi-web.vercel.app/certificates</loc>"), "legacy certificate archive alias must not appear in the sitemap because its canonical is /credentials.");
-for (const slug of slugs) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/certificates/" + slug + "</loc>"), "missing detail sitemap slug " + slug);
+for (const slug of slugs) {
+  const ar = "https://mghalaosimi-web.vercel.app/certificates/" + slug;
+  const en = "https://mghalaosimi-web.vercel.app/en/certificates/" + slug;
+  assert.ok(sitemap.includes("<loc>" + ar + "</loc>"), "missing Arabic detail sitemap slug " + slug);
+  assert.ok(sitemap.includes("<loc>" + en + "</loc>"), "missing English detail sitemap slug " + slug);
+  for (const [lang, href] of [["ar", ar], ["en", en], ["x-default", ar]]) {
+    assert.ok(sitemap.includes('hreflang="' + lang + '" href="' + href + '"'), "missing " + lang + " detail alternate for " + slug);
+  }
+}
 assert.equal(rootSitemap, sitemap, "root and public sitemap copies must match");
 for (const content of [robots, rootRobots]) {
   assert.match(content, /^User-agent: \*\nAllow: \/$/m);
