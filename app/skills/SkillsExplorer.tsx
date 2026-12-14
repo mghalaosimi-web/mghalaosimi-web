@@ -140,7 +140,7 @@ const skillEvidence:Record<string,SkillEvidence>={
   'Docker Compose':'project',
   pnpm:'practice',
   Turborepo:'project',
-  Vercel:'project',
+  Vercel:'practice',
   'Applied AI':'learning',
   RAG:'learning',
   'Cybersecurity Fundamentals':'learning',
