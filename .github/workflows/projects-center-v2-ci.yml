@@ -36,6 +36,8 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
+      - name: Normalize public HTML and sitemap before static SEO assertions
+        run: node scripts/normalize-legacy-html-links.mjs
       - name: SEO tests
         run: npm run test:seo
       - name: Sitemap tests
