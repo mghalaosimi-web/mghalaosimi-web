@@ -43,19 +43,9 @@ assert.ok(shell.includes("prefers-reduced-motion:reduce"), "Reduced-motion suppo
 assert.ok(shell.includes(":focus-visible"), "Visible keyboard focus styling is required.");
 
 const legacySiteScript = readFileSync(new URL("../public/assets/site.js", import.meta.url), "utf8");
-for (const route of ["/about", "/skills", "/projects", "/organizations", "/labs", "/research", "/credentials", "/photos", "/diaries", "/contact"]) {
-  assert.ok(legacySiteScript.includes(route), `Legacy runtime navigation must contain official route ${route}.`);
-}
-// Old route strings may remain in cleanup/compatibility matchers; only navigation entries are forbidden.
-for (const [label, href] of [
-  ["Identity", "/en/profile"], ["Résumé", "/en/resume"], ["Showcase", "/en/showcase"],
-  ["Achievements", "/en/achievements"], ["Knowledge", "/en/knowledge"], ["Education", "/en/education"],
-  ["الهوية", "/profile"], ["السيرة الذاتية", "/resume"], ["معرض الأعمال", "/showcase"],
-  ["الإنجازات", "/achievements"], ["المعرفة", "/knowledge"], ["التعليم", "/education"],
-]) {
-  assert.ok(!legacySiteScript.includes(`["${label}", "${href}"]`), `Legacy runtime must not advertise obsolete navigation entry ${label}.`);
-}
-assert.ok(!legacySiteScript.includes("a.className = \"btn secondary nav-resume\""), "The legacy runtime must not inject a résumé CTA into the global navigation.");
+assert.ok(legacySiteScript.includes('script.src = "/assets/section-rail.js"'), "The legacy runtime must load the shared section-rail navigation adapter.");
+assert.ok(!legacySiteScript.includes("const items = english"), "The legacy runtime must not independently rebuild navigation; section-rail.js is the single owner.");
+assert.ok(!legacySiteScript.includes("a.className = \\"btn secondary nav-resume\\""), "The legacy runtime must not inject a résumé CTA into the global navigation.");
 
 for (const [name, value] of [
   ["--mghal-brand-navy", "#0B1220"],
