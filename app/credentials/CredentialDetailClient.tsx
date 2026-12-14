@@ -58,7 +58,8 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
   const officialId = entry.provider === "OpenJS" ? null : entry.referenceId;
   const isArchiveReference = entry.provider === "OpenJS" && Boolean(entry.referenceId);
   const verificationUrl = entry.verification || null;
-  const credentialUrl = `https://mghalaosimi-web.vercel.app/certificates/${entry.slug}`;
+  const credentialPath = en ? `/en/certificates/${entry.slug}` : `/certificates/${entry.slug}`;
+  const credentialUrl = `https://mghalaosimi-web.vercel.app${credentialPath}`;
   const credentialType = entry.provider === "EMC"
     ? text("ورشة تدريبية", "Training workshop")
     : entry.name.toLowerCase().includes("career path")
