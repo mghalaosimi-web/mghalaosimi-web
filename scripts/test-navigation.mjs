@@ -46,8 +46,14 @@ const legacySiteScript = readFileSync(new URL("../public/assets/site.js", import
 for (const route of ["/about", "/skills", "/projects", "/organizations", "/labs", "/research", "/credentials", "/photos", "/diaries", "/contact"]) {
   assert.ok(legacySiteScript.includes(route), `Legacy runtime navigation must contain official route ${route}.`);
 }
-for (const obsolete of ["/profile", "/resume", "/showcase", "/achievements", "/knowledge", "/education"]) {
-  assert.ok(!legacySiteScript.includes(`"${obsolete}"`), `Legacy runtime navigation must not advertise obsolete top-level route ${obsolete}.`);
+// Old route strings may remain in cleanup/compatibility matchers; only navigation entries are forbidden.
+for (const [label, href] of [
+  ["Identity", "/en/profile"], ["Résumé", "/en/resume"], ["Showcase", "/en/showcase"],
+  ["Achievements", "/en/achievements"], ["Knowledge", "/en/knowledge"], ["Education", "/en/education"],
+  ["الهوية", "/profile"], ["السيرة الذاتية", "/resume"], ["معرض الأعمال", "/showcase"],
+  ["الإنجازات", "/achievements"], ["المعرفة", "/knowledge"], ["التعليم", "/education"],
+]) {
+  assert.ok(!legacySiteScript.includes(`["${label}", "${href}"]`), `Legacy runtime must not advertise obsolete navigation entry ${label}.`);
 }
 assert.ok(!legacySiteScript.includes("a.className = \"btn secondary nav-resume\""), "The legacy runtime must not inject a résumé CTA into the global navigation.");
 
