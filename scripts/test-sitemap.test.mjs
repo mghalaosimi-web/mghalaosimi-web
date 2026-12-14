@@ -93,6 +93,9 @@ const sitemapLastmodByUrl = new Map(
 test('all current GitHub project routes carry the 2026-12-13 inventory review date', () => {
  for (const path of projectRefreshPaths) assert.equal(sitemapLastmodByUrl.get(base + path), '2026-12-13', 'stale project inventory date: ' + path);
 });
+test('education routes carry the 2026-12-13 redesign date', () => {
+ for (const path of ['/education','/en/education']) assert.equal(sitemapLastmodByUrl.get(base + path), '2026-12-13', 'stale education route date: ' + path);
+});
 test('daily diary routes retain their 2026-12-03 review date', () => {
  for (const path of ['/diaries','/en/diaries']) assert.equal(sitemapLastmodByUrl.get(base + path), '2026-12-03', 'stale diary route date: ' + path);
 });
