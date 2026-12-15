@@ -15,29 +15,30 @@
   const path = location.pathname.replace(/\/+$/, '') || '/';
   const currentPath = isEn ? (path.replace(/^\/en(?=\/|$)/, '') || '/') : path;
 
+  // Keep legacy static documents on the same official route set as the Next.js shell.
   const items = isEn ? [
     ['home', 'Home', '/en/'],
-    ['identity', 'Identity', '/en/profile'],
-    ['resume', 'Résumé', '/en/resume'],
-    ['projects', 'Projects', '/en/projects'],
-    ['showcase', 'Showcase', '/en/showcase'],
-    ['credentials', 'Credentials', '/en/credentials'],
+    ['about', 'About', '/en/about'],
     ['skills', 'Skills', '/en/skills'],
-    ['education', 'Education', '/en/education'],
-    ['achievements', 'Achievements', '/en/achievements'],
-    ['knowledge', 'Knowledge', '/en/knowledge'],
+    ['projects', 'Projects', '/en/projects'],
+    ['organizations', 'Organizations', '/en/organizations'],
+    ['labs', 'Labs', '/en/labs'],
+    ['research', 'Research', '/en/research'],
+    ['credentials', 'Credentials', '/en/credentials'],
+    ['photos', 'Photos', '/en/photos'],
+    ['diaries', 'Diaries', '/en/diaries'],
     ['contact', 'Contact', '/en/contact'],
   ] : [
     ['home', 'الرئيسية', '/'],
-    ['identity', 'الهوية', '/profile'],
-    ['resume', 'السيرة الذاتية', '/resume'],
-    ['projects', 'المشاريع', '/projects'],
-    ['showcase', 'معرض الأعمال', '/showcase'],
-    ['credentials', 'الشهادات', '/credentials'],
+    ['about', 'نبذة عني', '/about'],
     ['skills', 'المهارات', '/skills'],
-    ['education', 'التعليم', '/education'],
-    ['achievements', 'الإنجازات', '/achievements'],
-    ['knowledge', 'المعرفة', '/knowledge'],
+    ['projects', 'المشاريع', '/projects'],
+    ['organizations', 'المنظمات', '/organizations'],
+    ['labs', 'المعامل', '/labs'],
+    ['research', 'الأبحاث', '/research'],
+    ['credentials', 'الشهادات', '/credentials'],
+    ['photos', 'الصور', '/photos'],
+    ['diaries', 'اليوميات', '/diaries'],
     ['contact', 'التواصل', '/contact'],
   ];
 
@@ -66,14 +67,14 @@
   const activeKey = (key) => {
     if (key === 'home') return currentPath === '/';
     if (key === 'projects') return currentPath === '/projects' || currentPath.startsWith('/projects/');
-    if (key === 'identity') return currentPath === '/profile';
-    if (key === 'resume') return currentPath === '/resume';
-    if (key === 'showcase') return currentPath === '/showcase';
-    if (key === 'credentials') return currentPath === '/credentials';
+    if (key === 'about') return currentPath === '/about';
     if (key === 'skills') return currentPath === '/skills';
-    if (key === 'education') return currentPath === '/education';
-    if (key === 'achievements') return currentPath === '/achievements';
-    if (key === 'knowledge') return currentPath === '/knowledge' || currentPath === '/article';
+    if (key === 'organizations') return currentPath === '/organizations' || currentPath.startsWith('/organizations/');
+    if (key === 'labs') return currentPath === '/labs';
+    if (key === 'research') return currentPath === '/research';
+    if (key === 'credentials') return currentPath === '/credentials' || currentPath === '/certificates';
+    if (key === 'photos') return currentPath === '/photos';
+    if (key === 'diaries') return currentPath === '/diaries';
     if (key === 'contact') return currentPath === '/contact';
     return false;
   };

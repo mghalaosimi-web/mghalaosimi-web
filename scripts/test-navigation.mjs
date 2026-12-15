@@ -43,12 +43,9 @@ assert.ok(shell.includes("prefers-reduced-motion:reduce"), "Reduced-motion suppo
 assert.ok(shell.includes(":focus-visible"), "Visible keyboard focus styling is required.");
 
 const legacySiteScript = readFileSync(new URL("../public/assets/site.js", import.meta.url), "utf8");
-assert.ok(legacySiteScript.includes('["Identity", "/en/profile"]'), "English runtime navigation must use clean profile URLs.");
-assert.ok(legacySiteScript.includes('["Credentials", "/en/credentials"]'), "English runtime navigation must use clean credential URLs.");
-assert.ok(legacySiteScript.includes('["الهوية", "/profile"]'), "Arabic runtime navigation must use clean profile URLs.");
-assert.ok(legacySiteScript.includes('["الشهادات", "/credentials"]'), "Arabic runtime navigation must use clean credential URLs.");
-assert.ok(legacySiteScript.includes('a.href = prefix + "/resume"'), "The runtime résumé link must use its clean canonical route.");
-assert.ok(!legacySiteScript.includes('["Identity", "/en/profile.html"]') && !legacySiteScript.includes('["الهوية", "/profile.html"]'), "Runtime navigation must not inject legacy .html profile links.");
+assert.ok(legacySiteScript.includes('script.src = "/assets/section-rail.js"'), "The legacy runtime must load the shared section-rail navigation adapter.");
+assert.ok(!legacySiteScript.includes("const items = english"), "The legacy runtime must not independently rebuild navigation; section-rail.js is the single owner.");
+assert.ok(!legacySiteScript.includes("nav-resume"), "The legacy runtime must not inject a résumé CTA into the global navigation.");
 
 for (const [name, value] of [
   ["--mghal-brand-navy", "#0B1220"],
@@ -64,9 +61,15 @@ assert.ok(layout.includes('<SiteHeader isEn={isEn}/>'), "The shared navigation m
 assert.ok(legacyNav.includes("nav.querySelector('.navlinks, .links, .cert-nav-links')"), "Legacy Arabic/English pages must reuse their existing header navigation.");
 assert.ok(legacyNav.includes("aria-current"), "Legacy routes must expose the active navigation item.");
 assert.ok(legacyNav.includes("scrollIntoView"), "Legacy active navigation items must remain visible.");
-assert.ok(legacyNav.includes(`nav.querySelector(".nav-resume")?.remove()`), "Legacy resume links must not be duplicated outside the horizontal rail.");
+assert.ok(legacyNav.includes("nav.querySelector(\".nav-resume\")?.remove()"), "Legacy résumé links must not be duplicated outside the horizontal rail.");
 assert.ok(legacyNav.includes("anchor.remove()"), "Legacy locale links must be normalized into the shared rail.");
 assert.ok(legacyNav.includes("mghalHorizontalNav"), "Legacy pages must mark the horizontal navigation adapter.");
+for (const route of ["/about", "/skills", "/projects", "/organizations", "/labs", "/research", "/credentials", "/photos", "/diaries", "/contact"]) {
+  assert.ok(legacyNav.includes(`'${route}'`), `Legacy navigation must include official route ${route}.`);
+}
+for (const obsolete of ["/profile", "/resume", "/showcase", "/achievements", "/knowledge"]) {
+  assert.ok(!legacyNav.includes(`'${obsolete}'`), `Legacy global navigation must not advertise obsolete top-level route ${obsolete}.`);
+}
 assert.ok(!legacyNav.includes("document.body.append(rail,mobile)"), "The former fixed sidebar must not be recreated.");
 assert.ok(legacyCss.includes("position:sticky!important"), "Legacy page headers must remain sticky.");
 assert.ok(legacyCss.includes("overflow-x:auto!important"), "Legacy section navigation must scroll horizontally.");
