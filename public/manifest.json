@@ -25,6 +25,11 @@
       "src": "/profile-gallery/mghal-official-portrait-2026.png",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/profile-gallery/mghal-official-portrait-2026.png",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
