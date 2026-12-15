@@ -175,7 +175,9 @@ test('organization directory and both organization profiles are included in the 
 
 test('lastmod values are valid calendar dates and never lie in the future', () => {
   for (const [url, value] of sitemapLastmodByUrl) {
-    assert.match(value || '', /^\\d{4}-\\d{2}-\\d{2}$/, 'invalid lastmod for ' + url);
+    assert.equal(value?.length, 10, 'invalid lastmod length for ' + url);
+    assert.equal(value?.[4], '-', 'invalid lastmod separator for ' + url);
+    assert.equal(value?.[7], '-', 'invalid lastmod separator for ' + url);
     const date = new Date(value + 'T00:00:00.000Z');
     assert.ok(Number.isFinite(date.getTime()), 'unparseable lastmod for ' + url);
     assert.equal(date.toISOString().slice(0, 10), value, 'non-calendar lastmod for ' + url);
