@@ -160,10 +160,10 @@ test('organization directory and detail pages are included as bilingual canonica
 
 test('every sitemap URL has one unique location and a valid calendar lastmod date',()=>{
  assert.equal(urls.length,locations.size,'duplicate sitemap locations detected');
- for(const match of sitemap.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)){
-  const date=match[1].match(/<lastmod>([^<]+)<\\/lastmod>/)?.[1];
+ for(const match of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)){
+  const date=match[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
   assert.ok(date,'missing lastmod');
-  assert.match(date,/^\\d{4}-\\d{2}-\\d{2}$/,'lastmod must use YYYY-MM-DD');
+  assert.match(date,/^\d{4}-\d{2}-\d{2}$/,'lastmod must use YYYY-MM-DD');
   const parsed=new Date(date+'T00:00:00Z');
   assert.ok(!Number.isNaN(parsed.valueOf())&&parsed.toISOString().slice(0,10)===date,'invalid calendar date: '+date);
  }
