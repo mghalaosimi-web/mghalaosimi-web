@@ -142,3 +142,49 @@ test('daily diaries route is present as a bilingual canonical pair',()=>{
   assert.ok(sitemap.includes('hreflang="'+lang+'" href="'+url+'"'),'missing '+lang+' diary alternate');
  }
 });
+
+
+test('organization directory and both organization profiles are included in the bilingual sitemap', () => {
+  const organizationPaths = [
+    '/organizations',
+    '/organizations/alaosimi-business-systems',
+    '/organizations/alaosimi-education-technology',
+  ];
+  for (const path of organizationPaths) {
+    const ar = base + path;
+    const en = base + '/en' + path;
+    assert.ok(locations.has(ar), 'missing Arabic organization route ' + path);
+    assert.ok(locations.has(en), 'missing English organization route ' + path);
+    for (const [route, language, href] of [
+      [ar, 'ar', ar],
+      [ar, 'en', en],
+      [ar, 'x-default', ar],
+      [en, 'ar', ar],
+      [en, 'en', en],
+      [en, 'x-default', ar],
+    ]) {
+      const block = [...sitemap.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)]
+        .find((match) => match[1].includes('<loc>' + route + '</loc>'))?.[1] || '';
+      assert.ok(block.includes('hreflang="' + language + '" href="' + href + '"'),
+        'missing ' + language + ' alternate for ' + route);
+    }
+    assert.equal(sitemapLastmodByUrl.get(ar), '2026-12-13');
+    assert.equal(sitemapLastmodByUrl.get(en), '2026-12-13');
+  }
+});
+
+test('lastmod values are valid calendar dates and never lie in the future', () => {
+  for (const [url, value] of sitemapLastmodByUrl) {
+    assert.match(value || '', /^\\d{4}-\\d{2}-\\d{2}$/, 'invalid lastmod for ' + url);
+    const date = new Date(value + 'T00:00:00.000Z');
+    assert.ok(Number.isFinite(date.getTime()), 'unparseable lastmod for ' + url);
+    assert.equal(date.toISOString().slice(0, 10), value, 'non-calendar lastmod for ' + url);
+    assert.ok(date.getTime() <= Date.now(), 'future lastmod for ' + url);
+  }
+});
+
+test('homepage and contact lastmod reflect their verified 2026-12-14 content updates', () => {
+  for (const path of ['/', '/en', '/contact', '/en/contact']) {
+    assert.equal(sitemapLastmodByUrl.get(base + path), '2026-12-14', 'stale lastmod for ' + path);
+  }
+});
