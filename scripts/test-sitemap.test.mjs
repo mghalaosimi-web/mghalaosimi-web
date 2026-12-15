@@ -163,8 +163,7 @@ test('organization directory and both organization profiles are included in the 
       [en, 'en', en],
       [en, 'x-default', ar],
     ]) {
-      const block = [...sitemap.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)]
-        .find((match) => match[1].includes('<loc>' + route + '</loc>'))?.[1] || '';
+      const block = sitemap.split('<url>').find((entry) => entry.includes('<loc>' + route + '</loc>')) || '';
       assert.ok(block.includes('hreflang="' + language + '" href="' + href + '"'),
         'missing ' + language + ' alternate for ' + route);
     }
@@ -189,4 +188,9 @@ test('homepage and contact lastmod reflect their verified 2026-12-14 content upd
   for (const path of ['/', '/en', '/contact', '/en/contact']) {
     assert.equal(sitemapLastmodByUrl.get(base + path), '2026-12-14', 'stale lastmod for ' + path);
   }
+});
+
+
+test('redirect-only certificates index is excluded from sitemap', () => {
+  assert.ok(!locations.has(base + '/certificates'));
 });
