@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const worker = readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
 const site = readFileSync(new URL("../public/assets/site.js", import.meta.url), "utf8");
@@ -17,12 +19,14 @@ function assertCachedFilesExist(section, label) {
   assert.ok(paths.length > 0, label + " list must not be empty.");
 
   for (const path of paths) {
+    const publicDirectory = fileURLToPath(new URL("../public/", import.meta.url));
     const relative = path === "/"
-      ? "../public/index.html"
+      ? "index.html"
       : path.endsWith("/")
-        ? `../public${path}index.html`
-        : `../public${path}`;
-    assert.ok(existsSync(new URL(relative, import.meta.url)), `Missing cached PWA resource: ${path}`);
+        ? `${path.slice(1)}index.html`
+        : path.slice(1);
+    const absolutePath = resolve(publicDirectory, relative);
+    assert.ok(existsSync(absolutePath), `Missing cached PWA resource: ${path} (${absolutePath})`);
   }
   return paths.length;
 }
