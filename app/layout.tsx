@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   description: 'الموقع الرسمي لمحمد غالب ناصر العصيمي (Mohammed Ghaleb Alaosimi)، المعروف مهنياً باسم M.GH.AL — Full-Stack Developer | Software Engineer | IT Student.',
   applicationName: 'M.GH.AL',
   manifest: '/manifest.json',
+  icons: {
+    icon: [{ url: profilePortrait, type: 'image/png' }],
+    shortcut: [{ url: profilePortrait, type: 'image/png' }],
+    apple: [{ url: profilePortrait, type: 'image/png' }],
+  },
   keywords: ['محمد غالب ناصر العصيمي','محمد غالب العصيمي','محمد العصيمي','Mohammed Ghaleb Alaosimi','Mohammed Alaosimi','M.GH.AL','Full-Stack Developer','Software Engineer','IT Student','Information Technology','Yemen'],
   authors: [{ name: 'Mohammed Ghaleb Alaosimi', url: 'https://mghalaosimi-web.vercel.app' }],
   alternates: { canonical: '/' },
