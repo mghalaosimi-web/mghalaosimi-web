@@ -91,6 +91,8 @@ assert.ok(client.includes("isDemo"));
 assert.ok(client.includes("disabled={isLiked}"));
 assert.ok(!client.includes("disabled={isLiked||post.isDemo}"));
 assert.ok(client.includes('mediaType==="video"'));
+assert.ok(client.includes('alt={story.label}'), 'Story category thumbnails must have a meaningful accessible name.');
+assert.ok(storyRail.includes('alt={item.label}'), 'Story rail thumbnails must have a meaningful accessible name.');
 assert.ok(client.includes("projectUrl"));
 assert.ok(storyViewer.includes("Share2"));
 assert.ok(storyViewer.includes("detailUrl"));
