@@ -142,3 +142,29 @@ test('daily diaries route is present as a bilingual canonical pair',()=>{
   assert.ok(sitemap.includes('hreflang="'+lang+'" href="'+url+'"'),'missing '+lang+' diary alternate');
  }
 });
+
+
+test('organization directory and detail pages are included as bilingual canonical pairs',()=>{
+ const paths=['/organizations','/organizations/alaosimi-business-systems','/organizations/alaosimi-education-technology'];
+ for(const path of paths){
+  const ar=base+path,en=base+'/en'+path;
+  assert.ok(locations.has(ar),'missing Arabic organization URL '+path);
+  assert.ok(locations.has(en),'missing English organization URL '+path);
+  for(const [lang,url] of [['ar',ar],['en',en],['x-default',ar]]){
+   assert.ok(sitemap.includes('hreflang="'+lang+'" href="'+url+'"'),'missing '+lang+' organization alternate '+path);
+  }
+  assert.equal(sitemapLastmodByUrl.get(ar),'2026-12-13','unexpected Arabic content date '+path);
+  assert.equal(sitemapLastmodByUrl.get(en),'2026-12-13','unexpected English content date '+path);
+ }
+});
+
+test('every sitemap URL has one unique location and a valid calendar lastmod date',()=>{
+ assert.equal(urls.length,locations.size,'duplicate sitemap locations detected');
+ for(const match of sitemap.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)){
+  const date=match[1].match(/<lastmod>([^<]+)<\\/lastmod>/)?.[1];
+  assert.ok(date,'missing lastmod');
+  assert.match(date,/^\\d{4}-\\d{2}-\\d{2}$/,'lastmod must use YYYY-MM-DD');
+  const parsed=new Date(date+'T00:00:00Z');
+  assert.ok(!Number.isNaN(parsed.valueOf())&&parsed.toISOString().slice(0,10)===date,'invalid calendar date: '+date);
+ }
+});
