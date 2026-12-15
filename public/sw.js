@@ -2,7 +2,6 @@ const CACHE_NAME = "mghal-pwa-v7";
 const CORE_ASSETS = [
   "/index.html",
   "/offline.html",
-  "/favicon.svg",
   "/assets/pwa-icon.svg",
   "/manifest.json",
   "/assets/theme.css",
