@@ -1,25 +1,50 @@
-# Sitemap Report
-- Audit date: 2026-12-03
-- Files: public/sitemap.xml and root sitemap.xml
-- Google property: `https://mghalaosimi-web.vercel.app/`
+# تقرير تدقيق Sitemap وSEO
 
-## Google processing
-| Field | Value |
-|---|---|
-| Sitemap | `https://mghalaosimi-web.vercel.app/sitemap.xml` |
-| Last submitted | 2026-11-20 |
-| Last downloaded | 2026-11-29 |
-| Pending | No |
-| Errors / warnings | 0 / 0 |
-| Submitted web URLs | 68 |
-| Submitted image URLs | 25 |
+- تاريخ التدقيق: 2026-12-15
+- المستودع: `mghalaosimi-web/mghalaosimi-web`
+- النطاق الرسمي: https://mghalaosimi-web.vercel.app
+- أساس المقارنة: `bc5a0e1a628c4a805c952b9a3c5f5919de6b1813`
 
-Google's indexed:0 sitemap field is no longer a meaningful index count; use URL Inspection instead.
+## النتائج المثبتة قبل الإصلاح
 
-## Source audit
-Sitemap contains 68 unique official-host URLs, bilingual pairs, 19 bilingual project pairs, legacy static routes, and image entries. It contains no .html locations. It incorrectly includes /profile and /en/profile. Homepage lastmod is 2026-11-19 although latest homepage identity metadata commit is 2026-11-27.
+- نسختا `sitemap.xml` و`public/sitemap.xml` كانتا متطابقتين وتحتويان على 95 عنوان URL فريداً.
+- صفحة دليل المنظمات وصفحتا المنظمتين لم تكن موجودة في Sitemap رغم أن المسارات متاحة في الإنتاج بالعربية والإنجليزية.
+- مسارات `/organizations` و`/en/organizations` وصفحتي تفاصيل المنظمتين أعادت HTTP 200، وكانت لكل صفحة قيمة canonical محلية مطابقة لمسارها.
+- مسار `/certificates` يعيد توجيهاً إلى `/credentials`، لذلك لا ينبغي إدراج عنوان التحويل نفسه في Sitemap. بقي المسار والتحويل قائمين؛ لم تُحذف الصفحة أو وجهتها.
 
-## Prepared correction
-Remove both legacy profile URL blocks (68 to 66), keep legacy source HTML files, set root and English homepage lastmod to 2026-11-27, keep sitemap copies byte-identical, and test these conditions.
+## التعديلات المقترحة في هذا الفرع
 
-Change exists only on audit branch. Google has not fetched the proposed sitemap; no sitemap submission or indexing request was made.
+1. إضافة ستة عناوين: دليل المنظمات والصفحتان التفصيليتان، بالعربية والإنجليزية.
+2. إضافة `hreflang` متبادل للغتين مع `x-default` إلى النسخة العربية لكل مجموعة لغوية.
+3. اعتماد `lastmod=2026-12-13` لصفحات المنظمات بناءً على آخر تحديث موثق لسجل المنظمات في commit `ec99e4d737c82afaf4ab8f08327cfecdbf35bc6f`.
+4. تحديث `lastmod` للرئيسية والتواصل إلى `2026-12-14` استناداً إلى commit `6cc8dda1dcbfc6ccdf0d335764d508e36113557b` الذي عدّل محتوى هاتين الصفحتين.
+5. إبقاء تواريخ بقية الصفحات دون تغيير، وعدم اعتبار مجرد النشر سبباً لتغيير `lastmod`.
+6. استبعاد عنوان التحويل `/certificates` من Sitemap فقط، مع الحفاظ على المسار والتحويل.
+7. الحفاظ على التطابق الحرفي بين ملفي Sitemap.
+
+## الحجم المتوقع بعد التعديل
+
+- 100 عنوان URL فريد.
+- 6 عناوين خاصة بالمنظمات.
+- 20 صورة ضمن image sitemap، كما في خط الأساس.
+- لا توجد عناوين مكررة.
+- كل قيمة `lastmod` تاريخ تقويمي بصيغة `YYYY-MM-DD` وليست في المستقبل.
+
+## اختبارات الانحدار
+
+- تغطية وجود مسارات المنظمات الست وروابط اللغة المتبادلة.
+- التحقق من تواريخ `lastmod` وعدم وجود تواريخ مستقبلية.
+- التحقق من عدم إدراج `/certificates` لأنه مسار تحويل.
+- التحقق من canonical وhreflang في بيانات صفحة دليل المنظمات وصفحات التفاصيل.
+- التحقق من بقاء نسختي Sitemap متطابقتين.
+
+## نطاق لم يتم تغييره
+
+- لم تُعدّل إعدادات Google Search Console.
+- لم تُرسل طلبات إعادة فهرسة أو إعادة إرسال Sitemap.
+- لم تُحذف صفحات قديمة ولم تتغير قواعد canonical العامة.
+- لا يعني تحديث Sitemap أن Google أعاد الزحف أو فهرس الصفحات.
+
+## حالة المراجعة
+
+التعديلات في طلب الدمج #135، ولم تُدمج أو تُنشر بعد. يلزم نجاح CI ومراجعة معاينة Vercel قبل الدمج. فحص المتصفح اليدوي لم يكتمل لأن بيئة Vercel Sandbox رفضت الإنشاء بسبب حد استخدام الخطة؛ لذلك لا أدّعي اكتمال اختبار العرض البصري على 375px و1440px.
