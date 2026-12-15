@@ -133,3 +133,32 @@ test('semantic project archive cards retain locale-aware alignment and neutral c
  const finalRule=styles.slice(ruleStart,styles.indexOf('}',ruleStart)+1);
  assert.ok(finalRule.includes('text-align:start')&&finalRule.includes('cursor:default'));
 });
+
+
+test('organization directory metadata uses the shared bilingual canonical resolver',()=>{
+ const source=readFileSync(new URL('../app/organizations/page.tsx',import.meta.url),'utf8');
+ assert.ok(source.includes("localizedAlternates('/organizations', isEn ? 'en' : 'ar')"));
+ for(const locale of ['ar','en']){
+  const result=resolveLocalizedAlternates('/organizations',locale);
+  assert.equal(result.canonical,locale==='en'?'/en/organizations':'/organizations');
+  assert.equal(result.languages?.ar,'/organizations');
+  assert.equal(result.languages?.en,'/en/organizations');
+  assert.equal(result.languages?.['x-default'],'/organizations');
+ }
+});
+
+test('organization detail metadata uses the shared bilingual canonical resolver and known slugs',()=>{
+ const source=readFileSync(new URL('../app/organizations/[slug]/page.tsx',import.meta.url),'utf8');
+ const data=readFileSync(new URL('../data/organizations.ts',import.meta.url),'utf8');
+ assert.ok(source.includes("localizedAlternates('/organizations/' + slug, isEn ? 'en' : 'ar')"));
+ for(const slug of ['alaosimi-business-systems','alaosimi-education-technology']){
+  assert.ok(data.includes("slug: '"+slug+"'"),'missing organization data slug '+slug);
+  const ar=resolveLocalizedAlternates('/organizations/'+slug,'ar');
+  const en=resolveLocalizedAlternates('/organizations/'+slug,'en');
+  assert.equal(ar.canonical,'/organizations/'+slug);
+  assert.equal(en.canonical,'/en/organizations/'+slug);
+  assert.equal(ar.languages?.en,en.canonical);
+  assert.equal(en.languages?.ar,ar.canonical);
+  assert.equal(ar.languages?.['x-default'],ar.canonical);
+ }
+});
