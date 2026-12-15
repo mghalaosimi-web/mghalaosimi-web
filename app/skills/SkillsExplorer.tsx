@@ -140,7 +140,7 @@ const skillEvidence:Record<string,SkillEvidence>={
   'Docker Compose':'project',
   pnpm:'practice',
   Turborepo:'project',
-  Vercel:'project',
+  Vercel:'practice',
   'Applied AI':'learning',
   RAG:'learning',
   'Cybersecurity Fundamentals':'learning',
@@ -180,6 +180,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
   const [active,setActive]=useState('all');
   const [query,setQuery]=useState('');
   const [expanded,setExpanded]=useState<string[]>(['engineering','systems']);
+  const hasQuery=query.trim().length>0;
   const visible=useMemo(()=>{
     const term=query.trim().toLowerCase();
     return domains
@@ -270,7 +271,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
     <section className="sk-domain-list" aria-live="polite" aria-relevant="additions text">
       {visible.map((domain,index)=>{
         const Icon=domain.Icon;
-        const isOpen=expanded.includes(domain.id)||query.length>0;
+        const isOpen=expanded.includes(domain.id)||hasQuery;
         return <article className="sk-domain" key={domain.id}>
           <button className="sk-domain-toggle" type="button" aria-expanded={isOpen} aria-controls={`sk-domain-${domain.id}`} onClick={()=>toggle(domain.id)}>
             <span className="sk-domain-icon"><Icon/></span>
@@ -290,6 +291,14 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
                   <span className={'sk-level is-'+(skillEvidence[skill]||'practice')}>{evidenceLabels[en?'en':'ar'][skillEvidence[skill]||'practice']}</span>
                 </div>
                 <small>{en?domain.noteEn:domain.note}</small>
+                {skillEvidence[skill]==='project'&&projects.some(project=>project.stack.includes(skill))&&(
+                  <div className="sk-skill-projects" aria-label={en?'Projects using this technology':'المشاريع التي تستخدم هذه التقنية'}>
+                    <span>{en?'Project evidence':'دليل من المشاريع'}</span>
+                    {projects.filter(project=>project.stack.includes(skill)).map(project=>(
+                      <Link href={'/projects/'+project.slug} key={project.slug}>{project.name}</Link>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>

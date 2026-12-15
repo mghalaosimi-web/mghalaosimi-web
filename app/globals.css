@@ -2255,3 +2255,11 @@ html[data-mghal-theme="light"] .mghal-ecosystem-card{background:#fff;border-colo
 html[data-mghal-theme="light"] .mghal-ecosystem-card-top,html[data-mghal-theme="light"] .mghal-ecosystem-card>a{color:#1E3A8A}
 html[data-mghal-theme="light"] .mghal-ecosystem-kicker,html[data-mghal-theme="light"] .mghal-ecosystem-heading h2 em,html[data-mghal-theme="light"] .mghal-ecosystem-focus{color:#1E3A8A}
 @media(max-width:700px){.mghal-ecosystem{padding:48px 18px}.mghal-ecosystem-heading{align-items:start;flex-direction:column}.mghal-ecosystem-grid{grid-template-columns:1fr}.mghal-ecosystem-card p{min-height:0}}
+
+/* Skills: connect project-backed technologies to their recorded project details. */
+.sk-skill-projects{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sk-skill-projects>span{color:#9ba9a8;font-size:8px}
+.sk-skill-projects>a{display:inline-flex;align-items:center;padding:3px 6px;border:1px solid rgba(212,175,55,.22);border-radius:4px;color:#D4AF37;font-size:8px;text-decoration:underline;text-underline-offset:2px}
+.sk-skill-projects>a:hover{border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.07)}
+html[data-mghal-theme="light"] .sk-skill-projects>span{color:#52627A}
+html[data-mghal-theme="light"] .sk-skill-projects>a{border-color:rgba(30,58,138,.2);color:#1E3A8A}
