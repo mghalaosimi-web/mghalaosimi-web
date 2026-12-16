@@ -7,16 +7,6 @@ import {projects} from '../data/projects';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
 
-const projectCopy:Record<string,{label:string;summary:string;status?:string}>={
-'abdulmalik-erp':{label:'Phone Repair & Point of Sale',summary:'A Windows and Android product under development for repair tickets, point of sale, inventory, device identifiers, customer accounts, and offline workflows. Its README reports 72 passing tests; commercial release and real-store acceptance have not been independently verified.'},
-'abdulmalik-store-pro':{label:'Phone Retail & Repair Management',summary:'A local Windows x64 system documented for repair, warranty, point of sale, accessories, inventory, purchases, customers, and reporting. Android remains experimental and cloud synchronization is disabled by default in the documented scope.'},
-'ramzei-erp':{label:'Mobile & Electronics Retail ERP',summary:'An Arabic RTL desktop application documented for product and inventory management, IMEI, barcode, point of sale, invoices, returns, customers, accounting, and reporting. The repository describes development stages 1–3; a final installer or live commercial operation is not independently verified.'},
-'waynah':{label:'Local Geographic Discovery',summary:'A Yemen-focused platform for local geographic information and discovery. The project record documents a team contribution rather than sole ownership.',status:'Under development · team project'},
-'mghal-digital-os':{label:'Project & Knowledge Operations',summary:'A published personal workspace for projects, tasks, knowledge, and content, with owner authentication and audit records. Background workers and multi-user capabilities remain under development.',status:'Published · ongoing development'},
-'alnasr-supermarket-erp':{label:'Supermarket & Retail ERP',summary:'A supermarket and retail ERP project assessing ERPNext, Frappe v16, X POS v16, and a custom application. It is not ready for production.',status:'Technical evaluation · not production-ready'},
-'mghal-content-os':{label:'Content Operations',summary:'A system for Arabic content planning, drafting, review, and RTL-oriented visual preparation. External account publishing integrations are described as planned and are not claimed as operational.'},
-'manar-schedule-system':{label:'Academic Systems',summary:'A collaborative academic scheduling project documented with React, Node.js, PostgreSQL, and Prisma. Its live operational state and individual contribution scope have not been independently verified.'}
-};
 const disciplines=[
  {number:'01',title:'Software Engineering',text:'Designing and building maintainable applications with clear architecture, reliable APIs, and attention to code quality.'},
  {number:'02',title:'Enterprise Systems',text:'Connecting interfaces, services, databases, and role-based permissions into practical administrative and business workflows.'},
@@ -77,7 +67,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    <div className="hv-project-grid">{featured.map((project,index)=><div className="home-project-card" data-project-slug={project.slug} key={project.slug}><Link href={'/en/projects/'+project.slug} className={'hv-project-card hv-project-'+(index+1)}>
     <div className="hv-project-top"><span>0{index+1} / FEATURED</span><ArrowUpRight size={18}/></div>
     <div className="hv-project-art"><div className="hv-art-academic"><Layers3 size={48}/><span>{project.name}</span><small>{project.stack.slice(0,3).join(' · ')}</small></div></div>
-    <div className="hv-project-copy"><span className="hv-project-label">{projectCopy[project.slug]?.label||'Documented Software Project'}</span><h3>{project.name}</h3><small className="hv-project-status">{projectCopy[project.slug]?.status||'Documented project'}</small><p>{projectCopy[project.slug]?.summary||'See the project record for its documented scope, repository, current status, and contribution boundaries.'}</p></div>
+    <div className="hv-project-copy"><span className="hv-project-label">{'Project record'}</span><h3>{project.name}</h3><small className="hv-project-status">{project.statusEn}</small><p>{project.summaryEn}</p></div>
     <div className="hv-project-bottom"><span>{project.stack.slice(0,3).join(' / ')}</span><b>EXPLORE <ArrowUpRight size={14}/></b></div>
    </Link></div>)}</div>
   </section>
