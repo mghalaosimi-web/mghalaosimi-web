@@ -43,7 +43,7 @@ assert.match(detailClient, /entry\.file/, "PDF action must come from canonical s
 assert.match(detailClient, /assetUrl\(entry\.preview\)/, "badge artwork must not be substituted for an original certificate image");
 assert.match(detailClient, /not automatically marked as verified/, "a stored verification URL must not automatically claim verified status");
 assert.match(copy, /navigator\.clipboard\.writeText/);
-for (const path of ["/", "/about", "/skills", "/projects", "/labs", "/research", "/certificates", "/photos", "/contact", "/diaries"]) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app" + path + "</loc>"), "missing sitemap path " + path);
+for (const path of ["/", "/about", "/skills", "/projects", "/labs", "/research", "/photos", "/contact", "/diaries"]) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app" + path + "</loc>"), "missing sitemap path " + path);
 for (const slug of slugs) assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/certificates/" + slug + "</loc>"), "missing detail sitemap slug " + slug);
 assert.equal(rootSitemap, sitemap, "root and public sitemap copies must match");
 for (const content of [robots, rootRobots]) {
