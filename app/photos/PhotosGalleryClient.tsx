@@ -17,7 +17,7 @@ export default function PhotosGalleryClient({photos,en}:{photos:readonly Photo[]
   <div className="mghal-photo-toolbar">
    <div className="mghal-photo-tabs" role="tablist" aria-label={en?'Gallery categories':'تصنيفات المعرض'}>
     <button type="button" role="tab" aria-selected={tab==='all'} className={tab==='all'?'is-active':''} onClick={()=>setTab('all')}>{en?'All images':'كل الصور'}</button>
-   <button type="button" role="tab" aria-selected={tab==='personal'} className={tab==='personal'?'is-active':''} onClick={()=>setTab('personal')}><UserRound size={17}/>{en?'Personal photos':'صور شخصية'}</button>
+    <button type="button" role="tab" aria-selected={tab==='personal'} className={tab==='personal'?'is-active':''} onClick={()=>setTab('personal')}><UserRound size={17}/>{en?'Personal photos':'صور شخصية'}</button>
     <button type="button" role="tab" aria-selected={tab==='identity'} className={tab==='identity'?'is-active':''} onClick={()=>setTab('identity')}><Palette size={17}/>{en?'Identity & project designs':'تصاميم الهوية والمشاريع'}</button>
    </div>
    <button type="button" className="mghal-photo-story-launch" onClick={()=>open()}><Images size={17}/>{en?'Play as stories ▶':'تشغيل كقصص ▶'}</button>
