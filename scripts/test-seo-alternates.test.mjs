@@ -24,6 +24,16 @@ test('legacy static project pages use clean bilingual canonicals',()=>{
  assert.equal(ar.languages?.en,en.canonical);
  assert.equal(en.languages?.ar,ar.canonical);
 });
+test('dynamic React certificate pages expose clean reciprocal bilingual alternates',()=>{
+ const ar=resolveLocalizedAlternates('/certificates/cisco-01','ar');
+ const en=resolveLocalizedAlternates('/certificates/cisco-01','en');
+ assert.equal(ar.canonical,'/certificates/cisco-01');
+ assert.equal(en.canonical,'/en/certificates/cisco-01');
+ assert.equal(ar.languages?.en,en.canonical);
+ assert.equal(en.languages?.ar,ar.canonical);
+ assert.equal(en.languages?.['x-default'],ar.canonical);
+});
+
 test('dynamic React project pages expose clean reciprocal bilingual alternates',()=>{
  const ar=resolveLocalizedAlternates('/projects/abdulmalik-erp','ar');
  const en=resolveLocalizedAlternates('/projects/abdulmalik-erp','en');

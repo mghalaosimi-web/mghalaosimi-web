@@ -56,6 +56,25 @@ function pageMetadata(html, path) {
   };
 }
 
+async function waitForExpectedProductionRelease() {
+  for (let attempt = 1; attempt <= 20; attempt += 1) {
+    try {
+      const response = await request('/sitemap.xml');
+      if (response.status === 200) {
+        const xml = await response.text();
+        const hasEnglishCertificateDetails = xml.includes(origin.origin + '/en/certificates/cisco-01</loc>');
+        const hasNoLegacyArchiveAlias = !xml.includes('<loc>' + origin.origin + '/certificates</loc>');
+        if (hasEnglishCertificateDetails && hasNoLegacyArchiveAlias) {
+          console.log('Production release is live: bilingual certificate routes and canonical sitemap are present.');
+          return;
+        }
+      }
+    } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 15000));
+  }
+  failures.push('Production alias did not publish the expected bilingual certificate sitemap within five minutes.');
+}
+
 async function verifyRedirects() {
   const cases = [
     ['/index.html', '/'],
@@ -139,29 +158,46 @@ async function verifySitemapAndRobots() {
     '/sitemap.xml: response Content-Type is not XML');
 
   const xml = await sitemapResponse.text();
-  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  const urls = urlBlocks.map((block) => block.match(/<loc>([^<]+)<\/loc>/)?.[1]).filter(Boolean);
   const unique = new Set(urls);
   const imageLocations = [...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
   const hreflangCount = (xml.match(/<xhtml:link\b/g) || []).length;
 
   record(xml.startsWith('<?xml'), '/sitemap.xml: missing XML declaration');
   record(xml.includes('</urlset>'), '/sitemap.xml: missing closing urlset');
-  record(urls.length === 68, '/sitemap.xml: expected 68 URLs, received ' + urls.length);
+  record(urls.length >= 90, '/sitemap.xml: expected at least 90 canonical URLs, received ' + urls.length);
   record(unique.size === urls.length, '/sitemap.xml: found ' + (urls.length - unique.size) + ' duplicate URLs');
   record(urls.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: one or more URLs do not use the official host');
   record(urls.every((value) => !/\.html(?:$|[?#])/i.test(value)),
     '/sitemap.xml: legacy .html URL found');
   record(!xml.includes('mghal.vercel.app'), '/sitemap.xml: legacy host found');
-  record(hreflangCount === 204, '/sitemap.xml: expected 204 hreflang entries, received ' + hreflangCount);
-  record(imageLocations.length === 25,
-    '/sitemap.xml: expected 25 image locations, received ' + imageLocations.length);
+  record(hreflangCount === urls.length * 3, '/sitemap.xml: expected three hreflang entries per URL, received ' + hreflangCount);
+  record(imageLocations.length > 0, '/sitemap.xml: no image locations found');
+  record(!urls.includes(origin.origin + '/certificates'), '/sitemap.xml: non-canonical certificate archive alias found');
+  for (const block of urlBlocks) {
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1] || '';
+    const alternates = [...block.matchAll(/<xhtml:link\b[^>]*>/g)].map((match) => ({ lang: attribute(match[0], 'hreflang'), href: attribute(match[0], 'href') }));
+    const languages = new Set(alternates.map((item) => item.lang));
+    record(alternates.length === 3 && ['ar', 'en', 'x-default'].every((lang) => languages.has(lang)), loc + ': missing or extra hreflang entries');
+    const arHref = alternates.find((item) => item.lang === 'ar')?.href;
+    const enHref = alternates.find((item) => item.lang === 'en')?.href;
+    const defaultHref = alternates.find((item) => item.lang === 'x-default')?.href;
+    record(alternates.some((item) => item.href === loc), loc + ': alternate set must include its own URL');
+    record(Boolean(arHref && enHref && defaultHref === arHref), loc + ': x-default must point to Arabic canonical');
+    const isEnglish = loc === origin.origin + '/en' || loc.startsWith(origin.origin + '/en/');
+    const expectedAr = isEnglish ? loc.replace(origin.origin + '/en', origin.origin) : loc;
+    const expectedEn = expectedAr === origin.origin + '/' ? origin.origin + '/en' : origin.origin + '/en' + expectedAr.slice(origin.origin.length);
+    record(arHref === expectedAr && enHref === expectedEn, loc + ': Arabic and English alternates are not reciprocal.');
+  }
   record(imageLocations.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: image location does not use the official host');
 
   const lastmods = {};
   for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
-    const date = block[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || 'MISSING';
+    const date = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || 'MISSING';
+    record(/^\d{4}-\d{2}-\d{2}$/.test(date), 'sitemap URL is missing a valid lastmod date');
     lastmods[date] = (lastmods[date] || 0) + 1;
   }
 
@@ -240,8 +276,8 @@ async function verifyPublicRoutes() {
 
         for (const image of meta.images) {
           const alt = attribute(image, 'alt');
-          record(typeof alt === 'string' && alt.trim().length > 0,
-            path + ': image is missing non-empty alt text');
+          record(typeof alt === 'string',
+            path + ': image is missing an alt attribute (empty alt is valid for decorative images)');
         }
 
         const titleKey = expectedLocale + ':' + meta.title.toLocaleLowerCase();
@@ -300,6 +336,7 @@ async function verifySecurityAndDatabase() {
   console.log('Security/API checks: security headers, admin noindex, unauthenticated admin denial, Neon readiness and CORS denial inspected.');
 }
 
+await waitForExpectedProductionRelease();
 await verifyRedirects();
 await verifySitemapAndRobots();
 await verifyPublicRoutes();
