@@ -16,6 +16,8 @@ assert.ok(page.includes("localizedAlternates('/photos'"),'Existing /photos canon
 assert.match(client,/صور شخصية/,'Personal photos tab should be visible');
 assert.match(client,/تصاميم الهوية والمشاريع/,'Identity and projects tab should be visible');
 assert.match(client,/تشغيل كقصص/,'Story launch button should be present');
+assert.match(client,/aria-controls=\"photos-panel\"/,'Gallery tabs must reference their panel');
+assert.match(client,/role=\"tabpanel\"/,'Gallery content must expose tabpanel semantics');
 assert.match(css,/\.mghal-photo-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,'Mobile gallery should use two columns');
 assert.match(client,/mghal:photo-likes:v1/,'Grid likes should persist locally');
 assert.match(client,/StoryViewer/,'Gallery must use the shared StoryViewer component');
