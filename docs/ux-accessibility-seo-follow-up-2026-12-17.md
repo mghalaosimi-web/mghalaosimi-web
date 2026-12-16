@@ -5,7 +5,7 @@
 - Repository: `mghalaosimi-web/mghalaosimi-web`
 - Working branch: `feature/mghal-audit-implementation-2026-12-17`
 - Main at comparison: `ba0f95d310a336a9896acd953e1e934c7a9aded4`
-- Final branch HEAD after this pass: `19fb6af575cd65153a89565d0db9fdecd6e4261a`
+- Final branch HEAD after this pass: `5da0bfe4c5be770c3b0b805fa7f0a9bc509ef0c0`
 - Branch comparison: 13 commits ahead, 0 behind main; merge base equals the observed main commit.
 - No PR currently represents this shared branch in the recent open-PR listing. No merge or deployment was performed.
 
@@ -45,7 +45,7 @@ Commits:
 ## Validation and evidence limits
 
 - GitHub source reads and branch comparison succeeded.
-- The final commit's combined status reports the Vercel check as pending; the commit workflow-runs query returned no push runs. This is not a successful CI result.
+- The final commit had no reported combined status checks; the commit workflow-runs query returned no push runs. This is not a successful CI result.
 - The runtime HTTP probe for the published Vercel domain failed before receiving an HTTP response because DNS resolution was unavailable in the execution environment. Therefore no current production status code, headers, HTML metadata, redirect chain, or sitemap response is claimed.
 - No browser automation/session was available. 375px/1440px, Arabic/English, RTL/LTR and dark/light visual acceptance remains unverified.
 - No Search Console or Google indexing access was used; no indexing claim is made.
