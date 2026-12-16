@@ -19,8 +19,12 @@ export default function StoryViewer({items,startIndex=0,onClose,en=false}:Props)
   returnFocusRef.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
   const previousOverflow=document.body.style.overflow;
   document.body.style.overflow="hidden";
-  dialogRef.current?.querySelector<HTMLElement>('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')?.focus();
-  return()=>{document.body.style.overflow=previousOverflow;returnFocusRef.current?.focus()};
+  const getFocusable=()=>Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')??[]).filter((node)=>!node.hidden&&node.getAttribute("aria-hidden")!=="true"&&node.getClientRects().length>0);
+  const focusFirst=()=>getFocusable()[0]?.focus()??dialogRef.current?.focus();
+  const containFocus=(event:FocusEvent)=>{if(dialogRef.current&&!dialogRef.current.contains(event.target as Node))focusFirst()};
+  document.addEventListener("focusin",containFocus,true);
+  focusFirst();
+  return()=>{document.removeEventListener("focusin",containFocus,true);document.body.style.overflow=previousOverflow;returnFocusRef.current?.focus()};
  },[]);
  const [paused,setPaused]=useState(false),[progress,setProgress]=useState(0);
  const [liked,setLiked]=useState<Set<string>>(new Set()),[saved,setSaved]=useState<Set<string>>(new Set()),[notice,setNotice]=useState("");
@@ -37,9 +41,10 @@ export default function StoryViewer({items,startIndex=0,onClose,en=false}:Props)
   if(e.key==="ArrowLeft"){en?prev():next();return}
   if(e.key===" "&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();setPaused(p=>!p)}
   if(e.key==="Tab"){
-   const nodes=dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])');
-   if(!nodes?.length)return;
+   const nodes=Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')??[]).filter((node)=>!node.hidden&&node.getAttribute("aria-hidden")!=="true"&&node.getClientRects().length>0);
+   if(!nodes.length){e.preventDefault();dialogRef.current?.focus();return;}
    const first=nodes[0],last=nodes[nodes.length-1];
+   if(!dialogRef.current?.contains(document.activeElement)){e.preventDefault();first.focus();return;}
    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
   }
