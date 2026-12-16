@@ -13,6 +13,9 @@ assert.equal((page.match(/kind: "identity"/g)||[]).length,3,'Three identity desi
 for(const removed of ['mghal-brand-visual-02.png','mghal-professional-poster-02.png','mghal-photo-2026-07-22.jpg','mghal-photo-2026-07-28-a.jpg'])assert.ok(!page.includes(removed),'Duplicate must be excluded from gallery: '+removed);
 assert.match(page,/ImageObject/,'Gallery should expose image metadata in JSON-LD');
 assert.ok(page.includes("localizedAlternates('/photos'"),'Existing /photos canonical and locale alternates must remain');
+assert.match(client,/كل الصور/,'All images tab should be visible by default');
+assert.match(client,/useState<'all'\|'personal'\|'identity'>\('all'\)/,'All nine gallery items should be present in the initial server-rendered state');
+assert.match(client,/tab==='all'\?photos:photos\.filter/,'The all-images state should expose both categories without requiring client interaction');
 assert.match(client,/صور شخصية/,'Personal photos tab should be visible');
 assert.match(client,/تصاميم الهوية والمشاريع/,'Identity and projects tab should be visible');
 assert.match(client,/تشغيل كقصص/,'Story launch button should be present');
@@ -23,4 +26,5 @@ for(const control of ['mghal-story-progress','setPaused','ArrowRight','ArrowLeft
 assert.match(about,/mghal-cultural-portrait-2026\.png/,'Both localized About views should use the supplied heritage portrait');
 assert.match(home,/mghal-official-portrait-2026\.png/,"Homepage must use the newly approved official portrait");
 assert.doesNotMatch(about,/src="\/assets\/images\/mghal-profile-primary\.jpg"/,'About portrait should remain distinct from the homepage primary portrait');
-console.log('Photo gallery tests passed: 9 unique existing images, 6 personal, 3 identity, two-column grid, tabs, reactions, StoryViewer and heritage About portrait.');
+assert.match(page,/mghal-official-portrait-2026\.png/,'Gallery social metadata should use the current official portrait asset');
+console.log('Photo gallery tests passed: 9 unique existing images rendered by default, 6 personal, 3 identity, two-column grid, tabs, reactions, StoryViewer and current official social image.');
