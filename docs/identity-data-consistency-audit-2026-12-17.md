@@ -6,7 +6,7 @@ Scope: project status localization, credential inventory reconciliation, identit
 
 ## Repository baseline
 - `main` points to `ba0f95d310a336a9896acd953e1e934c7a9aded4`.
-- The shared feature branch was 5 commits ahead and 0 behind at inspection; its existing changes include the parallel UX/photos work. No reset, force-push, merge, or production action was performed.
+- The shared feature branch was 11 commits ahead and 0 behind main at the follow-up inspection; see `docs/identity-photos-followup-2026-12-17.md` for the refreshed comparison and current branch findings. No reset, force-push, merge, or production action was performed.
 - Changes in this pass are limited to project presentation and this audit document.
 
 ## Implemented
@@ -17,10 +17,10 @@ Scope: project status localization, credential inventory reconciliation, identit
 
 ## Credential inventory — reconciliation required
 - Canonical catalogue contains 26 records.
-- Current source count by provider: Cisco 15, Edraak 6, and the remaining 5 records belong to other issuers (computed from the 26-entry catalogue at inspection).
-- Prior audit notes cited 14 Cisco records and 16 public Cisco badges on Credly. The current source count is 15, so the discrepancy is not simply 14 vs 16.
-- No badge was added or removed. A 16-item Credly public profile count does not establish that every item is a Cisco credential owned by the same catalogue, nor that an unlisted item is eligible for publication.
-- Required reconciliation before editing: compare each Credly badge title, issuer, award date, badge UUID, and public verification URL against all 15 Cisco records; record unmatched entries separately. Do not use aggregate counts as proof.
+- Fresh record-by-record parsing of the canonical catalogue shows Cisco 14, Edraak 6, OpenJS 1, and EMC 5 (26 total). The earlier 15-Cisco count was a parsing error.
+- Prior audit notes cited 14 Cisco records and 16 public Cisco badges on Credly. The current source count is 14, so the discrepancy is two items against the stated 16-badge profile count; the profile inventory could not be retrieved in this run.
+- The canonical source has 14 Cisco entries, 11 of which carry individual Credly URLs; cisco-12 through cisco-14 have no verification URL. A 16-item profile count does not establish which two items are absent from the site catalogue. No badge was added or removed.
+- Required reconciliation before editing: compare each Credly badge title, issuer, award date, badge UUID, and public verification URL against all 14 Cisco records; record unmatched entries separately. Do not use aggregate counts as proof.
 
 ## Identity portrait
 - `lib/structured-data.ts` currently references `/profile-gallery/mghal-cultural-portrait-2026.png` for Person.image.
