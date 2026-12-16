@@ -10,7 +10,8 @@
 - Comparison at inspection: feature branch **11 commits ahead, 0 behind** `main`; merge base and main SHA: `ba0f95d310a336a9896acd953e1e934c7a9aded4`.
 - The branch comparison reports 10 changed files, including the earlier photos architecture proposal, identity audit, project-status consistency test, gallery test changes, StoryViewer, homepage and skills changes.
 - The branch is not itself represented by an open PR in the PR search. Separate open PRs #140 (gallery indexability) and #141 (Person image alignment) exist on different heads; do not silently cherry-pick or conflate their changes with this branch.
-- This pass deliberately adds only this uniquely named report file. No shared application file was edited, reducing collision risk with parallel performance/UX work.
+- This pass adds the uniquely named follow-up report and corrects the earlier identity audit's stale credential count and branch baseline. No shared application file was edited, reducing collision risk with parallel performance/UX work.
+- A final compare after the parallel UX/performance commits completed during this run shows the branch at **17 commits ahead, 0 behind** main. The additional files visible in that final comparison include `docs/ux-accessibility-seo-follow-up-2026-12-17.md` and a change to `scripts/test-accessibility.mjs`; these were produced by the parallel workstream, not this identity/Photos pass.
 
 ## Credential catalogue — freshly extracted
 
