@@ -27,6 +27,6 @@ export default function PhotosGalleryClient({photos,en}:{photos:readonly Photo[]
    <button type="button" className={'mghal-photo-like'+(liked?' is-active':'')} onClick={()=>toggle(photo.id)} aria-label={liked?(en?'Unlike photo':'إلغاء الإعجاب'):(en?'Like photo':'أعجبني')} aria-pressed={liked}><Heart size={17} fill={liked?'currentColor':'none'}/></button>
    <div className="mghal-photo-caption"><strong>{en?photo.titleEn:photo.titleAr}</strong><span>{en?photo.altEn:photo.altAr}</span></div>
   </article>})}</div>
-  {storyOpen&&<StoryViewer items={filtered} startIndex={storyStart} onClose={()=>setStoryOpen(false)} en={en}/>}
+  {storyOpen&&<StoryViewer items={[...filtered]} startIndex={storyStart} onClose={()=>setStoryOpen(false)} en={en}/>}
  </section>;
 }
