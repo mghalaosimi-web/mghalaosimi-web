@@ -8,7 +8,7 @@ assert.equal(ids.length,9,'Gallery should retain nine curated images');
 assert.equal(new Set(ids).size,9,'Photo ids must be unique');
 assert.equal(new Set(srcs).size,9,'Gallery must not repeat image assets');
 for(const src of srcs)assert.ok(existsSync(new URL('../public'+src,import.meta.url)),'Missing gallery image asset: '+src);
-assert.equal((page.match(/kind: "personal"/g)||[]).length,6,'Five personal photos should remain');
+assert.equal((page.match(/kind: "personal"/g)||[]).length,6,'Six personal photos should remain');
 assert.equal((page.match(/kind: "identity"/g)||[]).length,3,'Three identity designs should remain');
 for(const removed of ['mghal-brand-visual-02.png','mghal-professional-poster-02.png','mghal-photo-2026-07-22.jpg','mghal-photo-2026-07-28-a.jpg'])assert.ok(!page.includes(removed),'Duplicate must be excluded from gallery: '+removed);
 assert.match(page,/ImageObject/,'Gallery should expose image metadata in JSON-LD');
