@@ -111,7 +111,11 @@ test('sitemap lastmod reflects the 2026-11-19 SEO metadata updates for unchanged
 });
 
 
-test('photo gallery lastmod reflects the verified 2026-12-16 gallery update',()=>{\n for(const path of ['/photos','/en/photos']) assert.equal(sitemapLastmodByUrl.get(base+path),'2026-12-16','stale photo gallery lastmod: '+path);\n});\n\ntest('the official profile lives at the homepage; legacy profile URLs are excluded',()=>{
+test('photo gallery lastmod reflects the verified 2026-12-16 gallery update',()=>{
+ for(const path of ['/photos','/en/photos']) assert.equal(sitemapLastmodByUrl.get(base+path),'2026-12-16','stale photo gallery lastmod: '+path);
+});
+
+test('the official profile lives at the homepage; legacy profile URLs are excluded',()=>{
  assert.ok(!locations.has(base+'/profile'));
  assert.ok(!locations.has(base+'/en/profile'));
  assert.doesNotMatch(sitemap,/<loc>https:\/\/mghalaosimi-web\.vercel\.app\/(?:en\/)?profile<\/loc>/);
