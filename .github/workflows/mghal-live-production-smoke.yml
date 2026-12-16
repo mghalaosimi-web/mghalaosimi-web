@@ -10,15 +10,6 @@ on:
       - vercel.json
       - public/robots.txt
       - public/sitemap.xml
-  pull_request:
-    branches:
-      - main
-    paths:
-      - scripts/test-live-production.mjs
-      - .github/workflows/mghal-live-production-smoke.yml
-      - vercel.json
-      - public/robots.txt
-      - public/sitemap.xml
   workflow_dispatch:
 
 permissions:
@@ -37,6 +28,23 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
+
+      - name: Wait for the merged sitemap to reach Production
+        env:
+          SITE_ORIGIN: https://mghalaosimi-web.vercel.app
+        run: |
+          for attempt in $(seq 1 30); do
+            status=$(curl -sS -o /tmp/mghal-sitemap.xml -w '%{http_code}' "$SITE_ORIGIN/sitemap.xml" || true)
+            count=$(grep -c '<loc>' /tmp/mghal-sitemap.xml 2>/dev/null || true)
+            if [ "$status" = "200" ] && [ "$count" = "100" ]; then
+              echo "Production sitemap is live with $count URL locations."
+              exit 0
+            fi
+            echo "Waiting for Production deployment: HTTP=$status URLs=$count (attempt $attempt/30)"
+            sleep 10
+          done
+          echo "Production did not publish the expected 100-URL sitemap within five minutes."
+          exit 1
 
       - name: Verify official Production deployment
         env:

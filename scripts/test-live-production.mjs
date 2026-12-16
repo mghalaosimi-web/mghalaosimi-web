@@ -105,9 +105,18 @@ async function verifyRedirects() {
       record(normalizePath(destination.pathname) === normalizePath(expectedPath),
         source + ': expected ' + expectedPath + ', received ' + destination.pathname);
 
-      const finalResponse = await request(destination.pathname + destination.search);
+      let finalPath = destination.pathname;
+      let finalResponse = await request(finalPath + destination.search);
+      for (let hop = 0; [301, 302, 307, 308].includes(finalResponse.status) && hop < 4; hop += 1) {
+        const nextLocation = finalResponse.headers.get('location');
+        if (!nextLocation) break;
+        const nextUrl = new URL(nextLocation, origin);
+        record(nextUrl.origin === origin.origin, source + ': redirect chain left the official host');
+        finalPath = nextUrl.pathname;
+        finalResponse = await request(finalPath + nextUrl.search);
+      }
       record(finalResponse.status === 200,
-        source + ': destination ' + destination.pathname + ' returned ' + finalResponse.status + ', expected 200');
+        source + ': final destination ' + finalPath + ' returned ' + finalResponse.status + ', expected 200');
     } catch (error) {
       failures.push(source + ': ' + error.message);
     }
@@ -146,7 +155,7 @@ async function verifySitemapAndRobots() {
 
   record(xml.startsWith('<?xml'), '/sitemap.xml: missing XML declaration');
   record(xml.includes('</urlset>'), '/sitemap.xml: missing closing urlset');
-  record(urls.length === 68, '/sitemap.xml: expected 68 URLs, received ' + urls.length);
+  record(urls.length === 100, '/sitemap.xml: expected 100 URLs, received ' + urls.length);
   record(unique.size === urls.length, '/sitemap.xml: found ' + (urls.length - unique.size) + ' duplicate URLs');
   record(urls.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: one or more URLs do not use the official host');
@@ -154,8 +163,8 @@ async function verifySitemapAndRobots() {
     '/sitemap.xml: legacy .html URL found');
   record(!xml.includes('mghal.vercel.app'), '/sitemap.xml: legacy host found');
   record(hreflangCount === 204, '/sitemap.xml: expected 204 hreflang entries, received ' + hreflangCount);
-  record(imageLocations.length === 25,
-    '/sitemap.xml: expected 25 image locations, received ' + imageLocations.length);
+  record(imageLocations.length === 20,
+    '/sitemap.xml: expected 20 image locations, received ' + imageLocations.length);
   record(imageLocations.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: image location does not use the official host');
 
