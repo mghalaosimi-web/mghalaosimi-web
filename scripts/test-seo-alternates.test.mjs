@@ -162,3 +162,22 @@ test('organization detail metadata uses the shared bilingual canonical resolver 
   assert.equal(ar.languages?.['x-default'],ar.canonical);
  }
 });
+
+
+test('retired profile URLs canonicalize to the official localized homepage',()=>{
+ assert.deepEqual(resolveLocalizedAlternates('/profile','ar'),{canonical:'/'});
+ assert.deepEqual(resolveLocalizedAlternates('/profile','en'),{canonical:'/en'});
+});
+
+test('legacy HTML entry points have explicit permanent redirects to clean canonical routes',()=>{
+ const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
+ const redirects=new Map(config.redirects.map(rule=>[rule.source,rule]));
+ for(const [source,destination] of [
+  ['/skills.html','/skills'],['/contact.html','/contact'],['/education.html','/education'],
+  ['/en/skills.html','/en/skills'],['/en/contact.html','/en/contact'],['/en/education.html','/en/education'],
+  ['/profile','/'],['/profile.html','/'],['/en/profile','/en'],['/en/profile.html','/en']
+ ]){
+  assert.equal(redirects.get(source)?.destination,destination,'incorrect redirect for '+source);
+  assert.equal(redirects.get(source)?.statusCode,301,'redirect must be permanent for '+source);
+ }
+});
