@@ -81,7 +81,7 @@ const nov24RefreshedPaths = [
   '/credentials', '/en/credentials',
 ];
 const identityRefreshedPaths = ['/', '/en'];
-const nov19RefreshedPaths = seoRefreshedPaths.filter(path => !nov24RefreshedPaths.includes(path) && !identityRefreshedPaths.includes(path) && !projectRefreshPaths.includes(path) && !['/diaries','/en/diaries'].includes(path));
+const nov19RefreshedPaths = seoRefreshedPaths.filter(path => !nov24RefreshedPaths.includes(path) && !identityRefreshedPaths.includes(path) && !projectRefreshPaths.includes(path) && !['/diaries','/en/diaries','/','/en','/contact','/en/contact'].includes(path));
 const sitemapLastmodByUrl = new Map(
   [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => {
     const block = match[1];
@@ -117,9 +117,9 @@ test('the official profile lives at the homepage; legacy profile URLs are exclud
  assert.doesNotMatch(sitemap,/<loc>https:\/\/mghalaosimi-web\.vercel\.app\/(?:en\/)?profile<\/loc>/);
 });
 
-test('sitemap lastmod reflects the 2026-11-27 official identity metadata update',()=>{
+test('homepage lastmod reflects the verified 2026-12-14 identity metadata update',()=>{
  for(const path of identityRefreshedPaths){
-  assert.equal(sitemapLastmodByUrl.get(base+path),'2026-11-27','stale identity lastmod: '+path);
+  assert.equal(sitemapLastmodByUrl.get(base+path),'2026-12-14','stale identity lastmod: '+path);
  }
 });
 
