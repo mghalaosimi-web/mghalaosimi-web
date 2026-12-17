@@ -5,31 +5,18 @@ const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
 const schema=readFileSync(new URL('../lib/structured-data.ts',import.meta.url),'utf8');
 const seo=readFileSync(new URL('../lib/seo.ts',import.meta.url),'utf8');
 
-assert.match(layout,/import \{siteJsonLd\} from '\.\.\/lib\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
-assert.match(layout,/type="application\/ld\+json"/,'The shared shell must emit structured data as JSON-LD.');
-assert.match(layout,/JSON\.stringify\(siteJsonLd\(isEn\?'en':'ar'\)\)/,'The JSON-LD graph must be serialized with the active locale.');
+assert.match(layout,/import \\{siteJsonLd\\} from '\\.\\.\\/lib\\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
+assert.match(layout,/type="application\\/ld\\+json"/,'The shared shell must emit structured data as JSON-LD.');
+assert.match(layout,/JSON\\.stringify\\(siteJsonLd\\(isEn\\?'en':'ar'\\)\\)/,'The JSON-LD graph must be serialized with the active locale.');
 assert.ok(layout.includes('replace(/</g'),'JSON-LD serialization must escape less-than characters.');
 
 for(const marker of [
-  "'@type':'Person'",
-  "'@type':'ProfilePage'",
-  "'@type':'WebSite'",
-  "name:'محمد غالب ناصر العصيمي'",
-  "'محمد غالب العصيمي'",
-  "'محمد غالب ناصر العصيمي'",
-  "'محمد العصيمي'",
-  "'Mohammed Ghaleb Alaosimi'",
-  "'Mohammed Alaosimi'",
-  "'M.GH.AL'",
+  "'@type':'Person'","'@type':'ProfilePage'","'@type':'WebSite'",
+  "name:'محمد غالب ناصر العصيمي'","'محمد غالب العصيمي'","'محمد غالب ناصر العصيمي'",
+  "'محمد العصيمي'","'Mohammed Ghaleb Alaosimi'","'Mohammed Alaosimi'","'M.GH.AL'",
   "jobTitle:'Full-Stack Developer | Software Engineer | IT Student'",
-  "mainEntity:{'@id':personId}",
-  "sameAs:[",
-  "knowsAbout:[",
-  "'@id':personId",
-  "publisher:{'@id':personId}"
-]){
-  assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);
-}
+  "mainEntity:{'@id':personId}","sameAs:[","knowsAbout:[","'@id':personId","publisher:{'@id':personId}"
+]) assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);
 
 assert.ok(schema.includes("const siteUrl='https://mghalaosimi-web.vercel.app'")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
 assert.ok(schema.includes("locale==='en'?'/en/about':'/about'"),'Localized ProfilePage JSON-LD must point to the About route for each language.');
@@ -41,7 +28,6 @@ assert.ok(schema.includes('Al-Manar College for Science and Technology'),'The co
 assert.ok(layout.includes("images: [{url:profilePortrait,alt:"),'Root Open Graph preview must use the authentic portrait.');
 assert.ok(layout.includes("images: [profilePortrait]"),'Root Twitter preview must use the authentic portrait.');
 assert.ok(seo.includes("image='/profile-gallery/mghal-official-portrait-2026.png'"),'Localized social previews must default to the newly approved official portrait.');
-
 
 const homeAr=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
 const homeEn=readFileSync(new URL('../app/HomePageEnglish.tsx',import.meta.url),'utf8');
@@ -62,7 +48,7 @@ for(const [source,label] of [[homeAr,'Arabic'],[homeEn,'English']]){
   }
 }
 assert.ok(homeAr.includes('{project.status}'),'Arabic featured project cards must show their documented lifecycle status.');
-assert.ok(homeEn.includes('projectCopy[project.slug]?.status'),'English featured project cards must show their documented lifecycle status.');
+assert.ok(homeEn.includes('{project.statusEn}'),'English featured project cards must show their documented lifecycle status.');
 assert.ok(homeAr.indexOf('className="hv-work"')<homeAr.indexOf('className="hv-disciplines"'),'Selected work must precede areas of focus on the Arabic homepage.');
 assert.ok(homeEn.indexOf('className="hv-work"')<homeEn.indexOf('className="hv-disciplines"'),'Selected work must precede areas of focus on the English homepage.');
 assert.ok(homeAr.indexOf('<StoryRail posts={posts}/>')>homeAr.indexOf('className="hv-credentials"'),'Arabic diaries must follow the profile and credentials summary.');
