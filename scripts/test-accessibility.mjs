@@ -164,4 +164,14 @@ assert.equal(normalizeLocalePath("/en/projects"), "/projects");
 assert.equal(normalizeLocalePath("/en/projects/waynah"), "/projects/waynah");
 assert.equal(normalizeLocalePath("/projects"), "/projects");
 
+
+const storyViewer = readFileSync(new URL("../app/components/StoryViewer.tsx", import.meta.url), "utf8");
+assert.match(storyViewer, /role="dialog" aria-modal="true"/, "Story viewer must expose a modal dialog.");
+assert.match(storyViewer, /addEventListener\("focusin",containFocus,true\)/, "Focus entering outside the story dialog must be redirected inside.");
+assert.match(storyViewer, /removeEventListener\("focusin",containFocus,true\)/, "The focus containment listener must be cleaned up.");
+assert.match(storyViewer, /e\.key==="Escape".*onClose\(\)/s, "Escape must close the story viewer.");
+assert.match(storyViewer, /returnFocusRef\.current\?\.focus\(\)/, "Closing the story viewer must restore focus.");
+assert.match(storyViewer, /e\.shiftKey&&document\.activeElement===first/, "Shift+Tab must wrap from the first control.");
+assert.match(storyViewer, /!dialogRef\.current\?\.contains\(document\.activeElement\)/, "Tab must recover if focus has escaped the dialog.");
+
 console.log("Accessibility tests passed (new and pre-existing localized skip links, keyboard focus, scroll, and tabindex cleanup).");

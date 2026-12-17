@@ -16,12 +16,12 @@ export default function PhotosGalleryClient({photos,en}:{photos:readonly Photo[]
  return <section className="mghal-photo-gallery" aria-label={en?'Photo archive':'أرشيف الصور'}>
   <div className="mghal-photo-toolbar">
    <div className="mghal-photo-tabs" role="tablist" aria-label={en?'Gallery categories':'تصنيفات المعرض'}>
-    <button type="button" role="tab" aria-selected={tab==='personal'} className={tab==='personal'?'is-active':''} onClick={()=>setTab('personal')}><UserRound size={17}/>{en?'Personal photos':'صور شخصية'}</button>
-    <button type="button" role="tab" aria-selected={tab==='identity'} className={tab==='identity'?'is-active':''} onClick={()=>setTab('identity')}><Palette size={17}/>{en?'Identity & project designs':'تصاميم الهوية والمشاريع'}</button>
+    <button type="button" role="tab" id="photos-tab-personal" aria-controls="photos-panel" aria-selected={tab==='personal'} className={tab==='personal'?'is-active':''} onClick={()=>setTab('personal')}><UserRound size={17}/>{en?'Personal photos':'صور شخصية'}</button>
+    <button type="button" role="tab" id="photos-tab-identity" aria-controls="photos-panel" aria-selected={tab==='identity'} className={tab==='identity'?'is-active':''} onClick={()=>setTab('identity')}><Palette size={17}/>{en?'Identity & project designs':'تصاميم الهوية والمشاريع'}</button>
    </div>
    <button type="button" className="mghal-photo-story-launch" onClick={()=>open()}><Images size={17}/>{en?'Play as stories ▶':'تشغيل كقصص ▶'}</button>
   </div>
-  <div className="mghal-photo-grid">{filtered.map(photo=>{const liked=likes.has(photo.id);return <article className="mghal-photo-card" key={photo.id}>
+  <div id="photos-panel" role="tabpanel" aria-labelledby={tab==='personal'?'photos-tab-personal':'photos-tab-identity'} tabIndex={0} className="mghal-photo-grid">{filtered.map(photo=>{const liked=likes.has(photo.id);return <article className="mghal-photo-card" key={photo.id}>
    <button type="button" className="mghal-photo-open" onClick={()=>open(photo.id)} aria-label={en?'Open photo story: '+photo.titleEn:'فتح قصة الصورة: '+photo.titleAr}><Image src={photo.src} alt={en?photo.altEn:photo.altAr} fill sizes="(max-width:640px) 50vw,(max-width:1000px) 33vw,260px"/></button>
    <button type="button" className={'mghal-photo-like'+(liked?' is-active':'')} onClick={()=>toggle(photo.id)} aria-label={liked?(en?'Unlike photo':'إلغاء الإعجاب'):(en?'Like photo':'أعجبني')} aria-pressed={liked}><Heart size={17} fill={liked?'currentColor':'none'}/></button>
    <div className="mghal-photo-caption"><strong>{en?photo.titleEn:photo.titleAr}</strong><span>{en?photo.altEn:photo.altAr}</span></div>

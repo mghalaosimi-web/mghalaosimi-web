@@ -292,7 +292,13 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
 }
 
 export default async function Home(){
-  const locale=(await cookies()).get('portfolio-locale')?.value;
-  const posts=await getDailyPosts(50);
+  // Locale lookup and the optional diary query are independent. Resolve them
+  // concurrently so a slow database read does not add its latency after the
+  // request-cookie lookup on the homepage critical path.
+  const [cookieStore,posts]=await Promise.all([
+    cookies(),
+    getDailyPosts(50),
+  ]);
+  const locale=cookieStore.get('portfolio-locale')?.value;
   return locale==='en' ? <HomePageEnglish posts={posts}/> : <HomeArabic posts={posts}/>;
 }
