@@ -7,7 +7,7 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
   const Arrow = isEn ? ArrowUpRight : ArrowUpLeft;
 
   return (
-    <section className="mghal-institutions" aria-labelledby={isEn ? 'mghal-institutions-title-en' : 'mghal-institutions-title-ar'} dir={isEn ? 'ltr' : 'rtl'}>
+    <section id="institutions" className="mghal-institutions" aria-labelledby={isEn ? 'mghal-institutions-title-en' : 'mghal-institutions-title-ar'} dir={isEn ? 'ltr' : 'rtl'}>
       <div className="mghal-institutions-heading">
         <div>
           <span className="mghal-institutions-kicker">12 / INSTITUTIONS</span>
