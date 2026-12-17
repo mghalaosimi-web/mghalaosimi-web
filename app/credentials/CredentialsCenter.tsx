@@ -19,7 +19,8 @@ function kindOf(item: Credential, en: boolean) {
 }
 function assetUrl(value?: string) {
   if (!value) return null;
-  return /^https?:\/\//i.test(value) ? value : "/assets/certificates/" + value.replace(/^\/+/, "");
+  if (/^https?:\/\//i.test(value) || value.startsWith("/")) return value;
+  return "/assets/certificates/" + value.replace(/^\/+/, "");
 }
 function CredentialArtwork({ item, en, compact = false }: { item: Credential; en: boolean; compact?: boolean }) {
   const [failed, setFailed] = useState(false);
