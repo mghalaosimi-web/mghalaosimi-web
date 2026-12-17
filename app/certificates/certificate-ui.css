@@ -474,37 +474,37 @@ html[data-mghal-theme=light] .cd-page{color:#172033}html[data-mghal-theme=light]
 .cd-document-frame:focus-visible,.cd-lightbox-close:focus-visible,.cd-actions a:focus-visible,.cd-copy-actions button:focus-visible,.cd-qr-content button:focus-visible{outline:3px solid var(--mghal-color-focus,#d9bd80);outline-offset:3px}
 
 /* Credly Skills Wallet — separate from the credential count. */
-.cc-skills-wallet{margin:30px 0 8px;border:1px solid var(--cc-border);border-radius:18px;background:var(--cc-panel);overflow:hidden}
+.cc-skills-wallet{margin:30px 0 8px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.22));border-radius:18px;background:var(--mghal-dark-surface-raised,rgba(14,28,48,.76));overflow:hidden}
 .cc-skills-wallet details{padding:18px}
-.cc-skills-wallet summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;color:var(--cc-text)}
+.cc-skills-wallet summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;color:var(--mghal-ivory,#f3f5f7)}
 .cc-skills-wallet summary::-webkit-details-marker{display:none}
 .cc-skills-wallet summary span{display:grid;gap:4px}
 .cc-skills-wallet summary strong{font-size:16px}
-.cc-skills-wallet summary small,.cc-skill-item small{font-size:11px;color:var(--cc-muted)}
-.cc-skills-wallet>details>p{color:var(--cc-muted);font-size:12px;line-height:1.8;margin:14px 0}
+.cc-skills-wallet summary small,.cc-skill-item small{font-size:11px;color:var(--mghal-muted,#9ca9ba)}
+.cc-skills-wallet>details>p{color:var(--mghal-muted,#9ca9ba);font-size:12px;line-height:1.8;margin:14px 0}
 .cc-skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cc-skill-item{display:flex;align-items:flex-start;gap:9px;min-width:0;padding:9px;border:1px solid var(--cc-border);border-radius:10px;background:var(--cc-card)}
-.cc-skill-item>span{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--cc-soft);color:var(--cc-muted);font-size:10px;font-variant-numeric:tabular-nums}
+.cc-skill-item{display:flex;align-items:flex-start;gap:9px;min-width:0;padding:9px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.22));border-radius:10px;background:var(--mghal-dark-surface-raised,rgba(14,28,48,.7))}
+.cc-skill-item>span{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--mghal-color-surface-raised,rgba(255,255,255,.06));color:var(--mghal-muted,#9ca9ba);font-size:10px;font-variant-numeric:tabular-nums}
 .cc-skill-item>div{display:grid;gap:3px;min-width:0}
-.cc-skill-item strong{font-size:12px;line-height:1.45;overflow-wrap:anywhere;color:var(--cc-text)}
+.cc-skill-item strong{font-size:12px;line-height:1.45;overflow-wrap:anywhere;color:var(--mghal-ivory,#f3f5f7)}
 .cc-skill-item small{line-height:1.4;overflow-wrap:anywhere}
-.cc-skills-wallet a{display:inline-flex;margin-top:14px;color:var(--cc-accent);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.cc-skills-wallet a{display:inline-flex;margin-top:14px;color:var(--mghal-color-focus,#d9bd80);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.cc-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.cc-skills-grid{grid-template-columns:1fr}}
 
 /* Edraak progress records are intentionally separate from completed credentials. */
-.cc-progress{margin:28px 0 12px;padding:18px;border:1px solid var(--cc-border);border-radius:18px;background:var(--cc-panel)}
+.cc-progress{margin:28px 0 12px;padding:18px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.22));border-radius:18px;background:var(--mghal-dark-surface-raised,rgba(14,28,48,.76))}
 .cc-progress-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
-.cc-progress-heading>div>span{font-size:9px;letter-spacing:.12em;color:var(--cc-muted)}
-.cc-progress-heading h2{font-size:16px;margin:5px 0 0;color:var(--cc-text)}
-.cc-progress-heading>small{font-size:10px;color:var(--cc-muted)}
+.cc-progress-heading>div>span{font-size:9px;letter-spacing:.12em;color:var(--mghal-muted,#9ca9ba)}
+.cc-progress-heading h2{font-size:16px;margin:5px 0 0;color:var(--mghal-ivory,#f3f5f7)}
+.cc-progress-heading>small{font-size:10px;color:var(--mghal-muted,#9ca9ba)}
 .cc-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cc-progress-card{padding:13px;border:1px solid var(--cc-border);border-radius:12px;background:var(--cc-card);min-width:0}
+.cc-progress-card{padding:13px;border:1px solid var(--mghal-shell-line,rgba(182,154,98,.22));border-radius:12px;background:var(--mghal-dark-surface-raised,rgba(14,28,48,.7));min-width:0}
 .cc-progress-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
-.cc-progress-top strong{font-size:12px;line-height:1.6;color:var(--cc-text)}
-.cc-progress-top b{font-size:12px;color:var(--cc-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-.cc-progress-track{height:6px;background:var(--cc-soft);border-radius:20px;overflow:hidden;margin:12px 0 8px}
-.cc-progress-track span{display:block;height:100%;background:var(--cc-accent);border-radius:20px}
-.cc-progress-card p{font-size:10px;color:var(--cc-muted);margin:0 0 9px}
-.cc-progress-card a{font-size:11px;color:var(--cc-accent);text-decoration:underline;text-underline-offset:3px}
+.cc-progress-top strong{font-size:12px;line-height:1.6;color:var(--mghal-ivory,#f3f5f7)}
+.cc-progress-top b{font-size:12px;color:var(--mghal-color-focus,#d9bd80);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cc-progress-track{height:6px;background:var(--mghal-color-surface-raised,rgba(255,255,255,.06));border-radius:20px;overflow:hidden;margin:12px 0 8px}
+.cc-progress-track span{display:block;height:100%;background:var(--mghal-color-focus,#d9bd80);border-radius:20px}
+.cc-progress-card p{font-size:10px;color:var(--mghal-muted,#9ca9ba);margin:0 0 9px}
+.cc-progress-card a{font-size:11px;color:var(--mghal-color-focus,#d9bd80);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.cc-progress-grid{grid-template-columns:1fr}.cc-progress-heading{align-items:start;flex-direction:column}}
