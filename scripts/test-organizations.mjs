@@ -13,6 +13,9 @@ const workflow = read('../.github/workflows/mghal-next-quality.yml');
 const joint = read('../app/edunivora/page.tsx');
 const legacyJoint = read('../app/organizations/edunivora/page.tsx');
 const ecosystem = read('../app/components/EduNivoraInstitution.tsx');
+const institutionProfile = read('../app/institutions/page.tsx');
+const institutionCard = read('../app/components/InstitutionsSection.tsx');
+const siteHeader = read('../app/components/SiteHeader.tsx');
 
 assert.match(data, /slug: 'alaosimi-business-systems'/);
 assert.match(data, /slug: 'alaosimi-education-technology'/);
@@ -62,3 +65,4 @@ assert.match(legacyJoint, /redirect\('\/edunivora'\)/);
 assert.match(directory, /org-joint-institution/);
 console.log('EduNivora checks passed: independent route, both founders, three official repositories, bilingual discovery links, and legacy redirect.');
 console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
+\nassert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات'/);\nassert.match(institutionProfile, /Al-Manar College for Science and Technology/);\nassert.match(institutionProfile, /https:\\/\\/ror\\.org\\/00fnphk74/);\nassert.match(institutionCard, /href=\"\\/institutions\"/);\n
