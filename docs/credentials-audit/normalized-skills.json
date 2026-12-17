@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.0",
+  "auditDate": "2026-12-17",
+  "records": [
+    {
+      "nameEn": "Hardware Support",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Upgrade Support",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Troubleshooting",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Cybersecurity",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Security Analysis",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Threat Monitoring",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Operating Systems",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Technical Support",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "IT Vocabulary",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Technical Communication",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Threat Detection",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Security Operations",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Networking",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "IP Addressing",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Protocols",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Connectivity",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Network Security",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Access Control",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Python",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Programming Fundamentals",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Computer Fundamentals",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "IT Support",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Customer Service",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Artificial Intelligence",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Machine Learning",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "AI Applications",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Data Science",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Data Analysis",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Endpoint Security",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Device Protection",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "UI Design",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "UX Design",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "User-Centred Design",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Communication",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Professional Skills",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Interaction Design",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "User Experience",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "User Research",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Research Methods",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Usability",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "User Journeys",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Interface Design",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Visual Hierarchy",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Node.js",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "JavaScript",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Application Development",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Problem Solving",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "AI Agents",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Intelligent Automation",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Risk Management",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Entrepreneurship",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Programming",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    },
+    {
+      "nameEn": "Programming Languages",
+      "source": "credential catalog tags",
+      "provenance": "catalog tag; not a full Credly Skills Wallet entry",
+      "confidence": "medium"
+    }
+  ],
+  "walletSnapshot": {
+    "platform": "Credly",
+    "reportedCount": 84,
+    "fullIndividualWalletListIncluded": false,
+    "reason": "The 84-item list is not present in the repository's canonical credential catalog; this file intentionally does not misrepresent catalog tags as the Skills Wallet.",
+    "source": "Owner-supplied Credly Skills Wallet record dated 2026-12-17",
+    "confidence": "high for reported count; unavailable for individual item enumeration"
+  }
+}
