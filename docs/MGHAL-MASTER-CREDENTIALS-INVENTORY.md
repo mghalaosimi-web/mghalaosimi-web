@@ -71,52 +71,21 @@ Profile: https://www.credly.com/users/mohammed-ghaleb-al-aosimi
 - Existing automated scripts: `scripts/audit-credentials.mjs`, `scripts/test-certificate-sync.mjs`, `scripts/test-credentials-center.mjs`, `scripts/test-certificate-pages.mjs`, `scripts/test-skills-explorer.mjs`.
 - `prisma/schema.prisma` is absent from the repository tree. The live app has a PostgreSQL backend and migration lineage in `mghal-backend/postgres/`; historical `mghal-backend/migrations/` is explicitly not the production deployment mechanism.
 
-## Existing implementation branch review
+## Phase 2 implementation — current state after merge
 
-- Open PR: [#146](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/146), base `main`, head `feat/credentials-complete-catalog-2026`.
-- PR head at review: `f931678f212b65bc1f9eb4d500cdc80d86508bee`.
-- The release branch implements 33 credential records (16 Cisco, 6 Edraak, 1 OpenJS, 10 EMC), 171 bilingual Cisco badge-skill associations with provenance, 84 unique bilingual Credly wallet entries, three separate in-progress Edraak courses, and nine Shiraa workshop learning-outcome sets.
-- GitHub Actions at that head: both `M.GH.AL Next.js quality checks` and `Projects Center v2 verification` completed successfully.
-- A Vercel Preview for an earlier application-code commit `3303c8662ac47862a3a91fd4e1bd3cc4ff8f70b0` reached READY, but it predates the final bilingual per-badge skills detail update and is not a preview of the current release branch. The preview is SSO-protected. New Vercel deployments are blocked by `api-deployments-free-per-day`; Production remains on commit `618a70c50877f91012ec9c8895ff84e749754dd9` and still displays 26 records. Do not promote a Preview to Production.
+- Phase 2 is merged into `main` at `543f76d77487bdfb4491e498098dcac8472fc559`. This supersedes the earlier PR #146 / release-branch references above, which describe the preceding implementation stage only.
+- Canonical application catalog: 33 records — 16 Cisco, 6 Edraak, 1 OpenJS and 10 EMC/Shiraa.
+- Cisco badge skills: 16 bilingual badge lists, 171 badge-skill associations, with provenance split between five public Credly badge-page sources and eleven Credly profile-record sources.
+- Separate Credly Skills Wallet: 84 entries. These are not the 171 badge associations or the 21 general portfolio skills.
+- Edraak learning progress: three in-progress courses are displayed separately and excluded from completed credential totals.
+- Route and navigation behavior: `/certificates` is a locale-aware redirect to the canonical credentials archive; `/skills` links to `/credentials#credly-skills-wallet`; homepage counts are derived from the canonical catalog and wallet data.
+- Normalized audit artifacts are committed: `normalized-credentials.json` (33 records), `normalized-skills-wallet.json` (84 skills), and `normalized-edraak-progress.json` (3 courses).
+- Migration 0013 and its status documentation are present. The repository documentation records its additive/idempotent application and post-migration counts. This document review does not independently connect to Neon or mutate Production.
+- GitHub Actions quality checks completed successfully on the Phase 2 merge commit. Vercel deployment checks were blocked by the account's daily build-rate limit; therefore this repository verification does not claim that Production has been deployed with the new catalog.
 
-## Neon Production — read-only inspection
+## Historical reconciliation notes
 
-Project: `mghal-portfolio-db`  
-Project ID: `billowing-snow-49569906`  
-Default branch: `main` (`br-morning-cherry-b9l25msz`)  
-Database: `mghal_portfolio`
-
-Pre-migration read-only counts on 17 Dec 2026:
-
-| Table | Rows |
-|---|---:|
-| `certificates` | 26 |
-| `skills` | 21 |
-| `_mghal_migrations` | 12 |
-
-Certificate issuer distribution:
-
-| Issuer | Published records |
-|---|---:|
-| Cisco Networking Academy | 14 |
-| Edraak | 6 |
-| Master EMC · Shiraa 2026 | 5 |
-| OpenJS Foundation · The Linux Foundation | 1 |
-| **Total** | **26** |
-
-The 21 rows in `skills` are the site's general technical skill records (e.g. React, Next.js, PostgreSQL, Python). They are **not** the Credly Skills Wallet's 84 skills or the 171 per-badge skill associations. Do not merge the two datasets or infer proficiency. The existing `certificates` table already has fields for issuer, category, credential ID, issue/expiry dates, verification URL, media IDs, description and publication state; no new table is justified yet. The `_mghal_migrations` ledger currently contains IDs `0001_core_platform` through `0012_project_stories_follows`.
-
-Migration `0013_credentials_catalog_sync.sql` was first applied and re-run successfully on an isolated Neon validation branch. It was then applied to Production with user authorization. **Post-migration Production counts:** 33 certificates, 21 general skills, 13 migration ledger rows, 33 unique slugs, 33 unique credential IDs, and no duplicate credential IDs. The migration added seven missing credential rows (two Cisco + five EMC), a partial unique index on non-null credential IDs, and ledger entry 0013. No existing credential or general skill row was deleted or rewritten. A pre-migration Neon backup branch was created: `credentials-sync-pre-migration-backup-2026-12-17` (`br-flat-tree-b908elos`). The isolated validation branch is `credentials-sync-validation-2026-12-17` (`br-shiny-rain-b92otew0`).
-
-## Reconciliation decisions and open items
-
-1. Add two new Cisco records (Ethical Hacker and Introduction to Cybersecurity) to the existing 14; preserve the existing 14 and their exact identifiers.
-2. Preserve all six Edraak records because all six public verification pages succeeded. Add the three in-progress courses only in a separate learning-progress area, never in completed credential totals.
-3. Add the Shiraa hackathon plus four workshops (WS06–WS09) to the existing five workshop records, resulting in ten distinct completion certificates.
-4. Preserve the existing OpenJS JSNAD record; it is separate from Cisco, Edraak and EMC.
-5. Keep the 84 Credly Skills Wallet entries separate from the 21 existing portfolio skill records. Add per-credential skill associations only with source attribution.
-6. Review the existing CMS/static-catalog mismatch before syncing. Use the current schema and migration ledger; no `prisma db push`.
-7. Original-file extraction is complete for all 16 Cisco PDFs, four Edraak PDFs and the Shiraa hackathon PDF. The nine Shiraa workshop PDFs were not text-extractable; their ten MHT snapshots and live issuer verification pages independently confirm each record. Edraak's two screenshot-only certificates were not OCR-extractable but their public verification pages succeeded.
+The preceding sections preserve the original evidence-gathering baseline and decisions made before Phase 2. Items in the old “Reconciliation decisions” list that say records “must be added” are historical action notes, not outstanding work: the two Cisco badges and five Shiraa records have since been added, bringing the canonical catalog from 26 to 33 records. The three Edraak in-progress courses remain separate from completed credentials.
 
 ## Evidence files and tools
 
