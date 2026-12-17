@@ -53,6 +53,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({children}:{children:React.ReactNode}) {
   const locale=(await cookies()).get('portfolio-locale')?.value==='en'?'en':'ar';
   const isEn=locale==='en';
+  const localizedPath=(path:string)=>isEn?`/en${path==='/'?'':path}`:path;
   const structuredData=JSON.stringify(siteJsonLd(isEn?'en':'ar')).replace(/</g,'\\u003c');
 
   return (
@@ -69,19 +70,19 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
         <div className="pb-20 md:pb-0">{children}</div>
         <div id="mghal-engagement-slot" suppressHydrationWarning />
         <footer className="mghal-footer">
-          <a className="mghal-logo" href="/">M.GH.AL<span>.</span></a>
+          <a className="mghal-logo" href={localizedPath('/')}>M.GH.AL<span>.</span></a>
           <p>© {new Date().getFullYear()} Mohammed Ghaleb Alaosimi · {isEn?'All rights reserved':'جميع الحقوق محفوظة'}</p>
           <nav className="mghal-footer-nav">
-            <a href="/about">{isEn?'About':'نبذة عني'}</a>
-            <a href="/skills">{isEn?'Skills':'المهارات'}</a>
-            <a href="/projects">{isEn?'Projects':'المشاريع'}</a>
-            <a href="/organizations">{isEn?'Organizations':'المنظمات'}</a>
-            <a href="/labs">{isEn?'Labs':'المعامل'}</a>
-            <a href="/research">{isEn?'Research':'الأبحاث'}</a>
-            <a href={isEn?'/en/photos':'/photos'}>{isEn?'Photo Gallery':'معرض الصور'}</a>
-            <a href={isEn?'/en/diaries':'/diaries'}>{isEn?'Daily Diaries':'اليوميات'}</a>
-            <a href="/credentials">{isEn?'Credentials':'الشهادات'}</a>
-            <a href="/contact">{isEn?'Contact':'التواصل'}</a>
+            <a href={localizedPath('/about')}>{isEn?'About':'نبذة عني'}</a>
+            <a href={localizedPath('/skills')}>{isEn?'Skills':'المهارات'}</a>
+            <a href={localizedPath('/projects')}>{isEn?'Projects':'المشاريع'}</a>
+            <a href={localizedPath('/organizations')}>{isEn?'Organizations':'المنظمات'}</a>
+            <a href={localizedPath('/labs')}>{isEn?'Labs':'المعامل'}</a>
+            <a href={localizedPath('/research')}>{isEn?'Research':'الأبحاث'}</a>
+            <a href={localizedPath('/photos')}>{isEn?'Photo Gallery':'معرض الصور'}</a>
+            <a href={localizedPath('/diaries')}>{isEn?'Daily Diaries':'اليوميات'}</a>
+            <a href={localizedPath('/credentials')}>{isEn?'Credentials':'الشهادات'}</a>
+            <a href={localizedPath('/contact')}>{isEn?'Contact':'التواصل'}</a>
           </nav>
           <div>
             <a href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer">GitHub</a>
