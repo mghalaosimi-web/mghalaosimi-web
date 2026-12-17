@@ -17,7 +17,7 @@ const rootRobots = read("robots.txt");
 const slugs = [...canonical.matchAll(/\{id:'([a-z0-9-]+)'/g)].map((m) => m[1]);
 assert.equal(slugs.length, 33, "all 33 canonical credentials must have detail pages");
 assert.equal(new Set(slugs).size, 33, "credential slugs must be unique");
-const credentialRows = canonical.split("\n").filter((line) => /^\\s*\\{id:/.test(line));
+const credentialRows = canonical.split("\n").filter((line) => /^\s*\{id:/.test(line));
 const ciscoRecords = credentialRows.filter((line) => line.includes("provider:'Cisco'"));
 const edraakRecords = credentialRows.filter((line) => line.includes("provider:'Edraak'"));
 const openjsRecords = credentialRows.filter((line) => line.includes("provider:'OpenJS'"));
@@ -29,8 +29,8 @@ assert.equal(shiraaRecords.length, 10, "Shiraa must contain one hackathon and ni
 const workshopRecords = shiraaRecords.filter((line) => line.includes("credentialKind:'Workshop completion certificate'"));
 assert.equal(workshopRecords.length, 9, "Shiraa must distinguish nine workshop completions from the hackathon");
 const workshopScores = workshopRecords.map((line) => ({
-  score: Number(line.match(/score:(\\d+)/)?.[1] ?? 0),
-  maximum: Number(line.match(/scoreMax:(\\d+)/)?.[1] ?? 0),
+  score: Number(line.match(/score:(\d+)/)?.[1] ?? 0),
+  maximum: Number(line.match(/scoreMax:(\d+)/)?.[1] ?? 0),
 }));
 assert.equal(workshopScores.reduce((sum, item) => sum + item.score, 0), 179, "Shiraa workshop score total must remain 179");
 assert.equal(workshopScores.reduce((sum, item) => sum + item.maximum, 0), 180, "Shiraa workshop maximum must remain 180");
