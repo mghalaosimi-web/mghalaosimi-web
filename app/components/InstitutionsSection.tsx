@@ -1,4 +1,5 @@
 import { ArrowUpLeft, ArrowUpRight, GraduationCap } from 'lucide-react';
+import EduNivoraInstitution from './EduNivoraInstitution';
 
 type Locale = 'ar' | 'en';
 
@@ -15,8 +16,8 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
             {isEn ? <>Institutions <em>&amp; Academic Affiliations</em></> : <>المؤسسات <em>والارتباطات الأكاديمية</em></>}
           </h2>
           <p>{isEn
-            ? 'Educational institutions connected to my academic journey, listed independently from M.GH.AL organization branches.'
-            : 'المؤسسات التعليمية المرتبطة بمسيرتي الأكاديمية، في قسم مستقل تمامًا عن المنظمات وفروع منظومة M.GH.AL.'}</p>
+            ? 'A dedicated directory bringing the academic institution and the independent EduNivora initiative together, separate from the organizations directory.'
+            : 'قسم مستقل يجمع المؤسسة التعليمية ومبادرة EduNivora في دليل واحد، منفصل تمامًا عن قسم المنظمات.'}</p>
         </div>
       </div>
 
@@ -31,18 +32,18 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
               <p>{isEn
                 ? 'A higher-education institution in Hajjah, Yemen, where I study Information Technology.'
                 : 'مؤسسة تعليم عالٍ في محافظة حجة، اليمن، أدرس فيها تخصص تقنية المعلومات.'}</p>
-              <div className="mghal-institution-meta">
-                <span>{isEn ? 'Hajjah, Yemen' : 'حجة، اليمن'}</span>
-                <span>ROR: 00fnphk74</span>
-              </div>
+              <div className="mghal-institution-meta"><span>{isEn ? 'Hajjah, Yemen' : 'حجة، اليمن'}</span><span>ROR: 00fnphk74</span></div>
               <div className="mghal-institution-actions">
-                <a href="/institutions">{isEn ? 'Open institutional profile' : 'فتح الملف المؤسسي'} <Arrow size={15}/></a>
+                <a href="/institutions#al-manar">{isEn ? 'View profile in this directory' : 'عرض ملف الكلية في هذا الدليل'} <Arrow size={15}/></a>
                 <a href="https://mus.edu.ye/" target="_blank" rel="noopener noreferrer">{isEn ? 'Official college website' : 'الموقع الرسمي للكلية'} <Arrow size={15}/></a>
                 <a href="https://ror.org/00fnphk74" target="_blank" rel="noopener noreferrer">ROR <Arrow size={14}/></a>
               </div>
             </div>
           </div>
         </article>
+      </div>
+      <div className="mghal-institutions-secondary">
+        <EduNivoraInstitution locale={locale}/>
       </div>
     </section>
   );
