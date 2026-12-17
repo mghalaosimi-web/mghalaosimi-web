@@ -36,6 +36,7 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
                 <span>ROR: 00fnphk74</span>
               </div>
               <div className="mghal-institution-actions">
+                <a href="/institutions">{isEn ? 'Open institutional profile' : 'فتح الملف المؤسسي'} <Arrow size={15}/></a>
                 <a href="https://mus.edu.ye/" target="_blank" rel="noopener noreferrer">{isEn ? 'Official college website' : 'الموقع الرسمي للكلية'} <Arrow size={15}/></a>
                 <a href="https://ror.org/00fnphk74" target="_blank" rel="noopener noreferrer">ROR <Arrow size={14}/></a>
               </div>

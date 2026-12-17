@@ -12,7 +12,7 @@ const links = [
   { href: '/skills', ar: 'المهارات', en: 'Skills' },
   { href: '/projects', ar: 'المشاريع', en: 'Projects' },
   { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
-  { href: '/#institutions', ar: 'المؤسسات', en: 'Institutions' },
+  { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
   { href: '/labs', ar: 'المعامل', en: 'Labs' },
   { href: '/research', ar: 'الأبحاث', en: 'Research' },
   { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
