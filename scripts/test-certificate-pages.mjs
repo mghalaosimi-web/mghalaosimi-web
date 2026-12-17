@@ -26,6 +26,17 @@ assert.equal(ciscoRecords.length, 16, "all 16 Cisco badges must be present");
 assert.equal(edraakRecords.length, 6, "all six verified Edraak certificates must be retained");
 assert.equal(openjsRecords.length, 1, "the existing OpenJS credential must be preserved");
 assert.equal(shiraaRecords.length, 10, "Shiraa must contain one hackathon and nine workshop certificates");
+assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkills:[")).length, 16, "all 16 Cisco badges must expose their per-badge skill list");
+assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsAr:[")).length, 16, "all Cisco badge skills must have Arabic display translations");
+assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsSource:'credly-badge-page'")).length, 5, "five badge skill lists are sourced from public Credly badge detail pages");
+assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsSource:'credly-profile-record'")).length, 11, "the remaining eleven badge skill lists are attributed to the dated Credly profile record");
+const detailClient = read("app/credentials/CredentialDetailClient.tsx");
+assert.ok(detailClient.includes("entry.badgeSkillsAr"), "credential detail must render Arabic badge skill translations");
+assert.ok(detailClient.includes("badgeSkillsSource"), "credential detail must disclose per-badge skill provenance");
+const pageData = read("lib/certificate-pages-data.ts");
+assert.ok(pageData.includes("badgeSkillsAr: item.badgeSkillsAr"), "detail page data must preserve Arabic badge skills");
+assert.ok(pageData.includes("badgeSkillsSource: item.badgeSkillsSource"), "detail page data must preserve badge skill provenance");
+
 const workshopRecords = shiraaRecords.filter((line) => line.includes("credentialKind:'Workshop completion certificate'"));
 assert.equal(workshopRecords.length, 9, "Shiraa must distinguish nine workshop completions from the hackathon");
 const workshopScores = workshopRecords.map((line) => ({
