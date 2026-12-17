@@ -84,7 +84,7 @@ Project ID: `billowing-snow-49569906`
 Default branch: `main` (`br-morning-cherry-b9l25msz`)  
 Database: `mghal_portfolio`
 
-Read-only counts on 17 Dec 2026:
+Pre-migration read-only counts on 17 Dec 2026:
 
 | Table | Rows |
 |---|---:|
@@ -104,7 +104,7 @@ Certificate issuer distribution:
 
 The 21 rows in `skills` are the site's general technical skill records (e.g. React, Next.js, PostgreSQL, Python). They are **not** the Credly Skills Wallet's 84 skills. Do not merge the two datasets or infer proficiency. The existing `certificates` table already has fields for issuer, category, credential ID, issue/expiry dates, verification URL, media IDs, description and publication state; no new table is justified yet. The `_mghal_migrations` ledger currently contains IDs `0001_core_platform` through `0012_project_stories_follows`.
 
-A tested additive migration `0013_credentials_catalog_sync.sql` was applied only to an isolated Neon validation branch. It raised the certificate count from 26 to 33, preserved all 21 general skills, created a partial unique index on non-null credential IDs, and recorded migration 0013. The migration was re-run successfully with no duplicate rows. Production remains unchanged at 26 certificates and 12 ledger rows. A separate pre-migration Neon backup branch was created: `credentials-sync-pre-migration-backup-2026-12-17` (`br-flat-tree-b908elos`).
+Migration `0013_credentials_catalog_sync.sql` was first applied and re-run successfully on an isolated Neon validation branch. It was then applied to Production with user authorization. **Post-migration Production counts:** 33 certificates, 21 general skills, 13 migration ledger rows, 33 unique slugs, 33 unique credential IDs, and no duplicate credential IDs. The migration added seven missing credential rows (two Cisco + five EMC), a partial unique index on non-null credential IDs, and ledger entry 0013. No existing credential or general skill row was deleted or rewritten. A pre-migration Neon backup branch was created: `credentials-sync-pre-migration-backup-2026-12-17` (`br-flat-tree-b908elos`). The isolated validation branch is `credentials-sync-validation-2026-12-17` (`br-shiny-rain-b92otew0`).
 
 ## Reconciliation decisions and open items
 
@@ -126,4 +126,4 @@ A tested additive migration `0013_credentials_catalog_sync.sql` was applied only
 - `mghal-backend/postgres/README.md` and `mghal-backend/migrations/README.md` — production migration instructions and historical migration caveats.
 - Complete path/SHA/size inventory: `docs/MGHAL-CREDENTIALS-FILE-INVENTORY.json`.
 
-**Safety status:** audit-only. No production deployment or database mutation.
+**Safety status:** Neon Production migration 0013 applied and verified. Vercel Production deployment is still pending; the live site remains on the previous 26-record deployment because Vercel rejected new deployments under the daily quota.
