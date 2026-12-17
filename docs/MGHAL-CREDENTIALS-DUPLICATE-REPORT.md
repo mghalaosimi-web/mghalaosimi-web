@@ -269,6 +269,10 @@ The repository tree contains 221 credential-related paths representing 126 uniqu
 - `docs/certificates-inbox/Screenshot_٢٠٢٦١١١٣_٠١١٥٤٣_OneDrive.jpg`
 - `public/assets/certificates/previews/Screenshot_٢٠٢٦١١١٣_٠١١٥٤٣_OneDrive.jpg`
 
+## Confirmed non-owner file
+
+- `public/assets/certificates/PythonEssentials1Update20260725-20-uj3hqq.pdf` is not a duplicate of Mohammed's Python Essentials badge. Text extraction identifies **Arfat Abdullah Alkamly**, issued 25 Jul 2026. It is not linked from the canonical catalog and must not be counted as Mohammed's credential. The canonical published Cisco PDF under `public/certificates/cisco/PythonEssentials1Update20260727-20-xydgji.pdf` identifies **Mohammed Ghaleb Alaosimi**, issued 26 Jul 2026.
+
 ## Rules
 
 - Preserve one canonical published asset path per credential; do not delete source/inbox copies without explicit archival policy.
