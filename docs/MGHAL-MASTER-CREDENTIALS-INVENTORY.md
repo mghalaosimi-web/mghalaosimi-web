@@ -110,3 +110,20 @@ No Neon writes, migrations, destructive SQL, or production data changes were per
 - Complete path/SHA/size inventory: `docs/MGHAL-CREDENTIALS-FILE-INVENTORY.json`.
 
 **Safety status:** audit-only. No production deployment or database mutation.
+
+
+## Phase 1 execution addendum — 17 December 2026
+
+The Phase 1 automation completed its repository-state check before writing. The requested audit branch already existed at `45b7636fb058f2a3cf9a62192d6692fa8f6b0536`; it was reused rather than recreated or reset. Its prior inventory work was retained.
+
+Additional durable artifacts were committed under `docs/credentials-audit/`:
+- `normalized-credentials.json`: normalized snapshot of the 26 records in the audit branch's existing canonical `lib/credentials-data.ts`, including evidence pointers and field-confidence notes.
+- `normalized-skills.json`: 53 distinct catalog tags extracted from the 26 canonical records. These are explicitly not mislabeled as the 84-item Credly Skills Wallet.
+- `DUPLICATES-MISSING-CONFLICTS.md`: duplicate blob groups, unassigned assets, missing catalog records, and reconciliation decisions.
+- `BACKUP-lib-credentials-data.md`: exact UTF-8 snapshot of the pre-Phase-1 canonical catalog source and its blob SHA.
+
+The repository-wide path inventory remains `docs/MGHAL-CREDENTIALS-FILE-INVENTORY.json` (221 matching paths, 126 unique blobs, 56 repeated-blob groups). It includes the exact path, Git blob SHA and size for each matching path.
+
+Important boundary: the GitHub repository connector exposes binary PDFs as metadata but does not decode PDF pages in this run. The inventory uses existing matching work, PDF filenames, Git blob identities and issuer verification evidence. Fresh page-by-page extraction/visual comparison of every PDF remains outstanding and is not represented as completed. The 84 individual Skills Wallet labels are also not duplicated into the normalized skill file because the complete item list is not embedded in the repository catalog; only the reported count is recorded with this limitation.
+
+No application implementation files were changed. No production database, migration, environment setting, or deployment was changed. The audit branch's existing canonical catalog was snapshotted without editing it.
