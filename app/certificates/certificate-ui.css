@@ -491,3 +491,20 @@ html[data-mghal-theme=light] .cd-page{color:#172033}html[data-mghal-theme=light]
 .cc-skills-wallet a{display:inline-flex;margin-top:14px;color:var(--cc-accent);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.cc-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.cc-skills-grid{grid-template-columns:1fr}}
+
+/* Edraak progress records are intentionally separate from completed credentials. */
+.cc-progress{margin:28px 0 12px;padding:18px;border:1px solid var(--cc-border);border-radius:18px;background:var(--cc-panel)}
+.cc-progress-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
+.cc-progress-heading>div>span{font-size:9px;letter-spacing:.12em;color:var(--cc-muted)}
+.cc-progress-heading h2{font-size:16px;margin:5px 0 0;color:var(--cc-text)}
+.cc-progress-heading>small{font-size:10px;color:var(--cc-muted)}
+.cc-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cc-progress-card{padding:13px;border:1px solid var(--cc-border);border-radius:12px;background:var(--cc-card);min-width:0}
+.cc-progress-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.cc-progress-top strong{font-size:12px;line-height:1.6;color:var(--cc-text)}
+.cc-progress-top b{font-size:12px;color:var(--cc-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cc-progress-track{height:6px;background:var(--cc-soft);border-radius:20px;overflow:hidden;margin:12px 0 8px}
+.cc-progress-track span{display:block;height:100%;background:var(--cc-accent);border-radius:20px}
+.cc-progress-card p{font-size:10px;color:var(--cc-muted);margin:0 0 9px}
+.cc-progress-card a{font-size:11px;color:var(--cc-accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.cc-progress-grid{grid-template-columns:1fr}.cc-progress-heading{align-items:start;flex-direction:column}}
