@@ -895,11 +895,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/organizations/alaosimi-education-technology"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/organizations/alaosimi-education-technology"/>
   </url>
-  <url><loc>https://mghalaosimi-web.vercel.app/certificates/cisco-15</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/certificates/cisco-16</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-06</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-07</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-08</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-09</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-10</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mghalaosimi-web.vercel.app/certificates/cisco-15</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mghalaosimi-web.vercel.app/certificates/cisco-16</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-06</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-07</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-08</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-09</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-10</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>
