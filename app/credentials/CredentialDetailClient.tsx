@@ -206,7 +206,17 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
           <section className="cd-panel cd-side-panel" aria-labelledby="cd-additional-title">
             <div className="cd-section-head"><div><span>07 / ADDITIONAL</span><h2 id="cd-additional-title">{text("معلومات إضافية", "Additional information")}</h2></div><Award size={20}/></div>
             <dl className="cd-additional-fields">
-              {entry.provider === "EMC" && <Field label={text("البرنامج التدريبي", "Training program")} value={en ? "Shiraa 2026" : "شِراع 2026"}/>}
+              {entry.provider === "EMC" && <Field label={text("البرنامج التدريبي", "Training program")} value={entry.program || (en ? "Shiraa 2026" : "شِراع 2026")}/>}
+              <Field label={text("المدرب", "Trainer")} value={entry.trainer || null}/>
+              <Field label={text("درجة الورشة", "Workshop score")} value={entry.score !== undefined ? `${entry.score}/${entry.scoreMax ?? 20}` : null} dir="ltr"/>
+              <Field label={text("تاريخ العرض في المنصة", "Platform display date")} value={en ? entry.platformDateEn : entry.platformDate}/>
+              <Field label={text("الفريق", "Team")} value={entry.teamName || null}/>
+              <Field label={text("المشروع", "Project")} value={entry.projectName || null}/>
+              <Field label={text("رقم المشروع", "Project number")} value={entry.projectId || null} dir="ltr"/>
+              <Field label={text("نقاط الفريق", "Team points")} value={entry.teamPoints?.toString() || null} dir="ltr"/>
+              <Field label={text("ترتيب الفريق داخل المساحة", "Team space rank")} value={entry.teamRank?.toString() || null} dir="ltr"/>
+              <Field label={text("ترتيب المشروع العام", "Project overall rank")} value={entry.projectRank && entry.projectTotal ? `${entry.projectRank}/${entry.projectTotal}` : null} dir="ltr"/>
+              <Field label={text("التسليمات", "Submissions")} value={entry.submissions || null} dir="ltr"/>
               <Field label={text("مرجع المصدر", "Source reference")} value={entry.referenceId || null} dir="ltr"/>
             </dl>
             <p className="cd-subtle-note">{entry.assessmentNote || text("لم تُضف مدة تدريب أو ساعات تعلم أو مستوى أو تاريخ انتهاء لعدم توفرها في سجل المصدر.", "Training duration, learning hours, level and expiry date are omitted because they are not available in the source record.")}</p>{entry.teamMembers?.length ? <ul className="cd-team-members">{entry.teamMembers.map((member) => <li key={member}>{member}</li>)}</ul> : null}
