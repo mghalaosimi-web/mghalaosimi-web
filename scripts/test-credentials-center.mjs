@@ -17,6 +17,8 @@ assert.match(center, /JSNAD/);
 assert.match(center, /لا يتوفر رابط تحقق فردي/);
 assert.match(center, /setIssuer/);
 assert.ok(center.includes("credlySkillsWallet") && center.includes("edraakInProgressCourses"), "skills wallet and in-progress Edraak courses must be displayed separately");
+const details = read("app/credentials/CredentialDetailClient.tsx");
+assert.ok(details.includes("learningOutcomesAr") && details.includes("badgeSkills"), "detail pages must render workshop outcomes and source-listed badge skills");
 assert.ok(center.includes('href={`/credentials/${item.id}`}'), "every credential card must navigate to its own standalone detail page");
 assert.ok(center.includes('href={`/credentials/${featured.id}`}'), "featured JSNAD must open its standalone detail page");
 assert.match(center, /setDomain/);
