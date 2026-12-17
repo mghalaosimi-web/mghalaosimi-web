@@ -10,7 +10,7 @@ const ids = [...source.matchAll(/\{id:'([^']+)'/g)].map((match) => match[1]);
 const expected = { cisco: 16, edraak: 6, jsnad: 1, emc: 10 };
 assert.equal(ids.length, 33, "Canonical credential source must contain 33 reconciled credential records.");
 assert.equal(new Set(ids).size, 33, "Credential IDs must be unique.");
-assert.equal([...wallet.matchAll(/nameEn:/g)].length, 84, "Credly Skills Wallet must preserve all 84 public skills.");
+assert.equal([...wallet.matchAll(/\{ nameEn:/g)].length, 84, "Credly Skills Wallet must preserve all 84 public skills.");
 for (const [prefix, count] of Object.entries(expected)) {
   assert.equal(ids.filter((id) => id.startsWith(prefix + "-")).length, count, "Unexpected " + prefix + " count.");
 }
