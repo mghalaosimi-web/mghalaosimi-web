@@ -15,7 +15,7 @@ const rootSitemap = read("sitemap.xml");
 const robots = read("public/robots.txt");
 const rootRobots = read("robots.txt");
 const slugs = [...canonical.matchAll(/\{id:'([a-z0-9-]+)'/g)].map((m) => m[1]);
-assert.equal(slugs.length, 26, "all 26 canonical credentials must have detail pages");
+assert.equal(slugs.length, 33, "all 33 canonical credentials must have detail pages");
 assert.equal(new Set(slugs).size, 26, "credential slugs must be unique");
 assert.match(detailData, /credentials\.map/);
 assert.match(archivePage, /<CredentialsCenter en=\{en\} \/>/);
@@ -52,4 +52,4 @@ for (const content of [robots, rootRobots]) {
   assert.match(content, /^Disallow: \/api$/m);
   assert.match(content, /Sitemap: https:\/\/mghalaosimi-web\.vercel\.app\/sitemap\.xml/);
 }
-console.log("Certificate detail and SEO checks passed: shared source, 26 static slugs and sitemap parity.");
+console.log("Certificate detail and SEO checks passed: shared source, 33 static slugs and sitemap parity.");
