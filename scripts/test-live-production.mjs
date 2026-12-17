@@ -156,6 +156,12 @@ async function verifySitemapAndRobots() {
   const unique = new Set(urls);
   const imageLocations = [...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
   const hreflangCount = (xml.match(/<xhtml:link\b/g) || []).length;
+  const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  const hreflangEligibleBlocks = urlBlocks.filter((block) => {
+    const location = block.match(/<loc>([^<]+)<\/loc>/)?.[1] || '';
+    return !new URL(location).pathname.startsWith('/certificates/');
+  });
+  const expectedHreflangCount = hreflangEligibleBlocks.length * 3;
 
   record(xml.startsWith('<?xml'), '/sitemap.xml: missing XML declaration');
   record(xml.includes('</urlset>'), '/sitemap.xml: missing closing urlset');
@@ -169,7 +175,7 @@ async function verifySitemapAndRobots() {
   record(hreflangCount === expectedHreflangCount,
     '/sitemap.xml: expected ' + expectedHreflangCount + ' hreflang entries for localized non-certificate routes, received ' + hreflangCount);
   for (const block of hreflangEligibleBlocks) {
-    const alternateTags = [...block.matchAll(/<xhtml:link\\b[^>]*>/g)].map((match) => match[0]);
+    const alternateTags = [...block.matchAll(/<xhtml:link\b[^>]*>/g)].map((match) => match[0]);
     const languages = new Set(alternateTags.map((tag) => attribute(tag, 'hreflang')));
     for (const language of ['ar', 'en', 'x-default']) {
       record(languages.has(language), '/sitemap.xml: localized route is missing ' + language + ' hreflang');
