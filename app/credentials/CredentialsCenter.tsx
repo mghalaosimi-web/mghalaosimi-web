@@ -60,7 +60,7 @@ export default function CredentialsCenter({ en, children }: Props) {
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
     const result = credentials.filter((item) => {
-      const haystack = [item.name, item.nameEn, item.provider, item.referenceId || "", item.description, item.descriptionEn, ...item.tags, ...item.tagsEn].join(" ").toLocaleLowerCase();
+      const haystack = [item.name, item.nameEn, item.provider, item.referenceId || "", item.description, item.descriptionEn, ...item.tags, ...item.tagsEn, ...(item.badgeSkills ?? []), ...(item.badgeSkillsAr ?? [])].join(" ").toLocaleLowerCase();
       return (!needle || haystack.includes(needle))
         && (issuer === "all" || item.provider === issuer)
         && (domain === "all" || item.tags.includes(domain) || item.tagsEn.includes(domain))
