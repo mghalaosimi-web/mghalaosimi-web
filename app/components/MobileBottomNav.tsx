@@ -17,6 +17,7 @@ const items: Item[] = [
 export default function MobileBottomNav({ isEn = false }: { isEn?: boolean }) {
   const pathname = usePathname() || '/';
   const normalized = pathname.startsWith('/en/') ? pathname.slice(3) : pathname === '/en' ? '/' : pathname;
+  const localizedHref = (href: string) => isEn ? `/en${href === '/' ? '' : href}` : href;
 
   return (
     <nav className="mghal-mobile-bottom-nav fixed bottom-0 inset-x-0 z-40 md:hidden" aria-label={isEn ? 'Mobile navigation' : 'التنقل السفلي'}>
@@ -27,7 +28,7 @@ export default function MobileBottomNav({ isEn = false }: { isEn?: boolean }) {
             ? normalized === '/credentials' || normalized.startsWith('/credentials/') || normalized === '/certificates' || normalized.startsWith('/certificates/')
             : normalized === href || normalized.startsWith(href + '/');
         return (
-          <Link key={href} href={href} aria-current={active ? 'page' : undefined} className="mghal-mobile-bottom-nav-item min-h-[44px]">
+          <Link key={href} href={localizedHref(href)} aria-current={active ? 'page' : undefined} className="mghal-mobile-bottom-nav-item min-h-[44px]">
             <Icon size={20} strokeWidth={active ? 2.3 : 1.8} aria-hidden="true" />
             <span>{isEn ? labelEn : labelAr}</span>
           </Link>
