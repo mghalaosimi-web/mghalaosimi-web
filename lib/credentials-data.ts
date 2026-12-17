@@ -76,6 +76,20 @@ export const credentials:Credential[]=[
 
 ];
 
+export type EdraakProgressCourse = {
+  name: string;
+  nameEn: string;
+  percent: number;
+  duration: string;
+  difficulty: string;
+  url: string;
+};
+export const edraakInProgressCourses: EdraakProgressCourse[] = [
+  { name: "أساسيات إدارة المشروع", nameEn: "Project Management Foundation", percent: 0, duration: "4 weeks", difficulty: "Easy", url: "https://programs.edraak.org/learn/course/pm101-v1" },
+  { name: "ما وراء الذكاء الاصطناعي: فهم النماذج والتكلفة والتحديات", nameEn: "Beyond Artificial Intelligence: Understanding Models, Costs, and Challenges", percent: 5, duration: "3 weeks", difficulty: "Easy", url: "https://programs.edraak.org/learn/course/beyond-artificial-intelligence-v1" },
+  { name: "السيرة الذاتية الناجحة", nameEn: "CV Writing", percent: 28, duration: "3 weeks", difficulty: "Easy", url: "https://programs.edraak.org/learn/course/ba_102-v2014" },
+];
+
 export const edraakVerificationRefs=[
   '6addfdb9d4ce42cbb6581c5ad7798421',
   'e3d641d030654b5ea5a62a0011a80f41',
