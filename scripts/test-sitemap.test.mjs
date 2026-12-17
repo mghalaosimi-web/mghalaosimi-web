@@ -144,6 +144,15 @@ test('daily diaries route is present as a bilingual canonical pair',()=>{
 });
 
 
+test('EduNivora institutional page is included in the bilingual sitemap', () => {
+ const ar=base+'/organizations/edunivora', en=base+'/en/organizations/edunivora';
+ assert.ok(locations.has(ar),'missing EduNivora Arabic profile');
+ assert.ok(locations.has(en),'missing EduNivora English profile');
+ assert.ok(sitemap.includes('hreflang=\"ar\" href=\"'+ar+'\"'));
+ assert.ok(sitemap.includes('hreflang=\"en\" href=\"'+en+'\"'));
+ assert.ok(sitemap.includes('hreflang=\"x-default\" href=\"'+ar+'\"'));
+});
+
 test('organization directory and both organization profiles are included in the bilingual sitemap', () => {
   const organizationPaths = [
     '/organizations',
