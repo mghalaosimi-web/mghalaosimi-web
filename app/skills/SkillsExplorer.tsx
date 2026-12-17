@@ -333,7 +333,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
         <h2>{en?'Learning and verifiable credentials':'التعلّم والشهادات القابلة للتحقق'}</h2>
         <p>{en?'Credentials document completed learning. Projects remain separate evidence of practical implementation.':'توثّق الشهادات مسارات التعلّم المكتملة، بينما تظل المشاريع دليلاً مستقلاً على التطبيق العملي.'}</p>
       </div></div>
-      <Link href="/credentials">{en?'View credentials':'عرض الشهادات والاعتمادات'} <ArrowUpLeft/></Link>
+      <Link href="/credentials#credly-skills-wallet">{en?'View credentials & 84-skill Credly Wallet':'عرض الشهادات ومحفظة Credly (84 مهارة)'} <ArrowUpLeft/></Link>
     </section>
 
     <aside className="sk-note">

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {ArrowUpRight,Code2,GraduationCap,Layers3,Github,Linkedin,Award,MessageCircle,Phone} from 'lucide-react';
 import {projects} from '../data/projects';
+import {credentials} from '../lib/credentials-data';
+import {credlySkillsWallet} from '../lib/credly-skills-wallet';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
 
@@ -86,7 +88,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
   </section>
   <section className="hv-credentials" aria-labelledby="credentials-title">
    <div className="hv-credential-icon"><Award size={29}/></div>
-   <div><p className="hv-kicker">LEARNING / VALIDATION</p><h2 id="credentials-title">Continuous learning,<em> documented progress.</em></h2><p>Information Technology bachelor’s studies at Al-Manar College for Science and Technology, supported by documented technical credentials.</p></div>
+   <div><p className="hv-kicker">LEARNING / VALIDATION</p><h2 id="credentials-title">Continuous learning,<em> documented progress.</em></h2><p>Information Technology bachelor’s studies at Al-Manar College for Science and Technology, supported by documented technical credentials.</p><p>The catalog contains {credentials.length} records: {credentials.filter(item=>item.provider==='Cisco').length} Cisco digital badges, {credentials.filter(item=>item.provider==='Edraak').length} Edraak course certificates, {credentials.filter(item=>item.provider==='EMC').length} Shiraa completion certificates, and {credentials.filter(item=>item.provider==='OpenJS').length} OpenJS professional credential. The separate Credly Skills Wallet lists {credlySkillsWallet.length} skills.</p></div>
    <Link href="/credentials" className="hv-button hv-button-ghost">Credentials & Education <ArrowUpRight size={16}/></Link>
   </section>
   <StoryRail en posts={posts}/>

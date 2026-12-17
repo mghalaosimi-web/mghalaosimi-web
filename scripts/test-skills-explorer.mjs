@@ -18,6 +18,7 @@ const evidenceBlock=explorer.match(/const skillEvidence:Record<string,SkillEvide
 assert.ok(evidenceBlock,'Every skill must have an explicit evidence classification.');
 const evidenceKeys=[...evidenceBlock[1].matchAll(/^\s*'?(.*?)'?:'(project|practice|learning)'[,]?$/gm)].map(match=>match[1]);
 assert.deepEqual([...evidenceKeys].sort(),[...skills].sort(),'Every displayed skill must have exactly one evidence classification.');
+assert.ok(explorer.includes('href="/credentials#credly-skills-wallet"'), "Skills page must link to the separate Credly Skills Wallet section.");
 const projectStacks=[...projectData.matchAll(/stack:\[([^\]]*)\]/g)].flatMap(match=>[...match[1].matchAll(/'([^']+)'/g)].map(item=>item[1]));
 const projectEvidenceKeys=[...evidenceBlock[1].matchAll(/^\s*'?(.*?)'?:'project'[,]?$/gm)].map(match=>match[1]);
 for(const skill of projectEvidenceKeys)assert.ok(projectStacks.includes(skill),'Project evidence must match an exact technology in at least one recorded project stack: '+skill+'.');
