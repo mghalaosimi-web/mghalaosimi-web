@@ -22,6 +22,7 @@
     ['skills', 'Skills', '/en/skills'],
     ['projects', 'Projects', '/en/projects'],
     ['organizations', 'Organizations', '/en/organizations'],
+    ['institutions', 'Institutions', '/en/#institutions'],
     ['labs', 'Labs', '/en/labs'],
     ['research', 'Research', '/en/research'],
     ['credentials', 'Credentials', '/en/credentials'],
@@ -34,6 +35,7 @@
     ['skills', 'المهارات', '/skills'],
     ['projects', 'المشاريع', '/projects'],
     ['organizations', 'المنظمات', '/organizations'],
+    ['institutions', 'المؤسسات', '/#institutions'],
     ['labs', 'المعامل', '/labs'],
     ['research', 'الأبحاث', '/research'],
     ['credentials', 'الشهادات', '/credentials'],
@@ -70,6 +72,7 @@
     if (key === 'about') return currentPath === '/about';
     if (key === 'skills') return currentPath === '/skills';
     if (key === 'organizations') return currentPath === '/organizations' || currentPath.startsWith('/organizations/');
+    if (key === 'institutions') return currentPath === '/' && location.hash === '#institutions';
     if (key === 'labs') return currentPath === '/labs';
     if (key === 'research') return currentPath === '/research';
     if (key === 'credentials') return currentPath === '/credentials' || currentPath === '/certificates';
