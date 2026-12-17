@@ -33,6 +33,7 @@ export type CertificatePageEntry = {
   projectTotal?: number;
   submissions?: string;
   assessmentNote?: string;
+  badgeSkills?: string[];
 };
 
 /** Detail pages are derived from the canonical credential catalogue to prevent duplicate records. */
@@ -69,6 +70,7 @@ export const certificatePageEntries: CertificatePageEntry[] = credentials.map((i
   projectTotal: item.projectTotal,
   submissions: item.submissions,
   assessmentNote: item.assessmentNote,
+  badgeSkills: item.badgeSkills,
 }));
 
 export function getCertificatePageEntry(slug: string) {
