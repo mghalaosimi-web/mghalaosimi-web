@@ -1,6 +1,7 @@
 import SiteEditorialDepth from './components/SiteEditorialDepth';
 import EcosystemOrganizations from './components/EcosystemOrganizations';
 import InstitutionsSection from './components/InstitutionsSection';
+import EduNivoraInstitution from './components/EduNivoraInstitution';
 import Link from 'next/link';
 import Image from 'next/image';
 import {ArrowUpRight,Code2,GraduationCap,Layers3,Github,Linkedin,Award,MessageCircle,Phone} from 'lucide-react';
@@ -77,6 +78,7 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
 
 <EcosystemOrganizations locale="en"/>
 <InstitutionsSection locale="en"/>
+<EduNivoraInstitution locale="en"/>
 <section className="hv-disciplines" aria-labelledby="disciplines-title">
    <div className="hv-section-top"><span>03 / AREAS OF FOCUS</span><span>CORE DISCIPLINES</span></div>
    <div className="hv-section-intro"><div><p className="hv-kicker">WHAT I WORK ON</p><h2 id="disciplines-title">Three disciplines.<br/><em>One engineering mindset.</em></h2></div><p>I bring together software engineering, enterprise systems, and user experience to build practical, maintainable technical solutions.</p></div>
