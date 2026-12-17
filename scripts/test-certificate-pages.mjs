@@ -16,7 +16,7 @@ const robots = read("public/robots.txt");
 const rootRobots = read("robots.txt");
 const slugs = [...canonical.matchAll(/\{id:'([a-z0-9-]+)'/g)].map((m) => m[1]);
 assert.equal(slugs.length, 33, "all 33 canonical credentials must have detail pages");
-assert.equal(new Set(slugs).size, 26, "credential slugs must be unique");
+assert.equal(new Set(slugs).size, 33, "credential slugs must be unique");
 assert.match(detailData, /credentials\.map/);
 assert.match(archivePage, /<CredentialsCenter en=\{en\} \/>/);
 assert.match(archivePage, /localizedAlternates\("\/certificates"/);
