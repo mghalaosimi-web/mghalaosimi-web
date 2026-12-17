@@ -11,6 +11,7 @@ assert.equal(ids.length, 33, "all reconciled credential records must be retained
 assert.equal(new Set(ids).size, 33, "credential IDs must remain unique");
 assert.equal([...wallet.matchAll(/^  \{ nameEn:/gm)].length, 84, "all 84 public Credly skills must be retained");
 assert.ok(center.includes('id="credly-skills-wallet"'), "Credly wallet must expose a stable deep-link target.");
+assert.ok(center.includes("...(item.badgeSkills ?? [])"), "credential archive search must include badge-linked skills.");
 assert.deepEqual(["cisco","edraak","jsnad","emc"].map((prefix) => ids.filter((id) => id.startsWith(prefix + "-")).length), [16,6,1,10]);
 assert.match(center, /featuredId = "jsnad-01"/);
 assert.match(center, /OpenJS Node\.js Application Developer/);
