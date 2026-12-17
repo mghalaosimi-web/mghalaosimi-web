@@ -30,7 +30,6 @@ assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkills:[")).lengt
 assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsAr:[")).length, 16, "all Cisco badge skills must have Arabic display translations");
 assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsSource:'credly-badge-page'")).length, 5, "five badge skill lists are sourced from public Credly badge detail pages");
 assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsSource:'credly-profile-record'")).length, 11, "the remaining eleven badge skill lists are attributed to the dated Credly profile record");
-const detailClient = read("app/credentials/CredentialDetailClient.tsx");
 assert.ok(detailClient.includes("entry.badgeSkillsAr"), "credential detail must render Arabic badge skill translations");
 assert.ok(detailClient.includes("badgeSkillsSource"), "credential detail must disclose per-badge skill provenance");
 const pageData = read("lib/certificate-pages-data.ts");
