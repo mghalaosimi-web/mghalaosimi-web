@@ -3,6 +3,11 @@ import { readFileSync } from "node:fs";
 
 const header = readFileSync(new URL("../app/components/SiteHeader.tsx", import.meta.url), "utf8");
 const englishHome = readFileSync(new URL("../app/HomePageEnglish.tsx", import.meta.url), "utf8");
+const mobileNav = readFileSync(new URL("../app/components/MobileBottomNav.tsx", import.meta.url), "utf8");
+const storyRail = readFileSync(new URL("../app/diaries/StoryRail.tsx", import.meta.url), "utf8");
+const storyViewer = readFileSync(new URL("../app/components/StoryViewer.tsx", import.meta.url), "utf8");
+const diaries = readFileSync(new URL("../app/diaries/DiariesExperience.tsx", import.meta.url), "utf8");
+const layoutSource = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
 const shell = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../public/assets/design-tokens.css", import.meta.url), "utf8");
@@ -86,6 +91,12 @@ for (const route of ["/en/projects", "/en/about", "/en/skills", "/en/credentials
   assert.ok(englishHome.includes('href="' + route + '"'), "English homepage CTA must retain locale route " + route + ".");
 }
 assert.ok(englishHome.includes("href={'/en/projects/'+project.slug}"), "Featured project links must retain the English locale.");
+
+assert.ok(mobileNav.includes("localizedHref(href)") && mobileNav.includes("const localizedHref = (href: string) => isEn"), "The mobile bottom navigation must retain the English locale.");
+assert.ok(storyRail.includes('href={en?"/en/diaries":"/diaries"}'), "The English story rail must link to English diaries.");
+assert.ok(storyViewer.includes("localizedPath(item.detailUrl)") && storyViewer.includes("localizedPath(item.shareUrl||\"/diaries\")"), "Story detail and share links must preserve the selected locale.");
+assert.ok(diaries.includes("localizedPath(\"/diaries\",en)") && diaries.includes("localizedPath(post.projectUrl,en)") && diaries.includes("localizedPath(\"/certificates\",en)"), "Diary story, share, and project destinations must preserve the selected locale.");
+assert.ok(layoutSource.includes("const localizedPath=(path:string)=>isEn?") && layoutSource.includes("href={localizedPath('/about')}") && layoutSource.includes("href={localizedPath('/credentials')}"), "Global footer links and logo must retain the English locale.");
 assert.ok(header.includes("pathname === '/en' || pathname === '/en/'") && header.includes("pathname.startsWith('/en/')"), "English rewrite paths must normalize to their canonical route before active navigation renders.");
 assert.ok(header.includes("window.getComputedStyle(ancestor)") && header.includes("ancestor.scrollWidth > ancestor.clientWidth + 1"), "Nested horizontal scrollers must not be intercepted by page-swipe navigation.");
 console.log("Next.js navigation tests passed: 9 routes, sticky horizontal rail, RTL/LTR swipe, control guards, edge gestures, and shared brand tokens.");
