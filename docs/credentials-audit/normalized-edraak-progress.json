@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-17",
+  "platform": "Edraak",
+  "completedCertificates": 6,
+  "inProgressCourses": 3,
+  "courses": [
+    {
+      "nameAr": "أساسيات إدارة المشروع",
+      "nameEn": "Project Management Foundation",
+      "progressPercent": 0,
+      "duration": "4 weeks",
+      "difficulty": "Easy",
+      "courseUrl": "https://programs.edraak.org/learn/course/pm101-v1",
+      "status": "In Progress",
+      "certificateAvailable": false
+    },
+    {
+      "nameAr": "ما وراء الذكاء الاصطناعي: فهم النماذج والتكلفة والتحديات",
+      "nameEn": "Beyond Artificial Intelligence: Understanding Models, Costs, and Challenges",
+      "progressPercent": 5,
+      "duration": "3 weeks",
+      "difficulty": "Easy",
+      "courseUrl": "https://programs.edraak.org/learn/course/beyond-artificial-intelligence-v1",
+      "status": "In Progress",
+      "certificateAvailable": false
+    },
+    {
+      "nameAr": "السيرة الذاتية الناجحة",
+      "nameEn": "CV Writing",
+      "progressPercent": 28,
+      "duration": "3 weeks",
+      "difficulty": "Easy",
+      "courseUrl": "https://programs.edraak.org/learn/course/ba_102-v2014",
+      "status": "In Progress",
+      "certificateAvailable": false
+    }
+  ],
+  "note": "These courses are in progress and must not be counted among completed certificates."
+}
