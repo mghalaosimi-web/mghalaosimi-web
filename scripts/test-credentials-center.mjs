@@ -7,7 +7,7 @@ const center = read("app/credentials/CredentialsCenter.tsx");
 const css = read("app/certificates/certificate-ui.css");
 const ids = [...data.matchAll(/\{id:'([^']+)'/g)].map((match) => match[1]);
 assert.equal(ids.length, 33, "all reconciled credential records must be retained");
-assert.equal(new Set(ids).size, 26, "credential IDs must remain unique");
+assert.equal(new Set(ids).size, 33, "credential IDs must remain unique");
 assert.deepEqual(["cisco","edraak","jsnad","emc"].map((prefix) => ids.filter((id) => id.startsWith(prefix + "-")).length), [16,6,1,10]);
 assert.match(center, /featuredId = "jsnad-01"/);
 assert.match(center, /OpenJS Node\.js Application Developer/);
