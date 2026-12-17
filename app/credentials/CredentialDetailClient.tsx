@@ -218,6 +218,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
               <Field label={text("ترتيب الفريق داخل المساحة", "Team space rank")} value={entry.teamRank?.toString() || null} dir="ltr"/>
               <Field label={text("ترتيب المشروع العام", "Project overall rank")} value={entry.projectRank && entry.projectTotal ? `${entry.projectRank}/${entry.projectTotal}` : null} dir="ltr"/>
               <Field label={text("التسليمات", "Submissions")} value={entry.submissions || null} dir="ltr"/>
+              <Field label={text("صفحة الدورة", "Course page")} value={entry.courseUrl || null} dir="ltr"/>
               <Field label={text("مرجع المصدر", "Source reference")} value={entry.referenceId || null} dir="ltr"/>
             </dl>
             <p className="cd-subtle-note">{entry.assessmentNote || text("لم تُضف مدة تدريب أو ساعات تعلم أو مستوى أو تاريخ انتهاء لعدم توفرها في سجل المصدر.", "Training duration, learning hours, level and expiry date are omitted because they are not available in the source record.")}</p>{entry.teamMembers?.length ? <ul className="cd-team-members">{entry.teamMembers.map((member) => <li key={member}>{member}</li>)}</ul> : null}
