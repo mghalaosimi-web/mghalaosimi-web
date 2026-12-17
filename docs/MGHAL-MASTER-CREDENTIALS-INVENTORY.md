@@ -2,8 +2,9 @@
 
 **Audit date:** 17 December 2026  
 **Repository:** https://github.com/mghalaosimi-web/mghalaosimi-web  
-**Baseline:** `main` @ `618a70c50877f91012ec9c8895ff84e749754dd9`  
-**Implementation branch:** `feat/credentials-complete-catalog-2026` (open PR #146)
+**Audit baseline:** `main` @ `618a70c50877f91012ec9c8895ff84e749754dd9` (before the credentials catalog merge).  
+**Initial implementation:** `feat/credentials-complete-catalog-2026`; PR #146 merged into `main` as `c3924b596bd336ca78f6744d1a1c2559262bf794`.  
+**Current release-hardening branch:** `feat/credentials-release-hardening-final-2026-12-17`.
 **Audit artifacts:** committed to this branch during this phase
 
 ## Executive inventory
@@ -15,7 +16,7 @@
 - Cisco production certificate folder: **16 PDF files**.
 - Shiraa production folder: **10 certificate PDFs** (one hackathon + nine workshops) and **10 saved MHT verification-page captures**.
 - Edraak: **6 existing credential records**, each with an individual public verification URL that was checked successfully; five are listed in the newly supplied Edraak record and the sixth is the older UI/UX Design record, independently verified by Edraak.
-- The repository contains an existing canonical credential catalog in `lib/credentials-data.ts` and a current credentials center at `/credentials`, with a separate `/certificates` route and `/skills` explorer.
+- The repository contains an existing canonical credential catalog in `lib/credentials-data.ts` and a current credentials center at `/credentials`, with `/credentials` as the canonical archive, `/certificates` as a locale-aware redirect alias, and `/skills` linking to the separate Credly wallet.
 
 ## Platform evidence
 
@@ -23,8 +24,9 @@
 
 - Public Credly profile lists **16 Cisco badges**, each marked Issued; no expired/revoked item appeared in the profile extract.
 - All 16 supplied badge public URLs were fetched; the returned records identify the badge title, Cisco issuer and holder name **Mohammed Ghaleb Alaosimi**.
-- The current repository has 16 PDFs in `public/certificates/cisco/`; individual PDF-to-badge mapping still requires extraction/checksum/title matching.
-- Skills Wallet count supplied by the owner: **84**. This is a separate wallet-wide list, not a count of unique skills across badge detail pages. Skill provenance must remain distinct from credential records.
+- All 16 PDFs in `public/certificates/cisco/` were text-extracted; each holder name and issue date matches its corresponding Credly badge record.
+- Per-badge skill mapping contains **171 skill associations across all 16 badges**, with English and Arabic labels. Five lists are explicitly visible in public Credly badge Skills sections; eleven are transcribed from the supplied Credly profile master record snapshot dated 17 Dec 2026. Their provenance is distinguished in the detail UI.
+- The Credly Skills Wallet contains **84 unique English skill labels**. It remains a separate wallet-wide list, not a count of unique skills across badge detail pages and not the same as the site's 21 general portfolio skills.
 
 Profile: https://www.credly.com/users/mohammed-ghaleb-al-aosimi
 
@@ -61,7 +63,7 @@ Profile: https://www.credly.com/users/mohammed-ghaleb-al-aosimi
 
 ## Current website and data architecture
 
-- `lib/credentials-data.ts`: canonical static catalog, currently **26 records**: 14 Cisco, 6 Edraak, 1 OpenJS/JSNAD, 5 EMC workshops.
+- At the audit baseline, `lib/credentials-data.ts` held **26 records** (14 Cisco, 6 Edraak, 1 OpenJS/JSNAD, 5 EMC workshops). The implemented catalog now contains **33 records** (16 Cisco, 6 Edraak, 1 OpenJS/JSNAD, 10 EMC completion certificates).
 - `app/credentials/CredentialsCenter.tsx`: existing search, issuer/domain/type filters, sort, statistics and bilingual presentation.
 - `app/credentials/page.tsx`, `app/credentials/[slug]/page.tsx`: current credentials listing and detail routes.
 - `app/certificates/page.tsx`, `app/certificates/[slug]/page.tsx`: separate certificates route family.
@@ -73,9 +75,9 @@ Profile: https://www.credly.com/users/mohammed-ghaleb-al-aosimi
 
 - Open PR: [#146](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/146), base `main`, head `feat/credentials-complete-catalog-2026`.
 - PR head at review: `f931678f212b65bc1f9eb4d500cdc80d86508bee`.
-- Existing branch already implements 33 credential records (16 Cisco, 6 Edraak, 1 OpenJS, 10 EMC), 84 bilingual Credly wallet entries, 3 separate in-progress Edraak courses, and nine Shiraa workshop learning-outcome sets.
+- The release branch implements 33 credential records (16 Cisco, 6 Edraak, 1 OpenJS, 10 EMC), 171 bilingual Cisco badge-skill associations with provenance, 84 unique bilingual Credly wallet entries, three separate in-progress Edraak courses, and nine Shiraa workshop learning-outcome sets.
 - GitHub Actions at that head: both `M.GH.AL Next.js quality checks` and `Projects Center v2 verification` completed successfully.
-- Vercel Preview is not currently available: GitHub status points to the team's build-rate-limit gate. An earlier deployment for commit `85b8fb889eaa08e0c9f90dea72c88e5a65bb8d4b` failed the sitemap test with `invalid lastmod length` for `/certificates/cisco-15`; the current branch head is later than that commit and its GitHub Actions checks pass. A fresh Vercel Preview is still required before merge/deploy.
+- A Vercel Preview for an earlier application-code commit `3303c8662ac47862a3a91fd4e1bd3cc4ff8f70b0` reached READY, but it predates the final bilingual per-badge skills detail update and is not a preview of the current release branch. The preview is SSO-protected. New Vercel deployments are blocked by `api-deployments-free-per-day`; Production remains on commit `618a70c50877f91012ec9c8895ff84e749754dd9` and still displays 26 records. Do not promote a Preview to Production.
 
 ## Neon Production — read-only inspection
 
@@ -102,7 +104,7 @@ Certificate issuer distribution:
 | OpenJS Foundation · The Linux Foundation | 1 |
 | **Total** | **26** |
 
-The 21 rows in `skills` are the site's general technical skill records (e.g. React, Next.js, PostgreSQL, Python). They are **not** the Credly Skills Wallet's 84 skills. Do not merge the two datasets or infer proficiency. The existing `certificates` table already has fields for issuer, category, credential ID, issue/expiry dates, verification URL, media IDs, description and publication state; no new table is justified yet. The `_mghal_migrations` ledger currently contains IDs `0001_core_platform` through `0012_project_stories_follows`.
+The 21 rows in `skills` are the site's general technical skill records (e.g. React, Next.js, PostgreSQL, Python). They are **not** the Credly Skills Wallet's 84 skills or the 171 per-badge skill associations. Do not merge the two datasets or infer proficiency. The existing `certificates` table already has fields for issuer, category, credential ID, issue/expiry dates, verification URL, media IDs, description and publication state; no new table is justified yet. The `_mghal_migrations` ledger currently contains IDs `0001_core_platform` through `0012_project_stories_follows`.
 
 Migration `0013_credentials_catalog_sync.sql` was first applied and re-run successfully on an isolated Neon validation branch. It was then applied to Production with user authorization. **Post-migration Production counts:** 33 certificates, 21 general skills, 13 migration ledger rows, 33 unique slugs, 33 unique credential IDs, and no duplicate credential IDs. The migration added seven missing credential rows (two Cisco + five EMC), a partial unique index on non-null credential IDs, and ledger entry 0013. No existing credential or general skill row was deleted or rewritten. A pre-migration Neon backup branch was created: `credentials-sync-pre-migration-backup-2026-12-17` (`br-flat-tree-b908elos`). The isolated validation branch is `credentials-sync-validation-2026-12-17` (`br-shiny-rain-b92otew0`).
 
@@ -126,6 +128,7 @@ Migration `0013_credentials_catalog_sync.sql` was first applied and re-run succe
 - `mghal-backend/postgres/README.md` and `mghal-backend/migrations/README.md` — production migration instructions and historical migration caveats.
 - Normalized credential catalog (33 records): `docs/credentials-audit/normalized-credentials.json`.
 - Normalized Credly Skills Wallet (84 entries): `docs/credentials-audit/normalized-skills-wallet.json`.
+- Normalized Edraak in-progress courses (3): `docs/credentials-audit/normalized-edraak-progress.json`.
 - Complete path/SHA/size inventory and duplicate blob groups: `docs/MGHAL-CREDENTIALS-FILE-INVENTORY.json` and `docs/MGHAL-CREDENTIALS-DUPLICATE-REPORT.md`.
 
-**Safety status:** Neon Production migration 0013 applied and verified. PR #146 is merged; follow-up PR #147 contains route/SEO hardening and audit documentation. Vercel Production deployment is still pending; the live site remains on the previous 26-record deployment because Vercel rejected new deployments under the daily quota.
+**Safety status:** Neon Production migration 0013 applied and verified. PR #146 is merged; the current follow-up release branch contains route/SEO hardening, all 16 bilingual Cisco badge-skill lists with source attribution, normalized audit records and regression tests. Vercel Production deployment is still pending; the live site remains on the previous 26-record deployment because Vercel rejected new deployments under the daily quota.
