@@ -256,3 +256,11 @@ html[data-mghal-theme="light"] .org-branch-card{background:linear-gradient(155de
 html[data-mghal-theme="light"] .org-branch-project{background:#FFFFFF!important;border-color:#CBD5E1!important}
 html[data-mghal-theme="light"] .org-branch-status{background:#FFF7ED}
 html[data-mghal-theme="light"] .org-branch-trunk:before{background:linear-gradient(#E5850A,rgba(229,133,10,.12))}
+
+.org-joint-institution{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(22px,4vw,36px);border:1px solid rgba(213,183,122,.55);border-radius:14px;background:linear-gradient(115deg,#0b2035,#153b57);color:#f8fafc}
+.org-joint-copy>span{color:#d5b77a;font:800 8px/1.6 ui-monospace,monospace;letter-spacing:.16em}
+.org-joint-copy h2{margin:8px 0;color:#fff;font-size:clamp(23px,3vw,32px);line-height:1.4}.org-joint-copy h2 em{color:#d5b77a;font-style:normal}
+.org-joint-copy p{max-width:760px;margin:0;color:#c4d5df;font-size:12px;line-height:2}
+.org-joint-founders{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0;color:#e3ca94;font:700 8px/1.6 Inter,Arial,sans-serif;letter-spacing:.08em}.org-joint-founders b{font:18px Georgia,serif}
+.org-joint-copy>a{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:10px 13px;border:1px solid rgba(213,183,122,.65);color:#e4c98e;font-size:10px;font-weight:750}.org-joint-github{padding:12px 14px;border:1px solid rgba(213,183,122,.55);color:#e4c98e;font:700 9px ui-monospace,monospace;white-space:nowrap}
+@media(max-width:650px){.org-joint-institution{grid-template-columns:1fr;gap:15px}.org-joint-github{justify-self:start}}

@@ -240,7 +240,7 @@
   </url>
   <url>
     <loc>https://mghalaosimi-web.vercel.app/education</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/education"/>
@@ -249,7 +249,7 @@
   </url>
   <url>
     <loc>https://mghalaosimi-web.vercel.app/en/education</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/education"/>
@@ -902,4 +902,22 @@
   <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-08</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-09</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://mghalaosimi-web.vercel.app/certificates/emc-10</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/organizations/edunivora</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/organizations/edunivora"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/organizations/edunivora"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/organizations/edunivora"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/organizations/edunivora</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/organizations/edunivora"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/organizations/edunivora"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/organizations/edunivora"/>
+  </url>
 </urlset>

@@ -134,6 +134,17 @@ export default function OrganizationsDirectory({ isEn }: Props) {
           <p className="org-results-count">{isEn ? 'Showing' : 'يعرض'} {visibleCount} / {allProjects.length} {isEn ? 'organization project repositories' : 'مستودعات مشاريع المنظمات'}</p>
         </section>
 
+        <section className="org-section org-joint-institution" aria-labelledby="joint-institution-title">
+          <div className="org-joint-copy">
+            <span>INDEPENDENT CO-FOUNDED INSTITUTION</span>
+            <h2 id="joint-institution-title">EduNivora <em>{isEn ? 'Education & Technology' : 'للتعليم والتقنية'}</em></h2>
+            <p>{isEn ? 'A separate joint initiative co-founded by Mohammed Ghaleb Alaosimi and Arfat Alkamali. It is not a branch of the M.GH.AL ecosystem.' : 'مبادرة مشتركة مستقلة أسسها محمد غالب العصيمي وعرفات الكاملي، وليست فرعاً من منظومة M.GH.AL.'}</p>
+            <div className="org-joint-founders"><span>MOHAMMED GHALEB ALAOSIMI</span><b>×</b><span>ARFAT ALKAMALI</span></div>
+            <Link href={isEn ? '/en/organizations/edunivora' : '/organizations/edunivora'}>{isEn ? 'Open EduNivora institutional profile' : 'فتح الملف المؤسسي لـ EduNivora'} <Arrow size={15}/></Link>
+          </div>
+          <a className="org-joint-github" href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer">EduNivora / GitHub ↗</a>
+        </section>
+
         <section className="org-section org-distribution" aria-labelledby="org-distribution-title">
           <div className="org-section-heading"><div><span>02 / PORTFOLIO DISTRIBUTION</span><h2 id="org-distribution-title">{isEn ? 'Project areas across both branches' : 'توزيع المشاريع بين الفرعين'}</h2></div><p>{isEn ? 'Calculated from the ten organization project repositories.' : 'إحصاء محسوب من مستودعات المشاريع العشرة في الفرعين.'}</p></div>
           <div className="org-distribution-list">
