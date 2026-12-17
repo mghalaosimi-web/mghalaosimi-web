@@ -91,7 +91,7 @@ export async function generateMetadata(): Promise<Metadata> {
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
  const title=en?'Photo Gallery | Mohammed Ghaleb Alaosimi':'معرض صور محمد غالب العصيمي';
  const description=en?'Personal photographs and selected M.GH.AL identity and project visuals from the official digital profile of Mohammed Ghaleb Alaosimi.':'الصور الشخصية والتصاميم المختارة لهوية M.GH.AL ومشاريعه ضمن الملف الرقمي الرسمي لمحمد غالب العصيمي.';
- return {title,description,alternates:localizedAlternates('/photos', en ? 'en' : 'ar'),...localizedSocialMetadata('/photos',en?'en':'ar',title,description,`${site}/assets/images/mghal-profile-primary.jpg`,en?'Mohammed Ghaleb Alaosimi — M.GH.AL':'محمد غالب العصيمي — M.GH.AL')};
+ return {title,description,alternates:localizedAlternates('/photos', en ? 'en' : 'ar'),...localizedSocialMetadata('/photos',en?'en':'ar',title,description,`${site}/profile-gallery/mghal-official-portrait-2026.png`,en?'Mohammed Ghaleb Alaosimi — M.GH.AL':'محمد غالب العصيمي — M.GH.AL')};
 }
 export default async function PhotosPage(){
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
@@ -99,7 +99,7 @@ export default async function PhotosPage(){
  return <main dir={en?'ltr':'rtl'} lang={en?'en':'ar'} className="mghal-photo-page" style={{ color: 'var(--mghal-dark-text, #EEE9DF)' }}>
   <header className="mghal-photo-header"><p className="mghal-photo-kicker">M.GH.AL · OFFICIAL IMAGE ARCHIVE</p><h1>{en?'Mohammed Ghaleb Alaosimi — Photo Gallery':'معرض صور محمد غالب العصيمي'}</h1><p>{en?'A curated archive of personal photographs and selected visual identity and project artwork. Photographs and designed brand assets are separated for clarity.':'أرشيف منتقى للصور الشخصية والتصاميم المختارة للهوية والمشاريع. فُصلت الصور الفوتوغرافية عن الأعمال التصميمية لتسهيل التصفح.'}</p></header>
   <Link href={en?'/en':'/'} style={{ display: 'inline-block', marginTop: 8, color: '#BCA477' }}>{en?'Return to the home page →':'العودة إلى الصفحة الرئيسية ←'}</Link>
-  <PhotosGalleryClient photos={photos} en={en}/>
+  <PhotosGalleryClient photos={[...photos]} en={en}/>
   <p className="mghal-photo-rights">{en?'Some items are designed identity artwork rather than original photographs. Image rights remain with their respective owners.':'بعض العناصر تصاميم للهوية وليست صورًا فوتوغرافية أصلية. حقوق الصور والتصاميم لأصحابها.'}</p>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replace(/</g,'\\u003c')}}/>
  </main>;
