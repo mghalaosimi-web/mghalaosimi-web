@@ -56,6 +56,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
   const file = assetUrl(entry.file);
   const badge = assetUrl(entry.badgeImage);
   const tags = en ? entry.tagsEn : entry.tags;
+  const badgeSkills = en ? entry.badgeSkills : (entry.badgeSkillsAr ?? entry.badgeSkills);
   const officialId = entry.provider === "OpenJS" ? null : entry.referenceId;
   const isArchiveReference = entry.provider === "OpenJS" && Boolean(entry.referenceId);
   const verificationUrl = entry.verification || null;
@@ -186,7 +187,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
             <p className="cd-section-intro">{description}</p>
             <div className="cd-topic-list">{tags.map((tag) => <span key={tag}><Check size={13}/>{tag}</span>)}</div>
             {(en ? entry.learningOutcomesEn : entry.learningOutcomesAr)?.length ? <div className="cd-learning-outcomes"><h3>{text("المعارف والمهارات التعليمية المرتبطة بالورشة", "Workshop learning outcomes and skills")}</h3><ul>{(en ? entry.learningOutcomesEn : entry.learningOutcomesAr)?.map((item) => <li key={item}>{item}</li>)}</ul></div> : null}
-            {entry.badgeSkills?.length ? <div className="cd-badge-skills"><h3>{text("المهارات المدرجة في صفحة الشارة على Credly", "Skills explicitly listed on the Credly badge")}</h3><div className="cd-topic-list">{entry.badgeSkills.map((skill) => <span key={skill}><Check size={13}/>{skill}</span>)}</div><p className="cd-subtle-note">{text("هذه القائمة من قسم Skills في صفحة الشارة الأصلية، وتُعرض منفصلة عن محفظة المهارات العامة.", "These items are taken from the Skills section of the original badge page and are separate from the overall Skills Wallet.")}</p></div> : null}
+            {badgeSkills?.length ? <div className="cd-badge-skills"><h3>{entry.badgeSkillsSource === "credly-badge-page" ? text("المهارات المدرجة في صفحة الشارة على Credly", "Skills listed on the public Credly badge page") : text("المهارات المرتبطة بالشارة في سجل Credly", "Skills associated with this badge in the Credly profile record")}</h3><div className="cd-topic-list">{badgeSkills.map((skill) => <span key={skill}><Check size={13}/>{skill}</span>)}</div><p className="cd-subtle-note">{entry.badgeSkillsSource === "credly-badge-page" ? text("نُقلت هذه القائمة من قسم Skills الظاهر في صفحة الشارة العامة، وتُعرض منفصلة عن محفظة المهارات ذات الـ84 عنصرًا.", "These skills are transcribed from the Skills section visible on the public badge page and remain separate from the 84-item Skills Wallet.") : text("نُقلت هذه القائمة من سجل الشارات في Credly بتاريخ 17 ديسمبر 2026؛ ولم تظهر قائمة Skills مستقلة في صفحة الشارة العامة. وتبقى منفصلة عن محفظة المهارات ذات الـ84 عنصرًا.", "These skills are transcribed from the Credly badge profile record dated 17 Dec 2026; a separate Skills list was not visible on the public badge page. They remain separate from the 84-item Skills Wallet.")}</p></div> : null}
             <p className="cd-subtle-note">{text("المحاور أعلاه مستمدة من وصف الشهادة وتصنيفات سجلها، ولا تمثل قائمة تفصيلية بمنهج لم يُرفق مصدره.", "Topics above are derived from the credential description and its recorded tags; they are not presented as a detailed syllabus when no syllabus source is attached.")}</p>
           </section>
         </div>

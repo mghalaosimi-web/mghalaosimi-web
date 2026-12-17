@@ -1,0 +1,681 @@
+{
+  "generatedAt": "2026-12-17",
+  "source": "Credly Skills Wallet",
+  "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+  "totalSkills": 84,
+  "skills": [
+    {
+      "id": "credly-wallet-001",
+      "nameEn": "Cybersecurity",
+      "nameAr": "الأمن السيبراني",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-002",
+      "nameEn": "Network Security",
+      "nameAr": "أمن الشبكات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-003",
+      "nameEn": "Problem Solving",
+      "nameAr": "حل المشكلات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-004",
+      "nameEn": "System Integrity",
+      "nameAr": "سلامة الأنظمة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-005",
+      "nameEn": "Analytical Skills",
+      "nameAr": "المهارات التحليلية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-006",
+      "nameEn": "Antivirus Software",
+      "nameAr": "برامج مكافحة الفيروسات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-007",
+      "nameEn": "Application Security",
+      "nameAr": "أمن التطبيقات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-008",
+      "nameEn": "Computer Network Management",
+      "nameAr": "إدارة شبكات الحاسوب",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-009",
+      "nameEn": "Customer Service",
+      "nameAr": "خدمة العملاء",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-010",
+      "nameEn": "Cyber Defense",
+      "nameAr": "الدفاع السيبراني",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-011",
+      "nameEn": "Cyber Warfare",
+      "nameAr": "الحرب السيبرانية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-012",
+      "nameEn": "Internet Protocol (IP)",
+      "nameAr": "بروتوكول الإنترنت (IP)",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-013",
+      "nameEn": "Linux Servers",
+      "nameAr": "خوادم لينكس",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-014",
+      "nameEn": "Mobile Security",
+      "nameAr": "أمن الأجهزة المحمولة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-015",
+      "nameEn": "Remote Troubleshooting",
+      "nameAr": "استكشاف الأعطال عن بُعد",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-016",
+      "nameEn": "Safety Principles",
+      "nameAr": "مبادئ السلامة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-017",
+      "nameEn": "Symantec Endpoint Protection",
+      "nameAr": "حماية نقاط النهاية من Symantec",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-018",
+      "nameEn": "Threat Detection",
+      "nameAr": "اكتشاف التهديدات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-019",
+      "nameEn": "Troubleshooting",
+      "nameAr": "استكشاف الأخطاء وإصلاحها",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-020",
+      "nameEn": "Windows Server",
+      "nameAr": "خادم Windows",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-021",
+      "nameEn": "Wireless Security",
+      "nameAr": "أمن الشبكات اللاسلكية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-022",
+      "nameEn": "Access Control",
+      "nameAr": "التحكم في الوصول",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-023",
+      "nameEn": "Active Listening",
+      "nameAr": "الإصغاء الفعّال",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-024",
+      "nameEn": "Algorithms",
+      "nameAr": "الخوارزميات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-025",
+      "nameEn": "Android",
+      "nameAr": "أندرويد",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-026",
+      "nameEn": "Apple IOS",
+      "nameAr": "Apple IOS",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-027",
+      "nameEn": "Application Services",
+      "nameAr": "خدمات التطبيقات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-028",
+      "nameEn": "Best Practices",
+      "nameAr": "أفضل الممارسات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-029",
+      "nameEn": "Big Data",
+      "nameAr": "البيانات الضخمة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-030",
+      "nameEn": "Chatbots",
+      "nameAr": "روبوتات المحادثة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-031",
+      "nameEn": "Cloud Computing",
+      "nameAr": "الحوسبة السحابية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-032",
+      "nameEn": "Cloud Security",
+      "nameAr": "أمن الحوسبة السحابية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-033",
+      "nameEn": "Computer Hardware",
+      "nameAr": "مكونات الحاسوب المادية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-034",
+      "nameEn": "Computer Programming",
+      "nameAr": "برمجة الحاسوب",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-035",
+      "nameEn": "Computer Vision",
+      "nameAr": "الرؤية الحاسوبية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-036",
+      "nameEn": "Conceptual Thinking",
+      "nameAr": "التفكير المفاهيمي",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-037",
+      "nameEn": "Confidentiality",
+      "nameAr": "السرية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-038",
+      "nameEn": "Course Evaluations",
+      "nameAr": "تقييمات المقررات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-039",
+      "nameEn": "Cybersecurity Standards",
+      "nameAr": "معايير الأمن السيبراني",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-040",
+      "nameEn": "Data Cleansing",
+      "nameAr": "تنقية البيانات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-041",
+      "nameEn": "Data Storytelling",
+      "nameAr": "سرد القصص بالبيانات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-042",
+      "nameEn": "Data Visualization",
+      "nameAr": "تصور البيانات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-043",
+      "nameEn": "Effective Communication",
+      "nameAr": "التواصل الفعّال",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-044",
+      "nameEn": "Ethical Hacking",
+      "nameAr": "الاختراق الأخلاقي",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-045",
+      "nameEn": "Exploratory Data Analysis",
+      "nameAr": "تحليل البيانات الاستكشافي",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-046",
+      "nameEn": "Failure Analysis",
+      "nameAr": "تحليل الإخفاقات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-047",
+      "nameEn": "Firewalls",
+      "nameAr": "جدران الحماية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-048",
+      "nameEn": "Giving Presentations",
+      "nameAr": "تقديم العروض",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-049",
+      "nameEn": "GRE",
+      "nameAr": "GRE",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-050",
+      "nameEn": "Information Policy",
+      "nameAr": "سياسة المعلومات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-051",
+      "nameEn": "Information Privacy",
+      "nameAr": "خصوصية المعلومات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-052",
+      "nameEn": "Information Sciences",
+      "nameAr": "علوم المعلومات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-053",
+      "nameEn": "Internet Of Things (IoT)",
+      "nameAr": "إنترنت الأشياء (IoT)",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-054",
+      "nameEn": "IPv4",
+      "nameAr": "IPv4",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-055",
+      "nameEn": "Jupyter Notebook",
+      "nameAr": "دفتر Jupyter",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-056",
+      "nameEn": "Linear Regression",
+      "nameAr": "الانحدار الخطي",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-057",
+      "nameEn": "Linux",
+      "nameAr": "لينكس",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-058",
+      "nameEn": "Machine Learning (ML)",
+      "nameAr": "تعلم الآلة (ML)",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-059",
+      "nameEn": "Microsoft Windows",
+      "nameAr": "Microsoft Windows",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-060",
+      "nameEn": "Mobile Device Management (MDM)",
+      "nameAr": "إدارة الأجهزة المحمولة (MDM)",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-061",
+      "nameEn": "Mobile Telephony",
+      "nameAr": "الاتصالات الهاتفية المحمولة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-062",
+      "nameEn": "Network Elements",
+      "nameAr": "عناصر الشبكة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-063",
+      "nameEn": "Network Protocols",
+      "nameAr": "بروتوكولات الشبكة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-064",
+      "nameEn": "Operational Reporting",
+      "nameAr": "التقارير التشغيلية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-065",
+      "nameEn": "Penetration Testing",
+      "nameAr": "اختبار الاختراق",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-066",
+      "nameEn": "Physical Security",
+      "nameAr": "الأمن المادي",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-067",
+      "nameEn": "Procedural Skills",
+      "nameAr": "المهارات الإجرائية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-068",
+      "nameEn": "Professional Communication",
+      "nameAr": "التواصل المهني",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-069",
+      "nameEn": "Project Management",
+      "nameAr": "إدارة المشاريع",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-070",
+      "nameEn": "Python",
+      "nameAr": "بايثون",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-071",
+      "nameEn": "Scripting",
+      "nameAr": "كتابة السكربتات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-072",
+      "nameEn": "Security",
+      "nameAr": "الأمن",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-073",
+      "nameEn": "Security Policies",
+      "nameAr": "السياسات الأمنية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-074",
+      "nameEn": "Social Engineering",
+      "nameAr": "الهندسة الاجتماعية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-075",
+      "nameEn": "Software Installation",
+      "nameAr": "تثبيت البرمجيات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-076",
+      "nameEn": "Splunk",
+      "nameAr": "منصة Splunk",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-077",
+      "nameEn": "Student Assessment",
+      "nameAr": "تقييم الطلاب",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-078",
+      "nameEn": "System Monitoring",
+      "nameAr": "مراقبة الأنظمة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-079",
+      "nameEn": "Thinking Processes",
+      "nameAr": "عمليات التفكير",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-080",
+      "nameEn": "Translation Memory",
+      "nameAr": "ذاكرة الترجمة",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-081",
+      "nameEn": "Virtualization",
+      "nameAr": "المحاكاة الافتراضية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-082",
+      "nameEn": "Vulnerability Assessment",
+      "nameAr": "تقييم الثغرات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-083",
+      "nameEn": "Vulnerability Scanning",
+      "nameAr": "فحص الثغرات",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    },
+    {
+      "id": "credly-wallet-084",
+      "nameEn": "Wireless Communications",
+      "nameAr": "الاتصالات اللاسلكية",
+      "source": "Credly Skills Wallet",
+      "sourceUrl": "https://www.credly.com/users/mohammed-ghaleb-al-aosimi",
+      "capturedAt": "2026-12-17"
+    }
+  ],
+  "note": "This 84-item issuer wallet is separate from per-badge skill sections and from the site's 21 general portfolio skills."
+}

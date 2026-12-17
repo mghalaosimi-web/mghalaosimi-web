@@ -17,11 +17,51 @@ const rootRobots = read("robots.txt");
 const slugs = [...canonical.matchAll(/\{id:'([a-z0-9-]+)'/g)].map((m) => m[1]);
 assert.equal(slugs.length, 33, "all 33 canonical credentials must have detail pages");
 assert.equal(new Set(slugs).size, 33, "credential slugs must be unique");
+const credentialRows = canonical.split("\n").filter((line) => /^\s*\{id:/.test(line));
+const ciscoRecords = credentialRows.filter((line) => line.includes("provider:'Cisco'"));
+const edraakRecords = credentialRows.filter((line) => line.includes("provider:'Edraak'"));
+const openjsRecords = credentialRows.filter((line) => line.includes("provider:'OpenJS'"));
+const shiraaRecords = credentialRows.filter((line) => line.includes("provider:'EMC'"));
+assert.equal(ciscoRecords.length, 16, "all 16 Cisco badges must be present");
+assert.equal(edraakRecords.length, 6, "all six verified Edraak certificates must be retained");
+assert.equal(openjsRecords.length, 1, "the existing OpenJS credential must be preserved");
+assert.equal(shiraaRecords.length, 10, "Shiraa must contain one hackathon and nine workshop certificates");
+assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkills:[")).length, 16, "all 16 Cisco badges must expose their per-badge skill list");
+assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsAr:[")).length, 16, "all Cisco badge skills must have Arabic display translations");
+assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsSource:'credly-badge-page'")).length, 5, "five badge skill lists are sourced from public Credly badge detail pages");
+assert.equal(ciscoRecords.filter((line) => line.includes("badgeSkillsSource:'credly-profile-record'")).length, 11, "the remaining eleven badge skill lists are attributed to the dated Credly profile record");
+assert.ok(detailClient.includes("entry.badgeSkillsAr"), "credential detail must render Arabic badge skill translations");
+assert.ok(detailClient.includes("badgeSkillsSource"), "credential detail must disclose per-badge skill provenance");
+const pageData = read("lib/certificate-pages-data.ts");
+assert.ok(pageData.includes("badgeSkillsAr: item.badgeSkillsAr"), "detail page data must preserve Arabic badge skills");
+assert.ok(pageData.includes("badgeSkillsSource: item.badgeSkillsSource"), "detail page data must preserve badge skill provenance");
+
+const workshopRecords = shiraaRecords.filter((line) => line.includes("credentialKind:'Workshop completion certificate'"));
+assert.equal(workshopRecords.length, 9, "Shiraa must distinguish nine workshop completions from the hackathon");
+const workshopScores = workshopRecords.map((line) => ({
+  score: Number(line.match(/score:(\d+)/)?.[1] ?? 0),
+  maximum: Number(line.match(/scoreMax:(\d+)/)?.[1] ?? 0),
+}));
+assert.equal(workshopScores.reduce((sum, item) => sum + item.score, 0), 179, "Shiraa workshop score total must remain 179");
+assert.equal(workshopScores.reduce((sum, item) => sum + item.maximum, 0), 180, "Shiraa workshop maximum must remain 180");
+const hackathon = shiraaRecords.find((line) => line.includes("referenceId:'SHR-2026-HK-0144'"));
+assert.ok(hackathon, "Shiraa hackathon certificate must be present as a separate credential");
+for (const evidence of ["teamName:'بوصلة الذكاء (AI Compass)'", "projectName:'شِفاء AI (Shifa AI)'", "projectId:'062'", "teamPoints:893", "teamRank:24", "projectRank:84", "projectTotal:267", "submissions:'13/13'", "محمد غالب العصيمي (Mohammed Ghaleb Alaosimi)"]) {
+  assert.ok(hackathon.includes(evidence), "missing Shiraa hackathon evidence: " + evidence);
+}
+assert.ok(!hackathon.includes("محمد أنور"), "the incorrect team member alias must not reappear");
+const normalizedCredentials = JSON.parse(read("docs/credentials-audit/normalized-credentials.json"));
+assert.equal(normalizedCredentials.totalRecords, 33, "normalized inventory must contain 33 credentials");
+assert.equal(normalizedCredentials.shiraaWorkshopScores.total, 179, "normalized Shiraa score total must match");
+assert.equal(normalizedCredentials.shiraaWorkshopScores.maximum, 180, "normalized Shiraa maximum must match");
+const normalizedProgress = JSON.parse(read("docs/credentials-audit/normalized-edraak-progress.json"));
+assert.equal(normalizedProgress.inProgressCourses, 3, "three Edraak in-progress courses must remain separate");
+
 const wallet = readFileSync(new URL("../lib/credly-skills-wallet.ts", import.meta.url), "utf8");
 assert.equal([...wallet.matchAll(/^  \{ nameEn:/gm)].length, 84, "all 84 Credly Skills Wallet entries must be present");
 assert.match(detailData, /credentials\.map/);
-assert.match(archivePage, /<CredentialsCenter en=\{en\} \/>/);
-assert.match(archivePage, /localizedAlternates\("\/certificates"/);
+assert.ok(archivePage.includes('redirect(en ? "/en/credentials" : "/credentials")'), "legacy /certificates archive must redirect to the canonical /credentials archive");
+assert.ok(!archivePage.includes("CredentialsCenter"), "legacy archive must not render a second indexable copy");
 assert.match(page, /generateStaticParams/);
 assert.match(page, /generateMetadata/);
 assert.match(page, /robots: \{ index: true, follow: true \}/);

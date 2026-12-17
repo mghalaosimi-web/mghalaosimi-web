@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-12-17T02:45:16.465Z",
+  "source": "Neon Production post-migration verification",
+  "projectId": "billowing-snow-49569906",
+  "branchId": "br-morning-cherry-b9l25msz",
+  "database": "mghal_portfolio",
+  "certificates": 33,
+  "uniqueSlugs": 33,
+  "uniqueCredentialIds": 33,
+  "duplicateCredentialIds": 0,
+  "generalPortfolioSkills": 21,
+  "migrationLedgerRows": 13,
+  "migrationId": "0013_credentials_catalog_sync",
+  "backupBranch": "credentials-sync-pre-migration-backup-2026-12-17",
+  "validationBranch": "credentials-sync-validation-2026-12-17",
+  "productionWrite": "Approved by the user in the current task. Additive SQL only; no delete, drop or truncate.",
+  "note": "The 84-item Credly Skills Wallet remains a separate version-controlled dataset and is not the same as the 21 general skills table."
+}
