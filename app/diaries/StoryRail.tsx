@@ -51,7 +51,7 @@ export default function StoryRail({en=false,posts=[]}:Props){
  const personalStories=groups.personal.map(toStory);
  const rail=[...(personalStories.length?[{id:"personal",label:en?"My diary":"يومياتي",src:groups.personal[0]?.imageUrl||"/profile-gallery/mghal-reading-portrait-2026.jpg",stories:personalStories,slug:null as string|null}]:[]),...groups.projects.map(g=>({id:g.slug,label:projectName(g.slug,en),src:g.items[0]?.imageUrl||"/profile-gallery/mghal-reading-portrait-2026.jpg",stories:g.stories,slug:g.slug})),...staticStories.map(s=>({id:s.id,label:en?s.titleEn:s.titleAr,src:s.src,stories:[s],slug:null as string|null}))];
  return <section className="mghal-story-rail-shell" aria-label={en?"Stories by creator and project":"قصص منفصلة حسب صاحبها ومشروعها"}>
-  <div className="mghal-story-rail-heading"><strong>{en?"Stories":"القصص"}</strong><a href="/diaries">{en?"All stories":"كل القصص"} ↗</a></div>
+  <div className="mghal-story-rail-heading"><strong>{en?"Stories":"القصص"}</strong><a href={en?"/en/diaries":"/diaries"}>{en?"All stories":"كل القصص"} ↗</a></div>
   <div className="mghal-diary-stories">
    {rail.map(item=><div className="mghal-story-rail-item" key={item.id}>
     <button type="button" className="mghal-diary-story" onClick={()=>openStories(item.stories)} aria-label={(en?"Open stories: ":"عرض قصص: ")+item.label}>
