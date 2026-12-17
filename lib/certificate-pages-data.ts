@@ -16,6 +16,23 @@ export type CertificatePageEntry = {
   referenceId: string | null;
   tags: string[];
   tagsEn: string[];
+  trainer?: string;
+  score?: number;
+  scoreMax?: number;
+  platformDate?: string;
+  platformDateEn?: string;
+  credentialKind?: string;
+  program?: string;
+  teamName?: string;
+  projectName?: string;
+  projectId?: string;
+  teamMembers?: string[];
+  teamPoints?: number;
+  teamRank?: number;
+  projectRank?: number;
+  projectTotal?: number;
+  submissions?: string;
+  assessmentNote?: string;
 };
 
 /** Detail pages are derived from the canonical credential catalogue to prevent duplicate records. */
@@ -35,6 +52,23 @@ export const certificatePageEntries: CertificatePageEntry[] = credentials.map((i
   referenceId: item.referenceId ?? null,
   tags: item.tags,
   tagsEn: item.tagsEn,
+  trainer: item.trainer,
+  score: item.score,
+  scoreMax: item.scoreMax,
+  platformDate: item.platformDate,
+  platformDateEn: item.platformDateEn,
+  credentialKind: item.credentialKind,
+  program: item.program,
+  teamName: item.teamName,
+  projectName: item.projectName,
+  projectId: item.projectId,
+  teamMembers: item.teamMembers,
+  teamPoints: item.teamPoints,
+  teamRank: item.teamRank,
+  projectRank: item.projectRank,
+  projectTotal: item.projectTotal,
+  submissions: item.submissions,
+  assessmentNote: item.assessmentNote,
 }));
 
 export function getCertificatePageEntry(slug: string) {
