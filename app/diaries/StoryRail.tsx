@@ -12,15 +12,38 @@ const staticStories:StoryViewerItem[]=[
  {id:"story-photos",src:"/profile-gallery/mghal-cultural-portrait-2026.png",titleAr:"الصور",titleEn:"Photos",altAr:"معرض الصور والهوية البصرية.",altEn:"Photo gallery and visual identity.",detailUrl:"/photos",shareUrl:"/photos"}
 ];
 function projectSlug(post:RailPost){return post.projectSlug||post.projectUrl?.match(/^\/projects\/([a-z0-9-]+)/)?.[1]||null}
-function projectName(slug:string,en:boolean){const names:Record<string,[string,string]>={waynah:["وَيْنَه؟","WAYNAH?"],"mghal-content-os":["منظومة المحتوى","M.GH.AL Content OS"],"manar-schedule-system":["نظام جداول المنار","Manar Schedule"]};return names[slug]?.[en?1:0]||slug.split("-").map(x=>x[0]?.toUpperCase()+x.slice(1)).join(" ")}
+function projectName(slug:string,en:boolean){
+ const names:Record<string,[string,string]>={
+  "waynah":["وَيْنَه؟","WAYNAH"],
+  "yemen-ai":["منصة اليمن للذكاء الاصطناعي","Yemen AI"],
+  "mghal-content-os":["منظومة المحتوى","M.GH.AL Content OS"],
+  "manar-schedule-system":["جداول كلية المنار","Al-Manar Schedule"],
+  "ciphersphere":["مختبر التشفير","CipherSphere"],
+  "focusflow":["فوكس فلو","FocusFlow"],
+  "mghal-official-website":["الموقع الرسمي","Official Website"],
+  "almanar-schedule-system":["مستودع الجداول الثاني","Schedule Repository 2"],
+  "abdulmalik-erp":["FixTrack للصيانة ونقاط البيع","FixTrack ERP"],
+  "abdulmalik-store-pro":["نظام عبدالملك ERP","ABDULMALIK ERP"],
+  "ramzei-erp":["رمزي ERP","Ramzei ERP"],
+  "mghal-digital-os":["منظومة التشغيل الرقمية","M.GH.AL Digital OS"],
+  "debwan-live":["ديوان لايف","DEBWAN LIVE"],
+  "alnasr-supermarket-erp":["نظام النصر للسوبرماركت","AL-NASR Retail ERP"],
+  "academic-os2":["المرافق الأكاديمي","Academic OS"],
+  "abdulmalik-store-management":["إدارة متجر عبدالملك","Abdulmalik Store"],
+  "academicos":["نسخة AcademicOS","AcademicOS Mirror"],
+  "mghal-digital-automation":["أتمتة المحتوى (تفرع Postiz)","Digital Automation (Postiz Fork)"],
+  "cryptolab-x":["مختبر CryptoLab-X","CryptoLab-X"]
+ };
+ return names[slug]?.[en?1:0]||slug.split("-").map(x=>x[0]?.toUpperCase()+x.slice(1)).join(" ");
+}
 function toStory(post:RailPost):StoryViewerItem{return{id:"post-"+post.id,src:post.imageUrl||"/profile-gallery/mghal-reading-portrait-2026.jpg",titleAr:post.title,titleEn:post.title,altAr:post.body,altEn:post.body,mediaType:post.mediaType||"image",detailUrl:post.projectUrl||"/diaries#"+post.slug,shareUrl:"/diaries#"+post.slug}}
 export default function StoryRail({en=false,posts=[]}:Props){
  const [open,setOpen]=useState(false),[activeItems,setActiveItems]=useState<StoryViewerItem[]>([]),[followed,setFollowed]=useState<Set<string>>(new Set()),[visitorToken,setVisitorToken]=useState(""),[busy,setBusy]=useState<string|null>(null),[notice,setNotice]=useState("");
  const groups=useMemo(()=>{
-  const sorted=[...posts].filter(p=>p.isStory).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
+  const sorted=[...posts].filter(p=>p.isStory).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)||a.slug.localeCompare(b.slug));
   const projectMap=new Map<string,RailPost[]>(),personal:RailPost[]=[];
   for(const post of sorted){const slug=projectSlug(post);if(!slug){personal.push(post);continue}projectMap.set(slug,[...(projectMap.get(slug)||[]),post])}
-  return {personal,projects:[...projectMap.entries()].map(([slug,items])=>({slug,items,stories:items.map(toStory)})).sort((a,b)=>Date.parse(b.items[0]?.createdAt||"")-Date.parse(a.items[0]?.createdAt||""))};
+  return {personal,projects:[...projectMap.entries()].map(([slug,items])=>({slug,items,stories:items.map(toStory)})).sort((a,b)=>Date.parse(b.items[0]?.createdAt||"")-Date.parse(a.items[0]?.createdAt||"")||a.slug.localeCompare(b.slug))};
  },[posts]);
  useEffect(()=>{let cancelled=false;(async()=>{try{let token=localStorage.getItem(VISITOR_KEY)||"";if(token.length<32){const response=await fetch("/api/public/visitors",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({visitorToken:null,path:location.pathname})});const data=await response.json();if(!response.ok||!data.visitorToken)return;token=data.visitorToken;localStorage.setItem(VISITOR_KEY,token)}if(cancelled)return;setVisitorToken(token);const response=await fetch("/api/public/project-follows?visitorToken="+encodeURIComponent(token),{cache:"no-store"});const data=await response.json();if(response.ok&&!cancelled)setFollowed(new Set(Array.isArray(data.data)?data.data:[]))}catch{/* Follow controls remain available and report API errors on action. */}})();return()=>{cancelled=true}},[]);
  const openStories=(items:StoryViewerItem[])=>{if(!items.length)return;setActiveItems(items);setOpen(true)};
