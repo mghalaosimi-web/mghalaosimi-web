@@ -2276,3 +2276,32 @@ html[data-mghal-theme="light"] .sk-skill-projects>a{border-color:rgba(30,58,138,
 .edunivora-home-mark span{color:#e0c58b;font:500 35px Georgia,serif;letter-spacing:.08em}.edunivora-home-mark small{color:#b8cbd6;font:700 7px/1.6 Inter,Arial,sans-serif;letter-spacing:.16em;text-align:center}
 html[data-mghal-theme="light"] .edunivora-home{background:linear-gradient(120deg,#0b2035,#153b57);border-color:rgba(161,125,62,.5)}
 @media(max-width:700px){.edunivora-home{margin:20px 14px 30px;padding:22px 18px}.edunivora-home-grid{grid-template-columns:minmax(0,1fr);gap:22px}.edunivora-home-mark{width:112px;height:112px;grid-row:1}.edunivora-home-mark span{font-size:27px}.edunivora-home-founders{gap:10px}.edunivora-home-founders img{width:36px;height:36px}.edunivora-home-founders b{font-size:9px}}
+
+
+/* Institutions section: a calm light presentation using the M.GH.AL navy, blue and gold identity. */
+.mghal-institutions{max-width:1240px;margin:30px auto 42px;padding:58px 28px;border-top:1px solid rgba(15,41,88,.14);color:#172033}
+.mghal-institutions-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:23px}
+.mghal-institutions-kicker{display:block;color:#D97706;font:800 9px/1.6 Arial,sans-serif;letter-spacing:.14em}
+.mghal-institutions-heading h2{margin:10px 0;font-size:clamp(25px,3.3vw,38px);line-height:1.35;font-weight:850;color:#0F2958}
+.mghal-institutions-heading h2 em{color:#D97706;font-style:normal}
+.mghal-institutions-heading p{max-width:720px;margin:0;color:#52627A;font-size:13px;line-height:1.9}
+.mghal-institutions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.mghal-institution-card{min-width:0;padding:22px;border:1px solid rgba(15,41,88,.14);border-radius:13px;background:linear-gradient(145deg,#fff,#F8FAFC);box-shadow:0 12px 30px rgba(15,41,88,.055)}
+.mghal-institution-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid rgba(15,41,88,.1);color:#1E3A8A}
+.mghal-institution-top span{font:800 8px/1.6 Arial,sans-serif;letter-spacing:.11em}
+.mghal-institution-body{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:19px;padding-top:20px}
+.mghal-institution-mark{display:grid;place-items:center;align-content:center;gap:7px;width:104px;height:104px;border:1px solid rgba(212,175,55,.65);border-radius:50%;background:radial-gradient(circle,#fff 35%,#F8FAFC 75%);box-shadow:0 0 0 7px rgba(212,175,55,.07)}
+.mghal-institution-mark span{color:#0F2958;font:850 22px/1 Arial,sans-serif;letter-spacing:.04em}
+.mghal-institution-mark small{color:#64748B;font:800 6px/1.5 Arial,sans-serif;letter-spacing:.12em;text-align:center}
+.mghal-institution-mark-en span{color:#D97706;font-family:Georgia,serif;font-size:30px;font-weight:500}
+.mghal-institution-copy{min-width:0}
+.mghal-institution-kicker{color:#D97706;font:800 8px/1.6 Arial,sans-serif;letter-spacing:.1em}
+.mghal-institution-copy h3{margin:6px 0 8px;color:#0F2958;font-size:clamp(17px,2vw,21px);line-height:1.55}
+.mghal-institution-copy h3 em{color:#1E3A8A;font-size:.76em;font-style:normal}
+.mghal-institution-copy>p{min-height:48px;margin:0;color:#52627A;font-size:11px;line-height:1.9}
+.mghal-institution-meta{display:flex;gap:8px 13px;flex-wrap:wrap;margin-top:13px;color:#64748B;font:700 8px/1.6 Arial,sans-serif}
+.mghal-institution-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:15px;padding-top:12px;border-top:1px solid rgba(15,41,88,.1)}
+.mghal-institution-actions a{display:inline-flex;align-items:center;gap:6px;color:#1E3A8A;font-size:10px;font-weight:800;text-decoration:none}
+.mghal-institution-actions a:first-child{color:#0F2958}
+.mghal-institution-actions a:hover{color:#D97706}
+@media(max-width:760px){.mghal-institutions{padding:44px 18px;margin:20px 0 30px}.mghal-institutions-grid{grid-template-columns:1fr}.mghal-institution-body{grid-template-columns:1fr;gap:15px}.mghal-institution-mark{width:86px;height:86px}.mghal-institution-mark span{font-size:19px}.mghal-institution-copy>p{min-height:0}}
