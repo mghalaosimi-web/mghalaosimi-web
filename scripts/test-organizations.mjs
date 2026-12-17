@@ -69,4 +69,4 @@ console.log('Organizations checks passed: two organizations, ten projects, repos
 assert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات'/);
 assert.match(institutionProfile, /Al-Manar College for Science and Technology/);
 assert.match(institutionProfile, /ror\.org\/00fnphk74/);
-assert.match(institutionCard, /href=\"\/institutions\"/);
+assert.match(institutionCard, /href=\"\/institutions#al-manar\"/);
