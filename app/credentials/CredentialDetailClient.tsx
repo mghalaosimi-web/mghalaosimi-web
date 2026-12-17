@@ -144,6 +144,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
               {preview && <a className="cd-action-primary" href={preview} target="_blank" rel="noopener noreferrer"><ZoomIn size={16}/>{text("عرض الشهادة الأصلية", "View original certificate")}<ExternalLink size={13}/></a>}
               {file && <a href={file} target="_blank" rel="noopener noreferrer"><FileDown size={16}/>{text("فتح / تنزيل ملف الشهادة", "Open / download certificate")}<ExternalLink size={13}/></a>}
               {verificationUrl && <a href={verificationUrl} target="_blank" rel="noopener noreferrer"><ShieldCheck size={16}/>{text("التحقق من الاعتماد", "Verify credential")}<ExternalLink size={13}/></a>}
+              {entry.courseUrl && <a href={entry.courseUrl} target="_blank" rel="noopener noreferrer"><BookOpen size={16}/>{text("فتح صفحة الدورة", "Open course page")}<ExternalLink size={13}/></a>}
               {issuer.site && <a href={issuer.site} target="_blank" rel="noopener noreferrer"><Globe2 size={16}/>{text("زيارة الجهة المانحة", "Visit issuer")}<ExternalLink size={13}/></a>}
             </div>
           </section>
