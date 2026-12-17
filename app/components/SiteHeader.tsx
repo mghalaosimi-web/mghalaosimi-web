@@ -26,6 +26,10 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     ? '/'
     : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
   const router = useRouter();
+  const localizedLinks = links.map((item) => ({
+    ...item,
+    href: isEn ? `/en${item.href === '/' ? '' : item.href}` : item.href,
+  }));
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
@@ -55,7 +59,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
 
   useEffect(() => {
     // Page swipes are limited to top-level routes; nested project/detail pages keep their context.
-    const currentIndex = links.findIndex((item) => localePathname === item.href);
+    const currentIndex = localizedLinks.findIndex((item) => pathname === item.href);
     if (currentIndex < 0) return;
 
     let startX = 0;
@@ -99,7 +103,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
       const logicalNext = isEn ? dx < 0 : dx > 0;
       const nextIndex = currentIndex + (logicalNext ? 1 : -1);
       if (nextIndex < 0 || nextIndex >= links.length) return;
-      router.push(links[nextIndex].href);
+      router.push(localizedLinks[nextIndex].href);
     };
 
     const onTouchCancel = () => { startTarget = null; };
@@ -115,10 +119,11 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
 
   return (
     <header className="mghal-header" data-site-header>
-      <Link className="mghal-logo" href="/" aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
+      <Link className="mghal-logo" href={isEn ? '/en' : '/'} aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
       <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
-        {links.map((item) => {
-          const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
+        {localizedLinks.map((item) => {
+          const homeHref = isEn ? '/en' : '/';
+          const active = pathname === item.href || (item.href !== homeHref && pathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
       </nav>
