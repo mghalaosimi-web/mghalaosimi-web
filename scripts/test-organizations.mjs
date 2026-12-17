@@ -65,4 +65,8 @@ assert.match(legacyJoint, /redirect\('\/edunivora'\)/);
 assert.match(directory, /org-joint-institution/);
 console.log('EduNivora checks passed: independent route, both founders, three official repositories, bilingual discovery links, and legacy redirect.');
 console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
-\nassert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات'/);\nassert.match(institutionProfile, /Al-Manar College for Science and Technology/);\nassert.match(institutionProfile, /https:\\/\\/ror\\.org\\/00fnphk74/);\nassert.match(institutionCard, /href=\"\\/institutions\"/);\n
+
+assert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات'/);
+assert.match(institutionProfile, /Al-Manar College for Science and Technology/);
+assert.match(institutionProfile, /ror\.org\/00fnphk74/);
+assert.match(institutionCard, /href=\"\/institutions\"/);
