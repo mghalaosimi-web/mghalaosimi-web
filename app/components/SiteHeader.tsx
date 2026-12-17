@@ -12,6 +12,7 @@ const links = [
   { href: '/skills', ar: 'المهارات', en: 'Skills' },
   { href: '/projects', ar: 'المشاريع', en: 'Projects' },
   { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
+  { href: '/#institutions', ar: 'المؤسسات', en: 'Institutions' },
   { href: '/labs', ar: 'المعامل', en: 'Labs' },
   { href: '/research', ar: 'الأبحاث', en: 'Research' },
   { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
@@ -118,7 +119,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
       <Link className="mghal-logo" href="/" aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
       <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
         {links.map((item) => {
-          const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
+          const active = item.href !== '/#institutions' && (localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/')));
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
       </nav>
