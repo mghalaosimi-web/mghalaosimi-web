@@ -20,6 +20,8 @@ import {
 import HomePageEnglish from './HomePageEnglish';
 import './home.css';
 import {projects} from '../data/projects';
+import {credentials} from '../lib/credentials-data';
+import {credlySkillsWallet} from '../lib/credly-skills-wallet';
 import {localizedAlternates,localizedSocialMetadata} from '../lib/seo';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
@@ -254,6 +256,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
           <p className="hv-kicker">LEARNING / VALIDATION</p>
           <h2 id="credentials-title">التعلّم المستمر، <em>والتوثيق المهني.</em></h2>
           <p>دراسة بكالوريوس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا، إلى جانب الشهادات التقنية والمؤهلات وروابط التحقق المتاحة.</p>
+          <p>السجل يضم {credentials.length} اعتماداً وشهادة: {credentials.filter(item=>item.provider==='Cisco').length} شارة Cisco، و{credentials.filter(item=>item.provider==='Edraak').length} شهادات إدراك، و{credentials.filter(item=>item.provider==='EMC').length} شهادات إتمام من شِراع، و{credentials.filter(item=>item.provider==='OpenJS').length} اعتماد OpenJS. وتُعرض محفظة Credly بصورة مستقلة وتضم {credlySkillsWallet.length} مهارة.</p>
         </div>
         <Link href="/credentials" className="hv-button hv-button-ghost">الشهادات والمؤهلات <ArrowUpLeft size={16}/></Link>
       </section>
