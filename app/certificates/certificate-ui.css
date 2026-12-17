@@ -508,3 +508,9 @@ html[data-mghal-theme=light] .cd-page{color:#172033}html[data-mghal-theme=light]
 .cc-progress-card p{font-size:10px;color:var(--mghal-muted,#9ca9ba);margin:0 0 9px}
 .cc-progress-card a{font-size:11px;color:var(--mghal-color-focus,#d9bd80);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.cc-progress-grid{grid-template-columns:1fr}.cc-progress-heading{align-items:start;flex-direction:column}}
+
+.cd-learning-outcomes{margin-top:16px;padding-top:14px;border-top:1px solid var(--mghal-shell-line,rgba(182,154,98,.2))}
+.cd-learning-outcomes h3,.cd-badge-skills h3{margin:0 0 10px;color:var(--mghal-ivory,#f3f5f7);font-size:13px;line-height:1.6}
+.cd-learning-outcomes ul{margin:0;padding-inline-start:20px;display:grid;gap:7px}
+.cd-learning-outcomes li{color:var(--mghal-muted,#9ca9ba);font-size:12px;line-height:1.8}
+.cd-badge-skills{margin-top:16px}
