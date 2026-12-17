@@ -34,7 +34,8 @@ function categoryForTag(tag: string, en: boolean) {
 
 function assetUrl(value: string | null | undefined) {
   if (!value) return null;
-  return /^https?:\/\//i.test(value) ? value : "/assets/certificates/" + value.replace(/^\/+/, "");
+  if (/^https?:\/\//i.test(value) || value.startsWith("/")) return value;
+  return "/assets/certificates/" + value.replace(/^\/+/, "");
 }
 
 function Field({ label, value, dir }: { label: string; value?: string | null; dir?: "ltr" | "rtl" }) {
@@ -208,7 +209,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
               {entry.provider === "EMC" && <Field label={text("البرنامج التدريبي", "Training program")} value={en ? "Shiraa 2026" : "شِراع 2026"}/>}
               <Field label={text("مرجع المصدر", "Source reference")} value={entry.referenceId || null} dir="ltr"/>
             </dl>
-            <p className="cd-subtle-note">{text("لم تُضف مدة تدريب أو ساعات تعلم أو مستوى أو تاريخ انتهاء لعدم توفرها في سجل المصدر.", "Training duration, learning hours, level and expiry date are omitted because they are not available in the source record.")}</p>
+            <p className="cd-subtle-note">{entry.assessmentNote || text("لم تُضف مدة تدريب أو ساعات تعلم أو مستوى أو تاريخ انتهاء لعدم توفرها في سجل المصدر.", "Training duration, learning hours, level and expiry date are omitted because they are not available in the source record.")}</p>{entry.teamMembers?.length ? <ul className="cd-team-members">{entry.teamMembers.map((member) => <li key={member}>{member}</li>)}</ul> : null}
           </section>
         </aside>
       </div>
