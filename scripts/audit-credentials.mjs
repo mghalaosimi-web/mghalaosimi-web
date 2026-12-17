@@ -8,7 +8,7 @@ const center = readFileSync(new URL("../app/credentials/CredentialsCenter.tsx", 
 const ids = [...source.matchAll(/\{id:'([^']+)'/g)].map((match) => match[1]);
 const expected = { cisco: 16, edraak: 6, jsnad: 1, emc: 10 };
 assert.equal(ids.length, 33, "Canonical credential source must contain 33 reconciled credential records.");
-assert.equal(new Set(ids).size, 26, "Credential IDs must be unique.");
+assert.equal(new Set(ids).size, 33, "Credential IDs must be unique.");
 for (const [prefix, count] of Object.entries(expected)) {
   assert.equal(ids.filter((id) => id.startsWith(prefix + "-")).length, count, "Unexpected " + prefix + " count.");
 }
