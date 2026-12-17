@@ -124,6 +124,8 @@ Migration `0013_credentials_catalog_sync.sql` was first applied and re-run succe
 - `public/certificates/edraak/` — screenshots; individual certificate PDFs also exist under `public/assets/certificates/` and repository root.
 - `public/certificates/shiraa/` — 10 PDFs and 10 MHT verification captures.
 - `mghal-backend/postgres/README.md` and `mghal-backend/migrations/README.md` — production migration instructions and historical migration caveats.
-- Complete path/SHA/size inventory: `docs/MGHAL-CREDENTIALS-FILE-INVENTORY.json`.
+- Normalized credential catalog (33 records): `docs/credentials-audit/normalized-credentials.json`.
+- Normalized Credly Skills Wallet (84 entries): `docs/credentials-audit/normalized-skills-wallet.json`.
+- Complete path/SHA/size inventory and duplicate blob groups: `docs/MGHAL-CREDENTIALS-FILE-INVENTORY.json` and `docs/MGHAL-CREDENTIALS-DUPLICATE-REPORT.md`.
 
-**Safety status:** Neon Production migration 0013 applied and verified. Vercel Production deployment is still pending; the live site remains on the previous 26-record deployment because Vercel rejected new deployments under the daily quota.
+**Safety status:** Neon Production migration 0013 applied and verified. PR #146 is merged; follow-up PR #147 contains route/SEO hardening and audit documentation. Vercel Production deployment is still pending; the live site remains on the previous 26-record deployment because Vercel rejected new deployments under the daily quota.
