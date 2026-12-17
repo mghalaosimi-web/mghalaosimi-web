@@ -28,7 +28,7 @@ import StoryRail from './diaries/StoryRail';
 import {getDailyPosts} from '../lib/mghal-api-runtime.mjs';
 import SiteEditorialDepth from './components/SiteEditorialDepth';
 import EcosystemOrganizations from './components/EcosystemOrganizations';
-import EduNivoraInstitution from './components/EduNivoraInstitution';
+import InstitutionsSection from './components/InstitutionsSection';
 
 export async function generateMetadata():Promise<Metadata>{
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
@@ -207,7 +207,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
       </section>
 
 <EcosystemOrganizations locale="ar"/>
-<EduNivoraInstitution locale="ar"/>
+<InstitutionsSection locale="ar"/>
 
 <section className="hv-disciplines" aria-labelledby="disciplines-title">
         <div className="hv-section-top"><span>03 / PROFESSIONAL FOCUS</span><span>CORE DISCIPLINES</span></div>
