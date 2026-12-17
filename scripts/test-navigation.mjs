@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const header = readFileSync(new URL("../app/components/SiteHeader.tsx", import.meta.url), "utf8");
+const englishHome = readFileSync(new URL("../app/HomePageEnglish.tsx", import.meta.url), "utf8");
 const shell = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../public/assets/design-tokens.css", import.meta.url), "utf8");
@@ -80,6 +81,11 @@ assert.ok(legacyCss.includes(".site-menu-button") && legacyCss.includes("display
 assert.ok(header.includes("const localizedLinks = links.map((item) => ({") && header.includes("href: isEn ? `/en${item.href === '/' ? '' : item.href}` : item.href"), "Every English navigation destination must retain its /en locale prefix.");
 assert.ok(header.includes("localizedLinks.findIndex((item) => pathname === item.href)") && header.includes("router.push(localizedLinks[nextIndex].href)"), "Active route and swipe navigation must use locale-preserving destinations.");
 assert.ok(header.includes("href={isEn ? '/en' : '/'}") && header.includes("{localizedLinks.map((item) => {"), "The English logo and visible navigation must remain inside the English route tree.");
+
+for (const route of ["/en/projects", "/en/about", "/en/skills", "/en/credentials", "/en/contact"]) {
+  assert.ok(englishHome.includes('href="' + route + '"'), "English homepage CTA must retain locale route " + route + ".");
+}
+assert.ok(englishHome.includes("href={'/en/projects/'+project.slug}"), "Featured project links must retain the English locale.");
 assert.ok(header.includes("pathname === '/en' || pathname === '/en/'") && header.includes("pathname.startsWith('/en/')"), "English rewrite paths must normalize to their canonical route before active navigation renders.");
 assert.ok(header.includes("window.getComputedStyle(ancestor)") && header.includes("ancestor.scrollWidth > ancestor.clientWidth + 1"), "Nested horizontal scrollers must not be intercepted by page-swipe navigation.");
 console.log("Next.js navigation tests passed: 9 routes, sticky horizontal rail, RTL/LTR swipe, control guards, edge gestures, and shared brand tokens.");
