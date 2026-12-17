@@ -13,7 +13,7 @@ assert.equal(new Set(ids).size, 33, "Credential IDs must be unique.");
 assert.equal([...wallet.matchAll(/^  \{ nameEn:/gm)].length, 84, "Credly Skills Wallet must preserve all 84 public skills.");
 const publicAssets = [...source.matchAll(/(?:file|preview):["'](\/certificates\/[^"']+)["']/g)].map((match) => match[1]);
 for (const asset of publicAssets) assert.ok(existsSync(new URL("../public" + asset, import.meta.url)), "Missing public certificate asset " + asset);
-assert.equal(publicAssets.length, 31, "All 15 Cisco PDFs, 10 Shiraa PDFs and 6 Edraak preview images must be linked.");
+assert.equal(publicAssets.length, 32, "All 16 Cisco PDFs, 10 Shiraa PDFs and 6 Edraak preview images must be linked.");
 for (const [prefix, count] of Object.entries(expected)) {
   assert.equal(ids.filter((id) => id.startsWith(prefix + "-")).length, count, "Unexpected " + prefix + " count.");
 }
