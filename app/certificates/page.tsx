@@ -1,24 +1,8 @@
-import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { localizedAlternates } from "../../lib/seo";
-import CredentialsCenter from "../credentials/CredentialsCenter";
+import { redirect } from "next/navigation";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const en = (await cookies()).get("portfolio-locale")?.value === "en";
-  const title = en ? "Digital Credentials | Mohammed Ghaleb Alaosimi" : "الشهادات والاعتمادات";
-  const description = en
-    ? "Browse professional and learning credentials from Cisco, Edraak, OpenJS and EMC Shiraa."
-    : "استعرض الشهادات والاعتمادات التعليمية والمهنية من Cisco وEdraak وOpenJS وEMC شِراع.";
-  return {
-    title,
-    description,
-    alternates: localizedAlternates("/certificates", en ? "en" : "ar"),
-    openGraph: { type: "website", url: "/certificates", siteName: "M.GH.AL", title, description },
-    robots: { index: true, follow: true },
-  };
-}
-
+/** The credential archive has one canonical URL. Keep /certificates as a locale-aware legacy alias. */
 export default async function CertificatesArchivePage() {
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
-  return <CredentialsCenter en={en} />;
+  redirect(en ? "/en/credentials" : "/credentials");
 }
