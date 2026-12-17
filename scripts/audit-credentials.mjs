@@ -14,6 +14,7 @@ assert.equal([...wallet.matchAll(/^  \{ nameEn:/gm)].length, 84, "Credly Skills 
 const publicAssets = [...source.matchAll(/(?:file|preview):["'](\/certificates\/[^"']+)["']/g)].map((match) => match[1]);
 for (const asset of publicAssets) assert.ok(existsSync(new URL("../public" + asset, import.meta.url)), "Missing public certificate asset " + asset);
 assert.equal(publicAssets.length, 32, "All 16 Cisco PDFs, 10 Shiraa PDFs and 6 Edraak preview images must be linked.");
+assert.equal([...source.matchAll(/learningOutcomesAr:/g)].length, 9, "All nine Shiraa workshops must retain their learning outcomes.");
 for (const [prefix, count] of Object.entries(expected)) {
   assert.equal(ids.filter((id) => id.startsWith(prefix + "-")).length, count, "Unexpected " + prefix + " count.");
 }
