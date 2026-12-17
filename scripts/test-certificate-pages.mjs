@@ -18,7 +18,7 @@ const slugs = [...canonical.matchAll(/\{id:'([a-z0-9-]+)'/g)].map((m) => m[1]);
 assert.equal(slugs.length, 33, "all 33 canonical credentials must have detail pages");
 assert.equal(new Set(slugs).size, 33, "credential slugs must be unique");
 const wallet = readFileSync(new URL("../lib/credly-skills-wallet.ts", import.meta.url), "utf8");
-assert.equal([...wallet.matchAll(/\\{ nameEn:/g)].length, 84, "all 84 Credly Skills Wallet entries must be present");
+assert.equal([...wallet.matchAll(/^  \{ nameEn:/gm)].length, 84, "all 84 Credly Skills Wallet entries must be present");
 assert.match(detailData, /credentials\.map/);
 assert.match(archivePage, /<CredentialsCenter en=\{en\} \/>/);
 assert.match(archivePage, /localizedAlternates\("\/certificates"/);
