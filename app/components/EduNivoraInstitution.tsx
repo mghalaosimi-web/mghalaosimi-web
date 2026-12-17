@@ -23,7 +23,7 @@ export default function EduNivoraInstitution({ locale = 'ar' }: { locale?: Local
             <div><img src="https://raw.githubusercontent.com/arfat-alkamly/arfat-alkamly-portfolio/portfolio/public/images/mohammad-ghaleb-alaosimi.png" alt="Mohammed Ghaleb Alaosimi" width={48} height={48} loading="lazy"/><span><b>Mohammed Ghaleb Alaosimi</b><small>CO-FOUNDER</small></span></div>
           </div>
           <div className="edunivora-home-actions">
-            <Link href={isEn ? '/en/organizations/edunivora' : '/organizations/edunivora'}>{isEn ? 'Explore institutional profile' : 'استكشف الملف المؤسسي'} <Arrow size={16}/></Link>
+            <Link href={isEn ? '/en/edunivora' : '/edunivora'}>{isEn ? 'Explore institutional profile' : 'استكشف الملف المؤسسي'} <Arrow size={16}/></Link>
             <a href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
