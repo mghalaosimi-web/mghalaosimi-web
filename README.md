@@ -102,71 +102,67 @@ Both organizations maintain distinct project portfolios and identities while con
   </a>
 </p>
 
-### Cisco Networking Academy — 14 recorded credentials
+### Cisco Networking Academy — 16 digital badges
 
-1. Hardware and Upgrade Support — August 2, 2026
-2. Cybersecurity Defense Analyst Career Path — July 29, 2026
-3. Operating Systems Support — July 29, 2026
-4. English for IT 1 — July 27, 2026
-5. Junior Cybersecurity Analyst Career Path — July 27, 2026
-6. Networking Basics — July 27, 2026
-7. Security and Connectivity Support — July 27, 2026
-8. Python Essentials 1 — July 26, 2026
-9. Operating Systems Basics — July 25, 2026
-10. IT Customer Support Basics — July 24, 2026
-11. Introduction to Modern AI — July 23, 2026
-12. Data Science Essentials With Python — November 12, 2026
-13. Endpoint Security — November 12, 2026
-14. IT Support Specialist Career Path — November 12, 2026
+The public Credly Badge Wallet displays 16 Cisco badges. Each individual badge record is linked to its public Credly page.
+
+1. Ethical Hacker — December 4, 2026
+2. Introduction to Cybersecurity — December 4, 2026
+3. Data Science Essentials With Python — November 12, 2026
+4. Endpoint Security — November 12, 2026
+5. IT Support Specialist Career Path — November 12, 2026
+6. Hardware and Upgrade Support — August 2, 2026
+7. Cybersecurity Defense Analyst Career Path — July 29, 2026
+8. Operating Systems Support — July 29, 2026
+9. English for IT 1 — July 27, 2026
+10. Junior Cybersecurity Analyst Career Path — July 27, 2026
+11. Networking Basics — July 27, 2026
+12. Security and Connectivity Support — July 27, 2026
+13. Python Essentials 1 — July 26, 2026
+14. Operating Systems Basics — July 25, 2026
+15. IT Customer Support Basics — July 24, 2026
+16. Introduction to Modern AI — July 23, 2026
 
 [Public Credly profile](https://www.credly.com/users/mohammed-ghaleb-al-aosimi)
 
-The three November 12 records are linked to the public Credly profile until their individual holder-specific badge URLs are confirmed.
+**Cisco Skills Wallet:** 84 skills, separate from the 16 badge count. [Open the public Skills Wallet](https://www.credly.com/users/mohammed-ghaleb-al-aosimi/skills).
 
-### Edraak — 6 recorded certificates
+### EMC Shiraa 2026 — 10 completion certificates
 
-**Recorded inventory total: 26 credentials** — 14 Cisco records, 6 Edraak certificates, 1 OpenJS JSNAD credential, and 5 EMC Shiraa workshops.
+One hackathon completion certificate and nine workshop completion certificates:
 
-- UI/UX Design
+1. [Shiraa 2026 Hackathon](https://forms.edumc.nl/verify/SHR-2026-HK-0144)
+2. [AI in Solving Real-World Problems](https://forms.edumc.nl/verify/SHR-2026-WS01-0330) — 7 Nov 2026 — 19/20
+3. [The Era of AI Agents](https://forms.edumc.nl/verify/SHR-2026-WS02-0291) — 8 Nov 2026 — 20/20
+4. [Intelligent Automation and AI Agents](https://forms.edumc.nl/verify/SHR-2026-WS03-0326) — 9 Nov 2026 — 20/20
+5. [Risk Management in Entrepreneurial Projects](https://forms.edumc.nl/verify/SHR-2026-WS04-0421) — 10 Nov 2026 — 20/20
+6. [Programming and Programming Languages](https://forms.edumc.nl/verify/SHR-2026-WS05-0514) — 11 Nov 2026 — 20/20
+7. [From Idea to Prototype with Vibe Coding](https://forms.edumc.nl/verify/SHR-2026-WS06-0183) — 12 Nov 2026 — 20/20
+8. [AI in Cybersecurity](https://forms.edumc.nl/verify/SHR-2026-WS07-0150) — 13 Nov 2026 — 20/20
+9. [Introduction to Sales 360](https://forms.edumc.nl/verify/SHR-2026-WS08-0401) — 14 Nov 2026 — 20/20
+10. [Making Money Online Using AI](https://forms.edumc.nl/verify/SHR-2026-WS09-0079) — 16 Nov 2026 — 20/20
+
+**Workshop score:** 179/180 (99.44%).  
+**Team project:** AI Compass (بوصلة الذكاء), five members, 893 team points, team-space rank 24. The team's Shifa AI project (showcase 062) ranked 84/267 overall, with 13/13 submissions. The two ranking metrics are distinct. The project is described as a prototype; no clinical validation or award is claimed.
+
+### Edraak — completed learning records
+
+Five completed courses in the current learner record:
+
 - Communications Skills
-- Interaction Design Fundamentals
-- UX Research
 - UX Design
 - User Interface Design Principles
+- Interaction Design Fundamentals
+- UX Research
 
-Individual verification references:
-1. [Edraak verification 1](https://programs.edraak.org/learn/verify-certificate/6addfdb9d4ce42cbb6581c5ad7798421/?lang=en)
-2. [Edraak verification 2](https://programs.edraak.org/learn/verify-certificate/e3d641d030654b5ea5a62a0011a80f41/?lang=en)
-3. [Edraak verification 3](https://programs.edraak.org/learn/verify-certificate/b774c07893ef4cacb20a6271fcc126c3/?lang=en)
-4. [Edraak verification 4](https://programs.edraak.org/learn/verify-certificate/528490ad79e14aefb6f42e361200d20d/?lang=en)
-5. [Edraak verification 5](https://programs.edraak.org/learn/verify-certificate/261ba96416f847dea412232020b915ec/?lang=en)
-6. [Edraak verification 6](https://programs.edraak.org/learn/verify-certificate/39ab850762d242e4aba085047a34a440/?lang=en)
+The catalogue also retains the previously recorded **UI/UX Design** credential. Three additional courses are in progress and are not counted as completed certificates: Project Management Foundation (0%), Beyond Artificial Intelligence (5%), and CV Writing (28%).
 
-The names above follow the saved credential record. The six verification URLs are listed separately because an exact URL-to-title mapping has not been independently confirmed.
+### OpenJS Foundation
 
-### Cisco badge verification links — 11 individual badge records
+**OpenJS Node.js Application Developer (JSNAD)** — issued November 12, 2024.  
+[Public JSNAD record](https://www.credly.com/badges/b4e7aff3-1117-45bb-afa2-b7913a683efd/public_url)
 
-Each link opens the public Credly badge record:
-
-1. [Hardware and Upgrade Support](https://www.credly.com/badges/926baf56-48f3-4f9d-b86d-77b2c538663c/public_url)
-2. [Cybersecurity Defense Analyst Career Path](https://www.credly.com/badges/eaec19be-fa80-429e-8055-5bbd260b0776/public_url)
-3. [Operating Systems Support](https://www.credly.com/badges/96acb061-5011-4c45-89e3-07f8bf43980c/public_url)
-4. [English for IT 1](https://www.credly.com/badges/31c303bf-725d-4061-b6b1-2dfb76d6ad3f/public_url)
-5. [Junior Cybersecurity Analyst Career Path](https://www.credly.com/badges/dd87ef5f-4c10-4d9d-928b-cf0a995c5ccb/public_url)
-6. [Networking Basics](https://www.credly.com/badges/6e1ad458-e752-4064-a997-27092902f884/public_url)
-7. [Security and Connectivity Support](https://www.credly.com/badges/327cec43-3807-4a02-b144-c72407bdc4f3/public_url)
-8. [Python Essentials 1](https://www.credly.com/badges/8d8f1cba-4a98-4cd5-b3b9-fe4233f085b1/public_url)
-9. [Operating Systems Basics](https://www.credly.com/badges/73d091cc-193d-4b57-b8e0-e64340df62c7/public_url)
-10. [IT Customer Support Basics](https://www.credly.com/badges/2319c9be-ea2f-44ff-a256-d431cd48404e/public_url)
-11. [Introduction to Modern AI](https://www.credly.com/badges/35fadd6d-f9d6-4d4f-b151-464d30637bbb/public_url)
-
-### EMC Shiraa 2026 — 5 workshops
-
-1. [Artificial Intelligence for Real-World Problem Solving](https://forms.edumc.nl/verify/SHR-2026-WS01-0330) — November 7, 2026
-2. [The Age of AI Agents](https://forms.edumc.nl/verify/SHR-2026-WS02-0291) — November 8, 2026
-3. [Intelligent Automation and AI Agents](https://forms.edumc.nl/verify/SHR-2026-WS03-0326) — November 9, 2026
-4. [Risk Management in Entrepreneurial Projects](https://forms.edumc.nl/verify/SHR-2026-WS04-0421) — November 10, 2026
-5. [Programming and Programming Languages](https://forms.edumc.nl/verify/SHR-2026-WS05-0514) — November 11, 2026
+**Catalogue inventory:** 33 records — 16 Cisco badges, 6 Edraak records, 10 EMC Shiraa completion certificates, and 1 OpenJS professional credential. The 84 Cisco Skills Wallet skills are a separate measure and are not included in the certificate total.
 
 ---
 

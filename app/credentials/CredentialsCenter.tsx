@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Award, BadgeCheck, CalendarDays, ChevronRight, FileText, Filter, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
-import { credentials, type Credential } from "../../lib/credentials-data";
+import { credentials, edraakInProgressCourses, type Credential } from "../../lib/credentials-data";
+import { credlySkillsWallet, credlySkillsWalletSource } from "../../lib/credly-skills-wallet";
 
 type Props = { en: boolean; children?: import('react').ReactNode };
 type SortMode = "newest" | "oldest" | "name";
@@ -19,7 +20,8 @@ function kindOf(item: Credential, en: boolean) {
 }
 function assetUrl(value?: string) {
   if (!value) return null;
-  return /^https?:\/\//i.test(value) ? value : "/assets/certificates/" + value.replace(/^\/+/, "");
+  if (/^https?:\/\//i.test(value) || value.startsWith("/")) return value;
+  return "/assets/certificates/" + value.replace(/^\/+/, "");
 }
 function CredentialArtwork({ item, en, compact = false }: { item: Credential; en: boolean; compact?: boolean }) {
   const [failed, setFailed] = useState(false);
@@ -149,6 +151,18 @@ export default function CredentialsCenter({ en, children }: Props) {
           <span className={"cc-verification-state" + (item.verification ? " has-link" : "")}>{item.verification ? <><ShieldCheck size={13}/> {en ? "Individual verify link" : "رابط تحقق مسجل"}</> : <>{en ? "No individual verification" : "لا يوجد تحقق فردي"}</>}</span>
         </Link>
       </article>)}</div> : !featured ? <div className="cc-empty"><Search size={25}/><h3>{copy.noResults}</h3><p>{copy.noResultsCopy}</p><button type="button" onClick={resetFilters}>{en ? "Clear filters" : "مسح عوامل التصفية"}</button></div> : null}
+    </section>
+<section className="cc-progress" aria-labelledby="cc-progress-title">
+      <div className="cc-progress-heading"><div><span>{en ? "LEARNING IN PROGRESS" : "التعلّم الجاري"}</span><h2 id="cc-progress-title">{en ? "Edraak courses in progress" : "دورات إدراك قيد التقدم"}</h2></div><small>{en ? "Not counted as completed certificates" : "لا تُحتسب ضمن الشهادات المكتملة"}</small></div>
+      <div className="cc-progress-grid">{edraakInProgressCourses.map((course) => <article className="cc-progress-card" key={course.url}><div className="cc-progress-top"><strong>{en ? course.nameEn : course.name}</strong><b>{course.percent}%</b></div><div className="cc-progress-track"><span style={{width: course.percent + "%"}}/></div><p>{en ? course.duration + " · " + course.difficulty : (course.duration === "4 weeks" ? "4 أسابيع" : "3 أسابيع") + " · سهل"}</p><a href={course.url} target="_blank" rel="noreferrer">{en ? "Open course" : "فتح الدورة"}</a></article>)}</div>
+    </section>
+    <section className="cc-skills-wallet" aria-labelledby="cc-skills-wallet-title">
+      <details>
+        <summary><span><strong id="cc-skills-wallet-title">{en ? "Cisco Credly Skills Wallet" : "محفظة مهارات Cisco على Credly"}</strong><small>{en ? "84 skills · source-preserved order" : "84 مهارة · بالترتيب الأصلي للمصدر"}</small></span><BadgeCheck size={18}/></summary>
+        <p>{en ? "The 84 skills below were captured from the public Credly Skills Wallet. English labels preserve the issuer platform's spelling and order; Arabic labels are display translations." : "المهارات الـ84 أدناه مستخرجة من محفظة Credly العامة. حُفظت الأسماء الإنجليزية كما ظهرت وبالترتيب الأصلي، والترجمة العربية مخصصة للعرض."}</p>
+        <div className="cc-skills-grid">{credlySkillsWallet.map((skill,index) => <div className="cc-skill-item" key={skill.nameEn}><span>{index+1}</span><div><strong>{en ? skill.nameEn : skill.nameAr}</strong><small>{en ? skill.nameAr : skill.nameEn}</small></div></div>)}</div>
+        <a href={credlySkillsWalletSource} target="_blank" rel="noreferrer">{en ? "Open the original Credly Skills Wallet" : "فتح محفظة المهارات الأصلية على Credly"}</a>
+      </details>
     </section>
 {children}
 </main>;

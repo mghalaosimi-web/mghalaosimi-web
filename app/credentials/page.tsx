@@ -10,8 +10,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonical = en ? "/en/credentials" : "/credentials";
   const title = en ? "Professional Credentials | Mohammed Ghaleb Alaosimi" : "مركز الشهادات والاعتمادات";
   const description = en
-    ? "Explore 26 professional and learning credentials from Cisco, Edraak, OpenJS and EMC Shiraa."
-    : "مركز مهني يضم 26 شهادة واعتماداً من Cisco وEdraak وOpenJS وEMC شِراع، مع البحث والتصنيف والتفاصيل وروابط التحقق المتاحة.";
+    ? "Explore professional and learning credentials from Cisco, Edraak, OpenJS and EMC Shiraa."
+    : "مركز مهني للشهادات والاعتمادات من Cisco وEdraak وOpenJS وEMC شِراع، مع البحث والتصنيف والتفاصيل وروابط التحقق المتاحة.";
   return {
     title,
     description,

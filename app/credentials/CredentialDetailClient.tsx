@@ -34,7 +34,8 @@ function categoryForTag(tag: string, en: boolean) {
 
 function assetUrl(value: string | null | undefined) {
   if (!value) return null;
-  return /^https?:\/\//i.test(value) ? value : "/assets/certificates/" + value.replace(/^\/+/, "");
+  if (/^https?:\/\//i.test(value) || value.startsWith("/")) return value;
+  return "/assets/certificates/" + value.replace(/^\/+/, "");
 }
 
 function Field({ label, value, dir }: { label: string; value?: string | null; dir?: "ltr" | "rtl" }) {
@@ -143,6 +144,7 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
               {preview && <a className="cd-action-primary" href={preview} target="_blank" rel="noopener noreferrer"><ZoomIn size={16}/>{text("عرض الشهادة الأصلية", "View original certificate")}<ExternalLink size={13}/></a>}
               {file && <a href={file} target="_blank" rel="noopener noreferrer"><FileDown size={16}/>{text("فتح / تنزيل ملف الشهادة", "Open / download certificate")}<ExternalLink size={13}/></a>}
               {verificationUrl && <a href={verificationUrl} target="_blank" rel="noopener noreferrer"><ShieldCheck size={16}/>{text("التحقق من الاعتماد", "Verify credential")}<ExternalLink size={13}/></a>}
+              {entry.courseUrl && <a href={entry.courseUrl} target="_blank" rel="noopener noreferrer"><BookOpen size={16}/>{text("فتح صفحة الدورة", "Open course page")}<ExternalLink size={13}/></a>}
               {issuer.site && <a href={issuer.site} target="_blank" rel="noopener noreferrer"><Globe2 size={16}/>{text("زيارة الجهة المانحة", "Visit issuer")}<ExternalLink size={13}/></a>}
             </div>
           </section>
@@ -183,6 +185,8 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
             <div className="cd-section-head"><div><span>04 / COVERAGE</span><h2 id="cd-coverage-title">{text("نطاق التغطية ومخرجات التعلّم", "Coverage & learning outcomes")}</h2></div><BookOpen size={20}/></div>
             <p className="cd-section-intro">{description}</p>
             <div className="cd-topic-list">{tags.map((tag) => <span key={tag}><Check size={13}/>{tag}</span>)}</div>
+            {(en ? entry.learningOutcomesEn : entry.learningOutcomesAr)?.length ? <div className="cd-learning-outcomes"><h3>{text("المعارف والمهارات التعليمية المرتبطة بالورشة", "Workshop learning outcomes and skills")}</h3><ul>{(en ? entry.learningOutcomesEn : entry.learningOutcomesAr)?.map((item) => <li key={item}>{item}</li>)}</ul></div> : null}
+            {entry.badgeSkills?.length ? <div className="cd-badge-skills"><h3>{text("المهارات المدرجة في صفحة الشارة على Credly", "Skills explicitly listed on the Credly badge")}</h3><div className="cd-topic-list">{entry.badgeSkills.map((skill) => <span key={skill}><Check size={13}/>{skill}</span>)}</div><p className="cd-subtle-note">{text("هذه القائمة من قسم Skills في صفحة الشارة الأصلية، وتُعرض منفصلة عن محفظة المهارات العامة.", "These items are taken from the Skills section of the original badge page and are separate from the overall Skills Wallet.")}</p></div> : null}
             <p className="cd-subtle-note">{text("المحاور أعلاه مستمدة من وصف الشهادة وتصنيفات سجلها، ولا تمثل قائمة تفصيلية بمنهج لم يُرفق مصدره.", "Topics above are derived from the credential description and its recorded tags; they are not presented as a detailed syllabus when no syllabus source is attached.")}</p>
           </section>
         </div>
@@ -205,10 +209,21 @@ export default function CredentialDetailClient({ entry, en, backHref }: Props) {
           <section className="cd-panel cd-side-panel" aria-labelledby="cd-additional-title">
             <div className="cd-section-head"><div><span>07 / ADDITIONAL</span><h2 id="cd-additional-title">{text("معلومات إضافية", "Additional information")}</h2></div><Award size={20}/></div>
             <dl className="cd-additional-fields">
-              {entry.provider === "EMC" && <Field label={text("البرنامج التدريبي", "Training program")} value={en ? "Shiraa 2026" : "شِراع 2026"}/>}
+              {entry.provider === "EMC" && <Field label={text("البرنامج التدريبي", "Training program")} value={entry.program || (en ? "Shiraa 2026" : "شِراع 2026")}/>}
+              <Field label={text("المدرب", "Trainer")} value={entry.trainer || null}/>
+              <Field label={text("درجة الورشة", "Workshop score")} value={entry.score !== undefined ? `${entry.score}/${entry.scoreMax ?? 20}` : null} dir="ltr"/>
+              <Field label={text("تاريخ العرض في المنصة", "Platform display date")} value={en ? entry.platformDateEn : entry.platformDate}/>
+              <Field label={text("الفريق", "Team")} value={entry.teamName || null}/>
+              <Field label={text("المشروع", "Project")} value={entry.projectName || null}/>
+              <Field label={text("رقم المشروع", "Project number")} value={entry.projectId || null} dir="ltr"/>
+              <Field label={text("نقاط الفريق", "Team points")} value={entry.teamPoints?.toString() || null} dir="ltr"/>
+              <Field label={text("ترتيب الفريق داخل المساحة", "Team space rank")} value={entry.teamRank?.toString() || null} dir="ltr"/>
+              <Field label={text("ترتيب المشروع العام", "Project overall rank")} value={entry.projectRank && entry.projectTotal ? `${entry.projectRank}/${entry.projectTotal}` : null} dir="ltr"/>
+              <Field label={text("التسليمات", "Submissions")} value={entry.submissions || null} dir="ltr"/>
+              <Field label={text("صفحة الدورة", "Course page")} value={entry.courseUrl || null} dir="ltr"/>
               <Field label={text("مرجع المصدر", "Source reference")} value={entry.referenceId || null} dir="ltr"/>
             </dl>
-            <p className="cd-subtle-note">{text("لم تُضف مدة تدريب أو ساعات تعلم أو مستوى أو تاريخ انتهاء لعدم توفرها في سجل المصدر.", "Training duration, learning hours, level and expiry date are omitted because they are not available in the source record.")}</p>
+            <p className="cd-subtle-note">{entry.assessmentNote || text("لم تُضف مدة تدريب أو ساعات تعلم أو مستوى أو تاريخ انتهاء لعدم توفرها في سجل المصدر.", "Training duration, learning hours, level and expiry date are omitted because they are not available in the source record.")}</p>{entry.teamMembers?.length ? <ul className="cd-team-members">{entry.teamMembers.map((member) => <li key={member}>{member}</li>)}</ul> : null}
           </section>
         </aside>
       </div>

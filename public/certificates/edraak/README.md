@@ -1,20 +1,9 @@
 # Edraak — Certificates & Learning Records
 
-This directory stores certificate images and supporting records for Mohammed Ghaleb Alaosimi.
+**Learner:** Mohammed Ghaleb Alaosimi (محمد غالب العصيمي)  
+**Reviewed:** 17 December 2026
 
-## Upload certificate images
-
-Upload the certificate images into this directory using clear, stable filenames:
-
-- `communications-skills.png`
-- `ux-design.png`
-- `user-interface-design-principles.png`
-- `interaction-design-fundamentals.png`
-- `ux-research.png`
-
-Use the actual certificate image or screenshot. Do not create or alter certificate details, dates, credential IDs, or issuer information.
-
-## Completed courses
+## Five completed courses in the current learner record
 
 | Course | Arabic title | Certificate page |
 |---|---|---|
@@ -24,16 +13,16 @@ Use the actual certificate image or screenshot. Do not create or alter certifica
 | Interaction Design Fundamentals | أساسيات التصميم التفاعلي | https://programs.edraak.org/learn/course/interactiondesign-v1/certificate/ |
 | UX Research | أبحاث تجربة المستخدم | https://programs.edraak.org/learn/course/ux-v1/certificate/ |
 
-## In-progress courses
+The catalogue also retains a previously recorded sixth Edraak credential, **UI/UX Design**, with its existing certificate reference and verification record. It is preserved rather than deleted pending source-by-source reconciliation.
 
-These are learning records, not completed certificates:
+## In-progress courses — not completed certificates
 
-- Project Management Foundation — أساسيات إدارة المشروع (0%)
-- Beyond Artificial Intelligence: Understanding Models, Costs, and Challenges — ما وراء الذكاء الاصطناعي: فهم النماذج والتكلفة والتحديات (5%)
-- CV Writing — السيرة الذاتية الناجحة (28%)
+- Project Management Foundation — أساسيات إدارة المشروع (0%).
+- Beyond Artificial Intelligence: Understanding Models, Costs, and Challenges — ما وراء الذكاء الاصطناعي: فهم النماذج والتكلفة والتحديات (5%).
+- CV Writing — السيرة الذاتية الناجحة (28%).
 
-Keep in-progress course evidence separate from completed certificate images.
-
-## Source
-
-Edraak learner record supplied by the learner; reviewed 17 December 2026.
+## Evidence policy
+- Preserve original certificate PDFs and image evidence.
+- Do not label in-progress courses as completed.
+- Course learning outcomes are course-related knowledge, not a separately issued skills wallet.
+- Existing six certificate records and source IDs remain preserved until the sixth record is reconciled.

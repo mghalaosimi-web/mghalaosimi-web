@@ -7,8 +7,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const title = en ? "Digital Credentials | Mohammed Ghaleb Alaosimi" : "الشهادات والاعتمادات";
   const description = en
-    ? "Browse 26 professional and learning credentials from Cisco, Edraak, OpenJS and EMC Shiraa."
-    : "استعرض 26 شهادة واعتماداً من Cisco وEdraak وOpenJS وEMC شِراع.";
+    ? "Browse professional and learning credentials from Cisco, Edraak, OpenJS and EMC Shiraa."
+    : "استعرض الشهادات والاعتمادات التعليمية والمهنية من Cisco وEdraak وOpenJS وEMC شِراع.";
   return {
     title,
     description,
