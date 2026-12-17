@@ -34,6 +34,8 @@ export type CertificatePageEntry = {
   submissions?: string;
   assessmentNote?: string;
   badgeSkills?: string[];
+  badgeSkillsAr?: string[];
+  badgeSkillsSource?: "credly-badge-page" | "credly-profile-record";
   courseUrl?: string;
   learningOutcomesAr?: string[];
   learningOutcomesEn?: string[];
@@ -74,6 +76,8 @@ export const certificatePageEntries: CertificatePageEntry[] = credentials.map((i
   submissions: item.submissions,
   assessmentNote: item.assessmentNote,
   badgeSkills: item.badgeSkills,
+  badgeSkillsAr: item.badgeSkillsAr,
+  badgeSkillsSource: item.badgeSkillsSource,
   courseUrl: item.courseUrl,
   learningOutcomesAr: item.learningOutcomesAr,
   learningOutcomesEn: item.learningOutcomesEn,
