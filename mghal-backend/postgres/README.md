@@ -12,7 +12,7 @@
 
 Vercel Production uses an encrypted `DATABASE_URL`. Its live `/api/ready` endpoint returned HTTP 200 with `status: ready` and `database: connected` on 2026-12-03. The connection string was not read or disclosed. Never store connection strings, role passwords, OAuth secrets, or bootstrap tokens in Git.
 
-## Live read-only checkpoint — 2026-12-03
+## Historical checkpoint — 2026-12-03
 
 - PostgreSQL application tables in the `public` schema: 29.
 - Migration ledger: `public._mghal_migrations`.
@@ -22,12 +22,22 @@ Vercel Production uses an encrypted `DATABASE_URL`. Its live `/api/ready` endpoi
 
 The historical 2026-11-11 checkpoint in earlier project notes reported 28 tables. The current read-only query returns 29; use the current count and do not carry forward the older count as current.
 
+## Current Production checkpoint — 2026-12-17
+
+- Public base tables: 31.
+- Applied migration ledger rows: 13 (`0001_core_platform` through `0013_credentials_catalog_sync`).
+- `public.certificates`: 33 rows; 33 unique slugs and 33 unique credential IDs.
+- `public.skills`: 21 general portfolio skill rows, unchanged and distinct from the 84-item Credly Skills Wallet in version-controlled source.
+- `0013_credentials_catalog_sync` was applied to Production at `2026-12-17T02:45:16.465Z` after successful isolated-branch validation and explicit user authorization.
+- The migration adds two Cisco badges, the Shiraa hackathon completion record and workshops WS06–WS09, plus a partial unique index for non-null credential IDs. No existing rows were deleted.
+- Pre-migration backup branch: `credentials-sync-pre-migration-backup-2026-12-17` (`br-flat-tree-b908elos`); validation branch: `credentials-sync-validation-2026-12-17` (`br-shiny-rain-b92otew0`).
+
 ## Migration source layout and operational caution
 
 The repository has two overlapping SQL directories:
 
 - `mghal-backend/migrations/`: historical identifiers 0002–0006, including the legacy-named `0004_d1_media_storage.sql`.
-- `mghal-backend/postgres/`: clean-database baseline `0001_initial.sql`, plus PostgreSQL files 0006–0009.
+- `mghal-backend/postgres/`: clean-database baseline `0001_initial.sql`, plus PostgreSQL files 0006–0013.
 - The 0006 PostgreSQL migration filename is present in both directories.
 - The production ledger records nine IDs, but the repository does not yet present one clearly authoritative, complete source sequence and canonical migration runner.
 
@@ -58,6 +68,10 @@ The API stores minute-scoped rate-limit counters under the `rl:` prefix in `site
 ## Serverless connection management
 
 The Vercel runtime uses a Neon pooled endpoint with `pg.Pool` cached per warm function instance, maximum two connections per instance, bounded connection and idle timeouts, and TLS certificate verification. Preview deployments must use a dedicated isolated Neon branch and must never inherit Production `DATABASE_URL`.
+
+## Credentials catalog sync — migration 0013
+
+`mghal-backend/postgres/0013_credentials_catalog_sync.sql` reconciles the seven missing credential rows (Cisco `cisco-15` and `cisco-16`; EMC `emc-06` through `emc-10`) without deleting or truncating existing rows. It adds a partial unique index over non-null `certificates.credential_id`, upserts by unique slug, and records checksum `postgres-credentials-catalog-sync-v1-2026-12-17` in `_mghal_migrations`. It was run and re-run on an isolated Neon branch before Production. Production was updated on 2026-12-17 under the user's explicit authorization and verified at 33 certificates, 21 general skills, and 13 migration ledger rows. The 84-item Credly Skills Wallet remains a separate source dataset; it is not mixed into the site's general `skills` table.
 
 ## Data safety
 
