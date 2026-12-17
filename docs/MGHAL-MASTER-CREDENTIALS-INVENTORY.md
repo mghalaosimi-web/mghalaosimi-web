@@ -51,6 +51,14 @@ Profile: https://www.credly.com/users/mohammed-ghaleb-al-aosimi
 - The workshop and hackathon records must not be represented as a prize or award. Project rank 84/267 and team-space rank 24 are distinct contextual facts, not certificate classifications.
 - Correct team roster identity: Mohammed Ghaleb Alaosimi (not “Mohammed Anwar”).
 
+## Original-file extraction and identity checks
+
+- **Cisco:** all 16 PDFs under `public/certificates/cisco/` were text-extracted. Each returned `Mohammed Ghaleb Alaosimi` and an issue date matching the corresponding Credly record. All 16 individual Credly public pages were also fetched.
+- **Edraak:** four original PDFs (UI/UX Design, Interaction Design Fundamentals, UX Design, User Interface Design Principles) were text-extracted; they identify `Mohammed Ghaleb Nasir Al-Aosimi` and the dates recorded in the catalogue. The Communications Skills and UX Research screenshot previews were not OCR-extractable in this run; their issuer verification pages succeeded.
+- **Shiraa:** the hackathon PDF text extraction confirmed EMC, the holder, project/team and certificate ID. Nine workshop PDFs did not return extractable text through the PDF reader, but all ten saved MHT verification snapshots were parsed and each contains the exact certificate ID, “شهادة صحيحة ومعتمدة”, and `محمد غالب العصيمي Mohammed Ghaleb Alaosimi`; all ten live issuer verification pages also succeeded.
+- **Non-owner file found:** `public/assets/certificates/PythonEssentials1Update20260725-20-uj3hqq.pdf` extracts as `Arfat Abdullah Alkamly`, issued 25 Jul 2026. It is not Mohammed's credential and is not linked or counted. The published Cisco Python Essentials PDF extracts as `Mohammed Ghaleb Alaosimi`, issued 26 Jul 2026. Keep the former excluded from the M.GH.AL record.
+- The two Shiraa WS01 inbox PDFs have different blob hashes but the same issuer credential ID; only the canonical filename without `(1)` is linked. They are not two credentials.
+
 ## Current website and data architecture
 
 - `lib/credentials-data.ts`: canonical static catalog, currently **26 records**: 14 Cisco, 6 Edraak, 1 OpenJS/JSNAD, 5 EMC workshops.
@@ -96,7 +104,7 @@ Certificate issuer distribution:
 
 The 21 rows in `skills` are the site's general technical skill records (e.g. React, Next.js, PostgreSQL, Python). They are **not** the Credly Skills Wallet's 84 skills. Do not merge the two datasets or infer proficiency. The existing `certificates` table already has fields for issuer, category, credential ID, issue/expiry dates, verification URL, media IDs, description and publication state; no new table is justified yet. The `_mghal_migrations` ledger currently contains IDs `0001_core_platform` through `0012_project_stories_follows`.
 
-No Neon writes, migrations, destructive SQL, or production data changes were performed during this audit.
+A tested additive migration `0013_credentials_catalog_sync.sql` was applied only to an isolated Neon validation branch. It raised the certificate count from 26 to 33, preserved all 21 general skills, created a partial unique index on non-null credential IDs, and recorded migration 0013. The migration was re-run successfully with no duplicate rows. Production remains unchanged at 26 certificates and 12 ledger rows. A separate pre-migration Neon backup branch was created: `credentials-sync-pre-migration-backup-2026-12-17` (`br-flat-tree-b908elos`).
 
 ## Reconciliation decisions and open items
 
@@ -106,7 +114,7 @@ No Neon writes, migrations, destructive SQL, or production data changes were per
 4. Preserve the existing OpenJS JSNAD record; it is separate from Cisco, Edraak and EMC.
 5. Keep the 84 Credly Skills Wallet entries separate from the 21 existing portfolio skill records. Add per-credential skill associations only with source attribution.
 6. Review the existing CMS/static-catalog mismatch before syncing. Use the current schema and migration ledger; no `prisma db push`.
-7. PDF content extraction and visual confirmation of every original PDF remains a separate verification step; this audit confirms repository paths, Git blob identity, issuer-side public records and the existing matching report, but does not claim to have parsed every binary PDF in this run.
+7. Original-file extraction is complete for all 16 Cisco PDFs, four Edraak PDFs and the Shiraa hackathon PDF. The nine Shiraa workshop PDFs were not text-extractable; their ten MHT snapshots and live issuer verification pages independently confirm each record. Edraak's two screenshot-only certificates were not OCR-extractable but their public verification pages succeeded.
 
 ## Evidence files and tools
 
