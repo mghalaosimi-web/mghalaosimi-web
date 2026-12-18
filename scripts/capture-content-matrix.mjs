@@ -58,7 +58,7 @@ try{
           assert.deepEqual(brokenImages,[],locale+'/'+theme+'/'+viewport.id+' '+path+' contains broken images: '+JSON.stringify(brokenImages));
           if(path==='/'){
             const portraitAlt=locale==='ar'?'محمد غالب ناصر العصيمي — M.GH.AL':'Mohammed Ghaleb Alaosimi';
-            const portraitSelector='img[alt="'+portraitAlt+'"]';
+            const portraitSelector='img.hv-portrait-image[alt="'+portraitAlt+'"]';
             await page.locator(portraitSelector).first().waitFor({state:'attached',timeout:15000});
             await page.waitForFunction(alt=>{
               const image=Array.from(document.images).find(item=>item.alt===alt);
@@ -67,7 +67,7 @@ try{
             const portrait=await page.locator(portraitSelector).evaluateAll(images=>images.map(image=>({
               complete:image.complete,width:image.naturalWidth,height:image.naturalHeight,alt:image.alt,src:image.currentSrc
             })));
-            assert.ok(portrait.length>0,'The homepage must render the authentic profile portrait for '+locale+'.');
+            assert.equal(portrait.length,1,'The homepage must render exactly one canonical hero portrait for '+locale+'.');
             assert.ok(portrait.every(image=>image.complete&&image.width>0&&image.height>0),
               'The authentic homepage portrait must load successfully: '+JSON.stringify(portrait));
           }
