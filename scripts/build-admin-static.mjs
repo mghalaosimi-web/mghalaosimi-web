@@ -57,6 +57,7 @@ messagesJs = messagesJs.replaceAll("location.replace('/admin/')", "location.repl
 await writeFile(resolve(output, 'index.html'), adminHtml);
 await writeFile(resolve(output, 'messages/index.html'), messagesHtml);
 await writeFile(resolve(output, 'assets/admin.js'), adminJs);
+await cp(resolve(root, 'public/assets/admin-workspace.js'), resolve(output, 'assets/admin-workspace.js'));
 await writeFile(resolve(output, 'assets/admin-messages.js'), messagesJs);
 await cp(resolve(root, 'public/assets/admin.css'), resolve(output, 'assets/admin.css'));
 await cp(resolve(root, 'public/assets/design-tokens.css'), resolve(output, 'assets/design-tokens.css'));
