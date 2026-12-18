@@ -9,8 +9,8 @@ export async function generateMetadata():Promise<Metadata>{
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
   const title=en?'M.GH.AL Engineering Projects':'مشاريع M.GH.AL الهندسية والتقنية';
   const description=en
-    ?'Selected software engineering, enterprise systems, academic, and experimental projects by canonicalIdentity.names.en.'
-    :'أعمال canonicalIdentity.names.arCommon في تطوير البرمجيات والأنظمة المؤسسية والذكاء الاصطناعي والمشاريع الأكاديمية والتجريبية.';
+    ?`Selected software engineering, enterprise systems, academic, and experimental projects by ${canonicalIdentity.names.en}.`
+    :`أعمال ${canonicalIdentity.names.arCommon} في تطوير البرمجيات والأنظمة المؤسسية والذكاء الاصطناعي والمشاريع الأكاديمية والتجريبية.`;
   const canonical=en?'/en/projects':'/projects';
   return {
     title,
@@ -23,7 +23,7 @@ export async function generateMetadata():Promise<Metadata>{
       siteName:'M.GH.AL',
       title,
       description,
-      images:[{url:'/assets/og-image.svg',alt:'M.GH.AL — canonicalIdentity.names.en'}],
+      images:[{url:'/assets/og-image.svg',alt:`M.GH.AL — ${canonicalIdentity.names.en}`}],
     },
     twitter:{
       card:'summary_large_image',
