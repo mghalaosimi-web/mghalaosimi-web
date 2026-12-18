@@ -20,10 +20,11 @@ const skillGroups=[
  {title:'Web Development',detail:'JavaScript · TypeScript · React · Next.js · Node.js'},
  {title:'Data & Systems',detail:'PostgreSQL · SQLite · Prisma · Firebase · Supabase · Docker'}
 ];
-type HomeCatalog={projects:any[];credentials:any[];wallet:any[];skills:any[];organizations:any[];organizationRepositories:any[];institutions:any[];institutionPeople:any[];institutionRepositories:any[]};
+type HomeCatalog={identity:any[];projects:any[];credentials:any[];wallet:any[];skills:any[];organizations:any[];organizationRepositories:any[];institutions:any[];institutionPeople:any[];institutionRepositories:any[]};
 function mapHomeProjects(rows:any[]){return rows.map(row=>({slug:row.slug==='abdulmalik-erp'?'fixtrack':row.slug,name:row.name,label:row.label_ar||row.label_en||row.category_ar||'',status:row.status_label_ar||row.status,statusEn:row.status_label_en||row.status,summary:row.short_description_ar||row.short_description||'',summaryEn:row.short_description||'',stack:Array.isArray(row.stack_json)?row.stack_json:[],repository:row.repository_url||'',readme:row.readme_url||'',liveUrl:row.live_url||undefined,division:row.division||'personal'}));}
 function mapHomeSkills(rows:any[]){const groups=[{keys:['Programming','Frontend','Backend'],title:'Software Engineering'},{keys:['Database','Systems'],title:'Data & Systems'},{keys:['Tooling','Deployment','DevOps','Mobile'],title:'Tools & Platforms'}];return groups.map(group=>({title:group.title,detail:rows.filter(row=>group.keys.includes(row.category)).map(row=>row.name).join(' · ')})).filter(group=>group.detail);}
 export default function HomePageEnglish({posts,catalog}:{posts:DailyPost[];catalog:HomeCatalog}){
+ const profile=catalog.identity.find(row=>row.locale==='en');
  const projects=catalog.projects.length?mapHomeProjects(catalog.projects):staticProjects;
  const credentials=catalog.credentials.length?catalog.credentials.map(row=>({provider:row.provider_key||row.provider})):staticCredentials;
  const credlySkillsWallet=catalog.wallet.length?catalog.wallet:staticWallet;
@@ -37,11 +38,11 @@ export default function HomePageEnglish({posts,catalog}:{posts:DailyPost[];catal
    <div className="hv-hero-grid" aria-hidden="true"/>
    <div className="hv-hero-copy">
     <div className="hv-overline"><span className="hv-live-dot"/> INDEPENDENT TECHNOLOGY PORTFOLIO <span className="hv-overline-line"/></div>
-    <p className="hv-role">FULL-STACK DEVELOPER <i>×</i> SOFTWARE ENGINEER <i>×</i> IT STUDENT</p>
-    <h1 id="home-title">Mohammed Ghaleb <span>Alaosimi</span></h1>
+    <p className="hv-role">{profile?.professional_title || 'Full-Stack Developer | Software Engineer | IT Student'}</p>
+    <h1 id="home-title">{profile?.full_name || 'Mohammed Ghaleb Alaosimi'}</h1>
     <a className="hv-hero-orcid" href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer"><span className="hv-orcid-mark">iD</span><span>ORCID researcher identifier</span><strong>0009-0000-6007-3170</strong><ArrowUpRight size={14}/></a>
     <h2>Building Systems.<br/><em>Engineering with Purpose.</em></h2>
-    <p className="hv-intro">I am Mohammed Ghaleb Alaosimi (محمد غالب ناصر العصيمي), an undergraduate Information Technology student at Al-Manar College for Science and Technology in Yemen and a Full-Stack Developer focused on software engineering and enterprise systems. Through M.GH.AL, I work across requirements analysis, system architecture, web applications, APIs, and digital products.</p>
+    <p className="hv-intro">{profile?.biography || 'Information Technology student and Full-Stack Developer within the M.GH.AL ecosystem.'}</p>
     <div className="hv-actions">
      <Link href="/projects" className="hv-button hv-button-primary">Explore Projects <ArrowUpRight size={17}/></Link>
      <Link href="/about" className="hv-button hv-button-ghost">About My Journey <ArrowUpRight size={16}/></Link>
@@ -50,7 +51,7 @@ export default function HomePageEnglish({posts,catalog}:{posts:DailyPost[];catal
    </div>
    <div className="hv-hero-visual hv-portrait-visual" aria-label="Portrait of Mohammed Ghaleb Alaosimi">
     <div className="hv-portrait-grid" aria-hidden="true"/>
-    <Image src="/profile-gallery/mghal-official-portrait-2026.png" alt="Mohammed Ghaleb Alaosimi" fill priority sizes="(max-width: 640px) 90vw, 42vw" className="hv-portrait-image"/>
+    <Image src={profile?.avatar_url || "/profile-gallery/mghal-official-portrait-2026.png"} alt="Mohammed Ghaleb Alaosimi" fill priority sizes="(max-width: 640px) 90vw, 42vw" className="hv-portrait-image"/>
     <div className="hv-portrait-shade"/>
     <div className="hv-visual-top"><span>M.GH.AL / 01</span><span>ENGINEERING PROFILE</span></div>
     <div className="hv-portrait-stamp"><Code2 size={18}/><span>DESIGN<br/>BUILD<br/>DELIVER</span></div>
