@@ -30,6 +30,8 @@ try {
   assert.ok(messagesJs.includes("const API='" + testApiOrigin + "';"), 'messages client must call the configured API origin');
   assert.ok(messagesJs.includes('fetch(API+path'), 'messages requests must use the configured API origin');
   assert.ok(messagesJs.includes("location.replace('/')"), 'expired sessions must return to the independent admin root');
+  assert.doesNotMatch(adminJs + messagesJs, /onrender\\.com|DATABASE_URL|NEON_DATABASE_URL|PGPASSWORD/i, 'the static bundle must not retain Render or database credentials/configuration');
+  assert.ok(adminHtml.includes('noindex,nofollow,noarchive') && messagesHtml.includes('noindex,nofollow,noarchive'), 'both admin documents must remain noindex');
   assert.ok(assets.includes('admin.css') && assets.includes('design-tokens.css'), 'admin styles must be included');
   assert.ok(worker.includes('env.ASSETS.fetch(request)'), 'Worker must serve generated static assets');
   assert.ok(worker.includes("url.pathname.startsWith('/api/')"), 'Worker must not become a second API backend');
