@@ -26,6 +26,7 @@
 | R-018 | High / P1 | Render Node/Postgres preview may hold sensitive database/bootstrap credentials | Active `mghal-node-api-preview` service has env key names `DATABASE_URL` and `OWNER_BOOTSTRAP_TOKEN`; values and target database were not read | Verify environment scope via owner-approved non-secret metadata; confirm preview isolation, access controls and bootstrap disablement; never copy or expose values |
 | R-019 | High / P1 | Vercel encrypted database credentials flagged by connector metadata | Production and several Preview `DATABASE_URL` records include `securityIssues: readable-secret`; values were not decrypted | Review the metadata semantics, team access and least-privilege settings with owner; rotate only if actual exposure is confirmed |
 | R-020 | Medium / P2 | Production Google OAuth configuration is inconsistent/inactive | Production has `GOOGLE_AUTH_ENABLED` metadata but no Production-scoped client-secret entry; live config endpoint returns `enabled=false`; client secret is Preview-only | Keep OAuth disabled in Production until a deliberate, reviewed provider setup and browser acceptance are complete |
+| R-021 | High / P1 | Production and Staging content records are not reconciled | Projects 21 vs 26; skills 21 vs 39; certificates same count but source_key column exists only in Staging; followers differ by two | Perform stable-ID/source-level diff, explain every row, and prepare additive migration/data mapping only after review |
 
 ## Risk handling rules
 
