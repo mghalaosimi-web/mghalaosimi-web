@@ -371,8 +371,8 @@ The current open-PR search returned the following records. Their open status is 
 - The PostgreSQL SQL sources overlap and need governance. Never replay `0001_initial.sql` against the populated production database.
 - Migration 0013 was applied to production on 2026-12-17 after isolated validation and explicit approval; future production migrations still require separate approval.
 - Cloudflare D1 was deleted and must not be recreated.
-- Historical Cloudflare Worker/D1 instructions are obsolete for the current production architecture.
-- Vercel is the primary current production hosting direction; Neon is the primary database.
+- Historical Cloudflare Worker/D1 instructions are obsolete for the current production architecture. The owner-approved static-only admin host is a separate presentation exception and must not recreate D1 or introduce KV/R2.
+- Vercel remains the host for the public website and Node.js API; Neon remains the sole application database.
 - Render services may remain as legacy/secondary resources; do not remove them until actual DNS, traffic, API, data, and rollback dependencies are proven absent.
 - Secrets, connection strings, OAuth tokens, bootstrap tokens, and private provider values must never be copied into Git or chat.
 
@@ -384,13 +384,13 @@ The current open-PR search returned the following records. Their open status is 
 
 Adopt an **incremental modular monolith**.
 
-The application remains a coherent Next.js deployment with a shared backend/API and PostgreSQL database. Internal modules have clear boundaries. Do not split into microservices unless measurable scaling, isolation, team ownership, or operational requirements justify it.
+The public website and Node.js API remain a coherent Next.js deployment on Vercel, backed by the existing Neon PostgreSQL database. The administration presentation is a separate static-only Cloudflare Workers Static Assets deployment, approved by the owner on 2026-12-18, to provide an independent free administration address. The admin static host calls the existing Vercel API over HTTPS using an exact-origin CORS allow-list; it does not host API logic, connect to PostgreSQL, or create any Cloudflare data resource. This is a presentation/deployment boundary, not a microservice or a replacement of the Vercel + Neon application architecture. Internal application modules remain cohesive. Do not split backend/domain services into microservices unless measurable scaling, isolation, team ownership, or operational requirements justify it.
 
 ## 5.2 Logical layers
 
 ### A. Experience / Presentation Layer
 - Public Arabic and English website.
-- Private administration interface.
+- Private administration interface, served from a separate static-only Workers host and backed by the existing Vercel API.
 - Shared component system.
 - Responsive layouts.
 - RTL/LTR direction handling.
@@ -438,8 +438,9 @@ The application remains a coherent Next.js deployment with a shared backend/API 
 - Cache invalidation strategy.
 
 ### E. Infrastructure Layer
-- Vercel hosting/runtime.
-- Neon PostgreSQL.
+- Vercel hosting/runtime for the public website and Node.js API.
+- Cloudflare Workers Static Assets for the independent admin presentation only; no Worker API or data binding.
+- Neon PostgreSQL remains the sole application database.
 - Approved object storage (provider to be verified before selection).
 - External identity and credential providers.
 - Monitoring and logs.
@@ -1113,6 +1114,7 @@ Tasks:
 12. Define caching and invalidation.
 13. Define search behavior.
 14. Define audit/revision model.
+15. Specify the independent admin static-host contract: exact API origin, exact-origin CORS allow-list, noindex/security headers, no API/data bindings on the Worker, and a tested rollback path.
 15. Define backup and recovery model.
 16. Record Architecture Decision Records.
 
@@ -1462,8 +1464,9 @@ Tasks:
 5. Confirm backup and restore evidence.
 6. Confirm environment variables by name/status only.
 7. Confirm secrets are not exposed.
-8. Review Vercel deployment configuration.
-9. Run isolated Preview acceptance.
+8. Review Vercel deployment configuration and the independent admin static-host configuration.
+9. Verify the admin host origin is explicitly allow-listed by the Vercel API without a wildcard.
+10. Run isolated Preview acceptance.
 10. Obtain explicit production approval.
 11. Deploy using the approved path.
 12. Run read-only smoke tests.
