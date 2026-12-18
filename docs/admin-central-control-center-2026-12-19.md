@@ -35,3 +35,14 @@ The roadmap's academic workspace (terms, subjects, lectures, notes, assignments,
 4. Perform authenticated browser acceptance at 375px and 1440px, Arabic RTL and English LTR where supported.
 5. Verify owner/editor/analyst permissions, role-change denial cases, audit output privacy, media, inbox, and content CRUD.
 6. Publish only through the documented Cloudflare Worker static-assets deployment path after release acceptance.
+
+## Branch and pull-request reconciliation — 2026-12-19
+
+- Current GitHub branch inventory: 185 refs across two API pages (100 on page 1 and 85 on page 2, including `main` and this working branch).
+- Current open pull-request inventory: 35. This is a live inventory count, not a claim that every historical branch/PR has been semantically accepted.
+- The existing independent admin static-host foundation and previous admin usability styling are present in the current `main` baseline; this branch builds on that mainline rather than reintroducing a Pages/Vercel/Render admin host.
+- The legacy contact-inbox branches are substantially behind and diverged from current `main`; their current implementation is already represented by the active inbox/API. They were not bulk-merged.
+- The historical `feature/mghal-audit-implementation-2026-12-17` branch changes public identity/story/photo/skills surfaces and related evidence; it does not provide a newer admin API implementation to merge into this control-center slice.
+- PR #173 contains a useful authenticated diary-edit lifecycle; its admin/API portion was selectively integrated here, with audit logging added. PRs #171 and #172 contain article publication-default/validation changes relevant to the CMS; the relevant API behavior was selectively integrated here. Their public-page/timeline work was not bundled into this admin PR.
+- PRs #169 and #170 are supporting execution-ledger and domain-architecture documents; they inform the required scope but are not silently merged as part of a UI/API change.
+- No historical branch was deleted, reset, rewritten, or merged wholesale. A complete machine-readable semantic disposition of every branch and every open PR remains a separate Phase 0 governance deliverable; this PR only resolves the admin-overlapping slice needed for the current implementation.
