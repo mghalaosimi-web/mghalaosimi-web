@@ -270,3 +270,8 @@ No Production/Staging database writes, migration execution, merge, deployment, e
 ## 13. Branch and PR inventory refresh
 
 Current GitHub API state: 175 branches (174 non-main) and 25 open PRs. The original branch comparison covered 172 non-main refs; the two Phase 0 branches have now been separately compared with main and are ahead-only (PR #164: 72 commits / 18 files; PR #165: 1 commit / 1 file). A complete current PR-by-PR disposition table was added to the PR register. No branch or PR was deleted, rewritten, merged or deployed.
+
+
+## 14. CI trigger and portrait acceptance gate
+
+The Next.js quality workflow targets PRs into main and includes the portrait/content acceptance script, but it has no manual workflow_dispatch trigger. PR #165 targets main yet no Actions run exists for its exact head SHA; the Vercel check remains build-rate-limited. The portrait fix is therefore untested and Phase 0 cannot close this gate based on source review alone.
