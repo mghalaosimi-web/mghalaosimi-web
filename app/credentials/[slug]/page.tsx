@@ -10,11 +10,11 @@ export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const rows = await getPublicCatalogResource("certificates");
-  return (rows.length ? rows : certificatePageEntries).map((row: any) => ({ slug: row.slug }));
+  return (rows.length ? rows : certificatePageEntries).map((row: any) => ({ slug: row.source_key || row.slug }));
 }
 
 function toEntry(row: any): CertificatePageEntry {
-  return { slug: row.slug, provider: row.provider_key || "Cisco", name: row.title_ar || row.title, nameEn: row.title_en || row.title,
+  return { slug: row.source_key || row.slug, provider: row.provider_key || "Cisco", name: row.title_ar || row.title, nameEn: row.title_en || row.title,
     date: row.display_date_ar || row.issued_at || "", dateEn: row.display_date_en || row.issued_at || "",
     description: row.description_ar || row.description || "", descriptionEn: row.description_en || row.description || "",
     file: row.source_file_url || null, verification: row.verification_url || null, preview: row.preview_image_url || null,
@@ -29,7 +29,7 @@ function toEntry(row: any): CertificatePageEntry {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const rows = await getPublicCatalogResource("certificates");
-  const dbRow = rows.find((row: any) => row.slug === slug);
+  const dbRow = rows.find((row: any) => (row.source_key || row.slug) === slug);
   const entry = dbRow ? toEntry(dbRow) : getCertificatePageEntry(slug);
   if (!entry) return { title: "Credential not found", robots: { index: false, follow: false } };
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
@@ -43,7 +43,7 @@ export default async function CredentialDetailPage({ params }: { params: Promise
   const { slug } = await params;
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const rows = await getPublicCatalogResource("certificates");
-  const dbRow = rows.find((row: any) => row.slug === slug);
+  const dbRow = rows.find((row: any) => (row.source_key || row.slug) === slug);
   const initialEntry = dbRow ? toEntry(dbRow) : getCertificatePageEntry(slug);
   return <CredentialDetail slug={slug} en={en} initialEntry={initialEntry} />;
 }
