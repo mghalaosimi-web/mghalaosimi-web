@@ -71,3 +71,11 @@ assert.match(institutionProfile, /EduNivora/);
 assert.match(institutionProfile, /ror\.org\/00fnphk74/);
 assert.match(institutionCard, /EduNivoraInstitution/);
 assert.match(institutionCard, /كلية المنار للعلوم والتكنولوجيا/);
+
+
+const edunivoraIndex = institutionProfile.indexOf('id="edunivora"');
+const alManarIndex = institutionProfile.indexOf('id="al-manar"');
+assert.ok(edunivoraIndex >= 0 && alManarIndex > edunivoraIndex, "EduNivora must appear before Al-Manar in the institutional directory.");
+assert.match(institutionProfile, /mghal-ip-index">01 \/ .*INDEPENDENT INITIATIVE/);
+assert.match(institutionProfile, /mghal-ip-index">02 \/ .*INSTITUTIONAL OVERVIEW/);
+assert.match(institutionProfile, /https:\/\/edunivora\.pages\.dev/, "The independent Cloudflare Pages site must be linked from the directory.");
