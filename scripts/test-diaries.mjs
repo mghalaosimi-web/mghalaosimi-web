@@ -111,3 +111,5 @@ assert.ok(adminJs.includes("form.dataset.editId"),"diary editing must keep the s
 assert.ok(adminJs.includes("form.elements.slug.disabled=true"),"diary editing must keep the canonical slug immutable");
 assert.ok(adminJs.includes("method:'PATCH'"),"diary editing must submit a PATCH request");
 assert.ok(adminJs.includes("حفظ التعديلات"),"admin diary editor must support editing existing records");
+
+assert.ok(api.includes('"create","daily_posts"'),"diary publishing must write an audit event");
