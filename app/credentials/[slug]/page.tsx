@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const title = en ? entry.nameEn : entry.name;
   const description = en ? entry.descriptionEn : entry.description;
-  const canonical = `/certificates/${entry.slug}`;
+  const canonical = `/credentials/${entry.slug}`;
   return { title: `${title} | Credential`, description, alternates: { canonical }, openGraph: { type: "article", url: `${siteUrl}${canonical}`, title, description, siteName: "M.GH.AL" }, robots: { index: true, follow: true } };
 }
 
