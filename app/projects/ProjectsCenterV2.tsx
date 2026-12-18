@@ -8,7 +8,7 @@ import './projects.css';
 import './projects-v2.css';
 type Locale='ar'|'en';
 type ProjectSort='featured'|'newest'|'oldest'|'strongest'|'technical'|'alphabetical';
-type DatedProject=(typeof projects)[number]&{createdAt?:string;updatedAt?:string};
+type DatedProject=(typeof staticProjects)[number]&{createdAt?:string;updatedAt?:string};
 function maturityScore(p:DatedProject){const s=p.status.toLowerCase();let score=0;if(/مكتمل|completed/.test(s))score+=6;if(/منشور|published|active/.test(s))score+=5;if(/قيد التطوير|in development/.test(s))score+=2;if(/اختبار|tests/.test(s)){const n=Number(s.match(/\d+/)?.[0]||0);score+=Math.min(4,Math.ceil(n/50));}if(/تجريبي|experimental|prototype|نموذج/.test(s))score-=2;if(/غير جاهز|not production|غير مكتمل|incomplete/.test(s))score-=4;if(/مكرر|duplicate|fork|تفرع/.test(s))score-=5;return score+Math.min(3,p.stack.length/3);}
 function timestamp(value?:string){const n=value?Date.parse(value):NaN;return Number.isFinite(n)?n:null;}
 function dateLabel(value:string|undefined,en:boolean){const n=timestamp(value);return n===null?null:new Intl.DateTimeFormat(en?'en-US':'ar-YE',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(n);}
