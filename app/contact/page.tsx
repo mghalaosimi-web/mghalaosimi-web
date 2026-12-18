@@ -11,10 +11,10 @@ import styles from './contact.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
  const en = (await cookies()).get('portfolio-locale')?.value === 'en';
- const title=en?'Professional Contact | Mohammed Ghaleb Alaosimi':'التواصل المهني | محمد غالب العصيمي';
+ const title=en?'Professional Contact | canonicalIdentity.names.en':'التواصل المهني | canonicalIdentity.names.arCommon';
  const description=en
-  ?'Connect with Mohammed Ghaleb Alaosimi about software engineering, enterprise systems, applied AI, and professional collaboration.'
-  :'تواصل مع محمد غالب العصيمي بشأن هندسة البرمجيات والأنظمة المؤسسية والذكاء الاصطناعي التطبيقي والتعاون المهني.';
+  ?'Connect with canonicalIdentity.names.en about software engineering, enterprise systems, applied AI, and professional collaboration.'
+  :'تواصل مع canonicalIdentity.names.arCommon بشأن هندسة البرمجيات والأنظمة المؤسسية والذكاء الاصطناعي التطبيقي والتعاون المهني.';
  return {
   title,
   description,
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const channels=[
- {name:'LinkedIn',detail:'التواصل المهني والفرص',value:'Mohammed Ghaleb Alaosimi',href:canonicalIdentity.links.linkedin,icon:Linkedin,kind:'network'},
+ {name:'LinkedIn',detail:'التواصل المهني والفرص',value:'canonicalIdentity.names.en',href:canonicalIdentity.links.linkedin,icon:Linkedin,kind:'network'},
  {name:'GitHub',detail:'المشاريع والشيفرات البرمجية',value:'mghalaosimi-web',href:canonicalIdentity.links.github,icon:Github,kind:'code'},
  {name:'Email',detail:'للاستفسارات والرسائل المباشرة',value:'m.gh.alaosimi@gmail.com',href:'mailto:m.gh.alaosimi@gmail.com',icon:Mail,kind:'email'},
  {name:'WhatsApp · Primary',detail:'مراسلة مباشرة عبر واتساب',value:'+967 776 778 675',href:'https://wa.me/967776778675',icon:MessageCircle,kind:'direct'},
