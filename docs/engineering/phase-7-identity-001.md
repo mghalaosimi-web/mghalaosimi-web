@@ -19,13 +19,14 @@
    - Mohammed Alaosimi
 4. Centralized the M.GH.AL brand, approved public role, Information Technology academic field, Al-Manar institution name, Yemen location, official portrait path, ORCID identifier, and public account links.
 5. Updated homepage and About metadata to consume the canonical identity source instead of maintaining separate descriptions.
-6. Connected the Arabic and English homepage, shared site header, footer links, and contact channels to canonical public profile URLs.
-7. Updated the Arabic and English CV headings/metadata and moved both CV portraits to the approved official portrait asset.
-8. Recorded the approved portrait's repository blob SHA and updated the responsive CV regression assertions.
-9. Added the canonical identity test to the build chain and updated the master roadmap with the partial implementation state.
-10. Updated Person JSON-LD to use the canonical name variants, public links, role, institution, name parts, ORCID identifier, and portrait.
-11. Aligned the Arabic and English CV Person structured data with the same public name variants.
-12. Updated the existing structured-data regression assertions to check the canonical source.
+6. Reused the canonical Arabic and English names in metadata for Photos, Posts, Diaries, Skills, Projects, Research, and Contact.
+7. Connected the Arabic and English homepage, shared site header, footer links, and contact channels to canonical public profile URLs.
+8. Updated the Arabic and English CV headings/metadata and moved both CV portraits to the approved official portrait asset.
+9. Recorded the approved portrait's repository blob SHA and updated the responsive CV regression assertions.
+10. Added the canonical identity test to the build chain and updated the master roadmap with the partial implementation state.
+11. Updated Person JSON-LD to use the canonical name variants, public links, role, institution, name parts, ORCID identifier, and portrait.
+12. Aligned the Arabic and English CV Person structured data with the same public name variants, canonical role, and all six public profile links.
+13. Updated the existing structured-data regression assertions to check the canonical source.
 
 ## Deliberately not changed
 
