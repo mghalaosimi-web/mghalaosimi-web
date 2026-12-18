@@ -301,6 +301,13 @@ This section records read-only checks performed after the initial Phase 0 snapsh
 - `ALLOWED_ORIGINS` is not currently listed as a configured Vercel environment variable. The current API handler therefore falls back to its source default, which permits the canonical Vercel public origin only. The independent admin host must be added as one exact HTTPS origin after its final hostname is deployed; no wildcard is permitted.
 - No environment variable was changed and no secret value was decrypted.
 
+### Vercel deployment evidence
+
+- The canonical alias `mghalaosimi-web.vercel.app` is attached to a READY Production deployment serving commit `236fca5956be1687869b2891c0270fda3aa8ded9` (deployment `dpl_6frNejou9QHMWyEpuThnJUSLGaAu`).
+- The later Production-target deployment for main commit `ed98c2f07d2f79ed985fdeba15a2868867087a82` is ERROR; Vercel reports `npm run build` exited with code 1 (`syntax_error`).
+- PR #166 currently has a Vercel check failure whose target indicates a build-rate-limit restriction. No GitHub Actions workflow run was returned for its current head commit during this check; the static/CORS tests are therefore not reported as executed by CI yet.
+- No Vercel deployment was created, promoted, or changed during this audit.
+
 ### Render service inventory
 
 A read-only inventory of the connected Render workspace returned 15 unsuspended services linked to `mghalaosimi-web/mghalaosimi-web`. All 15 currently have automatic deploys enabled. They include historical preview services, the legacy static `mghal-official` service on the `main` branch, and the old `mghal-node-api-preview` service. The workspace also contains a separate `mghal-digital-os` service linked to a different repository; it is not part of the 15-service repository inventory.
