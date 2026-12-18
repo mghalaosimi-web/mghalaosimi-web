@@ -8,6 +8,7 @@ export default function InstitutionsSection({ locale = 'ar', initialInstitutions
   const Arrow = isEn ? ArrowUpRight : ArrowUpLeft;
   const college = initialInstitutions.find((row) => row.slug === 'al-manar-college');
   const eduNivora = initialInstitutions.find((row) => row.slug === 'edunivora');
+  const eduNivoraId = eduNivora?.id;
 
   return (
     <section id="institutions" className="mghal-institutions" aria-labelledby={isEn ? 'mghal-institutions-title-en' : 'mghal-institutions-title-ar'} dir={isEn ? 'ltr' : 'rtl'}>
@@ -45,7 +46,7 @@ export default function InstitutionsSection({ locale = 'ar', initialInstitutions
         </article>
       </div>
       <div className="mghal-institutions-secondary">
-        <EduNivoraInstitution locale={locale} institution={eduNivora} people={initialPeople.filter((row) => row.institution_id === "edunivora")} repositories={initialRepositories.filter((row) => row.institution_id === "edunivora")}/>
+        <EduNivoraInstitution locale={locale} institution={eduNivora} people={initialPeople.filter((row) => row.institution_id === eduNivoraId)} repositories={initialRepositories.filter((row) => row.institution_id === eduNivoraId)}/>
       </div>
     </section>
   );
