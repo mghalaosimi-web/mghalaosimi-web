@@ -17,7 +17,7 @@ for(const marker of [
   "jobTitle:canonicalIdentity.role","description:canonicalIdentity.descriptions.ar",
   "mainEntity:{'@id':personId}","sameAs:Object.values(canonicalIdentity.links)","knowsAbout:[",
   "'@id':personId","publisher:{'@id':personId}"
-]) assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);) assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);
+]) assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);
 
 assert.ok(schema.includes("const siteUrl=canonicalIdentity.website")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
 assert.ok(schema.includes("locale==='en'?'/en/about':'/about'"),'Localized ProfilePage JSON-LD must point to the About route for each language.');
