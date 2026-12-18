@@ -34,3 +34,15 @@
 - P1 issues must have a mitigation task before dependent module implementation.
 - P2 issues are scheduled according to the roadmap; performance tuning is intentionally not pulled ahead of correctness, security and data integrity.
 - No risk is closed without a linked test, review, migration or operational evidence record.
+
+## 2026-12-18 additional blocking risks
+
+| Risk | Evidence | Severity | Required handling |
+|---|---|---|---|
+| Staging catalog promotion could expose excluded projects | Staging seed marks nasr-market-pro and humanity-system published and portfolio-visible | High | Do not promote 0014–0022; resolve ownership/visibility against approved portfolio rules in the relevant planned phase |
+| Production/Staging schema divergence | Nine new Staging tables plus extensive catalog fields, FKs, indexes and grants | High | Keep environments separate; require source review, migration manifest and explicit DB approval |
+| Migration execution provenance incomplete | Runner/operator sequence unknown; 0001–0005 exact applied source unproven | High | No replay or production migration; establish immutable manifest |
+| Recovery not demonstrated | One historical manual snapshot, no automatic schedules returned, no restore drill | High | Restore/recovery evidence remains required before release acceptance |
+| CI baseline remains red/unproven | PR #164 failed portrait assertion; PR #165 patch has no CI run | Medium | Prove test-harness correction on exact commit; preserve failure evidence |
+| Admin browser acceptance incomplete | Static entry page and API-path 404 verified; authenticated browser flow not tested | Medium | Verify login/CORS/RBAC/CRUD only through approved owner session, without reading or exposing secrets |
+| Credential detail canonical mismatch | /credentials detail route emits /certificates canonical | Medium | Resolve in the planned route/SEO workstream, not by an untracked Phase 0 fix |
