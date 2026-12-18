@@ -1,4 +1,4 @@
 import type {Metadata} from 'next';
-import DiaryDetail,{generateDiaryMetadata,type DiaryDetailProps} from '../../../../diaries/DiaryDetail';
+import DiaryDetail,{generateDiaryMetadata,type DiaryDetailProps} from '../../../diaries/DiaryDetail';
 export async function generateMetadata(props:DiaryDetailProps):Promise<Metadata>{return generateDiaryMetadata(props,'en');}
 export default async function EnglishDiaryDetailRoute(props:DiaryDetailProps){return DiaryDetail({...props,localeOverride:'en'});}
