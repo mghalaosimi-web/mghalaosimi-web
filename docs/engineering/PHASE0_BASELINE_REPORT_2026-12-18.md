@@ -275,3 +275,14 @@ Current GitHub API state: 175 branches (174 non-main) and 25 open PRs. The origi
 ## 14. CI trigger and portrait acceptance gate
 
 The Next.js quality workflow targets PRs into main and includes the portrait/content acceptance script, but it has no manual workflow_dispatch trigger. PR #165 targets main yet no Actions run exists for its exact head SHA; the Vercel check remains build-rate-limited. The portrait fix is therefore untested and Phase 0 cannot close this gate based on source review alone.
+
+
+## 15. Live CI refresh — 2026-12-18 22:52 +03
+
+A fresh GitHub Actions query for the exact current PR #164 head, `6a7fde21e26e10dc1fc5250a677f33848e3da296`, now returns workflow run [50375731627](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50375731627), run number 1852. This supersedes the earlier statement in sections 12 and 14 that no run existed for that exact head at the prior check.
+
+At the latest job snapshot, the `validate` job was still IN PROGRESS. The following completed successfully: dependency installation/audit, credential/profile/design/PWA audits, API runtime/security-header/structured-data tests, SEO/sitemap/URL/navigation/search tests, backend dependency audit, lint, TypeScript typecheck and Next.js production build. Certificate browser captures were in progress; later responsive captures, the bilingual content matrix and artifact uploads had not yet run. Therefore this is encouraging partial CI evidence, **not a passing workflow**.
+
+PR #165 remains on exact head `63d855dd47470d8a26f559a970739dbffdc10451`; a fresh query still returns no Actions run for that exact PR head. Both PR #164 and PR #165 currently show a Vercel check failure caused by the provider's deployment-rate limit. This Vercel status is separate from GitHub Actions and does not negate or replace the in-progress GitHub workflow.
+
+No CI was bypassed, no workflow definition was changed, and no merge, deployment, database write, secret change or infrastructure mutation occurred during this refresh. Phase 0 remains OPEN until the complete required checks and artifacts are available and the remaining non-CI exit gates are satisfied.
