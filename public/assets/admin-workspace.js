@@ -191,7 +191,7 @@
     statusSelect.addEventListener("change", () => { state.status = statusSelect.value; refresh(); });
     view.querySelector("#workspace-refresh").addEventListener("click", refresh);
 
-    view.addEventListener("click", async (event) => {
+    view.onclick = async (event) => {
       const target = event.target.closest("[data-record-edit],[data-record-archive],[data-record-restore],[data-record-history],[data-survey-responses]");
       if (!target) return;
       const row = state.rows.find((item) => item.id === (target.dataset.recordEdit || target.dataset.recordArchive ||
@@ -224,7 +224,7 @@
       } catch (error) {
         notice(error.message);
       }
-    });
+    };
 
     bindForm();
     await refresh();
