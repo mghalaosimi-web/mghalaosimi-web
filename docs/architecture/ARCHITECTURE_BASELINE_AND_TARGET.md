@@ -7,6 +7,16 @@
 
 This document records the observed architecture and translates the canonical roadmap's target architecture into explicit system boundaries. It does not create a competing roadmap or authorize infrastructure changes.
 
+## Companion architecture records
+
+- [Infrastructure and Deployment Architecture](INFRASTRUCTURE_AND_DEPLOYMENT_ARCHITECTURE.md)
+- [Request Flow, Security Boundaries and Access Model](REQUEST_FLOW_SECURITY_AND_ACCESS_MODEL.md)
+- [Content Lifecycle and Data Governance](CONTENT_LIFECYCLE_AND_DATA_GOVERNANCE.md)
+- [Phase 0 baseline evidence](../engineering/PHASE0_BASELINE_REPORT_2026-12-18.md)
+- [API and CMS baseline](../engineering/API_AND_CMS_BASELINE_2026-12-18.md)
+- [Live PostgreSQL schema dictionary](../database/SCHEMA_DICTIONARY_2026-12-18.md)
+- [Migration governance baseline](../database/MIGRATION_GOVERNANCE_BASELINE_2026-12-18.md)
+
 ## 1. Architectural direction
 
 Adopt an **incremental modular monolith**:
