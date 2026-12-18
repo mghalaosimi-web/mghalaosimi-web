@@ -247,3 +247,12 @@ The branch list below is the exact current inventory snapshot. The 172 pre-exist
 | `seo/unified-personal-identity-2026-11-28` | `a20271790a0ca6d27b36e8e781764565493f0722` | API inventory | Not re-compared in this supplemental pass |
 | `vercel/install-and-configure-vercel-w-g2dsx0` | `112d8f15ce6caec123ffb273b90f2a36a3d4fe7f` | API inventory | Not re-compared in this supplemental pass |
 | `vercel/install-vercel-speed-insights-ym01ha` | `be8a9d1566ed056855fa90b59799fa8bc1ceef98` | API inventory | Not re-compared in this supplemental pass |
+
+
+## 2026-12-18 latest comparison refresh
+
+- Current main HEAD: 05c61ffa03c70fd621fda14bfe410cd6f956010e.
+- Phase 0 evidence branch HEAD: b9de24d02b105dc07c653db6d03877466840fc02.
+- GitHub compare result: diverged; 109 commits ahead / 2 behind; merge base 23854200ebc3eb8ae3a48abe0a213a1d1ac50af4; 19 changed files (18 Phase 0 evidence documents plus the narrowly scoped portrait test assertion correction).
+- The two commits behind main are not silently incorporated. Review their exact changes and dependencies before any rebase or merge. The branch remains unmerged.
+- The isolated Phase 2 branch remains outside the accepted execution sequence and must not be merged as Phase 0 work.
