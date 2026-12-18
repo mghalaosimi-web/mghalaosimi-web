@@ -19,13 +19,13 @@ import {
 } from 'lucide-react';
 import HomePageEnglish from './HomePageEnglish';
 import './home.css';
-import {projects} from '../data/projects';
-import {credentials} from '../lib/credentials-data';
-import {credlySkillsWallet} from '../lib/credly-skills-wallet';
+import {projects as staticProjects} from '../data/projects';
+import {credentials as staticCredentials} from '../lib/credentials-data';
+import {credlySkillsWallet as staticWallet} from '../lib/credly-skills-wallet';
 import {localizedAlternates,localizedSocialMetadata} from '../lib/seo';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
-import {getDailyPosts} from '../lib/mghal-api-runtime.mjs';
+import {getDailyPosts,getPublicCatalogResource} from '../lib/mghal-api-runtime.mjs';
 import SiteEditorialDepth from './components/SiteEditorialDepth';
 import EcosystemOrganizations from './components/EcosystemOrganizations';
 import InstitutionsSection from './components/InstitutionsSection';
@@ -300,10 +300,10 @@ export default async function Home(){
   // Locale lookup and the optional diary query are independent. Resolve them
   // concurrently so a slow database read does not add its latency after the
   // request-cookie lookup on the homepage critical path.
-  const [cookieStore,posts]=await Promise.all([
-    cookies(),
-    getDailyPosts(50),
+  const [cookieStore,posts,projectsRows,credentialsRows,walletRows,skillsRows,organizationsRows,organizationRepositoriesRows,institutionsRows,institutionPeopleRows,institutionRepositoriesRows]=await Promise.all([
+    cookies(),getDailyPosts(50),getPublicCatalogResource('projects'),getPublicCatalogResource('certificates'),getPublicCatalogResource('credly-wallet'),getPublicCatalogResource('skills'),getPublicCatalogResource('organizations'),getPublicCatalogResource('organization-repositories'),getPublicCatalogResource('institutions'),getPublicCatalogResource('institution-people'),getPublicCatalogResource('institution-repositories')
   ]);
   const locale=cookieStore.get('portfolio-locale')?.value;
-  return locale==='en' ? <HomePageEnglish posts={posts}/> : <HomeArabic posts={posts}/>;
+  const catalog:HomeCatalog={projects:projectsRows,credentials:credentialsRows,wallet:walletRows,skills:skillsRows,organizations:organizationsRows,organizationRepositories:organizationRepositoriesRows,institutions:institutionsRows,institutionPeople:institutionPeopleRows,institutionRepositories:institutionRepositoriesRows};
+  return locale==='en' ? <HomePageEnglish posts={posts} catalog={catalog}/> : <HomeArabic posts={posts} catalog={catalog}/>;
 }
