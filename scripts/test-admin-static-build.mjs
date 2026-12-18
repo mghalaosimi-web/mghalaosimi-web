@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const output = await mkdtemp(join(tmpdir(), 'mghal-admin-static-'));
+const testApiOrigin = 'https://admin-api-test.example';
+
+try {
+  execFileSync(process.execPath, ['scripts/build-admin-static.mjs'], {
+    stdio: 'pipe',
+    env: { ...process.env, MGHAL_ADMIN_OUTPUT_DIR: output, MGHAL_ADMIN_API_BASE: testApiOrigin },
+  });
+
+  const adminHtml = await readFile(join(output, 'index.html'), 'utf8');
+  const messagesHtml = await readFile(join(output, 'messages/index.html'), 'utf8');
+  const adminJs = await readFile(join(output, 'assets/admin.js'), 'utf8');
+  const messagesJs = await readFile(join(output, 'assets/admin-messages.js'), 'utf8');
+  const worker = await readFile('cloudflare/admin-worker.mjs', 'utf8');
+  const assets = await readdir(join(output, 'assets'));
+
+  assert.ok(adminHtml.includes('href="/messages/"'), 'admin navigation must use the independent messages route');
+  assert.ok(!adminHtml.includes('/admin/messages/'), 'admin navigation must not depend on the old Vercel path');
+  assert.ok(messagesHtml.includes('href="/">'), 'messages page must return to the independent admin root');
+  assert.ok(messagesHtml.includes('src="/assets/admin-messages.js"'), 'messages page must load its static client');
+  assert.ok(adminJs.includes("const API='" + testApiOrigin + "',PROXY='';"), 'admin client must call the configured API origin');
+  assert.ok(adminJs.includes("fetch(API+'/api/health'"), 'health probe must use the configured API origin');
+  assert.ok(adminJs.includes("fetch(API+'/api/admin/bootstrap/status'"), 'bootstrap status must use the configured API origin');
+  assert.ok(messagesJs.includes("const API='" + testApiOrigin + "';"), 'messages client must call the configured API origin');
+  assert.ok(messagesJs.includes('fetch(API+path'), 'messages requests must use the configured API origin');
+  assert.ok(messagesJs.includes("location.replace('/')"), 'expired sessions must return to the independent admin root');
+  assert.ok(assets.includes('admin.css') && assets.includes('design-tokens.css'), 'admin styles must be included');
+  assert.ok(worker.includes('env.ASSETS.fetch(request)'), 'Worker must serve generated static assets');
+  assert.ok(worker.includes("url.pathname.startsWith('/api/')"), 'Worker must not become a second API backend');
+
+  const robots = await readFile(join(output, 'robots.txt'), 'utf8');
+  assert.ok(robots.includes('Disallow: /'), 'the admin host must disallow crawler indexing');
+  console.log('Independent admin static build acceptance passed.');
+} finally {
+  await rm(output, { recursive: true, force: true });
+}
