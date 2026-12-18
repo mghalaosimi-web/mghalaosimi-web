@@ -133,3 +133,9 @@ For each route, record:
 - legacy aliases and redirect behavior.
 
 **This is a route/source inventory, not a statement that all routes are functionally accepted.**
+
+## 2026-12-18 route/host verification addendum
+
+- Live routes checked in the current public deployment include /, /about, /credentials, /projects, /research and /diaries (HTTP 200); /institutions returned HTTP 404 although app/institutions/page.tsx exists on current main.
+- /profile redirects to /; /certificates redirects to /credentials. However, /credentials/[slug] detail pages currently emit /certificates/[slug] canonical URLs. This route-level canonical mismatch remains a Phase 0 finding for the planned SEO/route workstream.
+- The independent static admin origin https://mghal-admin.m-gh-alaosimi.workers.dev/ returns the Arabic admin entry page and noindex,nofollow,noarchive. Requests to /api, /api/health and /login return 404. Authenticated login, CORS, RBAC and CRUD are not verified.
