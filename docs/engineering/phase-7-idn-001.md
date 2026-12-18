@@ -49,5 +49,5 @@ Revert the identity-source and consumer commits on this feature branch. No data 
 
 - Public portrait asset: `public/profile-gallery/mghal-official-portrait-2026.png`.
 - Git blob SHA verified on this feature branch: `3ba1303a8a4d5fe9a1c7d7b98f4a678819609a6d`.
-- The asset is referenced consistently by the canonical identity source, homepage, About social metadata, and shared structured data.
-- The older cultural portrait remains present in the CV image markup pending a separately reviewed image migration; this task does not delete or overwrite existing photo assets.
+- The asset is referenced consistently by the canonical identity source, Arabic/English homepages, About social metadata, Arabic/English CVs, and shared structured data.
+- The older cultural portrait file remains in the repository as a historical asset, but it is no longer used as the primary portrait by the CV pages. No existing photo asset was deleted or overwritten.
