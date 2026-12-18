@@ -129,7 +129,7 @@ assert.ok(runtime.includes("action IN ('archive','restore')"),"SSR diary feeds a
 assert.ok(adminJs.includes("/api/admin/diaries?limit=50"),"admin must load the complete owner diary inventory");
 assert.ok(adminJs.includes("row.isArchived?'استعادة':'أرشفة'"),"admin must provide archive and restore actions");
 assert.ok(api.includes('requestedStatus=url.searchParams.get("status")') && api.includes("ILIKE"),"admin diary listing must support server-side search and lifecycle filters");
-assert.ok(api.includes('newest:"created_at DESC,id DESC",oldest:"created_at ASC,id ASC"'),"admin diary sorting must use an allowlisted order map");
+assert.ok(api.includes('requestedSort==="newest"?"created_at DESC,id DESC":requestedSort==="oldest"'),"admin diary sorting must use an allowlisted order map");
 assert.ok(adminJs.includes('id="diary-filters"') && adminJs.includes('name="status"') && adminJs.includes('name="sort"'),"admin diary UI must expose search, lifecycle, and ordering controls");
 
 
