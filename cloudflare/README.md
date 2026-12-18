@@ -23,7 +23,7 @@ The build copies only the admin HTML, admin CSS/JS, and shared design tokens. It
 
 ## Worker deployment contract
 
-Deploy `cloudflare/admin-worker.mjs` with an `ASSETS` binding configured for the generated output directory and `run_worker_first: true`. The Worker adds noindex and browser security headers and returns 404 for API paths. The static asset upload must use the Cloudflare Workers Static Assets upload-session flow; the completion JWT belongs only in the upload metadata and must never be committed.
+Deploy `cloudflare/admin-worker.mjs` with an `ASSETS` binding configured for the generated output directory. Use asset-first routing (do not set `run_worker_first`): Cloudflare serves matched static assets directly, while the Worker handles only unmatched paths and returns 404 for API paths. Pass the generated `_headers` file contents as `assets.config._headers` in the Worker upload metadata so noindex and browser security headers are applied without invoking Worker code for every asset request. The static asset upload must use the Cloudflare Workers Static Assets upload-session flow; the completion JWT belongs only in upload metadata and must never be committed.
 
 Expected address after successful deployment (not reserved or live until Cloudflare confirms it):
 
