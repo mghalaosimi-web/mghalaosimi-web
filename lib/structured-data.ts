@@ -1,37 +1,26 @@
-const siteUrl='https://mghalaosimi-web.vercel.app';
+import {canonicalIdentity} from './identity';
+
+const siteUrl=canonicalIdentity.website;
 const personId=siteUrl+'/#person';
 
 const person={
   '@type':'Person',
   '@id':personId,
-  name:'محمد غالب ناصر العصيمي',
+  name:canonicalIdentity.names.ar,
   givenName:'محمد غالب ناصر',
   familyName:'العصيمي',
-  alternateName:[
-    'محمد العصيمي',
-    'محمد غالب العصيمي',
-    'Mohammed Ghaleb Alaosimi',
-    'Mohammed Alaosimi',
-    'M.GH.AL'
-  ],
+  alternateName:[...canonicalIdentity.alternateNames],
   identifier:{'@type':'PropertyValue',propertyID:'ORCID',value:'0009-0000-6007-3170'},
   url:siteUrl,
-  image:siteUrl+'/profile-gallery/mghal-official-portrait-2026.png',
-  jobTitle:'Full-Stack Developer | Software Engineer | IT Student',
-  description:'محمد غالب ناصر العصيمي، المعروف أيضاً باسم محمد غالب العصيمي ومحمد العصيمي وMohammed Ghaleb Alaosimi وMohammed Alaosimi وM.GH.AL، طالب بكالوريوس تقنية معلومات في كلية المنار للعلوم والتكنولوجيا باليمن ومطور برمجيات شامل يعمل على بناء تطبيقات الويب والأنظمة المؤسسية ومنتجات رقمية ثنائية اللغة.',
+  image:siteUrl+canonicalIdentity.portrait,
+  jobTitle:canonicalIdentity.role,
+  description:canonicalIdentity.descriptions.ar,
   affiliation:{
     '@type':'CollegeOrUniversity',
-    name:'Al-Manar College for Science and Technology',
-    address:{'@type':'PostalAddress',addressCountry:'YE'}
+    name:canonicalIdentity.institution.en,
+    address:{'@type':'PostalAddress',addressCountry:canonicalIdentity.institution.country}
   },
-  sameAs:[
-    'https://github.com/mghalaosimi-web',
-    'https://www.linkedin.com/in/mohammed-alaosimi-038155443/',
-    'https://www.credly.com/users/mohammed-ghaleb-al-aosimi',
-    'https://orcid.org/0009-0000-6007-3170',
-    'https://www.instagram.com/q_v94/',
-    'https://www.tiktok.com/@m.gh.al.2006'
-  ],
+  sameAs:Object.values(canonicalIdentity.links),
   knowsAbout:[
     'Information Technology',
     'Software Engineering',
