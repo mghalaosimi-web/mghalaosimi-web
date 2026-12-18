@@ -7,7 +7,7 @@
 
 ## 1. System context
 
-M.GH.AL is operated as one Next.js modular-monolith application, backed by Neon PostgreSQL, source-controlled in GitHub, built through GitHub Actions and hosted officially on Vercel. External identity and credential providers remain external evidence sources, not database replacements.
+M.GH.AL's public website and shared Node.js API are operated as one Next.js modular-monolith application on Vercel, backed by the existing Neon PostgreSQL database. The owner-approved administration presentation is separately hosted as static assets on Cloudflare Workers and calls the same Vercel API. The admin Worker has no API or data bindings and does not replace any part of the Vercel + Neon application backend. Source is controlled in GitHub and built through GitHub Actions. External identity and credential providers remain external evidence sources, not database replacements.
 
 ```mermaid
 flowchart TD
@@ -63,7 +63,7 @@ Vercel project: `mghalaosimi-web`.
 - A later production-target attempt for `ed98c2f...` is ERROR; current main's Vercel check reports build-rate-limit.
 - Live health/readiness are healthy, but `/institutions` returns 404 on the canonical alias.
 
-The target is one canonical Vercel deployment, not a parallel permanent Render copy.
+The target is one canonical Vercel public-site/API deployment plus one independent static-only admin presentation host. Render is not a target host. The Cloudflare Worker must serve only admin assets and security headers; it must not host API routes, connect to Neon, or recreate D1/KV/R2.
 
 ## 4. Neon PostgreSQL
 
@@ -183,7 +183,7 @@ The following are not yet evidenced:
 ## 10. Explicit non-goals for the foundation phase
 
 - Do not add microservices.
-- Do not reintroduce Cloudflare D1/Workers.
+- Do not reintroduce Cloudflare D1 or a Worker-hosted API/data plane. The approved static-only admin asset host is the sole Cloudflare runtime exception.
 - Do not make Render a permanent official host.
 - Do not tune performance before the core architecture, data integrity, access controls and functional acceptance are stable, unless a proven blocker requires immediate intervention.
 - Do not change production environment variables, secrets, database schema or deployment state without the required approval.
