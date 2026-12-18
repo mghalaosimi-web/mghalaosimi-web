@@ -188,5 +188,35 @@ The checked-in PostgreSQL README explicitly says that a repository-wide search d
 
 **Disposition:** Preserve the source branch and Staging state for investigation. Do not merge the branch wholesale, do not copy the nine migrations into Production, and do not write to either database until the migration source, checksum policy, and each data upsert are reviewed and explicitly authorized.
 
+## 10. Unified timeline implementation
+
+PR #172: [Unified chronological feed across published domains](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/172)
+
+Branch: `feat/unified-timeline-feed-2026-12-18`
+
+The timeline is a read projection over existing canonical domain tables. It does not persist a second feed copy and does not create a new database table.
+
+Current source domains:
+- `daily_posts` → `/diaries/{slug}`
+- published `articles` → `/posts/{slug}`
+- published `projects` → `/projects/{slug}`
+- dated published `achievements` → `/achievements#{slug}`
+- dated published `certificates` → `/credentials/{slug}`
+- dated published `education` → `/about#education`
+
+The feed de-duplicates by typed source ID, normalizes dates to ISO strings, filters to published records, and omits records with missing/invalid dates instead of inventing timestamps. The public timeline supports domain and year filters.
+
+Production counts at read-only inspection:
+- 19 daily diary records
+- 19 published project records
+- 33 published credentials
+- 1 published education record
+- 0 published articles
+- 0 published achievements
+
+The timeline will therefore display only these existing records. Articles and achievements will appear automatically when actual published records exist.
+
+PR #172 is open/draft and not merged. It is based on PR #171, which is based on PR #168. The PR currently reports mergeability as false against the latest main; inspect and reconcile the two-commit base drift before integration. No tests/build, database writes, migrations, merge, or deployment were performed.
+
 ---
 This ledger records observed repository state and work status only. It does not declare Phase 0 complete, approve a production data change, or authorize deployment.
