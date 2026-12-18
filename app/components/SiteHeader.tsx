@@ -1,4 +1,4 @@
-import {canonicalIdentity} from '../lib/identity';
+import {canonicalIdentity} from '../../lib/identity';
 'use client';
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
