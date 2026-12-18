@@ -1,0 +1,159 @@
+# M.GH.AL — Database and Migration Governance Baseline
+
+**Canonical roadmap:** [M.GH.AL_MASTER_ENGINEERING_ROADMAP.md](../../M.GH.AL_MASTER_ENGINEERING_ROADMAP.md)  
+**Document ID:** MGHAL-DB-GOV-BASELINE-001  
+**Snapshot date:** 2026-12-18  
+**Status:** Phase 0 evidence — migration governance P0 remains open
+
+## 1. Live Neon environments — read-only evidence
+
+| Attribute | Value |
+|---|---|
+| Neon project | `mghal-portfolio-db` |
+| Project ID | `billowing-snow-49569906` |
+| Database | `mghal_portfolio` |
+| PostgreSQL | 17 |
+| Region | `aws-eu-central-1` |
+| Production branch | `main` / `br-morning-cherry-b9l25msz` |
+| Staging branch | `mghal-content-catalog-staging-2026-12-18` / `br-plain-thunder-b9zubygw` |
+
+All queries in this report were read-only catalog or SELECT queries. No database writes were performed.
+
+## 2. Environment comparison
+
+| Metric | Production main | Staging |
+|---|---:|---:|
+| Public base tables | 31 | 40 |
+| Migration ledger rows | 13 | 22 |
+| Latest migration | 0013 | 0022 |
+
+The staging branch is a child of Production main. The nine additional staging tables are:
+
+- `credly_skill_wallet`
+- `institutions`
+- `institution_people`
+- `institution_repositories`
+- `learning_progress`
+- `organizations`
+- `organization_repositories`
+- `profile_links`
+- `resume_sections`
+
+Staging ledger additions relative to Production:
+- `0014_public_catalog_normalization`
+- `0015_public_catalog_seed`
+- `0016_portfolio_project_visibility`
+- `0017_credential_source_and_learning_progress`
+- `0018_credentials_and_learning_progress_seed`
+- `0019_project_localized_display_copy`
+- `0020_identity_and_institution_location`
+- `0021_unified_skill_catalog`
+- `0022_project_division_ownership_reconciliation`
+
+These staging migrations have not been applied to Production in this snapshot. Do not infer that a staging schema change is production-ready.
+
+## 3. Production migration ledger
+
+The actual ledger table is `public._mghal_migrations` with columns:
+- `id TEXT NOT NULL PRIMARY KEY`
+- `checksum TEXT NOT NULL`
+- `applied_at TEXT NOT NULL`
+
+Observed Production IDs and checksums:
+
+| ID | Checksum |
+|---|---|
+| 0001_core_platform | reviewed-schema-v1-2026-11-01 |
+| 0002_admin_permissions | reviewed-permissions-v1-2026-11-01 |
+| 0003_project_localization | project-localization-v1-2026-11-02 |
+| 0004_d1_media_storage | d1-media-storage-v1-2026-11-04 |
+| 0005_technology_visibility | technology-visibility-v1-2026-11-04 |
+| 0006_google_follower_identity | postgres-google-follower-identity-v1-2026-11-11 |
+| 0007_rate_limit_retention | postgres-rate-limit-retention-v1-2026-11-20 |
+| 0008_contact_messages | postgres-contact-messages-v2-2026-11-21 |
+| 0009_contact_inbox_permissions | postgres-contact-permissions-v1-2026-11-21 |
+| 0010_daily_posts | postgres-daily-posts-v1-2026-12-03 |
+| 0011_daily_posts_media_reels | postgres-daily-posts-media-reels-v1-2026-12-04 |
+| 0012_project_stories_follows | postgres-project-stories-follows-v1-2026-12-05 |
+| 0013_credentials_catalog_sync | postgres-credentials-catalog-sync-v1-2026-12-17 |
+
+The Production ledger is the evidence of applied migration identifiers/checksums. File presence alone is not evidence of execution.
+
+## 4. Source-layout conflict
+
+Current main contains two overlapping SQL directories:
+
+### Historical lineage
+`mghal-backend/migrations/`
+- `0002_admin_permissions.sql`
+- `0003_project_localization.sql`
+- `0004_d1_media_storage.sql`
+- `0005_technology_visibility.sql`
+- `0006_google_follower_identity.sql`
+
+### PostgreSQL artifacts
+`mghal-backend/postgres/`
+- `0001_initial.sql`
+- `0006_google_follower_identity.sql`
+- `0007_rate_limit_retention.sql`
+- `0008_contact_messages.sql`
+- `0009_contact_inbox_permissions.sql`
+- `0010_daily_posts.sql`
+- `0011_daily_posts_media_reels.sql`
+- `0012_project_stories_follows.sql`
+- `0013_credentials_catalog_sync.sql`
+
+The two files named `0006_google_follower_identity.sql` have different Git blob SHAs and different contents:
+- Historical copy uses SQLite-style timestamp defaults and has no PostgreSQL checksum-ledger block.
+- PostgreSQL copy uses PostgreSQL timestamp expressions and includes a guarded checksum check/ledger insert.
+
+The PostgreSQL README explicitly says a canonical checked-in migration runner/source sequence has not been established. This is a P0 governance issue.
+
+## 5. Required migration governance design
+
+Before any future schema change is applied:
+
+1. Inventory every SQL file from both directories and every SQL migration in relevant feature branches.
+2. Capture file path, migration ID, Git blob SHA, SHA-256 checksum of file content, target engine, dependencies, and whether the live ledger records the ID.
+3. Match all 13 Production ledger rows to the exact source artifact and checksum.
+4. Match all 22 Staging ledger rows to the exact source artifact and checksum.
+5. Resolve duplicate migration identifiers in the future manifest without renaming or rewriting historical files.
+6. Define one canonical forward-only migration manifest for new migrations.
+7. Define a runner with advisory locking, transaction policy, checksum verification, and explicit target-environment allow-list.
+8. Validate from a clean isolated baseline and from a representative existing schema.
+9. Test application compatibility before and after each additive change.
+10. Record backup reference, actor, time, checksum and validation output.
+11. Require explicit owner approval before Production execution.
+
+## 6. Fixed safety constraints
+
+- Never replay `mghal-backend/postgres/0001_initial.sql` against populated Production.
+- Never use `prisma db push`.
+- Never recreate Cloudflare D1 or reintroduce the old D1/Worker production architecture.
+- Never drop or truncate production tables as a cleanup shortcut.
+- Never rewrite an applied migration or its ledger row.
+- Never infer applied state from a filename.
+- Use expand-and-contract for changes that must coexist with old application versions.
+- Keep staging and production explicitly separated.
+- Do not expose database URLs, role passwords or secrets in logs or reports.
+
+## 7. Backup and recovery
+
+Two historical Neon backup branches are visible:
+- `credentials-sync-pre-migration-backup-2026-12-17`
+- `phase1-pre-migration-backup-2026-11-21`
+
+Branch existence is not proof of a completed restore drill. A restore rehearsal must use a new isolated branch, verify schema and representative data, connect a test application safely, record RPO/RTO observations, and leave Production untouched.
+
+**Restore status: NOT VERIFIED.**
+
+## 8. Immediate next actions
+
+- Complete the source/checksum inventory.
+- Inspect all relevant branch-only migrations, including 0014–0022.
+- Generate a schema dictionary for both environments.
+- Compare constraints, indexes, foreign keys, defaults and data counts.
+- Design the canonical runner and manifest as a reviewed proposal.
+- Do not apply it to Production without explicit authorization.
+
+**No migration, database write or schema change was performed for this report.**
