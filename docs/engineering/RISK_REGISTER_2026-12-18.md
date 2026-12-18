@@ -22,6 +22,8 @@
 | R-014 | High / P1 | Public/private content boundaries need field-level review | API resources and new catalog fields have mixed publication/visibility controls | Build data classification and public DTO allow-list; test private/unpublished records never leak |
 | R-015 | Medium / P2 | Accessibility and responsive evidence incomplete | Some route captures pass, full matrix fails, admin keyboard/screen reader not verified | Complete route-level WCAG checks after stable shared components |
 | R-016 | Medium / P2 | Research/publication status and provenance not established end-to-end | Research page exists; source/citation and publication workflows not verified | Separate planned, active, submitted, accepted and published research states; preserve evidence |
+| R-017 | High / P1 | Multiple Render deployments remain active alongside Vercel | 23 Render services; 16 M.GH.AL services not suspended; `mghal-official` auto-deploys from main and serves legacy static HTML; DEBWAN has active Render API/preview services | Map domains and dependencies; preserve service history; migrate/retire only after canonical replacement proof and explicit owner approval |
+| R-018 | High / P1 | Render Node/Postgres preview may hold sensitive database/bootstrap credentials | Active `mghal-node-api-preview` service has env key names `DATABASE_URL` and `OWNER_BOOTSTRAP_TOKEN`; values and target database were not read | Verify environment scope via owner-approved non-secret metadata; confirm preview isolation, access controls and bootstrap disablement; never copy or expose values |
 
 ## Risk handling rules
 
