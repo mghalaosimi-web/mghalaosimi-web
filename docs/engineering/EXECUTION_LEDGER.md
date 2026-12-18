@@ -121,3 +121,20 @@ The canonical roadmap PR #163 now records the approved execution policy in commi
 - Reopen a baseline gate only when new evidence invalidates the frozen baseline or reveals a systemic safety/reliability concern.
 
 This is a test-selection policy, not a waiver of quality checks. The in-flight Phase 0 run remains the current baseline attempt and must finish before its outcome is frozen.
+
+
+## Phase 0 evidence refresh — 2026-12-18
+
+- Current main head observed: 05c61ffa03c70fd621fda14bfe410cd6f956010e. PR #166 merged at 2026-12-18 20:07:34Z (merge commit a4d2f473c10d1e1c9cd21a44b5e5e4efd01f71b1); the subsequent main commit records the independent admin Worker and CORS state.
+- Current branch inventory: 177 refs including main (176 non-main); 29 open PRs. Four branches created after the earlier 172-branch comparison were separately compared with current main. The Phase 2 documentation branch remains isolated.
+- Production migration ledger re-read: 13 rows. Staging migration ledger re-read: 22 rows. First 13 rows match exactly; Staging has nine additional rows 0014–0022. No database writes were issued.
+- Recomputed source-file SHA-256 digests for the PostgreSQL migration artifacts and legacy files. PostgreSQL sources 0006–0013 were identified by matching the source-embedded checksum labels to the live ledger. Staging migrations 0014–0022 match source labels on branch feat/mghal-content-catalog-unification (head 1da6a7025169141ba2481f000845a1060bbe07c4); that branch is 107 ahead / 2 behind main and changes 55 files.
+- The 0001–0005 ledger lineage is not fully attributable to PostgreSQL source artifacts. The old 0004 D1 file uses BLOB; the PostgreSQL baseline and live databases contain media.blob_data BYTEA. The D1 account database list is empty. No D1 resource was created.
+- No canonical migration runner was found in root/backend package scripts, the quality workflow, or the active API handler/runtime. The actual historical runner/operator sequence remains unproven. No restore drill evidence was found; the immutable migration manifest remains incomplete.
+- CI run 50376435533 on exact PR #164 head 2d2d893d90773ac3172a43ab405cbc064861ff34 failed at the deferred duplicate portrait assertion. PR #165 exact head 63d855dd47470d8a26f559a970739dbffdc10451 still has no GitHub Actions run; Vercel reports build-rate-limit only.
+- Main run 50378595655 on 05c61ffa03c70fd621fda14bfe410cd6f956010e failed during repository checkout due GitHub connection errors/HTTP 503; application tests did not start.
+- Vercel production deployment dpl_HvtZSV3rwaSTVSWPxQNGXSjhuU9c is READY on source commit 236fca5956be1687869b2891c0270fda3aa8ded9. Read-only /api/health and /api/ready both returned HTTP 200 with database connected.
+- Cloudflare API confirms mghal-admin Worker exists with ASSETS binding and workers.dev enabled; previews disabled; D1 database list empty. Browser acceptance remains outstanding.
+- Search Console sitemap: 95 web and 20 image URLs submitted, zero warnings/errors, but provider reports zero indexed while direct URL inspection marks six key public routes indexed. Finalized Web performance 2026-11-20 to 2026-12-15: 107 impressions, 17 clicks, CTR 15.89%, average position 7.94.
+- Current live /institutions is 404 while its page source exists on main and Google says URL unknown. Credential detail pages under /credentials/[slug] still declare /certificates/[slug] canonical, contrary to the intended /credentials route contract.
+- Phase 0 remains OPEN. No PR was merged by this audit update; no production deployment, database write, secret read/change, infrastructure deletion, or branch deletion was performed.
