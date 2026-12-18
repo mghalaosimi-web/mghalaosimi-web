@@ -35,10 +35,8 @@ export async function generateMetadata():Promise<Metadata>{
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
   const title=en
     ?'M.GH.AL | Full-Stack Developer & Software Engineer'
-    :'محمد غالب ناصر العصيمي | M.GH.AL';
-  const description=en
-    ?'The official profile of Mohammed Ghaleb Alaosimi (محمد غالب ناصر العصيمي), known as M.GH.AL — Full-Stack Developer, Software Engineer and Information Technology student in Yemen.'
-    :'الملف الشخصي الرسمي لمحمد غالب العصيمي (محمد غالب ناصر العصيمي)، مطور برمجيات شامل ومهندس برمجيات وطالب تقنية معلومات في كلية المنار باليمن، تحت الهوية المهنية M.GH.AL.';
+    :canonicalIdentity.names.ar+' | M.GH.AL';
+  const description=en?canonicalIdentity.descriptions.en:canonicalIdentity.descriptions.ar;
   return {
     title,
     description,
