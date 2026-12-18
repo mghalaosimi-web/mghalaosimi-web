@@ -97,7 +97,14 @@ function ProjectArtwork({slug,name,stack}:{slug:string;name:string;stack:string[
   </div>;
 }
 
-function HomeArabic({posts}:{posts:DailyPost[]}){
+type HomeCatalog={projects:any[];credentials:any[];wallet:any[];skills:any[];organizations:any[];organizationRepositories:any[];institutions:any[];institutionPeople:any[];institutionRepositories:any[]};
+function mapHomeProjects(rows:any[]){return rows.map(row=>({slug:row.slug==='abdulmalik-erp'?'fixtrack':row.slug,name:row.name,label:row.label_ar||row.label_en||row.category_ar||'',status:row.status_label_ar||row.status,statusEn:row.status_label_en||row.status,summary:row.short_description_ar||row.short_description||'',summaryEn:row.short_description||'',stack:Array.isArray(row.stack_json)?row.stack_json:[],repository:row.repository_url||'',readme:row.readme_url||'',liveUrl:row.live_url||undefined,division:row.division||'personal'}));}
+function mapHomeSkills(rows:any[]){const groups=[{keys:['Programming','Frontend','Backend'],title:'Software Engineering'},{keys:['Database','Systems'],title:'Data & Systems'},{keys:['Tooling','Deployment','DevOps','Mobile'],title:'Tools & Platforms'}];return groups.map(group=>({title:group.title,detail:rows.filter(row=>group.keys.includes(row.category)).map(row=>row.name).join(' · ')})).filter(group=>group.detail);}
+function HomeArabic({posts,catalog}:{posts:DailyPost[];catalog:HomeCatalog}){
+  const projects=catalog.projects.length?mapHomeProjects(catalog.projects):staticProjects;
+  const credentials=catalog.credentials.length?catalog.credentials.map(row=>({provider:row.provider_key||row.provider})):staticCredentials;
+  const credlySkillsWallet=catalog.wallet.length?catalog.wallet:staticWallet;
+  const homeSkills=mapHomeSkills(catalog.skills);
   const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>{
     const project=projects.find(item=>item.slug===slug);
     return project?[project]:[];
@@ -206,8 +213,8 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         </div>
       </section>
 
-<EcosystemOrganizations locale="ar"/>
-<InstitutionsSection locale="ar"/>
+<EcosystemOrganizations locale="ar" initialOrganizations={catalog.organizations}/>
+<InstitutionsSection locale="ar" initialInstitutions={catalog.institutions} initialPeople={catalog.institutionPeople} initialRepositories={catalog.institutionRepositories}/>
 
 <section className="hv-disciplines" aria-labelledby="disciplines-title">
         <div className="hv-section-top"><span>03 / PROFESSIONAL FOCUS</span><span>CORE DISCIPLINES</span></div>
@@ -241,7 +248,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
             <Link href="/skills" className="hv-text-link">استعراض المهارات والتقنيات <ArrowUpLeft size={16}/></Link>
           </div>
           <div className="hv-skill-list">
-            {skillGroups.map((group,index)=>(
+            {(homeSkills.length?homeSkills:skillGroups).map((group,index)=>(
               <div className="hv-skill-row" key={group.title}>
                 <span>0{index+1}</span>
                 <div><h3>{group.title}</h3><p>{group.detail}</p></div>
