@@ -103,7 +103,7 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 
 ### Implemented changes
 1. Adds authenticated owner-only archive and restore actions guarded by content.write.
-2. Appends archive/restore events with actor, resource identity, before/after state, and microsecond UTC timestamps.
+2. Appends archive/restore events with actor, resource identity, before/after state, and millisecond UTC timestamps.
 3. Uses the latest lifecycle event as the archive-state projection; the canonical daily_posts row is retained.
 4. Public API, server-rendered feeds, detail routes, and likes exclude archived diaries.
 5. Admin diary listing includes archived records and provides a restore action.
@@ -113,7 +113,7 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 ### Design and safety
 - Uses the existing audit_logs table as the append-only lifecycle event stream; no migration is added.
 - Diary content, IDs, slugs, and creation timestamps are never deleted or rewritten by archive/restore.
-- All diary lifecycle events use microsecond UTC text timestamps for consistent chronological ordering.
+- All diary lifecycle events use millisecond UTC text timestamps for consistent chronological ordering.
 - No Production or Staging data was written.
 - This avoids colliding with the nine Staging-only migration IDs (0014–0022) while preserving reversibility.
 
