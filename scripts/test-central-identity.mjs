@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read=(path)=>readFileSync(new URL(path,import.meta.url),'utf8');
+const identity=read('../lib/identity.ts');
+const schema=read('../lib/structured-data.ts');
+const home=read('../app/page.tsx');
+const about=read('../app/about/page.tsx');
+const arCv=read('../public/resume.html');
+const enCv=read('../public/en/resume.html');
+
+for(const value of [
+  'محمد غالب ناصر العصيمي',
+  'محمد غالب العصيمي',
+  'محمد العصيمي',
+  'Mohammed Ghaleb Alaosimi',
+  'Mohammed Alaosimi',
+  'M.GH.AL'
+]) assert.ok(identity.includes(value),'Canonical identity is missing alias: '+value);
+
+assert.ok(identity.includes('Full-Stack Developer | Software Engineer | IT Student'),'The public role must remain accurate.');
+assert.ok(identity.includes('Information Technology'),'The academic field must remain Information Technology.');
+assert.ok(identity.includes('Al-Manar College for Science and Technology'),'The canonical institution must be present.');
+assert.ok(identity.includes('https://github.com/mghalaosimi-web'),'Official GitHub link must be centralized.');
+assert.ok(identity.includes('https://orcid.org/0009-0000-6007-3170'),'ORCID must be centralized.');
+assert.ok(schema.includes("import {canonicalIdentity} from './identity'"),'Person JSON-LD must consume the canonical identity module.');
+assert.ok(home.includes("import {canonicalIdentity} from '../lib/identity'"),'Homepage metadata must consume the canonical identity module.');
+assert.ok(about.includes("import {canonicalIdentity} from '../../lib/identity'"),'About metadata must consume the canonical identity module.');
+for(const [label,source] of [['Arabic CV',arCv],['English CV',enCv]]) {
+  for(const alias of ['محمد غالب ناصر العصيمي','محمد غالب العصيمي','Mohammed Ghaleb Alaosimi','M.GH.AL']) {
+    assert.ok(source.includes(alias),label+' structured identity must include '+alias);
+  }
+}
+assert.ok(!home.includes("href='/profile'")&&!about.includes("href='/profile'"),'The implementation must not introduce a /profile route.');
+
+console.log('Central identity checks passed: canonical aliases, role, academic field, institution, public links, localized metadata, and CV identity markup.');
