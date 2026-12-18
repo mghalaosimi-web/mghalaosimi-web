@@ -207,7 +207,7 @@ No state-changing API was called.
 - A database branch being READY is not proof that backup restoration has been tested.
 
 ### Quality remediation branch
-A one-file test-only correction is prepared in [PR #165](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/165). It changes the homepage portrait assertion to require at least one successfully loaded image that references the approved official portrait asset, instead of requiring every hidden/deferred duplicate to be loaded. PR #165 remains Draft; no GitHub Actions run has been returned for its head SHA, and Vercel reports build-rate-limit. It is not merged.
+A one-file test-only correction is prepared in [PR #165](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/165). It changes the homepage portrait assertion to require at least one successfully loaded image that references the approved official portrait asset, instead of requiring every hidden/deferred duplicate to be loaded. PR #165 has been marked Ready for Review; no GitHub Actions run has been returned for its head SHA, and Vercel reports build-rate-limit. It is not merged.
 
 ## 9. Phase 0 open gates
 
