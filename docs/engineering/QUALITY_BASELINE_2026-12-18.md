@@ -129,3 +129,6 @@ The backend and Node API workflows separately define `workflow_dispatch`, but th
 - PR #165's assertion patch addresses the observed false failure by requiring at least one loaded approved image. No GitHub Actions run exists on exact PR #165 head 63d855dd47470d8a26f559a970739dbffdc10451; fix remains unverified and is not present in PR #164.
 - A later documentation-only PR #164 head has no workflow run returned at time of refresh; Vercel combined status reports build-rate-limit. Do not call the baseline green.
 - Admin static host unauthenticated page returns noindex,nofollow,noarchive. /api, /api/health and /login return 404. Browser login, API CORS, RBAC and CRUD acceptance remain outstanding.
+
+
+- Phase 0 branch commit 4ad36be58e7e17a4d322321c816d678003891336 applies the test-only portrait assertion correction. It does not modify application code. No GitHub Actions run is available for that exact head yet, so this change is implemented but unverified.
