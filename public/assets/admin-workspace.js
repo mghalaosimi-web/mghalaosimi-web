@@ -102,14 +102,14 @@
         '</div></td></tr>').join("") + '</tbody></table></div>';
   }
 
-  async function render({ api, view, panel, notice }) {
+  async function render({ api, view, panel, notice, download }) {
     const domain = activeDomain();
     view.innerHTML = panel("مساحات الإدارة المتخصصة",
       '<div class="workspace-intro"><div><span class="eyebrow">MGHAL · ADMIN WORKSPACES</span><h2>' + escapeHtml(domain.label) + '</h2><p>' + escapeHtml(domain.hint) + '</p></div><div class="workspace-stat"><strong id="workspace-total">—</strong><span>' + (state.domain === "localization" ? "اكتمال الترجمة" : "سجلات في المساحة") + '</span></div></div>' +
       renderDomainCards() +
       '<div class="toolbar workspace-filters"><label class="field">بحث في السجلات<input id="workspace-search" type="search" maxlength="120" value="' + escapeHtml(state.query) + '" placeholder="ابحث بالعربية أو الإنجليزية أو الرابط"></label>' +
       '<label class="field">حالة السجل<select id="workspace-status"><option value="all">كل الحالات</option>' + (state.domain === "localization" ? '<option value="complete">مكتملة</option><option value="needs_review">تحتاج مراجعة</option><option value="missing">مفقودة</option>' : '<option value="published">منشور</option><option value="draft">مسودة</option><option value="scheduled">مجدول</option><option value="archived">مؤرشف</option>') + '</select></label>' +
-      '<button type="button" class="btn btn-light" id="workspace-refresh">تحديث</button></div>' +
+      '<button type="button" class="btn btn-light" id="workspace-refresh">تحديث</button><label class="field workspace-export-format">صيغة التصدير<select id="workspace-export-format"><option value="csv">CSV</option><option value="json">JSON</option></select></label><label class="check-field workspace-export-private"><input id="workspace-export-private" type="checkbox"> تضمين الخاص (يتطلب صلاحية)</label><button type="button" class="btn btn-primary" id="workspace-export">تصدير</button></div>' +
       '<div id="workspace-form-host">' + formMarkup(null) + '</div>' +
       '<div class="workspace-list-heading"><div><h3>' + (state.domain === "localization" ? "مفاتيح الترجمة" : "سجلات المساحة") + '</h3><p>العمليات محفوظة في قاعدة البيانات، وكل تعديل يحتفظ بإصدار سابق وسجل تدقيق.</p></div></div>' +
       '<div id="workspace-record-list"><div class="empty">جارٍ تحميل السجلات…</div></div>'
@@ -244,6 +244,20 @@
     });
     statusSelect.addEventListener("change", () => { state.status = statusSelect.value; refresh(); });
     view.querySelector("#workspace-refresh").addEventListener("click", refresh);
+    view.querySelector("#workspace-export").addEventListener("click", async () => {
+      const format = view.querySelector("#workspace-export-format").value;
+      const includePrivate = view.querySelector("#workspace-export-private").checked;
+      const resource = state.domain === "localization" ? "admin_localization_entries" : "admin_records";
+      const params = new URLSearchParams({ resource, format, limit: "1000" });
+      if (state.domain !== "localization") params.set("domain", state.domain);
+      if (includePrivate) params.set("includePrivate", "true");
+      try {
+        await download("/api/admin/reports/export?" + params.toString(), "mghal-" + state.domain + "." + format);
+        notice("تم إنشاء ملف التصدير مع تسجيل العملية في سجل التدقيق.");
+      } catch (error) {
+        notice(error.message);
+      }
+    });
 
     view.onclick = async (event) => {
       const target = event.target.closest("[data-record-edit],[data-record-archive],[data-record-restore],[data-record-history],[data-survey-responses],[data-localization-missing]");
