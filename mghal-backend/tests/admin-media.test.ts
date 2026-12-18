@@ -93,6 +93,8 @@ describe("admin media governance service", () => {
     const api = harness({ latestRevision: { asset_group_id: "media-group-1", revision_number: 2, media_id: "media-old" } });
     const form = new FormData();
     form.append("asset_group_id", "media-group-1");
+    form.append("alt_ar", "صورة محدثة");
+    form.append("alt_en", "Updated image");
     form.append("file", new File([new Uint8Array([
       0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
       0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
