@@ -7,17 +7,22 @@
 
 ## 1. Request path
 
+The public website and shared API remain on Vercel. The independent admin UI is static-only on Cloudflare Workers; its browser sends authenticated API requests directly to the Vercel API. The Worker never receives database credentials or performs admin data operations.
+
 ```mermaid
 sequenceDiagram
-  participant B as Browser
+  participant B as Admin Browser
+  participant W as Cloudflare Static Admin Host
+  participant N as Next.js App Router
   participant N as Next.js App Router
   participant R as API Catch-all Route
   participant A as API Runtime
   participant H as Shared API Handler
   participant P as PostgreSQL Adapter
   participant D as Neon PostgreSQL
-  B->>N: Page request
-  B->>R: /api/* request
+  B->>W: Load static admin HTML/CSS/JS
+  W-->>B: Admin assets + noindex/security headers
+  B->>N: HTTPS API request with Bearer session token
   R->>A: handleMghalApiRequest
   A->>A: Method/body/path validation
   A->>P: Inject PgPreparedDatabase
@@ -34,7 +39,7 @@ Current source path:
 - `mghal-backend/node/postgres-adapter.mjs`
 - Neon PostgreSQL.
 
-The shared handler uses a compatibility database interface resembling the earlier Worker/D1 API. The active Vercel runtime injects the PostgreSQL adapter; no active Cloudflare D1 production database is part of the target architecture.
+The shared handler uses a compatibility database interface resembling the earlier Worker/D1 API. The active Vercel runtime injects the PostgreSQL adapter; no active Cloudflare D1 production database is part of the target architecture. Cross-origin admin requests must use an exact HTTPS origin in Vercel ALLOWED_ORIGINS (never a wildcard). The admin client uses an Authorization Bearer token with credentials omitted; server-side authentication and permissions remain authoritative.
 
 ## 2. Trust boundaries
 
@@ -42,6 +47,8 @@ The shared handler uses a compatibility database interface resembling the earlie
 |---|---|---|
 | Public browser to page | URL, query, locale, form input | Encoding, schema validation, safe rendering |
 | Public browser to public API | JSON body, headers, visitor identity | Size limit, validation, consent, rate limit, anti-abuse |
+| Admin browser to static host | Path and asset request | Static assets only, noindex, no-store, nosniff, frame denial |
+| Admin browser to Vercel API | Bearer session token, body, requested resource/action, Origin | Exact-origin CORS allow-list, server-side authentication/authorization, request validation, audit; no wildcard |
 | Browser to admin API | Session, body, requested resource/action | Server-side authentication, authorization, CSRF/session controls, audit |
 | API to PostgreSQL | IDs, filters, values | Parameterized queries, column allow-lists, transactions |
 | API to media storage | File bytes, MIME, filename | MIME allow-list, size limit, safe names, content access rules |
