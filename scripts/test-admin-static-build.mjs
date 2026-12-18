@@ -21,6 +21,7 @@ try {
   const assets = await readdir(join(output, 'assets'));
 
   assert.ok(adminHtml.includes('href="/messages/"'), 'admin navigation must use the independent messages route');
+  assert.ok(!adminHtml.includes('href="/messages"'), 'the independent messages route must retain its directory slash on Cloudflare assets');
   assert.ok(!adminHtml.includes('/admin/messages/'), 'admin navigation must not depend on the old Vercel path');
   assert.ok(messagesHtml.includes('href="/">'), 'messages page must return to the independent admin root');
   assert.ok(messagesHtml.includes('src="/assets/admin-messages.js"'), 'messages page must load its static client');
