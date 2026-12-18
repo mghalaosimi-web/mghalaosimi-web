@@ -6,7 +6,7 @@ This ledger records implementation work only; it does not replace or reorder the
 ## MGH-P6-JRN-001 — Complete the existing Journal editing lifecycle
 
 - **Phase:** 6 — CMS Core & Content Lifecycle
-- **Status:** IMPLEMENTED — FINAL VERIFICATION PENDING
+- **Status:** IMPLEMENTED — CI VERIFIED; FINAL ACCEPTANCE PHASE 17 PENDING
 - **Priority:** P1
 - **Branch:** `feat/journal-management-lifecycle-2026-12-19`
 - **Data source:** existing PostgreSQL `daily_posts` table and migrations 0010–0012
@@ -46,13 +46,13 @@ Extend the existing diary/journal owner workflow from create-and-publish to safe
 - The public diary feed continues to read the same canonical record.
 - The short slug is immutable during editing so existing links remain stable.
 - The edit endpoint requires an authenticated administrator with `content.write`.
-- No production database mutation, secret access, permission change, deployment, or merge was performed.
+- No production database mutation, secret access, permission change, or deployment was performed. The verified implementation was merged to main in PR #173.
 
 ### Verification
-- **Automated tests:** not run by design during implementation; deferred to Phase 17 final acceptance.
-- **Syntax/build/runtime:** not verified in this session.
-- **CI:** backend and Node API workflows passed on the previous PR head; Next.js workflow failed at typecheck on that head due to the now-corrected import. Latest-head rerun pending.
-- **Status:** implemented; final verification pending.
+- **Automated tests:** targeted diary contract and API tests passed in the merged PR CI.
+- **Syntax/build/runtime:** verified by the latest-head CI workflows.
+- **CI:** Backend, Node API, Projects Center, and Next.js quality checks all passed on head ff1eea7; PR #173 merged as ea0d0a8.
+- **Status:** implemented, CI verified, and merged. Final cross-system acceptance remains in Phase 17.
 
 ### Next dependency
 Continue the next CMS/content lifecycle slice without duplicating the diary record model. Before adding a new content table, reconcile the migration lineage and Production/Staging schema through the roadmap's database governance phases.
@@ -61,7 +61,7 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 ## MGH-P6-JRN-002 — Atomic diary audit trail and revision history
 
 - **Phase:** 6 — CMS Core & Content Lifecycle
-- **Status:** IMPLEMENTED — CI VERIFICATION PENDING
+- **Status:** IMPLEMENTED — CI VERIFIED; FINAL ACCEPTANCE PHASE 17 PENDING
 - **Priority:** P1
 - **Branch:** feat/journal-audit-revision-history-2026-12-19
 - **Depends on:** MGH-P6-JRN-001 (PR #173)
@@ -85,14 +85,14 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 - Soft archive/restore remains blocked on migration-lineage reconciliation because Production has 13 ledger IDs while the current Staging branch has nine additional IDs (0014–0022). Do not add a new migration until the canonical sequence is reconciled.
 
 ### Verification
-- CI is pending for this branch.
+- CI verified: Backend, Node API, Projects Center, and Next.js quality checks all passed on PR #175; merged in commit 6f7fe41.
 - No deployment or final acceptance claim is made.
 
 
 ## MGH-P6-JRN-003 — Reversible diary archive and restore
 
 - **Phase:** 6 — CMS Core & Content Lifecycle
-- **Status:** IMPLEMENTED — CI VERIFICATION PENDING
+- **Status:** IMPLEMENTED — CI VERIFIED; FINAL ACCEPTANCE PHASE 17 PENDING
 - **Priority:** P1
 - **Branch:** feat/journal-archive-restore-2026-12-19
 - **Depends on:** MGH-P6-JRN-001 (PR #173) and MGH-P6-JRN-002 (PR #175)
@@ -118,7 +118,42 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 - This avoids colliding with the nine Staging-only migration IDs (0014–0022) while preserving reversibility.
 
 ### Verification
-- CI is pending for this branch.
-- The SQL shapes for atomic diary create/update audit CTEs were parsed with read-only EXPLAIN on the Production schema; no statements were executed.
-- Archive/restore SQL still requires CI verification and isolated integration validation before acceptance.
+- CI verified: Backend, Node API, Projects Center, and Next.js quality checks all passed on PR #176; merged in commit d913b79.
+- Archive/restore, admin-list, public-feed, detail, and likes SQL shapes passed read-only EXPLAIN against both Production and Staging schemas; no statements were executed.
+- No Production/Staging writes or deployment occurred. Final end-to-end acceptance remains in Phase 17.
 - No deployment or final acceptance claim is made.
+
+
+## MGH-P6-ADM-001 — Unified administration control center
+
+- **Phase:** 6 — CMS Core & Content Lifecycle
+- **Status:** IMPLEMENTED — CI VERIFICATION PENDING
+- **Priority:** P1
+- **Branch:** feat/admin-central-control-center-2026-12-19-reconciled
+- **PR:** #177
+- **Dependencies:** MGH-P6-JRN-001, MGH-P6-JRN-002, MGH-P6-JRN-003
+- **Database changes:** none
+- **Production/Staging writes:** none
+- **Deployment:** none
+
+### Implemented changes
+1. Rebuilds the independent administration surface as a responsive RTL control center with grouped navigation and searchable sections.
+2. Adds a live dashboard using actual API summary counts and recent activity rather than fabricated metrics.
+3. Adds owner-scoped audit metadata and a live role/permission matrix.
+4. Restricts editor/analyst role reassignment to the owner and protects the owner role and self-role changes.
+5. Adds audit records for administrative account changes, content mutations, follower status, comment moderation, media operations, and contact inbox updates.
+6. Keeps the independent /messages/ inbox route separate from the static administration host's API surface.
+7. Adds browser acceptance capture at 375px and 1440px, including RTL drawer bounds and Escape-key close behavior.
+8. Carries forward diary revision history and reversible archive/restore actions from the merged journal lifecycle work.
+9. Adds server-side diary search, tag and archive-state filters, allowlisted ordering, bounded limits, and corresponding owner-admin controls.
+
+### Boundaries
+- Uses the existing Neon schema; no migration is added.
+- No Production or Staging data writes, secrets access, permission changes, or deployment.
+- No D1, Render, or infrastructure changes.
+- Public website routes and content are not redesigned by this admin-only slice.
+
+### Verification
+- Backend CI and Node API CI passed on the latest admin branch head.
+- Next.js and Projects Center checks are running for the latest branch head after the mobile drawer correction.
+- No merge or deployment claim is made until all required checks pass.

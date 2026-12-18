@@ -2,39 +2,58 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="لوحة الإدارة الآمنة لمنصة M.GH.AL لإدارة المحتوى والمشاريع والشهادات والمتابعين والتحليلات."><meta name="theme-color" content="#172b4d">
-<title>إدارة M.GH.AL</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/design-tokens.css"><link rel="stylesheet" href="/assets/admin.css">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="مركز التحكم الإداري الموحد لمنظومة M.GH.AL."><meta name="theme-color" content="#0B1220">
+<title>مركز إدارة M.GH.AL</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/design-tokens.css"><link rel="stylesheet" href="/assets/admin.css">
 </head>
 <body>
 <div class="admin-shell">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="/" aria-label="M.GH.AL">M.GH.AL <small>CONTROL CENTER</small></a>
-    <div class="side-label">مساحة الإدارة</div>
+    <a class="brand" href="/" aria-label="M.GH.AL">M.GH.AL <small>UNIFIED CONTROL CENTER</small></a>
+    <button id="sidebar-close" class="sidebar-close" type="button" aria-label="إغلاق القائمة">×</button>
+    <div class="sidebar-intro"><span class="side-label">مركز إدارة المنظومة</span><p>إدارة المحتوى والبيانات والتفاعل والصلاحيات من مكان واحد.</p></div>
     <nav id="nav" aria-label="التنقل الإداري">
-      <button class="nav-item active" data-view="dashboard">نظرة عامة</button>
-      <button class="nav-item" data-view="identity">الهوية الشخصية</button>
-      <button class="nav-item" data-view="projects">المشاريع</button>
-      <button class="nav-item" data-view="certificates">الشهادات</button>
-      <button class="nav-item" data-view="articles">المقالات</button>
-      <button class="nav-item" data-view="diaries">اليوميات</button>
-      <button class="nav-item" data-view="technologies">التقنيات</button>
-      <button class="nav-item" data-view="skills">المهارات</button>
-      <button class="nav-item" data-view="education">التعليم</button>
-      <button class="nav-item" data-view="achievements">الإنجازات</button>
-      <button class="nav-item" data-view="followers">المتابعون</button>
-      <button class="nav-item" data-view="comments">التعليقات</button>
-      <a class="nav-item" href="/admin/messages/" style="display:block;text-decoration:none">رسائل التواصل</a>
-      <button class="nav-item" data-view="analytics">التحليلات</button>
-      <button class="nav-item" data-view="media">مكتبة الوسائط</button>
-      <button class="nav-item" data-view="users">المستخدمون والصلاحيات</button>
+      <div class="nav-group"><span class="nav-group-title">الرئيسية</span><button class="nav-item active" data-view="dashboard"><span class="nav-icon">01</span>لوحة المعلومات</button></div>
+      <div class="nav-group"><span class="nav-group-title">الهوية والمحتوى</span>
+        <button class="nav-item" data-view="identity"><span class="nav-icon">02</span>الهوية الشخصية</button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">03</span>المشاريع</button>
+        <button class="nav-item" data-view="certificates"><span class="nav-icon">04</span>الشهادات والاعتمادات</button>
+        <button class="nav-item" data-view="articles"><span class="nav-icon">05</span>المقالات والنشر</button>
+        <button class="nav-item" data-view="diaries"><span class="nav-icon">06</span>اليوميات</button>
+        <button class="nav-item" data-view="education"><span class="nav-icon">07</span>التعليم</button>
+        <button class="nav-item" data-view="skills"><span class="nav-icon">08</span>المهارات</button>
+        <button class="nav-item" data-view="technologies"><span class="nav-icon">09</span>التقنيات</button>
+        <button class="nav-item" data-view="achievements"><span class="nav-icon">10</span>الإنجازات</button>
+      </div>
+      <div class="nav-group"><span class="nav-group-title">المجتمع والتواصل</span>
+        <button class="nav-item" data-view="followers"><span class="nav-icon">11</span>المتابعون</button>
+        <button class="nav-item" data-view="comments"><span class="nav-icon">12</span>إدارة التعليقات</button>
+        <a class="nav-item" href="/messages/"><span class="nav-icon">13</span>رسائل التواصل</a>
+      </div>
+      <div class="nav-group"><span class="nav-group-title">الملفات والحوكمة</span>
+        <button class="nav-item" data-view="media"><span class="nav-icon">14</span>مكتبة الوسائط</button>
+        <button class="nav-item" data-view="users"><span class="nav-icon">15</span>حسابات الإدارة</button>
+        <button class="nav-item" data-view="access"><span class="nav-icon">16</span>الأدوار والصلاحيات</button>
+        <button class="nav-item" data-view="audit"><span class="nav-icon">17</span>سجل التدقيق</button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">18</span>التحليلات</button>
+      </div>
     </nav>
-    <div class="sidebar-foot"><span class="status-dot"></span> اتصال المنصة <strong id="api-status">جارٍ الفحص</strong></div>
+    <div class="sidebar-foot"><span class="status-dot"></span><span>حالة اتصال API</span><strong id="api-status">جارٍ الفحص</strong></div>
   </aside>
-  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a><main id="main-content" class="main">
-    <header class="topbar"><button id="menu" class="icon-btn" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button><div><span class="eyebrow">M.GH.AL / ADMINISTRATION</span><h1 id="page-title">نظرة عامة</h1></div><div class="top-actions"><a href="/" target="_blank" rel="noopener">عرض الموقع ↗</a><button id="logout" class="btn btn-light hidden">تسجيل الخروج</button></div></header>
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
+  <main id="main-content" class="main">
+    <header class="topbar">
+      <button id="menu" class="icon-btn menu-toggle" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="page-heading"><span class="eyebrow">M.GH.AL / CENTRAL ADMINISTRATION</span><h1 id="page-title">لوحة المعلومات</h1></div>
+      <div class="top-actions">
+        <label class="admin-search"><span>بحث</span><input id="admin-search" type="search" placeholder="ابحث في أقسام الإدارة…" autocomplete="off"></label>
+        <button id="refresh-view" class="btn btn-light refresh-btn" type="button">تحديث البيانات</button>
+        <a href="/" target="_blank" rel="noopener">عرض الموقع ↗</a>
+        <button id="logout" class="btn btn-light hidden">تسجيل الخروج</button>
+      </div>
+    </header>
     <section id="auth-panel" class="auth-wrap">
       <div class="auth-card">
-        <div class="auth-mark">M.GH.AL</div><span class="eyebrow">SECURE ACCESS</span><h2 id="auth-title">تسجيل دخول الإدارة</h2><p id="auth-copy">استخدم حساب الإدارة المعتمد للوصول إلى لوحة التحكم.</p>
+        <div class="auth-mark">M.GH.AL</div><span class="eyebrow">SECURE OWNER ACCESS</span><h2 id="auth-title">تسجيل دخول الإدارة</h2><p id="auth-copy">استخدم حساب الإدارة المعتمد للوصول إلى مركز التحكم الموحد.</p>
         <form id="login-form"><label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required minlength="12"></label><button class="btn btn-primary" type="submit">دخول آمن</button></form>
         <form id="bootstrap-rotate-form" class="hidden"><label>رمز التهيئة الجديد الذي أعددته في إعدادات Vercel<input name="token" type="password" autocomplete="off" required minlength="32"></label><p class="api-state">أدخل الرمز الذي حفظته كسر Worker باسم OWNER_BOOTSTRAP_TOKEN. لا ترسله في المحادثة أو عبر رابط.</p><button class="btn btn-primary" type="submit">تدوير الرمز وتجهيز التهيئة</button></form>
         <form id="bootstrap-form" class="hidden"><label>رمز التهيئة لمرة واحدة<input name="token" type="password" autocomplete="off" required></label><label>اسم مالك المنصة<input name="displayName" required maxlength="120"></label><label>البريد الإلكتروني<input name="email" type="email" required maxlength="254"></label><label>كلمة مرور (12 حرفاً على الأقل)<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button class="btn btn-primary" type="submit">إنشاء حساب المالك</button></form>

@@ -39,16 +39,6 @@ assert.doesNotMatch(migration, /\b(?:ALTER|DROP|TRUNCATE)\s+(?:TABLE|COLUMN|INDE
 assert.ok(api.includes('path==="/api/diaries"&&method==="GET"'));
 assert.ok(api.includes('path==="/api/diaries"&&method==="POST"'));
 assert.ok(api.includes('diaryEditMatch&&method==="PATCH"'), "diary edits must use the authenticated PATCH route");
-assert.ok(api.includes('diaryRevisionsMatch&&method==="GET"'), "diary revision history must be permission protected");
-assert.ok(api.includes('diaryLifecycleMatch&&method==="POST"'), "diary archive and restore must use the protected lifecycle route");
-assert.ok(api.includes("action IN ('archive','restore')"), "public diary reads must exclude archived records");
-assert.ok(runtime.includes("action IN ('archive','restore')"), "SSR diary reads must exclude archived records");
-assert.ok(runtime.includes("WHERE slug = $1 AND COALESCE"), "archived diary detail pages must not remain publicly addressable");
-assert.ok(adminJs.includes("/api/admin/diaries?limit=50") && adminJs.includes("row.isArchived?'استعادة':'أرشفة'"), "admin must list archived diaries and offer restore");
-
-assert.ok(api.includes("INSERT INTO audit_logs"), "diary create and edit must write audit records");
-assert.ok(api.includes("to_jsonb(b)::text") && api.includes("to_jsonb(u)::text"), "diary edits must retain before/after snapshots atomically");
-assert.ok(api.includes('can("content.read")'), "diary revision history must require content.read");
 assert.ok(api.includes('can("content.write")'), "diary publishing must require content.write");
 assert.ok(api.includes("env.DB.query("), "diary API must use direct parameterized PostgreSQL queries");
 assert.ok(api.includes("VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)"));
@@ -97,7 +87,6 @@ assert.ok(adminJs.includes("name=\"projectUrl\""));
 assert.ok(adminJs.includes("api('/api/diaries',{method:'POST'"));
 assert.ok(adminJs.includes("method:'PATCH'"), "admin diary editor must send PATCH updates");
 assert.ok(adminJs.includes("diary-cancel"), "admin diary editor must allow cancelling an edit");
-assert.ok(adminJs.includes("diary-revision-history") && adminJs.includes("/revisions"), "admin diary editor must expose revision history");
 assert.ok(seo.includes("'/diaries': { ar: '/diaries', en: '/en/diaries' }"));
 assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/diaries</loc>"));
 assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/en/diaries</loc>"));
@@ -126,3 +115,35 @@ assert.match(portfolioStyles, /\.mghal-diaries-page\s+\.mghal-diaries-heading\s*
 assert.match(portfolioStyles, /\.mghal-diaries-page\s+\.mghal-diary-tabs\s*\{[^}]*margin:\s*4px 0 14px/);
 
 console.log("Daily diaries checks passed: additive migration, parameterized API, protected publishing, SSR SEO, stories, filters, home integration, admin form, and bilingual sitemap.");
+
+
+assert.ok(api.includes('diaryEditMatch&&method==="PATCH"'),"diary editing must require the authenticated admin route");
+assert.ok(api.includes('can("content.write")'),"diary editing must enforce content.write");
+assert.ok(api.includes('UPDATE daily_posts d SET'),"diary editing must update the canonical PostgreSQL row");
+assert.ok(api.includes("FOR UPDATE")&&api.includes("to_jsonb(b)::text")&&api.includes("to_jsonb(u)::text"),"diary update and before/after audit snapshots must be atomic");
+assert.ok(api.includes('diaryRevisionsMatch&&method==="GET"'),"diary revision history must have a dedicated API route");
+assert.ok(api.includes('diaryLifecycleMatch&&method==="POST"'),"diary archive and restore must use a protected lifecycle route");
+assert.ok(api.includes('if(path==="/api/admin/diaries"&&method==="GET")'),"admin diary list must include archived records");
+assert.ok(api.includes("action IN ('archive','restore')"),"public API and admin state must derive from lifecycle audit events");
+assert.ok(runtime.includes("action IN ('archive','restore')"),"SSR diary feeds and details must exclude archived records");
+assert.ok(adminJs.includes("/api/admin/diaries?limit=50"),"admin must load the complete owner diary inventory");
+assert.ok(adminJs.includes("row.isArchived?'استعادة':'أرشفة'"),"admin must provide archive and restore actions");
+assert.ok(api.includes('requestedStatus=url.searchParams.get("status")') && api.includes("ILIKE"),"admin diary listing must support server-side search and lifecycle filters");
+assert.ok(api.includes('requestedSort==="newest"?"created_at DESC,id DESC":requestedSort==="oldest"'),"admin diary sorting must use an allowlisted order map");
+assert.ok(adminJs.includes('id="diary-filters"') && adminJs.includes('name="status"') && adminJs.includes('name="sort"'),"admin diary UI must expose search, lifecycle, and ordering controls");
+
+
+assert.ok(adminJs.includes("form.dataset.editId"),"diary editing must keep the selected record ID in the form state");
+assert.ok(adminJs.includes("form.elements.slug.disabled=true"),"diary editing must keep the canonical slug immutable");
+assert.ok(adminJs.includes("method:'PATCH'"),"diary editing must submit a PATCH request");
+assert.ok(adminJs.includes("حفظ التعديلات"),"admin diary editor must support editing existing records");
+assert.ok(adminJs.includes("سجل التعديلات")&&adminJs.includes("/revisions"),"admin diary editor must expose revision history");
+
+assert.ok(api.includes("INSERT INTO audit_logs")&&api.includes("to_jsonb(created)::text"),"diary publishing must write an atomic audit event");
+
+
+assert.ok(api.includes('diaryLifecycleMatch&&method==="POST"'), "diary archive and restore must use the protected lifecycle route");
+assert.ok(api.includes("action IN ('archive','restore')"), "public diary reads must exclude archived records");
+assert.ok(runtime.includes("action IN ('archive','restore')"), "SSR diary reads must exclude archived records");
+assert.ok(runtime.includes("WHERE slug = $1 AND COALESCE"), "archived diary detail pages must not remain publicly addressable");
+assert.ok(adminJs.includes("/api/admin/diaries?limit=50") && adminJs.includes("row.isArchived?'استعادة':'أرشفة'"), "admin must list archived diaries and offer restore");

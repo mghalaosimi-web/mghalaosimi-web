@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 const html=readFileSync('public/admin/index.html','utf8');
 const js=readFileSync('public/assets/admin.js','utf8');
@@ -13,8 +14,8 @@ const mediaMigration=readFileSync('mghal-backend/migrations/0004_d1_media_storag
 const technologyMigration=readFileSync('mghal-backend/migrations/0005_technology_visibility.sql','utf8');
 const databaseContent=readFileSync('public/assets/database-content.js','utf8');
 const certificateSync=readFileSync('public/assets/certificate-sync.js','utf8');
-for(const view of ['dashboard','identity','projects','certificates','articles','technologies','skills','education','achievements','followers','comments','analytics','media','users'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
-for(const route of ['/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/media','/api/admin/users'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
+for(const view of ['dashboard','identity','projects','certificates','articles','diaries','technologies','skills','education','achievements','followers','comments','analytics','media','users','access','audit'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
+for(const route of ['/api/admin/audit-logs','/api/admin/access-control','/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/media','/api/admin/users'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
 assert.match(html,/name="robots" content="noindex,nofollow,noarchive"/);
 assert.ok(html.includes('id="bootstrap-rotate-form"'),'admin UI must expose the one-time token rotation form');
 assert.ok(js.includes('s.rotationRequired'),'admin UI must react to bootstrap rotation readiness');
@@ -38,3 +39,22 @@ assert.ok(readFileSync('public/knowledge.html','utf8').includes('published-artic
 console.log('Admin/platform tests passed: auth bootstrap, RBAC, content CRUD, users, followers, moderation, analytics, media adapter and bilingual article presentation.');
 
 assert.match(technologyMigration,/ADD COLUMN is_published/);assert.match(technologyMigration,/ADD COLUMN archived/);assert.match(apiHandler,/technologies:\[\"technologies\",\"is_published=1 AND archived=0\"\]/);assert.match(js,/\['archived','مؤرشف','checkbox'\]/);
+
+assert.ok(apiHandler.includes('/role$/)&&method==="PATCH"'),'role update route must be registered');
+assert.match(apiHandler,/Only the owner may change administrative roles/,'role changes must be owner-only');
+assert.match(apiHandler,/OWNER_ROLE_PROTECTED/,'the owner role must not be editable through role assignment');
+assert.match(apiHandler,/FROM audit_logs a LEFT JOIN admin_users/,'audit feed must use persisted audit records');
+assert.match(html,/data-view="audit"/,'audit navigation must be present');
+assert.match(html,/data-view="access"/,'access-control navigation must be present');
+execFileSync(process.execPath,['--check','public/assets/admin.js'],{stdio:'inherit'});
+console.log('Central admin control center checks passed: dashboard, audit, access-control, role assignment and existing content operations.');
+console.log('Admin browser bundle JavaScript syntax check passed.');
+
+assert.match(apiHandler,/action,resource_type,resource_id,before_json,after_json/,'audit records must capture privileged before/after state');
+assert.match(apiHandler,/"status_change","followers"/,'follower status changes must be audited');
+assert.match(apiHandler,/"moderate","comments"/,'comment moderation must be audited');
+assert.match(apiHandler,/"upload","media"/,'media uploads must be audited');
+assert.match(apiHandler,/"status_change","admin_user"/,'admin account status changes must be audited');
+
+assert.match(apiHandler,/if\(name===\"articles\"&&!data\.status\)data\.status=\"Published\"/,'article creation must default to publication unless an explicit state is selected');
+assert.match(js,/\['status','الحالة','select',true,\['Published','Draft','Scheduled','Archived'\]\]/,'article editor must default to the published state');
