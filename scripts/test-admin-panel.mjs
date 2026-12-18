@@ -14,7 +14,7 @@ const technologyMigration=readFileSync('mghal-backend/migrations/0005_technology
 const databaseContent=readFileSync('public/assets/database-content.js','utf8');
 const certificateSync=readFileSync('public/assets/certificate-sync.js','utf8');
 for(const view of ['dashboard','identity','projects','certificates','articles','diaries','technologies','skills','education','achievements','followers','comments','analytics','media','users','access','audit'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
-for(const route of ['/api/admin/audit-logs','/api/admin/access-control','/api/admin/access-control','/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/media','/api/admin/users'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
+for(const route of ['/api/admin/audit-logs','/api/admin/access-control','/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/media','/api/admin/users'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
 assert.match(html,/name="robots" content="noindex,nofollow,noarchive"/);
 assert.ok(html.includes('id="bootstrap-rotate-form"'),'admin UI must expose the one-time token rotation form');
 assert.ok(js.includes('s.rotationRequired'),'admin UI must react to bootstrap rotation readiness');
