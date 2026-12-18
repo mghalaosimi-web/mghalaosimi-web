@@ -22,9 +22,10 @@ const branches = [
   },
 ];
 
-export default function EcosystemOrganizations({ locale = 'ar' }: { locale?: Locale }) {
+export default function EcosystemOrganizations({ locale = 'ar', initialOrganizations }: { locale?: Locale; initialOrganizations?: any[] }) {
   const isEn = locale === 'en';
   const Arrow = isEn ? ArrowUpRight : ArrowUpLeft;
+  const visibleBranches = initialOrganizations?.length ? initialOrganizations.map((row) => ({ name: row.name_en, nameAr: row.name_ar, description: row.description_en || '', descriptionAr: row.description_ar || '', href: row.github_url, focus: Array.isArray(row.focus_en) ? row.focus_en.join(' · ') : '' })) : branches;
 
   return (
     <section className="mghal-ecosystem" aria-labelledby={isEn ? 'mghal-ecosystem-title-en' : 'mghal-ecosystem-title-ar'} dir={isEn ? 'ltr' : 'rtl'}>
@@ -43,7 +44,7 @@ export default function EcosystemOrganizations({ locale = 'ar' }: { locale?: Loc
         </Link>
       </div>
       <div className="mghal-ecosystem-grid">
-        {branches.map((branch, index) => (
+        {visibleBranches.map((branch, index) => (
           <article className="mghal-ecosystem-card" key={branch.href}>
             <div className="mghal-ecosystem-card-top">
               <span>0{index + 1} / M.GH.AL</span>
