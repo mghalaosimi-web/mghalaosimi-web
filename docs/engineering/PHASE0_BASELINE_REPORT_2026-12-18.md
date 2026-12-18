@@ -33,7 +33,7 @@ PR #163 remains open. Its document is being used as the execution reference unde
 - GitHub branch search returned 173 branch records, including `main`; all 172 non-main branches were compared against `main`.
 - Comparison result: 146 branches diverged from `main`, 24 were behind `main` with no unique commits, and two were ahead without being behind (`docs/mghal-single-source-of-truth-2026-12-18` and `feat/mghal-content-catalog-unification`). No branch was deleted, reset, merged or rewritten.
 - The open-PR search returned 25 open PRs at the time of the baseline query, including PR #163. PR #164 was created afterward to hold these supporting Phase 0 records, so it is not part of that original count.
-- All 25 baseline open-PR records were inspected for their stated scope, base/head metadata and current state. The inventory includes older feature stacks and PRs targeting non-main feature branches; these are not safe to batch-merge.
+- All 25 baseline open-PR records were inspected for stated scope, base/head metadata and current state. Their complete patch sets were retrieved and file-level footprints recorded in the [PR disposition register](PR_DISPOSITION_REGISTER_2026-12-18.md). Semantic hunk-by-hunk review remains open for overlapping/high-risk groups. The inventory includes older feature stacks and PRs targeting non-main feature branches; these are not safe to batch-merge.
 
 Representative branch evidence:
 - `feat/mghal-content-catalog-unification`: 107 commits ahead of `main`, zero behind; 55 changed files.
