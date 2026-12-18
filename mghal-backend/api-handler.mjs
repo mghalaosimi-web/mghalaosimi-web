@@ -1,3 +1,4 @@
+import { handleAdminReports } from "./admin-reports.mjs";
 import { handleAdminMedia } from "./admin-media.mjs";
 import { handleAdminRecords } from "./admin-records.mjs";
 
@@ -157,6 +158,8 @@ export default {
   if(adminRecordsResponse)return adminRecordsResponse;
   const adminMediaResponse=await handleAdminMedia({path,method,request,current,can,q,out,fail,headers,env});
   if(adminMediaResponse)return adminMediaResponse;
+  const adminReportsResponse=await handleAdminReports({path,method,url,current,can,q,headers,fail});
+  if(adminReportsResponse)return adminReportsResponse;
 
    const projectFollowMatch=path.match(/^\/api\/public\/projects\/([a-z0-9-]+)\/follow$/);
    if(projectFollowMatch&&(method==="POST"||method==="DELETE")){
