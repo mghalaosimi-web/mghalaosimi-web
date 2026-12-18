@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "siteOrigin": "https://mghalaosimi-web.vercel.app",
-  "reviewedAt": "2026-12-13",
+  "reviewedAt": "2026-12-19",
   "projects": [
     {
       "id": "waynah",
@@ -1643,6 +1643,114 @@
         ]
       },
       "operatingSystem": "As documented in repository README"
+    },
+    {
+      "id": "mghal-webpilot",
+      "slug": "mghal-webpilot",
+      "title": {
+        "ar": "M.GH.AL WebPilot",
+        "en": "M.GH.AL WebPilot"
+      },
+      "summary": {
+        "ar": "منصة لأتمتة المتصفح والتكامل مع مضيفات الذكاء الاصطناعي عبر MCP، توثق استخدام Playwright للأتمتة الحتمية وStagehand الاختياري للمهام المدعومة بالذكاء الاصطناعي، مع منفذ مهام وسياسة للتحقق من عناوين المواقع.",
+        "en": "A browser automation and MCP integration platform documenting deterministic Playwright automation, optional AI-assisted Stagehand actions, an ordered task runner, and URL destination controls."
+      },
+      "problem": {
+        "ar": "تحتاج أدوات أتمتة المتصفح إلى تنفيذ منظم للخطوات، وواجهة موحدة لمضيفات MCP، وحدود واضحة للوجهات التي يسمح للمتصفح بالتفاعل معها.",
+        "en": "Browser automation needs ordered execution, a consistent interface for MCP hosts, and explicit controls over which destinations the browser may interact with."
+      },
+      "goal": {
+        "ar": "توفير منصة مستقلة لأتمتة Chromium وإتاحة أدوات المتصفح لمضيفات MCP، مع إبقاء استخدام Stagehand اختيارياً وتوثيق حدود الأمان.",
+        "en": "Provide an independent Chromium automation platform and expose browser tools to MCP hosts, while keeping Stagehand optional and documenting security boundaries."
+      },
+      "audience": {
+        "ar": "مطورو البرمجيات ومستخدمو مضيفات MCP الذين يحتاجون إلى أتمتة متصفح محكومة وقابلة للتتبع.",
+        "en": "Software developers and MCP-host users who need controlled, traceable browser automation."
+      },
+      "value": {
+        "ar": "يجمع المشروع بين أتمتة Playwright الحتمية، وطبقة اختيارية للمساعدة بالذكاء الاصطناعي، ومنفذ مهام مرتب، وأدوات تفاعل قابلة للاستخدام من مضيفات MCP.",
+        "en": "The project combines deterministic Playwright automation, an optional AI-assisted layer, an ordered task runner, and browser interaction tools usable from MCP hosts."
+      },
+      "category": {
+        "ar": "مشروع برمجي",
+        "en": "Software project"
+      },
+      "categoryKey": "software",
+      "status": {
+        "ar": "تنفيذ الأدوات وتغطية CI موثقان في README · اختبار الاتصال بمضيف MCP المحلي مطلوب",
+        "en": "Tool implementation and CI coverage documented in README · local MCP host acceptance pending"
+      },
+      "statusKey": "in-development",
+      "visibility": {
+        "ar": "مستودع GitHub عام",
+        "en": "Public GitHub repository"
+      },
+      "repository": "https://github.com/mghalaosimi-web/mghal-webpilot",
+      "relatedRepositories": [],
+      "cover": "/assets/projects/project-placeholder.svg",
+      "coverAlt": {
+        "ar": "غلاف توضيحي للمشروع؛ لا يمثل لقطة شاشة فعلية.",
+        "en": "Illustrative project cover; not an actual application screenshot."
+      },
+      "technologies": [
+        "Node.js",
+        "TypeScript",
+        "Playwright",
+        "Stagehand",
+        "MCP"
+      ],
+      "features": [
+        {
+          "ar": "أتمتة Chromium باستخدام Playwright لتنفيذ التنقل والنقر والكتابة واستخراج المعلومات والتقاط الصور.",
+          "en": "Chromium automation with Playwright for navigation, clicking, typing, extraction and screenshots."
+        },
+        {
+          "ar": "أدوات MCP عبر stdio وStreamable HTTP لمضيفات متوافقة.",
+          "en": "MCP tools over stdio and Streamable HTTP for compatible hosts."
+        },
+        {
+          "ar": "منفذ مهام ينفذ خطوات المتصفح بترتيب واضح ويسجل النتائج.",
+          "en": "A task runner that executes browser steps in order and records outcomes."
+        },
+        {
+          "ar": "طبقة اختيارية لاستخدام Stagehand في الإجراءات والاستخراج المدعوم بالذكاء الاصطناعي.",
+          "en": "An optional Stagehand adapter for AI-assisted browser actions and extraction."
+        },
+        {
+          "ar": "قواعد للتحقق من عناوين المواقع وقائمة سماح للمضيفين.",
+          "en": "URL validation rules and an explicit host allowlist."
+        }
+      ],
+      "architecture": {
+        "ar": "يعتمد التنفيذ الحتمي على Playwright وChromium. يعمل Stagehand الاختياري في جلسة متصفح يديرها SDK الخاص به. تعرض طبقة MCP الأدوات عبر stdio أو Streamable HTTP، بينما ينفذ Task Runner الخطوات المرتبة ويسجل نتائجها. توثيق README ينبه إلى أن جلسة Stagehand لا تشترك حالياً في معترض الطلبات نفسه المستخدم في Playwright.",
+        "en": "Deterministic automation uses Playwright and Chromium. Optional Stagehand actions run in an SDK-managed browser session. The MCP layer exposes tools over stdio or Streamable HTTP, while the Task Runner executes ordered steps and records outcomes. The README notes that Stagehand does not currently share Playwright's request interceptor."
+      },
+      "gallery": [],
+      "docs": "https://github.com/mghalaosimi-web/mghal-webpilot/blob/main/README.md",
+      "deploymentReference": null,
+      "evidence": {
+        "ar": [
+          "مستودع GitHub عام: https://github.com/mghalaosimi-web/mghal-webpilot",
+          "README يوثق الأدوات والبنية ومتطلبات التشغيل وحدود الأمان.",
+          "README يصف نطاق فحوص CI؛ لم يُجرِ هذا السجل اختبار اتصال محلي بمضيف MCP."
+        ],
+        "en": [
+          "Public GitHub repository: https://github.com/mghalaosimi-web/mghal-webpilot",
+          "README documents tools, architecture, setup requirements and security boundaries.",
+          "README describes CI coverage; this catalogue entry does not claim local MCP-host acceptance."
+        ]
+      },
+      "notes": {
+        "ar": [
+          "لا يتجاوز المشروع المصادقة أو CAPTCHA أو paywalls أو ضوابط الوصول.",
+          "تحذير README: جلسة Stagehand لا تستخدم حالياً معترض طلبات Playwright نفسه؛ ينبغي تشغيلها في بيئة موثوقة ومعزولة."
+        ],
+        "en": [
+          "The project does not bypass authentication, CAPTCHAs, paywalls or access controls.",
+          "README caution: Stagehand does not currently use the same Playwright request interceptor; enable it only in a trusted, isolated environment."
+        ]
+      },
+      "operatingSystem": "Node.js 22+, npm 10+, Chromium via Playwright"
     }
   ]
 }
