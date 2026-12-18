@@ -65,6 +65,17 @@ describe("admin media governance service", () => {
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO media("))).toBe(false);
   });
 
+  it("rejects active SVG content and external resource references", async () => {
+    const api = harness();
+    const form = new FormData();
+    form.append("alt_ar", "رسم");
+    form.append("alt_en", "Graphic");
+    form.append("file", new File(['<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'], "unsafe.svg", { type: "image/svg+xml" }));
+    const response = await api.call("/api/admin/media", "POST", new Request("https://api.example.test/api/admin/media", { method: "POST", body: form }));
+    expect(response?.status).toBe(400);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO media("))).toBe(false);
+  });
+
   it("stores signed uploads with checksum, rights metadata and a first revision", async () => {
     const api = harness();
     const form = new FormData();
