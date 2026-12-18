@@ -16,7 +16,7 @@ export async function generateMetadata():Promise<Metadata>{
   title,
   description,
   alternates:localizedAlternates('/about',en?'en':'ar'),
-  ...localizedSocialMetadata('/about',en?'en':'ar',title,description,'/profile-gallery/mghal-cultural-portrait-2026.png',en?'Mohammed Ghaleb Alaosimi':'محمد غالب ناصر العصيمي'),
+  ...localizedSocialMetadata('/about',en?'en':'ar',title,description,'/profile-gallery/mghal-official-portrait-2026.png',en?'Mohammed Ghaleb Alaosimi':'محمد غالب ناصر العصيمي'),
  };
 }
 export default async function AboutPage({searchParams}:{searchParams?:Promise<{track?:string}>}){
