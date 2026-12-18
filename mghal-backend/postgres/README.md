@@ -32,12 +32,23 @@ The historical 2026-11-11 checkpoint in earlier project notes reported 28 tables
 - The migration adds two Cisco badges, the Shiraa hackathon completion record and workshops WS06–WS09, plus a partial unique index for non-null credential IDs. No existing rows were deleted.
 - Pre-migration backup branch: `credentials-sync-pre-migration-backup-2026-12-17` (`br-flat-tree-b908elos`); validation branch: `credentials-sync-validation-2026-12-17` (`br-shiny-rain-b92otew0`).
 
+## Catalog unification staging checkpoint — 2026-12-18
+
+The following work is isolated to the Neon staging branch and must not be interpreted as a Production migration:
+
+- Project: `billowing-snow-49569906`; database: `mghal_portfolio`.
+- Staging branch: `mghal-content-catalog-staging-2026-12-18` (`br-plain-thunder-b9zubygw`).
+- Staging migrations applied: `0014` through `0022`, including the public catalog, bilingual credential metadata, identity/institution normalization, unified skill catalog, and project division/ownership reconciliation.
+- The project ownership reconciliation keeps 9 personal projects in the personal division, 5 Business Systems projects in `business-systems`, and 5 Education & Technology projects in `education-technology`. The sourced automation project remains `upstream_based`; CampusOS remains `shared`.
+- Staging catalog verification: 19 visible projects, 2 organizations, 10 organization repositories, 2 institutions, 33 credentials, 39 technical skills, 84 Credly wallet skills, 3 learning-progress records, 12 CV sections, and 7 public profile links.
+- Production remains unchanged at its separately recorded 13 migration rows. Do not replay migrations `0014`–`0022` against Production without a separate review and explicit approval.
+
 ## Migration source layout and operational caution
 
 The repository has two overlapping SQL directories:
 
 - `mghal-backend/migrations/`: historical identifiers 0002–0006, including the legacy-named `0004_d1_media_storage.sql`.
-- `mghal-backend/postgres/`: clean-database baseline `0001_initial.sql`, plus PostgreSQL files 0006–0013.
+- `mghal-backend/postgres/`: clean-database baseline `0001_initial.sql`, plus PostgreSQL files 0006–0022 (0006–0013 are the prior Production history; 0014–0022 are currently staging-only).
 - The 0006 PostgreSQL migration filename is present in both directories.
 - The production ledger records nine IDs, but the repository does not yet present one clearly authoritative, complete source sequence and canonical migration runner.
 
