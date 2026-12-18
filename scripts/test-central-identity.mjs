@@ -42,6 +42,20 @@ for(const [label,source] of [['Arabic CV',arCv],['English CV',enCv]]) {
 assert.ok(arCv.includes('/profile-gallery/mghal-official-portrait-2026.png')&&enCv.includes('/profile-gallery/mghal-official-portrait-2026.png'),'Both CV editions must use the approved official portrait.');
 assert.ok(!home.includes("href='/profile'")&&!about.includes("href='/profile'"),'The implementation must not introduce a /profile route.');
 
+const metadataConsumers=[
+  ['Photos','../app/photos/page.tsx'],
+  ['Posts','../app/posts/page.tsx'],
+  ['Diaries','../app/diaries/page.tsx'],
+  ['Skills','../app/skills/page.tsx'],
+  ['Projects','../app/projects/page.tsx'],
+  ['Research','../app/research/page.tsx']
+];
+for(const [label,path] of metadataConsumers) {
+ const source=read(path);
+ assert.ok(source.includes("import {canonicalIdentity} from '../../lib/identity'"),label+' metadata must import the canonical identity source');
+ assert.ok(source.includes('canonicalIdentity.names.en')&&source.includes('canonicalIdentity.names.arCommon'),label+' metadata must use canonical Arabic and English names');
+}
+
 const publicConsumers=[
   ['Arabic homepage','../app/page.tsx',"canonicalIdentity.links.github", "canonicalIdentity.links.linkedin", "canonicalIdentity.links.orcid", "canonicalIdentity.links.credly"],
   ['English homepage','../app/HomePageEnglish.tsx',"canonicalIdentity.links.github", "canonicalIdentity.links.linkedin", "canonicalIdentity.links.orcid", "canonicalIdentity.links.credly"],
