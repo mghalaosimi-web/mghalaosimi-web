@@ -139,3 +139,42 @@ The following review is based on current PR metadata and selected file-level pat
 - PRs #109 and #16 are overlapping generations of the Google identity feature with different runtime assumptions and base branches.
 - PRs #115 and #134 overlap on certificate URL/sitemap/SEO behavior; #134 additionally removes a PR CI trigger.
 - None of these PRs has been approved for integration by this review. Each remains subject to fresh exact-head checks and complete regression evidence.
+
+
+## 8. Open PR inventory refresh — 2026-12-18
+
+A fresh repository-wide open-pull-request query returned 25 open PRs. This is the current inventory at the snapshot; all remain unmerged unless a later live check proves otherwise.
+
+| PR | Head | Base | Disposition |
+|---:|---|---|---|
+| 165 | `fix/phase0-portrait-matrix-assertion-2026-12-18` | main | Ready for review; no exact-head Actions run returned; Vercel build-rate-limit status |
+| 164 | `docs/phase0-baseline-architecture-2026-12-18` | main | Draft; documentation only; no exact-head Actions run; Vercel build-rate-limit status |
+| 163 | `docs/mghal-single-source-of-truth-2026-12-18` | main | Open, non-draft; canonical roadmap source; not merged |
+| 134 | `fix/seo-canonical-sitemap-alias` | main | Draft; removes PR trigger from live-production smoke workflow; do not merge as-is |
+| 115 | `fix/official-profile-portrait-all-surfaces` | main | Draft; portrait provenance and route/SEO overlap require separation and proof |
+| 111 | `vercel/install-and-configure-vercel-w-g2dsx0` | main | Draft; broad legacy static-page rewrite plus Vercel Analytics dependency/integration; split and verify route/SEO/static-output parity before acceptance |
+| 109 | `feat/google-backed-follow-header-cta` | main | Draft; consent reactivation, transactional merge, PostgreSQL compatibility and OAuth E2E gates open |
+| 87 | `feat/phase-3-credentials-main` | main | Draft; credential phase contribution; must be reconciled with current credential source-of-truth and active Phase 0 data evidence |
+| 85 | `feat/phase-2-compact-community` | main | Open; community/follow surface; depends on identity/consent API contract review |
+| 83 | `feat/phase-1-mobile-shell-theme-back-v2` | main | Open; UI integration; route and accessibility regression proof required |
+| 78 | `fix/phase1-postdeploy-accessibility-assets-2026-11-26` | main | Open; historical post-deploy fix; revalidate exact head against current main and assets |
+| 72 | `feat/mghal-ui-ux-parallel-2026-11-22` | main | Draft; overlaps broader shell/navigation changes; isolate unique fixes before integration |
+| 70 | `feat/public-pages-figma-alignment-2026-11-22` | main | Draft; design audit contribution; documentation/visual acceptance needed |
+| 47 | `feat/mghal-knowledge-hub-2026-11-15` | `fix/english-project-routes-hreflang-2026-11-15` | Draft; non-main base; do not merge until retarget/rebase and full route review |
+| 41 | `fix/privacy-catalog-and-project-routes-2026-11-14` | main | Open; legacy React route migration; verify privacy visibility and all route redirects before acceptance |
+| 31 | `recovery/phase1-history-architecture-2026-11-10` | `fix/vercel-native-neon-api` | Draft; historical recovery documentation, not current mainline implementation |
+| 26 | `audit/phase1-mghal-arfat-2026-11-08` | `feat/node-postgres-backend-2026-11-08` | Draft; historical audit against legacy base; preserve evidence, not a mainline merge candidate |
+| 22 | `fix/mghal-official-light-brand-system-2026-11-07` | main | Draft; visual system contribution; verify against current official tokens before integration |
+| 21 | `design/extra-reference-styling-2026-11-07` | main | Draft; historical styling contribution; compare against current design system and avoid broad legacy override |
+| 16 | `feat/mghal-google-identity-linking-2026-11-07` | `feat/mghal-social-engagement-2026-11-07` | Draft; historical Worker implementation, not compatible by assumption with current Vercel/Neon runtime |
+| 15 | `feat/mghal-social-engagement-2026-11-07` | `feat/mghal-ai-platform-free-tier-2026-11-06` | Draft; legacy stacked base; preserve for history, isolate any still-needed logic |
+| 14 | `feat/mghal-ai-platform-free-tier-2026-11-06` | `fix/owner-bootstrap-proxy-2026-11-06` | Draft; legacy stacked base; not a mainline integration candidate without architecture review |
+| 12 | `feat/mghal-credentials-projects-expansion-2026-11-05` | `feat/mghal-complete-platform-2026-11-01` | Draft; legacy stacked base; reconcile data and routes before extracting content |
+| 11 | `fix/mghal-dual-deploy-hardening-2026-11-05` | `feat/mghal-complete-platform-2026-11-01` | Draft; legacy dual-deploy hardening; reconcile against Vercel-only deployment direction |
+| 10 | `feat/mghal-visual-redesign-completion-2026-11-04` | `feat/mghal-complete-platform-2026-11-01` | Draft; historical design branch; no wholesale merge |
+| 9 | `feat/mghal-visual-redesign-2026-11-03` | `feat/mghal-complete-platform-2026-11-01` | Draft; historical design branch; no wholesale merge |
+| 8 | `feat/mghal-complete-platform-2026-11-01` | `fix/site-quality-audit-2026-10-31` | Open; historical platform build; do not merge without source and runtime reconciliation |
+| 5 | `fix/site-quality-audit-2026-10-31` | main | Draft; historical audit contribution; extract only still-valid evidence/fixes |
+| 4 | `feat/profile-media-and-credentials` | main | Draft; old profile-media/credential work; overlaps newer credential and portrait PRs |
+
+The classifications above are risk dispositions, not approvals or merge instructions. The exact branch and PR head metadata must be refreshed immediately before any later integration.
