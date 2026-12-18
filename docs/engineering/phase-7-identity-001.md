@@ -17,17 +17,20 @@
 3. Centralized the English names:
    - Mohammed Ghaleb Alaosimi
    - Mohammed Alaosimi
-4. Centralized the M.GH.AL brand, approved public role, Information Technology academic field, Al-Manar institution name, Yemen location, official portrait path, and public account links.
+4. Centralized the M.GH.AL brand, approved public role, Information Technology academic field, Al-Manar institution name, Yemen location, official portrait path, ORCID identifier, and public account links.
 5. Updated homepage and About metadata to consume the canonical identity source instead of maintaining separate descriptions.
-6. Updated Person JSON-LD to use the canonical name variants, public links, role, institution and portrait.
-7. Aligned the Arabic and English CV Person structured data with the same public name variants.
-8. Added `scripts/test-central-identity.mjs` and wired it into the build script.
-9. Updated the existing structured-data regression assertions to check the canonical source.
+6. Connected the Arabic and English homepage, shared site header, footer links, and contact channels to canonical public profile URLs.
+7. Updated the Arabic and English CV headings/metadata and moved both CV portraits to the approved official portrait asset.
+8. Recorded the approved portrait's repository blob SHA and updated the responsive CV regression assertions.
+9. Added the canonical identity test to the build chain and updated the master roadmap with the partial implementation state.
+10. Updated Person JSON-LD to use the canonical name variants, public links, role, institution, name parts, ORCID identifier, and portrait.
+11. Aligned the Arabic and English CV Person structured data with the same public name variants.
+12. Updated the existing structured-data regression assertions to check the canonical source.
 
 ## Deliberately not changed
 
 - No new `/profile` route was created. `/about` remains the canonical profile page.
-- No profile image was replaced or generated.
+- No image was generated, deleted, or overwritten. The owner-approved `mghal-official-portrait-2026.png` asset is now the primary image across both homepages, About social metadata, and both CV editions; the prior cultural portrait remains archived in the repository.
 - No education dates, academic status, or identity-profile database rows were overwritten. Existing database identity and education records are older than the current approved public wording and require a source reconciliation.
 - No new database table or migration was introduced.
 - No administrator API fields were added for aliases, social links, CV sections, or CV versions.
