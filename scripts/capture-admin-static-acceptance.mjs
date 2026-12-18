@@ -35,6 +35,31 @@ try{
     await page.waitForSelector('#login-form',{state:'visible'});
     assert.equal(await page.locator('#nav [data-view]').count(),18,'All current management sections must be present in the navigation.');
     assert.equal(await page.locator('#api-status').textContent(),'متصل','The mocked readiness indicator must render. Browser errors: '+pageErrors.join(' | '));
+    // Theme preference must toggle and survive a full page reload.
+    const themeButton=page.locator('#theme-toggle');
+    await themeButton.click();
+    assert.equal(await page.locator('body').getAttribute('data-theme'),'dark','Theme toggle must activate dark mode.');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('mghal-admin-theme')),'dark','Dark theme choice must persist.');
+    await page.reload({waitUntil:'networkidle'});
+    await page.waitForSelector('#login-form',{state:'visible'});
+    assert.equal(await page.locator('body').getAttribute('data-theme'),'dark','Saved dark theme must restore after reload.');
+    await themeButton.click();
+    assert.equal(await page.locator('body').getAttribute('data-theme'),'light','Theme toggle must return to light mode.');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('mghal-admin-theme')),'light','Light theme choice must persist.');
+    // Navigation search must filter entries and restore them when cleared.
+    const search=page.locator('#admin-search');
+    await search.fill('الشهادات');
+    assert.equal(await page.locator('#nav [data-view="certificates"]:visible').count(),1,'Search must retain the matching certificate view.');
+    assert.equal(await page.locator('#nav [data-view="projects"]:visible').count(),0,'Search must hide non-matching views.');
+    await search.fill('');
+    assert.equal(await page.locator('#nav [data-view]').count(),18,'Clearing search must restore all management views.');
+    // Hash navigation must stay synchronized with browser back/forward controls.
+    await page.locator('#nav [data-view="projects"]').click();
+    assert.equal(new URL(page.url()).hash,'#projects','Selecting a view must update the URL hash.');
+    await page.locator('#nav-back').click();
+    await page.waitForFunction(()=>location.hash!=='#projects');
+    await page.locator('#nav-forward').click();
+    await page.waitForFunction(()=>location.hash==='#projects');
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
     assert.equal(overflow,false,'Admin shell must not overflow horizontally at '+viewport.id+'px.');
     if(viewport.id==='375'){
