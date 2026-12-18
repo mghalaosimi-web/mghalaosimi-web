@@ -36,7 +36,7 @@ function projectName(slug:string,en:boolean){
  };
  return names[slug]?.[en?1:0]||slug.split("-").map(x=>x[0]?.toUpperCase()+x.slice(1)).join(" ");
 }
-function toStory(post:RailPost):StoryViewerItem{return{id:"post-"+post.id,src:post.imageUrl||"/profile-gallery/mghal-reading-portrait-2026.jpg",titleAr:post.title,titleEn:post.title,altAr:post.body,altEn:post.body,mediaType:post.mediaType||"image",detailUrl:post.projectUrl||"/diaries#"+post.slug,shareUrl:"/diaries#"+post.slug}}
+function toStory(post:RailPost):StoryViewerItem{return{id:"post-"+post.id,src:post.imageUrl||"/profile-gallery/mghal-reading-portrait-2026.jpg",titleAr:post.title,titleEn:post.title,altAr:post.body,altEn:post.body,mediaType:post.mediaType||"image",detailUrl:post.projectUrl||"/diaries/"+post.slug,shareUrl:"/diaries/"+post.slug}}
 export default function StoryRail({en=false,posts=[]}:Props){
  const [open,setOpen]=useState(false),[activeItems,setActiveItems]=useState<StoryViewerItem[]>([]),[followed,setFollowed]=useState<Set<string>>(new Set()),[visitorToken,setVisitorToken]=useState(""),[busy,setBusy]=useState<string|null>(null),[notice,setNotice]=useState("");
  const groups=useMemo(()=>{
