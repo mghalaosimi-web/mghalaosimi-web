@@ -35,6 +35,7 @@ assert.doesNotMatch(migration, /\b(?:ALTER|DROP|TRUNCATE)\s+(?:TABLE|COLUMN|INDE
 
 assert.ok(api.includes('path==="/api/diaries"&&method==="GET"'));
 assert.ok(api.includes('path==="/api/diaries"&&method==="POST"'));
+assert.ok(api.includes('diaryEditMatch&&method==="PATCH"'), "diary edits must use the authenticated PATCH route");
 assert.ok(api.includes('can("content.write")'), "diary publishing must require content.write");
 assert.ok(api.includes("env.DB.query("), "diary API must use direct parameterized PostgreSQL queries");
 assert.ok(api.includes("VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)"));
@@ -76,6 +77,8 @@ assert.ok(adminJs.includes("name=\"mediaType\""));
 assert.ok(adminJs.includes("name=\"isReel\""));
 assert.ok(adminJs.includes("name=\"projectUrl\""));
 assert.ok(adminJs.includes("api('/api/diaries',{method:'POST'"));
+assert.ok(adminJs.includes("method:'PATCH'"), "admin diary editor must send PATCH updates");
+assert.ok(adminJs.includes("diary-cancel"), "admin diary editor must allow cancelling an edit");
 assert.ok(seo.includes("'/diaries': { ar: '/diaries', en: '/en/diaries' }"));
 assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/diaries</loc>"));
 assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/en/diaries</loc>"));
