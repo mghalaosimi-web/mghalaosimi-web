@@ -1,3 +1,4 @@
+import {canonicalIdentity} from '../../lib/identity';
 import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import type {Metadata} from 'next';
 import {cookies} from 'next/headers';
@@ -7,8 +8,8 @@ export async function generateMetadata():Promise<Metadata>{
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
  const title=en?'Skills & Capabilities':'المهارات والقدرات';
  const description=en
-  ?'Mohammed Ghaleb Alaosimi’s skills in software development, systems engineering, data and application platforms.'
-  :'المهارات التقنية لمحمد غالب العصيمي في تطوير البرمجيات وهندسة الأنظمة والبيانات.';
+  ?'canonicalIdentity.names.en’s skills in software development, systems engineering, data and application platforms.'
+  :'المهارات التقنية لcanonicalIdentity.names.arCommon في تطوير البرمجيات وهندسة الأنظمة والبيانات.';
  return {
   title,
   description,
