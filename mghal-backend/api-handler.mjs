@@ -475,7 +475,8 @@ export default {
     "institution-repositories":["institution_repositories","is_published=1"],
     resume:["resume_sections","is_published=1"],
     "profile-links":["profile_links","is_published=1"],
-    "credly-wallet":["credly_skill_wallet","is_published=1"]
+    "credly-wallet":["credly_skill_wallet","is_published=1"],
+    "learning-progress":["learning_progress","is_published=1"]
    };
    const cfg=tables[name];if(!cfg)return fail(404,"RESOURCE_NOT_FOUND","Unknown resource");
    const cols={
@@ -483,8 +484,8 @@ export default {
     education:"id,institution,institution_ar,institution_id,degree,degree_ar,field_of_study,field_of_study_ar,location,start_date,end_date,status,description,description_ar,sort_order",
     skills:"id,name,locale,category,proficiency,sort_order",
     technologies:"id,name,category,logo_url,website_url",
-    projects:"id,slug,name,name_ar,locale,short_description,short_description_ar,description,description_ar,status,repository_url,repository_owner,repository_name,readme_url,live_url,category,category_ar,stack_json,division,evidence_level,ownership_type,cover_media_id,started_at,completed_at,sort_order,created_at,updated_at",
-    certificates:"id,slug,title,title_ar,title_en,issuer,issuer_ar,issuer_en,category,credential_id,issued_at,expires_at,verification_url,image_media_id,pdf_media_id,qr_url,description,description_ar,description_en,badge_image_url,source_file_url,preview_image_url,tags_ar,tags_en,badge_skills_ar,badge_skills_en,trainer,program,credential_kind,platform_date,team_name,project_name,sort_order,created_at,updated_at",
+    projects:"id,slug,name,name_ar,locale,short_description,short_description_ar,description,description_ar,status,label_ar,label_en,status_label_ar,status_label_en,repository_url,repository_owner,repository_name,readme_url,live_url,category,category_ar,stack_json,division,evidence_level,ownership_type,cover_media_id,started_at,completed_at,sort_order,created_at,updated_at",
+    certificates:"id,slug,title,title_ar,title_en,issuer,issuer_ar,issuer_en,category,credential_id,source_key,provider_key,display_date_ar,display_date_en,issued_at,expires_at,verification_url,image_media_id,pdf_media_id,qr_url,description,description_ar,description_en,badge_image_url,source_file_url,preview_image_url,tags_ar,tags_en,badge_skills_ar,badge_skills_en,trainer,program,credential_kind,platform_date,team_name,project_name,sort_order,created_at,updated_at",
     achievements:"id,slug,title,title_ar,title_en,description,description_ar,description_en,achieved_at,related_project_id,media_id,sort_order",
     organizations:"id,slug,name_en,name_ar,tagline_en,tagline_ar,description_en,description_ar,mission_en,mission_ar,github_url,website_url,logo_url,contact_email,focus_en,focus_ar,public_repository_count,project_count,sort_order,updated_at",
     "organization-repositories":"id,organization_id,repository_owner,repository_name,product_name_en,product_name_ar,repository_url,readme_url,category_en,category_ar,description_en,description_ar,status_en,status_ar,note_en,note_ar,default_branch,visibility,archived,stack_json,image_url,image_alt_en,linked_project_id,source_url,sort_order,updated_at",
@@ -493,12 +494,13 @@ export default {
     "institution-repositories":"id,institution_id,repository_owner,repository_name,product_name_en,product_name_ar,repository_url,readme_url,description_en,description_ar,stack_json,sort_order",
     resume:"id,section_key,locale,title,subtitle,body,content_json,source_url,sort_order,updated_at",
     "profile-links":"id,platform,label_en,label_ar,url,sort_order",
-    "credly-wallet":"id,name_en,name_ar,source_url,source_kind,sort_order"
+    "credly-wallet":"id,name_en,name_ar,source_url,source_kind,sort_order",
+    "learning-progress":"id,name_ar,name_en,progress_percent,duration,difficulty,course_url,sort_order,updated_at"
    };
    const locale=url.searchParams.get("locale")==="ar"?"ar":"en";
-   const publicOrder={identity:"locale ASC",education:"sort_order ASC",skills:"category ASC,sort_order ASC",projects:"sort_order ASC",certificates:"sort_order ASC",achievements:"sort_order ASC",technologies:"name ASC",organizations:"sort_order ASC","organization-repositories":"organization_id ASC,sort_order ASC",institutions:"sort_order ASC","institution-people":"institution_id ASC,sort_order ASC","institution-repositories":"institution_id ASC,sort_order ASC",resume:"sort_order ASC","profile-links":"sort_order ASC","credly-wallet":"sort_order ASC"};
+   const publicOrder={identity:"locale ASC",education:"sort_order ASC",skills:"category ASC,sort_order ASC",projects:"sort_order ASC",certificates:"sort_order ASC",achievements:"sort_order ASC",technologies:"name ASC",organizations:"sort_order ASC","organization-repositories":"organization_id ASC,sort_order ASC",institutions:"sort_order ASC","institution-people":"institution_id ASC,sort_order ASC","institution-repositories":"institution_id ASC,sort_order ASC",resume:"sort_order ASC","profile-links":"sort_order ASC","credly-wallet":"sort_order ASC","learning-progress":"sort_order ASC"};
    if(name==="projects"){
-    const sql="SELECT id,slug,CASE WHEN $1='ar' THEN COALESCE(NULLIF(name_ar,''),name) ELSE name END AS name,name_ar,locale,CASE WHEN $1='ar' THEN COALESCE(NULLIF(short_description_ar,''),short_description) ELSE short_description END AS short_description,short_description_ar,CASE WHEN $1='ar' THEN COALESCE(NULLIF(description_ar,''),description) ELSE description END AS description,description_ar,status,repository_url,repository_owner,repository_name,readme_url,live_url,category,category_ar,stack_json,division,evidence_level,ownership_type,cover_media_id,started_at,completed_at,sort_order,created_at,updated_at FROM projects WHERE is_published=1 AND is_visible_in_portfolio=1 AND status!='Archived' ORDER BY sort_order ASC LIMIT 100";
+    const sql="SELECT id,slug,CASE WHEN $1='ar' THEN COALESCE(NULLIF(name_ar,''),name) ELSE name END AS name,name_ar,locale,CASE WHEN $1='ar' THEN COALESCE(NULLIF(short_description_ar,''),short_description) ELSE short_description END AS short_description,short_description_ar,CASE WHEN $1='ar' THEN COALESCE(NULLIF(description_ar,''),description) ELSE description END AS description,description_ar,status,label_ar,label_en,status_label_ar,status_label_en,repository_url,repository_owner,repository_name,readme_url,live_url,category,category_ar,stack_json,division,evidence_level,ownership_type,cover_media_id,started_at,completed_at,sort_order,created_at,updated_at FROM projects WHERE is_published=1 AND is_visible_in_portfolio=1 AND status!='Archived' ORDER BY sort_order ASC LIMIT 100";
     const rows=await env.DB.query(sql,[locale]);return out({data:rows.rows,total:rows.rows.length,locale});
    }
    if(name==="resume"){
