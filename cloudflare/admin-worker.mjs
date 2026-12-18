@@ -2,8 +2,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // The admin UI is static-only. All authenticated data operations stay on
-    // the existing Vercel Node API, which owns the Neon PostgreSQL connection.
+    // Static assets are served directly by Cloudflare before this Worker runs.
+    // Unmatched paths (including API paths) are rejected; all authenticated
+    // data operations stay on the existing Vercel Node API and Neon database.
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
       return new Response('Not Found', {
         status: 404,
