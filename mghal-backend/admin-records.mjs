@@ -104,13 +104,118 @@ function decodePathValue(value) {
 }
 
 export async function handleAdminRecords({ path, method, url, request, current, can, q, out, fail }) {
-  if (!path.startsWith("/api/admin/records") && !path.startsWith("/api/admin/surveys/")) return null;
+  if (!path.startsWith("/api/admin/records") && !path.startsWith("/api/admin/surveys/") && !path.startsWith("/api/admin/localizations")) return null;
 
   const recordIdMatch = path.match(/^\/api\/admin\/records\/([^/]+)$/);
   const revisionsMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/revisions$/);
   const restoreMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/restore$/);
   const relationsMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/relations(?:\/([^/]+))?$/);
   const responsesMatch = path.match(/^\/api\/admin\/surveys\/([^/]+)\/responses$/);
+  const localizationIdMatch = path.match(/^\/api\/admin\/localizations\/([^/]+)$/);
+
+  if (path === "/api/admin/localizations/completeness" && method === "GET") {
+    if (!(await can("records.read")) && !(await can("localization.manage"))) {
+      return fail(403, "FORBIDDEN", "Missing localization read permission");
+    }
+    const rows = await q(
+      "SELECT namespace,entry_key,MAX(status) FILTER (WHERE locale='ar') AS ar_status," +
+      "MAX(status) FILTER (WHERE locale='en') AS en_status," +
+      "COUNT(*) FILTER (WHERE locale='ar') AS ar_rows,COUNT(*) FILTER (WHERE locale='en') AS en_rows " +
+      "FROM admin_localization_entries GROUP BY namespace,entry_key ORDER BY namespace,entry_key LIMIT 1000",
+    ).all();
+    const data = rows.results || [];
+    const total = data.length;
+    const complete = data.filter((row) => row.ar_status === "complete" && row.en_status === "complete").length;
+    return out({ data, total, complete, incomplete: total - complete, completionPercent: total ? Math.round((complete / total) * 100) : 0 });
+  }
+
+  if (path === "/api/admin/localizations" && method === "GET") {
+    if (!(await can("records.read")) && !(await can("localization.manage"))) {
+      return fail(403, "FORBIDDEN", "Missing localization read permission");
+    }
+    const namespace = String(url.searchParams.get("namespace") || "").slice(0, 80);
+    const locale = url.searchParams.get("locale") || "";
+    const status = url.searchParams.get("status") || "";
+    const search = String(url.searchParams.get("q") || "").trim().slice(0, 120);
+    if (locale && !["ar", "en"].includes(locale)) return fail(400, "VALIDATION_ERROR", "Invalid locale");
+    if (status && !["complete", "needs_review", "missing"].includes(status)) return fail(400, "VALIDATION_ERROR", "Invalid localization status");
+    const filters = [], params = [];
+    if (namespace) { filters.push("namespace=?"); params.push(namespace); }
+    if (locale) { filters.push("locale=?"); params.push(locale); }
+    if (status) { filters.push("status=?"); params.push(status); }
+    if (search) { filters.push("(entry_key ILIKE ? OR value ILIKE ?)"); params.push("%" + search + "%", "%" + search + "%"); }
+    const where = filters.length ? " WHERE " + filters.join(" AND ") : "";
+    const rows = await q(
+      "SELECT id,namespace,entry_key,locale,value,source,status,updated_by,updated_at FROM admin_localization_entries" +
+      where + " ORDER BY namespace,entry_key,locale LIMIT 500",
+      ...params,
+    ).all();
+    return out({ data: rows.results, total: rows.results.length });
+  }
+
+  if (path === "/api/admin/localizations" && method === "POST") {
+    if (!(await can("localization.manage"))) return fail(403, "FORBIDDEN", "Missing localization.manage permission");
+    const body = await request.json().catch(() => null);
+    const allowed = ["namespace", "entryKey", "locale", "value", "source", "status"];
+    if (!isPlainObject(body) || Object.keys(body).some((key) => !allowed.includes(key)) ||
+        typeof body.namespace !== "string" || !/^[a-z0-9_.-]{1,80}$/.test(body.namespace) ||
+        typeof body.entryKey !== "string" || !/^[a-z0-9_.-]{1,120}$/.test(body.entryKey) ||
+        !["ar", "en"].includes(body.locale) ||
+        typeof body.value !== "string" || body.value.length > 5000 ||
+        (body.status !== undefined && !["complete", "needs_review", "missing"].includes(body.status)) ||
+        (body.source !== undefined && body.source !== null && (typeof body.source !== "string" || body.source.length > 1000))) {
+      return fail(400, "VALIDATION_ERROR", "Invalid localization entry");
+    }
+    const status = body.status || "needs_review";
+    if (status === "complete" && !body.value.trim()) return fail(400, "VALIDATION_ERROR", "A complete translation requires a value");
+    const before = await q(
+      "SELECT * FROM admin_localization_entries WHERE namespace=? AND entry_key=? AND locale=? LIMIT 1",
+      body.namespace, body.entryKey, body.locale,
+    ).first();
+    const now = new Date().toISOString();
+    const row = await q(
+      "INSERT INTO admin_localization_entries(id,namespace,entry_key,locale,value,source,status,updated_by,updated_at) " +
+      "VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(namespace,entry_key,locale) DO UPDATE SET value=excluded.value,source=excluded.source,status=excluded.status,updated_by=excluded.updated_by,updated_at=excluded.updated_at RETURNING *",
+      crypto.randomUUID(), body.namespace, body.entryKey, body.locale, body.value, body.source || null, status, current.id, now,
+    ).first();
+    await q(
+      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
+      crypto.randomUUID(), current.id, before ? "update" : "create", "admin_localization_entries", row.id,
+      before ? JSON.stringify(before) : null, JSON.stringify(row),
+    ).run();
+    return out(row, before ? 200 : 201);
+  }
+
+  if (localizationIdMatch && method === "PATCH") {
+    if (!(await can("localization.manage"))) return fail(403, "FORBIDDEN", "Missing localization.manage permission");
+    const id = decodePathValue(localizationIdMatch[1]);
+    const body = await request.json().catch(() => null);
+    const allowed = ["value", "source", "status"];
+    if (!isPlainObject(body) || !Object.keys(body).length || Object.keys(body).some((key) => !allowed.includes(key)) ||
+        (body.value !== undefined && (typeof body.value !== "string" || body.value.length > 5000)) ||
+        (body.source !== undefined && body.source !== null && (typeof body.source !== "string" || body.source.length > 1000)) ||
+        (body.status !== undefined && !["complete", "needs_review", "missing"].includes(body.status))) {
+      return fail(400, "VALIDATION_ERROR", "Invalid localization update");
+    }
+    if (body.status === "complete" && body.value !== undefined && !body.value.trim()) {
+      return fail(400, "VALIDATION_ERROR", "A complete translation requires a value");
+    }
+    const before = await q("SELECT * FROM admin_localization_entries WHERE id=?", id).first();
+    if (!before) return fail(404, "NOT_FOUND", "Localization entry not found");
+    const keys = Object.keys(body);
+    const values = keys.map((key) => key === "value" ? body.value : body[key]);
+    const row = await q(
+      "UPDATE admin_localization_entries SET " + keys.map((key) => (key === "entryKey" ? "entry_key" : key) + "=?").join(",") +
+      ",updated_by=?,updated_at=? WHERE id=? RETURNING *",
+      ...values, current.id, new Date().toISOString(), id,
+    ).first();
+    await q(
+      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
+      crypto.randomUUID(), current.id, "update", "admin_localization_entries", id, JSON.stringify(before), JSON.stringify(row),
+    ).run();
+    return out(row);
+  }
+
 
   if (path === "/api/admin/records" && method === "GET") {
     if (!(await can("records.read"))) return fail(403, "FORBIDDEN", "Missing records.read permission");
