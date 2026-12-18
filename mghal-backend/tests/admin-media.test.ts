@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { File } from "node:buffer";
 // @ts-expect-error JavaScript service is validated by backend syntax and lint checks.
 import { handleAdminMedia } from "../admin-media.mjs";
 
