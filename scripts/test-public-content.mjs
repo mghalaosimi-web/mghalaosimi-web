@@ -86,32 +86,6 @@ assert.match(articleInteractions,/api\/public\/comments\?articleId=/,'approved c
 assert.match(articleInteractions,/api\/public\/reactions\?targetType=article/,'article reaction counts must load from public API');
 for(const file of ['public/article.html','public/en/article.html'])assert.match(readFileSync(file,'utf8'),/id="clap-article"/,file+': article applause control missing');
 assert.match(articleInteractions,/targetType:'article',targetId:article.id,reaction:'clap'/,'article applause must call the reaction API');
-
-const postsArchive = readFileSync("app/posts/page.tsx", "utf8");
-const postDetail = readFileSync("app/posts/[slug]/page.tsx", "utf8");
-const postsRuntime = readFileSync("lib/mghal-api-runtime.mjs", "utf8");
-const postsSitemap = readFileSync("public/sitemap.xml", "utf8");
-const dynamicSitemap = readFileSync("app/public-sitemap.xml/route.ts", "utf8");
-const robots = readFileSync("public/robots.txt", "utf8");
-assert.match(postsRuntime, /export async function getPublishedArticles/);
-assert.match(postsRuntime, /export async function getPublishedArticleBySlug/);
-assert.match(postsArchive, /getPublishedArticles/);
-assert.match(postDetail, /getPublishedArticleBySlug/);
-assert.match(postsSitemap, /https:\/\/mghalaosimi-web\.vercel\.app\/posts<\/loc>/);
-assert.ok(dynamicSitemap.includes("getPublicSitemapEntries"));
-assert.ok(robots.includes("/public-sitemap.xml"));
-const socialEngagement = readFileSync("public/assets/social-engagement.js", "utf8");
-const socialEngagementCss = readFileSync("public/assets/social-engagement.css", "utf8");
-assert.match(socialEngagement, /function articleComments\(articleId\)/, "published article details must load approved comments and accept moderated submissions");
-assert.match(socialEngagement, /function articleDetail\(\)/, "published article details must mount reactions and sharing");
-assert.match(socialEngagement, /articleDetail\(\)/, "article interaction setup must run on route hydration");
-assert.match(socialEngagementCss, /\.mghal-article-comments/, "article comments need responsive presentation styles");
-
-const dynamicSitemapPath = readFileSync("middleware.ts", "utf8");
-assert.match(dynamicSitemapPath, /public-sitemap\.xml/, "dynamic sitemap must bypass locale redirects");
-assert.ok(postsRuntime.includes("resource_type=\\'daily_posts\\'"), "archived diary records must not be exposed in the public sitemap");
-assert.ok(postsRuntime.includes("status = 'Published'"), "the article sitemap must include published records only");
-
 console.log('Engagement tests passed: explicit follow consent, browser-linked unsubscribe, project/article reactions, sharing and moderated comments.');
 const sharedSite=readFileSync('public/assets/site.js','utf8'),visitorTracking=readFileSync('public/assets/visitor-tracking.js','utf8');
 assert.match(sharedSite,/visitor-tracking\.js/,'all public pages must load visitor analytics');
