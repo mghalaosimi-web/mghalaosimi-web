@@ -44,12 +44,12 @@ The baseline search returned 25 open PRs. PR #164 was created afterward to hold 
 - PR #11 and #8 preserve older dual-host/D1 assumptions that must not override current Vercel + Neon constraints.
 - PR #41 is a large static-to-React route architecture proposal; its branch is substantially divergent and requires route-by-route review.
 
-## Current documentation PR
+## Current additional PRs created after the baseline snapshot
 
-- [PR #164](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/164) — Phase 0 supporting evidence, architecture and schema docs.
-- It is a Draft PR, documentation-only, based on current `main`.
-- It does not change the canonical roadmap PR #163.
-- It must not be merged without review.
+- [PR #164](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/164) — Draft, 18 documentation files supporting Phase 0 and architecture; 56 commits ahead of main; no GitHub Actions run returned for its head; Vercel check reports build-rate-limit.
+- [PR #165](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/165) — Draft, one test-only file correcting the deferred duplicate portrait assertion; one commit ahead of main; no GitHub Actions run returned for its head; Vercel check reports build-rate-limit.
+- Neither PR changes canonical roadmap PR #163.
+- Neither PR is merged; both require evidence/review before integration.
 
 ## Disposition vocabulary
 
