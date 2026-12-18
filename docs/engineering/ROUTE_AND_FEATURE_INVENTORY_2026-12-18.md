@@ -112,7 +112,13 @@ Current main does not expose the new Staging catalog tables through its generic 
 
 These are explicit integration gaps, not a reason to add another set of duplicated tables. Reconcile the unmerged catalog branch first.
 
-## 6. Acceptance requirements per route
+## 6. Live production route observations
+
+Read-only extraction on the canonical domain succeeded for Home, About, Projects, Organizations, EduNivora, WAYNAH detail, Credentials, credential detail, Skills, Research, Labs, Diaries and English Projects. The `/institutions` route returned 404 despite its presence in current main. This is a confirmed deployment mismatch requiring a route-specific investigation; no cause is assumed.
+
+Health and readiness endpoints returned healthy database status. Owner bootstrap status confirms an existing owner and no rotation requirement; no authentication attempt was made.
+
+## 7. Acceptance requirements per route
 
 For each route, record:
 - canonical URL and locale pair;
