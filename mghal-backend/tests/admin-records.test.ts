@@ -1,0 +1,154 @@
+import { describe, expect, it } from "vitest";
+// @ts-expect-error JavaScript service is validated by the backend TypeScript/lint/build checks.
+import { handleAdminRecords } from "../admin-records.mjs";
+
+const owner = { id: "owner-1" };
+const sampleRecord = {
+  id: "record-1",
+  domain: "academic",
+  record_type: "subject",
+  slug: "systems-analysis",
+  title_ar: "تحليل وتصميم النظم",
+  title_en: "Systems Analysis and Design",
+  summary_ar: null,
+  summary_en: null,
+  body_ar: null,
+  body_en: null,
+  payload: {},
+  visibility: "public",
+  status: "published",
+  version: 1,
+  created_by: "owner-1",
+  updated_by: "owner-1",
+};
+
+function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read"], rows = [] } = {}) {
+  const calls: Array<{ sql: string; params: unknown[] }> = [];
+  const q = (sql: string, ...params: unknown[]) => {
+    calls.push({ sql, params });
+    return {
+      async first() {
+        if (sql.includes("INSERT INTO admin_records")) return sampleRecord;
+        if (sql.includes("SELECT * FROM admin_records WHERE id=? LIMIT 1")) return sampleRecord;
+        if (sql.includes("WITH previous AS")) return { ...sampleRecord, version: 2, status: "archived", visibility: "private" };
+        if (sql.includes("SELECT id FROM admin_records WHERE id=? AND domain='surveys'")) return { id: "survey-1" };
+        if (sql.includes("SELECT id FROM admin_records WHERE id=?")) return { id: params[0] };
+        return null;
+      },
+      async all() { return { results: rows }; },
+      async run() { return { success: true, meta: { changes: 1 } }; },
+    };
+  };
+  const can = async (permission: string) => permissions.includes(permission);
+  const out = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status });
+  const fail = (status: number, code: string, message: string) => out({ error: { code, message } }, status);
+  const call = (path: string, method: string, body?: unknown, query = "") => {
+    const request = new Request("https://api.example.test" + path + query, {
+      method,
+      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return handleAdminRecords({
+      path,
+      method,
+      url: new URL(request.url),
+      request,
+      current: owner,
+      can,
+      q,
+      out,
+      fail,
+    });
+  };
+  return { call, calls };
+}
+
+describe("admin structured record service", () => {
+  it("denies reads when the account lacks records.read", async () => {
+    const api = harness({ permissions: [] });
+    const response = await api.call("/api/admin/records", "GET");
+    expect(response?.status).toBe(403);
+    expect(api.calls).toHaveLength(0);
+  });
+
+  it("filters records by domain and type using bound parameters", async () => {
+    const api = harness({ rows: [sampleRecord] });
+    const response = await api.call("/api/admin/records", "GET", undefined, "?domain=academic&type=subject&status=published");
+    expect(response?.status).toBe(200);
+    const payload = await response?.json() as { total: number; data: unknown[] };
+    expect(payload.total).toBe(1);
+    expect(api.calls[0].sql).toContain("domain=?");
+    expect(api.calls[0].sql).toContain("record_type=?");
+    expect(api.calls[0].params.slice(0, 3)).toEqual(["academic", "subject", "published"]);
+  });
+
+  it("publishes owner-authored records immediately by default and writes a revision", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/records", "POST", {
+      domain: "academic",
+      recordType: "subject",
+      slug: "systems-analysis",
+      titleAr: "تحليل وتصميم النظم",
+      titleEn: "Systems Analysis and Design",
+    });
+    expect(response?.status).toBe(201);
+    const insert = api.calls.find((call) => call.sql.includes("INSERT INTO admin_records"));
+    expect(insert?.params).toContain("published");
+    expect(insert?.params).toContain("public");
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO admin_record_revisions"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
+  });
+
+  it("rejects unknown fields and malformed domains before writing", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/records", "POST", {
+      domain: "unknown",
+      recordType: "subject",
+      titleAr: "عنوان",
+      titleEn: "Title",
+      isAdmin: true,
+    });
+    expect(response?.status).toBe(400);
+    expect(api.calls).toHaveLength(0);
+  });
+
+  it("uses optimistic version checks for updates", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/records/record-1", "PATCH", {
+      expectedVersion: 1,
+      titleEn: "Updated title",
+    });
+    expect(response?.status).toBe(200);
+    expect(api.calls.some((call) => call.sql.includes("WITH previous AS") && call.sql.includes("version=version+1"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO admin_record_revisions"))).toBe(false);
+  });
+
+  it("archives records reversibly instead of hard-deleting them", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/records/record-1", "DELETE");
+    expect(response?.status).toBe(200);
+    expect(api.calls.some((call) => call.sql.includes("status='archived'") && call.sql.includes("visibility='private'"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("DELETE FROM admin_records"))).toBe(false);
+  });
+
+  it("restores archived records as private drafts requiring an explicit republish", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/records/record-1/restore", "POST");
+    expect(response?.status).toBe(200);
+    expect(api.calls.some((call) => call.sql.includes("status='draft',visibility='private'") && call.sql.includes("published_at=NULL"))).toBe(true);
+  });
+
+  it("does not expose private survey responses to ordinary content readers", async () => {
+    const api = harness({ permissions: ["records.read"] });
+    const response = await api.call("/api/admin/surveys/survey-1/responses", "GET");
+    expect(response?.status).toBe(403);
+    expect(api.calls).toHaveLength(0);
+  });
+
+  it("returns survey answers without exposing respondent hashes to authorized readers", async () => {
+    const api = harness({ rows: [{ id: "response-1", answers_json: { q1: "yes" } }] });
+    const response = await api.call("/api/admin/surveys/survey-1/responses", "GET");
+    expect(response?.status).toBe(200);
+    expect(api.calls[0].sql).not.toContain("respondent_hash");
+  });
+});
