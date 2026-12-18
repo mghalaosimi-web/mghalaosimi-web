@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {cookies} from 'next/headers';
 import {notFound} from 'next/navigation';
-import './mghal-portfolio.css';
+import '../mghal-portfolio.css';
 import {getDailyPostBySlug} from '../../lib/mghal-api-runtime.mjs';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 
