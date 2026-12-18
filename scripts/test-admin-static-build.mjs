@@ -24,7 +24,7 @@ try {
   assert.ok(!adminHtml.includes('/admin/messages/'), 'admin navigation must not depend on the old Vercel path');
   assert.ok(messagesHtml.includes('href="/">'), 'messages page must return to the independent admin root');
   assert.ok(messagesHtml.includes('src="/assets/admin-messages.js"'), 'messages page must load its static client');
-  assert.ok(adminJs.includes("const API='" + testApiOrigin + "',PROXY='';"), 'admin client must call the configured API origin');
+  assert.ok(adminJs.includes("const API='" + testApiOrigin + "',PROXY='',TOKEN_KEY="), 'admin client must call the configured API origin');
   assert.ok(adminJs.includes("fetch(API+'/api/health'"), 'health probe must use the configured API origin');
   assert.ok(adminJs.includes("fetch(API+'/api/admin/bootstrap/status'"), 'bootstrap status must use the configured API origin');
   assert.ok(messagesJs.includes("const API='" + testApiOrigin + "';"), 'messages client must call the configured API origin');
