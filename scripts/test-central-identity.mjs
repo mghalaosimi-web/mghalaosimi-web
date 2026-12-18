@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 const read=(path)=>readFileSync(new URL(path,import.meta.url),'utf8');
 const identity=read('../lib/identity.ts');
 const schema=read('../lib/structured-data.ts');
+const seo=read('../lib/seo.ts');
 const home=read('../app/page.tsx');
 const layout=read('../app/layout.tsx');
 const about=read('../app/about/page.tsx');
@@ -31,6 +32,7 @@ assert.ok(identity.includes('https://orcid.org/0009-0000-6007-3170')&&identity.i
 assert.ok(schema.includes('canonicalIdentity.identifiers.orcid'),'Person JSON-LD must use the canonical ORCID identifier.');
 assert.ok(schema.includes("import {canonicalIdentity} from './identity'"),'Person JSON-LD must consume the canonical identity module.');
 assert.ok(layout.includes('metadataBase: new URL(canonicalIdentity.website)')&&layout.includes('canonicalIdentity.descriptions.ar')&&layout.includes('canonicalIdentity.alternateNames'),'Root metadata must use canonical website, description, and name variants.');
+assert.ok(seo.includes('image=canonicalIdentity.portrait')&&seo.includes('canonicalIdentity.website'),'Localized social metadata must use canonical portrait and site origin.');
 assert.ok(home.includes("import {canonicalIdentity} from '../lib/identity'"),'Homepage metadata must consume the canonical identity module.');
 assert.ok(about.includes("import {canonicalIdentity} from '../../lib/identity'"),'About metadata must consume the canonical identity module.');
 assert.ok(about.includes('description,canonicalIdentity.portrait'),'About social metadata must use the canonical portrait.');
