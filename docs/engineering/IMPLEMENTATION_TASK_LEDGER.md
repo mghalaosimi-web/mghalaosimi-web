@@ -163,3 +163,13 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 - Production deployment verified READY on the exact merge commit `b5d220fbdce51c5bcd235fc9e9270b1dcbf85f9c`.
 - Production aliases include `mghalaosimi-web.vercel.app`.
 - Deployment ID: `dpl_F6ydWhmMpAxQ9XdHmdEvXnPR1wpp`.
+
+
+## MGH-P7-PUB-001 — Public posts archive and publishing surface
+
+- Status: implementation branch; awaiting CI and acceptance.
+- Adds bilingual published-article archive and canonical detail pages, localized metadata and social previews.
+- Adds a database-backed public sitemap for published articles and non-archived diary entries.
+- Adds article reactions, sharing and moderated comments using the existing engagement API.
+- Uses existing PostgreSQL article, media, comment, reaction and audit structures; no schema migration or database writes.
+- Adds focused acceptance assertions for routes, parameterized reads, engagement hydration and sitemap behavior.
