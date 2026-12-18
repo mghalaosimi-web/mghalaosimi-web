@@ -26,13 +26,13 @@ export default async function InstitutionsPage() {
         <div className="mghal-ip-hero-copy"><span className="mghal-ip-kicker">M.GH.AL / INSTITUTIONAL DIRECTORY</span><h1>{t('المؤسسات التعليمية والمبادرات','Educational Institutions & Initiatives')}</h1><p>{t('دليل مستقل يوضح الجهات التعليمية والمبادرات وعلاقاتها دون دمج هوياتها','A directory of educational institutions and initiatives, preserving each entity’s independent identity')}</p></div>
       </header>
       <section className="mghal-ip-section" id="edunivora">
-        <span className="mghal-ip-index">02 / {t('مبادرة مستقلة','INDEPENDENT INITIATIVE')}</span>
+        <span className="mghal-ip-index">01 / {t('مبادرة مستقلة','INDEPENDENT INITIATIVE')}</span>
         <h2>EduNivora — {t('التعليم والتقنية','Education & Technology')}</h2>
         <p>{t('مبادرة مشتركة مستقلة أسسها عرفات الكاملي ومحمد غالب العصيمي، وتركّز على بناء منتجات رقمية وحلول مؤسسية في مجالي التعليم والتقنية. تُعرض هنا ضمن دليل المؤسسات بجانب كلية المنار، مع احتفاظها بهويتها واستقلالها، وليست جزءًا من دليل المنظمات أو فرعًا من M.GH.AL.','An independent collaborative initiative co-founded by Arfat Alkamali and Mohammed Ghaleb Alaosimi, focused on digital products and institutional solutions for education and technology. It is listed here alongside Al-Manar College while retaining its own identity; it is not part of the organizations directory or an M.GH.AL branch.')}</p>
-        <div className="mghal-ip-links"><a href="/edunivora"><span>{t('فتح ملف EduNivora التفصيلي','Open the full EduNivora profile')}</span><ExternalLink size={17}/></a><a href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer"><span>GitHub — EduNivora</span><ExternalLink size={17}/></a></div>
+        <div className="mghal-ip-links"><a href="/edunivora"><span>{t('فتح ملف EduNivora التفصيلي','Open the full EduNivora profile')}</span><ExternalLink size={17}/></a><a href="https://edunivora.pages.dev" target="_blank" rel="noopener noreferrer"><span>{t('الموقع المستقل — Cloudflare Pages','Independent site — Cloudflare Pages')}</span><ExternalLink size={17}/></a><a href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer"><span>GitHub — EduNivora</span><ExternalLink size={17}/></a></div>
       </section>
       <section className="mghal-ip-section" id="al-manar">
-        <span className="mghal-ip-index">01 / {t('نبذة مؤسسية','INSTITUTIONAL OVERVIEW')}</span>
+        <span className="mghal-ip-index">02 / {t('نبذة مؤسسية','INSTITUTIONAL OVERVIEW')}</span>
         <h2>{t('مؤسسة تعليمية في محافظة حجة','An educational institution in Hajjah')}</h2>
         <p>{t('كلية المنار للعلوم والتكنولوجيا مؤسسة تعليم عالٍ في محافظة حجة، اليمن. أدرس فيها تخصص تقنية المعلومات ضمن مسيرتي الأكاديمية.','Al-Manar College for Science and Technology is a higher-education institution in Hajjah, Yemen. I study Information Technology there as part of my academic journey.')}</p>
       </section>
