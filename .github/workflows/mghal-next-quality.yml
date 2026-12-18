@@ -41,6 +41,8 @@ jobs:
       - run: npm run test:sitemap
       - run: npm run test:clean-urls
       - run: npm run test:diaries
+      - run: npm run test:admin-panel
+      - run: npm run test:admin-static-build
       - run: npm run test:certificate-pages
       - run: npm run test:project-pages
       - run: npm run test:navigation
