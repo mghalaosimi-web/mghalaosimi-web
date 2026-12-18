@@ -38,13 +38,15 @@ try{
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
     assert.equal(overflow,false,'Admin shell must not overflow horizontally at '+viewport.id+'px.');
     if(viewport.id==='375'){
-      await page.locator('#sidebar-close').click();
-      assert.equal(await page.locator('#sidebar.open').count(),0,'Close control must dismiss the mobile drawer.');
-      assert.equal(await page.locator('#menu').getAttribute('aria-expanded'),'false','Closing the drawer must reset its accessible expanded state.');
-      assert.ok(await page.locator('#sidebar.open').count()===1,'Mobile navigation drawer must open.');
+      await page.locator('#menu').click();
+      assert.equal(await page.locator('#sidebar.open').count(),1,'Mobile navigation drawer must open.');
       await page.waitForTimeout(250);
       const box=await page.locator('#sidebar').boundingBox();
       assert.ok(box&&box.x>=0&&box.x+box.width<=viewport.width+1,'RTL drawer must stay inside the mobile viewport.');
+      await page.locator('#sidebar-close').click();
+      assert.equal(await page.locator('#sidebar.open').count(),0,'Close control must dismiss the mobile drawer.');
+      assert.equal(await page.locator('#menu').getAttribute('aria-expanded'),'false','Closing the drawer must reset its accessible expanded state.');
+      await page.locator('#menu').click();
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#sidebar.open').count(),0,'Escape must close the mobile navigation drawer.');
     }
