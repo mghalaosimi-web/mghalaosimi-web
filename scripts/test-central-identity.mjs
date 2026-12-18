@@ -7,6 +7,7 @@ const schema=read('../lib/structured-data.ts');
 const home=read('../app/page.tsx');
 const about=read('../app/about/page.tsx');
 const aboutExperience=read('../app/about/AboutExperience.tsx');
+const editorialDepth=read('../app/components/SiteEditorialDepth.tsx');
 const arCv=read('../public/resume.html');
 const enCv=read('../public/en/resume.html');
 
@@ -30,6 +31,8 @@ assert.ok(home.includes("import {canonicalIdentity} from '../lib/identity'"),'Ho
 assert.ok(about.includes("import {canonicalIdentity} from '../../lib/identity'"),'About metadata must consume the canonical identity module.');
 assert.ok(about.includes('description,canonicalIdentity.portrait'),'About social metadata must use the canonical portrait.');
 assert.ok(aboutExperience.includes('/profile-gallery/mghal-official-portrait-2026.png'),'About page must display the approved official portrait.');
+assert.ok(aboutExperience.includes('canonicalIdentity.names.ar')&&aboutExperience.includes('canonicalIdentity.names.en'),'About biography and headings must use canonical names.');
+assert.ok(editorialDepth.includes('canonicalIdentity.names.ar')&&editorialDepth.includes('canonicalIdentity.names.en'),'Editorial profile copy must use canonical names.');
 for(const [label,source] of [['Arabic CV',arCv],['English CV',enCv]]) {
   for(const alias of ['محمد غالب ناصر العصيمي','محمد غالب العصيمي','Mohammed Ghaleb Alaosimi','M.GH.AL']) {
     assert.ok(source.includes(alias),label+' structured identity must include '+alias);
