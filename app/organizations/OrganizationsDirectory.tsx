@@ -128,7 +128,7 @@ export default function OrganizationsDirectory({ isEn, initialOrganizations, ini
                         <small>{isEn ? project.category : project.categoryAr}</small>
                         <h3>{isEn ? project.productName : project.productNameAr}</h3>
                         <p>{isEn ? project.description : project.descriptionAr}</p>
-                        <div className="p2-tags">{project.stack.map((technology) => <span key={technology}>{technology}</span>)}</div>
+                        <div className="p2-tags">{project.stack.map((technology: string) => <span key={technology}>{technology}</span>)}</div>
                         <div className="org-branch-status"><b>{isEn ? 'DOCUMENTED STATUS' : 'الحالة الموثقة'}</b><p>{isEn ? project.status : project.statusAr}</p></div>
                         {project.note && <p className="org-branch-note">{isEn ? project.note : project.noteAr || project.note}</p>}
                         <div className="p2-actions">
