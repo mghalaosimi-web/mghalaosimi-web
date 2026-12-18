@@ -5,16 +5,36 @@ import { cookies } from 'next/headers';
 import { ArrowUpLeft, ArrowUpRight, ExternalLink, GitBranch, Globe2, Mail, ShieldCheck } from 'lucide-react';
 import { getOrganization, organizations } from '../../../data/organizations';
 import { localizedAlternates } from '../../../lib/seo';
+import { getPublicCatalogResource } from '../../../lib/mghal-api-runtime.mjs';
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return organizations.map((organization) => ({ slug: organization.slug }));
+async function getOrganizationFromCatalog(slug:string){
+  const [rows,repositories]=await Promise.all([getPublicCatalogResource('organizations'),getPublicCatalogResource('organization-repositories')]);
+  const row=rows.find((item:any)=>item.slug===slug);
+  if(!row)return getOrganization(slug);
+  return {
+    slug:row.slug,name:row.name_en,nameAr:row.name_ar,tagline:row.tagline_en||'',taglineAr:row.tagline_ar||'',
+    description:row.description_en||'',descriptionAr:row.description_ar||'',mission:row.mission_en||'',missionAr:row.mission_ar||'',
+    github:row.github_url,logo:row.logo_url||'',email:row.contact_email||'',publicRepositoryCount:Number(row.public_repository_count||0),
+    projectCount:Number(row.project_count||0),focus:Array.isArray(row.focus_en)?row.focus_en:[],focusAr:Array.isArray(row.focus_ar)?row.focus_ar:[],
+    projects:repositories.filter((project:any)=>project.organization_id===row.id).map((project:any)=>({
+      id:project.id,productName:project.product_name_en,productNameAr:project.product_name_ar,repository:project.repository_name,url:project.repository_url,
+      readme:project.readme_url||'',description:project.description_en||'',descriptionAr:project.description_ar||'',
+      category:project.category_en||'',categoryAr:project.category_ar||'',status:project.status_en||'',statusAr:project.status_ar||'',
+      note:project.note_en||'',noteAr:project.note_ar||'',stack:Array.isArray(project.stack_json)?project.stack_json:[],
+      image:project.image_url||'',imageAlt:project.image_alt_en||project.product_name_en
+    }))
+  };
+}
+export async function generateStaticParams() {
+  const rows=await getPublicCatalogResource('organizations');
+  return (rows.length?rows:organizations).map((organization:any)=>({slug:organization.slug}));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const organization = getOrganization(slug);
+  const organization = await getOrganizationFromCatalog(slug);
   if (!organization) return { title: 'Organization not found' };
   const isEn = (await cookies()).get('portfolio-locale')?.value === 'en';
   const title = isEn ? organization.name : organization.nameAr;
@@ -44,14 +64,14 @@ export default async function OrganizationDetailPage({ params }: Props) {
         </nav>
         <section className="org-detail-hero">
           <div className="org-detail-brand">
-            <img src={organization.logo} alt={isEn ? organization.name + ' official logo' : 'الشعار الرسمي لمنظمة ' + organization.nameAr}/>
+            {organization.logo && <img src={organization.logo} alt={isEn ? organization.name + ' official logo' : 'الشعار الرسمي لمنظمة ' + organization.nameAr}/>} 
             <div><span>ORGANIZATION / M.GH.AL</span><h1>{isEn ? organization.name : organization.nameAr}</h1><p>{isEn ? organization.tagline : organization.taglineAr}</p></div>
           </div>
           <p className="org-detail-description">{isEn ? organization.description : organization.descriptionAr}</p>
           <div className="org-detail-actions">
             <a className="org-action org-action-primary" href={organization.github} target="_blank" rel="noopener noreferrer">GitHub Organization <ExternalLink size={14}/></a>
             <a className="org-action org-action-quiet" href="https://mghalaosimi-web.vercel.app" target="_blank" rel="noopener noreferrer"><Globe2 size={14}/>{isEn ? 'Official website' : 'الموقع الرسمي'} <ExternalLink size={12}/></a>
-            <a className="org-action org-action-quiet" href={'mailto:' + organization.email}><Mail size={14}/>{isEn ? 'Public contact' : 'التواصل العام'}</a>
+            {organization.email && <a className="org-action org-action-quiet" href={'mailto:' + organization.email}><Mail size={14}/>{isEn ? 'Public contact' : 'التواصل العام'}</a>}
           </div>
           <div className="org-detail-facts">
             <div><strong>{organization.publicRepositoryCount}</strong><span>{isEn ? 'Public repositories' : 'مستودعات عامة'}</span></div>
