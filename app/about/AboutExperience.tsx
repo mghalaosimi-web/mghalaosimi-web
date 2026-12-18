@@ -88,13 +88,16 @@ const contentBySection=(t:typeof copy.ar)=>[
  {id:"principles",title:t.principlesTitle,text:t.principlesText,Icon:Target}
 ];
 
-export default function AboutExperience({locale,initialTrack,children}:{locale:Locale;initialTrack:Track;children?:import('react').ReactNode}){
+export default function AboutExperience({locale,initialTrack,initialProfile,initialResume,children}:{locale:Locale;initialTrack:Track;initialProfile?:Record<string,unknown>|null;initialResume?:Array<Record<string,unknown>>;children?:import('react').ReactNode}){
  const isEn=locale==="en";
- const t=isEn?copy.en:copy.ar;
+ const baseCopy=isEn?copy.en:copy.ar;
+ const profile=initialProfile||{};
+ const resumeSection=(key:string)=>initialResume?.find((row)=>row.section_key===key);
+ const t={...baseCopy,role:typeof profile.professional_title==="string"?profile.professional_title:baseCopy.role,intro:typeof profile.biography==="string"?profile.biography:baseCopy.intro};
  const [track,setTrack]=useState<Track>(initialTrack);
  const [shareMessage,setShareMessage]=useState("");
  const Arrow=isEn?ArrowUpRight:ArrowUpLeft;
- const sections=contentBySection(t);
+ const sections=contentBySection(t).map((section)=>{const key=section.id==="academic"?"education":section.id==="focus"?"interests":section.id==="work"?"projects":section.id==="learning"?"credentials":null;const row=key?resumeSection(key):null;return {...section,title:typeof row?.title==="string"?row.title:section.title,text:typeof row?.body==="string"?row.body:section.text};});
  useEffect(()=>{
   const syncTrack=()=>setTrack(new URL(window.location.href).searchParams.get("track")==="journey"?"personal":"professional");
   window.addEventListener("popstate",syncTrack);
@@ -124,7 +127,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
    <section className="ab2-hero">
     <div className="ab2-copy">
      <span className="ab2-kicker">SOFTWARE ENGINEERING · FULL-STACK · ENTERPRISE SYSTEMS</span>
-     <h1>{isEn?"Mohammed Ghaleb Alaosimi":"محمد غالب ناصر العصيمي"}</h1>
+     <h1>{typeof profile.full_name==="string"?profile.full_name:(isEn?"Mohammed Ghaleb Alaosimi":"محمد غالب ناصر العصيمي")}</h1>
      <h2>{t.role}</h2>
      <p>{t.intro}</p>
      <div className="ab2-facts">{t.facts.map((fact,i)=><span key={i}>{fact}</span>)}</div>
@@ -137,7 +140,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
      {shareMessage?<p className="ab2-feedback" role="status">{shareMessage}</p>:null}
     </div>
     <figure className="ab2-portrait">
-     <Image src="/profile-gallery/mghal-cultural-portrait-2026.png" alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
+     <Image src={typeof profile.avatar_url==="string"?profile.avatar_url:"/profile-gallery/mghal-cultural-portrait-2026.png"} alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
      <figcaption><b>M.GH.AL</b><span>{isEn?"SOFTWARE × SYSTEMS":"هندسة البرمجيات × الأنظمة"}</span></figcaption>
     </figure>
    </section>
