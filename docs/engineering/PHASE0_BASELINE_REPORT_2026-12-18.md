@@ -206,6 +206,9 @@ No state-changing API was called.
 - A READY deployment on an earlier commit is not proof that current main is deployed.
 - A database branch being READY is not proof that backup restoration has been tested.
 
+### Quality remediation branch
+A one-file test-only correction is prepared in [PR #165](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/165). It changes the homepage portrait assertion to require at least one successfully loaded image that references the approved official portrait asset, instead of requiring every hidden/deferred duplicate to be loaded. PR #165 remains Draft; no GitHub Actions run has been returned for its head SHA, and Vercel reports build-rate-limit. It is not merged.
+
 ## 9. Phase 0 open gates
 
 | Gate | Status | Evidence still required |
@@ -220,7 +223,7 @@ No state-changing API was called.
 | Migration source reconciliation | PARTIALLY VERIFIED | Duplicate 0006 confirmed; all SQL file checksums/source mappings still required |
 | Admin owner readiness | PARTIALLY VERIFIED | Safe bootstrap status confirms an owner exists and rotation is not required; actual login/owner recovery acceptance remains untested |
 | Vercel production commit | PARTIALLY VERIFIED | Alias metadata identifies commit 236fca; read-only health/readiness passed, but /institutions returned 404 and current main is not confirmed deployed. Render mghal-official serves main through a legacy static entry point |
-| GitHub CI baseline | VERIFIED AS FAILING | Run 50125680935 and exact failing step captured |
+| GitHub CI baseline | VERIFIED AS FAILING; REMEDIATION DRAFTED | Run 50125680935 and exact failing step captured; one-file correction proposed in PR #165, pending its own CI evidence |
 | Backup and restore drill | NOT VERIFIED | Isolated restore and data/application validation |
 | Accessibility baseline | PARTIALLY VERIFIED | Browser evidence exists in older PRs; current main full audit required |
 | Performance baseline | NOT VERIFIED | Current Core Web Vitals and route-level measurements |
