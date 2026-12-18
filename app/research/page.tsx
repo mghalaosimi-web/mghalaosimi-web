@@ -1,3 +1,4 @@
+import {canonicalIdentity} from '../../lib/identity';
 import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import type {Metadata} from 'next';
 import {cookies} from 'next/headers';
@@ -14,8 +15,8 @@ export async function generateMetadata():Promise<Metadata>{
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
  const title=en?'Research & Academic Directions':'الأبحاث والمسارات الأكاديمية';
  const description=en
-  ?'Research directions of Mohammed Ghaleb Alaosimi across applied AI, enterprise systems, software engineering, and transaction-aware authorization for AI agents in ERP.'
-  :'المسارات البحثية لمحمد غالب العصيمي في الذكاء الاصطناعي التطبيقي والأنظمة المؤسسية وهندسة البرمجيات والتفويض الواعي بالمعاملات لوكلاء الذكاء الاصطناعي داخل ERP.';
+  ?'Research directions of canonicalIdentity.names.en across applied AI, enterprise systems, software engineering, and transaction-aware authorization for AI agents in ERP.'
+  :'المسارات البحثية لcanonicalIdentity.names.arCommon في الذكاء الاصطناعي التطبيقي والأنظمة المؤسسية وهندسة البرمجيات والتفويض الواعي بالمعاملات لوكلاء الذكاء الاصطناعي داخل ERP.';
  return {
   title,
   description,
@@ -98,7 +99,7 @@ export default async function ResearchPage(){
         <span className="rs-kicker"><span className="rs-live-dot"/> M.GH.AL RESEARCH DIRECTIONS / 2026</span>
         <p className="rs-overline">APPLIED AI · SOFTWARE ENGINEERING · ENTERPRISE SYSTEMS</p>
         <h1>{en?<>Research <em>identity</em></>:<>الهوية <em>البحثية</em></>}</h1>
-        <h2>Mohammed Ghaleb Alaosimi</h2>
+        <h2>canonicalIdentity.names.en</h2>
         <p className="rs-intro">{en
           ?'An independent academic and applied-research direction connecting software engineering, enterprise systems, and applied AI. The focus is on clear research questions, testable methods, and verifiable outcomes.'
           :'مسار بحثي أكاديمي وتطبيقي مستقل يربط هندسة البرمجيات والأنظمة المؤسسية والذكاء الاصطناعي التطبيقي، مع التركيز على الأسئلة الواضحة والمنهجيات القابلة للاختبار والمخرجات التي يمكن التحقق منها.'}</p>
@@ -162,7 +163,7 @@ export default async function ResearchPage(){
           <div className="rs-paper-detail"><b>{en?'Proposed methodology':'المنهجية المقترحة'}</b><p>{en?item.methodEn:item.method}</p></div>
           <div className="rs-paper-outcome"><b>{en?'Expected outputs':'المخرجات المتوقعة'}</b><p>{en?item.outcomeEn:item.outcome}</p></div>
           <div className="rs-paper-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-          <div className="rs-paper-foot"><span>RESEARCH PROFILE</span><b>M.GH.AL · Mohammed Ghaleb Alaosimi</b></div>
+          <div className="rs-paper-foot"><span>RESEARCH PROFILE</span><b>M.GH.AL · canonicalIdentity.names.en</b></div>
         </article>
       ))}
     </section>
