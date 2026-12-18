@@ -31,7 +31,7 @@
 ## Deliberately not changed
 
 - No new `/profile` route was created. `/about` remains the canonical profile page.
-- No image was generated, deleted, or overwritten. The owner-approved `mghal-official-portrait-2026.png` asset is now the primary image across both homepages, About social metadata, and both CV editions; the prior cultural portrait remains archived in the repository.
+- No image was generated, deleted, or overwritten. The owner-approved `mghal-official-portrait-2026.png` asset is now the primary image across both homepages, About page content and social metadata, and both CV editions; the prior cultural portrait remains archived in the repository.
 - No education dates, academic status, or identity-profile database rows were overwritten. Existing database identity and education records are older than the current approved public wording and require a source reconciliation.
 - No new database table or migration was introduced.
 - No administrator API fields were added for aliases, social links, CV sections, or CV versions.
@@ -59,7 +59,7 @@ Before the dynamic identity/CV management layer is implemented:
 - [x] Person JSON-LD uses the canonical module.
 - [x] Both CV structured-data blocks include the same public aliases.
 - [x] Arabic/English homepage, shared header/footer, and contact surfaces use canonical public profile URLs.
-- [x] Both CVs use the approved official portrait and include the canonical public name variants.
+- [x] The About page and both CVs use the approved official portrait; both CVs include the canonical public name variants.
 - [x] The approved portrait asset path and Git blob SHA are recorded.
 - [x] A dedicated regression script is included in the build.
 - [x] No `/profile` route was introduced.
