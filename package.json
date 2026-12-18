@@ -40,7 +40,8 @@
     "test:education-page": "node scripts/test-education-page.mjs",
     "test:ecosystem-links": "node scripts/test-ecosystem-links.mjs",
     "build:admin-static": "node scripts/build-admin-static.mjs",
-    "test:admin-static-build": "node scripts/test-admin-static-build.mjs"
+    "test:admin-static-build": "node scripts/test-admin-static-build.mjs",
+    "test:admin-panel": "node scripts/test-admin-panel.mjs"
   },
   "dependencies": {
     "@vercel/speed-insights": "^2.1.1",
