@@ -142,7 +142,12 @@ The production ledger IDs are `0001` through `0013`; staging additionally record
 
 No database write was made during this inspection.
 
-## 6. Migration governance finding — P0
+## 6. Content data reconciliation
+Read-only row counts were captured for Production and Staging. Production has 21 project rows (19 published), 33 certificates (all 33 with verification URLs), 21 skills, one education row, two identity profiles, 53 technologies and 19 daily posts. Staging has 26 project rows (25 published, 19 portfolio-visible), the same 33 certificates (all with verification URLs and all with a new `source_key`), 39 skills, 84 Credly wallet entries, three learning-progress records, 12 resume sections, seven profile links, two organizations with ten repositories, and two institutions with three people and three repositories.
+
+Production does not have a `source_key` column or the nine new catalog tables. The follower count differs by two (1,548 Production vs 1,546 Staging). Both environments have zero rows in `media`, `articles` and `achievements`. Full interpretation and rules are recorded in [data catalog reconciliation](../database/DATA_CATALOG_RECONCILIATION_2026-12-18.md). These are count-level observations only; no record content was changed.
+
+## 7. Migration governance finding — P0
 
 Current main contains two SQL directories:
 - `mghal-backend/migrations/`: historical artifacts 0002–0006.
@@ -159,7 +164,7 @@ Absolute safeguards:
 - Never rewrite, rename, delete or replay applied migration artifacts.
 - No Production migration without a separately reviewed diff, isolated test and explicit owner approval.
 
-## 7. CI and deployment evidence
+## 8. CI and deployment evidence
 
 ### GitHub Actions
 The latest listed Next.js quality workflow for main HEAD `23854200...` is run [50125680935](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50125680935), which completed with failure. Its failing step was the bilingual content acceptance capture matrix. The log shows the official portrait image itself loaded (337×337), while a second deferred/hidden duplicate image had an empty source; the assertion treated that duplicate as a failure. This is test logic evidence, not proof that the primary portrait failed to load.
@@ -201,7 +206,7 @@ No state-changing API was called.
 - A READY deployment on an earlier commit is not proof that current main is deployed.
 - A database branch being READY is not proof that backup restoration has been tested.
 
-## 8. Phase 0 open gates
+## 9. Phase 0 open gates
 
 | Gate | Status | Evidence still required |
 |---|---|---|
@@ -221,7 +226,7 @@ No state-changing API was called.
 | Performance baseline | NOT VERIFIED | Current Core Web Vitals and route-level measurements |
 | SEO/Search Console | NOT VERIFIED | Current sitemap fetch, metadata checks and owner-authorized Search Console state |
 
-## 9. Actions explicitly not performed
+## 10. Actions explicitly not performed
 
 - No merge of PR #163 or any other PR.
 - No Production deployment or promotion.
@@ -232,7 +237,7 @@ No state-changing API was called.
 - No branch deletion/reset.
 - No account or collaborator permission changes.
 
-## 10. Next Phase 0 actions
+## 11. Next Phase 0 actions
 
 1. Persist the full branch comparison data as a machine-readable reconciliation artifact.
 2. Produce the per-PR dependency/patch/check disposition register.
