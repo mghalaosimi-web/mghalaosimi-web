@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 const html=readFileSync('public/admin/index.html','utf8');
 const js=readFileSync('public/assets/admin.js','utf8');
@@ -45,7 +46,9 @@ assert.match(apiHandler,/OWNER_ROLE_PROTECTED/,'the owner role must not be edita
 assert.match(apiHandler,/FROM audit_logs a LEFT JOIN admin_users/,'audit feed must use persisted audit records');
 assert.match(html,/data-view="audit"/,'audit navigation must be present');
 assert.match(html,/data-view="access"/,'access-control navigation must be present');
+execFileSync(process.execPath,['--check','public/assets/admin.js'],{stdio:'inherit'});
 console.log('Central admin control center checks passed: dashboard, audit, access-control, role assignment and existing content operations.');
+console.log('Admin browser bundle JavaScript syntax check passed.');
 
 assert.match(apiHandler,/action,resource_type,resource_id,before_json,after_json/,'audit records must capture privileged before/after state');
 assert.match(apiHandler,/"status_change","followers"/,'follower status changes must be audited');
