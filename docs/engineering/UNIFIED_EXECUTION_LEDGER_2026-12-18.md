@@ -1,0 +1,90 @@
+# M.GH.AL Unified Execution Ledger
+
+**Date:** 2026-12-18  
+**Governing roadmap:** [M.GH.AL_MASTER_ENGINEERING_ROADMAP.md](../../M.GH.AL_MASTER_ENGINEERING_ROADMAP.md) — Version 2.0.0  
+**Execution model:** One unified roadmap; implementation-first; coordinated final verification in Phase 17.
+
+## 1. Current repository reference
+
+- Repository: `mghalaosimi-web/mghalaosimi-web`
+- Default branch: `main`
+- Main HEAD observed for this ledger: `9abb2a3b4db2e787d2354a624acff6fd317fd7d5`
+- The unified roadmap v2.0.0 is already integrated into `main`.
+- This ledger is a supporting execution record; it does not replace or redefine the master roadmap.
+
+## 2. Phase status
+
+| Phase | Status | Evidence / notes |
+|---|---|---|
+| Phase 0 — Minimum safe baseline & work-preservation | IN PROGRESS | The source and dependencies for the first diary implementation slice were inspected and recorded below. Broader branch, PR, schema, and deployment reconciliation remains in progress. |
+| Phase 1 — Unified product requirements & architecture | NOT STARTED | Next formal phase. The master roadmap defines the required contracts and deliverables. |
+| Phase 2–19 | NOT STARTED | Must follow the master roadmap sequence. |
+
+Phase 0 is **not closed**. The minimum context needed for the first low-risk implementation slice was established; that does not imply the full baseline, migration provenance, deployment inventory, or recovery evidence is complete.
+
+## 3. First implementation slice — Personal diary publishing
+
+### Existing implementation inspected on main
+
+- Public archive: `app/diaries/page.tsx`
+- Diary client experience: `app/diaries/DiariesExperience.tsx`
+- Story rail: `app/diaries/StoryRail.tsx`
+- API entry route: `app/api/[...path]/route.ts`
+- API implementation: `mghal-backend/api-handler.mjs`
+- Server runtime and database reads: `lib/mghal-api-runtime.mjs`
+- PostgreSQL diary schema: `mghal-backend/postgres/0010_daily_posts.sql`
+- Media/reels extension: `mghal-backend/postgres/0011_daily_posts_media_reels.sql`
+- Project story relationship extension: `mghal-backend/postgres/0012_project_stories_follows.sql`
+- Existing regression specification: `scripts/test-diaries.mjs`
+
+### Confirmed behavior from source inspection
+
+- Public diary reads use the `daily_posts` table.
+- Owner creation is protected by an authenticated admin session and `content.write` permission.
+- Diary creation inserts the record directly; owner-authored content is therefore immediately visible through the public read path after persistence.
+- The current implementation uses the existing PostgreSQL migration sequence; this slice requires no schema change.
+- The public UI previously substituted three hard-coded illustrative records when the database returned no posts. This contradicted the evidence-led public-content policy.
+
+### Implemented but not yet merged
+
+PR #168: [Canonical diary detail pages from real owner records](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/168)
+
+Branch: `fix/diaries-no-demo-public-content-2026-12-18`
+
+Scope:
+1. Remove hard-coded demo diary records; render only persisted owner records.
+2. Preserve a truthful empty state when there are no saved records.
+3. Add parameterized server lookup by validated slug.
+4. Add `/diaries/[slug]` detail pages with canonical/localized metadata and BlogPosting structured data.
+5. Link archive cards, story viewers, and share actions to canonical detail URLs.
+6. Add a regression assertion for the no-demo rule and detail-route contract.
+
+PR state at ledger creation: open, draft, not merged. It contains six changed files. The branch is one commit behind current main and GitHub reports it as mergeable; recheck before any merge.
+
+## 4. Open reconciliation items affecting execution
+
+- PR #164 contains extensive Phase 0 evidence documents but remains an open draft and is diverged from current main (observed 113 commits ahead / 4 behind). Do not merge it as-is; reconcile its evidence and changed files against current main first.
+- PR #165 is an isolated Phase 0 test assertion patch, open and diverged from current main (observed 1 commit ahead / 4 behind). It is not merged or accepted.
+- PR #167 was observed as merged/closed during this inventory; it is not an outstanding PR.
+- Branch inventory returned only the first 100 entries in the inspected page. No total branch count or complete branch reconciliation is claimed here.
+- Existing database findings from prior Phase 0 evidence remain relevant, including Production/Staging schema drift and migration-source provenance uncertainty. No migration or database write was performed as part of the diary slice.
+
+## 5. Verification and release policy
+
+- No comprehensive test suite was run for this implementation slice.
+- Regression assertions were added to the existing diary test script but remain unexecuted.
+- The coordinated unit, integration, API, E2E, security, privacy, accessibility, responsive, SEO, performance, database, and recovery campaign remains scheduled for Phase 17.
+- Narrow diagnostics may be used only when necessary to resolve a concrete implementation blocker or prevent an obviously unsafe change.
+- PR #168 is marked implemented / final verification pending.
+- No Production or Staging database writes, migrations, secrets changes, merge, or deployment were performed for PR #168.
+
+## 6. Next execution actions
+
+1. Continue Phase 0 reconciliation only where it affects the next implementation slice; preserve all unmerged unique work.
+2. Complete Phase 1's product/domain, content identity, visibility, API, feed/archive, academic, survey, event, reporting, moderation, and audit contracts.
+3. Begin the next dependency-ready vertical slice only after its data and permission contracts are sufficiently defined.
+4. Keep comprehensive testing deferred to Phase 17.
+5. Do not mark any feature verified until the final release-candidate campaign.
+
+---
+This ledger records observed repository state and work status only. It does not declare Phase 0 complete, approve a production data change, or authorize deployment.
