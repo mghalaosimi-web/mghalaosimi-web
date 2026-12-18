@@ -1,3 +1,4 @@
+import {canonicalIdentity} from '../../lib/identity';
 import SiteEditorialDepth from "../components/SiteEditorialDepth";
 import EcosystemOrganizations from "../components/EcosystemOrganizations";
 import { ArrowLeft, ArrowUpLeft, ArrowUpRight, BrainCircuit, Code2, Github, Instagram, Layers3, Linkedin, LockKeyhole, Mail, MessageSquareText, Microscope, Video, MessageCircle, Phone } from 'lucide-react';
@@ -5,17 +6,17 @@ import ContactForm from '../../components/ContactForm';
 import styles from './contact.module.css';
 
 const channels = [
- {name:'LinkedIn',detail:'Professional networking and opportunities',value:'Mohammed Ghaleb Alaosimi',href:'https://www.linkedin.com/in/mohammed-alaosimi-038155443/',icon:Linkedin},
- {name:'GitHub',detail:'Projects and source code',value:'mghalaosimi-web',href:'https://github.com/mghalaosimi-web',icon:Github},
+ {name:'LinkedIn',detail:'Professional networking and opportunities',value:'Mohammed Ghaleb Alaosimi',href:canonicalIdentity.links.linkedin,icon:Linkedin},
+ {name:'GitHub',detail:'Projects and source code',value:'mghalaosimi-web',href:canonicalIdentity.links.github,icon:Github},
  {name:'Email',detail:'Inquiries and direct messages',value:'m.gh.alaosimi@gmail.com',href:'mailto:m.gh.alaosimi@gmail.com',icon:Mail},
  {name:'WhatsApp · Primary',detail:'Direct WhatsApp messages',value:'+967 776 778 675',href:'https://wa.me/967776778675',icon:MessageCircle},
  {name:'Call · Primary',detail:'Direct phone call',value:'+967 776 778 675',href:'tel:+967776778675',icon:Phone},
  {name:'WhatsApp · Secondary',detail:'Alternative WhatsApp number',value:'+967 773 775 747',href:'https://wa.me/967773775747',icon:MessageCircle},
  {name:'Call · Secondary',detail:'Alternative phone number',value:'+967 773 775 747',href:'tel:+967773775747',icon:Phone},
- {name:'ORCID',detail:'Research identity and record',value:'0009-0000-6007-3170',href:'https://orcid.org/0009-0000-6007-3170',icon:Microscope},
- {name:'Credly',detail:'Verified digital badges and credentials',value:'View digital credentials',href:'https://www.credly.com/users/mohammed-ghaleb-al-aosimi',icon:Layers3},
- {name:'Instagram',detail:'Personal and professional updates',value:'@q_v94',href:'https://www.instagram.com/q_v94/',icon:Instagram},
- {name:'TikTok',detail:'Short-form technical and personal content',value:'@m.gh.al.2006',href:'https://www.tiktok.com/@m.gh.al.2006',icon:Video}
+ {name:'ORCID',detail:'Research identity and record',value:'0009-0000-6007-3170',href:canonicalIdentity.links.orcid,icon:Microscope},
+ {name:'Credly',detail:'Verified digital badges and credentials',value:'View digital credentials',href:canonicalIdentity.links.credly,icon:Layers3},
+ {name:'Instagram',detail:'Personal and professional updates',value:'@q_v94',href:canonicalIdentity.links.instagram,icon:Instagram},
+ {name:'TikTok',detail:'Short-form technical and personal content',value:'@m.gh.al.2006',href:canonicalIdentity.links.tiktok,icon:Video}
 ];
 
 export default function ContactPageEnglish(){
