@@ -83,3 +83,25 @@ The existing administrator, followers, engagement data, content, certificates, p
 `mghal-backend/postgres/0010_daily_posts.sql` adds only the new `public.daily_posts` table and two indexes. It records migration ID `0010_daily_posts` with checksum `postgres-daily-posts-v1-2026-12-03` in `_mghal_migrations`. The table and indexes use `IF NOT EXISTS`; the ledger insert uses `ON CONFLICT (id) DO NOTHING`, so rerunning the migration preserves the existing ledger entry.
 
 The migration is staged in source control and is not considered applied to Production until it has been tested on an isolated Neon branch, the resulting table/index/ledger state has been verified, and Production migration approval has been explicitly confirmed. Do not replay `0001_initial.sql`.
+
+
+## Unified administration domain schema — isolated validation checkpoint (2026-12-19)
+
+This checkpoint is isolated and is not Production state.
+
+- Validation branch: `admin-master-roadmap-validation-2026-12-19` (`br-raspy-band-b9ng2i52`).
+- Parent: Production `main` (`br-morning-cherry-b9l25msz`), parent LSN `0/5912000`, snapshot timestamp `2026-12-18T23:35:00Z`.
+- The exact sequence `0014`–`0022` was replayed on this clean branch, followed by additive migration `0023_admin_domain_management`.
+- Validation ledger: 23 rows through `0023_admin_domain_management`.
+- Validation schema: 48 public base tables.
+- Existing-content counts after the catalog migrations: 26 projects (19 visible), 33 certificates (33 unique source keys and credential IDs), 19 diaries, 39 general skills, and 84 separate Credly wallet skills.
+- Catalog records: 2 organizations, 10 organization repositories, 2 institutions, 3 learning-progress rows, 12 resume sections, and 7 profile links.
+- New administration tables from 0023: `admin_records`, `admin_record_relations`, `admin_record_revisions`, `admin_survey_responses`, `admin_export_jobs`, `admin_localization_entries`, `media_admin_metadata`, and `media_asset_revisions`.
+- The new generic record, media metadata, revision, export and survey-response tables are empty in this validation checkpoint; no demonstration records were inserted.
+- New permission grants were verified for owner, editor and analyst. Survey response access is owner-only; analyst receives read-only record access and export permission.
+
+Migration `0015_public_catalog_seed.sql` contains a duplicate transaction-start marker. The isolated validation runner removed transaction wrapper markers and submitted the migration statements as one transaction; the checked-in historical SQL file was preserved byte-for-byte. Do not rewrite an applied migration to remove this marker.
+
+The 0014–0022 files were recovered from the diverged catalog feature branch and copied individually, not merged wholesale. Their SQL was checked for DROP, TRUNCATE and DELETE statements; none were present. They do contain deliberate INSERT/UPSERT and UPDATE data reconciliation statements, so review their public-content effects before any future Production promotion.
+
+Production was re-queried after validation and remains at 13 ledger rows, 31 public base tables, 21 projects, 33 certificates and 19 diaries. No Production SQL was executed, no Production migration was applied, and no Vercel/Render or Cloudflare deployment was attempted.
