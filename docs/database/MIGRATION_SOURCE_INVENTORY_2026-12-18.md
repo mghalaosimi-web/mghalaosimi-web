@@ -128,3 +128,13 @@ The current `mghal-backend/package.json` scripts expose typecheck, lint, tests, 
 3. Map all 13 Production and 22 Staging ledger rows to immutable source artifacts and applied timestamps.
 4. Decide the forward-only manifest and runner design through an architecture decision record; do not rewrite historical artifacts.
 5. Keep all database operations read-only until a separate migration is reviewed and explicitly approved.
+
+
+## 2026-12-18 provenance refresh
+
+- Re-read the Production and Staging migration ledgers. Production has 13 rows; Staging has 22. Rows 0001–0013 match by ID, ledger label and applied timestamp; rows 0014–0022 exist only in Staging.
+- Recomputed SHA-256 from exact migration file bytes and mapped 0006–0013 PostgreSQL sources by their source-embedded labels. The 0001–0005 historical ledger lineage still cannot be attributed to the exact PostgreSQL artifact actually executed.
+- The two 0006 files remain distinct historical artifacts: PostgreSQL and legacy SQLite-style files are not byte-identical. Do not rename, delete, replay or collapse them during Phase 0.
+- The 0014–0022 source artifacts exist on the divergent content-catalog branch only. They must not be treated as production-integrated source.
+- No runner was found in root/backend package scripts, the quality workflow or active API runtime. No seven-day PostgreSQL log entries matched _mghal_migrations. The historical runner/operator sequence remains UNKNOWN.
+- The full row-by-row digest table and migration risk notes are in PHASE0_BASELINE_REPORT_2026-12-18.md section 16.2.
