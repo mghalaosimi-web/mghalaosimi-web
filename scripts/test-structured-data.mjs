@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
 const schema=readFileSync(new URL('../lib/structured-data.ts',import.meta.url),'utf8');
+const identity=readFileSync(new URL('../lib/identity.ts',import.meta.url),'utf8');
 const seo=readFileSync(new URL('../lib/seo.ts',import.meta.url),'utf8');
 
 assert.match(layout,/import \{siteJsonLd\} from '\.\.\/lib\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
@@ -12,19 +13,19 @@ assert.ok(layout.includes('replace(/</g'),'JSON-LD serialization must escape les
 
 for(const marker of [
   "'@type':'Person'","'@type':'ProfilePage'","'@type':'WebSite'",
-  "name:'محمد غالب ناصر العصيمي'","'محمد غالب العصيمي'","'محمد غالب ناصر العصيمي'",
-  "'محمد العصيمي'","'Mohammed Ghaleb Alaosimi'","'Mohammed Alaosimi'","'M.GH.AL'",
-  "jobTitle:'Full-Stack Developer | Software Engineer | IT Student'",
-  "mainEntity:{'@id':personId}","sameAs:[","knowsAbout:[","'@id':personId","publisher:{'@id':personId}"
-]) assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);
+  "name:canonicalIdentity.names.ar","alternateName:[...canonicalIdentity.alternateNames]",
+  "jobTitle:canonicalIdentity.role","description:canonicalIdentity.descriptions.ar",
+  "mainEntity:{'@id':personId}","sameAs:Object.values(canonicalIdentity.links)","knowsAbout:[",
+  "'@id':personId","publisher:{'@id':personId}"
+]) assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);) assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);
 
-assert.ok(schema.includes("const siteUrl='https://mghalaosimi-web.vercel.app'")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
+assert.ok(schema.includes("const siteUrl=canonicalIdentity.website")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
 assert.ok(schema.includes("locale==='en'?'/en/about':'/about'"),'Localized ProfilePage JSON-LD must point to the About route for each language.');
-assert.ok(schema.includes("name:'محمد غالب ناصر العصيمي'"),'The canonical Person name must be the complete Arabic identity.');
-assert.ok(schema.includes("image:siteUrl+'/profile-gallery/mghal-official-portrait-2026.png'"),'Person schema must point to the newly approved official profile portrait.');
-assert.ok(schema.includes('https://orcid.org/0009-0000-6007-3170'),'The academic identifier must be linked in sameAs.');
-assert.ok(schema.includes('https://github.com/mghalaosimi-web'),'The official GitHub organization must be linked in sameAs.');
-assert.ok(schema.includes('Al-Manar College for Science and Technology'),'The confirmed academic affiliation must be represented accurately.');
+assert.ok(schema.includes('name:canonicalIdentity.names.ar')&&identity.includes("ar: 'محمد غالب ناصر العصيمي'"),'The canonical Person name must be the complete Arabic identity.');
+assert.ok(schema.includes('image:siteUrl+canonicalIdentity.portrait')&&identity.includes("portrait: '/profile-gallery/mghal-official-portrait-2026.png'"),'Person schema must point to the approved official profile portrait.');
+assert.ok(identity.includes('https://orcid.org/0009-0000-6007-3170'),'The academic identifier must be linked in sameAs.');
+assert.ok(identity.includes('https://github.com/mghalaosimi-web'),'The official GitHub organization must be linked in sameAs.');
+assert.ok(identity.includes('Al-Manar College for Science and Technology')&&schema.includes('name:canonicalIdentity.institution.en'),'The confirmed academic affiliation must be represented accurately.');
 assert.ok(layout.includes("images: [{url:profilePortrait,alt:"),'Root Open Graph preview must use the authentic portrait.');
 assert.ok(layout.includes("images: [profilePortrait]"),'Root Twitter preview must use the authentic portrait.');
 assert.ok(seo.includes("image='/profile-gallery/mghal-official-portrait-2026.png'"),'Localized social previews must default to the newly approved official portrait.');
