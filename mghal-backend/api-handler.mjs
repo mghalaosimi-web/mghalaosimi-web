@@ -388,6 +388,16 @@ export default {
    const result=await q("DELETE FROM reactions WHERE target_type=? AND target_id=? AND follower_id=? AND reaction=? RETURNING id",b.targetType,b.targetId,f.id,b.reaction||"like").first();
    return out({success:true,removed:!!result});
   }
+  if(admin&&path==="/api/admin/audit-logs"&&method==="GET"){
+   if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");
+   const rows=await q("SELECT a.id,a.action,a.resource_type,a.resource_id,a.created_at,u.email actor_email FROM audit_logs a LEFT JOIN admin_users u ON u.id=a.actor_user_id ORDER BY a.created_at DESC LIMIT 100").all();
+   return out({data:rows.results});
+  }
+  if(admin&&path==="/api/admin/access-control"&&method==="GET"){
+   if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");
+   const rows=await q("SELECT r.name role,p.code,p.description FROM roles r LEFT JOIN role_permissions rp ON rp.role_id=r.id LEFT JOIN permissions p ON p.id=rp.permission_id ORDER BY r.name,p.code").all();
+   return out({data:rows.results.filter(row=>row.code)});
+  }
   if(admin&&path==="/api/admin/users"&&method==="GET"){
    if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");
    const rows=await q("SELECT u.id,u.email,u.display_name,u.status,u.created_at,u.last_login_at,STRING_AGG(r.name, ', ') roles FROM admin_users u LEFT JOIN admin_user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id GROUP BY u.id ORDER BY u.created_at DESC").all();return out({data:rows.results});
@@ -396,6 +406,24 @@ export default {
    if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");const b=await json();if(!b||Object.keys(b).some(key=>!["email","password","displayName","role"].includes(key))||typeof b.email!=="string"||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)||typeof b.password!=="string"||b.password.length<12||b.password.length>200||typeof b.displayName!=="string"||b.displayName.trim().length<2||b.displayName.length>120||! ["editor","analyst"].includes(b.role))return fail(400,"VALIDATION_ERROR","Invalid user payload");
    const salt=crypto.getRandomValues(new Uint8Array(16)),key=await crypto.subtle.importKey("raw",new TextEncoder().encode(b.password),"PBKDF2",false,["deriveBits"]),bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:210000},key,256),b64=x=>btoa(String.fromCharCode(...x)),passwordHash="pbkdf2-sha256$210000$"+b64(salt)+"$"+b64(new Uint8Array(bits)),id=crypto.randomUUID();
    const batch=await env.DB.batch([q("INSERT INTO admin_users(id,email,password_hash,display_name,status) SELECT ?,?,?,?,'active' WHERE EXISTS(SELECT 1 FROM roles WHERE name=?)",id,b.email.trim().toLowerCase(),passwordHash,b.displayName.trim(),b.role),q("INSERT INTO admin_user_roles(user_id,role_id) SELECT ?,id FROM roles WHERE name=? AND EXISTS(SELECT 1 FROM admin_users WHERE id=?)",id,b.role,id)]);if(Number(batch?.[0]?.meta?.changes||0)!==1||Number(batch?.[1]?.meta?.changes||0)!==1){await q("DELETE FROM admin_users WHERE id=? AND NOT EXISTS(SELECT 1 FROM admin_user_roles WHERE user_id=?)",id,id).run();return fail(409,"USER_CREATE_FAILED","Could not create the account and assign its requested role");}return out({id,email:b.email.trim().toLowerCase(),displayName:b.displayName.trim(),role:b.role},201);
+  }
+  if(admin&&path.match(/^\/api\/admin\/users\/[^/]+\/role$/)&&method==="PATCH"){
+   if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");
+   const actorRole=await q("SELECT r.name FROM admin_user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? LIMIT 1",current.id).first();
+   if(actorRole?.name!=="owner")return fail(403,"FORBIDDEN","Only the owner may change administrative roles");
+   const id=path.split("/")[4],b=await json();
+   if(id===current.id)return fail(409,"SELF_ROLE_CHANGE_DENIED","You cannot change your own role");
+   if(!["editor","analyst"].includes(b?.role))return fail(400,"VALIDATION_ERROR","Only editor or analyst roles may be assigned here");
+   const target=await q("SELECT u.id,r.name role FROM admin_users u LEFT JOIN admin_user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id WHERE u.id=? LIMIT 1",id).first();
+   if(!target)return fail(404,"NOT_FOUND","User not found");
+   if(target.role==="owner")return fail(409,"OWNER_ROLE_PROTECTED","The owner role cannot be changed here");
+   const changes=await env.DB.batch([
+    q("DELETE FROM admin_user_roles WHERE user_id=?",id),
+    q("INSERT INTO admin_user_roles(user_id,role_id) SELECT ?,id FROM roles WHERE name=?",id,b.role),
+    q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"role_change","admin_user",id,JSON.stringify({role:target.role}),JSON.stringify({role:b.role}))
+   ]);
+   if(Number(changes?.[1]?.meta?.changes||0)!==1)return fail(409,"ROLE_ASSIGNMENT_FAILED","The requested role could not be assigned");
+   return out({success:true,id,role:b.role});
   }
   if(admin&&path.startsWith("/api/admin/users/")&&method==="PATCH"){
    if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");const id=path.split("/").pop(),b=await json();if(id===current.id)return fail(409,"SELF_STATUS_CHANGE_DENIED","You cannot change your own account status");if(!["active","disabled","locked"].includes(b?.status))return fail(400,"VALIDATION_ERROR","Invalid account status");const target=await q("SELECT u.id,r.name role FROM admin_users u LEFT JOIN admin_user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id WHERE u.id=?",id).first();if(!target)return fail(404,"NOT_FOUND","User not found");if(target.role==="owner"&&b.status!=="active"){const count=await q("SELECT COUNT(*) n FROM admin_users u JOIN admin_user_roles ur ON ur.user_id=u.id JOIN roles r ON r.id=ur.role_id WHERE r.name='owner' AND u.status='active'").first();if(Number(count?.n||0)<=1)return fail(409,"LAST_OWNER_PROTECTED","Cannot disable the last active owner");}await q("UPDATE admin_users SET status=?,updated_at=? WHERE id=?",b.status,new Date().toISOString(),id).run();return out({success:true,id,status:b.status});
