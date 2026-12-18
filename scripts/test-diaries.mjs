@@ -43,6 +43,8 @@ assert.ok(api.includes("WHERE id=$1 RETURNING likes_count"));
 assert.ok(api.includes('path.match(/^\\/api\\/diaries\\/'));
 assert.ok(runtime.includes("route === 'diaries' || route.startsWith('diaries/')"));
 assert.ok(runtime.includes("LIMIT $1"), "SSR reads must parameterize limits");
+assert.ok(runtime.includes("getDailyPostBySlug"), "diary detail lookup must be available to SSR");
+assert.ok(runtime.includes("WHERE slug = $1 LIMIT 1"), "diary detail lookup must use a parameterized slug");
 
 assert.ok(page.includes('export const dynamic = "force-dynamic"'));
 assert.ok(page.includes("generateMetadata"));
