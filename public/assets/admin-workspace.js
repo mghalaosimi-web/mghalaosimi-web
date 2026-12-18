@@ -35,7 +35,24 @@
     }).join("") + "</div>";
   }
 
+  function localizationFormMarkup(row) {
+    const value = (key, fallback = "") => escapeHtml(row?.[key] ?? fallback);
+    return '<form id="workspace-record-form" class="workspace-editor">' +
+      '<div class="workspace-form-heading"><div><span class="eyebrow">BILINGUAL CONTENT</span><h3>' +
+      (row ? "تعديل ترجمة" : "إضافة مفتاح ترجمة") +
+      '</h3><p>أدرج النسختين العربية والإنجليزية لكل مفتاح، وحدد حالة المراجعة بدقة.</p></div></div>' +
+      '<div class="form-grid">' +
+      '<label class="field">المجموعة / Namespace<input name="namespace" required maxlength="80" pattern="[a-z0-9_.-]+" value="' + value("namespace") + '"></label>' +
+      '<label class="field">مفتاح الترجمة<input name="entryKey" required maxlength="120" pattern="[a-z0-9_.-]+" value="' + value("entry_key") + '"></label>' +
+      '<label class="field">اللغة<select name="locale" required><option value="ar" ' + (value("locale", "ar") === "ar" ? "selected" : "") + '>العربية</option><option value="en" ' + (value("locale") === "en" ? "selected" : "") + '>English</option></select></label>' +
+      '<label class="field">حالة الترجمة<select name="status"><option value="needs_review" ' + (value("status", "needs_review") === "needs_review" ? "selected" : "") + '>تحتاج مراجعة</option><option value="complete" ' + (value("status") === "complete" ? "selected" : "") + '>مكتملة</option><option value="missing" ' + (value("status") === "missing" ? "selected" : "") + '>مفقودة</option></select></label>' +
+      '<label class="field full">النص المترجم<textarea name="value" rows="4" maxlength="5000">' + value("value") + '</textarea></label>' +
+      '<label class="field full">المصدر أو مرجع النص<input name="source" maxlength="1000" value="' + value("source") + '"></label>' +
+      '</div><div class="editor-actions"><button type="button" class="btn btn-light" id="workspace-cancel" ' + (row ? "" : "hidden") + '>إلغاء التعديل</button><button type="submit" class="btn btn-primary" id="workspace-save">' + (row ? "حفظ الترجمة" : "إضافة الترجمة") + '</button></div><p class="message" id="workspace-form-message" role="status" aria-live="polite"></p></form>';
+  }
+
   function formMarkup(row) {
+    if (state.domain === "localization") return localizationFormMarkup(row);
     const value = (key, fallback = "") => escapeHtml(row?.[key] ?? fallback);
     const payload = row?.payload && typeof row.payload === "object" ? JSON.stringify(row.payload, null, 2) : "{}";
     return '<form id="workspace-record-form" class="workspace-editor">' +
@@ -67,6 +84,11 @@
 
   function tableMarkup(rows) {
     if (!rows.length) return '<div class="empty">لا توجد سجلات في هذه المساحة بعد. ابدأ بإضافة أول سجل موثق.</div>';
+    if (state.domain === "localization") {
+      return '<div class="table-wrap"><table><thead><tr><th>المجموعة</th><th>المفتاح</th><th>اللغة</th><th>النص</th><th>الحالة</th><th>آخر تحديث</th><th>إجراءات</th></tr></thead><tbody>' +
+        rows.map((row) => '<tr><td><code>' + escapeHtml(row.namespace) + '</code></td><td><code>' + escapeHtml(row.entry_key) + '</code></td><td>' + escapeHtml(row.locale) + '</td><td>' + escapeHtml(row.value || "—") + '</td><td><span class="badge">' + escapeHtml(row.status) + '</span></td><td>' + escapeHtml(prettyDate(row.updated_at)) + '</td><td><div class="row-actions"><button type="button" data-record-edit="' + escapeHtml(row.id) + '">تعديل</button><button type="button" data-localization-missing="' + escapeHtml(row.id) + '">تعليم كمفقود</button></div></td></tr>').join("") +
+        '</tbody></table></div>';
+    }
     return '<div class="table-wrap"><table><thead><tr><th>العنوان</th><th>النوع</th><th>النشر</th><th>الظهور</th><th>آخر تحديث</th><th>إجراءات</th></tr></thead><tbody>' +
       rows.map((row) => '<tr><td><strong>' + escapeHtml(row.title_ar) + '</strong><small class="table-subtitle">' + escapeHtml(row.title_en) + '</small></td>' +
         '<td><code>' + escapeHtml(row.record_type) + '</code></td>' +
@@ -86,7 +108,7 @@
       '<div class="workspace-intro"><div><span class="eyebrow">MGHAL · ADMIN WORKSPACES</span><h2>' + escapeHtml(domain.label) + '</h2><p>' + escapeHtml(domain.hint) + '</p></div><div class="workspace-stat"><strong id="workspace-total">—</strong><span>سجلات في المساحة</span></div></div>' +
       renderDomainCards() +
       '<div class="toolbar workspace-filters"><label class="field">بحث في السجلات<input id="workspace-search" type="search" maxlength="120" value="' + escapeHtml(state.query) + '" placeholder="ابحث بالعربية أو الإنجليزية أو الرابط"></label>' +
-      '<label class="field">حالة السجل<select id="workspace-status"><option value="all">كل الحالات</option><option value="published">منشور</option><option value="draft">مسودة</option><option value="scheduled">مجدول</option><option value="archived">مؤرشف</option></select></label>' +
+      '<label class="field">حالة السجل<select id="workspace-status"><option value="all">كل الحالات</option>' + (state.domain === "localization" ? '<option value="complete">مكتملة</option><option value="needs_review">تحتاج مراجعة</option><option value="missing">مفقودة</option>' : '<option value="published">منشور</option><option value="draft">مسودة</option><option value="scheduled">مجدول</option><option value="archived">مؤرشف</option>') + '</select></label>' +
       '<button type="button" class="btn btn-light" id="workspace-refresh">تحديث</button></div>' +
       '<div id="workspace-form-host">' + formMarkup(null) + '</div>' +
       '<div class="workspace-list-heading"><div><h3>سجلات المساحة</h3><p>العمليات محفوظة في قاعدة البيانات، وكل تعديل يحتفظ بإصدار سابق وسجل تدقيق.</p></div></div>' +
@@ -100,14 +122,19 @@
     statusSelect.value = state.status;
 
     const refresh = async () => {
-      const params = new URLSearchParams({ domain: state.domain, limit: "200" });
+      const params = new URLSearchParams({ limit: state.domain === "localization" ? "500" : "200" });
+      if (state.domain !== "localization") params.set("domain", state.domain);
       if (state.status !== "all") params.set("status", state.status);
       if (state.query) params.set("q", state.query);
       listHost.innerHTML = '<div class="empty">جارٍ تحميل السجلات…</div>';
       try {
-        const response = await api("/api/admin/records?" + params.toString());
+        const endpoint = state.domain === "localization" ? "/api/admin/localizations?" : "/api/admin/records?";
+        const response = await api(endpoint + params.toString());
         state.rows = response.data || [];
-        total.textContent = Number(response.total ?? state.rows.length).toLocaleString("ar");
+        if (state.domain === "localization") {
+          const completeness = await api("/api/admin/localizations/completeness");
+          total.textContent = Number(completeness.completionPercent || 0).toLocaleString("ar") + "%";
+        } else total.textContent = Number(response.total ?? state.rows.length).toLocaleString("ar");
         listHost.innerHTML = tableMarkup(state.rows);
       } catch (error) {
         listHost.innerHTML = '<div class="notice" role="alert">' + escapeHtml(error.message) + '</div>';
@@ -133,6 +160,33 @@
         catch { message.textContent = "صيغة JSON غير صحيحة في الحقول الإضافية."; return; }
         if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
           message.textContent = "الحقول الإضافية يجب أن تكون كائناً بصيغة JSON.";
+          return;
+        }
+        if (state.domain === "localization") {
+          const localizationBody = {
+            namespace: String(data.namespace || "").trim(),
+            entryKey: String(data.entryKey || "").trim(),
+            locale: String(data.locale || "ar"),
+            value: String(data.value || ""),
+            source: String(data.source || "").trim() || null,
+            status: String(data.status || "needs_review"),
+          };
+          button.disabled = true;
+          button.textContent = "جارٍ الحفظ…";
+          try {
+            await api("/api/admin/localizations" + (state.editingId ? "/" + encodeURIComponent(state.editingId) : ""), {
+              method: state.editingId ? "PATCH" : "POST",
+              body: JSON.stringify(state.editingId ? { value: localizationBody.value, source: localizationBody.source, status: localizationBody.status } : localizationBody),
+            });
+            notice("تم حفظ الترجمة وتحديث حالة اكتمال اللغة.");
+            clearForm();
+            await refresh();
+          } catch (error) {
+            message.textContent = error.message;
+          } finally {
+            button.disabled = false;
+            button.textContent = state.editingId ? "حفظ الترجمة" : "إضافة الترجمة";
+          }
           return;
         }
         const body = {
@@ -192,10 +246,10 @@
     view.querySelector("#workspace-refresh").addEventListener("click", refresh);
 
     view.onclick = async (event) => {
-      const target = event.target.closest("[data-record-edit],[data-record-archive],[data-record-restore],[data-record-history],[data-survey-responses]");
+      const target = event.target.closest("[data-record-edit],[data-record-archive],[data-record-restore],[data-record-history],[data-survey-responses],[data-localization-missing]");
       if (!target) return;
       const row = state.rows.find((item) => item.id === (target.dataset.recordEdit || target.dataset.recordArchive ||
-        target.dataset.recordRestore || target.dataset.recordHistory || target.dataset.surveyResponses));
+        target.dataset.recordRestore || target.dataset.recordHistory || target.dataset.surveyResponses || target.dataset.localizationMissing));
       try {
         if (target.dataset.recordEdit && row) {
           state.editingId = row.id;
@@ -210,6 +264,10 @@
         } else if (target.dataset.recordRestore && row) {
           await api("/api/admin/records/" + encodeURIComponent(row.id) + "/restore", { method: "POST" });
           notice("تمت الاستعادة كمسودة خاصة؛ راجعها قبل إعادة النشر.");
+          await refresh();
+        } else if (target.dataset.localizationMissing && row) {
+          await api("/api/admin/localizations/" + encodeURIComponent(row.id), { method: "PATCH", body: JSON.stringify({ status: "missing" }) });
+          notice("تم تعليم مفتاح الترجمة كمفقود.");
           await refresh();
         } else if (target.dataset.recordHistory && row) {
           const history = await api("/api/admin/records/" + encodeURIComponent(row.id) + "/revisions");
