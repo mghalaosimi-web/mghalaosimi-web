@@ -5,6 +5,7 @@ const read=(path)=>readFileSync(new URL(path,import.meta.url),'utf8');
 const identity=read('../lib/identity.ts');
 const schema=read('../lib/structured-data.ts');
 const home=read('../app/page.tsx');
+const layout=read('../app/layout.tsx');
 const about=read('../app/about/page.tsx');
 const aboutExperience=read('../app/about/AboutExperience.tsx');
 const editorialDepth=read('../app/components/SiteEditorialDepth.tsx');
@@ -29,6 +30,7 @@ assert.ok(identity.includes('https://github.com/mghalaosimi-web'),'Official GitH
 assert.ok(identity.includes('https://orcid.org/0009-0000-6007-3170')&&identity.includes("orcid: '0009-0000-6007-3170'"),'ORCID URL and identifier must be centralized.');
 assert.ok(schema.includes('canonicalIdentity.identifiers.orcid'),'Person JSON-LD must use the canonical ORCID identifier.');
 assert.ok(schema.includes("import {canonicalIdentity} from './identity'"),'Person JSON-LD must consume the canonical identity module.');
+assert.ok(layout.includes('metadataBase: new URL(canonicalIdentity.website)')&&layout.includes('canonicalIdentity.descriptions.ar')&&layout.includes('canonicalIdentity.alternateNames'),'Root metadata must use canonical website, description, and name variants.');
 assert.ok(home.includes("import {canonicalIdentity} from '../lib/identity'"),'Homepage metadata must consume the canonical identity module.');
 assert.ok(about.includes("import {canonicalIdentity} from '../../lib/identity'"),'About metadata must consume the canonical identity module.');
 assert.ok(about.includes('description,canonicalIdentity.portrait'),'About social metadata must use the canonical portrait.');
