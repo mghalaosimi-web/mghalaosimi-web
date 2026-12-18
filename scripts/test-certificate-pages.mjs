@@ -70,6 +70,7 @@ assert.match(detailComponent, /notFound\(\)/);
 assert.ok(page.includes('redirect("/credentials/" + slug)'), "legacy certificate detail URLs must redirect to the canonical database-backed credential route.");
 assert.match(credentialRoute, /generateStaticParams/, "reference-style /credentials/[slug] pages must be statically generated");
 assert.match(credentialRoute, /canonical/);
+assert.ok(credentialRoute.includes("row.source_key || row.slug") && credentialRoute.includes("(row.source_key || row.slug) === slug"), "credential detail routes must use the stable source key shared with the canonical catalog.");
 assert.match(detailClient, /cd-document-frame/, "detail page must display the original certificate in its own frame");
 assert.match(detailClient, /cd-lightbox/, "detail page must support expanded image viewing");
 assert.match(detailClient, /event.key === "Escape"/, "expanded image viewer must close with Escape");
