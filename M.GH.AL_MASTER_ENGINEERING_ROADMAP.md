@@ -1467,13 +1467,13 @@ Tasks:
 8. Review Vercel deployment configuration and the independent admin static-host configuration.
 9. Verify the admin host origin is explicitly allow-listed by the Vercel API without a wildcard.
 10. Run isolated Preview acceptance.
-10. Obtain explicit production approval.
-11. Deploy using the approved path.
-12. Run read-only smoke tests.
-13. Verify database readiness.
-14. Verify canonical routes and sitemap.
-15. Verify monitoring and rollback.
-16. Publish release notes and evidence.
+11. Obtain explicit production approval.
+12. Deploy using the approved path.
+13. Run read-only smoke tests.
+14. Verify database readiness.
+15. Verify canonical routes and sitemap.
+16. Verify monitoring and rollback.
+17. Publish release notes and evidence.
 
 Exit gate:
 Owner acceptance with commit, deployment, test and operational evidence.
