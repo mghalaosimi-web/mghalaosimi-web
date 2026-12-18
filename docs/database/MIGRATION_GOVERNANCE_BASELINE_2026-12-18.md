@@ -171,3 +171,12 @@ The same-name 0006 files are cross-engine variants, not identical copies. The hi
 The current backend package scripts do not expose a migration runner command. The historical migrations README says its files are not a deployment mechanism, and the PostgreSQL README explicitly states that a canonical checked-in runner/source sequence has not been established. This confirms that runner ownership remains unresolved; it does not prove which historical operational process was used to apply every ledger entry.
 
 No database writes were performed during this re-check.
+
+
+## 2026-12-18 verification addendum
+
+- Production ledger: 13 rows. Staging ledger: 22 rows. Staging is structurally ahead as well as ledger-ahead; see the baseline report section 17.1.
+- One manual Neon snapshot exists: pre-social-migrations-2026-12-05, created 2026-12-04T22:38:24Z from Production. Neither Production nor Staging returned an automatic snapshot schedule.
+- No restore drill or restore acceptance evidence was found. No restore was attempted.
+- No canonical migration runner/operator sequence was identified in package scripts, workflows, API runtime or PostgreSQL endpoint logs. The seven-day log query for _mghal_migrations returned no records on either branch; this is not proof that migrations were never run.
+- Production migration writes remain prohibited without explicit approval. Do not replay 0001_initial.sql or promote 0014–0022 based solely on Staging ledger presence.
