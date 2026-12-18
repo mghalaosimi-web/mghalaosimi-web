@@ -157,3 +157,17 @@ Branch existence is not proof of a completed restore drill. A restore rehearsal 
 - Do not apply it to Production without explicit authorization.
 
 **No migration, database write or schema change was performed for this report.**
+
+## 9. Fresh live-ledger confirmation — 2026-12-18
+
+A second read-only SELECT against both known Neon branch IDs confirmed the ledger state and exact checksum for migration 0006:
+
+- Production `br-morning-cherry-b9l25msz`: 13 rows, latest `0013_credentials_catalog_sync`.
+- Staging `br-plain-thunder-b9zubygw`: 22 rows, latest `0022_project_division_ownership_reconciliation`.
+- Both environments record `0006_google_follower_identity` as `postgres-google-follower-identity-v1-2026-11-11`.
+
+The same-name 0006 files are cross-engine variants, not identical copies. The historical `mghal-backend/migrations/` file has SQLite-style defaults and no ledger checksum guard; the PostgreSQL `mghal-backend/postgres/` file contains PostgreSQL timestamp expressions and a PL/pgSQL ledger guard. The latter's embedded guard matches the live ledger checksum. Both files must remain unchanged until the full historical source-to-ledger mapping is complete.
+
+The current backend package scripts do not expose a migration runner command. The historical migrations README says its files are not a deployment mechanism, and the PostgreSQL README explicitly states that a canonical checked-in runner/source sequence has not been established. This confirms that runner ownership remains unresolved; it does not prove which historical operational process was used to apply every ledger entry.
+
+No database writes were performed during this re-check.
