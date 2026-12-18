@@ -13,7 +13,7 @@
 - Diverged from main: 146.
 - No branch was deleted, reset, rewritten or merged.
 
-The counts sum to all 172 non-main branches. A machine-readable per-branch CSV with exact ahead/behind counts and changed-file classifications remains an explicit Phase 0 deliverable; this summary is not a substitute for that detailed artifact.
+The counts sum to all 172 non-main branches returned in the baseline query. The documentation branch `docs/phase0-baseline-architecture-2026-12-18` was created afterward, so the current repository now has one additional non-main branch not included in these comparison totals. A machine-readable per-branch CSV with exact ahead/behind counts and changed-file classifications remains an explicit Phase 0 deliverable; this summary is not a substitute for that detailed artifact.
 
 ## Branches ahead of main
 
