@@ -97,10 +97,11 @@ function ProjectArtwork({slug,name,stack}:{slug:string;name:string;stack:string[
   </div>;
 }
 
-type HomeCatalog={projects:any[];credentials:any[];wallet:any[];skills:any[];organizations:any[];organizationRepositories:any[];institutions:any[];institutionPeople:any[];institutionRepositories:any[]};
+type HomeCatalog={identity:any[];projects:any[];credentials:any[];wallet:any[];skills:any[];organizations:any[];organizationRepositories:any[];institutions:any[];institutionPeople:any[];institutionRepositories:any[]};
 function mapHomeProjects(rows:any[]){return rows.map(row=>({slug:row.slug==='abdulmalik-erp'?'fixtrack':row.slug,name:row.name,label:row.label_ar||row.label_en||row.category_ar||'',status:row.status_label_ar||row.status,statusEn:row.status_label_en||row.status,summary:row.short_description_ar||row.short_description||'',summaryEn:row.short_description||'',stack:Array.isArray(row.stack_json)?row.stack_json:[],repository:row.repository_url||'',readme:row.readme_url||'',liveUrl:row.live_url||undefined,division:row.division||'personal'}));}
 function mapHomeSkills(rows:any[]){const groups=[{keys:['Programming','Frontend','Backend'],title:'Software Engineering'},{keys:['Database','Systems'],title:'Data & Systems'},{keys:['Tooling','Deployment','DevOps','Mobile'],title:'Tools & Platforms'}];return groups.map(group=>({title:group.title,detail:rows.filter(row=>group.keys.includes(row.category)).map(row=>row.name).join(' · ')})).filter(group=>group.detail);}
 function HomeArabic({posts,catalog}:{posts:DailyPost[];catalog:HomeCatalog}){
+  const profile=catalog.identity.find(row=>row.locale==='ar');
   const projects=catalog.projects.length?mapHomeProjects(catalog.projects):staticProjects;
   const credentials=catalog.credentials.length?catalog.credentials.map(row=>({provider:row.provider_key||row.provider})):staticCredentials;
   const credlySkillsWallet=catalog.wallet.length?catalog.wallet:staticWallet;
@@ -119,8 +120,8 @@ function HomeArabic({posts,catalog}:{posts:DailyPost[];catalog:HomeCatalog}){
             OFFICIAL DIGITAL IDENTITY
             <span className="hv-overline-line"/>
           </div>
-          <p className="hv-role">FULL-STACK DEVELOPER <i>×</i> SOFTWARE ENGINEER <i>×</i> IT STUDENT</p>
-          <h1 id="home-title">محمد غالب ناصر <span>العصيمي</span></h1>
+          <p className="hv-role">{profile?.professional_title || 'مطور برمجيات شامل | مهندس برمجيات | طالب تقنية معلومات'}</p>
+          <h1 id="home-title">{profile?.full_name || 'محمد غالب العصيمي'}</h1>
           <a className="hv-hero-orcid" href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer">
             <span className="hv-orcid-mark">iD</span>
             <span>معرّف ORCID</span>
@@ -129,7 +130,7 @@ function HomeArabic({posts,catalog}:{posts:DailyPost[];catalog:HomeCatalog}){
           </a>
           <h2>Building Systems.<br/><em>Engineering with Purpose.</em></h2>
           <p className="hv-intro">
-            أنا محمد غالب ناصر العصيمي، مطوّر Full-Stack ومهندس برمجيات وطالب تقنية معلومات في كلية المنار للعلوم والتكنولوجيا باليمن. أعمل على تحليل المتطلبات وتصميم معمارية الأنظمة وبناء تطبيقات الويب والحلول المؤسسية والمنتجات الرقمية ضمن الهوية التقنية M.GH.AL.
+            {profile?.biography || 'طالب تقنية معلومات ومطور برمجيات شامل ضمن منظومة M.GH.AL.'}
           </p>
           <div className="hv-actions">
             <Link href="/projects" className="hv-button hv-button-primary">استكشف المشاريع <ArrowUpLeft size={17}/></Link>
@@ -145,7 +146,7 @@ function HomeArabic({posts,catalog}:{posts:DailyPost[];catalog:HomeCatalog}){
         <div className="hv-hero-visual hv-portrait-visual" aria-label="الصورة الشخصية لمحمد غالب العصيمي">
           <div className="hv-portrait-grid" aria-hidden="true"/>
           <Image
-            src="/profile-gallery/mghal-official-portrait-2026.png"
+            src={profile?.avatar_url || "/profile-gallery/mghal-official-portrait-2026.png"}
             alt="محمد غالب ناصر العصيمي — M.GH.AL"
             fill
             priority
@@ -307,10 +308,10 @@ export default async function Home(){
   // Locale lookup and the optional diary query are independent. Resolve them
   // concurrently so a slow database read does not add its latency after the
   // request-cookie lookup on the homepage critical path.
-  const [cookieStore,posts,projectsRows,credentialsRows,walletRows,skillsRows,organizationsRows,organizationRepositoriesRows,institutionsRows,institutionPeopleRows,institutionRepositoriesRows]=await Promise.all([
-    cookies(),getDailyPosts(50),getPublicCatalogResource('projects'),getPublicCatalogResource('certificates'),getPublicCatalogResource('credly-wallet'),getPublicCatalogResource('skills'),getPublicCatalogResource('organizations'),getPublicCatalogResource('organization-repositories'),getPublicCatalogResource('institutions'),getPublicCatalogResource('institution-people'),getPublicCatalogResource('institution-repositories')
+  const [cookieStore,posts,identityRows,projectsRows,credentialsRows,walletRows,skillsRows,organizationsRows,organizationRepositoriesRows,institutionsRows,institutionPeopleRows,institutionRepositoriesRows]=await Promise.all([
+    cookies(),getDailyPosts(50),getPublicCatalogResource('identity'),getPublicCatalogResource('projects'),getPublicCatalogResource('certificates'),getPublicCatalogResource('credly-wallet'),getPublicCatalogResource('skills'),getPublicCatalogResource('organizations'),getPublicCatalogResource('organization-repositories'),getPublicCatalogResource('institutions'),getPublicCatalogResource('institution-people'),getPublicCatalogResource('institution-repositories')
   ]);
   const locale=cookieStore.get('portfolio-locale')?.value;
-  const catalog:HomeCatalog={projects:projectsRows,credentials:credentialsRows,wallet:walletRows,skills:skillsRows,organizations:organizationsRows,organizationRepositories:organizationRepositoriesRows,institutions:institutionsRows,institutionPeople:institutionPeopleRows,institutionRepositories:institutionRepositoriesRows};
+  const catalog:HomeCatalog={identity:identityRows,projects:projectsRows,credentials:credentialsRows,wallet:walletRows,skills:skillsRows,organizations:organizationsRows,organizationRepositories:organizationRepositoriesRows,institutions:institutionsRows,institutionPeople:institutionPeopleRows,institutionRepositories:institutionRepositoriesRows};
   return locale==='en' ? <HomePageEnglish posts={posts} catalog={catalog}/> : <HomeArabic posts={posts} catalog={catalog}/>;
 }
