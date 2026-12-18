@@ -11,12 +11,12 @@ import SiteExperience from './components/SiteExperience';
 import MobileBottomNav from './components/MobileBottomNav';
 import {siteJsonLd} from '../lib/structured-data';
 
-const profilePortrait='/profile-gallery/mghal-official-portrait-2026.png';
+const profilePortrait=canonicalIdentity.portrait;
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mghalaosimi-web.vercel.app'),
-  title: { default: 'محمد غالب ناصر العصيمي | M.GH.AL', template: '%s | M.GH.AL' },
-  description: 'الموقع الرسمي لمحمد غالب ناصر العصيمي (Mohammed Ghaleb Alaosimi)، المعروف مهنياً باسم M.GH.AL — Full-Stack Developer | Software Engineer | IT Student.',
+  metadataBase: new URL(canonicalIdentity.website),
+  title: { default: `${canonicalIdentity.names.ar} | M.GH.AL`, template: '%s | M.GH.AL' },
+  description: `الموقع الرسمي لـ${canonicalIdentity.names.ar} (${canonicalIdentity.names.en})، المعروف مهنياً باسم M.GH.AL — ${canonicalIdentity.role}.`,
   applicationName: 'M.GH.AL',
   manifest: '/manifest.json',
   icons: {
@@ -24,22 +24,22 @@ export const metadata: Metadata = {
     shortcut: [{ url: profilePortrait, type: 'image/png' }],
     apple: [{ url: profilePortrait, type: 'image/png' }],
   },
-  keywords: ['محمد غالب ناصر العصيمي','محمد غالب العصيمي','محمد العصيمي','Mohammed Ghaleb Alaosimi','Mohammed Alaosimi','M.GH.AL','Full-Stack Developer','Software Engineer','IT Student','Information Technology','Yemen'],
-  authors: [{ name: 'Mohammed Ghaleb Alaosimi', url: 'https://mghalaosimi-web.vercel.app' }],
+  keywords: [...canonicalIdentity.alternateNames,canonicalIdentity.role,'Information Technology','Yemen'],
+  authors: [{ name: canonicalIdentity.names.en, url: canonicalIdentity.website }],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',
     locale: 'ar_YE',
     url: 'https://mghalaosimi-web.vercel.app',
     siteName: 'M.GH.AL',
-    title: 'محمد غالب ناصر العصيمي | M.GH.AL',
-    description: 'الملف الشخصي الرسمي لمحمد غالب ناصر العصيمي — Full-Stack Developer | Software Engineer | IT Student',
-    images: [{url:profilePortrait,alt:'الصورة الشخصية الحقيقية لمحمد غالب ناصر العصيمي — M.GH.AL'}]
+    title: `${canonicalIdentity.names.ar} | M.GH.AL`,
+    description: canonicalIdentity.descriptions.ar,
+    images: [{url:profilePortrait,alt:`الصورة الشخصية الحقيقية لـ${canonicalIdentity.names.ar} — M.GH.AL`}]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'محمد غالب ناصر العصيمي | M.GH.AL',
-    description: 'الملف الشخصي الرسمي لمحمد غالب ناصر العصيمي.',
+    title: `${canonicalIdentity.names.ar} | M.GH.AL`,
+    description: canonicalIdentity.descriptions.ar,
     images: [profilePortrait],
   },
   robots: { index: true, follow: true }
