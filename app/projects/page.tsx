@@ -4,6 +4,7 @@ import ProjectsPageArabic from './ProjectsPageArabic';
 import ProjectsExplorerEnglish from './ProjectsExplorerEnglish';
 import type {Metadata} from 'next';
 import {localizedAlternates} from '../../lib/seo';
+import {getPublicCatalogResource} from '../../lib/mghal-api-runtime.mjs';
 export async function generateMetadata():Promise<Metadata>{
   const en=(await cookies()).get('portfolio-locale')?.value==='en';
   const title=en?'M.GH.AL Engineering Projects':'مشاريع M.GH.AL الهندسية والتقنية';
@@ -32,4 +33,4 @@ export async function generateMetadata():Promise<Metadata>{
     },
   };
 }
-export default async function ProjectsPage(){const en=(await cookies()).get('portfolio-locale')?.value==='en';return en?<ProjectsExplorerEnglish><SiteEditorialDepth section="projects" locale="en"/></ProjectsExplorerEnglish>:<ProjectsPageArabic><SiteEditorialDepth section="projects" locale="ar"/></ProjectsPageArabic>;}
+export default async function ProjectsPage(){const en=(await cookies()).get('portfolio-locale')?.value==='en';const [initialProjects,initialOrganizations,initialOrganizationRepositories]=await Promise.all([getPublicCatalogResource('projects',en?'en':'ar'),getPublicCatalogResource('organizations'),getPublicCatalogResource('organization-repositories')]);const catalog={initialProjects,initialOrganizations,initialOrganizationRepositories};return en?<ProjectsExplorerEnglish {...catalog}><SiteEditorialDepth section="projects" locale="en"/></ProjectsExplorerEnglish>:<ProjectsPageArabic {...catalog}><SiteEditorialDepth section="projects" locale="ar"/></ProjectsPageArabic>;}
