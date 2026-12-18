@@ -127,10 +127,11 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 ## MGH-P6-ADM-001 — Unified administration control center
 
 - **Phase:** 6 — CMS Core & Content Lifecycle
-- **Status:** IMPLEMENTED — CI VERIFICATION PENDING
+- **Status:** IMPLEMENTED — CI VERIFIED — MERGED
 - **Priority:** P1
 - **Branch:** feat/admin-central-control-center-2026-12-19-reconciled
-- **PR:** #177
+- **PR:** #177 (merged)
+- **Merge commit:** `b5d220fbdce51c5bcd235fc9e9270b1dcbf85f9c`
 - **Dependencies:** MGH-P6-JRN-001, MGH-P6-JRN-002, MGH-P6-JRN-003
 - **Database changes:** none
 - **Production/Staging writes:** none
@@ -154,6 +155,9 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 - Public website routes and content are not redesigned by this admin-only slice.
 
 ### Verification
-- Backend CI and Node API CI passed on the latest admin branch head.
-- Next.js and Projects Center checks are running for the latest branch head after the mobile drawer correction.
-- No merge or deployment claim is made until all required checks pass.
+- Backend CI: passed.
+- Node API CI: passed.
+- Projects Center v2 verification: passed.
+- Next.js quality checks: passed, including production build, admin browser acceptance, 9-route bilingual content matrix, responsive screenshots, and evidence uploads.
+- PR #177 merged to `main` as `b5d220fbdce51c5bcd235fc9e9270b1dcbf85f9c`.
+- The Vercel external status reported a build-rate-limit failure; no deployment is claimed. Deployment remains separate from this merge.
