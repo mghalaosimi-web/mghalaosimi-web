@@ -97,3 +97,12 @@ No merge to `main`, production deployment, production database migration, destru
 - The exact PR #165 head has no GitHub Actions run; Vercel reports build-rate-limit.
 - The 9-route bilingual content matrix is configured for 3 viewports and 2 themes/locales, plus Labs modal interaction checks; no successful run/artifact was produced in this session.
 - No CI workflow was altered or manually bypassed.
+
+
+## Live CI refresh — 2026-12-18 22:52 +03
+
+- PR #164 exact head: `6a7fde21e26e10dc1fc5250a677f33848e3da296`.
+- GitHub Actions run 50375731627 (run 1852) is now present. At the latest job snapshot, dependency/security audits, project/API/SEO tests, lint, typecheck and Next.js build had completed successfully; browser capture steps were still running. Overall workflow status remains IN PROGRESS, not PASS.
+- PR #165 exact head `63d855dd47470d8a26f559a970739dbffdc10451` still has no Actions run returned for its pull_request event.
+- Vercel deployment checks on both PR heads report the provider build-rate-limit error; this is not a GitHub Actions test result.
+- This live observation supersedes the earlier no-run observation for PR #164. No merge, deploy, database write, secret change or infrastructure mutation was performed.
