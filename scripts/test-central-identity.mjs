@@ -33,6 +33,12 @@ for(const [label,source] of [['Arabic CV',arCv],['English CV',enCv]]) {
     assert.ok(source.includes(alias),label+' structured identity must include '+alias);
   }
 }
+for(const [label,source] of [['Arabic CV',arCv],['English CV',enCv]]) {
+  assert.ok(source.includes('Full-Stack Developer | Software Engineer | IT Student'),label+' Person JSON-LD must use the canonical role line.');
+  for(const url of Object.values({github:'https://github.com/mghalaosimi-web',linkedin:'https://www.linkedin.com/in/mohammed-alaosimi-038155443/',orcid:'https://orcid.org/0009-0000-6007-3170',credly:'https://www.credly.com/users/mohammed-ghaleb-al-aosimi',instagram:'https://www.instagram.com/q_v94/',tiktok:'https://www.tiktok.com/@m.gh.al.2006'})) {
+    assert.ok(source.includes(url),label+' Person JSON-LD must include '+url);
+  }
+}
 assert.ok(arCv.includes('/profile-gallery/mghal-official-portrait-2026.png')&&enCv.includes('/profile-gallery/mghal-official-portrait-2026.png'),'Both CV editions must use the approved official portrait.');
 assert.ok(!home.includes("href='/profile'")&&!about.includes("href='/profile'"),'The implementation must not introduce a /profile route.');
 
