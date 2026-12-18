@@ -51,7 +51,17 @@ Compared with main: 107 commits ahead, zero behind; 55 changed files.
 
 The Staging ledger contains nine additional IDs 0014–0022. These files and records are not in current main/Production.
 
-## 3. Checksums and runner status
+## 3. Data model differences confirmed by live counts
+
+- Production has 33 certificate rows with verification URLs, but its certificate schema lacks `source_key`.
+- Staging has all 33 certificate rows with `source_key` populated.
+- Production has 21 projects (19 published); Staging has 26 (25 published, 19 visible in portfolio).
+- Production has 21 skills; Staging has 39 plus a separate 84-row Credly wallet.
+- Production has no organizations/institutions catalog tables; Staging has two organizations and two institutions with their repository/person relationships.
+
+See [data catalog reconciliation](DATA_CATALOG_RECONCILIATION_2026-12-18.md) for count-level details.
+
+## 4. Checksums and runner status
 
 The Production ledger contains 13 applied checksum strings and Staging contains 22. The live schema dictionary and migration ledger are documented in:
 - [Migration governance baseline](MIGRATION_GOVERNANCE_BASELINE_2026-12-18.md)
@@ -59,7 +69,7 @@ The Production ledger contains 13 applied checksum strings and Staging contains 
 
 A canonical checked-in runner and a single source directory for every applied ID were not established in the current main documentation. Exact SHA-256 file checksums and a signed source-to-ledger mapping are still required. Git blob SHA is recorded above for the nine staging migration files; it is not substituted for the SQL content checksum stored in the Neon ledger.
 
-## 4. Required source-to-ledger reconciliation columns
+## 5. Required source-to-ledger reconciliation columns
 
 The final machine-readable manifest must include:
 - logical migration ID;
@@ -75,7 +85,7 @@ The final machine-readable manifest must include:
 - isolated test evidence;
 - owner approval and release reference.
 
-## 5. Immediate prohibitions
+## 6. Immediate prohibitions
 
 - Do not replay or modify applied migrations.
 - Do not rename the duplicate 0006 files in place.
