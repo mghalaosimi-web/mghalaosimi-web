@@ -140,7 +140,7 @@ export default function AboutExperience({locale,initialTrack,initialProfile,init
      {shareMessage?<p className="ab2-feedback" role="status">{shareMessage}</p>:null}
     </div>
     <figure className="ab2-portrait">
-     <Image src={typeof profile.avatar_url==="string"?profile.avatar_url:"/profile-gallery/mghal-cultural-portrait-2026.png"} alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
+     <Image src={typeof profile.avatar_url==="string"?profile.avatar_url:"/profile-gallery/mghal-official-portrait-2026.png"} alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
      <figcaption><b>M.GH.AL</b><span>{isEn?"SOFTWARE × SYSTEMS":"هندسة البرمجيات × الأنظمة"}</span></figcaption>
     </figure>
    </section>
