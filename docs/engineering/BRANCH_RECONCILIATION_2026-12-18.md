@@ -21,7 +21,6 @@ The counts sum to all 172 non-main branches returned in the baseline query. The 
 |---|---:|---:|---:|
 | `docs/mghal-single-source-of-truth-2026-12-18` | 1 | 0 | 1 |
 | `feat/mghal-content-catalog-unification` | 107 | 0 | 55 |
-| `docs/phase0-baseline-architecture-2026-12-18` | 64 | 0 | 18 |
 | `fix/phase0-portrait-matrix-assertion-2026-12-18` | 1 | 0 | 1 |
 
 The catalog-unification branch is a substantial unmerged workstream. Its code and Neon Staging schema must be reviewed as a single dependent change set, not assumed to be production-integrated.
