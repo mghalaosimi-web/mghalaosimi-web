@@ -7,7 +7,7 @@ import { Award, BadgeCheck, CalendarDays, ChevronRight, FileText, Filter, Search
 import { credentials, edraakInProgressCourses, type Credential } from "../../lib/credentials-data";
 import { credlySkillsWallet, credlySkillsWalletSource } from "../../lib/credly-skills-wallet";
 
-type Props = { en: boolean; children?: import('react').ReactNode };
+type Props = { en: boolean; initialCredentials?: Credential[]; initialProgress?: Array<{name:string;nameEn:string;percent:number;duration:string;difficulty:string;url:string}>; initialWallet?: Array<{nameEn:string;nameAr:string}>; children?: import('react').ReactNode };
 type SortMode = "newest" | "oldest" | "name";
 const featuredId = "jsnad-01";
 
@@ -34,7 +34,10 @@ function IssuerMark({ provider }: { provider: Credential["provider"] }) {
   return <span className={"cc-issuer-mark cc-issuer-" + provider.toLowerCase()} role="img" aria-label={provider === "Cisco" ? "Cisco Networking Academy" : provider === "OpenJS" ? "OpenJS Foundation" : provider === "Edraak" ? "Edraak" : "Master EMC"}>{mark}</span>;
 }
 
-export default function CredentialsCenter({ en, children }: Props) {
+export default function CredentialsCenter({ en, initialCredentials, initialProgress, initialWallet, children }: Props) {
+  const credentialRows = initialCredentials?.length ? initialCredentials : credentials;
+  const progressRows = initialProgress?.length ? initialProgress : edraakInProgressCourses;
+  const walletRows = initialWallet?.length ? initialWallet : credlySkillsWallet;
   const [query, setQuery] = useState("");
   const [issuer, setIssuer] = useState("all");
   const [domain, setDomain] = useState("all");
@@ -43,23 +46,23 @@ export default function CredentialsCenter({ en, children }: Props) {
 
   const issuers = useMemo(() => {
     const map = new Map<string, number>();
-    credentials.forEach((item) => map.set(item.provider, (map.get(item.provider) || 0) + 1));
+    credentialRows.forEach((item) => map.set(item.provider, (map.get(item.provider) || 0) + 1));
     return [...map.entries()].map(([name, count]) => ({ name, count }));
   }, []);
   const domains = useMemo(() => {
     const map = new Map<string, number>();
-    credentials.forEach((item) => item.tags.forEach((tag) => map.set(tag, (map.get(tag) || 0) + 1)));
+    credentialRows.forEach((item) => item.tags.forEach((tag) => map.set(tag, (map.get(tag) || 0) + 1)));
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, []);
   const kinds = useMemo(() => {
     const map = new Map<string, number>();
-    credentials.forEach((item) => { const label = kindOf(item, en); map.set(label, (map.get(label) || 0) + 1); });
+    credentialRows.forEach((item) => { const label = kindOf(item, en); map.set(label, (map.get(label) || 0) + 1); });
     return [...map.entries()];
   }, [en]);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
-    const result = credentials.filter((item) => {
+    const result = credentialRows.filter((item) => {
       const haystack = [item.name, item.nameEn, item.provider, item.referenceId || "", item.description, item.descriptionEn, ...item.tags, ...item.tagsEn, ...(item.badgeSkills ?? []), ...(item.badgeSkillsAr ?? [])].join(" ").toLocaleLowerCase();
       return (!needle || haystack.includes(needle))
         && (issuer === "all" || item.provider === issuer)
@@ -76,13 +79,13 @@ export default function CredentialsCenter({ en, children }: Props) {
 
   const featured = filtered.find((item) => item.id === featuredId) || null;
   const results = filtered.filter((item) => item.id !== featuredId);
-  const verificationCount = credentials.filter((item) => Boolean(item.verification)).length;
-  const issuerCount = new Set(credentials.map((item) => item.provider)).size;
-  const domainCount = new Set(credentials.flatMap((item) => item.tags)).size;
+  const verificationCount = credentialRows.filter((item) => Boolean(item.verification)).length;
+  const issuerCount = new Set(credentialRows.map((item) => item.provider)).size;
+  const domainCount = new Set(credentialRows.flatMap((item) => item.tags)).size;
 
   const copy = {
     title: en ? "Credentials & professional learning" : "مركز الشهادات والاعتمادات",
-    intro: en ? "A structured record of professional credentials, learning certificates and technical achievements. Explore by issuer, skill domain or credential type." : "سجل مهني منظم للمؤهلات والشهادات التعليمية والإنجازات التقنية. تصفّح حسب الجهة المانحة أو المجال أو نوع الاعتماد.",
+    intro: en ? "A structured record of professional credentialRows, learning certificates and technical achievements. Explore by issuer, skill domain or credential type." : "سجل مهني منظم للمؤهلات والشهادات التعليمية والإنجازات التقنية. تصفّح حسب الجهة المانحة أو المجال أو نوع الاعتماد.",
     stats: [en ? "Total records" : "إجمالي السجلات", en ? "Issuing organizations" : "الجهات المانحة", en ? "Skill domains" : "المجالات والمهارات", en ? "Individual verification links" : "روابط تحقق فردية"],
     featured: en ? "FEATURED PROFESSIONAL CREDENTIAL" : "اعتماد مهني بارز",
     featuredTitle: en ? "OpenJS Node.js Application Developer (JSNAD)" : "اعتماد مطوّر تطبيقات Node.js من OpenJS (JSNAD)",
@@ -95,26 +98,26 @@ export default function CredentialsCenter({ en, children }: Props) {
     file: en ? "Open original file" : "فتح ملف الشهادة الأصلي", id: en ? "Credential ID" : "رقم / معرّف الاعتماد", issued: en ? "Issue date" : "تاريخ الإصدار", issuerLabel: en ? "Issuer" : "الجهة المانحة",
     skills: en ? "Skills & domains" : "المهارات والمجالات", description: en ? "Description" : "الوصف", expiry: en ? "Expiry date" : "تاريخ الانتهاء",
     notProvided: en ? "Not provided in the current record" : "غير مسجل في البيانات الحالية", previous: en ? "Previous credential" : "الشهادة السابقة", next: en ? "Next credential" : "الشهادة التالية",
-    close: en ? "Close details" : "إغلاق التفاصيل", zoom: en ? "Toggle image zoom" : "تكبير صورة الشهادة", noResults: en ? "No matching credentials" : "لا توجد شهادات مطابقة",
+    close: en ? "Close details" : "إغلاق التفاصيل", zoom: en ? "Toggle image zoom" : "تكبير صورة الشهادة", noResults: en ? "No matching credentialRows" : "لا توجد شهادات مطابقة",
     noResultsCopy: en ? "Try changing the search or filters." : "جرّب تعديل عبارة البحث أو خيارات التصفية.",
   };
 
   function resetFilters() { setQuery(""); setIssuer("all"); setDomain("all"); setKind("all"); setSort("newest"); }
 
-  return <main className="credentials-center" id="main">
+  return <main className="credentialRows-center" id="main">
     <header className="cc-hero">
       <div className="cc-hero-copy"><span className="cc-kicker"><Award size={15}/> M.GH.AL / PROFESSIONAL CREDENTIALS</span><h1>{copy.title}</h1><p>{copy.intro}</p></div>
       <div className="cc-hero-mark" aria-hidden="true"><Award size={44}/><span>M.GH.AL</span></div>
     </header>
 
     <section className="cc-stats" aria-label={en ? "Credential statistics" : "إحصائيات الشهادات"}>
-      {[credentials.length, issuerCount, domainCount, verificationCount].map((value, index) => <article key={index}><span>{copy.stats[index]}</span><strong>{value}</strong></article>)}
+      {[credentialRows.length, issuerCount, domainCount, verificationCount].map((value, index) => <article key={index}><span>{copy.stats[index]}</span><strong>{value}</strong></article>)}
     </section>
 
     {featured && <section className="cc-featured" aria-labelledby="cc-featured-title">
       <div className="cc-featured-copy"><span className="cc-featured-label"><BadgeCheck size={15}/> {copy.featured}</span><h2 id="cc-featured-title">{copy.featuredTitle}</h2><p>{copy.featuredCopy}</p>
         <div className="cc-featured-meta"><span><CalendarDays size={14}/> {en ? featured.dateEn : featured.date}</span><span><ShieldCheck size={14}/> {en ? "Archive reference" : "مرجع الأرشيف"}: {featured.referenceId}</span></div>
-        <Link className="cc-primary-action" href={`/credentials/${featured.id}`}>{copy.details} <ChevronRight size={16}/></Link>
+        <Link className="cc-primary-action" href={`/credentialRows/${featured.id}`}>{copy.details} <ChevronRight size={16}/></Link>
       </div>
       <div className="cc-featured-art"><CredentialArtwork item={featured} en={en}/></div><div className="cc-featured-watermark" aria-hidden="true">JSNAD</div>
     </section>}
@@ -122,12 +125,12 @@ export default function CredentialsCenter({ en, children }: Props) {
     <section className="cc-issuer-section" aria-label={en ? "Browse by issuer" : "التصفح حسب الجهة المانحة"}>
       <div className="cc-section-heading"><div><span>01 / ISSUERS</span><h2>{en ? "Browse by issuing organization" : "تصفّح حسب الجهة المانحة"}</h2></div><span>{issuers.length} {en ? "organizations" : "جهات"}</span></div>
       <div className="cc-issuer-list">
-        <button type="button" className={issuer === "all" ? "is-active" : ""} onClick={() => setIssuer("all")} aria-pressed={issuer === "all"}><span className="cc-issuer-mark cc-issuer-all"><Award size={18}/></span><b>{copy.all}</b><small>{credentials.length}</small></button>
+        <button type="button" className={issuer === "all" ? "is-active" : ""} onClick={() => setIssuer("all")} aria-pressed={issuer === "all"}><span className="cc-issuer-mark cc-issuer-all"><Award size={18}/></span><b>{copy.all}</b><small>{credentialRows.length}</small></button>
         {issuers.map(({name,count}) => <button type="button" key={name} className={issuer === name ? "is-active" : ""} onClick={() => setIssuer(issuer === name ? "all" : name)} aria-pressed={issuer === name}><IssuerMark provider={name as Credential["provider"]}/><b>{name === "EMC" ? "EMC Shiraa" : name}</b><small>{count}</small></button>)}
       </div>
     </section>
 
-    <section className="cc-browser" aria-label={en ? "Search and filter credentials" : "البحث والتصفية في الشهادات"}>
+    <section className="cc-browser" aria-label={en ? "Search and filter credentialRows" : "البحث والتصفية في الشهادات"}>
       <div className="cc-section-heading"><div><span>02 / DISCOVER</span><h2>{en ? "Explore the credential archive" : "استكشف أرشيف الشهادات"}</h2></div><span>{filtered.length} {copy.results}</span></div>
       <div className="cc-search-wrap"><Search size={18}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} aria-label={copy.search}/>{query && <button type="button" onClick={() => setQuery("")} aria-label={en ? "Clear search" : "مسح البحث"}><X size={15}/></button>}</div>
       <div className="cc-filter-grid">
@@ -139,10 +142,10 @@ export default function CredentialsCenter({ en, children }: Props) {
     </section>
 
     <section className="cc-results" aria-live="polite">
-      <div className="cc-results-heading"><h2>{en ? "Credentials" : "الشهادات والاعتمادات"}</h2><span>{filtered.length} / {credentials.length}</span></div>
+      <div className="cc-results-heading"><h2>{en ? "Credentials" : "الشهادات والاعتمادات"}</h2><span>{filtered.length} / {credentialRows.length}</span></div>
       {featured && <div className="cc-featured-result-note"><BadgeCheck size={14}/> {en ? "The highlighted OpenJS credential is shown above." : "اعتماد OpenJS المميز ظاهر أعلاه ضمن نتائج البحث."}</div>}
       {results.length > 0 ? <div className="cc-grid">{results.map((item) => <article className="cc-card" key={item.id}>
-        <Link href={`/credentials/${item.id}`} className="cc-card-open" aria-label={(en ? "View " : "عرض ") + (en ? item.nameEn : item.name)}>
+        <Link href={`/credentialRows/${item.id}`} className="cc-card-open" aria-label={(en ? "View " : "عرض ") + (en ? item.nameEn : item.name)}>
           <div className="cc-card-art"><CredentialArtwork item={item} en={en} compact/></div>
           <div className="cc-card-copy"><span className="cc-card-provider"><IssuerMark provider={item.provider}/> {item.provider === "EMC" ? "EMC Shiraa" : item.provider}</span>
             <h3>{en ? item.nameEn : item.name}</h3><p>{kindOf(item,en)} · {en ? item.dateEn : item.date}</p>
@@ -154,13 +157,13 @@ export default function CredentialsCenter({ en, children }: Props) {
     </section>
 <section className="cc-progress" aria-labelledby="cc-progress-title">
       <div className="cc-progress-heading"><div><span>{en ? "LEARNING IN PROGRESS" : "التعلّم الجاري"}</span><h2 id="cc-progress-title">{en ? "Edraak courses in progress" : "دورات إدراك قيد التقدم"}</h2></div><small>{en ? "Not counted as completed certificates" : "لا تُحتسب ضمن الشهادات المكتملة"}</small></div>
-      <div className="cc-progress-grid">{edraakInProgressCourses.map((course) => <article className="cc-progress-card" key={course.url}><div className="cc-progress-top"><strong>{en ? course.nameEn : course.name}</strong><b>{course.percent}%</b></div><div className="cc-progress-track"><span style={{width: course.percent + "%"}}/></div><p>{en ? course.duration + " · " + course.difficulty : (course.duration === "4 weeks" ? "4 أسابيع" : "3 أسابيع") + " · سهل"}</p><a href={course.url} target="_blank" rel="noreferrer">{en ? "Open course" : "فتح الدورة"}</a></article>)}</div>
+      <div className="cc-progress-grid">{progressRows.map((course) => <article className="cc-progress-card" key={course.url}><div className="cc-progress-top"><strong>{en ? course.nameEn : course.name}</strong><b>{course.percent}%</b></div><div className="cc-progress-track"><span style={{width: course.percent + "%"}}/></div><p>{en ? course.duration + " · " + course.difficulty : (course.duration === "4 weeks" ? "4 أسابيع" : "3 أسابيع") + " · سهل"}</p><a href={course.url} target="_blank" rel="noreferrer">{en ? "Open course" : "فتح الدورة"}</a></article>)}</div>
     </section>
     <section id="credly-skills-wallet" className="cc-skills-wallet" aria-labelledby="cc-skills-wallet-title">
       <details>
         <summary><span><strong id="cc-skills-wallet-title">{en ? "Cisco Credly Skills Wallet" : "محفظة مهارات Cisco على Credly"}</strong><small>{en ? "84 skills · source-preserved order" : "84 مهارة · بالترتيب الأصلي للمصدر"}</small></span><BadgeCheck size={18}/></summary>
         <p>{en ? "The 84 skills below were captured from the public Credly Skills Wallet. English labels preserve the issuer platform's spelling and order; Arabic labels are display translations." : "المهارات الـ84 أدناه مستخرجة من محفظة Credly العامة. حُفظت الأسماء الإنجليزية كما ظهرت وبالترتيب الأصلي، والترجمة العربية مخصصة للعرض."}</p>
-        <div className="cc-skills-grid">{credlySkillsWallet.map((skill,index) => <div className="cc-skill-item" key={skill.nameEn}><span>{index+1}</span><div><strong>{en ? skill.nameEn : skill.nameAr}</strong><small>{en ? skill.nameAr : skill.nameEn}</small></div></div>)}</div>
+        <div className="cc-skills-grid">{walletRows.map((skill,index) => <div className="cc-skill-item" key={skill.nameEn}><span>{index+1}</span><div><strong>{en ? skill.nameEn : skill.nameAr}</strong><small>{en ? skill.nameAr : skill.nameEn}</small></div></div>)}</div>
         <a href={credlySkillsWalletSource} target="_blank" rel="noreferrer">{en ? "Open the original Credly Skills Wallet" : "فتح محفظة المهارات الأصلية على Credly"}</a>
       </details>
     </section>
