@@ -165,7 +165,7 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 - Deployment ID: `dpl_F6ydWhmMpAxQ9XdHmdEvXnPR1wpp`.
 
 
-## MGH-P7-PUB-001 — Public posts archive and publishing surface
+## MGH-P6-PUB-001 — Public posts archive and publishing surface
 
 - Status: implementation branch; awaiting CI and acceptance.
 - Adds bilingual published-article archive and canonical detail pages, localized metadata and social previews.
