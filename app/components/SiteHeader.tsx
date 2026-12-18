@@ -138,7 +138,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
         <span aria-hidden="true">/</span>
         <a href={`/language/en?next=${encodeURIComponent(localePathname)}`} aria-current={isEn ? 'page' : undefined} lang="en">EN</a>
       </div>
-      <a className="mghal-header-cta" href=canonicalIdentity.links.github target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a className="mghal-header-cta" href={canonicalIdentity.links.github} target="_blank" rel="noreferrer">GitHub ↗</a>
     </header>
   );
 }
