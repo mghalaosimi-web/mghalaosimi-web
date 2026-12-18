@@ -51,6 +51,8 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | E-014 | API/CMS | Source-level route inventory captured; current main exposes 8 generic admin resources and 7 public resources; new staging catalog tables are not yet in those allow-lists | VERIFIED SOURCE; END-TO-END UNVERIFIED |
 | E-015 | Production smoke | Health and readiness return healthy/connected; owner bootstrap status says owner exists and rotation not required | VERIFIED READ-ONLY |
 | E-016 | Public routes | Main public routes extracted successfully; `/institutions` returns 404 on the canonical live alias despite the route existing in main | VERIFIED LIVE MISMATCH |
+| E-017 | Render | 23 services inventoried; 16 M.GH.AL services remain active, including main-branch `mghal-official` static deployment | VERIFIED READ-ONLY; RETIREMENT NOT AUTHORIZED |
+| E-018 | Render secrets scope | Active Node/Postgres preview exposes names of DB/bootstrap env keys; no values read and target DB scope remains unknown | BLOCKED ON OWNER/ENVIRONMENT SCOPE REVIEW |
 
 ## Task status vocabulary
 
