@@ -10,6 +10,9 @@ const projectMigration = read("mghal-backend/postgres/0012_project_stories_follo
 const api = read("mghal-backend/api-handler.mjs");
 const runtime = read("lib/mghal-api-runtime.mjs");
 const page = read("app/diaries/page.tsx");
+const diaryDetail = read("app/diaries/DiaryDetail.tsx");
+const diaryDetailRoute = read("app/diaries/[slug]/page.tsx");
+const diaryDetailEnglishRoute = read("app/en/diaries/[slug]/page.tsx");
 const client = read("app/diaries/DiariesExperience.tsx");
 const home = read("app/page.tsx");
 const homeEn = read("app/HomePageEnglish.tsx");
@@ -35,6 +38,7 @@ assert.doesNotMatch(migration, /\b(?:ALTER|DROP|TRUNCATE)\s+(?:TABLE|COLUMN|INDE
 
 assert.ok(api.includes('path==="/api/diaries"&&method==="GET"'));
 assert.ok(api.includes('path==="/api/diaries"&&method==="POST"'));
+assert.ok(api.includes('diaryEditMatch&&method==="PATCH"'), "diary edits must use the authenticated PATCH route");
 assert.ok(api.includes('can("content.write")'), "diary publishing must require content.write");
 assert.ok(api.includes("env.DB.query("), "diary API must use direct parameterized PostgreSQL queries");
 assert.ok(api.includes("VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)"));
@@ -42,9 +46,14 @@ assert.ok(api.includes("WHERE id=$1 RETURNING likes_count"));
 assert.ok(api.includes('path.match(/^\\/api\\/diaries\\/'));
 assert.ok(runtime.includes("route === 'diaries' || route.startsWith('diaries/')"));
 assert.ok(runtime.includes("LIMIT $1"), "SSR reads must parameterize limits");
+assert.ok(runtime.includes("getDailyPostBySlug"), "diary detail lookup must be available to SSR");
+assert.ok(runtime.includes("WHERE slug = $1 LIMIT 1"), "diary detail lookup must use a parameterized slug");
 
 assert.ok(page.includes('export const dynamic = "force-dynamic"'));
 assert.ok(page.includes("generateMetadata"));
+assert.ok(diaryDetail.includes("getDailyPostBySlug") && diaryDetail.includes("localizedAlternates"), "diary details must render canonical database records with localized SEO");
+assert.ok(diaryDetailRoute.includes("generateDiaryMetadata"));
+assert.ok(diaryDetailEnglishRoute.includes("generateDiaryMetadata(props,'en')"));
 assert.ok(page.includes('localizedAlternates("/diaries"'));
 assert.ok(page.includes('params.view === "reels" ? "reels" : "diaries"'));
 assert.ok(client.includes('initialTab="diaries"'));
@@ -76,6 +85,8 @@ assert.ok(adminJs.includes("name=\"mediaType\""));
 assert.ok(adminJs.includes("name=\"isReel\""));
 assert.ok(adminJs.includes("name=\"projectUrl\""));
 assert.ok(adminJs.includes("api('/api/diaries',{method:'POST'"));
+assert.ok(adminJs.includes("method:'PATCH'"), "admin diary editor must send PATCH updates");
+assert.ok(adminJs.includes("diary-cancel"), "admin diary editor must allow cancelling an edit");
 assert.ok(seo.includes("'/diaries': { ar: '/diaries', en: '/en/diaries' }"));
 assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/diaries</loc>"));
 assert.ok(sitemap.includes("https://mghalaosimi-web.vercel.app/en/diaries</loc>"));
@@ -95,6 +106,7 @@ assert.ok(client.includes('<Image src={story.src} alt=""'), 'Story category thum
 assert.ok(storyRail.includes('aria-label={(en?"Open stories: ":"عرض قصص: ")+item.label}'), 'Story rail buttons must expose a localized accessible name.');
 assert.ok(storyRail.includes('src={item.src} alt=""'), 'Story rail thumbnails duplicate the button label and must remain decorative.');
 assert.ok(client.includes("projectUrl"));
+assert.ok(client.includes('"/diaries/"+encodeURIComponent(post.slug)'), "published diary cards and stories must link to permanent detail URLs");
 assert.ok(storyViewer.includes("Share2"));
 assert.ok(storyViewer.includes("detailUrl"));
 assert.ok(storyViewer.includes('mediaType==="video"'));
