@@ -190,7 +190,7 @@ The current main HEAD `23854200...` has Vercel status checks reporting a build-r
 | Open PR inventory | PARTIALLY VERIFIED | 25 records inspected; full per-PR patch/CI/dependency matrix still required |
 | Route/API inventory | PARTIALLY VERIFIED | App Router file inventory captured; all API subroutes, middleware, redirects and static route behavior remain |
 | Database tables and ledger | VERIFIED | Read-only counts and full migration IDs captured |
-| Schema data dictionary | NOT STARTED | Columns, constraints, indexes, FKs and sensitivity classification for all tables |
+| Schema data dictionary | PARTIALLY VERIFIED | [Live schema dictionary](../database/SCHEMA_DICTIONARY_2026-12-18.md) generated from read-only catalogs: Production 31 tables / 239 columns / 100 constraints / 73 indexes; Staging 40 tables / 416 columns / 139 constraints / 92 indexes. Sensitivity, retention and public/private classifications still require review |
 | Migration source reconciliation | PARTIALLY VERIFIED | Duplicate 0006 confirmed; all SQL file checksums/source mappings still required |
 | Admin owner readiness | NOT VERIFIED | Safe auth status and owner recovery acceptance |
 | Vercel production commit | PARTIALLY VERIFIED | Deployment metadata captured; public smoke test and exact current serving commit need confirmation |
