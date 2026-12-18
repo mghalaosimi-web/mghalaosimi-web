@@ -22,7 +22,8 @@ assert.ok(identity.includes('Full-Stack Developer | Software Engineer | IT Stude
 assert.ok(identity.includes('Information Technology'),'The academic field must remain Information Technology.');
 assert.ok(identity.includes('Al-Manar College for Science and Technology'),'The canonical institution must be present.');
 assert.ok(identity.includes('https://github.com/mghalaosimi-web'),'Official GitHub link must be centralized.');
-assert.ok(identity.includes('https://orcid.org/0009-0000-6007-3170'),'ORCID must be centralized.');
+assert.ok(identity.includes('https://orcid.org/0009-0000-6007-3170')&&identity.includes("orcid: '0009-0000-6007-3170'"),'ORCID URL and identifier must be centralized.');
+assert.ok(schema.includes('canonicalIdentity.identifiers.orcid'),'Person JSON-LD must use the canonical ORCID identifier.');
 assert.ok(schema.includes("import {canonicalIdentity} from './identity'"),'Person JSON-LD must consume the canonical identity module.');
 assert.ok(home.includes("import {canonicalIdentity} from '../lib/identity'"),'Homepage metadata must consume the canonical identity module.');
 assert.ok(about.includes("import {canonicalIdentity} from '../../lib/identity'"),'About metadata must consume the canonical identity module.');
