@@ -58,6 +58,7 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | E-021 | Content catalog | Read-only counts show 21 vs 26 projects, 21 vs 39 skills, 33 certificates in both but source_key only in Staging, and new catalog tables only in Staging | VERIFIED COUNT-LEVEL; ROW RECONCILIATION OPEN |
 | E-022 | Credential identity | Staging `source_key` maps all 33 IDs from `credentials-data.ts`; Production lacks this column | VERIFIED STAGING MAPPING; PRODUCTION MIGRATION NOT APPROVED |
 | E-023 | Project catalogue | 19 code slugs vs 19 Staging-visible rows, but `fixtrack` is code-only and `abdulmalik-erp` is Staging-only visible | VERIFIED SET DIFFERENCE; OWNER/CONTENT REVIEW REQUIRED |
+| E-024 | Open PR patches | Complete patch sets retrieved for all 25 baseline open PRs; file footprints and overlap groups recorded | VERIFIED FILE FOOTPRINT; SEMANTIC REVIEW OPEN |
 
 ## Task status vocabulary
 
