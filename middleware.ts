@@ -1,7 +1,7 @@
 import {NextRequest,NextResponse} from 'next/server';
 
 const NON_PAGE_PREFIXES=['/api/','/assets/','/_next/','/language/','/profile-gallery/'];
-const NON_PAGE_PATHS=new Set(['/admin','/offline','/sw.js','/manifest.json','/robots.txt','/sitemap.xml','/favicon.svg']);
+const NON_PAGE_PATHS=new Set(['/admin','/offline','/sw.js','/manifest.json','/robots.txt','/sitemap.xml','/public-sitemap.xml','/favicon.svg']);
 const LEGACY_STATIC_PROJECT_SLUGS=new Set([
   'waynah','yemen-ai','mghal-content-os','manar-schedule-system',
   'ciphersphere','focusflow','mghal-official-website','almanar-schedule-system',

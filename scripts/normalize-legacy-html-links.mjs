@@ -3,7 +3,7 @@ import {join,relative,sep} from 'node:path';
 
 const root=process.cwd();
 const origin='https://mghalaosimi-web.vercel.app';
-const legacyPages=['achievements','education','knowledge','resume','showcase'];
+const legacyPages=['achievements','education','knowledge','resume','showcase','posts'];
 const legacyProjects=['waynah','yemen-ai','mghal-content-os','manar-schedule-system','ciphersphere','focusflow','mghal-official-website','almanar-schedule-system'];
 const ignored=new Set(['.git','node_modules','.next','.vercel','coverage','artifacts','mghal-backend']);
 
@@ -110,7 +110,7 @@ for(const slug of legacyPages){
     additions.push(
       '  <url>\n'+
       '    <loc>'+loc+'</loc>\n'+
-      '    <lastmod>2026-11-17</lastmod>\n'+
+      '    <lastmod>'+(slug==='posts'?'2026-12-18':'2026-11-17')+'</lastmod>\n'+
       '    <changefreq>monthly</changefreq>\n'+
       '    <priority>0.5</priority>\n'+
       '    <xhtml:link rel="alternate" hreflang="ar" href="'+ar+'"/>\n'+

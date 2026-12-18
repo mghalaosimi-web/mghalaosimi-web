@@ -18,6 +18,7 @@ const links = [
   { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
   { href: '/photos', ar: 'الصور', en: 'Photos' },
   { href: '/diaries', ar: 'اليوميات', en: 'Diaries' },
+  { href: '/posts', ar: 'المنشورات', en: 'Posts' },
   { href: '/contact', ar: 'التواصل', en: 'Contact' },
 ];
 

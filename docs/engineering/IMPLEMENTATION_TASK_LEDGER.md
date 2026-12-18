@@ -163,3 +163,31 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 - Production deployment verified READY on the exact merge commit `b5d220fbdce51c5bcd235fc9e9270b1dcbf85f9c`.
 - Production aliases include `mghalaosimi-web.vercel.app`.
 - Deployment ID: `dpl_F6ydWhmMpAxQ9XdHmdEvXnPR1wpp`.
+
+
+## MGH-P6-POSTS-001 — Bilingual published articles archive and canonical details
+
+- **Phase:** 6 — CMS Core & Content Lifecycle
+- **Status:** IMPLEMENTED IN BRANCH — CI PENDING — FINAL ACCEPTANCE PHASE 17 PENDING
+- **Priority:** P1
+- **Branch:** `feat/posts-publishing-mainline-2026-12-19`
+- **Reconciles:** legacy PR #171 (not mergeable as-is because its branch diverged from current main)
+- **Data source:** existing PostgreSQL `articles` and `media` tables
+- **Database changes:** none
+- **Production/Staging writes:** none
+- **Deployment:** none
+
+### Implemented changes
+1. Adds a bilingual-aware published posts archive and canonical article detail route.
+2. Reads only records with `status = 'Published'` and a valid publication timestamp.
+3. Uses parameterized PostgreSQL queries and validated article slugs.
+4. Adds social metadata and localized alternates, only advertising language variants that exist.
+5. Adds dynamic content sitemap entries for published articles and non-archived diary records.
+6. Adds the posts archive to navigation, static sitemap, clean-URL generation, and robots sitemap declarations.
+7. Reuses the existing article publication default and existing comments/reactions infrastructure; no duplicate content records are created.
+8. Preserves the journal archive projection by excluding archived diaries from the dynamic sitemap.
+
+### Safety
+- No migration, production/staging data write, secret access, or deployment.
+- Existing `articles`, `media`, `comments`, and `reactions` schema is reused.
+- CI and route/browser acceptance remain pending.
