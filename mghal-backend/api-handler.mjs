@@ -434,6 +434,7 @@ export default {
    const id=path.split("/")[4],b=await json();
    if(id===current.id)return fail(409,"SELF_ROLE_CHANGE_DENIED","You cannot change your own role");
    if(!["editor","analyst"].includes(b?.role))return fail(400,"VALIDATION_ERROR","Only editor or analyst roles may be assigned here");
+   const assignableRole=await q("SELECT id FROM roles WHERE name=?",b.role).first();if(!assignableRole)return fail(409,"ROLE_NOT_CONFIGURED","The requested role is not configured");
    const target=await q("SELECT u.id,r.name role FROM admin_users u LEFT JOIN admin_user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id WHERE u.id=? LIMIT 1",id).first();
    if(!target)return fail(404,"NOT_FOUND","User not found");
    if(target.role==="owner")return fail(409,"OWNER_ROLE_PROTECTED","The owner role cannot be changed here");
