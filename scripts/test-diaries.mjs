@@ -107,7 +107,7 @@ console.log("Daily diaries checks passed: additive migration, parameterized API,
 assert.ok(api.includes('diaryEditMatch&&method==="PATCH"'),"diary editing must require the authenticated admin route");
 assert.ok(api.includes('can("content.write")'),"diary editing must enforce content.write");
 assert.ok(api.includes('UPDATE daily_posts SET title=$1'),"diary editing must update the canonical PostgreSQL row");
-assert.ok(js.includes("form.dataset.editId"),"diary editing must keep the selected record ID in the form state");
-assert.ok(js.includes("form.elements.slug.disabled=true"),"diary editing must keep the canonical slug immutable");
-assert.ok(js.includes("method:'PATCH'"),"diary editing must submit a PATCH request");
-assert.ok(js.includes("حفظ التعديلات"),"admin diary editor must support editing existing records");
+assert.ok(adminJs.includes("form.dataset.editId"),"diary editing must keep the selected record ID in the form state");
+assert.ok(adminJs.includes("form.elements.slug.disabled=true"),"diary editing must keep the canonical slug immutable");
+assert.ok(adminJs.includes("method:'PATCH'"),"diary editing must submit a PATCH request");
+assert.ok(adminJs.includes("حفظ التعديلات"),"admin diary editor must support editing existing records");
