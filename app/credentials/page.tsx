@@ -31,7 +31,7 @@ export default async function CredentialsPage() {
     getPublicCatalogResource("credly-wallet"),
   ]);
   const initialCredentials: Credential[] = credentialRows.map((row: any) => ({
-    id: row.source_key || row.slug,
+    id: row.slug,
     referenceId: row.credential_id || undefined,
     provider: row.provider_key || "Cisco",
     name: row.title_ar || row.title,
