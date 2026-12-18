@@ -46,13 +46,13 @@ Extend the existing diary/journal owner workflow from create-and-publish to safe
 - The public diary feed continues to read the same canonical record.
 - The short slug is immutable during editing so existing links remain stable.
 - The edit endpoint requires an authenticated administrator with `content.write`.
-- No production database mutation, secret access, permission change, deployment, or merge was performed.
+- No production database mutation, secret access, permission change, or deployment was performed. The verified implementation was merged to main in PR #173.
 
 ### Verification
-- **Automated tests:** not run by design during implementation; deferred to Phase 17 final acceptance.
-- **Syntax/build/runtime:** not verified in this session.
-- **CI:** backend and Node API workflows passed on the previous PR head; Next.js workflow failed at typecheck on that head due to the now-corrected import. Latest-head rerun pending.
-- **Status:** implemented; CI verified and merged in PR #173 (merge commit ea0d0a8). Final cross-system acceptance remains in Phase 17.
+- **Automated tests:** targeted diary contract and API tests passed in the merged PR CI.
+- **Syntax/build/runtime:** verified by the latest-head CI workflows.
+- **CI:** Backend, Node API, Projects Center, and Next.js quality checks all passed on head ff1eea7; PR #173 merged as ea0d0a8.
+- **Status:** implemented, CI verified, and merged. Final cross-system acceptance remains in Phase 17.
 
 ### Next dependency
 Continue the next CMS/content lifecycle slice without duplicating the diary record model. Before adding a new content table, reconcile the migration lineage and Production/Staging schema through the roadmap's database governance phases.
