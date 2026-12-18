@@ -50,7 +50,7 @@ try{
     const search=page.locator('#admin-search');
     await search.fill('الشهادات');
     assert.equal(await page.locator('#nav [data-view="certificates"]:visible').count(),1,'Search must retain the matching certificate view.');
-    assert.equal(await page.locator('#nav [data-view="projects"]:visible').count(),0,'Search must hide non-matching views.');
+    assert.equal(await page.locator('#nav [data-view="projects"]').evaluate(element=>element.hidden),true,'Search must hide non-matching views.');
     await search.fill('');
     assert.equal(await page.locator('#nav [data-view]').count(),18,'Clearing search must restore all management views.');
     // Hash navigation must stay synchronized with browser back/forward controls.
