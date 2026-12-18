@@ -4,7 +4,7 @@
 
 > **DOCUMENT ID:** MGHAL-MASTER-ROADMAP-001  
 > **VERSION:** 2.0.0  
-> **STATUS:** OWNER-DIRECTED UNIFIED MASTER EXECUTION ROADMAP — PR INTEGRATION PENDING  
+> **STATUS:** OWNER-DIRECTED UNIFIED MASTER EXECUTION ROADMAP — MERGED INTO MAIN  
 > **ISSUED:** 2026-12-18  
 > **PROJECT OWNER:** Mohammed Ghaleb Alaosimi — محمد غالب العصيمي  
 > **PROGRAM:** M.GH.AL Engineering Excellence & Digital Identity Program  
@@ -17,9 +17,9 @@
 
 # DOCUMENT AUTHORITY — READ FIRST
 
-This document is intended to become the **single governing source of truth** for the M.GH.AL platform's product scope, architecture direction, engineering standards, execution phases, priorities, acceptance rules, and change governance.
+This document is the **single governing source of truth** for the M.GH.AL platform's product scope, architecture direction, engineering standards, execution phases, priorities, acceptance rules, and change governance.
 
-Once formally accepted by the owner and integrated into the agreed project baseline:
+This roadmap was accepted by the owner and merged into the `main` branch through PR #163 (merge commit `903f31ae6f9af62a70cfbcd3c3514b614a283c03`). The following rules govern execution:
 
 1. Every implementation task must map to a requirement, phase, track, or approved change in this document.
 2. No older roadmap, copied third-party plan, branch description, pull-request body, chat message, or historical report may independently authorize implementation.
