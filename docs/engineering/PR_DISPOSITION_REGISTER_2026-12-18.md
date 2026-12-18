@@ -178,3 +178,53 @@ A fresh repository-wide open-pull-request query returned 25 open PRs. This is th
 | 4 | `feat/profile-media-and-credentials` | main | Draft; old profile-media/credential work; overlaps newer credential and portrait PRs |
 
 The classifications above are risk dispositions, not approvals or merge instructions. The exact branch and PR head metadata must be refreshed immediately before any later integration.
+
+## 9. Additional semantic patch review — feature and migration PRs (2026-12-18)
+
+### PR #87 — credential archive and detail pages
+
+- Adds a 26-record hard-coded credential data module, detail pages, story UI, sitemap generation and associated tests.
+- It changes the SEO path registry so `/certificates` becomes canonical and `/credentials` redirects to it. This directly conflicts with the current approved canonical contract recorded in the mainline baseline: `/credentials` is canonical and `/certificates` is legacy.
+- The patch also emits 54 localized archive/detail URLs and adds a sitemap generator. These URLs must be reconciled against the DB-backed credential catalogue and current route contract; a hard-coded catalogue cannot silently become the source of truth.
+- **Disposition:** do not merge as-is. Preserve the UI work for extraction after canonical route and data ownership are resolved.
+
+### PR #85 — compact community and reactions
+
+- Adds page-level clap/like reactions through analytics event types, changes the public community UI and adds client route-change hydration behavior.
+- The implementation stores reaction state in `analytics_events` rather than the dedicated `reactions` relation used by other generations of the API. This creates competing persistence contracts and makes deduplication/count semantics dependent on session-hash/event conventions.
+- **Disposition:** do not merge until one canonical reaction storage contract is selected and existing event/reaction records are reconciled. Keep anonymous and named-follow consent rules explicit.
+
+### PR #83 — mobile shell and navigation
+
+- Adds history-aware back behavior, route-aware mobile controls and links to Projects and Credentials.
+- **Disposition:** potentially extractable low-risk UI work, but only after route mapping and keyboard/screen-reader acceptance are tested against current localized routes. Do not merge the entire branch without exact-head CI.
+
+### PR #41 — legacy static-to-React route migration
+
+- Reworks a broad set of static public pages and tests into the React route tree, including the admin route, project pages, search, SEO and sitemap expectations.
+- **Risk:** this is a broad architectural migration with route/privacy implications. Its test changes show the intended move from generated static catalogue data to `data/projects.ts` and React route handlers, but the current production route inventory and DB-backed content contracts must remain authoritative.
+- **Disposition:** retain as historical migration evidence; do not merge as a bundle. Extract only route changes still absent from main after route-by-route verification.
+
+### PR #15 — historical social engagement backend
+
+- Implements anonymous guest follows, named-follow consent and reactions in the Cloudflare Worker runtime, with API calls to a legacy Worker origin and tests against the Worker adapter.
+- The active application runtime is the Next.js Node API + PostgreSQL adapter; Worker implementation details are not portable by assumption. The API origin in the historical frontend code also differs from the current same-origin API routing contract.
+- **Disposition:** preserve as historical behavior/specification. Do not deploy or merge the Worker code. Reimplement only required behavior in the current Node/PostgreSQL runtime with explicit tests.
+
+### PR #14 — Workers AI provider foundation
+
+- Adds a provider abstraction and Workers AI adapter but explicitly documents that it is not connected to production routes and requires a dedicated development Worker, separate D1 database, quotas and approval gates.
+- This is a provider-specific exploratory module, not an active platform feature and not evidence of an operational AI endpoint.
+- **Disposition:** preserve as isolated experimental source. Do not add Workers AI or D1 to production. Revisit only after a provider-neutral architecture and budget/security controls are approved.
+
+### PR #111 — Vercel Analytics plus broad legacy static output changes
+
+- Adds `@vercel/analytics/next` to the root layout, but the same PR changes a very large set of legacy static HTML pages and generated `public/` output, including metadata, canonical links, route links and bilingual content.
+- The patch includes legacy route and content changes in a single integration unit, which makes regression attribution difficult and creates overlap with current Next.js route generation and SEO work.
+- **Disposition:** split Analytics instrumentation from static-output/SEO changes. Accept the instrumentation only after package lock, consent/privacy expectations and production build checks pass; review static output separately against the current route generator. Do not merge as a bundle.
+
+### Cross-cutting finding
+
+Credential route ownership is contested across PRs #87, #115 and #134: #87 proposes `/certificates` as canonical, while the accepted baseline uses `/credentials` and treats `/certificates` as legacy. This is a release-blocking SEO contract conflict and must be resolved once in the route registry, redirects, metadata, sitemap, tests and internal links.
+
+Reaction persistence is also split between the dedicated `reactions` table and `analytics_events` event rows in different PR generations (#85 and #109/#15). One canonical contract and a data-preserving reconciliation plan are required before enabling community features.
