@@ -3,9 +3,11 @@ import EduNivoraInstitution from './EduNivoraInstitution';
 
 type Locale = 'ar' | 'en';
 
-export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale }) {
+export default function InstitutionsSection({ locale = 'ar', initialInstitutions = [], initialPeople = [], initialRepositories = [] }: { locale?: Locale; initialInstitutions?: any[]; initialPeople?: any[]; initialRepositories?: any[] }) {
   const isEn = locale === 'en';
   const Arrow = isEn ? ArrowUpRight : ArrowUpLeft;
+  const college = initialInstitutions.find((row) => row.slug === 'al-manar-college');
+  const eduNivora = initialInstitutions.find((row) => row.slug === 'edunivora');
 
   return (
     <section id="institutions" className="mghal-institutions" aria-labelledby={isEn ? 'mghal-institutions-title-en' : 'mghal-institutions-title-ar'} dir={isEn ? 'ltr' : 'rtl'}>
@@ -28,22 +30,22 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
             <div className="mghal-institution-mark" aria-hidden="true"><span>MCST</span><small>AL-MANAR<br/>COLLEGE</small></div>
             <div className="mghal-institution-copy">
               <span className="mghal-institution-kicker">{isEn ? 'MY ACADEMIC INSTITUTION' : 'مؤسستي التعليمية'}</span>
-              <h3>{isEn ? 'Al-Manar College for Science and Technology' : 'كلية المنار للعلوم والتكنولوجيا'}</h3>
+              <h3>{isEn ? (college?.name_en || 'Al-Manar College for Science and Technology') : (college?.name_ar || 'كلية المنار للعلوم والتكنولوجيا')}</h3>
               <p>{isEn
                 ? 'A higher-education institution in Hajjah, Yemen, where I study Information Technology.'
                 : 'مؤسسة تعليم عالٍ في محافظة حجة، اليمن، أدرس فيها تخصص تقنية المعلومات.'}</p>
-              <div className="mghal-institution-meta"><span>{isEn ? 'Hajjah, Yemen' : 'حجة، اليمن'}</span><span>ROR: 00fnphk74</span></div>
+              <div className="mghal-institution-meta"><span>{isEn ? (college?.location_en || 'Hajjah, Yemen') : (college?.location_ar || 'حجة، اليمن')}</span><span>ROR: {college?.ror_identifier || '00fnphk74'}</span></div>
               <div className="mghal-institution-actions">
                 <a href="/institutions#al-manar">{isEn ? 'View profile in this directory' : 'عرض ملف الكلية في هذا الدليل'} <Arrow size={15}/></a>
-                <a href="https://mus.edu.ye/" target="_blank" rel="noopener noreferrer">{isEn ? 'Official college website' : 'الموقع الرسمي للكلية'} <Arrow size={15}/></a>
-                <a href="https://ror.org/00fnphk74" target="_blank" rel="noopener noreferrer">ROR <Arrow size={14}/></a>
+                <a href={college?.website_url || "https://mus.edu.ye/"} target="_blank" rel="noopener noreferrer">{isEn ? 'Official college website' : 'الموقع الرسمي للكلية'} <Arrow size={15}/></a>
+                <a href={college?.ror_identifier ? "https://ror.org/" + college.ror_identifier : "https://ror.org/00fnphk74"} target="_blank" rel="noopener noreferrer">ROR <Arrow size={14}/></a>
               </div>
             </div>
           </div>
         </article>
       </div>
       <div className="mghal-institutions-secondary">
-        <EduNivoraInstitution locale={locale}/>
+        <EduNivoraInstitution locale={locale} institution={eduNivora} people={initialPeople.filter((row) => row.institution_id === "edunivora")} repositories={initialRepositories.filter((row) => row.institution_id === "edunivora")}/>
       </div>
     </section>
   );
