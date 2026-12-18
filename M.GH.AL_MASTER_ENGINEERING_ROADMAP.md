@@ -1,5 +1,5 @@
 # M.GH.AL — MASTER ENGINEERING ROADMAP
-## Unified Digital Identity, Professional Platform & Technology Ecosystem
+## Unified Personal, Academic, Professional & Interactive Life Platform
 ### المرجع الهندسي والاستراتيجي الوحيد للمشروع
 
 > **DOCUMENT ID:** MGHAL-MASTER-ROADMAP-001  
@@ -143,7 +143,7 @@ Examples of the intended end state:
 - Maintain Arabic and English versions without silent content mismatch.
 - Generate multiple CV formats from approved profile records.
 - Upload and reuse media with metadata and access rules.
-- Preview drafts and publish only after validation.
+- Validate owner-authored content and publish it immediately after a successful save; optional preview is a diagnostic aid, not a routine publication gate.
 - Preserve revision history and administrative audit evidence.
 - Synchronize selected public metadata from external services under explicit field-level rules.
 
@@ -308,7 +308,7 @@ The current package scripts include, among others:
 - API runtime tests;
 - responsive About/CV tests.
 
-This is a substantial test foundation. It does **not** prove that every test currently passes on the latest `main` HEAD, that tests exercise a real browser, or that production behavior is correct. The baseline phase must run the current pipeline and classify failures.
+This is a substantial test foundation. It does **not** prove that every test currently passes on the latest `main` HEAD, that tests exercise a real browser, or that production behavior is correct. Existing test scripts remain available; the coordinated execution campaign is deferred to Phase 17 under the owner-directed implementation-first policy.
 
 ## 4.5 Known gaps, unresolved work, and risks
 
@@ -490,7 +490,7 @@ The public website and Node.js API remain a coherent Next.js deployment on Verce
 | Labs | Experiments, demos, technical artifacts and reproducibility |
 | Media | Assets, metadata, variants, rights and usage references |
 | Localization | Translation records, completeness, locale routing |
-| Publishing | Draft, review, approval, publish and archive workflow |
+| Publishing | Immediate publication for owner-authored content by default; optional scheduling/unpublishing and separate moderation of visitor submissions |
 | Engagement | Follows, reactions, comments, consent and moderation |
 | Contact | Messages, inbox, assignment and retention |
 | Analytics | Privacy-aware event records and aggregate reports |
@@ -566,11 +566,11 @@ Create and maintain a schema-derived dictionary containing:
 
 ## 6.4 Content lifecycle
 
-Standard workflow:
+Default owner-content workflow:
 
-`DRAFT → REVIEW → APPROVED → PUBLISHED → ARCHIVED`
+`CREATED → VALIDATED → PUBLISHED → UPDATED → ARCHIVED`
 
-Additional states may include `REJECTED`, `SCHEDULED`, `UNPUBLISHED`, and `DELETED` (soft delete).
+Optional owner-selected states may include `SCHEDULED`, `UNPUBLISHED`, and `DELETED` (soft delete). Visitor-submitted comments, survey responses, and uploaded submissions may use separate moderation states such as `PENDING_REVIEW`, `APPROVED`, `REJECTED`, and `REMOVED`.
 
 The content publication state and evidence-verification state are separate dimensions. A published credential may accurately state that issuer verification is pending; it must not imply verified status without evidence.
 
@@ -779,7 +779,8 @@ Support experiment description, objective, environment, code/repository, inputs,
 ## 7.10 Editorial content, diaries and stories
 
 Support:
-- Draft and scheduled posts.
+- Immediate publication by default for owner-authored posts.
+- Optional owner-selected scheduling or unpublishing.
 - Publication timestamps.
 - Locale content.
 - Media/reel references where applicable.
@@ -1307,7 +1308,7 @@ Tasks:
 11. Audit events for privileged actions.
 
 Exit gate:
-One representative content domain passes full CRUD, review, publish, archive, restore and audit tests.
+One representative content domain has its complete create, immediate-publish, edit, archive, restore, and audit implementation in place; final workflow verification is performed in Phase 17.
 
 ## PHASE 7 — CORE IDENTITY & CV MODULES
 **Goal:** Centralize the owner's professional identity.
@@ -1960,7 +1961,7 @@ Each score must include:
 - Reviewer.
 - Exceptions.
 
-Do not publish a global quality percentage until Phase 0 has established a repeatable baseline. Do not score future targets as current achievements.
+Do not publish a global quality percentage until Phase 17 establishes the final verified release-candidate baseline. Do not score future targets as current achievements.
 
 ---
 
