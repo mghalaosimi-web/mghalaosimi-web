@@ -158,5 +158,35 @@ Interaction boundary:
 
 PR #171 is open/draft, not merged. No tests/build were run; source-level regression assertions were added for the final Phase 17 campaign.
 
+## 9. Staging-only migration source reconciliation
+
+Source branch: `feat/mghal-content-catalog-unification`
+
+- Compared with current `main`, the branch was 107 commits ahead and 5 behind at inspection.
+- It contains migrations `0014`–`0022` plus many unrelated application, page, test, and sitemap changes. It is not a safe whole-branch merge candidate.
+- No pull request associated with this branch was found in the repository search.
+- The nine Staging ledger checksums and applied timestamps were read directly from Staging and match the labels in the source migration files.
+- Production still ends at migration `0013`; none of `0014`–`0022` is recorded in Production.
+
+### Migration-by-migration review
+
+| Migration | Source effect | Risk / disposition |
+|---|---|---|
+| 0014 public catalog normalization | Creates organizations, institutions, repository, profile-link, resume, Credly wallet, and related tables; adds project/certificate/education/achievement columns. No DROP/TRUNCATE/DELETE statement found. | Additive schema candidate, but table/column ownership and constraints still need review against Production before approval. |
+| 0015 public catalog seed | Inserts/upserts organizations, institutions, institution people/repositories, projects, profile links, and resume content. Conflict handlers update existing fields and set `is_published=1`. | **High risk:** includes `nasr-market-pro` and `humanity-system` as published project records. This conflicts with the current public portfolio scope and must not be applied unchanged. Upserts can overwrite owner-edited fields. |
+| 0016 portfolio project visibility | Adds/updates portfolio visibility metadata for projects. | Review every project visibility decision against the owner's current include/exclude scope. |
+| 0017 credential source and learning progress | Adds credential source and learning-progress schema. | Additive candidate, but requires schema/constraint review and a migration dependency map. |
+| 0018 credentials and learning progress seed | Seeds/upserts credential and learning-progress records. | Review all existing-record conflict behavior and source evidence before any application. |
+| 0019 project localized display copy | Adds localized labels/status fields and updates project display labels/status text. | Updates existing project rows; verify every status statement against current owner-approved project status. |
+| 0020 identity and institution location | Adds education location; updates education location, sets an institution GitHub URL to NULL, and updates location/avatar fields on all identity-profile rows. | **High risk:** broad identity-profile updates and a destructive-to-value `github_url=NULL` assignment must be reconciled with live values before approval. |
+| 0021 unified skill catalog | Adds skill display/evidence columns and upserts a 39-item skill catalog. | Upserts update existing skill category/display/evidence fields; review overlap with current 21 general skills and separate Credly wallet. |
+| 0022 project division ownership reconciliation | Updates project division/ownership values using an explicit slug map. | Review each mapping against the latest organization ownership decisions before approval. |
+
+### Migration execution blocker
+
+The checked-in PostgreSQL README explicitly says that a repository-wide search did not establish one canonical migration runner or a single source directory owning all migration IDs. The current operational checksum policy is not established by the repository evidence. Do not replay, rename, consolidate, or apply any of these migrations based only on their presence in Staging.
+
+**Disposition:** Preserve the source branch and Staging state for investigation. Do not merge the branch wholesale, do not copy the nine migrations into Production, and do not write to either database until the migration source, checksum policy, and each data upsert are reviewed and explicitly authorized.
+
 ---
 This ledger records observed repository state and work status only. It does not declare Phase 0 complete, approve a production data change, or authorize deployment.
