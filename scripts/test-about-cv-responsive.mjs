@@ -30,8 +30,8 @@ assert.match(portfolioCss, /\.mghal-primary-nav a\{flex:0 0 auto;min-width:max-c
 assert.match(portfolioCss, /\.mghal-search-trigger span,\.mghal-search-trigger kbd\{display:none\}/, "Desktop search trigger must be compact to protect navigation width");
 
 assert.match(about, /href=\{isEn\?"\/en\/resume\.html":"\/resume\.html"\}/, "About hero must link to the localized CV");
-assert.ok(ar.includes('<img class="portrait" src="/profile-gallery/mghal-cultural-portrait-2026.png"'), "Arabic CV must display the current profile portrait");
-assert.ok(en.includes('<img class="portrait" src="/profile-gallery/mghal-cultural-portrait-2026.png"'), "English CV must display the current profile portrait");
+assert.ok(ar.includes('<img class="portrait" src="/profile-gallery/mghal-official-portrait-2026.png"'), "Arabic CV must display the current profile portrait");
+assert.ok(en.includes('<img class="portrait" src="/profile-gallery/mghal-official-portrait-2026.png"'), "English CV must display the current profile portrait");
 assert.match(ar, /<body class="resume-page">/, "Arabic CV must activate its dedicated print styles");
 assert.match(en, /<body class="resume-page">/, "English CV must activate its dedicated print styles");
 assert.match(ar, /data-cv-download/, "Arabic CV must expose a clearly labeled PDF print action");
