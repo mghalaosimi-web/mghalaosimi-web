@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {resolveLocalizedAlternates} from './seo-paths.mjs';
+import {canonicalIdentity} from './identity';
 
 export type SiteLocale='ar'|'en';
 
@@ -12,11 +13,11 @@ export function localizedSocialMetadata(
  locale:SiteLocale,
  title:string,
  description:string,
- image='/profile-gallery/mghal-official-portrait-2026.png',
- imageAlt='Mohammed Ghaleb Alaosimi — M.GH.AL',
+ image=canonicalIdentity.portrait,
+ imageAlt=`${canonicalIdentity.names.en} — M.GH.AL`,
 ):Pick<Metadata,'openGraph'|'twitter'>{
  const localizedPath=locale==='en'?(path==='/'?'/en':`/en${path}`):path;
- const url=`https://mghalaosimi-web.vercel.app${localizedPath}`;
+ const url=`${canonicalIdentity.website}${localizedPath}`;
  return {
   openGraph:{
    type:'website',
