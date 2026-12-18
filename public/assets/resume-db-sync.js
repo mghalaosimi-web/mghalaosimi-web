@@ -65,9 +65,9 @@
       reset(skillsSection);
       const groups = new Map();
       skills.filter((row) => row.locale === "en").forEach((row) => {
-        const key = row.category || (ar ? "مهارات تقنية" : "Technical Skills");
+        const key = ar ? (row.display_group_ar || row.category || "مهارات تقنية") : (row.display_group_en || row.category || "Technical Skills");
         if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(row.name);
+        groups.get(key).push(ar ? (row.name_ar || row.name) : row.name);
       });
       groups.forEach((names, title) => {
         const card = node("div", undefined, "item");
