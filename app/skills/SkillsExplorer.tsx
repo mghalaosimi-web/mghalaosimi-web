@@ -160,7 +160,7 @@ const workflow=[
   {Icon:FileCheck2,t:'Validate',ar:'الاختبار والتحقق',en:'Test & validate'},
 ];
 
-type SkillCatalogRow={id:string;name:string;name_ar?:string|null;locale:string;category:string;display_group?:string|null;evidence_type?:SkillEvidence|null;sort_order:number};
+type SkillCatalogRow={id:string;name:string;name_ar?:string|null;locale:string;category:string;display_group?:string|null;display_group_ar?:string|null;display_group_en?:string|null;evidence_type?:SkillEvidence|null;sort_order:number};
 type ProjectCatalogRow={slug:string;name:string;status:string;status_label_ar?:string|null;status_label_en?:string|null;short_description?:string|null;short_description_ar?:string|null;stack_json?:string[]|null};
 export default function SkillsExplorer({locale='ar',initialSkills,initialProjects,children}:{locale?:Locale;initialSkills?:SkillCatalogRow[];initialProjects?:ProjectCatalogRow[];children?:import('react').ReactNode}){
   const en=locale==='en';
@@ -179,16 +179,19 @@ export default function SkillsExplorer({locale='ar',initialSkills,initialProject
       stack:Array.isArray(project.stack_json)?project.stack_json:[],
     }))
     : staticProjects.map((project)=>({slug:project.slug,name:project.name,status:project.status,statusEn:project.statusEn,summary:project.summary,summaryEn:project.summaryEn,stack:project.stack}));
+  const catalogDomains=initialSkills?.length?domains.map((domain)=>({...domain,items:initialSkills.filter((row)=>row.display_group===domain.id).map((row)=>en?(row.name||row.name_ar||''):(row.name_ar||row.name))})).filter((domain)=>domain.items.length>0):domains;
+  const evidenceFor=(skill:string):SkillEvidence=>initialSkills?.find((row)=>en?row.name===skill:(row.name_ar||row.name)===skill)?.evidence_type||evidenceFor(skill);
+  const projectSkillName=(skill:string)=>initialSkills?.find((row)=>row.name_ar===skill)?.name||skill;
   const visible=useMemo(()=>{
     const term=query.trim().toLowerCase();
-    return domains
+    return catalogDomains
       .filter(domain=>active==='all'||domain.id===active)
       .map(domain=>({...domain,items:domain.items.filter(item=>!term||[
         item,domain.title,domain.en,domain.description,domain.descriptionEn,
       ].join(' ').toLowerCase().includes(term))}))
       .filter(domain=>domain.items.length>0);
-  },[active,query]);
-  const total=domains.reduce((sum,domain)=>sum+domain.items.length,0);
+  },[active,query,catalogDomains]);
+  const total=catalogDomains.reduce((sum,domain)=>sum+domain.items.length,0);
   const toggle=(id:string)=>setExpanded(previous=>previous.includes(id)?previous.filter(value=>value!==id):[...previous,id]);
   const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>catalogProjects.filter(project=>project.slug===slug));
 
@@ -289,10 +292,10 @@ export default function SkillsExplorer({locale='ar',initialSkills,initialProject
                   <span className={'sk-level is-'+(skillEvidence[skill]||'practice')}>{evidenceLabels[en?'en':'ar'][evidenceFor(skill)]}</span>
                 </div>
                 <small>{en?domain.noteEn:domain.note}</small>
-                {evidenceFor(skill)==='project'&&catalogProjects.some(project=>project.stack.includes(skill))&&(
+                {evidenceFor(skill)==='project'&&catalogProjects.some(project=>project.stack.includes(projectSkillName(skill)))&&(
                   <div className="sk-skill-projects" aria-label={en?'Projects using this technology':'المشاريع التي تستخدم هذه التقنية'}>
                     <span>{en?'Project evidence':'دليل من المشاريع'}</span>
-                    {catalogProjects.filter(project=>project.stack.includes(skill)).map(project=>(
+                    {catalogProjects.filter(project=>project.stack.includes(projectSkillName(skill))).map(project=>(
                       <Link href={'/projects/'+project.slug} key={project.slug}>{project.name}</Link>
                     ))}
                   </div>
