@@ -44,3 +44,10 @@ This task does not complete Phase 7. The following remain:
 ## Rollback
 
 Revert the identity-source and consumer commits on this feature branch. No data migration rollback is needed because no database changes were made.
+
+## Portrait provenance
+
+- Public portrait asset: `public/profile-gallery/mghal-official-portrait-2026.png`.
+- Git blob SHA verified on this feature branch: `3ba1303a8a4d5fe9a1c7d7b98f4a678819609a6d`.
+- The asset is referenced consistently by the canonical identity source, homepage, About social metadata, and shared structured data.
+- The older cultural portrait remains present in the CV image markup pending a separately reviewed image migration; this task does not delete or overwrite existing photo assets.
