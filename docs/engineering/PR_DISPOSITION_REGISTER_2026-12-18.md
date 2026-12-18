@@ -315,3 +315,17 @@ No open PR is approved for wholesale merge by this audit. Low-risk UI changes ca
 
 - The repository contains multiple historical architecture generations: static HTML + Worker/D1, Render dual deployment, Next.js + Node/Neon, and current Vercel + Neon intent. These must not be merged together simply because their features appear related.
 - PR branches are preserved. The PR register classifies integration risk and records extraction requirements; it does not authorize deletion, retargeting, merging, or deployment.
+
+
+## Current status correction — 2026-12-18 after PR #166
+
+- Current main head observed: 05c61ffa03c70fd621fda14bfe410cd6f956010e.
+- Latest open-PR search: 29 open PRs. The open inventory above includes PR #21 and PR #111; PR #166 is no longer open.
+- Current branch refs: 177 total including main (176 non-main). The four post-baseline branches were separately compared with current main and recorded in the Phase 0 baseline report.
+- PR #163 remains open and unmerged; its branch is 5 ahead / 2 behind current main and changes only the canonical roadmap file.
+- PR #164 remains draft and unmerged; current head 2d2d893d90773ac3172a43ab405cbc064861ff34, 93 ahead / 2 behind, 18 documentation files. Its current CI run failed at the deferred duplicate portrait assertion.
+- PR #165 remains open and unmerged; current head 63d855dd47470d8a26f559a970739dbffdc10451, 1 ahead / 2 behind, one test-only file. No GitHub Actions run is present for that exact head; its combined status reports only the Vercel build-rate-limit provider failure.
+- PR #166 — feat(admin): prepare independent Cloudflare static admin host — **MERGED** at 2026-12-18 20:07:34Z. Merge commit: a4d2f473c10d1e1c9cd21a44b5e5e4efd01f71b1. Seven files changed. The follow-up documentation commit 05c61ffa03c70fd621fda14bfe410cd6f956010e records the deployed static Worker, exact-origin CORS configuration and READY Vercel redeployment. Cloudflare API confirms the Worker and ASSETS binding; browser-level login, read-only, CRUD, RBAC and write-path acceptance remain outstanding.
+- The independent admin host merge does not authorize Production database writes or retirement of existing admin routes/services. No further infrastructure action is taken by this register update.
+
+The earlier statements above that PR #166 was open/unmerged are historical snapshots and are superseded by this current status correction.
