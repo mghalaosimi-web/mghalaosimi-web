@@ -1862,3 +1862,10 @@ This file records schema metadata only. It contains no row data, credentials, co
 - `technologies_pkey`: `CREATE UNIQUE INDEX technologies_pkey ON public.technologies USING btree (id)`
 
 
+
+
+## 2026-12-18 Production/Staging schema comparison
+
+A read-only schema diff was run with Staging compared to Production. Staging adds nine catalog tables: credly_skill_wallet, institution_people, institution_repositories, institutions, learning_progress, organization_repositories, organizations, profile_links and resume_sections. It also adds project visibility/ownership/repository fields, localized credential fields and source keys, localized achievements/education, identity alternate names/avatar URL, skill evidence/display metadata, new constraints, indexes, foreign keys and runtime grants.
+
+This is material schema drift, not just a migration-ledger count difference. No schema writes were made. Staging was created from Production at 2026-12-18T16:16:50Z and is not protected. Production remains the default/primary branch. Promotion is blocked pending migration provenance, public catalog ownership/visibility review, and explicit database approval.
