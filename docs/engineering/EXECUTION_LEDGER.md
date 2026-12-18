@@ -53,6 +53,8 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | E-016 | Public routes | Main public routes extracted successfully; `/institutions` returns 404 on the canonical live alias despite the route existing in main | VERIFIED LIVE MISMATCH |
 | E-017 | Render | 23 services inventoried; 16 M.GH.AL services remain active, including main-branch `mghal-official` static deployment | VERIFIED READ-ONLY; RETIREMENT NOT AUTHORIZED |
 | E-018 | Render secrets scope | Active Node/Postgres preview exposes names of DB/bootstrap env keys; no values read and target DB scope remains unknown | BLOCKED ON OWNER/ENVIRONMENT SCOPE REVIEW |
+| E-019 | Vercel secrets metadata | Encrypted Production/Preview DATABASE_URL records flagged readable-secret; no values decrypted | VERIFIED METADATA; SECURITY REVIEW REQUIRED |
+| E-020 | Google OAuth | Production public config endpoint reports enabled=false; only preview-scoped client secret is present | VERIFIED READ-ONLY; PRODUCTION OAUTH NOT ENABLED |
 
 ## Task status vocabulary
 
