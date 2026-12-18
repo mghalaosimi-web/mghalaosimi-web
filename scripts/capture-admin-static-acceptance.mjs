@@ -51,7 +51,7 @@ try{
       assert.equal(await page.locator('#sidebar.open').count(),0,'Escape must close the mobile navigation drawer.');
     }
     await page.screenshot({path:output+'/admin-login-'+viewport.id+'.png',fullPage:true,animations:'disabled'});
-    for(const asset of ['/assets/admin.css','/assets/admin.js','/assets/admin-workspace.js','/assets/design-tokens.css']){
+    for(const asset of ['/assets/admin.css','/assets/admin.js','/assets/admin-workspace.js','/assets/admin-media.js','/assets/design-tokens.css']){
       const response=await page.request.get('http://127.0.0.1:4173'+asset);
       assert.equal(response.status(),200,'Admin asset failed: '+asset);
     }
