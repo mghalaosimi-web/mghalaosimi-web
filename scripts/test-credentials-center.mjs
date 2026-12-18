@@ -27,7 +27,7 @@ assert.match(center, /setDomain/);
 assert.match(center, /setKind/);
 assert.match(center, /setSort/);
 assert.match(page, /EducationalOccupationalCredential/);
-assert.match(page, /numberOfItems: credentials\.length/);
+assert.match(page, /numberOfItems: initialCredentials\.length/);
 assert.match(css, /html\[data-mghal-theme="light"\]/);
 assert.match(css, /@media\(max-width:680px\)/);
 assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
