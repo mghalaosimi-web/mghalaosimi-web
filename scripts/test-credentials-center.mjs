@@ -22,6 +22,9 @@ assert.ok(center.includes("credlySkillsWallet") && center.includes("edraakInProg
 const details = read("app/credentials/CredentialDetailClient.tsx");
 assert.ok(details.includes("learningOutcomesAr") && details.includes("badgeSkills"), "detail pages must render workshop outcomes and source-listed badge skills");
 assert.ok(center.includes('href={`/credentials/${item.id}`}'), "every credential card must navigate to its own standalone detail page");
+assert.ok(page.includes('id: row.slug,'), "database credential cards must use the exact slug enumerated by the App Router, not the separate source key.");
+const detailRoute = read("app/credentials/[slug]/page.tsx");
+assert.ok(detailRoute.includes('const canonical = `/credentials/${entry.slug}`;'), "credential detail canonical URLs must match the /credentials route.");
 assert.ok(center.includes('href={`/credentials/${featured.id}`}'), "featured JSNAD must open its standalone detail page");
 assert.match(center, /setDomain/);
 assert.match(center, /setKind/);
