@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import CredentialDetail from "../CredentialDetail";
 import { certificatePageEntries, getCertificatePageEntry, type CertificatePageEntry } from "../../../lib/certificate-pages-data";
 import { getPublicCatalogResource } from "../../../lib/mghal-api-runtime.mjs";
+import { localizedAlternates } from "../../../lib/seo";
 
 const siteUrl = "https://mghalaosimi-web.vercel.app";
 export const dynamicParams = false;
@@ -35,8 +36,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const title = en ? entry.nameEn : entry.name;
   const description = en ? entry.descriptionEn : entry.description;
-  const canonical = `/credentials/${entry.slug}`;
-  return { title: `${title} | Credential`, description, alternates: { canonical }, openGraph: { type: "article", url: `${siteUrl}${canonical}`, title, description, siteName: "M.GH.AL" }, robots: { index: true, follow: true } };
+  const canonicalPath = `/credentials/${entry.slug}`;
+  const canonical = en ? `/en${canonicalPath}` : canonicalPath;
+  return { title: `${title} | Credential`, description, alternates: localizedAlternates(canonicalPath, en ? "en" : "ar"), openGraph: { type: "article", url: `${siteUrl}${canonical}`, title, description, siteName: "M.GH.AL" }, robots: { index: true, follow: true } };
 }
 
 export default async function CredentialDetailPage({ params }: { params: Promise<{ slug: string }> }) {
