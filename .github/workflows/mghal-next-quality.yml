@@ -41,6 +41,8 @@ jobs:
       - run: npm run test:sitemap
       - run: npm run test:clean-urls
       - run: npm run test:diaries
+      - run: npm run test:admin-panel
+      - run: npm run test:admin-static-build
       - run: npm run test:certificate-pages
       - run: npm run test:project-pages
       - run: npm run test:navigation
@@ -52,6 +54,11 @@ jobs:
       - run: npm run build
       - name: Install Chromium for mobile acceptance captures
         run: npx --yes playwright@1.57.0 install --with-deps chromium
+      - name: Build independent administration static bundle
+        run: npm run build:admin-static
+      - name: Capture and verify admin control center at 375px and 1440px
+        run: |
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-admin-static-acceptance.mjs'
       - name: Capture certificate archive and detail at 375px and 1440px
         run: bash scripts/capture-mobile-acceptance.sh
       - name: Capture diaries, reels and homepage at 375px
@@ -73,6 +80,13 @@ jobs:
       - name: Capture bilingual content acceptance matrix (9 routes × 2 locales × 2 themes × 2 viewports)
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-content-matrix.mjs'
+      - name: Upload administration control center acceptance screenshots
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-admin-control-center-375-1440
+          path: artifacts/admin-control-center/*.png
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload certificate acceptance screenshots
         uses: actions/upload-artifact@v6
         with:
