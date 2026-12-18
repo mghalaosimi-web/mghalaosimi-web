@@ -135,7 +135,7 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 - **Dependencies:** MGH-P6-JRN-001, MGH-P6-JRN-002, MGH-P6-JRN-003
 - **Database changes:** none
 - **Production/Staging writes:** none
-- **Deployment:** none
+- **Production deployment:** READY — `dpl_F6ydWhmMpAxQ9XdHmdEvXnPR1wpp`
 
 ### Implemented changes
 1. Rebuilds the independent administration surface as a responsive RTL control center with grouped navigation and searchable sections.
@@ -160,4 +160,6 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 - Projects Center v2 verification: passed.
 - Next.js quality checks: passed, including production build, admin browser acceptance, 9-route bilingual content matrix, responsive screenshots, and evidence uploads.
 - PR #177 merged to `main` as `b5d220fbdce51c5bcd235fc9e9270b1dcbf85f9c`.
-- The Vercel external status reported a build-rate-limit failure; no deployment is claimed. Deployment remains separate from this merge.
+- Production deployment verified READY on the exact merge commit `b5d220fbdce51c5bcd235fc9e9270b1dcbf85f9c`.
+- Production aliases include `mghalaosimi-web.vercel.app`.
+- Deployment ID: `dpl_F6ydWhmMpAxQ9XdHmdEvXnPR1wpp`.
