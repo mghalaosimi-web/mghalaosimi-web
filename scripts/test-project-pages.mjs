@@ -43,7 +43,7 @@ const featuredSlugs = [...featuredMatch[1].matchAll(/'([^']+)'/g)].map(match => 
 assert.equal(personalSlugs.length, 9, "The personal project registry must contain nine projects.");
 assert.deepEqual(featuredSlugs, personalSlugs, "Only personal-account projects must use featured cards on the Projects page.");
 assert.ok(center.includes("personalProjects=catalogProjects.filter(project=>project.division==='personal')") && center.includes("personalProjects.filter("), "The Projects page must filter out organization-owned repositories after merging the database catalog.");
-assert.ok(center.includes("p2-organization-index") && center.includes("organizations.map") && center.includes("p2-account-links"), "The Projects page must show account icons and a separate organization directory preview.");
+assert.ok(center.includes("p2-organization-index") && center.includes("organizationRows.map") && center.includes("p2-account-links"), "The Projects page must show account icons and a separate organization directory preview.");
 assert.ok(!center.includes("p2-org-pair"), "The Projects page must not duplicate the organization logo pair showcase.");
 assert.ok(registry.includes("name:'WAYNAH | وَيْنَه؟'") && registry.includes("name:'DEBWAN LIVE'") && registry.includes("name:'Yemen AI'") && registry.includes("name:'M.GH.AL Content Studio'"), "Featured projects must use the approved names.");
 assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
