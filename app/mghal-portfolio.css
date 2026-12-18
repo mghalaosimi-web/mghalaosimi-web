@@ -1001,3 +1001,30 @@ html[data-mghal-theme="dark"] body:has(.ab2){background:#0B1220!important;color:
 
 /* Organizations navigation item: preserve all primary destinations on wide desktop layouts. */
 @media(min-width:1051px){.mghal-primary-nav a{padding-inline:3px;font-size:10px;letter-spacing:-.035em}}
+
+
+.mghal-posts-page{max-width:1180px;margin-inline:auto;padding:30px 20px 64px}
+.mghal-posts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.mghal-post-card{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid var(--mghal-shell-line);border-radius:18px;background:var(--mghal-panel)}
+.mghal-post-card-cover{position:relative;display:block;aspect-ratio:16/9;background:var(--mghal-ink);overflow:hidden}
+.mghal-post-card-cover img{object-fit:cover}
+.mghal-post-card-copy{padding:20px}
+.mghal-post-card-copy time,.mghal-post-detail .mghal-archive-hero time{display:block;color:var(--mghal-muted);font-size:13px;margin-bottom:10px}
+.mghal-post-card-copy h2{font-size:21px;line-height:1.5;margin:0 0 10px}
+.mghal-post-card-copy h2 a,.mghal-post-read-more,.mghal-post-detail-nav a,.mghal-post-detail-footer a{color:var(--mghal-color-focus);text-decoration:none;font-weight:700}
+.mghal-post-card-copy h2 a:hover,.mghal-post-read-more:hover{text-decoration:underline;text-underline-offset:4px}
+.mghal-post-card-copy p{line-height:1.9;color:var(--mghal-muted)}
+.mghal-post-read-more{display:inline-block;margin-top:10px}
+.mghal-posts-empty{margin:32px auto;max-width:760px;padding:32px;border:1px dashed var(--mghal-shell-line);border-radius:16px;text-align:center}
+.mghal-post-detail{max-width:1040px}
+.mghal-post-detail-nav{margin:0 0 18px}
+.mghal-post-detail-nav a{color:var(--mghal-color-focus)}
+.mghal-post-detail-article{max-width:920px;margin-inline:auto}
+.mghal-post-detail-cover{position:relative;overflow:hidden;aspect-ratio:16/9;margin:22px 0;border:1px solid var(--mghal-shell-line);border-radius:16px;background:var(--mghal-ink)}
+.mghal-post-detail-cover img{object-fit:contain}
+.mghal-post-detail-body{max-width:820px;margin:28px auto;color:var(--mghal-ivory);font-size:17px;line-height:2.05;overflow-wrap:anywhere}
+.mghal-post-detail-body p{margin:0 0 1.25em;white-space:pre-wrap}
+.mghal-post-detail-footer{max-width:920px;margin:34px auto 0;padding-top:20px;border-top:1px solid var(--mghal-shell-line)}
+html[data-mghal-theme="light"] .mghal-post-detail-body{color:#172033}
+@media(max-width:700px){.mghal-posts-page{padding:20px 14px 44px}.mghal-posts-grid{grid-template-columns:1fr;gap:14px}.mghal-post-card-copy{padding:16px}.mghal-post-detail-body{font-size:15px}.mghal-post-detail-cover{border-radius:10px}}
+

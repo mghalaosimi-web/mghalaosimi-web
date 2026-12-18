@@ -10,6 +10,7 @@ const links = [
   { href: '/', ar: 'الرئيسية', en: 'Home' },
   { href: '/about', ar: 'نبذة عني', en: 'About' },
   { href: '/skills', ar: 'المهارات', en: 'Skills' },
+  { href: '/posts', ar: 'المنشورات', en: 'Posts' },
   { href: '/projects', ar: 'المشاريع', en: 'Projects' },
   { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
   { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
