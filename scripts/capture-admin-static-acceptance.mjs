@@ -33,7 +33,7 @@ try{
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await page.waitForFunction(()=>document.querySelector('#api-status')?.textContent!=='جارٍ الفحص',{timeout:5000}).catch(()=>{});
     await page.waitForSelector('#login-form',{state:'visible'});
-    assert.equal(await page.locator('#nav [data-view]').count(),17,'All current management sections must be present in the navigation.');
+    assert.equal(await page.locator('#nav [data-view]').count(),18,'All current management sections must be present in the navigation.');
     assert.equal(await page.locator('#api-status').textContent(),'متصل','The mocked readiness indicator must render. Browser errors: '+pageErrors.join(' | '));
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
     assert.equal(overflow,false,'Admin shell must not overflow horizontally at '+viewport.id+'px.');
