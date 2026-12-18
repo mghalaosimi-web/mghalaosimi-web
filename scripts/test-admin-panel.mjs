@@ -39,7 +39,7 @@ console.log('Admin/platform tests passed: auth bootstrap, RBAC, content CRUD, us
 
 assert.match(technologyMigration,/ADD COLUMN is_published/);assert.match(technologyMigration,/ADD COLUMN archived/);assert.match(apiHandler,/technologies:\[\"technologies\",\"is_published=1 AND archived=0\"\]/);assert.match(js,/\['archived','مؤرشف','checkbox'\]/);
 
-assert.match(apiHandler,/\/role\$\/\)\&\&method===\"PATCH\"/,'role update route must be registered');
+assert.match(apiHandler,/\/role\$\)\&\&method===\"PATCH\"/,'role update route must be registered');
 assert.match(apiHandler,/Only the owner may change administrative roles/,'role changes must be owner-only');
 assert.match(apiHandler,/OWNER_ROLE_PROTECTED/,'the owner role must not be editable through role assignment');
 assert.match(apiHandler,/FROM audit_logs a LEFT JOIN admin_users/,'audit feed must use persisted audit records');
