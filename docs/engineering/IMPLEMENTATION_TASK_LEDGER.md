@@ -24,11 +24,20 @@ Extend the existing diary/journal owner workflow from create-and-publish to safe
 4. Kept the record ID, slug, and creation timestamp stable.
 5. Added an edit mode to the existing admin diary form.
 6. Added an explicit cancel-edit action.
-7. Added static contract assertions for the protected edit route and admin PATCH call.
+7. Added a parameterized server-side lookup by immutable slug.
+8. Added Arabic and English permanent diary detail routes with localized canonical metadata.
+9. Linked published diary cards, story viewers, and share actions to permanent detail URLs.
+10. Added static contract assertions for editing and detail routing.
 
 ### Files changed
 - `mghal-backend/api-handler.mjs`
 - `public/assets/admin.js`
+- `lib/mghal-api-runtime.mjs`
+- `lib/seo-paths.mjs`
+- `app/diaries/DiaryDetail.tsx`
+- `app/diaries/[slug]/page.tsx`
+- `app/en/diaries/[slug]/page.tsx`
+- `app/diaries/DiariesExperience.tsx`
 - `scripts/test-diaries.mjs`
 
 ### Data and safety notes
