@@ -40,7 +40,7 @@ messagesHtml = messagesHtml.replaceAll('/admin/messages/', '/messages/');
 messagesHtml = messagesHtml.replaceAll('/admin/', '/');
 
 let adminJs = await readFile(resolve(root, 'public/assets/admin.js'), 'utf8');
-adminJs = replaceOnce(adminJs, "const API='',PROXY='';", "const API='" + apiBase + "',PROXY='';", 'admin API base');
+adminJs = replaceOnce(adminJs, "const API='',PROXY='',", "const API='" + apiBase + "',PROXY='',", 'admin API base');
 adminJs = replaceOnce(adminJs, "fetch('/api/health'", "fetch(API+'/api/health'", 'admin health request');
 adminJs = replaceOnce(adminJs, "fetch('/api/admin/bootstrap/status'", "fetch(API+'/api/admin/bootstrap/status'", 'admin bootstrap status request');
 
