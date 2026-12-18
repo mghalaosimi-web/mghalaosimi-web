@@ -10,6 +10,9 @@ const projectMigration = read("mghal-backend/postgres/0012_project_stories_follo
 const api = read("mghal-backend/api-handler.mjs");
 const runtime = read("lib/mghal-api-runtime.mjs");
 const page = read("app/diaries/page.tsx");
+const diaryDetail = read("app/diaries/DiaryDetail.tsx");
+const diaryDetailRoute = read("app/diaries/[slug]/page.tsx");
+const diaryDetailEnglishRoute = read("app/en/diaries/[slug]/page.tsx");
 const client = read("app/diaries/DiariesExperience.tsx");
 const home = read("app/page.tsx");
 const homeEn = read("app/HomePageEnglish.tsx");
@@ -48,6 +51,9 @@ assert.ok(runtime.includes("WHERE slug = $1 LIMIT 1"), "diary detail lookup must
 
 assert.ok(page.includes('export const dynamic = "force-dynamic"'));
 assert.ok(page.includes("generateMetadata"));
+assert.ok(diaryDetail.includes("getDailyPostBySlug") && diaryDetail.includes("localizedAlternates"), "diary details must render canonical database records with localized SEO");
+assert.ok(diaryDetailRoute.includes("generateDiaryMetadata"));
+assert.ok(diaryDetailEnglishRoute.includes("generateDiaryMetadata(props,'en')"));
 assert.ok(page.includes('localizedAlternates("/diaries"'));
 assert.ok(page.includes('params.view === "reels" ? "reels" : "diaries"'));
 assert.ok(client.includes('initialTab="diaries"'));
@@ -100,6 +106,7 @@ assert.ok(client.includes('<Image src={story.src} alt=""'), 'Story category thum
 assert.ok(storyRail.includes('aria-label={(en?"Open stories: ":"عرض قصص: ")+item.label}'), 'Story rail buttons must expose a localized accessible name.');
 assert.ok(storyRail.includes('src={item.src} alt=""'), 'Story rail thumbnails duplicate the button label and must remain decorative.');
 assert.ok(client.includes("projectUrl"));
+assert.ok(client.includes('"/diaries/"+encodeURIComponent(post.slug)'), "published diary cards and stories must link to permanent detail URLs");
 assert.ok(storyViewer.includes("Share2"));
 assert.ok(storyViewer.includes("detailUrl"));
 assert.ok(storyViewer.includes('mediaType==="video"'));
