@@ -77,7 +77,17 @@ The official canonical domain returned:
 
 These were read-only fetches. No login, bootstrap, form submission or data mutation occurred. The 404 is a production route mismatch requiring investigation; it must not be silently attributed to a specific cause.
 
-## 6. Not yet measured or verified
+## 6. Environment and integration configuration
+
+- Vercel production has a Google client ID and `GOOGLE_AUTH_ENABLED` setting, but no Production-scoped `GOOGLE_CLIENT_SECRET` entry was returned by the metadata query.
+- The live public Google OAuth config endpoint returns `enabled=false`.
+- The only configured Google client-secret entry is scoped to the isolated `feat/google-backed-follow-header-cta` preview branch.
+- Several encrypted Vercel `DATABASE_URL` records have connector metadata `readable-secret`; values were not decrypted. This requires security review and does not itself prove public exposure.
+- Render's active Node/Postgres preview service has `DATABASE_URL` and `OWNER_BOOTSTRAP_TOKEN` key names; values and target database scope were not read.
+
+See [environment and secrets inventory](../operations/ENVIRONMENT_AND_SECRETS_INVENTORY_2026-12-18.md).
+
+## 7. Not yet measured or verified
 
 - Public production HTTP smoke test for all canonical routes and API health/readiness.
 - Current Core Web Vitals and route-level performance baseline.
@@ -89,7 +99,7 @@ These were read-only fetches. No login, bootstrap, form submission or data mutat
 - Production admin owner recovery flow.
 - Current Search Console indexing and sitemap fetch evidence.
 
-## 7. Quality gate
+## 8. Quality gate
 
 Phase 0 quality gate remains **FAIL / PARTIAL**:
 - Typecheck: PASS (observed GitHub Actions step).
