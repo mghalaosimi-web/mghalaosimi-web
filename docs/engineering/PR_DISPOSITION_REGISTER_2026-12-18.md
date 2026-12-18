@@ -329,3 +329,12 @@ No open PR is approved for wholesale merge by this audit. Low-risk UI changes ca
 - The independent admin host merge does not authorize Production database writes or retirement of existing admin routes/services. No further infrastructure action is taken by this register update.
 
 The earlier statements above that PR #166 was open/unmerged are historical snapshots and are superseded by this current status correction.
+
+
+## 2026-12-18 latest PR/head refresh
+
+- Main HEAD: 05c61ffa03c70fd621fda14bfe410cd6f956010e.
+- PR #164: open, draft, base main; current head b9de24d02b105dc07c653db6d03877466840fc02. Branch comparison: 109 ahead / 2 behind, 19 changed files. It contains the Phase 0 evidence pack and the isolated test-harness assertion correction. Exact-head workflow lookup returned no Actions run at the time of refresh; no green baseline is claimed.
+- PR #163: open, non-draft, unmerged; head e0b21eb8dbfbb079060fb737f9b8846618d5282a.
+- PR #165: open, non-draft, unmerged; head 63d855dd47470d8a26f559a970739dbffdc10451. Its patch is duplicated in the Phase 0 evidence branch solely to make the baseline candidate's test harness correct; #165 itself remains unverified by CI and is not merged.
+- PR #166 remains merged; merge commit a4d2f473c10d1e1c9cd21a44b5e5e4efd01f71b1.
