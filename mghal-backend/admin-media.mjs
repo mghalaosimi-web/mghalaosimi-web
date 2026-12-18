@@ -19,7 +19,7 @@ function detectMediaType(bytes) {
       new TextDecoder().decode(bytes.slice(Math.max(0, bytes.length - 2048))).includes("%%EOF")) return "application/pdf";
   const text = new TextDecoder().decode(bytes).replace(/^\uFEFF/, "").trim();
   if (/<svg(?:\s|>)/i.test(text) && /<\/svg\s*>/i.test(text)) {
-    if (/<!DOCTYPE|<!ENTITY|<script\b|<foreignObject\b|\bon[a-z]+\s*=|javascript:|data:text\/html|url\s*\(|(?:href|src)\s*=\s*["']https?:/i.test(text)) {
+    if (/<!DOCTYPE|<!ENTITY|<script\b|<foreignObject\b|\bon[a-z]+\s*=|javascript:|@import|url\s*\(|(?:href|src)\s*=\s*["'](?:https?:)?\/\/|(?:href|src)\s*=\s*["']data:/i.test(text)) {
       return "application/x-unsafe-svg";
     }
     return "image/svg+xml";
