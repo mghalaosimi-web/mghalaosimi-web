@@ -26,9 +26,9 @@ assert.match(css,/\.mghal-photo-grid\{display:grid;grid-template-columns:repeat\
 assert.match(client,/mghal:photo-likes:v1/,'Grid likes should persist locally');
 assert.match(client,/StoryViewer/,'Gallery must use the shared StoryViewer component');
 for(const control of ['mghal-story-progress','setPaused','ArrowRight','ArrowLeft','Bookmark','Heart','aria-modal','dialogRef','returnFocusRef','last.focus()','first.focus()','returnFocusRef.current?.focus()'])assert.ok(viewer.includes(control),'Story viewer missing '+control);
-assert.match(about,/mghal-cultural-portrait-2026\.png/,'Both localized About views should use the supplied heritage portrait');
+assert.ok(about.includes('profile.avatar_url')&&about.includes('/profile-gallery/mghal-official-portrait-2026.png'),'Both localized About views must use the database-backed official portrait with the approved asset as fallback.');
 assert.match(home,/mghal-official-portrait-2026\.png/,"Homepage must use the newly approved official portrait");
-assert.doesNotMatch(about,/src="\/assets\/images\/mghal-profile-primary\.jpg"/,'About portrait should remain distinct from the homepage primary portrait');
+assert.doesNotMatch(about,/src="\/assets\/images\/mghal-profile-primary\.jpg"/,'About portrait must not fall back to an obsolete profile asset.');
 assert.match(viewer,/e\.key===\"Tab\"/,'Story viewer must keep keyboard focus inside the modal');
 assert.match(viewer,/e\.key===\"Escape\"/,'Story viewer must close with Escape');
 console.log('Photo gallery tests passed: gallery inventory, locale metadata, tabs, reactions, StoryViewer keyboard focus containment and focus restoration.');
