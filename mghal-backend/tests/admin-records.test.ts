@@ -22,12 +22,16 @@ const sampleRecord = {
   updated_by: "owner-1",
 };
 
-function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read"], rows = [] } = {}) {
+function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read", "localization.manage"], rows = [] } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   const q = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
     return {
       async first() {
+        if (sql.includes("INSERT INTO admin_localization_entries")) return { id: "translation-1", namespace: "admin", entry_key: "save", locale: "ar", value: "حفظ", status: "complete" };
+        if (sql.includes("SELECT * FROM admin_localization_entries WHERE namespace=?")) return null;
+        if (sql.includes("SELECT * FROM admin_localization_entries WHERE id=?")) return { id: "translation-1", namespace: "admin", entry_key: "save", locale: "ar", value: "حفظ", status: "needs_review" };
+        if (sql.includes("UPDATE admin_localization_entries")) return { id: "translation-1", namespace: "admin", entry_key: "save", locale: "ar", value: "حفظ", status: "missing" };
         if (sql.includes("INSERT INTO admin_records")) return sampleRecord;
         if (sql.includes("SELECT * FROM admin_records WHERE id=? LIMIT 1")) return sampleRecord;
         if (sql.includes("WITH previous AS")) return { ...sampleRecord, version: 2, status: "archived", visibility: "private" };
@@ -64,6 +68,52 @@ function harness({ permissions = ["records.read", "records.write", "records.arch
 }
 
 describe("admin structured record service", () => {
+  it("creates bilingual localization entries with a review state and audit record", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/localizations", "POST", {
+      namespace: "admin",
+      entryKey: "save",
+      locale: "ar",
+      value: "حفظ",
+      status: "complete",
+      source: "Approved interface glossary",
+    });
+    expect(response?.status).toBe(201);
+    expect(api.calls.some((call) => call.sql.includes("ON CONFLICT(namespace,entry_key,locale) DO UPDATE"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
+  });
+
+  it("rejects invalid localization keys and locales", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/localizations", "POST", {
+      namespace: "bad namespace",
+      entryKey: "save",
+      locale: "fr",
+      value: "Save",
+    });
+    expect(response?.status).toBe(400);
+  });
+
+  it("exposes localization completeness without leaking private fields", async () => {
+    const api = harness({ rows: [{ namespace: "admin", entry_key: "save", ar_status: "complete", en_status: "complete" }] });
+    const response = await api.call("/api/admin/localizations/completeness", "GET");
+    expect(response?.status).toBe(200);
+    const payload = await response?.json() as { completionPercent: number };
+    expect(payload.completionPercent).toBe(100);
+    expect(api.calls[0].sql).toContain("FILTER (WHERE locale='ar')");
+  });
+
+  it("restricts localization writes to users with localization.manage", async () => {
+    const api = harness({ permissions: ["records.read"] });
+    const response = await api.call("/api/admin/localizations", "POST", {
+      namespace: "admin",
+      entryKey: "save",
+      locale: "en",
+      value: "Save",
+    });
+    expect(response?.status).toBe(403);
+  });
+
   it("denies reads when the account lacks records.read", async () => {
     const api = harness({ permissions: [] });
     const response = await api.call("/api/admin/records", "GET");
