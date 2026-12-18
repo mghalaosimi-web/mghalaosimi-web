@@ -22,7 +22,7 @@ assert.ok(js.includes('MGHALAdminWorkspace.render'),'admin router must load the 
 assert.ok(js.includes('MGHALAdminMedia.render'),'admin router must load the media governance workspace');
 assert.ok(html.includes('src="/assets/admin-media.js"'),'media governance client must be loaded by the admin document');
 assert.match(apiHandler,/handleAdminRecords/,'API handler must connect structured domain management routes');
-for(const view of ['dashboard','identity','projects','certificates','articles','diaries','technologies','skills','education','achievements','followers','comments','analytics','media','users','access','audit','seo'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
+for(const view of ['dashboard','identity','projects','certificates','articles','diaries','technologies','skills','education','achievements','followers','comments','analytics','media','users','access','audit','seo','workspace','organizations','organization_repositories','institutions','institution_people','institution_repositories','resume_sections','profile_links','learning_progress','credly_skill_wallet'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
 for(const route of ['/api/admin/audit-logs','/api/admin/access-control','/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/media','/api/admin/users'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
 assert.match(html,/name="robots" content="noindex,nofollow,noarchive"/);
 assert.ok(html.includes('id="bootstrap-rotate-form"'),'admin UI must expose the one-time token rotation form');
