@@ -103,3 +103,39 @@ The GitHub PR patch endpoint was used to retrieve the changed-file patch set for
 5. **Static-to-React migration:** #41 touches 109 files including `app/admin/page.tsx`, middleware, locale catch-all routes and legacy HTML. It must be evaluated as a dedicated architectural migration, not cherry-picked wholesale.
 
 No patch from these PRs was merged or applied to main.
+## 7. Supplemental semantic review — high-impact open PRs (2026-12-18)
+
+The following review is based on current PR metadata and selected file-level patches. It is a disposition update only; no PR was merged, closed, retargeted or rewritten.
+
+### PR #109 — Google-backed Follow CTA (draft, targets main)
+
+- Scope includes the active shared API handler, social-engagement client, header/navigation and regression tests.
+- Its account-linking merge path now transfers project follows, reactions and comments from an anonymous follower to the Google-linked follower, then marks the prior follower unsubscribed. It also reactivates the target follower and clears its unsubscribe timestamp.
+- **Risk:** reactivation semantics need an explicit consent/unsubscribe policy. A verified Google sign-in should not silently override a previously expressed unsubscribe choice unless that behavior is intentionally specified and tested. The multi-record transfer must be proven atomic under the active PostgreSQL adapter and covered for duplicate reactions/follows, comments, blocked users, retries and partial failure.
+- **Disposition:** retain as draft; do not merge until consent semantics, transaction behavior, PostgreSQL adapter compatibility and real OAuth end-to-end tests are demonstrated. No exact-head CI evidence was established in this review.
+
+### PR #16 — historical Google identity implementation (draft, targets a feature branch)
+
+- Its base is feat/mghal-social-engagement-2026-11-07, not main; it includes historical Worker production code and the historical mghal-backend/migrations/0006_google_follower_identity.sql artifact.
+- Its Worker-specific SQL/DB batch behavior is not evidence of compatibility with the active Vercel Node + Neon runtime.
+- It overlaps the later main-targeted PR #109 and must not be merged as a separate stack.
+- **Disposition:** preserve as historical implementation evidence; do not merge or retarget wholesale. Reuse only individually reviewed logic proven compatible with the current PostgreSQL adapter.
+
+### PR #115 — portrait, credentials URLs and SEO changes
+
+- It changes the official portrait reference, photos content, credential canonical/alternate metadata, sitemap entries and multiple SEO tests/workflows.
+- **Risk:** the portrait asset's provenance and exact match to the owner's latest approved upload must be verified; credential route changes must preserve the current canonical /credentials policy and legacy redirects; sitemap and localized alternates require one consistent route contract.
+- **Disposition:** do not merge as a bundle. Review image provenance separately from SEO route work, then split or reconcile overlapping files against current main and PR #134. No live visual/browser acceptance is established by this patch review.
+
+### PR #134 — certificate sitemap alias correction (draft)
+
+- The patch removes the pull_request trigger from .github/workflows/mghal-live-production-smoke.yml while retaining workflow_dispatch and push triggers.
+- **Risk:** this disables automatic PR execution of the live-production smoke workflow for its watched paths, weakening regression coverage precisely where route/canonical behavior is changing.
+- It also overlaps PR #115's certificate URL, metadata and sitemap changes.
+- **Disposition:** do not merge as-is. Preserve PR smoke coverage; resolve canonical /credentials and legacy /certificates behavior with one tested SEO implementation.
+
+### Cross-PR conclusion
+
+- PRs #109 and #16 are overlapping generations of the Google identity feature with different runtime assumptions and base branches.
+- PRs #115 and #134 overlap on certificate URL/sitemap/SEO behavior; #134 additionally removes a PR CI trigger.
+- None of these PRs has been approved for integration by this review. Each remains subject to fresh exact-head checks and complete regression evidence.
