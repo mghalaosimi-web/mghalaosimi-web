@@ -86,7 +86,8 @@ try{
 
   const cvContext=await browser.newContext({viewport:{width:1440,height:1050},deviceScaleFactor:1});
   const cv=await cvContext.newPage();
-  await cv.goto(baseURL+'/resume.html',{waitUntil:'networkidle'});
+  await cv.goto(baseURL+'/resume.html',{waitUntil:'domcontentloaded',timeout:15000});
+  await cv.locator('.portrait').waitFor({state:'visible'});
   await cv.emulateMedia({media:'print'});
   assert.equal(await cv.locator('body').getAttribute('class'),'resume-page','CV must activate the dedicated print stylesheet');
   assert.equal(await cv.locator('.top').evaluate(el=>getComputedStyle(el).display),'none','Site header must be hidden in print output');
