@@ -609,6 +609,28 @@ html[dir="rtl"] .mghal-reading-progress{transform-origin:right}
 .mghal-diaries-compact .mghal-diary-card-image{margin:-16px -16px 13px}
 
 
+
+.mghal-timeline-page{max-width:1180px;margin-inline:auto;padding:30px 20px 64px}
+.mghal-timeline-experience{margin-top:28px}
+.mghal-timeline-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px}
+.mghal-timeline-filters>button{min-height:40px;padding:8px 13px;border:1px solid var(--mghal-shell-line);border-radius:999px;background:var(--mghal-panel);color:var(--mghal-ivory);font:inherit;cursor:pointer}
+.mghal-timeline-filters>button[aria-pressed=true]{border-color:var(--mghal-brand-gold);background:var(--mghal-brand-navy);color:#fff}
+.mghal-timeline-year{display:flex;align-items:center;gap:8px;margin-inline-start:auto;color:var(--mghal-muted);font-size:13px}
+.mghal-timeline-year select{min-height:40px;padding:7px 10px;border:1px solid var(--mghal-shell-line);border-radius:9px;background:var(--mghal-panel);color:var(--mghal-ivory);font:inherit}
+.mghal-timeline-list{display:grid;gap:14px}
+.mghal-timeline-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:18px;align-items:center;padding:18px;border:1px solid var(--mghal-shell-line);border-radius:16px;background:var(--mghal-panel)}
+.mghal-timeline-meta{display:flex;flex-wrap:wrap;gap:8px 14px;color:var(--mghal-muted);font-size:12px}
+.mghal-timeline-card h2{margin:10px 0;font-size:20px;line-height:1.5}
+.mghal-timeline-card h2 a,.mghal-timeline-open{color:var(--mghal-color-focus);text-decoration:none;font-weight:700}
+.mghal-timeline-card p{margin:0 0 12px;color:var(--mghal-muted);line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.mghal-timeline-open{display:inline-block}
+.mghal-timeline-media{position:relative;display:block;min-height:150px;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:var(--mghal-ink)}
+.mghal-timeline-media img{object-fit:cover}
+.mghal-timeline-empty{padding:32px;border:1px dashed var(--mghal-shell-line);border-radius:16px;text-align:center}
+.mghal-timeline-empty button{min-height:42px;margin-top:10px;padding:8px 14px;border:1px solid var(--mghal-shell-line);border-radius:9px;background:var(--mghal-panel);color:var(--mghal-ivory)}
+html[data-mghal-theme="light"] .mghal-timeline-filters>button,html[data-mghal-theme="light"] .mghal-timeline-year select{color:#172033;background:#fff}
+@media(max-width:700px){.mghal-timeline-page{padding:20px 14px 44px}.mghal-timeline-card{grid-template-columns:1fr;padding:14px}.mghal-timeline-media{grid-row:1;min-height:0}.mghal-timeline-year{margin-inline-start:0}}
+
 .mghal-posts-page{max-width:1180px;margin-inline:auto;padding:30px 20px 64px}
 .mghal-posts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
 .mghal-post-card{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid var(--mghal-shell-line);border-radius:18px;background:var(--mghal-panel)}
