@@ -87,7 +87,8 @@ assert.match(mediaMigration, /CREATE INDEX IF NOT EXISTS idx_daily_posts_reels_c
 assert.doesNotMatch(mediaMigration, /\b(?:DROP|TRUNCATE)\s+(?:TABLE|COLUMN|INDEX)\b/i);
 assert.ok(client.includes("الريلز (Reels)"));
 assert.ok(client.includes("snap-y snap-mandatory"));
-assert.ok(client.includes("isDemo"));
+assert.ok(client.includes("const contentPosts=posts;"), "public diary views must render only persisted posts.");
+assert.doesNotMatch(client, /demoPosts|demo-mghal-|isDemo/, "public diary UI must not fabricate demo content.");
 assert.ok(client.includes("disabled={isLiked}"));
 assert.ok(!client.includes("disabled={isLiked||post.isDemo}"));
 assert.ok(client.includes('mediaType==="video"'));
