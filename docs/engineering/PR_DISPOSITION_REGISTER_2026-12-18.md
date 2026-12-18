@@ -285,3 +285,33 @@ Reaction persistence is also split between the dedicated `reactions` table and `
 ### Overall integration rule
 
 No open PR is approved for wholesale merge by this audit. Low-risk UI changes can be extracted later, but database, identity, credentials, route, sitemap, deployment and generated-output changes require exact-head CI and acceptance evidence first.
+
+## 11. Final legacy-stack patch findings
+
+### PRs #11, #10 and #9 — legacy visual redesign generations
+
+- These are broad static HTML and generated-project-page design bundles (34–69 files each), based on the pre-Next.js platform line. They share legacy static pages, CSS layers, and old route conventions.
+- Their visual direction can be retained as historical reference, but the generated HTML is not the current Next.js page implementation.
+- **Disposition:** no wholesale merge. Extract only isolated design tokens or accessibility improvements after comparison with current components and the official design tokens.
+
+### PR #8 — early complete-platform/Worker + D1 generation
+
+- The 78-file patch includes static HTML pages, Worker admin and social scripts, D1 migration history, `wrangler.toml`, generated project catalog, credential synchronization from the public API, and legacy frontend API calls.
+- This branch belongs to the Cloudflare Worker/D1 architecture generation and is not compatible with the current Vercel + Node + Neon target without a complete rewrite.
+- **Disposition:** archive as historical feature evidence. Do not deploy or replay its migrations; preserve content only after validation against the current database and source documents.
+
+### PR #5 — initial portfolio foundation
+
+- The 98-file patch creates a static-site foundation with Worker/D1 files and public output generation. Its README claims 14 Cisco Networking Academy credentials, while later verified records and current baseline use a smaller evidence-backed count. That historical count is not accepted as current truth.
+- Its engineering standards explicitly describe a static-hosting architecture and reject introducing React/Next.js or a database, which conflicts with the current approved application architecture.
+- **Disposition:** historical origin only; do not merge the static architecture or unsupported credential count into main.
+
+### PR #78 — content reconciliation caution
+
+- The patch updates the current React credential archive and shared search/header behavior. It removes several embedded credential entries; no issuer-level evidence in the patch itself proves those entries are invalid.
+- **Disposition:** require a row-by-row comparison with the canonical credential catalogue and issuer verification before accepting any deletion or replacement.
+
+### Remaining integration risk summary
+
+- The repository contains multiple historical architecture generations: static HTML + Worker/D1, Render dual deployment, Next.js + Node/Neon, and current Vercel + Neon intent. These must not be merged together simply because their features appear related.
+- PR branches are preserved. The PR register classifies integration risk and records extraction requirements; it does not authorize deletion, retargeting, merging, or deployment.
