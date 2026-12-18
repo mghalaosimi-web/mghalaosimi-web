@@ -25,24 +25,30 @@ The build copies only the admin HTML, admin CSS/JS, and shared design tokens. It
 
 Deploy `cloudflare/admin-worker.mjs` with an `ASSETS` binding configured for the generated output directory. Use asset-first routing (do not set `run_worker_first`): Cloudflare serves matched static assets directly, while the Worker handles only unmatched paths and returns 404 for API paths. Pass the generated `_headers` file contents as `assets.config._headers` in the Worker upload metadata and exclude `_headers` itself from the asset manifest (it is deployment configuration, not a public file). This applies noindex and browser security headers without invoking Worker code for every asset request. The static asset upload must use the Cloudflare Workers Static Assets upload-session flow; the completion JWT belongs only in upload metadata and must never be committed.
 
-Expected address after successful deployment (not reserved or live until Cloudflare confirms it):
+## Confirmed deployment — 2026-12-18
 
-`https://mghal-admin.m-gh-alaosimi.workers.dev`
+- Worker: `mghal-admin`.
+- Live workers.dev hostname configured and enabled: `https://mghal-admin.m-gh-alaosimi.workers.dev`.
+- Static assets deployed: 7 files (`index.html`, inbox page, two admin JavaScript files, two stylesheets, and `robots.txt`).
+- `ASSETS` binding is attached; `_headers` is supplied through asset configuration, not uploaded as a public asset.
+- Worker preview URLs are disabled.
+- The Worker returns 404 for `/api` and `/api/*`; API and database operations remain on Vercel and Neon.
 
-## Required API-origin change before functional acceptance
 
-The Vercel API currently defaults to allowing the official public website origin. After the Worker name and URL are confirmed, add that exact HTTPS origin to the Vercel Production `ALLOWED_ORIGINS` variable while preserving the public website origin. Do not use a wildcard. This is a production configuration change and must be separately reviewed before it is applied.
+
+## API-origin configuration
+
+The exact Worker origin has been added to the Vercel Production `ALLOWED_ORIGINS` variable while preserving `https://mghalaosimi-web.vercel.app`. The allow-list contains only those two HTTPS origins; no wildcard is used. A successful Vercel Production redeployment (`dpl_HvtZSV3rwaSTVSWPxQNGXSjhuU9c`) built from the last known-good main commit and is READY with the updated environment configuration.
 
 The browser keeps the admin bearer session in sessionStorage on the independent admin origin. Authentication, role checks, input validation, audit writes, and all database operations remain server-side in the existing Vercel API.
 
-## Release gates
+## Release gates and remaining acceptance
 
-1. Static build acceptance test passes.
-2. Worker assets and routes return expected status and headers.
-3. Browser login and bootstrap status can reach the API only after exact-origin CORS is configured.
-4. Read-only dashboard and each admin module are tested.
-5. CRUD, RBAC, session expiry/logout, contact inbox, and media upload are tested against an isolated database branch before Production write-path acceptance.
-6. The old Vercel-hosted `/admin` path is not removed or redirected until the independent host passes acceptance.
-7. Render is not used as a runtime or deployment dependency. Historical Render references in audit records remain historical evidence.
-
-No production setting, database, existing deployment, or Render service is changed by this branch.
+1. Static admin build and the full repository build passed in GitHub Actions.
+2. Worker deployment and its 7-file asset manifest are confirmed by Cloudflare API metadata.
+3. The Worker hostname is enabled and previews are disabled; browser-level response/header verification remains to be completed.
+4. Production CORS is configured for the exact Worker origin and the Vercel redeployment is READY.
+5. Browser login, bootstrap, read-only dashboard, CRUD, RBAC, session expiry/logout, contact inbox, and media upload still require authenticated acceptance.
+6. Verify all write paths against an isolated database branch before Production write-path acceptance.
+7. The old Vercel-hosted `/admin` path remains available; do not remove or redirect it until the independent host passes the remaining acceptance gates.
+8. Render is not an active runtime or API dependency. The legacy Development-only `MGHAL_API_BASE` value now points to the official Vercel origin and the active runtime does not read it. Render services themselves were not modified; the user will remove them separately.
