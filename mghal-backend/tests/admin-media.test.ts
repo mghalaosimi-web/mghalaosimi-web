@@ -1,0 +1,111 @@
+import { describe, expect, it } from "vitest";
+// @ts-expect-error JavaScript service is validated by backend syntax and lint checks.
+import { handleAdminMedia } from "../admin-media.mjs";
+
+const owner = { id: "owner-1" };
+const mediaRow = {
+  id: "media-1",
+  storage_provider: "postgres",
+  storage_key: "postgres:media-1",
+  public_url: "https://site.example/api/public/media/media-1",
+  original_name: "portrait.png",
+  mime_type: "image/png",
+  size_bytes: 32,
+  alt_ar: "صورة",
+  alt_en: "Portrait",
+  created_at: "2026-12-19T00:00:00.000Z",
+};
+
+function harness({ permissions = ["content.read", "media.manage"], referenceCount = 0 } = {}) {
+  const calls: Array<{ sql: string; params: unknown[] }> = [];
+  const q = (sql: string, ...params: unknown[]) => {
+    calls.push({ sql, params });
+    return {
+      async first() {
+        if (sql.includes("INSERT INTO media(")) return mediaRow;
+        if (sql.includes("SELECT m.id,m.original_name,meta.lifecycle_state")) return { id: "media-1", original_name: "portrait.png", lifecycle_state: "active", visibility: "public" };
+        if (sql.includes("SELECT (SELECT COUNT(*) FROM projects")) return { count: referenceCount };
+        if (sql.includes("INSERT INTO media_admin_metadata(media_id,lifecycle_state")) return { media_id: "media-1", visibility: "private", lifecycle_state: "archived" };
+        if (sql.includes("SELECT blob_data,mime_type,original_name")) return { blob_data: new Uint8Array([1, 2, 3]), mime_type: "application/pdf", original_name: "report.pdf" };
+        return null;
+      },
+      async all() { return { results: [mediaRow] }; },
+      async run() { return { success: true, meta: { changes: 1 } }; },
+    };
+  };
+  const can = async (permission: string) => permissions.includes(permission);
+  const out = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Access-Control-Allow-Origin": "https://site.example" } });
+  const fail = (status: number, code: string, message: string) => out({ error: { code, message } }, status);
+  const headers = new Headers({ "Access-Control-Allow-Origin": "https://site.example" });
+  const env = { PUBLIC_SITE_URL: "https://site.example" };
+  const call = (path: string, method: string, request = new Request("https://api.example.test" + path, { method })) =>
+    handleAdminMedia({ path, method, request, current: owner, can, q, out, fail, headers, env });
+  return { call, calls };
+}
+
+describe("admin media governance service", () => {
+  it("denies upload without media.manage", async () => {
+    const api = harness({ permissions: ["content.read"] });
+    const form = new FormData();
+    form.append("file", new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], "file.png", { type: "image/png" }));
+    const response = await api.call("/api/admin/media", "POST", new Request("https://api.example.test/api/admin/media", { method: "POST", body: form }));
+    expect(response?.status).toBe(403);
+    expect(api.calls).toHaveLength(0);
+  });
+
+  it("rejects MIME spoofing before inserting a media row", async () => {
+    const api = harness();
+    const form = new FormData();
+    form.append("file", new File(["not a PNG"], "spoof.png", { type: "image/png" }));
+    const response = await api.call("/api/admin/media", "POST", new Request("https://api.example.test/api/admin/media", { method: "POST", body: form }));
+    expect(response?.status).toBe(400);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO media("))).toBe(false);
+  });
+
+  it("stores signed uploads with checksum, rights metadata and a first revision", async () => {
+    const api = harness();
+    const form = new FormData();
+    form.append("file", new File([new Uint8Array([
+      0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+      0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+      0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+      0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
+    ])], "portrait.png", { type: "image/png" }));
+    form.append("alt_ar", "صورة شخصية");
+    form.append("alt_en", "Profile portrait");
+    form.append("creator", "Owner");
+    form.append("rights_holder", "M.GH.AL");
+    form.append("license", "owner-created");
+    form.append("visibility", "public");
+    const response = await api.call("/api/admin/media", "POST", new Request("https://api.example.test/api/admin/media", { method: "POST", body: form }));
+    expect(response?.status).toBe(201);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO media_admin_metadata"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO media_asset_revisions"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
+    const insert = api.calls.find((call) => call.sql.includes("INSERT INTO media("));
+    expect(insert?.params).toContain("https://site.example/api/public/media/media-1");
+  });
+
+  it("prevents archiving a media item that is still referenced", async () => {
+    const api = harness({ referenceCount: 2 });
+    const response = await api.call("/api/admin/media/media-1", "DELETE");
+    expect(response?.status).toBe(409);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO media_admin_metadata(media_id,lifecycle_state"))).toBe(false);
+  });
+
+  it("archives unreferenced media without deleting the binary", async () => {
+    const api = harness({ referenceCount: 0 });
+    const response = await api.call("/api/admin/media/media-1", "DELETE");
+    expect(response?.status).toBe(200);
+    expect(api.calls.some((call) => call.sql.includes("lifecycle_state='archived'") && call.sql.includes("visibility='private'"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("DELETE FROM media"))).toBe(false);
+  });
+
+  it("keeps CORS headers on protected media downloads", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/media/media-1", "GET");
+    expect(response?.status).toBe(200);
+    expect(response?.headers.get("Access-Control-Allow-Origin")).toBe("https://site.example");
+    expect(response?.headers.get("X-Content-Type-Options")).toBe("nosniff");
+  });
+});
