@@ -27,6 +27,8 @@ const postsApi = readFileSync("mghal-backend/api-handler.mjs", "utf8");
 const postsRuntime = readFileSync("lib/mghal-api-runtime.mjs", "utf8");
 const postsSitemap = readFileSync("public/sitemap.xml", "utf8");
 const postsSitemapBuilder = readFileSync("scripts/normalize-legacy-html-links.mjs", "utf8");
+const dynamicSitemap = readFileSync("app/public-sitemap.xml/route.ts", "utf8");
+const robots = readFileSync("public/robots.txt", "utf8");
 assert.match(postsAdmin, /\['Published','Draft','Scheduled','Archived'\]/, "New owner articles should default to Published in the editor.");
 assert.match(postsApi, /if\(name==="articles"&&!data\.status\)data\.status="Published"/, "Article API creation should default to Published when no status is supplied.");
 assert.match(postsRuntime, /export async function getPublishedArticles/, "Public posts archive must use persisted published articles.");
@@ -36,6 +38,9 @@ assert.match(postDetail, /data-mghal-article-id=\{article\.id\}/, "Article detai
 assert.match(postsSitemap, /https:\/\/mghalaosimi-web\.vercel\.app\/posts<\/loc>/, "Arabic posts archive must be in the sitemap.");
 assert.match(postsSitemap, /https:\/\/mghalaosimi-web\.vercel\.app\/en\/posts<\/loc>/, "English posts archive must be in the sitemap.");
 assert.match(postsSitemapBuilder, /'showcase','posts'/, "Sitemap generator must retain posts archive entries.");
+assert.ok(dynamicSitemap.includes("getPublicSitemapEntries"), "Dynamic sitemap must read published article and diary records.");
+assert.ok(dynamicSitemap.includes('variants.has("ar")'), "Dynamic sitemap must emit alternates only for existing translations.");
+assert.ok(robots.includes("Sitemap: https://mghalaosimi-web.vercel.app/public-sitemap.xml"), "Robots must expose the dynamic content sitemap.");
 
 const feed = readFileSync("public/assets/article-feed.js", "utf8");
 assert.match(feed, /\/api\/public\/articles/, "Article feed must use the same-origin Vercel API.");
