@@ -23,8 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const path = "/posts";
   const title = en ? "Posts & Articles" : "المنشورات والمقالات";
   const description = en
-    ? "Published posts and articles by canonicalIdentity.names.en."
-    : "المنشورات والمقالات المنشورة بقلم canonicalIdentity.names.arCommon.";
+    ? `Published posts and articles by ${canonicalIdentity.names.en}.`
+    : `المنشورات والمقالات المنشورة بقلم ${canonicalIdentity.names.arCommon}.`;
   return { title: `${title} | M.GH.AL`, description, alternates: localizedAlternates(path, locale), ...localizedSocialMetadata(path, locale, title, description) };
 }
 
