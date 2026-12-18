@@ -26,6 +26,7 @@ assert.ok(identity.includes('https://orcid.org/0009-0000-6007-3170'),'ORCID must
 assert.ok(schema.includes("import {canonicalIdentity} from './identity'"),'Person JSON-LD must consume the canonical identity module.');
 assert.ok(home.includes("import {canonicalIdentity} from '../lib/identity'"),'Homepage metadata must consume the canonical identity module.');
 assert.ok(about.includes("import {canonicalIdentity} from '../../lib/identity'"),'About metadata must consume the canonical identity module.');
+assert.ok(about.includes('description,canonicalIdentity.portrait'),'About social metadata must use the canonical portrait.');
 for(const [label,source] of [['Arabic CV',arCv],['English CV',enCv]]) {
   for(const alias of ['محمد غالب ناصر العصيمي','محمد غالب العصيمي','Mohammed Ghaleb Alaosimi','M.GH.AL']) {
     assert.ok(source.includes(alias),label+' structured identity must include '+alias);
