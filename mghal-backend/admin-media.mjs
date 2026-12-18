@@ -246,7 +246,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
       "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
       crypto.randomUUID(), current.id, "archive", "media", id, JSON.stringify(before), JSON.stringify(row),
     ).run();
-    return Response.json({ success: true, media: row }, { headers: { "Cache-Control": "private, no-store" } });
+    return out({ success: true, media: row });
   }
 
   if (idMatch && method === "GET") {
