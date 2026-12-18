@@ -10,7 +10,7 @@ This ledger tracks evidence and implementation state. It does not replace or red
 
 | Phase | Status | Evidence / next gate |
 |---|---|---|
-| Phase 0 — Baseline, repository reconciliation & evidence freeze | IN PROGRESS | [Phase 0 baseline report](PHASE0_BASELINE_REPORT_2026-12-18.md); remaining gates listed there |
+| Phase 0 — Baseline, repository reconciliation & evidence freeze | IN PROGRESS | [Phase 0 baseline report](PHASE0_BASELINE_REPORT_2026-12-18.md); docs PR #164 and test-remediation PR #165 are open; remaining gates listed there |
 | Phase 1 — Product requirements & architecture specification | NOT STARTED (PREPARATORY DRAFTS ONLY) | As-is/target architecture, infrastructure, security boundary and content governance drafts are prepared in PR #164; formal Phase 1 starts only after Phase 0 acceptance |
 | Phase 2 — Repository governance & engineering foundation | NOT STARTED | Depends on Phase 0/1 decisions |
 | Phase 3 — Data model, dictionary & content provenance | IN PROGRESS (FOUNDATION EVIDENCE) | [Schema dictionary](../database/SCHEMA_DICTIONARY_2026-12-18.md) captured for Production and Staging; sensitivity, provenance and canonical relationship review remain |
@@ -59,6 +59,7 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | E-022 | Credential identity | Staging `source_key` maps all 33 IDs from `credentials-data.ts`; Production lacks this column | VERIFIED STAGING MAPPING; PRODUCTION MIGRATION NOT APPROVED |
 | E-023 | Project catalogue | 19 code slugs vs 19 Staging-visible rows, but `fixtrack` is code-only and `abdulmalik-erp` is Staging-only visible | VERIFIED SET DIFFERENCE; OWNER/CONTENT REVIEW REQUIRED |
 | E-024 | Open PR patches | Complete patch sets retrieved for all 25 baseline open PRs; file footprints and overlap groups recorded | VERIFIED FILE FOOTPRINT; SEMANTIC REVIEW OPEN |
+| E-025 | CI remediation | One-file portrait assertion fix proposed in PR #165; no CI run yet for the exact PR head | IMPLEMENTED; TEST PENDING |
 
 ## Task status vocabulary
 
