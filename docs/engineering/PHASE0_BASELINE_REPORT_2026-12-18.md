@@ -326,3 +326,93 @@ The current repository source does not use the Render API URL for its Vercel-nat
 ### Owner-approved administration hosting change
 
 On 2026-12-18, the owner approved an independent static-only administration host. The public website and Node.js API remain on Vercel, and Neon PostgreSQL remains the only application database. The Worker is limited to serving static admin assets and security headers; it must not host API routes or bind to D1/KV/R2. Implementation is tracked in PR #166 and remains unmerged/un deployed pending build, security and browser acceptance.
+
+
+## 16. Phase 0 current-state refresh — 2026-12-18
+
+This section supersedes earlier statements in this report where the same resources were described as pending or unmerged. Historical observations remain preserved above.
+
+### 16.1 Repository, branches and PRs
+
+- Current main head observed: 05c61ffa03c70fd621fda14bfe410cd6f956010e — docs(admin): record Cloudflare admin deployment and CORS cutover.
+- Current branch search returned 177 refs including main (176 non-main). The earlier inventory had 172 non-main branches; the four later-created refs were compared individually against current main:
+  - Phase 0 evidence branch: 2d2d893d90773ac3172a43ab405cbc064861ff34, 93 ahead / 2 behind, 18 changed files.
+  - Portrait assertion branch: 63d855dd47470d8a26f559a970739dbffdc10451, 1 ahead / 2 behind, one changed file.
+  - Isolated Phase 2 branch: 8db6f2e4aa79121809da5559b10c9f2aafc749a4, 4 ahead / 2 behind, four documentation/governance files. It remains unaccepted and must not be merged or treated as completed Phase 2 work.
+  - Admin static-host branch: 261fe01f3182ca2b9131589423b74e878dc7a0a5, 19 ahead / 2 behind, seven changed files; its PR has since merged as #166.
+- The catalog-unification branch is 1da6a7025169141ba2481f000845a1060bbe07c4, 107 ahead / 2 behind and 55 changed files. It contains application/API changes as well as migrations 0014–0022; no open PR was found for it. It remains isolated.
+- Fresh open-PR search returned 29 open PRs. PR #163 remains open and unmerged; PR #164 remains draft; PR #165 remains open and unmerged.
+- Correction to the earlier PR #166 status: PR #166 merged at 2026-12-18 20:07:34Z as merge commit a4d2f473c10d1e1c9cd21a44b5e5e4efd01f71b1. Follow-up documentation commit 05c61ffa03c70fd621fda14bfe410cd6f956010e was committed shortly afterward. The earlier statement that #166 was still unmerged is historical and no longer current.
+
+### 16.2 Database migration ledger and exact source evidence
+
+Read-only SELECTs were rerun against Production branch br-morning-cherry-b9l25msz and Staging branch br-plain-thunder-b9zubygw in project billowing-snow-49569906.
+
+- Production: 13 rows through 0013_credentials_catalog_sync.
+- Staging: 22 rows through 0022_project_division_ownership_reconciliation.
+- The first 13 rows have identical IDs, checksum labels and applied timestamps in both databases. Staging alone has nine additional rows, 0014–0022.
+- The checksum labels stored in the ledger are migration identifiers/labels, not byte-level SHA-256 digests. SHA-256 values below were independently computed from the exact UTF-8 contents of the source artifact. The SHA-256 implementation was checked against the standard SHA-256 digest for abc.
+
+| ID | Database(s) and applied_at (UTC) | Ledger checksum label | Source artifact and computed SHA-256 | Assessment |
+|---|---|---|---|---|
+| 0001_core_platform | Both · 2026-10-31 21:46:33.154Z | reviewed-schema-v1-2026-11-01 | postgres/0001_initial.sql · 17d49d0debf56ca5cab2cf9df9dfe52f2d6af69d1760b9a0bc7f3e54650e5208 | Baseline candidate only; exact artifact actually used to create the live schema is not proven. |
+| 0002_admin_permissions | Both · 2026-11-01 20:39:26.642Z | reviewed-permissions-v1-2026-11-01 | migrations/0002_admin_permissions.sql · 19e647d94c7c32b72244586db978792fb186c3253432de49e23660613337829e | Historical migration lineage; no exact PostgreSQL applied artifact established. |
+| 0003_project_localization | Both · 2026-11-01 21:07:58.299Z | project-localization-v1-2026-11-02 | migrations/0003_project_localization.sql · 736402fc36bf0952a0635c91a931bcc9c9a52672cd8638c7354437630e245e5c | Historical migration lineage; no exact PostgreSQL applied artifact established. |
+| 0004_d1_media_storage | Both · 2026-11-04 22:43:33.573Z | d1-media-storage-v1-2026-11-04 | migrations/0004_d1_media_storage.sql · 220ce65c143f10aa83af9c7764041398376cadb9563304dd14c4470f49bae986 | Historical D1 SQL uses BLOB; it is not a PostgreSQL migration artifact. |
+| 0005_technology_visibility | Both · 2026-11-04 22:43:33.573Z | technology-visibility-v1-2026-11-04 | migrations/0005_technology_visibility.sql · 50425e990c0aadc7b80f2a526787167f457a6a82691fdc3874a3c1cfe6b4b80e | Historical migration lineage; no exact PostgreSQL applied artifact established. |
+| 0006_google_follower_identity | Both · 2026-11-21 19:05:09.711Z | postgres-google-follower-identity-v1-2026-11-11 | postgres/0006_google_follower_identity.sql · 4e63cc784ba798156fd18ed23eed889718467c127931b0110b6c4080585703ba | Ledger label matches the PostgreSQL artifact. The separate legacy file has SHA-256 62890995326f963d874ee5dbf0ccfbb5e0efcd3c741010ae11e57bc3f428d0ec; it is not byte-identical and is not the PostgreSQL source. |
+| 0007_rate_limit_retention | Both · 2026-11-21 19:05:09.711Z | postgres-rate-limit-retention-v1-2026-11-20 | postgres/0007_rate_limit_retention.sql · 3a4c176a969ad7ea460f17fbc572e899a00d8506278a943ba4f7bead383b4289 | PostgreSQL source and checksum label match. |
+| 0008_contact_messages | Both · 2026-11-21 20:12:42.332Z | postgres-contact-messages-v2-2026-11-21 | postgres/0008_contact_messages.sql · dc7751373c0395dd7913346f8a8a305c263504994351f8d2127f1b94de4ab2a0 | PostgreSQL source contains the v2 checksum label. |
+| 0009_contact_inbox_permissions | Both · 2026-11-21 20:22:38.175Z | postgres-contact-permissions-v1-2026-11-21 | postgres/0009_contact_inbox_permissions.sql · 8b873c3d04329aee19b74c58b2c7d4f480a5e6f2d2d80f18c380f8e1bb363ce3 | PostgreSQL source and checksum label match. |
+| 0010_daily_posts | Both · 2026-12-04 22:39:01.046Z | postgres-daily-posts-v1-2026-12-03 | postgres/0010_daily_posts.sql · 29ec311188256d546948e898b03e6f24012640fe2db9af9926f6aecb8c4b3bd9 | PostgreSQL source and checksum label match. |
+| 0011_daily_posts_media_reels | Both · 2026-12-04 22:39:21.165Z | postgres-daily-posts-media-reels-v1-2026-12-04 | postgres/0011_daily_posts_media_reels.sql · dfed9b47e390d0388ca48bbb22ffc4294db9ba44a37b4300d45b25b4995b168d | PostgreSQL source and checksum label match. |
+| 0012_project_stories_follows | Both · 2026-12-04 22:39:42.643Z | postgres-project-stories-follows-v1-2026-12-05 | postgres/0012_project_stories_follows.sql · 26950c89227609948012008c0381cd2147b8abc2f1d884254e3fe00630913e2d | PostgreSQL source and checksum label match. |
+| 0013_credentials_catalog_sync | Both · 2026-12-17 02:45:16.465Z | postgres-credentials-catalog-sync-v1-2026-12-17 | postgres/0013_credentials_catalog_sync.sql · b6a99ec9f38719e89d9ac7b1b595326dc22ce64dcfda9d9dc4dbfde5250c52f2 | PostgreSQL source and checksum label match. |
+| 0014_public_catalog_normalization | Staging only · 2026-12-18 16:21:01.810Z | postgres-public-catalog-normalization-v1-2026-12-18 | Catalog branch postgres/0014_public_catalog_normalization.sql · dcdb7e3e5e52234b17f63ff6763de58931882f11302aa29fdf7a29a84521c455 | Source exists only on the divergent catalog branch. |
+| 0015_public_catalog_seed | Staging only · 2026-12-18 16:24:40.343Z | postgres-public-catalog-seed-v1-2026-12-18 | Catalog branch postgres/0015_public_catalog_seed.sql · 8c0cadded0bdb5c6f23be7d4cc851da05b923dd1e10e212f7dcadffe86815c24 | Source exists only on the divergent catalog branch. |
+| 0016_portfolio_project_visibility | Staging only · 2026-12-18 16:25:28.593Z | postgres-portfolio-project-visibility-v1-2026-12-18 | Catalog branch postgres/0016_portfolio_project_visibility.sql · 1b30c0ac89854783df3ddc57597113af647ed3efc8c8c51ec64573036c649604 | Source exists only on the divergent catalog branch. |
+| 0017_credential_source_and_learning_progress | Staging only · 2026-12-18 16:26:48.442Z | postgres-credential-source-learning-progress-v1-2026-12-18 | Catalog branch postgres/0017_credential_source_and_learning_progress.sql · 2493e5b0dc8da06b4b2d97c40d127d5293ca07ceaf62a77c6b7fa409f9f230f4 | Source exists only on the divergent catalog branch. |
+| 0018_credentials_and_learning_progress_seed | Staging only · 2026-12-18 16:27:10.309Z | postgres-credentials-progress-seed-v1-2026-12-18 | Catalog branch postgres/0018_credentials_and_learning_progress_seed.sql · cbd690479ab1ee66894ba920f904e940034c8d4539fb6ce2d4f5ad4e3af3f4f3 | Source exists only on the divergent catalog branch. |
+| 0019_project_localized_display_copy | Staging only · 2026-12-18 16:27:47.288Z | postgres-project-localized-display-copy-v1-2026-12-18 | Catalog branch postgres/0019_project_localized_display_copy.sql · 287b4fdba2bccdab6e137f4f7ea68033990cf42da45ef33e76adb01ad0a142a4 | Source exists only on the divergent catalog branch. |
+| 0020_identity_and_institution_location | Staging only · 2026-12-18 16:34:21.947Z | postgres-identity-institution-location-v1-2026-12-18 | Catalog branch postgres/0020_identity_and_institution_location.sql · 00f7a468c3dc10b06afdb9397a4e6c1a02d4433e6bbfbec7fbd120ee0efbcecf | Source exists only on the divergent catalog branch. |
+| 0021_unified_skill_catalog | Staging only · 2026-12-18 16:35:12.113Z | postgres-unified-skill-catalog-v1-2026-12-18 | Catalog branch postgres/0021_unified_skill_catalog.sql · 3ad3e73e95a139187c4fa67c16444413a4774068adb647577256ee30f2897d87 | Source exists only on the divergent catalog branch. |
+| 0022_project_division_ownership_reconciliation | Staging only · 2026-12-18 17:41:00.814Z | postgres-project-ownership-reconciliation-v1-2026-12-18 | Catalog branch postgres/0022_project_division_ownership_reconciliation.sql · 15a6419cd725db21349dc8fb4e081546c8da5e8ae676723132e7902adda63d32 | Source exists only on the divergent catalog branch. |
+
+Additional migration findings:
+
+- The current PostgreSQL public.media.blob_data column is bytea in both live databases, and postgres/0001_initial.sql already defines it as BYTEA. The historical 0004 D1 artifact uses BLOB; its ledger row is not proof that this D1 SQL was executed against PostgreSQL.
+- The connected Cloudflare account's D1 database list currently returns zero databases. No D1 database was created or changed.
+- Root and backend package.json scripts contain no migration command. The quality workflow contains no migration execution step. The active API handler/runtime contain no migration runner or DDL path. The historical migrations README explicitly says that directory is not a deployment mechanism; the PostgreSQL README describes reviewed manual migration steps.
+- Therefore the actual runner/operator sequence that produced the historical ledger rows remains unproven. The immutable migration manifest is not complete.
+- No restore drill evidence was found. No migration was applied, no ledger row was changed, and no database write was performed in this refresh.
+
+### 16.3 Current CI evidence
+
+- PR #164 head 2d2d893d90773ac3172a43ab405cbc064861ff34 has workflow run 50376435533; it completed with failure at scripts/capture-content-matrix.mjs:71. The official portrait asset was loaded; a separate deferred duplicate image with empty src caused the assertion failure.
+- PR #165 head 63d855dd47470d8a26f559a970739dbffdc10451 has no GitHub Actions workflow run returned for the commit, including an unfiltered commit-run lookup. Its only combined status is the Vercel provider build-rate-limit failure. The test assertion patch is not yet proven by CI.
+- Current main commit 05c61ffa03c70fd621fda14bfe410cd6f956010e has run 50378595655, which failed during checkout before tests started because GitHub returned connection errors/HTTP 503. This is an infrastructure fetch failure, not an application test failure.
+- The comprehensive Phase 0 suite has not produced a passing baseline result. Do not claim Phase 0 acceptance or repeat the entire suite simply because another phase begins.
+
+### 16.4 Vercel and independent admin host
+
+- Production Vercel deployment dpl_HvtZSV3rwaSTVSWPxQNGXSjhuU9c is READY and owns the official alias mghalaosimi-web.vercel.app; it is a redeployment of source commit 236fca5956be1687869b2891c0270fda3aa8ded9, not the current main documentation commit 05c61ffa03c70fd621fda14bfe410cd6f956010e.
+- Read-only /api/health and /api/ready checks both returned HTTP 200 with database connected.
+- Cloudflare API read confirms Worker mghal-admin exists with an ASSETS binding, assets present, workers.dev enabled and preview URLs disabled. The D1 database list is empty.
+- The merged #166 follow-up documentation records the exact Worker origin in Vercel Production ALLOWED_ORIGINS and a READY Vercel redeployment. The environment value itself was not read or exposed during this audit.
+- Browser-level checks of the Worker root, inbox and API-path rejection remain unverified in this refresh.
+- Live route checks returned HTTP 200 for /, /about, /credentials, /projects, /research, and /diaries; /institutions returned 404. The app/institutions/page.tsx route exists on current main, so this is consistent with production running an older source commit rather than proof that the route is absent from main.
+
+### 16.5 Search Console and route contract
+
+- Search Console property: https://mghalaosimi-web.vercel.app/, owner permission.
+- Sitemap /sitemap.xml: last submitted 2026-11-20, last downloaded 2026-12-14, 95 web URLs and 20 image URLs submitted, zero warnings/errors; the sitemap response reports zero indexed for both content types.
+- Direct URL inspection nevertheless returns PASS / Submitted and indexed for the homepage, About, Credentials, Projects, Research and Diaries. This is a source-report discrepancy; do not interpret the sitemap's zero-indexed field as proof that no pages are indexed.
+- Finalized Web performance for 2026-11-20 through 2026-12-15: 107 impressions, 17 clicks, CTR 15.89%, average position 7.94; 38 page rows were returned. Google anonymizes rare queries.
+- /profile is currently a redirect with Google-selected canonical /. /certificates is a redirect with Google-selected canonical /credentials.
+- A route-contract defect remains in certificate detail pages: live /credentials/cisco-04 and /certificates/cisco-04 both return 200 and both declare canonical /certificates/cisco-04. The main source app/credentials/[slug]/page.tsx also constructs canonical paths under /certificates/. This conflicts with the intended /credentials canonical route contract and must be resolved in the planned route/SEO workstream, not by an untracked Phase 0 patch.
+- Google currently reports /institutions as URL unknown to Google, consistent with the live 404 noted above.
+- Legacy /education and /skills.html resolve to clean canonical routes; /profile and /certificates resolve to their intended redirects.
+
+### 16.6 Phase 0 closure status
+
+Phase 0 remains OPEN. Closure is blocked by: (1) the baseline CI acceptance result and proof of the PR #165 assertion fix; (2) the untraceable 0001–0005 execution lineage and absence of a verified migration runner/source sequence; (3) the incomplete immutable migration manifest; (4) the missing restore drill; (5) the Production/Staging divergence at 0014–0022, whose source exists only on a divergent branch; (6) the sitemap/indexing report discrepancy and certificate-detail canonical defect; and (7) browser acceptance of the independent admin host. No Phase 1 or Phase 2 implementation is authorized by this report update.
