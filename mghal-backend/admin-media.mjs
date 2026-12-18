@@ -51,6 +51,7 @@ const MEDIA_COLUMNS = [
   "COALESCE(meta.lifecycle_state,'active') AS lifecycle_state",
   "meta.sha256", "meta.detected_mime_type", "meta.source_url", "meta.creator",
   "meta.rights_holder", "meta.license", "meta.permission_reference",
+  "(SELECT asset_group_id FROM media_asset_revisions r WHERE r.media_id=m.id LIMIT 1) AS asset_group_id",
   "(SELECT COUNT(*) FROM projects p WHERE p.cover_media_id=m.id) + " +
     "(SELECT COUNT(*) FROM identity_profiles i WHERE i.avatar_media_id=m.id) + " +
     "(SELECT COUNT(*) FROM achievements a WHERE a.media_id=m.id) + " +
@@ -101,6 +102,18 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     }
 
     const id = crypto.randomUUID();
+    const requestedGroup = optionalText(form.get("asset_group_id"), 100);
+    if (requestedGroup === undefined) return fail(400, "INVALID_MEDIA_REVISION", "Invalid media revision group");
+    let assetGroupId = id;
+    let revisionNumber = 1;
+    let replacesMediaId = null;
+    if (requestedGroup) {
+      const latest = await q("SELECT asset_group_id,revision_number,media_id FROM media_asset_revisions WHERE asset_group_id=? ORDER BY revision_number DESC LIMIT 1", requestedGroup).first();
+      if (!latest) return fail(404, "MEDIA_REVISION_GROUP_NOT_FOUND", "The original media asset was not found");
+      assetGroupId = latest.asset_group_id;
+      revisionNumber = Number(latest.revision_number) + 1;
+      replacesMediaId = latest.media_id;
+    }
     const checksum = await sha256(bytes);
     const siteUrl = (env.PUBLIC_SITE_URL || (env.VERCEL_ENV === "preview" && env.VERCEL_URL ? "https://" + env.VERCEL_URL : "https://mghalaosimi-web.vercel.app")).replace(/\/+$/, "");
     const publicUrl = detectedType.startsWith("image/") ? siteUrl + "/api/public/media/" + id : null;
@@ -122,16 +135,17 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
       id, checksum, detectedType, sourceUrl, creator, rightsHolder, license, permissionReference, requestedVisibility,
     ).run();
     await q(
-      "INSERT INTO media_asset_revisions(id,asset_group_id,media_id,revision_number,checksum_sha256,metadata_snapshot,created_by) " +
-      "VALUES(?,?,?,1,?,?::jsonb,?)",
-      crypto.randomUUID(), id, id, checksum, JSON.stringify({ ...metadata, original_name: row.original_name, mime_type: detectedType, size_bytes: file.size }), current.id,
+      "INSERT INTO media_asset_revisions(id,asset_group_id,media_id,revision_number,replaces_media_id,checksum_sha256,metadata_snapshot,created_by) " +
+      "VALUES(?,?,?,?,?,?,?::jsonb,?)",
+      crypto.randomUUID(), assetGroupId, id, revisionNumber, replacesMediaId, checksum,
+      JSON.stringify({ ...metadata, original_name: row.original_name, mime_type: detectedType, size_bytes: file.size }), current.id,
     ).run();
     await q(
       "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
       crypto.randomUUID(), current.id, "upload", "media", id,
       JSON.stringify({ mime_type: detectedType, size_bytes: file.size, sha256: checksum, visibility: requestedVisibility }),
     ).run();
-    return out({ ...row, ...metadata, reference_count: 0, lifecycle_state: "active" }, 201);
+    return out({ ...row, ...metadata, asset_group_id: assetGroupId, revision_number: revisionNumber, replaces_media_id: replacesMediaId, reference_count: 0, lifecycle_state: "active" }, 201);
   }
 
   const revisionMatch = path.match(/^\/api\/admin\/media\/([^/]+)\/revisions$/);
@@ -141,10 +155,12 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
   if (revisionMatch && method === "GET") {
     if (!(await can("content.read"))) return fail(403, "FORBIDDEN", "Missing content.read permission");
     const id = decodeURIComponent(revisionMatch[1]);
+    const currentRevision = await q("SELECT asset_group_id FROM media_asset_revisions WHERE media_id=?", id).first();
+    if (!currentRevision) return fail(404, "MEDIA_REVISIONS_NOT_FOUND", "No revision history exists for this file");
     const rows = await q(
       "SELECT r.id,r.asset_group_id,r.media_id,r.revision_number,r.replaces_media_id,r.checksum_sha256,r.metadata_snapshot,r.created_at,m.original_name,m.mime_type,m.size_bytes " +
       "FROM media_asset_revisions r JOIN media m ON m.id=r.media_id WHERE r.asset_group_id=? ORDER BY r.revision_number DESC LIMIT 50",
-      id,
+      currentRevision.asset_group_id,
     ).all();
     return out({ data: rows.results });
   }
