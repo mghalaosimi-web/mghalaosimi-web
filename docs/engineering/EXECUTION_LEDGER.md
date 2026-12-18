@@ -1,0 +1,68 @@
+# M.GH.AL — Engineering Execution Ledger
+
+**Governing roadmap:** [M.GH.AL_MASTER_ENGINEERING_ROADMAP.md](../../M.GH.AL_MASTER_ENGINEERING_ROADMAP.md)  
+**Document ID:** MGHAL-EXECUTION-LEDGER-001  
+**Updated:** 2026-12-18
+
+This ledger tracks evidence and implementation state. It does not replace or redefine the canonical roadmap.
+
+## Program status
+
+| Phase | Status | Evidence / next gate |
+|---|---|---|
+| Phase 0 — Baseline, repository reconciliation & evidence freeze | IN PROGRESS | [Phase 0 baseline report](PHASE0_BASELINE_REPORT_2026-12-18.md); remaining gates listed there |
+| Phase 1 — Product requirements & architecture specification | NOT STARTED | Architecture baseline drafted; requires full domain/API/permission/content contracts and review |
+| Phase 2 — Repository governance & engineering foundation | NOT STARTED | Depends on Phase 0/1 decisions |
+| Phase 3 — Data model, dictionary & content provenance | NOT STARTED | Read-only table counts captured; complete data dictionary remains |
+| Phase 4 — Database migration governance & recovery | BLOCKED BY EVIDENCE GAPS | Duplicate 0006 source confirmed; canonical manifest and restore drill not yet established |
+| Phase 5 — Authentication, owner recovery & RBAC | NOT STARTED | Safe authenticated owner acceptance remains |
+| Phase 6 — CMS core & content lifecycle | NOT STARTED | Current static admin shell and API require end-to-end acceptance |
+| Phase 7 — Core identity & CV modules | NOT STARTED | Reconcile code-backed, database-backed and approved identity records |
+| Phase 8 — Projects, repositories & ownership | NOT STARTED | Reconcile 19-project catalogue and unmerged catalog branch |
+| Phase 9 — Organizations, institutions & ecosystem graph | NOT STARTED | Reconcile existing records and branch-only changes |
+| Phase 10 — Credentials, education & skills | NOT STARTED | Reconcile main vs staging records and external evidence |
+| Phase 11 — Research, publications & knowledge workspace | NOT STARTED | Separate planned, active, submitted and published work |
+| Phase 12 — Labs, media, diaries & stories | NOT STARTED | Verify media lifecycle and editorial management |
+| Phase 13 — External integrations | NOT STARTED | Inventory connected accounts and authorized scopes |
+| Phase 14 — Search, SEO & discoverability | NOT STARTED | Current production and Search Console evidence required |
+| Phase 15 — Accessibility, responsive UX & design system | NOT STARTED | Current-main browser baseline required |
+| Phase 16 — Security, performance & reliability | NOT STARTED | Threat model, current metrics and restore proof required |
+| Phase 17 — Full integration & regression | NOT STARTED | Depends on modules being individually accepted |
+| Phase 18 — Production readiness & controlled release | NOT STARTED | Explicit owner approval required |
+| Phase 19 — Continuous engineering & product evolution | CONTINUOUS | Begins after release and remains ongoing |
+
+## Initial evidence records
+
+| Evidence ID | Area | Observation | Status |
+|---|---|---|---|
+| E-001 | GitHub | Main HEAD is `23854200ebc3eb8ae3a48abe0a213a1d1ac50af4` | VERIFIED |
+| E-002 | Roadmap | PR #163 contains only the canonical roadmap file and remains open | VERIFIED |
+| E-003 | Branches | 172 non-main branches compared with main; divergent work exists | VERIFIED; disposition ongoing |
+| E-004 | Pull requests | 25 open PRs inspected; old and overlapping work remains | VERIFIED; detailed patch matrix ongoing |
+| E-005 | Runtime | Next.js 15.5.29, React 19.1.2, TypeScript 5.8.3, pg 8.23.1 | VERIFIED |
+| E-006 | ORM | No Prisma schema/dependency in current main | VERIFIED |
+| E-007 | Neon Production | 31 public tables and 13 migration ledger rows | VERIFIED READ-ONLY |
+| E-008 | Neon Staging | 40 public tables and 22 migration ledger rows | VERIFIED READ-ONLY |
+| E-009 | Migrations | Duplicate 0006 filename with different contents across two directories | VERIFIED |
+| E-010 | CI | Main HEAD workflow run 50125680935 failed at content screenshot matrix | VERIFIED |
+| E-011 | Vercel | Latest READY production deployment in captured list serves commit 236fca; latest attempt for ed98 is ERROR | VERIFIED METADATA |
+| E-012 | Recovery | Backup branches exist, but restore drill not evidenced | UNVERIFIED |
+
+## Task status vocabulary
+
+Use only the canonical roadmap statuses:
+- NOT STARTED
+- IN PROGRESS
+- BLOCKED
+- IMPLEMENTED
+- TESTED
+- READY FOR REVIEW
+- MERGED
+- DEPLOYED
+- VERIFIED
+
+A status must be supported by the relevant code, database, test, PR, deployment or operational evidence. A merge or successful build alone is not proof of live behavior.
+
+## Safety boundary
+
+No merge to `main`, production deployment, production database migration, destructive database action, branch deletion, secret change or account permission change is authorized by this ledger.
