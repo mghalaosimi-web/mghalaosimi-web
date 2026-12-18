@@ -1,3 +1,5 @@
+import { handleAdminRecords } from "./admin-records.mjs";
+
 export function safeIdentityReturnPath(siteUrl, returnPath) {
  const base = new URL(siteUrl);
  const candidate = typeof returnPath === "string" &&
@@ -141,6 +143,8 @@ export default {
   }
   let current=null;if(admin&&!setupRoute){current=await actor();if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");}
   const can=async code=>!!(await q("SELECT 1 FROM admin_user_roles ur JOIN role_permissions rp ON rp.role_id=ur.role_id JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=? AND p.code=? LIMIT 1",current?.id||"",code).first());
+  const adminRecordsResponse=await handleAdminRecords({path,method,url,request,current,can,q,out,fail});
+  if(adminRecordsResponse)return adminRecordsResponse;
 
    const projectFollowMatch=path.match(/^\/api\/public\/projects\/([a-z0-9-]+)\/follow$/);
    if(projectFollowMatch&&(method==="POST"||method==="DELETE")){
