@@ -167,7 +167,7 @@ export default {
    const requestedStatus=url.searchParams.get("status")||"all",requestedSort=url.searchParams.get("sort")||"newest";
    if(requestedTag&&!allowedTags.includes(requestedTag))return fail(400,"VALIDATION_ERROR","Invalid diary tag");
    if(!["all","published","archived"].includes(requestedStatus))return fail(400,"VALIDATION_ERROR","Invalid diary status");
-   const orderBy={newest:"created_at DESC,id DESC",oldest:"created_at ASC,id ASC",title:"title ASC,created_at DESC"}[requestedSort];
+   const orderBy=requestedSort==="newest"?"created_at DESC,id DESC":requestedSort==="oldest"?"created_at ASC,id ASC":requestedSort==="title"?"title ASC,created_at DESC":null;
    if(!orderBy)return fail(400,"VALIDATION_ERROR","Invalid diary sort order");
    const rawLimit=Number(url.searchParams.get("limit")||50),limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(100,Math.trunc(rawLimit))):50;
    const query=String(url.searchParams.get("q")||"").trim().slice(0,120),params=[],filters=[];
