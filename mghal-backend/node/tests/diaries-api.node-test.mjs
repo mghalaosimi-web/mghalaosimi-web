@@ -48,7 +48,7 @@ function makeEnvironment() {
         location: params[5], imageUrl: params[6], isStory: params[7], mediaType: params[8], isReel: params[9], projectUrl: params[10],
       }}] };
       if (sql.includes("UPDATE daily_posts d SET")) return { rows: [{ ...post, title: params[0], body: params[1], tag: params[2], location: params[3], imageUrl: params[4], isStory: params[5], mediaType: params[6], isReel: params[7], projectUrl: params[8] }] };
-      if (sql.includes("FROM audit_logs WHERE resource_type='daily_posts'")) return { rows: [{ id: "audit-1", action: "update", before: "{\\"title\\":\\"Old title\\"}", after: "{\\"title\\":\\"New title\\"}", createdAt: "2026-12-19T00:00:00.000Z" }] };
+      if (sql.includes("FROM audit_logs WHERE resource_type='daily_posts'")) return { rows: [{ id: "audit-1", action: "update", before: "before-snapshot", after: "after-snapshot", createdAt: "2026-12-19T00:00:00.000Z" }] };
       if (sql.includes("UPDATE daily_posts SET likes_count=likes_count+1")) return { rows: [{ likes_count: 1 }] };
       if (sql.includes("FROM daily_posts ORDER BY created_at DESC")) return { rows: [post] };
       return { rows: [] };
