@@ -13,7 +13,7 @@
 - Diverged from main: 146.
 - No branch was deleted, reset, rewritten or merged.
 
-The counts sum to all 172 non-main branches returned in the baseline query. The documentation branch `docs/phase0-baseline-architecture-2026-12-18` and test branch `fix/phase0-portrait-matrix-assertion-2026-12-18` were created afterward, so the current repository now has two additional non-main branches not included in these comparison totals. Both were separately compared with main: the documentation branch is 56 commits ahead/zero behind with 18 documentation files; the test branch is one commit ahead/zero behind with one test file. A machine-readable per-branch CSV with exact ahead/behind counts and changed-file classifications remains an explicit Phase 0 deliverable; this summary is not a substitute for that detailed artifact.
+The counts sum to all 172 non-main branches returned in the baseline query. The documentation branch `docs/phase0-baseline-architecture-2026-12-18` and test branch `fix/phase0-portrait-matrix-assertion-2026-12-18` were created afterward, so the current repository now has two additional non-main branches not included in these comparison totals. Both were separately compared with main: the documentation branch is 64 commits ahead/zero behind with 18 documentation files; the test branch is one commit ahead/zero behind with one test file. A machine-readable per-branch CSV with exact ahead/behind counts and changed-file classifications remains an explicit Phase 0 deliverable; this summary is not a substitute for that detailed artifact.
 
 ## Branches ahead of main
 
@@ -21,7 +21,7 @@ The counts sum to all 172 non-main branches returned in the baseline query. The 
 |---|---:|---:|---:|
 | `docs/mghal-single-source-of-truth-2026-12-18` | 1 | 0 | 1 |
 | `feat/mghal-content-catalog-unification` | 107 | 0 | 55 |
-| `docs/phase0-baseline-architecture-2026-12-18` | 56 | 0 | 18 |
+| `docs/phase0-baseline-architecture-2026-12-18` | 64 | 0 | 18 |
 | `fix/phase0-portrait-matrix-assertion-2026-12-18` | 1 | 0 | 1 |
 
 The catalog-unification branch is a substantial unmerged workstream. Its code and Neon Staging schema must be reviewed as a single dependent change set, not assumed to be production-integrated.
