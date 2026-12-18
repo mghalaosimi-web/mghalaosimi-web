@@ -100,6 +100,8 @@ assert.match(postDetail, /getPublishedArticleBySlug/);
 assert.match(postsSitemap, /https:\/\/mghalaosimi-web\.vercel\.app\/posts<\/loc>/);
 assert.ok(dynamicSitemap.includes("getPublicSitemapEntries"));
 assert.ok(robots.includes("/public-sitemap.xml"));
+const dynamicSitemapPath = readFileSync("middleware.ts", "utf8");
+assert.match(dynamicSitemapPath, /public-sitemap\\.xml/, "dynamic sitemap must bypass locale redirects");
 assert.ok(postsRuntime.includes("resource_type=\\'daily_posts\\'"), "archived diary records must not be exposed in the public sitemap");
 assert.ok(postsRuntime.includes("status = 'Published'"), "the article sitemap must include published records only");
 
