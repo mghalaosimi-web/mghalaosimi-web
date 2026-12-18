@@ -14,7 +14,7 @@ export async function generateMetadata():Promise<Metadata>{
   title,
   description,
   alternates:localizedAlternates('/about',en?'en':'ar'),
-  ...localizedSocialMetadata('/about',en?'en':'ar',title,description,'/profile-gallery/mghal-cultural-portrait-2026.png',en?canonicalIdentity.names.en:canonicalIdentity.names.ar),
+  ...localizedSocialMetadata('/about',en?'en':'ar',title,description,canonicalIdentity.portrait,en?canonicalIdentity.names.en:canonicalIdentity.names.ar),
  };
 }
 export default async function AboutPage({searchParams}:{searchParams?:Promise<{track?:string}>}){
