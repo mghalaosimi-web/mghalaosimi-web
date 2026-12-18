@@ -19,7 +19,7 @@ function formatDate(value: string, en: boolean) {
 }
 
 function excerpt(value: string) {
-  return value.replace(/\\s+/g, " ").trim().slice(0, 160);
+  return value.replace(/\s+/g, " ").trim().slice(0, 160);
 }
 
 export const dynamic = "force-dynamic";
@@ -96,7 +96,7 @@ export default async function DiaryEntryPage({ params }: Props) {
           </figure>
         )}
         <div className="mghal-diary-detail-body">
-          {post.body.split(/\\r?\\n/).map((paragraph, index) => paragraph.trim() ? <p key={index}>{paragraph}</p> : null)}
+          {post.body.split(/\r?\n/).map((paragraph, index) => paragraph.trim() ? <p key={index}>{paragraph}</p> : null)}
         </div>
         {post.projectUrl && <p className="mghal-diary-detail-related"><Link href={post.projectUrl}>{en ? "Open related project" : "فتح المشروع المرتبط"} ↗</Link></p>}
       </article>
