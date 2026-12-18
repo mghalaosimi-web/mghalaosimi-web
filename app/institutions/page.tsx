@@ -22,9 +22,9 @@ export default async function InstitutionsPage() {
   const [institutions, people, repositories] = await Promise.all([getPublicCatalogResource('institutions'), getPublicCatalogResource('institution-people'), getPublicCatalogResource('institution-repositories')]);
   const college = institutions.find((item: any) => item.slug === 'al-manar-college');
   const eduNivora = institutions.find((item: any) => item.slug === 'edunivora');
-  const student = people.find((item: any) => item.institution_id === 'al-manar-college' && item.relation_type === 'student');
-  const founders = people.filter((item: any) => item.institution_id === 'edunivora' && item.relation_type === 'co_founder');
-  const eduRepositories = repositories.filter((item: any) => item.institution_id === 'edunivora');
+  const student = people.find((item: any) => item.institution_id === college?.id && item.relation_type === 'student');
+  const founders = people.filter((item: any) => item.institution_id === eduNivora?.id && item.relation_type === 'co_founder');
+  const eduRepositories = repositories.filter((item: any) => item.institution_id === eduNivora?.id);
   return <main className="mghal-institution-profile" dir={en ? 'ltr' : 'rtl'}>
     <div className="mghal-ip-shell">
       <div className="mghal-ip-breadcrumb"><Link href="/">{t('الرئيسية','Home')}</Link><span>/</span><span>{t('المؤسسات','Institutions')}</span></div>
