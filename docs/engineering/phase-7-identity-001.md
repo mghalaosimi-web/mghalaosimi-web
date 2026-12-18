@@ -20,6 +20,7 @@
 4. Centralized the M.GH.AL brand, approved public role, Information Technology academic field, Al-Manar institution name, Yemen location, official portrait path, ORCID identifier, and public account links.
 5. Updated homepage and About metadata to consume the canonical identity source instead of maintaining separate descriptions.
 6. Reused the canonical Arabic and English names in metadata for Photos, Posts, Diaries, Skills, Projects, Research, and Contact.
+7. Verified that the public search index contains the canonical Arabic and English name variants.
 7. Connected the Arabic and English homepage, shared site header, footer links, and contact channels to canonical public profile URLs.
 8. Updated the Arabic and English CV headings/metadata and moved both CV portraits to the approved official portrait asset.
 9. Recorded the approved portrait's repository blob SHA and updated the responsive CV regression assertions.
