@@ -55,7 +55,7 @@ const MEDIA_COLUMNS = [
     "(SELECT COUNT(*) FROM certificates c WHERE c.image_media_id=m.id OR c.pdf_media_id=m.id) AS reference_count",
 ].join(",");
 
-export async function handleAdminMedia({ path, method, request, current, can, q, fail }) {
+export async function handleAdminMedia({ path, method, request, current, can, q, out, fail, headers, env }) {
   if (!path.startsWith("/api/admin/media")) return null;
 
   if (path === "/api/admin/media" && method === "GET") {
@@ -64,9 +64,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
       "SELECT " + MEDIA_COLUMNS + " FROM media m LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id " +
       "ORDER BY m.created_at DESC LIMIT 200",
     ).all();
-    return Response.json({ data: rows.results, total: rows.results.length }, {
-      headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" },
-    });
+    return out({ data: rows.results, total: rows.results.length });
   }
 
   if (path === "/api/admin/media" && method === "POST") {
@@ -80,7 +78,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     }
     const bytes = new Uint8Array(await file.arrayBuffer());
     const detectedType = detectMediaType(bytes);
-    if (!ALLOWED_TYPES.has(detectedType) || file.type !== detectedType) {
+    if (!ALLOWED_TYPES.has(detectedType) || (file.type && file.type !== detectedType)) {
       return fail(400, "INVALID_MEDIA_SIGNATURE", "The file content does not match an allowed JPEG, PNG, WebP, safe SVG or PDF type");
     }
 
@@ -101,7 +99,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
 
     const id = crypto.randomUUID();
     const checksum = await sha256(bytes);
-    const siteUrl = (request.headers.get("X-Public-Site") || "https://mghalaosimi-web.vercel.app").replace(/\/+$/, "");
+    const siteUrl = (env.PUBLIC_SITE_URL || (env.VERCEL_ENV === "preview" && env.VERCEL_URL ? "https://" + env.VERCEL_URL : "https://mghalaosimi-web.vercel.app")).replace(/\/+$/, "");
     const publicUrl = detectedType.startsWith("image/") ? siteUrl + "/api/public/media/" + id : null;
     const row = await q(
       "INSERT INTO media(id,storage_provider,storage_key,public_url,original_name,mime_type,size_bytes,alt_ar,alt_en,uploaded_by,blob_data) " +
@@ -130,10 +128,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
       crypto.randomUUID(), current.id, "upload", "media", id,
       JSON.stringify({ mime_type: detectedType, size_bytes: file.size, sha256: checksum, visibility: requestedVisibility }),
     ).run();
-    return Response.json({ ...row, ...metadata, reference_count: 0, lifecycle_state: "active" }, {
-      status: 201,
-      headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" },
-    });
+    return out({ ...row, ...metadata, reference_count: 0, lifecycle_state: "active" }, 201);
   }
 
   const revisionMatch = path.match(/^\/api\/admin\/media\/([^/]+)\/revisions$/);
@@ -148,23 +143,23 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
       "FROM media_asset_revisions r JOIN media m ON m.id=r.media_id WHERE r.asset_group_id=? ORDER BY r.revision_number DESC LIMIT 50",
       id,
     ).all();
-    return Response.json({ data: rows.results }, { headers: { "Cache-Control": "private, no-store" } });
+    return out({ data: rows.results });
   }
 
   if (restoreMatch && method === "POST") {
     if (!(await can("media.manage"))) return fail(403, "FORBIDDEN", "Missing media.manage permission");
     const id = decodeURIComponent(restoreMatch[1]);
-    const before = await q("SELECT media_id,lifecycle_state,visibility FROM media_admin_metadata WHERE media_id=?", id).first();
-    if (!before) return fail(404, "MEDIA_NOT_FOUND", "Media metadata not found");
+    const before = await q("SELECT m.id,meta.lifecycle_state,meta.visibility FROM media m LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id WHERE m.id=?", id).first();
+    if (!before) return fail(404, "MEDIA_NOT_FOUND", "Media not found");
     const row = await q(
-      "UPDATE media_admin_metadata SET lifecycle_state='active',visibility='private',archived_at=NULL,updated_at=? WHERE media_id=? RETURNING media_id,lifecycle_state,visibility",
-      new Date().toISOString(), id,
+      "INSERT INTO media_admin_metadata(media_id,lifecycle_state,visibility,archived_at,updated_at) VALUES(?,'active','private',NULL,?) ON CONFLICT(media_id) DO UPDATE SET lifecycle_state='active',visibility='private',archived_at=NULL,updated_at=excluded.updated_at RETURNING media_id,lifecycle_state,visibility",
+      id, new Date().toISOString(),
     ).first();
     await q(
       "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
       crypto.randomUUID(), current.id, "restore", "media", id, JSON.stringify(before), JSON.stringify(row),
     ).run();
-    return Response.json({ success: true, media: row }, { headers: { "Cache-Control": "private, no-store" } });
+    return out({ success: true, media: row });
   }
 
   if (idMatch && method === "PATCH") {
@@ -206,7 +201,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     const before = await q("SELECT m.id,m.alt_ar,m.alt_en,meta.* FROM media m LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id WHERE m.id=? LIMIT 1", id).first();
     if (!before) return fail(404, "MEDIA_NOT_FOUND", "Media not found");
     if (Object.keys(values).some((key) => key === "alt_ar" || key === "alt_en")) {
-      await q("UPDATE media SET alt_ar=?,alt_en=? WHERE id=?", values.alt_ar ?? before.alt_ar, values.alt_en ?? before.alt_en, id).run();
+      await q("UPDATE media SET alt_ar=?,alt_en=? WHERE id=?", Object.prototype.hasOwnProperty.call(values, "alt_ar") ? values.alt_ar : before.alt_ar, Object.prototype.hasOwnProperty.call(values, "alt_en") ? values.alt_en : before.alt_en, id).run();
     }
     const metadataKeys = Object.keys(values).filter((key) => !["alt_ar", "alt_en"].includes(key));
     if (metadataKeys.length) {
@@ -222,7 +217,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
       "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
       crypto.randomUUID(), current.id, "update", "media", id, JSON.stringify(before), JSON.stringify(after),
     ).run();
-    return Response.json(after, { headers: { "Cache-Control": "private, no-store" } });
+    return out(after);
   }
 
   if (idMatch && method === "DELETE") {
@@ -259,14 +254,13 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     const id = decodeURIComponent(idMatch[1]);
     const row = await q("SELECT blob_data,mime_type,original_name FROM media WHERE id=? LIMIT 1", id).first();
     if (!row || !row.blob_data) return fail(404, "MEDIA_NOT_FOUND", "Media not found");
-    const headers = new Headers({
-      "Content-Type": row.mime_type,
-      "Content-Disposition": "attachment; filename*=UTF-8''" + encodeURIComponent(row.original_name),
-      "Content-Length": String(row.blob_data.byteLength),
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-    });
-    return new Response(row.blob_data, { headers });
+    const responseHeaders = new Headers(headers || {});
+    responseHeaders.set("Content-Type", row.mime_type);
+    responseHeaders.set("Content-Disposition", "attachment; filename*=UTF-8''" + encodeURIComponent(row.original_name));
+    responseHeaders.set("Content-Length", String(row.blob_data.byteLength));
+    responseHeaders.set("Cache-Control", "private, no-store");
+    responseHeaders.set("X-Content-Type-Options", "nosniff");
+    return new Response(row.blob_data, { headers: responseHeaders });
   }
 
   return null;
