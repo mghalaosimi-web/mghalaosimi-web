@@ -66,7 +66,18 @@ Current main workflow:
 
 A successful run on a separate feature branch is not substituted for the current main result.
 
-## 5. Not yet measured or verified
+## 5. Read-only production smoke tests
+
+The official canonical domain returned:
+- `/api/health`: `status=ok`, database connected.
+- `/api/ready`: `status=ready`, database connected.
+- `/api/admin/bootstrap/status`: `available=false`, `ownerExists=true`, `rotationRequired=false`.
+- Content extraction succeeded for Home, About, Projects, Organizations, EduNivora, WAYNAH detail, Credentials, Credential detail, Skills, Research, Labs, Diaries and English Projects.
+- `/institutions` returned 404 while current main contains `app/institutions/page.tsx`.
+
+These were read-only fetches. No login, bootstrap, form submission or data mutation occurred. The 404 is a production route mismatch requiring investigation; it must not be silently attributed to a specific cause.
+
+## 6. Not yet measured or verified
 
 - Public production HTTP smoke test for all canonical routes and API health/readiness.
 - Current Core Web Vitals and route-level performance baseline.
@@ -78,7 +89,7 @@ A successful run on a separate feature branch is not substituted for the current
 - Production admin owner recovery flow.
 - Current Search Console indexing and sitemap fetch evidence.
 
-## 6. Quality gate
+## 7. Quality gate
 
 Phase 0 quality gate remains **FAIL / PARTIAL**:
 - Typecheck: PASS (observed GitHub Actions step).
