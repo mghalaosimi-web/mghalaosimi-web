@@ -36,6 +36,9 @@ try {
 
   const robots = await readFile(join(output, 'robots.txt'), 'utf8');
   assert.ok(robots.includes('Disallow: /'), 'the admin host must disallow crawler indexing');
+  const headers = await readFile(join(output, '_headers'), 'utf8');
+  assert.ok(headers.includes('X-Robots-Tag: noindex'), 'static responses must be noindex without Worker-first execution');
+  assert.ok(headers.includes('X-Frame-Options: DENY'), 'static responses must deny framing');
   console.log('Independent admin static build acceptance passed.');
 } finally {
   await rm(output, { recursive: true, force: true });
