@@ -121,3 +121,11 @@ PR #165 targets `main`, so its base branch matches the workflow's pull-request f
 The root quality workflow currently expects a local production server and browser automation. The content matrix script covers 9 routes × 2 locales × 2 themes × 3 viewport sizes (375×812, 768×1024, 1440×1000), plus Labs modal interaction checks. Its successful execution and screenshot artifacts are required evidence; source inspection alone is not acceptance.
 
 The backend and Node API workflows separately define `workflow_dispatch`, but they are not substitutes for the root Next.js quality workflow and are not relevant to the portrait-only change unless a future patch touches their configured paths.
+
+
+## 2026-12-18 latest verification
+
+- PR #164 current head at last check: 7094b842b0368985619100a35e922ea6a3037ca5. The immediately preceding test run on head 9b3ccaeca8653b71fba09debcc9f87086cb3141a (run 50379952727) failed at the portrait assertion. The approved 337×337 image loaded; a deferred duplicate image with the same alt text had empty src and zero dimensions.
+- PR #165's assertion patch addresses the observed false failure by requiring at least one loaded approved image. No GitHub Actions run exists on exact PR #165 head 63d855dd47470d8a26f559a970739dbffdc10451; fix remains unverified and is not present in PR #164.
+- A later documentation-only PR #164 head has no workflow run returned at time of refresh; Vercel combined status reports build-rate-limit. Do not call the baseline green.
+- Admin static host unauthenticated page returns noindex,nofollow,noarchive. /api, /api/health and /login return 404. Browser login, API CORS, RBAC and CRUD acceptance remain outstanding.
