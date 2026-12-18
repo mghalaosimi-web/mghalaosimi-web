@@ -153,6 +153,8 @@ test("admin diary list rejects unsupported filters and sort values", async () =>
   assert.equal(invalidStatus.response.status, 400);
   const invalidSort = await call("/api/admin/diaries?sort=unsafe", { token: "valid-admin-session-token" });
   assert.equal(invalidSort.response.status, 400);
+  const prototypeSort = await call("/api/admin/diaries?sort=constructor", { token: "valid-admin-session-token" });
+  assert.equal(prototypeSort.response.status, 400);
   const invalidTag = await call("/api/admin/diaries?tag=unknown", { token: "valid-admin-session-token" });
   assert.equal(invalidTag.response.status, 400);
 });
