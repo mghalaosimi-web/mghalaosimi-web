@@ -416,3 +416,44 @@ Additional migration findings:
 ### 16.6 Phase 0 closure status
 
 Phase 0 remains OPEN. Closure is blocked by: (1) the baseline CI acceptance result and proof of the PR #165 assertion fix; (2) the untraceable 0001–0005 execution lineage and absence of a verified migration runner/source sequence; (3) the incomplete immutable migration manifest; (4) the missing restore drill; (5) the Production/Staging divergence at 0014–0022, whose source exists only on a divergent branch; (6) the sitemap/indexing report discrepancy and certificate-detail canonical defect; and (7) browser acceptance of the independent admin host. No Phase 1 or Phase 2 implementation is authorized by this report update.
+
+
+## 17. Additional Phase 0 verification — database drift, recovery evidence and admin host
+
+### 17.1 Production versus Staging schema drift
+
+A read-only Neon schema comparison was run on 2026-12-18 using Staging branch br-plain-thunder-b9zubygw against Production branch br-morning-cherry-b9l25msz, database mghal_portfolio.
+
+The schema diff confirms that Staging is not merely nine migrations ahead in its ledger; it has substantial structural additions:
+
+- New tables: credly_skill_wallet, institution_people, institution_repositories, institutions, learning_progress, organization_repositories, organizations, profile_links, and resume_sections.
+- New project catalog columns: readme_url, repository owner/name, category fields, stack_json, division, evidence_level, ownership_type, is_visible_in_portfolio, labels and status labels.
+- New credential columns: localized title/issuer/description, badge/source/preview URLs, tags, badge skills, provider/source keys and display dates; plus a unique partial index on source_key.
+- Additional localized columns in achievements and education, profile alternate names/avatar URL, and skill display/evidence fields.
+- New foreign keys from education to institutions, institution people/repositories to institutions, and organization repositories to organizations/projects; plus related primary/unique keys and indexes.
+- Staging grants the application runtime CRUD permissions on the new catalog tables.
+
+Staging branch metadata confirms it was created from Production at parent timestamp 2026-12-18T16:16:50Z; it is currently a child branch and remains unprotected. Production remains the default/primary branch. This comparison is evidence only: no schema changes were made.
+
+### 17.2 Backup and restore evidence
+
+- Neon project snapshot inventory returned exactly one manual snapshot: pre-social-migrations-2026-12-05, created 2026-12-04T22:38:24Z, sourced from Production branch br-morning-cherry-b9l25msz.
+- Snapshot schedule query returned no automatic snapshot schedule for either Production or Staging.
+- No restore drill, restore operation, or recovery acceptance evidence was found in the current project operation inventory. No restore was attempted.
+- The snapshot is a historical point-in-time artifact; it is not evidence that a restore has been successfully tested or that it covers the current catalog state.
+
+### 17.3 Migration telemetry limitation
+
+A read-only structured-log search for _mghal_migrations on both Production and Staging over the most recent seven days returned no matching PostgreSQL endpoint log records. This does not prove that migrations were never run; it means database logs do not provide an execution trace for the queried interval. The historical operator/runner sequence remains unresolved.
+
+### 17.4 Admin static host — public unauthenticated surface
+
+Read-only fetch of https://mghal-admin.m-gh-alaosimi.workers.dev/ returned the Arabic admin entry page, title إدارة M.GH.AL, and metadata noindex,nofollow,noarchive. The page instructs the owner to use the approved account and enter the Worker secret OWNER_BOOTSTRAP_TOKEN; no secret value was read or requested.
+
+Requests to /api, /api/health, and /login on the Worker origin returned HTTP 404. The Worker source rejects /api paths and delegates only static assets to the ASSETS binding. This supports the static-only boundary at the unauthenticated HTTP surface. It does not prove authenticated login, admin API connectivity, CORS behavior in a browser, RBAC, CRUD, or audit-log behavior; those acceptance checks remain open.
+
+### 17.5 Current portrait-matrix CI result
+
+PR #164 is now at head 9b3ccaeca8653b71fba09debcc9f87086cb3141a. Its latest run 50379952727 completed with failure at scripts/capture-content-matrix.mjs:71. The failure is still the same duplicate portrait assertion: one image is the approved official portrait and is loaded at 337×337; a second deferred duplicate with the same alt text has an empty src and zero dimensions.
+
+PR #165 remains open at 63d855dd47470d8a26f559a970739dbffdc10451. Its patch changes the assertion to require at least one successfully loaded image whose source contains mghal-official-portrait-2026.png, which matches the observed DOM. However, there is still no GitHub Actions run on the exact PR #165 head, and PR #164 does not contain that patch. The fix therefore remains unverified and the Phase 0 comprehensive baseline is not green.
