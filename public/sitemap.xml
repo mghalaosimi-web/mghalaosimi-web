@@ -938,4 +938,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/posts"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/posts"/>
   </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/timeline</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/timeline"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/timeline"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/timeline"/>
+  </url>
+  <url>
+    <loc>https://mghalaosimi-web.vercel.app/en/timeline</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/timeline"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/timeline"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/timeline"/>
+  </url>
 </urlset>
