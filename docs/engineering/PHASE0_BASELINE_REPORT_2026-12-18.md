@@ -457,3 +457,10 @@ Requests to /api, /api/health, and /login on the Worker origin returned HTTP 404
 PR #164 is now at head 9b3ccaeca8653b71fba09debcc9f87086cb3141a. Its latest run 50379952727 completed with failure at scripts/capture-content-matrix.mjs:71. The failure is still the same duplicate portrait assertion: one image is the approved official portrait and is loaded at 337×337; a second deferred duplicate with the same alt text has an empty src and zero dimensions.
 
 PR #165 remains open at 63d855dd47470d8a26f559a970739dbffdc10451. Its patch changes the assertion to require at least one successfully loaded image whose source contains mghal-official-portrait-2026.png, which matches the observed DOM. However, there is still no GitHub Actions run on the exact PR #165 head, and PR #164 does not contain that patch. The fix therefore remains unverified and the Phase 0 comprehensive baseline is not green.
+
+
+### 17.6 Phase 0 test-harness correction applied on the evidence branch
+
+The Phase 0 branch now contains commit 4ad36be58e7e17a4d322321c816d678003891336. It applies the same narrowly scoped assertion correction as PR #165: require at least one loaded homepage image whose source is the approved official portrait, rather than requiring every same-alt image (including deferred duplicates) to be loaded. The application code and production deployment were not changed.
+
+After the commit, PR #164 remained draft/open and the GitHub workflow-run lookup returned no run for exact head 4ad36be58e7e17a4d322321c816d678003891336. The correction is implemented but not verified by CI. No claim of a green baseline is made. Do not mark Phase 0 complete or advance to Phase 1 until the exact test evidence and remaining exit-gate items are resolved.
