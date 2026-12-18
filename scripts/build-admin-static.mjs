@@ -38,6 +38,9 @@ adminHtml = adminHtml.replaceAll('href="/admin/messages"', 'href="/messages/"');
 let messagesHtml = await readFile(resolve(root, 'public/admin/messages/index.html'), 'utf8');
 messagesHtml = messagesHtml.replace('<link rel="icon" href="/favicon.svg">', '');
 messagesHtml = messagesHtml.replaceAll('/admin/messages/', '/messages/');
+messagesHtml = messagesHtml.replaceAll('/admin/messages', '/messages/');
+messagesHtml = messagesHtml.replaceAll('href="/admin/"', 'href="/"');
+messagesHtml = messagesHtml.replaceAll('href="/admin"', 'href="/"');
 messagesHtml = messagesHtml.replaceAll('/admin/', '/');
 
 let adminJs = await readFile(resolve(root, 'public/assets/admin.js'), 'utf8');
