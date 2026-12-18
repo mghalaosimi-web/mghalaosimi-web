@@ -26,6 +26,7 @@ export const canonicalIdentity = {
     'M.GH.AL',
   ],
   role: 'Full-Stack Developer | Software Engineer | IT Student',
+  roleAr: 'مطور برمجيات شامل | مهندس برمجيات | طالب تقنية معلومات',
   academicField: 'Information Technology',
   institution: {
     en: 'Al-Manar College for Science and Technology',
