@@ -4,7 +4,7 @@
 **Governing reference:** [Master Engineering Roadmap](../../M.GH.AL_MASTER_ENGINEERING_ROADMAP.md).  
 **Rule:** No PR is merged, closed, retargeted or rebased by this register.
 
-The baseline search returned 25 open PRs. PR #164 was created afterward to hold Phase 0 evidence and is therefore tracked separately at the end.
+The baseline search returned 29 open PRs. PR #164 was created afterward to hold Phase 0 evidence and is therefore tracked separately at the end.
 
 | PR | Title / scope | Base | Head | Initial disposition |
 |---:|---|---|---|---|
@@ -143,7 +143,7 @@ The following review is based on current PR metadata and selected file-level pat
 
 ## 8. Open PR inventory refresh — 2026-12-18
 
-A fresh repository-wide open-pull-request query returned 25 open PRs. This is the current inventory at the snapshot; all remain unmerged unless a later live check proves otherwise.
+A fresh repository-wide open-pull-request query returned 29 open PRs. This is the current inventory at the snapshot; all remain unmerged unless a later live check proves otherwise.
 
 | PR | Head | Base | Disposition |
 |---:|---|---|---|
