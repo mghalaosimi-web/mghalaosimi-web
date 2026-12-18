@@ -149,3 +149,7 @@ This is a test-selection policy, not a waiver of quality checks. The in-flight P
 - Static admin origin fetch returned the Arabic entry page with noindex,nofollow,noarchive. /api, /api/health and /login returned 404; source rejects /api and serves only ASSETS. Authenticated login, browser CORS, RBAC and CRUD remain unverified. No owner token or secret was read.
 - PR #164 exact head 9b3ccaeca8653b71fba09debcc9f87086cb3141a run 50379952727 failed again at the duplicate portrait assertion: official 337×337 asset loaded, deferred duplicate with empty src did not. PR #165's test-only fix remains unverified (no Actions run on exact head 63d855dd47470d8a26f559a970739dbffdc10451) and is not present in PR #164.
 - Phase 0 remains OPEN. No DB writes, restore, production deployment, PR merge, branch deletion, secret read/change, or infrastructure deletion occurred.
+
+
+- Test-harness correction applied on the Phase 0 evidence branch: commit 4ad36be58e7e17a4d322321c816d678003891336 changes only the homepage portrait assertion to require at least one loaded approved official image, tolerating an unloaded deferred duplicate. No application code changed.
+- Exact-head GitHub Actions lookup for 4ad36be58e7e17a4d322321c816d678003891336 returned no workflow run. PR #164 remains draft/open. Test correction is not CI-verified; Phase 0 remains open.
