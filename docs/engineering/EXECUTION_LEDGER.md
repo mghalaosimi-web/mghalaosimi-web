@@ -37,7 +37,7 @@ This ledger tracks evidence and implementation state. It does not replace or red
 |---|---|---|---|
 | E-001 | GitHub | Main HEAD is `23854200ebc3eb8ae3a48abe0a213a1d1ac50af4` | VERIFIED |
 | E-002 | Roadmap | PR #163 contains only the canonical roadmap file and remains open | VERIFIED |
-| E-003 | Branches | 172 non-main branches compared with main; divergent work exists | VERIFIED; disposition ongoing |
+| E-003 | Branches | 172 non-main branches compared: 145 diverged, 25 behind, 2 ahead | VERIFIED; disposition ongoing |
 | E-004 | Pull requests | 25 open PRs inspected; old and overlapping work remains | VERIFIED; detailed patch matrix ongoing |
 | E-005 | Runtime | Next.js 15.5.29, React 19.1.2, TypeScript 5.8.3, pg 8.23.1 | VERIFIED |
 | E-006 | ORM | No Prisma schema/dependency in current main | VERIFIED |
