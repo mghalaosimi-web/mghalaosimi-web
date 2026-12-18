@@ -51,7 +51,7 @@ Extend the existing diary/journal owner workflow from create-and-publish to safe
 ### Verification
 - **Automated tests:** not run by design during implementation; deferred to Phase 17 final acceptance.
 - **Syntax/build/runtime:** not verified in this session.
-- **CI:** pending branch workflow evidence.
+- **CI:** backend and Node API workflows passed on the previous PR head; Next.js workflow failed at typecheck on that head due to the now-corrected import. Latest-head rerun pending.
 - **Status:** implemented; final verification pending.
 
 ### Next dependency
