@@ -85,9 +85,9 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
             <a href="/contact">{isEn?'Contact':'التواصل'}</a>
           </nav>
           <div>
-            <a href=canonicalIdentity.links.github target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href=canonicalIdentity.links.orcid target="_blank" rel="noopener noreferrer">ORCID</a>
-            <a href=canonicalIdentity.links.linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={canonicalIdentity.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={canonicalIdentity.links.orcid} target="_blank" rel="noopener noreferrer">ORCID</a>
+            <a href={canonicalIdentity.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:m.gh.alaosimi@gmail.com">Email</a>
             <a href="https://github.com/M-GH-AL-Business-Systems" target="_blank" rel="noopener noreferrer">{isEn ? 'M.GH.AL Business Systems' : 'M.GH.AL للأنظمة التجارية'}</a>
             <a href="https://github.com/Alosimi-Education-Technology" target="_blank" rel="noopener noreferrer">{isEn ? 'M.GH.AL Education & Technology' : 'M.GH.AL للتعليم والتقنية'}</a>
