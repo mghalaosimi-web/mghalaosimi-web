@@ -16,7 +16,7 @@
     let objectUrl = null;
     view.innerHTML = panel("مكتبة الوسائط وإدارة الحقوق",
       '<div class="media-workspace-intro"><div><span class="eyebrow">MEDIA GOVERNANCE</span><h2>الملفات والأصول الرقمية</h2><p>رفع آمن، معاينة، أوصاف بديلة بالعربية والإنجليزية، حقوق الاستخدام، مستويات الظهور، الأرشفة وسجل الإصدارات.</p></div><div class="media-policy"><strong>1.5 MiB</strong><span>الحد الحالي للملف الواحد</span><small>JPEG · PNG · WebP · SVG آمن · PDF</small></div></div>' +
-      '<div class="media-upload-card"><form id="media-upload-form" class="form-grid" enctype="multipart/form-data">' +
+      '<div class="media-upload-card"><form id="media-upload-form" class="form-grid" enctype="multipart/form-data"><input type="hidden" name="asset_group_id" value="">' +
       '<div class="field full"><label for="media-file">الملف المطلوب رفعه</label><input id="media-file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml,application/pdf" required><small>يُفحص توقيع الملف الفعلي على الخادم؛ لا يكفي امتداد الملف أو نوع MIME الذي يرسله المتصفح.</small></div>' +
       '<div id="media-preview" class="media-preview full">ستظهر المعاينة بعد اختيار الملف.</div>' +
       '<label class="field">الوصف البديل بالعربية<input name="alt_ar" maxlength="250" placeholder="وصف دقيق لمحتوى الصورة"></label>' +
@@ -52,7 +52,7 @@
           '<td>' + escapeHtml(row.rights_holder || row.creator || "غير محدد") + '<small class="table-subtitle">' + escapeHtml(row.license || "لا يوجد ترخيص مسجل") + '</small></td>' +
           '<td><span class="badge ' + (row.lifecycle_state === "active" ? "ok" : "") + '">' + escapeHtml(row.lifecycle_state || "active") + '</span><small class="table-subtitle">' + escapeHtml(row.visibility || "private") + '</small></td>' +
           '<td>' + Number(row.reference_count || 0).toLocaleString("ar") + '</td><td>' + escapeHtml(dateLabel(row.created_at)) + '</td>' +
-          '<td><div class="row-actions"><button type="button" data-media-edit="' + escapeHtml(row.id) + '">الحقوق والوصف</button><button type="button" data-media-revisions="' + escapeHtml(row.id) + '">الإصدارات</button><button type="button" data-media-download="' + escapeHtml(row.id) + '">تنزيل</button>' +
+          '<td><div class="row-actions"><button type="button" data-media-edit="' + escapeHtml(row.id) + '">الحقوق والوصف</button><button type="button" data-media-new-version="' + escapeHtml(row.id) + '">رفع إصدار جديد</button><button type="button" data-media-revisions="' + escapeHtml(row.id) + '">الإصدارات</button><button type="button" data-media-download="' + escapeHtml(row.id) + '">تنزيل</button>' +
           (row.lifecycle_state === "archived" ? '<button type="button" data-media-restore="' + escapeHtml(row.id) + '">استعادة</button>' :
             '<button type="button" class="delete" data-media-archive="' + escapeHtml(row.id) + '">أرشفة</button>') +
           '</div></td></tr>').join("") + '</tbody></table></div>';
@@ -104,8 +104,9 @@
       uploadMessage.textContent = "";
       try {
         await api("/api/admin/media", { method: "POST", body: new FormData(uploadForm) });
-        notice("تم رفع الملف وحفظ بصمته وبيانات حقوقه وإصدار الملف الأول.");
+        notice(uploadForm.elements.asset_group_id.value ? "تم رفع إصدار جديد. لم يتم تحويل مراجع المحتوى تلقائياً؛ راجعها قبل استبدال الإصدار المستخدم." : "تم رفع الملف وحفظ بصمته وبيانات حقوقه وإصدار الملف الأول.");
         uploadForm.reset();
+        uploadForm.elements.asset_group_id.value = "";
         preview.textContent = "ستظهر المعاينة بعد اختيار الملف.";
         if (objectUrl) URL.revokeObjectURL(objectUrl);
         objectUrl = null;
@@ -152,12 +153,20 @@
     };
 
     view.onclick = async (event) => {
-      const button = event.target.closest("[data-media-edit],[data-media-revisions],[data-media-download],[data-media-archive],[data-media-restore]");
+      const button = event.target.closest("[data-media-edit],[data-media-new-version],[data-media-revisions],[data-media-download],[data-media-archive],[data-media-restore]");
       if (!button) return;
-      const id = button.dataset.mediaEdit || button.dataset.mediaRevisions || button.dataset.mediaDownload || button.dataset.mediaArchive || button.dataset.mediaRestore;
+      const id = button.dataset.mediaEdit || button.dataset.mediaNewVersion || button.dataset.mediaRevisions || button.dataset.mediaDownload || button.dataset.mediaArchive || button.dataset.mediaRestore;
       const row = rows.find((item) => item.id === id);
       try {
         if (button.dataset.mediaEdit && row) showEdit(row);
+        else if (button.dataset.mediaNewVersion && row) {
+          uploadForm.elements.asset_group_id.value = row.asset_group_id || row.id;
+          for (const [field, key] of [["alt_ar", "alt_ar"], ["alt_en", "alt_en"], ["source_url", "source_url"], ["creator", "creator"], ["rights_holder", "rights_holder"], ["license", "license"], ["permission_reference", "permission_reference"], ["visibility", "visibility"]]) {
+            uploadForm.elements[field].value = row[key] || (field === "visibility" ? "private" : "");
+          }
+          uploadForm.scrollIntoView({ behavior: "smooth", block: "start" });
+          uploadMessage.textContent = "ترفع الآن إصداراً جديداً من " + row.original_name + ". لن تتغير روابط المحتوى حتى تراجعها.";
+        }
         else if (button.dataset.mediaRevisions && row) {
           const response = await api("/api/admin/media/" + encodeURIComponent(id) + "/revisions");
           const items = response.data || [];
