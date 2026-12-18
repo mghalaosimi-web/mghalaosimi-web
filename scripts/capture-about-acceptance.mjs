@@ -71,7 +71,7 @@ try{
       return {text:node.textContent.trim(),left:r.left,right:r.right,width:r.width,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
     }));
     const navRect=await nav.boundingBox();
-    assert.equal(links.length,12,'All twelve primary navigation links must render');
+    assert.equal(links.length,13,'All thirteen primary navigation links, including the new posts archive, must render');
     assert.ok(links.some(x=>x.text===(locale.id==='ar'?'المنظمات':'Organizations')),'Organizations link must be present in full');
     assert.ok(links.some(x=>x.text===(locale.id==='ar'?'المؤسسات':'Institutions')),'Institutions link must be present in full');
     for(const link of links){
