@@ -9,6 +9,8 @@
 - Repository: `mghalaosimi-web/mghalaosimi-web`
 - Default branch: `main`
 - Main HEAD observed for this ledger: `9abb2a3b4db2e787d2354a624acff6fd317fd7d5`
+- Latest READY Production deployment observed: `dpl_HvtZSV3rwaSTVSWPxQNGXSjhuU9c`, created `2026-12-18T20:07:10.665Z`, source commit `236fca5956be1687869b2891c0270fda3aa8ded9`.
+- Current `main` is 9 commits ahead of that deployed commit; this ledger update does not initiate a deployment.
 - The unified roadmap v2.0.0 is already integrated into `main`.
 - This ledger is a supporting execution record; it does not replace or redefine the master roadmap.
 
@@ -16,11 +18,11 @@
 
 | Phase | Status | Evidence / notes |
 |---|---|---|
-| Phase 0 — Minimum safe baseline & work-preservation | IN PROGRESS | The source and dependencies for the first diary implementation slice were inspected and recorded below. Broader branch, PR, schema, and deployment reconciliation remains in progress. |
+| Phase 0 — Minimum safe baseline & work-preservation | MINIMUM EXIT GATE MET FOR FIRST SLICE | The source, overlapping work, production deployment reference, and relevant Production/Staging migration ledgers for the first diary slice were inspected and recorded below. Broader reconciliation continues alongside implementation. |
 | Phase 1 — Unified product requirements & architecture | NOT STARTED | Next formal phase. The master roadmap defines the required contracts and deliverables. |
 | Phase 2–19 | NOT STARTED | Must follow the master roadmap sequence. |
 
-Phase 0 is **not closed**. The minimum context needed for the first low-risk implementation slice was established; that does not imply the full baseline, migration provenance, deployment inventory, or recovery evidence is complete.
+Phase 0's **minimum exit gate is met for the first dependency-ready diary slice**: the relevant source, overlapping branches/PRs, production deployment reference, and migration-ledger context are recorded. Broader branch reconciliation, complete architecture inventory, migration provenance, and recovery evidence remain ongoing; this is not a declaration that every historical audit item is closed.
 
 ## 3. First implementation slice — Personal diary publishing
 
@@ -42,7 +44,10 @@ Phase 0 is **not closed**. The minimum context needed for the first low-risk imp
 - Public diary reads use the `daily_posts` table.
 - Owner creation is protected by an authenticated admin session and `content.write` permission.
 - Diary creation inserts the record directly; owner-authored content is therefore immediately visible through the public read path after persistence.
+- Production migration ledger currently contains 13 rows through `0013_credentials_catalog_sync`.
+- Staging migration ledger contains 22 rows; IDs `0014`–`0022` exist in Staging but not Production. The first 13 ledger rows were returned identically by both read-only queries.
 - The current implementation uses the existing PostgreSQL migration sequence; this slice requires no schema change.
+- Both ledger reads were SELECT-only; no database state was changed.
 - The public UI previously substituted three hard-coded illustrative records when the database returned no posts. This contradicted the evidence-led public-content policy.
 
 ### Implemented but not yet merged
@@ -66,6 +71,7 @@ PR state at ledger creation: open, draft, not merged. It contains six changed fi
 - PR #164 contains extensive Phase 0 evidence documents but remains an open draft and is diverged from current main (observed 113 commits ahead / 4 behind). Do not merge it as-is; reconcile its evidence and changed files against current main first.
 - PR #165 is an isolated Phase 0 test assertion patch, open and diverged from current main (observed 1 commit ahead / 4 behind). It is not merged or accepted.
 - PR #167 was observed as merged/closed during this inventory; it is not an outstanding PR.
+- Legacy diary branch `feat/phase-5-daily-diaries` is heavily diverged from current `main` (83 commits ahead / 95 behind at inspection) and contains unrelated changes; it is not a safe wholesale merge candidate.
 - Branch inventory returned only the first 100 entries in the inspected page. No total branch count or complete branch reconciliation is claimed here.
 - Existing database findings from prior Phase 0 evidence remain relevant, including Production/Staging schema drift and migration-source provenance uncertainty. No migration or database write was performed as part of the diary slice.
 
