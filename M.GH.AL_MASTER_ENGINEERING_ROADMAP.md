@@ -1079,10 +1079,11 @@ Tasks:
 19. Inspect database connection and deployment environment metadata without reading secret values.
 20. Verify admin-owner readiness through safe status endpoints.
 21. Inspect credential, project, organization, institution, media and research inventories.
-22. Inventory legacy Render services and their actual dependency graph.
-23. Record SEO, sitemap and Search Console status.
-24. Establish accessibility and performance baselines.
-25. Create the evidence-backed gap register.
+22. Record SEO, sitemap and Search Console status.
+23. Establish accessibility and performance baselines.
+24. Create the evidence-backed gap register.
+
+Hosting-provider retirement, service migration, domain transfer, and removal of legacy hosting dependencies are tracked as a separate approved workstream; they are not Phase 0 acceptance tasks.
 
 Deliverables:
 - `BASELINE_REPORT.md`
@@ -1095,7 +1096,23 @@ Deliverables:
 - `RISK_REGISTER.md`
 
 Exit gate:
-No critical branch or production work is overwritten, discarded, or assumed integrated. Unknowns are explicitly labeled.
+No critical branch or production work is overwritten, discarded, or assumed integrated. Unknowns are explicitly labeled. The baseline evidence pack is frozen and versioned; repeated unchanged baseline suites are not required during every later phase.
+
+### Phase 0 test policy — one-time baseline, targeted regression thereafter
+
+Phase 0 establishes the initial quality baseline for the existing system. Its comprehensive suite is run once against the frozen baseline candidate and its exact commit is recorded with logs and artifacts.
+
+After Phase 0:
+1. Do not rerun the entire Phase 0 suite merely because a new phase begins.
+2. For each implementation unit, run only the tests that cover changed code, affected contracts, dependent modules, and identified risks.
+3. Run shared smoke tests for critical public journeys and protected administration whenever a change can affect them.
+4. Run the relevant security, accessibility, SEO, performance, migration, or recovery checks when the change touches those areas; do not run unrelated expensive checks.
+5. If a change exposes a defect in an earlier baseline area, add a focused regression test and fix it in the current phase. Reopen the baseline gate only if the defect invalidates the frozen baseline or creates a systemic safety/reliability concern.
+6. At the end of the program, run one integrated acceptance suite across all critical journeys and quality domains, including restore/recovery evidence, before release acceptance.
+7. A later test run supersedes an earlier result only for the same tested scope and exact commit/environment; it does not erase historical evidence.
+8. Keep a test evidence ledger: test ID, purpose, command/workflow, commit SHA, environment, result, artifacts, failures, and whether the check is baseline, change-focused, or final acceptance.
+
+This policy prevents repeated full-suite work while preserving regression protection. A green baseline is not a permanent guarantee: code changes require proportionate, targeted verification.
 
 ## PHASE 1 — PRODUCT REQUIREMENTS & ARCHITECTURE SPECIFICATION
 **Goal:** Convert the product vision into implementable contracts.
@@ -1790,8 +1807,17 @@ The CI pipeline should include relevant stages:
 13. Production build.
 14. Preview deployment checks.
 15. Browser E2E tests where supported.
+16. Change-scoped regression selection based on touched paths, dependency contracts, and risk classification.
+17. A final integrated acceptance profile, executed once against the release candidate before production approval.
 
-Do not add expensive or redundant checks without a clear failure mode they protect against.
+Execution rule:
+- Phase 0 baseline profile: one comprehensive run, captured and frozen.
+- Development profile: focused tests for changed behavior plus directly affected contracts.
+- Shared critical smoke profile: run when relevant to changed journeys or interfaces.
+- Final acceptance profile: one full integrated run on the final release candidate.
+- Scheduled security/dependency and operational checks remain periodic because their risk changes over time.
+
+Do not add expensive or redundant checks without a clear failure mode they protect against. Do not rerun a full baseline suite solely to create a new phase label.
 
 Production deployment must use the approved release workflow. A successful build alone is not release acceptance.
 
