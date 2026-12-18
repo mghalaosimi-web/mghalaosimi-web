@@ -173,6 +173,11 @@ A later production-target deployment `dpl_45ySYhBMUcEE3BFddnaCwrFGW1aj` for comm
 
 The current main HEAD `23854200...` has Vercel status checks reporting a build-rate-limit failure. No successful deployment for that exact main HEAD was established in this snapshot. The official site and API were not successfully smoke-tested through the public web fetch path in this inspection; therefore live route readiness is UNVERIFIED here.
 
+### Environment and secrets metadata
+Vercel environment metadata was inspected with `decrypt=false`; no secret values were decrypted or recorded. Production has `DATABASE_URL`, Google client ID, auth-enabled flag, redirect URI and public site URL. No Production-scoped `GOOGLE_CLIENT_SECRET` entry was returned; the only client-secret entry is preview-scoped to `feat/google-backed-follow-header-cta`. The live public OAuth config endpoint returns `enabled=false`, so Google OAuth is not currently enabled by the Production API.
+
+Vercel metadata flags several encrypted `DATABASE_URL` records, including Production and preview records, with `readable-secret`. This is a metadata security finding requiring account-owner review; no values were decrypted or read. The Render API preview service also has DB/bootstrap environment key names whose values and database scope were not accessed. See [environment and secrets inventory](../operations/ENVIRONMENT_AND_SECRETS_INVENTORY_2026-12-18.md).
+
 ### Render legacy infrastructure
 A read-only Render inventory returned 23 services: 16 M.GH.AL/portfolio services, three DEBWAN LIVE services, two ALNASR previews and two academic-system services. Twenty-two are not suspended and one DEBWAN football web service is suspended. All 16 M.GH.AL services are configured for auto-deploy.
 
