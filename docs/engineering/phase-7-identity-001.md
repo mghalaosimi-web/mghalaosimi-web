@@ -18,7 +18,7 @@
    - Mohammed Ghaleb Alaosimi
    - Mohammed Alaosimi
 4. Centralized the M.GH.AL brand, approved public role, Information Technology academic field, Al-Manar institution name, Yemen location, official portrait path, ORCID identifier, and public account links.
-5. Updated homepage and About metadata to consume the canonical identity source instead of maintaining separate descriptions.
+5. Updated root layout, homepage, and About metadata to consume the canonical identity source instead of maintaining separate descriptions.
 6. Reused the canonical Arabic and English names in metadata for Photos, Posts, Diaries, Skills, Projects, Research, and Contact.
 7. Verified that the public search index contains the canonical Arabic and English name variants.
 7. Connected the Arabic and English homepage, shared site header, footer links, and contact channels to canonical public profile URLs.
