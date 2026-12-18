@@ -5,6 +5,15 @@ import { cookies } from "next/headers";
 import { getPublishedArticles } from "../../lib/mghal-api-runtime.mjs";
 import { localizedAlternates, localizedSocialMetadata } from "../../lib/seo";
 
+type ArticleSummary = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  coverImageUrl: string | null;
+  publishedAt: string;
+};
+
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PostsArchivePage() {
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const locale = en ? "en" : "ar";
-  const posts = await getPublishedArticles(locale, 50);
+  const posts = await getPublishedArticles(locale, 50) as ArticleSummary[];
 
   return (
     <main className="mghal-archive mghal-posts-page" dir={en ? "ltr" : "rtl"} id="main">
