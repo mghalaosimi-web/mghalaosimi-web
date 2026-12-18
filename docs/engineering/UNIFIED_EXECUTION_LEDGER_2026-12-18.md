@@ -209,8 +209,8 @@ The feed de-duplicates by typed source ID, normalizes dates to ISO strings, filt
 Production counts at read-only inspection:
 - 19 daily diary records
 - 19 published project records
-- 33 published credentials
-- 1 published education record
+- 33 published credentials (32 have issue dates; one is omitted from the dated timeline)
+- 1 published education record (start/end dates are both missing, so it is omitted from the dated timeline)
 - 0 published articles
 - 0 published achievements
 
