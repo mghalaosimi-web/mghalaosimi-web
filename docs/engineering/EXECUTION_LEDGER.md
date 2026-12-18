@@ -88,3 +88,12 @@ No merge to `main`, production deployment, production database migration, destru
 - Re-read Production and Staging migration ledgers using SELECT only: 13 and 22 rows respectively; no database writes.
 - Added cross-engine 0006 collision evidence and high-impact PR semantic review; no historical SQL altered.
 - No PR merge, production deploy, secret access/change, infrastructure deletion, or branch deletion occurred.
+
+
+## CI acceptance gate — 2026-12-18
+
+- Inspected the exact Next.js quality workflow from the PR #165 branch.
+- Confirmed pull_request target filter includes main; no workflow_dispatch is defined for this workflow.
+- The exact PR #165 head has no GitHub Actions run; Vercel reports build-rate-limit.
+- The 9-route bilingual content matrix is configured for 3 viewports and 2 themes/locales, plus Labs modal interaction checks; no successful run/artifact was produced in this session.
+- No CI workflow was altered or manually bypassed.
