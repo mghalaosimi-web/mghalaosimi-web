@@ -57,6 +57,9 @@ Before the dynamic identity/CV management layer is implemented:
 - [x] Home and About metadata use the canonical module.
 - [x] Person JSON-LD uses the canonical module.
 - [x] Both CV structured-data blocks include the same public aliases.
+- [x] Arabic/English homepage, shared header/footer, and contact surfaces use canonical public profile URLs.
+- [x] Both CVs use the approved official portrait and include the canonical public name variants.
+- [x] The approved portrait asset path and Git blob SHA are recorded.
 - [x] A dedicated regression script is included in the build.
 - [x] No `/profile` route was introduced.
 - [x] No production data or schema was changed.
