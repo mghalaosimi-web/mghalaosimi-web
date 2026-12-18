@@ -100,6 +100,13 @@ assert.match(postDetail, /getPublishedArticleBySlug/);
 assert.match(postsSitemap, /https:\/\/mghalaosimi-web\.vercel\.app\/posts<\/loc>/);
 assert.ok(dynamicSitemap.includes("getPublicSitemapEntries"));
 assert.ok(robots.includes("/public-sitemap.xml"));
+const socialEngagement = readFileSync("public/assets/social-engagement.js", "utf8");
+const socialEngagementCss = readFileSync("public/assets/social-engagement.css", "utf8");
+assert.match(socialEngagement, /function articleComments\(articleId\)/, "published article details must load approved comments and accept moderated submissions");
+assert.match(socialEngagement, /function articleDetail\(\)/, "published article details must mount reactions and sharing");
+assert.match(socialEngagement, /articleDetail\(\)/, "article interaction setup must run on route hydration");
+assert.match(socialEngagementCss, /\.mghal-article-comments/, "article comments need responsive presentation styles");
+
 const dynamicSitemapPath = readFileSync("middleware.ts", "utf8");
 assert.match(dynamicSitemapPath, /public-sitemap\.xml/, "dynamic sitemap must bypass locale redirects");
 assert.ok(postsRuntime.includes("resource_type=\\'daily_posts\\'"), "archived diary records must not be exposed in the public sitemap");
