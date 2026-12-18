@@ -2,6 +2,7 @@
 
 import {useEffect,useState} from "react";
 import Image from "next/image";
+import {canonicalIdentity} from "../../lib/identity";
 import Link from "next/link";
 import {ArrowDownToLine,ArrowUpLeft,ArrowUpRight,BookOpen,Compass,ExternalLink,FileText,GraduationCap,Layers,Share2,Target,Workflow} from "lucide-react";
 
@@ -27,8 +28,8 @@ const personalEn=[
 const copy={
  ar:{
   eyebrow:"الملف الشخصي الرسمي · M.GH.AL",
-  role:"مهندس برمجيات · مطوّر Full-Stack · مهندس أنظمة مؤسسية · مؤسس M.GH.AL",
-  intro:"أنا محمد غالب ناصر العصيمي؛ مهندس برمجيات ومطوّر Full-Stack وطالب تقنية معلومات من اليمن. أُهندس الأنظمة الرقمية وأطوّر المنتجات البرمجية من تحليل الفكرة والمتطلبات إلى تصميم المعمارية وبناء الواجهات والخدمات وقواعد البيانات واختبار الحلول. أعمل على منظومة M.GH.AL التقنية التي تجمع مشاريعي ومؤسساتي ومبادراتي وتعاوناتي تحت هوية واحدة متعددة التخصصات.",
+  role:canonicalIdentity.roleAr,
+  intro:`أنا ${canonicalIdentity.names.ar}؛ مهندس برمجيات ومطوّر Full-Stack وطالب تقنية معلومات من اليمن. أُهندس الأنظمة الرقمية وأطوّر المنتجات البرمجية من تحليل الفكرة والمتطلبات إلى تصميم المعمارية وبناء الواجهات والخدمات وقواعد البيانات واختبار الحلول. أعمل على منظومة M.GH.AL التقنية التي تجمع مشاريعي ومؤسساتي ومبادراتي وتعاوناتي تحت هوية واحدة متعددة التخصصات.`,
   facts:["طالب تقنية معلومات — كلية المنار للعلوم والتكنولوجيا","مؤسس منظومة M.GH.AL التقنية","هندسة البرمجيات والأنظمة المؤسسية وERP","ORCID 0009-0000-6007-3170"],
   contact:"بطاقة الاتصال",cv:"تنزيل السيرة الذاتية PDF",share:"مشاركة الملف",github:"GitHub ↗",
   professional:"المسيرة المهنية والأكاديمية",personal:"مسيرتي الشخصية",
@@ -37,7 +38,7 @@ const copy={
   timeline:"محطات من رحلتي",closing:"التطوير والبناء رحلة مستمرة؛ وهذه المحطات توثق مسيرتي وتجربتي.",
   sections:["نظرة عامة","المسار الأكاديمي","مجالات الاهتمام","المشاريع والمنظومة","التعلم والتطوير","الرؤية والمنهجية"],
   introTitle:"أهندس الأنظمة وأحوّل الأفكار إلى منتجات رقمية",
-  introText:"أنا محمد غالب ناصر العصيمي، مهندس برمجيات ومطوّر Full-Stack وطالب تقنية معلومات. أعمل على تحليل المشكلات وتصميم الأنظمة وبناء تطبيقات الويب والحلول المؤسسية المتكاملة، مع اهتمام بجودة المعمارية وسلامة البيانات وتجربة المستخدم وقابلية التوسع.",
+  introText:`أنا ${canonicalIdentity.names.ar}، مهندس برمجيات ومطوّر Full-Stack وطالب تقنية معلومات. أعمل على تحليل المشكلات وتصميم الأنظمة وبناء تطبيقات الويب والحلول المؤسسية المتكاملة، مع اهتمام بجودة المعمارية وسلامة البيانات وتجربة المستخدم وقابلية التوسع.`,
   academicTitle:"المسار الأكاديمي",
   academicText:"أدرس تقنية المعلومات في كلية المنار للعلوم والتكنولوجيا، وأدمج دراستي الأكاديمية بالتطبيق العملي في تحليل وتصميم النظم، وتطوير البرمجيات، والحوسبة السحابية، وإدارة المشاريع التقنية، والتحقيق الجنائي الرقمي، وتطوير الويب وأمنه. الأمن السيبراني مجال اهتمام وتعلّم أعمل على تنمية معرفتي فيه، وليس تخصص درجتي الأكاديمية. وأحوّل المعرفة النظرية إلى أنظمة ومشاريع قابلة للاستخدام والتطوير.",
   focusTitle:"مجالات الاهتمام والعمل",
@@ -53,8 +54,8 @@ const copy={
  },
  en:{
   eyebrow:"OFFICIAL PROFILE · M.GH.AL",
-  role:"Software Engineer · Full-Stack Developer · Enterprise Systems Engineer · Founder of M.GH.AL",
-  intro:"I am Mohammed Ghaleb Alaosimi, a software engineer, Full-Stack developer, and Information Technology student from Yemen. I engineer digital systems and develop software products from requirements analysis and architecture through interfaces, services, databases, testing, and continuous improvement. Through M.GH.AL, I bring my projects, organizations, initiatives, and collaborations together under one multidisciplinary technology identity.",
+  role:canonicalIdentity.role,
+  intro:`I am ${canonicalIdentity.names.en}, a software engineer, Full-Stack developer, and Information Technology student from Yemen. I engineer digital systems and develop software products from requirements analysis and architecture through interfaces, services, databases, testing, and continuous improvement. Through M.GH.AL, I bring my projects, organizations, initiatives, and collaborations together under one multidisciplinary technology identity.`,
   facts:["Information Technology Student — Al-Manar College","Founder of M.GH.AL Technology Ecosystem","Software Engineering · Enterprise Systems · ERP","ORCID 0009-0000-6007-3170"],
   contact:"Contact card (.vcf)",cv:"Download CV (PDF)",share:"Share profile",github:"GitHub ↗",
   professional:"Professional & Academic",personal:"My Journey",
@@ -63,7 +64,7 @@ const copy={
   timeline:"Milestones along my journey",closing:"Engineering and building are continuous journeys; these milestones document my path and experience.",
   sections:["Overview","Academic Journey","Areas of Practice","Projects & Ecosystem","Learning & Research","Vision & Methodology"],
   introTitle:"Engineering systems. Turning ideas into digital products.",
-  introText:"I am Mohammed Ghaleb Alaosimi, a software engineer, Full-Stack developer, and Information Technology student. I analyze problems, design systems, and build web applications and integrated enterprise solutions, with a focus on architecture, data integrity, user experience, and scalability.",
+  introText:`I am ${canonicalIdentity.names.en}, a software engineer, Full-Stack developer, and Information Technology student. I analyze problems, design systems, and build web applications and integrated enterprise solutions, with a focus on architecture, data integrity, user experience, and scalability.`,
   academicTitle:"Academic Journey",
   academicText:"I study Information Technology at Al-Manar College for Science and Technology. I connect academic learning with practical work in systems analysis and design, software development, cloud computing, IT project management, digital forensics, and web development and security. Cybersecurity is an additional area of interest and learning, not my academic degree specialization. My goal is to turn theoretical knowledge into practical systems and products.",
   focusTitle:"Areas of Practice",
@@ -110,7 +111,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
  async function shareProfile(){
   const url=window.location.href;
   try{
-   if(navigator.share){await navigator.share({title:isEn?"Mohammed Ghaleb Alaosimi — M.GH.AL":"محمد غالب العصيمي — M.GH.AL",url});return;}
+   if(navigator.share){await navigator.share({title:isEn?`${canonicalIdentity.names.en} — M.GH.AL`:`${canonicalIdentity.names.arCommon} — M.GH.AL`,url});return;}
    await navigator.clipboard.writeText(url);
    setShareMessage(t.shareDone);
   }catch{
@@ -124,7 +125,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
    <section className="ab2-hero">
     <div className="ab2-copy">
      <span className="ab2-kicker">SOFTWARE ENGINEERING · FULL-STACK · ENTERPRISE SYSTEMS</span>
-     <h1>{isEn?"Mohammed Ghaleb Alaosimi":"محمد غالب ناصر العصيمي"}</h1>
+     <h1>{isEn?canonicalIdentity.names.en:canonicalIdentity.names.ar}</h1>
      <h2>{t.role}</h2>
      <p>{t.intro}</p>
      <div className="ab2-facts">{t.facts.map((fact,i)=><span key={i}>{fact}</span>)}</div>
