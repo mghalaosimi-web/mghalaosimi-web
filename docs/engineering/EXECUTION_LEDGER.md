@@ -13,7 +13,7 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | Phase 0 — Baseline, repository reconciliation & evidence freeze | IN PROGRESS | [Phase 0 baseline report](PHASE0_BASELINE_REPORT_2026-12-18.md); remaining gates listed there |
 | Phase 1 — Product requirements & architecture specification | NOT STARTED | Architecture baseline drafted; requires full domain/API/permission/content contracts and review |
 | Phase 2 — Repository governance & engineering foundation | NOT STARTED | Depends on Phase 0/1 decisions |
-| Phase 3 — Data model, dictionary & content provenance | NOT STARTED | Read-only table counts captured; complete data dictionary remains |
+| Phase 3 — Data model, dictionary & content provenance | IN PROGRESS (FOUNDATION EVIDENCE) | [Schema dictionary](../database/SCHEMA_DICTIONARY_2026-12-18.md) captured for Production and Staging; sensitivity, provenance and canonical relationship review remain |
 | Phase 4 — Database migration governance & recovery | BLOCKED BY EVIDENCE GAPS | Duplicate 0006 source confirmed; canonical manifest and restore drill not yet established |
 | Phase 5 — Authentication, owner recovery & RBAC | NOT STARTED | Safe authenticated owner acceptance remains |
 | Phase 6 — CMS core & content lifecycle | NOT STARTED | Current static admin shell and API require end-to-end acceptance |
@@ -47,6 +47,7 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | E-010 | CI | Main HEAD workflow run 50125680935 failed at content screenshot matrix | VERIFIED |
 | E-011 | Vercel | Latest READY production deployment in captured list serves commit 236fca; latest attempt for ed98 is ERROR | VERIFIED METADATA |
 | E-012 | Recovery | Backup branches exist, but restore drill not evidenced | UNVERIFIED |
+| E-013 | Schema | Live schema dictionary generated: Production 31 tables/239 columns/100 constraints/73 indexes; Staging 40 tables/416 columns/139 constraints/92 indexes | VERIFIED READ-ONLY |
 
 ## Task status vocabulary
 
