@@ -132,5 +132,31 @@ All of the above were read through `information_schema` SELECT queries. No schem
 
 The Production `comments` table is currently article-bound through `article_id`, and the current public comments endpoints accept an `articleId`. The Production `reactions` table stores `target_type`, `target_id`, `follower_id`, and `reaction`; current public reaction handlers allow `article` and `project` targets. Therefore, comments/reactions are not yet a generic interaction contract for diary records. Do not attach diary comments by reusing `article_id`, and do not widen constraints or add interaction tables until the migration sequence and canonical content identity are approved.
 
+## 8. Publishing implementation continuation
+
+PR #171: [Bilingual posts archive and interactions](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/171)
+
+Branch: `feat/posts-publishing-archive-2026-12-18`
+
+This branch is intentionally based on PR #168 so the diary and article publishing work can be integrated in sequence. Its current PR diff includes PR #168's diary work plus the additional article implementation; after PR #168 is integrated, recheck PR #171 to confirm the remaining diff.
+
+Additional implementation recorded in PR #171:
+- Public bilingual `/posts` archive and `/posts/[slug]` detail pages, reading only Published records.
+- Article creation defaults to Published in the admin editor and API when status is omitted; explicit Draft/Scheduled/Archived states remain supported.
+- Existing visitor reactions are mounted on article detail pages.
+- Existing comments API is used for article comments; new comments remain pending moderation and only approved comments are publicly displayed.
+- `/public-sitemap.xml` dynamically lists published article details and diary detail pages; it emits article language alternates only when both translations exist.
+- `robots.txt` advertises the dynamic sitemap, while the existing static sitemap remains available.
+- No new database table or migration was added.
+
+Current Production article count at the time of inspection: 0 total, 0 Published, 0 Draft. The posts archive therefore displays a truthful empty state until the owner publishes the first article.
+
+Interaction boundary:
+- Existing Production comments are bound to `article_id`.
+- Existing reaction API supports `article` and `project` targets.
+- Diary comments, threaded replies, and generic interactions for all domains remain future work requiring a reconciled canonical content identity and approved migration path.
+
+PR #171 is open/draft, not merged. No tests/build were run; source-level regression assertions were added for the final Phase 17 campaign.
+
 ---
 This ledger records observed repository state and work status only. It does not declare Phase 0 complete, approve a production data change, or authorize deployment.
