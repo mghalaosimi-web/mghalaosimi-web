@@ -92,6 +92,53 @@ function reactionWidget(type,id){
  }
  refresh();return box;
 }
+function articleComments(articleId){
+ const section=document.createElement('section');section.className='mghal-article-comments';
+ const heading=document.createElement('h2');heading.textContent=words.comments;
+ const list=document.createElement('div');list.className='mghal-article-comments-list';list.setAttribute('aria-live','polite');
+ const status=document.createElement('p');status.className='mghal-article-comment-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ const form=document.createElement('form');form.className='mghal-article-comment-form';
+ const label=document.createElement('label');label.textContent=words.commentLabel;
+ const textarea=document.createElement('textarea');textarea.name='body';textarea.minLength=2;textarea.maxLength=2000;textarea.required=true;textarea.placeholder=words.commentPlaceholder;
+ const submit=document.createElement('button');submit.type='submit';submit.className='mghal-social-btn';submit.textContent=words.commentSubmit;
+ label.append(textarea);form.append(label,submit);section.append(heading,list,form,status);
+ async function load(){
+  try{
+   const data=await json('/api/public/comments?articleId='+encodeURIComponent(articleId));
+   list.replaceChildren();
+   const rows=Array.isArray(data.data)?data.data:[];
+   if(!rows.length){const empty=document.createElement('p');empty.className='mghal-article-comments-empty';empty.textContent=words.noComments;list.append(empty);return}
+   for(const row of rows){
+    const item=document.createElement('article');item.className='mghal-article-comment';
+    const author=document.createElement('strong');author.textContent=row.display_name||words.commentVisitor;
+    const body=document.createElement('p');body.textContent=row.body||'';
+    const time=document.createElement('time');const date=new Date(row.created_at||'');
+    if(!Number.isNaN(date.getTime())){time.dateTime=date.toISOString();time.textContent=new Intl.DateTimeFormat(en?'en':'ar',{dateStyle:'medium'}).format(date)}
+    item.append(author,body);if(time.textContent)item.append(time);list.append(item);
+   }
+  }catch{list.replaceChildren();const error=document.createElement('p');error.textContent=words.commentLoadError;list.append(error)}
+ }
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();if(submit.disabled||!form.reportValidity())return;
+  submit.disabled=true;status.textContent=words.saving;status.dataset.state='pending';
+  try{
+   const visitorToken=await visitor(),result=await json('/api/public/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorToken,articleId,body:textarea.value.trim()})});
+   if(!result.id||result.status!=='pending')throw new Error(words.error);
+   textarea.value='';status.textContent=words.commentPending;status.dataset.state='success';
+  }catch(error){status.textContent=error.message||words.error;status.dataset.state='error'}
+  finally{submit.disabled=false}
+ });
+ load();return section;
+}
+function articleDetail(){
+ const host=$('[data-mghal-article-id]');if(!host||host.dataset.socialReady==='1')return;
+ const id=host.dataset.mghalArticleId,title=host.dataset.mghalArticleTitle||document.title;if(!id)return;
+ host.dataset.socialReady='1';
+ const heading=document.createElement('h2');heading.textContent=en?'Join the conversation':'شارك في النقاش';
+ const row=document.createElement('div');row.className='mghal-card-social';
+ row.append(reactionWidget('article',id),shareButton(location.href,title));
+ host.append(heading,row,articleComments(id));
+}
 function addHomeLikePanel(){
  const main=$('main.home-v2');if(!main||$('#mghal-home-like'))return;
  const section=document.createElement('section');section.id='mghal-home-like';section.className='mghal-home-like';section.setAttribute('aria-label',en?'Like the M.GH.AL page':'الإعجاب بصفحة M.GH.AL');
@@ -185,7 +232,7 @@ async function projectDetail(){
  }catch{}
 }
 function positionHomeEngagement(){const main=$('main.home-v2'),hero=main?.querySelector('.hv-hero'),like=$('#mghal-home-like');if(!hero)return;if(like)hero.after(like)}
-function setup(){HomeCompactFollowBar();positionHomeEngagement();projectCards();projectDetail();const grid=$('main .grid');if(grid&&'MutationObserver'in window)new MutationObserver(()=>projectCards()).observe(grid,{childList:true,subtree:true})}
+function setup(){HomeCompactFollowBar();positionHomeEngagement();projectCards();projectDetail();articleDetail();const grid=$('main .grid');if(grid&&'MutationObserver'in window)new MutationObserver(()=>projectCards()).observe(grid,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 // Rebuild idempotent engagement widgets after browser back/forward cache restores or history navigation.
 window.addEventListener('pageshow',setup);
