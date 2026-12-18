@@ -34,8 +34,8 @@ assert.ok(explorer.includes('const hasQuery=query.trim().length>0;'),'Only a non
 assert.ok(explorer.includes('expanded.includes(domain.id)||hasQuery'),'Whitespace-only search must preserve the manually selected disclosure state.');
 assert.ok(explorer.includes('evidenceLabels[en?\'en\':\'ar\']'),'Evidence labels must be localized.');
 assert.ok(explorer.includes('className="sk-project-status"')&&explorer.includes('className="sk-project-stack"'),'Project cards must show status and technology context.');
-assert.ok(explorer.includes("skillEvidence[skill]==='project'&&projects.some(project=>project.stack.includes(skill))"),'Project-backed technologies must only link to projects whose recorded stack contains that exact technology.');
-assert.ok(explorer.includes("projects.filter(project=>project.stack.includes(skill)).map(project=>("),'Every matching project record must be exposed from its skill card.');
+assert.ok(explorer.includes("evidenceFor(skill)==='project'&&catalogProjects.some(project=>project.stack.includes(projectSkillName(skill)))"),'Project-backed technologies must only link to projects whose recorded stack contains that exact technology, including localized skill labels.');
+assert.ok(explorer.includes("catalogProjects.filter(project=>project.stack.includes(projectSkillName(skill))).map(project=>("),'Every matching project record must be exposed from its skill card.');
 assert.ok(explorer.includes("href={'/projects/'+project.slug}"),'Skill evidence links must lead to the corresponding project detail page.');
 assert.ok(explorer.includes('en?project.statusEn:project.status')&&explorer.includes('en?project.summaryEn:project.summary'),'Featured project summaries and statuses must be localized in English.');
 
