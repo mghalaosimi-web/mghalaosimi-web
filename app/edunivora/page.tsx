@@ -12,7 +12,8 @@ export async function generateMetadata():Promise<Metadata>{
  const institution=institutions.find((row:any)=>row.slug==='edunivora');
  return en?{title:'EduNivora | Education & Technology',description:institution?.description_en || 'EduNivora is a collaborative education and technology initiative building digital products and institutional solutions.',alternates:localizedAlternates('/edunivora','en'),openGraph:{title:'EduNivora | Education & Technology',description:'Building thoughtful digital solutions for education and institutions.'}}:{title:'EduNivora | التعليم والتقنية',description:institution?.description_ar || 'EduNivora مبادرة مؤسسية مشتركة في التعليم والتقنية، تعمل على تطوير منتجات رقمية وحلول مؤسسية.',alternates:localizedAlternates('/edunivora','ar'),openGraph:{title:'EduNivora | التعليم والتقنية',description:'حلول رقمية مدروسة للتعليم والمؤسسات.'}};
 }
-const fallbackProducts=[
+type EduProduct={id:string;name:string;kind:string;ar:string;en:string;repo:string;mark:string;className:string};
+const fallbackProducts:EduProduct[]=[
  {id:'01',name:'AcademicOS',kind:'ACADEMIC PRODUCTIVITY',ar:'منصة إنتاجية أكاديمية تساعد على تنظيم التجربة الدراسية والأعمال الأكاديمية.',en:'An academic productivity platform designed to support the organization of study and academic workflows.',repo:'https://github.com/EduNivora/AcademicOS',mark:'AOS',className:'academic'},
  {id:'02',name:'Al-Manar College Portal',kind:'INSTITUTIONAL WEB PORTAL',ar:'بوابة ويب مؤسسية مخصصة لكلية المنار، بهوية ونطاق عمل مستقلين.',en:'An institutional web portal dedicated to Al-Manar College, with its own defined scope and identity.',repo:'https://github.com/EduNivora/almanar-college-portal',mark:'MP',className:'portal'},
  {id:'03',name:'Yemen Universities Student System',kind:'STUDENT INFORMATION SYSTEM',ar:'نظام لإدارة معلومات الطلاب والجداول والصلاحيات والإشعارات ضمن نطاقه الحالي.',en:'A student information system covering student records, schedules, permissions and notifications within its current scope.',repo:'https://github.com/EduNivora/yemen-universities-student-system',mark:'YU',className:'universities'}
@@ -22,8 +23,8 @@ export default async function EduNivoraPage(){
  const [institutions,people,repositories]=await Promise.all([getPublicCatalogResource('institutions'),getPublicCatalogResource('institution-people'),getPublicCatalogResource('institution-repositories')]);
  const institution=institutions.find((row:any)=>row.slug==='edunivora');
  const founders=people.filter((row:any)=>row.institution_id===institution?.id&&row.relation_type==='co_founder');
- const products=repositories.filter((row:any)=>row.institution_id===institution?.id).map((row:any,index:number)=>({id:String(index+1).padStart(2,'0'),name:en?row.product_name_en:row.product_name_ar,kind:row.product_name_en.toUpperCase(),ar:row.description_ar||'',en:row.description_en||'',repo:row.repository_url,mark:index===0?'AOS':index===1?'MP':'YU',className:index===0?'academic':index===1?'portal':'universities'}));
- const productRows=products.length?products:fallbackProducts;
+ const products:EduProduct[]=repositories.filter((row:any)=>row.institution_id===institution?.id).map((row:any,index:number)=>({id:String(index+1).padStart(2,'0'),name:en?row.product_name_en:row.product_name_ar,kind:row.product_name_en.toUpperCase(),ar:row.description_ar||'',en:row.description_en||'',repo:row.repository_url,mark:index===0?'AOS':index===1?'MP':'YU',className:index===0?'academic':index===1?'portal':'universities'}));
+ const productRows:EduProduct[]=products.length?products:fallbackProducts;
  const t=(ar:string,english:string)=>en?english:ar;
  return <main className="edunivora-page" dir={en?'ltr':'rtl'}><div className="edunivora-shell">
   <div className="edunivora-overline"><span>EDUNIVORA</span><i/>{t('ملف المؤسسة','INSTITUTIONAL PROFILE')}<span className="overline-year">EST. DIGITAL INITIATIVE</span></div>
