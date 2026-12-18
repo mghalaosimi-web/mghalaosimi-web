@@ -46,3 +46,9 @@ assert.match(apiHandler,/FROM audit_logs a LEFT JOIN admin_users/,'audit feed mu
 assert.match(js,/data-view="audit"/,'audit navigation must be present');
 assert.match(js,/data-view="access"/,'access-control navigation must be present');
 console.log('Central admin control center checks passed: dashboard, audit, access-control, role assignment and existing content operations.');
+
+assert.match(apiHandler,/action,resource_type,resource_id,before_json,after_json/,'audit records must capture privileged before/after state');
+assert.match(apiHandler,/"status_change","followers"/,'follower status changes must be audited');
+assert.match(apiHandler,/"moderate","comments"/,'comment moderation must be audited');
+assert.match(apiHandler,/"upload","media"/,'media uploads must be audited');
+assert.match(apiHandler,/"status_change","admin_user"/,'admin account status changes must be audited');
