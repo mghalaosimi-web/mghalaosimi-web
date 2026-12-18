@@ -106,3 +106,18 @@ No merge to `main`, production deployment, production database migration, destru
 - PR #165 exact head `63d855dd47470d8a26f559a970739dbffdc10451` still has no Actions run returned for its pull_request event.
 - Vercel deployment checks on both PR heads report the provider build-rate-limit error; this is not a GitHub Actions test result.
 - This live observation supersedes the earlier no-run observation for PR #164. No merge, deploy, database write, secret change or infrastructure mutation was performed.
+
+
+## Test lifecycle decision — 2026-12-18
+
+The canonical roadmap PR #163 now records the approved execution policy in commit `e0b21eb8dbfbb079060fb737f9b8846618d5282a`:
+
+- Run the comprehensive Phase 0 baseline once against its exact frozen candidate; preserve the logs and artifacts.
+- Do not repeat the entire baseline suite at the start of each later phase.
+- For each change, run focused tests for changed behavior, directly affected contracts, dependent modules and identified risks.
+- Run shared critical-journey smoke tests only where the change can affect those journeys.
+- Keep security, dependency, accessibility, SEO, performance, migration and recovery checks proportionate to the changed risk; recurring operational checks remain scheduled.
+- Run one integrated acceptance suite against the final release candidate before release approval.
+- Reopen a baseline gate only when new evidence invalidates the frozen baseline or reveals a systemic safety/reliability concern.
+
+This is a test-selection policy, not a waiver of quality checks. The in-flight Phase 0 run remains the current baseline attempt and must finish before its outcome is frozen.
