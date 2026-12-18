@@ -33,6 +33,7 @@ for(const [label,source] of [['Arabic CV',arCv],['English CV',enCv]]) {
     assert.ok(source.includes(alias),label+' structured identity must include '+alias);
   }
 }
+assert.ok(arCv.includes('/profile-gallery/mghal-official-portrait-2026.png')&&enCv.includes('/profile-gallery/mghal-official-portrait-2026.png'),'Both CV editions must use the approved official portrait.');
 assert.ok(!home.includes("href='/profile'")&&!about.includes("href='/profile'"),'The implementation must not introduce a /profile route.');
 
 const publicConsumers=[
