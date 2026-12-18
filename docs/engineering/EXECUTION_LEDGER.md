@@ -55,6 +55,7 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | E-018 | Render secrets scope | Active Node/Postgres preview exposes names of DB/bootstrap env keys; no values read and target DB scope remains unknown | BLOCKED ON OWNER/ENVIRONMENT SCOPE REVIEW |
 | E-019 | Vercel secrets metadata | Encrypted Production/Preview DATABASE_URL records flagged readable-secret; no values decrypted | VERIFIED METADATA; SECURITY REVIEW REQUIRED |
 | E-020 | Google OAuth | Production public config endpoint reports enabled=false; only preview-scoped client secret is present | VERIFIED READ-ONLY; PRODUCTION OAUTH NOT ENABLED |
+| E-021 | Content catalog | Read-only counts show 21 vs 26 projects, 21 vs 39 skills, 33 certificates in both but source_key only in Staging, and new catalog tables only in Staging | VERIFIED COUNT-LEVEL; ROW RECONCILIATION OPEN |
 
 ## Task status vocabulary
 
