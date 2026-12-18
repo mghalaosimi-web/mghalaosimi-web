@@ -88,6 +88,9 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
 
     const altAr = optionalText(form.get("alt_ar"), 250);
     const altEn = optionalText(form.get("alt_en"), 250);
+    if (detectedType.startsWith("image/") && (!altAr || !altEn)) {
+      return fail(400, "MEDIA_ALT_REQUIRED", "Images require meaningful Arabic and English alternative text");
+    }
     const creator = optionalText(form.get("creator"), 250);
     const rightsHolder = optionalText(form.get("rights_holder"), 250);
     const license = optionalText(form.get("license"), 120);
