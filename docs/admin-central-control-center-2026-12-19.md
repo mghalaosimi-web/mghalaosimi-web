@@ -10,7 +10,7 @@ The master roadmap section 3.2 defines the owner management center across 20 cap
 The current API-backed UI exposes:
 - Dashboard metrics from `GET /api/admin/dashboard`.
 - CRUD for identity, projects, certificates, articles, skills, education, technologies, and achievements.
-- Daily journal publishing and editing through the authenticated diary API.
+- Daily journal publishing and editing through the authenticated diary API, with atomic before/after revision history.
 - Media upload/list/download/delete through existing media endpoints.
 - Follower status management and comment moderation.
 - Contact inbox on the independent `/messages/` route.
