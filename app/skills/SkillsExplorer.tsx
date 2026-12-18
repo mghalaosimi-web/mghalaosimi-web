@@ -180,7 +180,7 @@ export default function SkillsExplorer({locale='ar',initialSkills,initialProject
     }))
     : staticProjects.map((project)=>({slug:project.slug,name:project.name,status:project.status,statusEn:project.statusEn,summary:project.summary,summaryEn:project.summaryEn,stack:project.stack}));
   const catalogDomains=useMemo(()=>initialSkills?.length?domains.map((domain)=>({...domain,items:initialSkills.filter((row)=>row.display_group===domain.id).map((row)=>en?(row.name||row.name_ar||''):(row.name_ar||row.name))})).filter((domain)=>domain.items.length>0):domains,[initialSkills,en]);
-  const evidenceFor=(skill:string):SkillEvidence=>initialSkills?.find((row)=>en?row.name===skill:(row.name_ar||row.name)===skill)?.evidence_type||evidenceFor(skill);
+  const evidenceFor=(skill:string):SkillEvidence=>initialSkills?.find((row)=>en?row.name===skill:(row.name_ar||row.name)===skill)?.evidence_type||skillEvidence[skill]||'practice';
   const projectSkillName=(skill:string)=>initialSkills?.find((row)=>row.name_ar===skill)?.name||skill;
   const visible=useMemo(()=>{
     const term=query.trim().toLowerCase();
