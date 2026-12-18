@@ -4,10 +4,11 @@ import {cookies} from 'next/headers';
 import AboutTabs from './AboutTabs';
 import AboutTabsEnglish from './AboutTabsEnglish';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
+import {canonicalIdentity} from '../../lib/identity';
 
 export async function generateMetadata():Promise<Metadata>{
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
- const title=en?'About Mohammed Ghaleb Alaosimi' :'محمد غالب ناصر العصيمي — النبذة الرسمية';
+ const title=en?'About '+canonicalIdentity.names.en :canonicalIdentity.names.ar+' — النبذة الرسمية';
  const description=en
   ?'Mohammed Ghaleb Alaosimi: software engineer, Full-Stack developer, and founder of the M.GH.AL Technology Ecosystem, building enterprise systems, ERP solutions, academic platforms, and digital products.'
   :'محمد غالب ناصر العصيمي، مهندس برمجيات ومطوّر Full-Stack ومؤسس منظومة M.GH.AL التقنية؛ أعمل على هندسة الأنظمة المؤسسية وERP والمنصات الأكاديمية والمنتجات الرقمية والذكاء الاصطناعي.';
@@ -15,7 +16,7 @@ export async function generateMetadata():Promise<Metadata>{
   title,
   description,
   alternates:localizedAlternates('/about',en?'en':'ar'),
-  ...localizedSocialMetadata('/about',en?'en':'ar',title,description,'/profile-gallery/mghal-cultural-portrait-2026.png',en?'Mohammed Ghaleb Alaosimi':'محمد غالب ناصر العصيمي'),
+  ...localizedSocialMetadata('/about',en?'en':'ar',title,description,'/profile-gallery/mghal-cultural-portrait-2026.png',en?canonicalIdentity.names.en:canonicalIdentity.names.ar),
  };
 }
 export default async function AboutPage({searchParams}:{searchParams?:Promise<{track?:string}>}){
