@@ -441,3 +441,20 @@ body[data-theme="dark"] .workspace-domain-card.active{background:#d4af3718}
 @media(max-width:1050px){.workspace-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.workspace-intro{flex-direction:column}.workspace-stat{width:100%;text-align:right}.workspace-domain-grid{grid-template-columns:1fr}.workspace-filters{grid-template-columns:1fr}.workspace-form-heading,.workspace-list-heading{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.workspace-domain-card{transition:none}.workspace-domain-card:hover{transform:none}}
+
+
+/* Media governance workspace */
+.media-workspace-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 24px;margin-bottom:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,var(--soft),var(--paper))}
+.media-workspace-intro h2{margin:8px 0 6px;font-size:22px}.media-workspace-intro p{max-width:720px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.media-policy{min-width:150px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);display:grid;gap:4px}
+.media-policy strong{font-size:24px;color:var(--blue);font-variant-numeric:tabular-nums}.media-policy span,.media-policy small{font-size:11px;color:var(--muted)}
+.media-upload-card{padding:20px;margin:16px 0;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.media-preview{min-height:72px;padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--soft);color:var(--muted);font-size:12px}
+.media-preview img{display:block;max-width:min(100%,360px);max-height:240px;object-fit:contain;margin:12px auto;border-radius:9px}
+.media-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.media-list-heading h3{margin:0 0 4px;font-size:17px}.media-list-heading p{margin:0;color:var(--muted);font-size:12px}
+.media-edit-panel{margin:16px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.media-edit-panel .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.media-edit-panel h3{margin:0;font-size:16px}
+body[data-theme="dark"] .media-workspace-intro{background:linear-gradient(120deg,#111d2e,#0b1220)}
+@media(max-width:760px){.media-workspace-intro{flex-direction:column}.media-policy{width:100%}.media-list-heading{align-items:flex-start;flex-direction:column}}
