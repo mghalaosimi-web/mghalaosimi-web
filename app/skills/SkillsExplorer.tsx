@@ -19,7 +19,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
-import {projects} from '../../data/projects';
+import {projects as staticProjects} from '../../data/projects';
 
 type Locale='ar'|'en';
 type SkillDomain={
@@ -160,7 +160,9 @@ const workflow=[
   {Icon:FileCheck2,t:'Validate',ar:'الاختبار والتحقق',en:'Test & validate'},
 ];
 
-export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;children?:import('react').ReactNode}){
+type SkillCatalogRow={id:string;name:string;name_ar?:string|null;locale:string;category:string;display_group?:string|null;evidence_type?:SkillEvidence|null;sort_order:number};
+type ProjectCatalogRow={slug:string;name:string;status:string;status_label_ar?:string|null;status_label_en?:string|null;short_description?:string|null;short_description_ar?:string|null;stack_json?:string[]|null};
+export default function SkillsExplorer({locale='ar',initialSkills,initialProjects,children}:{locale?:Locale;initialSkills?:SkillCatalogRow[];initialProjects?:ProjectCatalogRow[];children?:import('react').ReactNode}){
   const en=locale==='en';
   const [active,setActive]=useState('all');
   const [query,setQuery]=useState('');
@@ -177,7 +179,7 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
   },[active,query]);
   const total=domains.reduce((sum,domain)=>sum+domain.items.length,0);
   const toggle=(id:string)=>setExpanded(previous=>previous.includes(id)?previous.filter(value=>value!==id):[...previous,id]);
-  const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>projects.filter(project=>project.slug===slug));
+  const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>catalogProjects.filter(project=>project.slug===slug));
 
   return <main className="content-page skills-page sk-page">
     <div className="sk-topline">
@@ -273,13 +275,13 @@ export default function SkillsExplorer({locale='ar',children}:{locale?:Locale;ch
               <div className="sk-skill" key={skill}>
                 <div>
                   <b>{skill}</b>
-                  <span className={'sk-level is-'+(skillEvidence[skill]||'practice')}>{evidenceLabels[en?'en':'ar'][skillEvidence[skill]||'practice']}</span>
+                  <span className={'sk-level is-'+(skillEvidence[skill]||'practice')}>{evidenceLabels[en?'en':'ar'][evidenceFor(skill)]}</span>
                 </div>
                 <small>{en?domain.noteEn:domain.note}</small>
-                {skillEvidence[skill]==='project'&&projects.some(project=>project.stack.includes(skill))&&(
+                {evidenceFor(skill)==='project'&&catalogProjects.some(project=>project.stack.includes(skill))&&(
                   <div className="sk-skill-projects" aria-label={en?'Projects using this technology':'المشاريع التي تستخدم هذه التقنية'}>
                     <span>{en?'Project evidence':'دليل من المشاريع'}</span>
-                    {projects.filter(project=>project.stack.includes(skill)).map(project=>(
+                    {catalogProjects.filter(project=>project.stack.includes(skill)).map(project=>(
                       <Link href={'/projects/'+project.slug} key={project.slug}>{project.name}</Link>
                     ))}
                   </div>
