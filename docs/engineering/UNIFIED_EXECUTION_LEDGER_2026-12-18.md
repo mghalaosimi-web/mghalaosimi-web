@@ -75,6 +75,35 @@ PR state at ledger creation: open, draft, not merged. It contains six changed fi
 - Branch inventory returned only the first 100 entries in the inspected page. No total branch count or complete branch reconciliation is claimed here.
 - Existing database findings from prior Phase 0 evidence remain relevant, including Production/Staging schema drift and migration-source provenance uncertainty. No migration or database write was performed as part of the diary slice.
 
+## 5. Current database shape observed read-only
+
+### Production tables relevant to the platform
+
+Production currently includes these relevant existing records:
+- Publishing/content: `articles`, `article_categories`, `daily_posts`.
+- Engagement: `comments`, `reactions`, `followers`, `follower_identities`, `follower_project_follows`.
+- Media: `media`.
+- Owner identity and portfolio: `identity_profiles`, `education`, `skills`, `achievements`, `certificates`, `projects`, `project_technologies`, `technologies`.
+- Administration and operations: `admin_users`, `admin_sessions`, `admin_user_roles`, `roles`, `permissions`, `role_permissions`, `audit_logs`, `analytics_events`, `contact_messages`, `site_settings`, `oauth_transactions`, `follower_tokens`, `follower_identity_sessions`, and `_mghal_migrations`.
+
+### Staging-only schema expansion
+
+Staging additionally contains nine tables not present in Production:
+`credly_skill_wallet`, `institution_people`, `institution_repositories`, `institutions`, `learning_progress`, `organization_repositories`, `organizations`, `profile_links`, and `resume_sections`.
+
+### Not yet represented as dedicated tables in either current schema snapshot
+
+No dedicated tables were returned for:
+- Academic terms/semesters, subjects, lectures, study notes, assignments, or exams.
+- Surveys, questions, options, responses, or answers.
+- Polls, options, votes, or suggestions.
+- Events, meetings, event participants, teams, or team members.
+- A canonical unified content registry or a persisted unified-feed table.
+
+The current `daily_posts` schema includes its diary/post identity, text, category tag, location, image, story flag, like count, creation time, media type, reel flag, project URL, and project slug. The current `articles` table has a separate editorial lifecycle with a `Draft` default status. These are existing separate models and must be mapped deliberately rather than duplicated or silently collapsed.
+
+All of the above were read through `information_schema` SELECT queries. No schema, data, migration ledger, or branch was changed by these reads.
+
 ## 5. Verification and release policy
 
 - No comprehensive test suite was run for this implementation slice.
