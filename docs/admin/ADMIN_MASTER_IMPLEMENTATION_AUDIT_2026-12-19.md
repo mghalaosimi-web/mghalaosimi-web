@@ -96,6 +96,9 @@ The following roadmap capabilities remain incomplete or are not proven as full C
 
 - GitHub implementation branch created from `main`: `feat/admin-master-roadmap-v2-2026-12-19`.
 - Neon validation branch created from current Production `main`: `br-raspy-band-b9ng2i52`.
-- No SQL migration has been executed on either Production or the new validation branch.
-- No production deployment has been attempted.
-- This audit is evidence and sequencing, not a claim that all 20 domains are already complete.
+- Migrations 0014–0023 were executed only on the new isolated validation branch. The branch now has 23 ledger rows and 48 public base tables; Production remains at 13 rows and 31 tables.
+- Migration 0023 adds the structured domain-record model, relation links, revision snapshots, private survey responses, export-job tracking, localization entries, media rights metadata and media revision lineage.
+- A protected API service for structured records, relations, revisions, archive/restore, and owner-only survey-response reads has been added on the feature branch, with Vitest coverage authored. CI execution is still pending.
+- A new responsive workspace client exposes 11 specialized domains from one navigation workspace, with bilingual fields, publication/visibility controls, JSON payloads, edit, archive, restore, revision history and survey-response inspection. Static bundle and browser acceptance tests were updated; execution is pending.
+- No Production migration or deployment was performed.
+- This audit is evidence and sequencing, not a claim that all 20 domains or all media workflows are already complete.
