@@ -15,8 +15,8 @@ export async function generateMetadata():Promise<Metadata>{
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
  const title=en?'Research & Academic Directions':'الأبحاث والمسارات الأكاديمية';
  const description=en
-  ?'Research directions of canonicalIdentity.names.en across applied AI, enterprise systems, software engineering, and transaction-aware authorization for AI agents in ERP.'
-  :'المسارات البحثية لcanonicalIdentity.names.arCommon في الذكاء الاصطناعي التطبيقي والأنظمة المؤسسية وهندسة البرمجيات والتفويض الواعي بالمعاملات لوكلاء الذكاء الاصطناعي داخل ERP.';
+  ?`Research directions of ${canonicalIdentity.names.en} across applied AI, enterprise systems, software engineering, and transaction-aware authorization for AI agents in ERP.`
+  :`المسارات البحثية لـ${canonicalIdentity.names.arCommon} في الذكاء الاصطناعي التطبيقي والأنظمة المؤسسية وهندسة البرمجيات والتفويض الواعي بالمعاملات لوكلاء الذكاء الاصطناعي داخل ERP.`;
  return {
   title,
   description,
