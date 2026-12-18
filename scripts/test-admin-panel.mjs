@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 const html=readFileSync('public/admin/index.html','utf8');
 const js=readFileSync('public/assets/admin.js','utf8');
+const workspaceJs=readFileSync('public/assets/admin-workspace.js','utf8');
 const css=readFileSync('public/assets/admin.css','utf8');
 const apiHandler=readFileSync('mghal-backend/api-handler.mjs','utf8');
 assert.match(apiHandler,/https:\/\/mghalaosimi-web\.vercel\.app/);
@@ -14,6 +15,9 @@ const mediaMigration=readFileSync('mghal-backend/migrations/0004_d1_media_storag
 const technologyMigration=readFileSync('mghal-backend/migrations/0005_technology_visibility.sql','utf8');
 const databaseContent=readFileSync('public/assets/database-content.js','utf8');
 const certificateSync=readFileSync('public/assets/certificate-sync.js','utf8');
+assert.ok(html.includes('data-view="workspace"'),'specialized management workspace navigation must be present');
+assert.ok(js.includes('MGHALAdminWorkspace.render'),'admin router must load the specialized workspace');
+assert.match(apiHandler,/handleAdminRecords/,'API handler must connect structured domain management routes');
 for(const view of ['dashboard','identity','projects','certificates','articles','diaries','technologies','skills','education','achievements','followers','comments','analytics','media','users','access','audit','seo'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
 for(const route of ['/api/admin/audit-logs','/api/admin/access-control','/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/media','/api/admin/users'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
 assert.match(html,/name="robots" content="noindex,nofollow,noarchive"/);
@@ -47,6 +51,9 @@ assert.match(apiHandler,/FROM audit_logs a LEFT JOIN admin_users/,'audit feed mu
 assert.match(html,/data-view="audit"/,'audit navigation must be present');
 assert.match(html,/data-view="access"/,'access-control navigation must be present');
 execFileSync(process.execPath,['--check','public/assets/admin.js'],{stdio:'inherit'});
+execFileSync(process.execPath,['--check','public/assets/admin-workspace.js'],{stdio:'inherit'});
+assert.match(workspaceJs,/academic_year, term, subject, lecture/,'academic workspace must expose the core academic record types');
+assert.match(workspaceJs,/data-survey-responses/,'survey workspace must expose a controlled responses view');
 console.log('Central admin control center checks passed: dashboard, audit, access-control, role assignment and existing content operations.');
 console.log('Admin browser bundle JavaScript syntax check passed.');
 
