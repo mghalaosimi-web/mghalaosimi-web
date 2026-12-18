@@ -173,6 +173,16 @@ A later production-target deployment `dpl_45ySYhBMUcEE3BFddnaCwrFGW1aj` for comm
 
 The current main HEAD `23854200...` has Vercel status checks reporting a build-rate-limit failure. No successful deployment for that exact main HEAD was established in this snapshot. The official site and API were not successfully smoke-tested through the public web fetch path in this inspection; therefore live route readiness is UNVERIFIED here.
 
+### Non-mutating production smoke tests
+The official Vercel domain was fetched without submitting forms or mutating state:
+- `GET /api/health` returned `status=ok`, `database=connected`.
+- `GET /api/ready` returned `status=ready`, `database=connected`.
+- `GET /api/admin/bootstrap/status` returned `available=false`, `ownerExists=true`, `rotationRequired=false`. No login, bootstrap or credential operation was attempted.
+- Page content was successfully extracted for the homepage, About, projects, organizations, EduNivora, WAYNAH detail, credentials, credential detail, skills, research, labs, diaries and English projects.
+- `/institutions` returned a 404 from the current canonical production alias, even though the route file exists in current main. This is a confirmed live mismatch; the exact cause has not been proven. It is consistent with the alias pointing to an earlier commit than current main.
+
+No state-changing API was called.
+
 ### Important separation
 - PR #163's Vercel check success is not a production deployment.
 - A successful CI run on a non-main feature branch is not a main/production verification.
@@ -191,8 +201,8 @@ The current main HEAD `23854200...` has Vercel status checks reporting a build-r
 | Database tables and ledger | VERIFIED | Read-only counts and full migration IDs captured |
 | Schema data dictionary | PARTIALLY VERIFIED | [Live schema dictionary](../database/SCHEMA_DICTIONARY_2026-12-18.md) generated from read-only catalogs: Production 31 tables / 239 columns / 100 constraints / 73 indexes; Staging 40 tables / 416 columns / 139 constraints / 92 indexes. Sensitivity, retention and public/private classifications still require review |
 | Migration source reconciliation | PARTIALLY VERIFIED | Duplicate 0006 confirmed; all SQL file checksums/source mappings still required |
-| Admin owner readiness | NOT VERIFIED | Safe auth status and owner recovery acceptance |
-| Vercel production commit | PARTIALLY VERIFIED | Deployment metadata captured; public smoke test and exact current serving commit need confirmation |
+| Admin owner readiness | PARTIALLY VERIFIED | Safe bootstrap status confirms an owner exists and rotation is not required; actual login/owner recovery acceptance remains untested |
+| Vercel production commit | PARTIALLY VERIFIED | Alias metadata identifies commit 236fca; read-only health/readiness passed, but /institutions returned 404 and current main is not confirmed deployed |
 | GitHub CI baseline | VERIFIED AS FAILING | Run 50125680935 and exact failing step captured |
 | Backup and restore drill | NOT VERIFIED | Isolated restore and data/application validation |
 | Accessibility baseline | PARTIALLY VERIFIED | Browser evidence exists in older PRs; current main full audit required |
