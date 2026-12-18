@@ -173,6 +173,13 @@ A later production-target deployment `dpl_45ySYhBMUcEE3BFddnaCwrFGW1aj` for comm
 
 The current main HEAD `23854200...` has Vercel status checks reporting a build-rate-limit failure. No successful deployment for that exact main HEAD was established in this snapshot. The official site and API were not successfully smoke-tested through the public web fetch path in this inspection; therefore live route readiness is UNVERIFIED here.
 
+### Render legacy infrastructure
+A read-only Render inventory returned 23 services: 16 M.GH.AL/portfolio services, three DEBWAN LIVE services, two ALNASR previews and two academic-system services. Twenty-two are not suspended and one DEBWAN football web service is suspended. All 16 M.GH.AL services are configured for auto-deploy.
+
+The `mghal-official` Render Static Site tracks `main`, auto-deploys, and has a live deployment on the exact current main SHA `23854200...`. A read-only fetch shows it serves the legacy static `public/index.html` experience and declares the Vercel domain as canonical. This is a second public deployment path, not the same Next.js App Router rendering path as Vercel.
+
+The active `mghal-node-api-preview` Render service tracks `feat/node-postgres-backend-2026-11-08`; its environment variable names include `DATABASE_URL` and `OWNER_BOOTSTRAP_TOKEN` (values were not accessed). The target database scope is unknown and requires owner verification. DEBWAN LIVE also has active Render API/preview services. No Render service was modified, suspended or deleted. See [Render legacy infrastructure inventory](../operations/RENDER_LEGACY_INFRASTRUCTURE_INVENTORY_2026-12-18.md).
+
 ### Non-mutating production smoke tests
 The official Vercel domain was fetched without submitting forms or mutating state:
 - `GET /api/health` returned `status=ok`, `database=connected`.
@@ -202,7 +209,7 @@ No state-changing API was called.
 | Schema data dictionary | PARTIALLY VERIFIED | [Live schema dictionary](../database/SCHEMA_DICTIONARY_2026-12-18.md) generated from read-only catalogs: Production 31 tables / 239 columns / 100 constraints / 73 indexes; Staging 40 tables / 416 columns / 139 constraints / 92 indexes. Sensitivity, retention and public/private classifications still require review |
 | Migration source reconciliation | PARTIALLY VERIFIED | Duplicate 0006 confirmed; all SQL file checksums/source mappings still required |
 | Admin owner readiness | PARTIALLY VERIFIED | Safe bootstrap status confirms an owner exists and rotation is not required; actual login/owner recovery acceptance remains untested |
-| Vercel production commit | PARTIALLY VERIFIED | Alias metadata identifies commit 236fca; read-only health/readiness passed, but /institutions returned 404 and current main is not confirmed deployed |
+| Vercel production commit | PARTIALLY VERIFIED | Alias metadata identifies commit 236fca; read-only health/readiness passed, but /institutions returned 404 and current main is not confirmed deployed. Render mghal-official serves main through a legacy static entry point |
 | GitHub CI baseline | VERIFIED AS FAILING | Run 50125680935 and exact failing step captured |
 | Backup and restore drill | NOT VERIFIED | Isolated restore and data/application validation |
 | Accessibility baseline | PARTIALLY VERIFIED | Browser evidence exists in older PRs; current main full audit required |
