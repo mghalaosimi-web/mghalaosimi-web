@@ -11,10 +11,10 @@ import styles from './contact.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
  const en = (await cookies()).get('portfolio-locale')?.value === 'en';
- const title=en?'Professional Contact | canonicalIdentity.names.en':'التواصل المهني | canonicalIdentity.names.arCommon';
+ const title=en?`Professional Contact | ${canonicalIdentity.names.en}`:`التواصل المهني | ${canonicalIdentity.names.arCommon}`;
  const description=en
-  ?'Connect with canonicalIdentity.names.en about software engineering, enterprise systems, applied AI, and professional collaboration.'
-  :'تواصل مع canonicalIdentity.names.arCommon بشأن هندسة البرمجيات والأنظمة المؤسسية والذكاء الاصطناعي التطبيقي والتعاون المهني.';
+  ?`Connect with ${canonicalIdentity.names.en} about software engineering, enterprise systems, applied AI, and professional collaboration.`
+  :`تواصل مع ${canonicalIdentity.names.arCommon} بشأن هندسة البرمجيات والأنظمة المؤسسية والذكاء الاصطناعي التطبيقي والتعاون المهني.`;
  return {
   title,
   description,
