@@ -60,7 +60,8 @@ export default {
    return Response.redirect(target.toString(),302);
   };
   const actor=async()=>{const raw=request.headers.get("Authorization")||"",t=raw.startsWith("Bearer ")?raw.slice(7):"";if(!t||t.length>200)return null;return q("SELECT u.id,u.email FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1",await hash(t),new Date().toISOString()).first()};
-  const admin=path.startsWith("/api/admin/")||(path==="/api/diaries"&&method==="POST");
+  const diaryEditMatch=path.match(/^\/api\/diaries\/([0-9a-f-]{36})$/i);
+  const admin=path.startsWith("/api/admin/")||(path==="/api/diaries"&&method==="POST")||(!!diaryEditMatch&&method==="PATCH");
   const setupRoute=path==="/api/admin/bootstrap/status"||path==="/api/admin/bootstrap"||path==="/api/admin/bootstrap/rotate"||path==="/api/admin/auth/login";
   const resources={
    projects:{table:"projects",cols:["id","slug","name","name_ar","locale","short_description","short_description_ar","description","description_ar","status","repository_url","live_url","cover_media_id","started_at","completed_at","sort_order","is_published","created_at","updated_at"],fields:["slug","name","name_ar","locale","short_description","short_description_ar","description","description_ar","status","repository_url","live_url","cover_media_id","started_at","completed_at","sort_order","is_published"],permission:"content"},
@@ -197,6 +198,31 @@ export default {
     [id,slug,title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null,projectSlug||null]
    );
    return out(result.rows[0],201);
+  }
+  if(diaryEditMatch&&method==="PATCH"){
+   if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");
+   if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");
+   const b=await json(),allowedKeys=["title","body","tag","location","imageUrl","isStory","mediaType","isReel","projectUrl"];
+   if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(b).some(key=>!allowedKeys.includes(key)))return fail(400,"VALIDATION_ERROR","Invalid diary update payload");
+   const title=typeof b.title==="string"?b.title.trim():"";
+   const body=typeof b.body==="string"?b.body.trim():"";
+   const tag=typeof b.tag==="string"?b.tag:"";
+   const location=typeof b.location==="string"?b.location.trim():"";
+   const imageUrl=typeof b.imageUrl==="string"?b.imageUrl.trim():"";
+   const isStory=b.isStory===true;
+   const mediaType=b.mediaType==="video"?"video":"image";
+   const isReel=b.isReel===true;
+   const projectUrl=typeof b.projectUrl==="string"?b.projectUrl.trim():"";
+   const projectSlug=projectUrl.match(/^\/projects\/([a-z0-9-]+)(?:\/|$)/)?.[1]||"";
+   if(title.length<2||title.length>160||body.length<1||body.length>8000||!["يوميات","تطوير","مشاريع"].includes(tag)||location.length>160||typeof b.isStory!=="boolean"||(b.mediaType!==undefined&&!["image","video"].includes(b.mediaType))||(b.isReel!==undefined&&typeof b.isReel!=="boolean"))return fail(400,"VALIDATION_ERROR","Check title, body, tag, location and media fields");
+   if(imageUrl&&(!imageUrl.startsWith("/")||imageUrl.startsWith("//")||imageUrl.includes("\\")||imageUrl.length>500))return fail(400,"VALIDATION_ERROR","Media URL must be a same-site absolute path");
+   if(projectUrl&&(!projectUrl.startsWith("/")||projectUrl.startsWith("//")||projectUrl.includes("\\")||projectUrl.length>300))return fail(400,"VALIDATION_ERROR","Project URL must be a same-site absolute path");
+   const result=await env.DB.query(
+    'UPDATE daily_posts SET title=$1,body=$2,tag=$3,location=$4,image_url=$5,is_story=$6,media_type=$7,is_reel=$8,project_url=$9,project_slug=$10 WHERE id=$11 RETURNING id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug"',
+    [title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null,projectSlug||null,diaryEditMatch[1]]
+   );
+   if(!result.rows.length)return fail(404,"DIARY_NOT_FOUND","Diary not found");
+   return out(result.rows[0]);
   }
   const diaryLikeMatch=path.match(/^\/api\/diaries\/([0-9a-f-]{36})\/like$/i);
   if(diaryLikeMatch&&method==="POST"){
