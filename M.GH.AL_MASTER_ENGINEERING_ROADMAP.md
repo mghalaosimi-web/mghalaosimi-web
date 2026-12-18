@@ -3,8 +3,8 @@
 ### المرجع الهندسي والاستراتيجي الوحيد للمشروع
 
 > **DOCUMENT ID:** MGHAL-MASTER-ROADMAP-001  
-> **VERSION:** 1.0.0  
-> **STATUS:** CANONICAL PROJECT GOVERNANCE DOCUMENT — OWNER REVIEW REQUIRED  
+> **VERSION:** 2.0.0  
+> **STATUS:** OWNER-DIRECTED UNIFIED MASTER EXECUTION ROADMAP — PR INTEGRATION PENDING  
 > **ISSUED:** 2026-12-18  
 > **PROJECT OWNER:** Mohammed Ghaleb Alaosimi — محمد غالب العصيمي  
 > **PROGRAM:** M.GH.AL Engineering Excellence & Digital Identity Program  
@@ -28,7 +28,9 @@ Once formally accepted by the owner and integrated into the agreed project basel
 5. This document does not claim that planned capabilities already exist. The baseline matrix explicitly distinguishes implemented, partially implemented, unverified, and missing work.
 6. No approval of this document automatically authorizes a merge, production deployment, database migration, secret change, infrastructure deletion, or destructive action.
 
-**Canonicality rule:** after approval, update this file rather than creating another parallel master plan. Other documents may contain detailed specifications, audit evidence, API contracts, runbooks, or test reports, but must link back to this document and must not redefine the overall roadmap.
+**Canonicality rule:** this file is the single governing roadmap for the unified M.GH.AL platform. The personal, academic, and interactive platform requirements are incorporated here and are no longer a parallel execution plan. Supporting documents remain evidence or detailed specifications and must link back here.
+
+**Owner-directed execution rule:** prioritize producing working software. Avoid repetitive full test campaigns during implementation; perform the coordinated final verification in Phase 17. Use lightweight diagnostic checks only when needed to unblock a concrete coding issue or prevent an obvious unsafe change.
 
 ---
 
@@ -98,14 +100,19 @@ Only links that belong to the owner or are explicitly authorized for public disp
 
 ## 2.1 Product definition
 
-M.GH.AL is a **single-owner, bilingual, data-driven Personal Digital Identity and Technology Ecosystem Platform**.
+M.GH.AL is a **single-owner, bilingual, data-driven Personal, Academic, Professional, and Interactive Life Platform** within the M.GH.AL Technology Ecosystem.
 
-It has four connected responsibilities:
+It has seven connected responsibilities:
 
-1. **Identity platform:** the trusted public reference for the owner's biography, education, professional profile, credentials, skills, research, and contact information.
-2. **Portfolio and project registry:** a structured catalogue of software projects, live products, repositories, documentation, technologies, ownership, collaborators, versions, and evidence.
-3. **Ecosystem directory:** a clear representation of organizations, institutions, initiatives, products, repositories, and their relationships without conflating ownership or affiliation.
-4. **Private management system:** a protected administrative environment for maintaining supported content, media, records, publication, and platform operations.
+1. **Personal life archive:** public owner-authored journals, memories, ideas, reflections, events, goals, milestones, and life timeline.
+2. **Publishing and interaction platform:** posts, stories, articles, photos, comments, replies, reactions, sharing, bookmarks, notifications, and public engagement.
+3. **Academic and university workspace:** academic terms, subjects, lectures, notes, learning resources, assignments, exams, projects, progress, and university contributions.
+4. **Projects and activities registry:** personal and academic projects, initiatives, tasks, events, meetings, teams, and documented outcomes.
+5. **Research and participation platform:** surveys, polls, suggestions, responses, analysis, reports, research, and publications.
+6. **Professional identity and ecosystem directory:** biography, education, credentials, skills, organizations, institutions, repositories, products, and verified relationships.
+7. **Unified management system:** one owner-controlled interface for creating, organizing, publishing, searching, and maintaining all supported domains.
+
+The platform is not a conventional static portfolio. It is a structured public identity layer, personal life archive, interactive publishing system, academic workspace, project/activity registry, and central management interface for the M.GH.AL ecosystem.
 
 ## 2.2 Strategic outcome
 
@@ -148,70 +155,72 @@ This principle does not mean every existing static asset or page must be convert
 
 ## 3.1 Public platform scope
 
-The public experience includes, as applicable to the verified route structure:
+The public experience includes:
 
-- Home and official identity.
-- About and biography.
-- Skills and competencies.
-- Projects catalogue and project details.
-- Organizations directory and organization profiles.
-- Institutions directory and institutional profiles.
-- Credentials / certificates archive and individual credential pages.
-- Labs and technical work.
-- Research and publications.
-- Photos and approved media gallery.
-- Contact.
-- Diaries / daily posts where approved.
-- Public professional links.
-- Downloadable CV and approved documents.
-- Public search, metadata, sitemap, and structured data.
-- Language switching and localized content.
+- Home, official identity, biography, education, skills, and professional profile.
+- Personal journal, daily entries, memories, ideas, reflections, goals, milestones, and life timeline.
+- Posts, stories, articles, announcements, quotations, and public updates.
+- Comments, replies, reactions, share links, and public engagement summaries.
+- Academic terms, subjects, lectures, notes, learning resources, assignments, exams, and academic progress.
+- College participation, committees, student representation, volunteering, initiatives, and documented contributions.
+- Projects, activities, tasks, events, meetings, teams, and public outcomes.
+- Surveys, polls, voting, suggestions, public survey pages, and privacy-safe aggregate results.
+- Photos, albums, videos, memories, and approved media archives.
+- Achievements, credentials, certificates, awards, documents, reports, research, and publications.
+- Unified chronological feed and independent domain archives.
+- Calendar items, goals, and owner-approved periodic reports.
+- Organizations, institutions, repositories, products, and ecosystem relationships.
+- Contact, CV, public professional links, search, metadata, sitemap, structured data, and Arabic/English localization.
 
-## 3.2 Private management scope
+## 3.2 Owner management and content center
 
-The private management system is expected to cover the following domains, subject to actual code and database verification:
+The owner management system is the central creation and administration workspace. It covers:
 
-1. Overview and operational status.
-2. Owner identity and aliases.
-3. Profile and CV records.
-4. Projects and project versions.
-5. Organizations and institutional entities.
-6. Repositories and external references.
-7. Credentials and evidence.
-8. Education and academic records.
-9. Skills and skill evidence.
-10. Experience and activities.
-11. Research projects and publications.
-12. Labs and technical artifacts.
-13. Photos, media, and documents.
-14. Articles, diaries, and editorial content.
-15. Localization and translation completeness.
-16. SEO and public metadata.
-17. Contact inbox and moderation.
-18. Followers, consent, and engagement records.
-19. Analytics and reporting.
-20. Administrative users, roles, and permissions.
-21. Revision history and audit logs.
-22. Integrations and synchronization jobs.
-23. Platform settings and operational controls.
+1. Dashboard and unified activity overview.
+2. Owner identity, profile, and CV.
+3. Journals, posts, stories, articles, and announcements.
+4. Media library, albums, photos, videos, and documents.
+5. Academic years, terms, subjects, lectures, notes, assignments, exams, and progress.
+6. College contributions, committees, activities, volunteering, and evidence.
+7. Projects, tasks, milestones, participants, and deliverables.
+8. Events, meetings, schedules, minutes, decisions, and follow-up tasks.
+9. Teams, groups, members, responsibilities, and shared records.
+10. Surveys, questions, options, responses, polls, votes, suggestions, and analysis.
+11. Achievements, credentials, awards, certificates, and issuer evidence.
+12. Research, publications, references, reports, and reproducibility records.
+13. Unified feed, domain archives, filters, and search.
+14. Calendar, reminders, tasks, goals, and progress.
+15. Comments, replies, reactions, moderation, reports, and notifications.
+16. Publishing defaults, SEO metadata, canonical URLs, sitemap, and structured data.
+17. Organizations, institutions, repositories, and ecosystem relationships.
+18. Localization and translation completeness.
+19. Daily, weekly, monthly, semester, yearly, and custom reports with exports.
+20. Analytics, permissions, audit history, integrations, and operational controls.
 
-A domain is not considered fully managed merely because a navigation tab or a static form exists. It must have validated persistence, authorization, correct public/private behavior, error handling, and tests.
+## 3.3 Unified publishing and visibility rules
 
-## 3.3 Explicitly out of scope unless separately approved
+1. Owner-authored content is public and published immediately by default after successful validation and persistence.
+2. The owner does not need to repeat a publish action for ordinary content items.
+3. Every item has one canonical record and, where appropriate, one stable public URL.
+4. The same record can appear in its domain archive, related project/subject/event views, and unified feed without creating duplicate content rows.
+5. Every domain has its own public landing page/archive where useful, while the homepage/feed aggregates recent published records.
+6. Public content is eligible for discovery and indexing; search engines make the final indexing decision.
+7. The owner may explicitly select a non-public or scheduled state for exceptional cases, but this is not the default.
+8. Visitor-submitted comments, survey answers, uploaded files, and interaction data have separate visibility, consent, moderation, and retention rules.
+9. Secrets, authentication data, private contact details, security events, internal audit records, and third-party personal data are never public content.
+10. Public APIs, sitemaps, feeds, and reports must exclude private submissions and internal records.
 
-- Public self-service account registration.
+## 3.4 Explicitly out of scope unless separately approved
+
+- Multi-owner general-purpose social networking or public self-service account registration; interaction remains centered on the owner's published content and the identity model defined in Phase 1.
 - Multi-tenant SaaS administration.
 - Public subscriptions, payments, or memberships.
-- General social network functionality.
 - Unnecessary microservices.
 - Replacing the current hosting/database stack without evidence.
-- Recreating Cloudflare D1.
-- Reintroducing legacy Worker/D1 production architecture.
+- Recreating Cloudflare D1 or reintroducing retired legacy architecture.
 - Rebuilding the website from scratch.
-- Exposing private institutional, beneficiary, or internal project data.
+- Exposing private institutional, visitor, respondent, or internal project data.
 - Claiming formal standards certification without independent assessment.
-
----
 
 # 4. BASELINE — WHAT EXISTS TODAY AND WHAT DOES NOT
 
@@ -491,6 +500,22 @@ The public website and Node.js API remain a coherent Next.js deployment on Verce
 
 This is a logical domain list, not a requirement to create one database table per item. The final relational model must be normalized based on real use cases and existing schema.
 
+ 
+Additional owner-life platform domains required by this unified roadmap:
+
+- Personal journal and life timeline.
+- Posts, stories, articles, announcements, and social interactions.
+- Comments, threaded replies, reactions, bookmarks, shares, and notifications.
+- Academic terms, subjects, lectures, notes, resources, assignments, exams, and progress.
+- College contributions, committees, student representation, volunteering, and participation evidence.
+- Project tasks, activities, events, meetings, teams, and group collaboration.
+- Surveys, survey questions/options/responses/answers, polls, votes, suggestions, and analysis.
+- Albums, media assets, memories, and document archive.
+- Calendar, reminders, tasks, goals, and progress.
+- Unified feed, domain archives, periodic summaries, and report exports.
+
+These modules share common identity, content, media, relationship, publication, search, and audit primitives. Domain-specific records are introduced where structured fields or lifecycle behavior require them.
+
 ---
 
 # 6. DATA ARCHITECTURE & GOVERNANCE
@@ -766,6 +791,60 @@ Support:
 Avoid duplicating the same story as an article, diary, and project update without canonical relationships.
 
 ---
+
+
+
+## 7.11 Personal journal and life archive
+
+Support daily entries, notes, ideas, reflections, important events, memories, experiences, lessons, goals, plans, milestones, and life updates. Each record supports title, body, event date, publication timestamp, stable slug, category, tags, language, optional location, attachments, and links to related projects, events, academic terms, or achievements. It receives a public detail page and appears in the chronological archive and unified feed without duplicating the record.
+
+## 7.12 Posts, stories, articles, and announcements
+
+Support text posts, image posts, multi-image posts, stories, long-form articles, updates, announcements, quotations, proposals, experiences, and project/academic activity posts. Use shared content identity with typed extensions, safe rich text/links, media attachments, stable URLs for persistent content, optional story expiry, relationships to projects/subjects/events, bilingual metadata, and immediate public publication by default.
+
+## 7.13 Social interaction and moderation
+
+Support likes and extensible reactions, comments, threaded replies, mentions where supported, share links/counters, owner-private bookmarks, optional follows/subscriptions, notifications, moderation, abuse reporting, and rate limits. Phase 1 must define the interaction identity model without silently introducing public account registration. Anonymous or authenticated interactions require explicit privacy and abuse controls.
+
+## 7.14 Academic life management
+
+Support academic years, levels, semesters/terms, subjects/courses, codes, descriptions, instructors when evidenced, references, resources, lectures, summaries, notes, concepts, terminology, questions, reviews, assignments, coursework projects, exams, deadlines, completion states, and results only when supplied. Model Term → Subjects; Subject → Lectures/Notes/Resources/Assignments/Exams; Assignment → Due date/Status/Deliverables/Evidence; Term → Progress summary/archive. Never invent grades, instructors, outcomes, or attendance.
+
+## 7.15 College participation and contributions
+
+Create one record per documented contribution: student representation, committee work, meetings, event organization, coordination, student initiatives, academic/scientific contributions, volunteering, assistance, proposals, problem-solving, and university projects. Each record supports title, description, type, date, institution/department, owner's role, optional participants/teams, evidence/media, outcomes, and related event/project/post links.
+
+## 7.16 Projects, activities, tasks, events, and teams
+
+Extend projects with ideas, status, initiatives, tasks, milestones, meetings, participants, files, reports, surveys, outcomes, and progress. Events/meetings support title, description, date/time, location, organizer, participants, agenda, minutes, decisions, follow-up tasks, media, and post-event report. Teams/groups support purpose, members, responsibilities, tasks, discussions, shared files, meetings, activities, and collective achievements, with consent-aware visibility.
+
+## 7.17 Surveys, polls, voting, and suggestions
+
+Surveys support title, purpose, description, instructions, target audience, start/end dates, share URL, related project/subject/event, and participation rules. Question types include short/long text, single/multiple choice, dropdown, numeric/rating scale, yes/no, date, and safe file upload. Responses support timestamps, configurable duplicate prevention, anonymous/identified mode, review, export, and retention. Polls support options, eligibility, voting rules, dates, result visibility, and related records. Suggestions support submission, review, owner response, and optional voting. Analysis includes counts, percentages, distributions, comparisons, charts, text summaries, and exports. Raw respondent data is not public by default.
+
+## 7.18 Media, albums, memories, and document archive
+
+Support photos, multi-image albums, video, audio, event/academic/project media, memory collections, and reusable attachments. Each asset has canonical metadata including source/owner, MIME type, size, dimensions/duration, checksum, storage location, accessibility text, language, date, tags, visibility, and linked records. Reuse assets rather than duplicating binaries. Documents support PDF, office files, presentations, images, audio/video, academic documents, meeting minutes, reports, research, and project files. Public download requires owner-approved visibility.
+
+## 7.19 Unified feed and domain archives
+
+The unified feed is a chronological projection of canonical records, not a second content store. It aggregates published journals, posts, active stories, photos/albums, college contributions, activities, projects, surveys/polls, achievements, events, reports, and platform updates. Each record appears once per feed query and links to its canonical detail page. Filters include domain, type, date, project, subject, event, and tag. Each domain retains its own archive. Ordering and cursor pagination must be deterministic.
+
+## 7.20 Reports, calendar, tasks, goals, and dashboard
+
+Generate daily, weekly, monthly, semester, yearly, and custom-period reports from recorded data only. Reports may include additions, activities, achievements, project progress, academic participation, posts, media, events, survey results, engagement aggregates, completed goals, and remaining tasks. Calendar/planning supports personal and academic calendars, exams, assignment deadlines, events, meetings, milestones, tasks, goals, progress, and reminders. Dashboard summarizes latest content, journals/posts, upcoming calendar items, tasks, active projects, academic subjects, contributions, surveys, achievements, feed highlights, and quick-create actions. All metrics derive from real records.
+
+## 7.21 Content creation center and extensibility
+
+Provide one owner-facing creation center with type-specific forms for journals, posts, stories, albums, subjects, lectures, notes, assignments, college contributions, activities, projects, surveys, polls, events, achievements, documents, and reports. Use reusable form primitives and typed contracts. New types require controlled domain extensions and renderer/route registration, not a platform redesign.
+
+## 7.22 Publishing, search, and indexing
+
+On successful save of owner-authored public content: persist the canonical record; assign stable identifier/slug; publish immediately; show it in its domain archive and unified feed; revalidate affected pages/caches; generate canonical metadata and language alternates; add eligible pages to sitemap; emit semantically valid structured data; maintain internal discovery links and revision history. Search engines decide whether to index pages. Private submissions and internal records must never appear in public feeds, APIs, or sitemaps.
+
+## 7.23 AI-assisted organization and reporting
+
+AI may prepare periodic summaries, classify content, summarize lecture notes, analyze survey text, extract statistics, discover related content, search the archive, and draft reports. Outputs must be traceable to source records and must never invent activities, results, grades, participation, achievements, citations, or project progress. AI cannot autonomously publish or alter source records.
 
 # 8. ADMINISTRATION, AUTHENTICATION & AUTHORIZATION
 
@@ -1053,99 +1132,80 @@ Scoring rule: no score without evidence. A planned feature receives no implement
 
 The following sequence governs all work. Dependencies may allow parallel research or documentation, but production-impacting work must respect the phase gates.
 
-## PHASE 0 — BASELINE, REPOSITORY RECONCILIATION & EVIDENCE FREEZE
+## PHASE 0 — MINIMUM SAFE BASELINE & WORK-PRESERVATION
+
 **Priority:** P0  
-**Goal:** Establish the exact current state before changing anything.
+**Goal:** Understand enough of the current source and dependencies to begin implementation without overwriting unique work or making blind data changes.
 
 Tasks:
-1. Record the current `main` HEAD SHA and timestamp.
-2. Record the actual Vercel Production deployment and associated commit.
-3. Enumerate all branches, including pagination.
-4. Compare every non-main branch with main.
-5. Classify branch-only files and commits.
-6. Enumerate all open PRs and their head/base branches.
-7. Identify PR dependency chains and overlapping file changes.
-8. Classify merged, closed, stale, superseded, blocked and unique work.
-9. Inspect current repository tree and route map.
-10. Inspect public and admin pages.
-11. Inspect API route handlers and backend modules.
-12. Inspect package scripts, workflows, dependencies and runtime versions.
-13. Run current typecheck, lint, tests and production build where safe.
-14. Record exact pass/fail outputs.
-15. Inspect the latest production routes with non-mutating smoke tests.
-16. Capture screenshots at 375px and 1440px for key routes, Arabic/English and light/dark where supported.
-17. Read Neon schema and migration ledger read-only.
-18. Inventory every SQL migration source and checksum.
-19. Inspect database connection and deployment environment metadata without reading secret values.
-20. Verify admin-owner readiness through safe status endpoints.
-21. Inspect credential, project, organization, institution, media and research inventories.
-22. Record SEO, sitemap and Search Console status.
-23. Establish accessibility and performance baselines.
-24. Create the evidence-backed gap register.
-
-Hosting-provider retirement, service migration, domain transfer, and removal of legacy hosting dependencies are tracked as a separate approved workstream; they are not Phase 0 acceptance tasks.
+1. Record current `main` HEAD and active PR heads.
+2. Record latest known production deployment reference without initiating deployment.
+3. Identify branches and open PRs overlapping the next implementation area.
+4. Preserve unique work and avoid overwriting unmerged changes.
+5. Inspect only repository files, routes, APIs, modules, and data contracts needed for the next implementation slice.
+6. Read relevant database schema and migration-ledger information read-only before planning data changes.
+7. Identify implementation state and dependencies of the next product module.
+8. Record critical blockers and high-risk conflicts in the execution ledger.
+9. Continue broader branch/PR/schema reconciliation alongside implementation; it must not block unrelated, dependency-ready work.
+10. Create/update task registry and map implementation tasks to this unified roadmap.
 
 Deliverables:
-- `BASELINE_REPORT.md`
-- `BRANCH_RECONCILIATION.csv` or equivalent structured report
-- `PR_DISPOSITION_REGISTER.md`
-- `ROUTE_AND_FEATURE_INVENTORY.md`
-- `DATABASE_SCHEMA_INVENTORY.md`
-- `MIGRATION_SOURCE_INVENTORY.md`
-- `QUALITY_BASELINE.md`
-- `RISK_REGISTER.md`
+- Current source/branch reference.
+- Next-slice dependency notes.
+- Updated execution ledger and task registry.
+- Critical blocker list.
 
 Exit gate:
-No critical branch or production work is overwritten, discarded, or assumed integrated. Unknowns are explicitly labeled. The baseline evidence pack is frozen and versioned; repeated unchanged baseline suites are not required during every later phase.
+The minimum source, branch, and data context needed for the next implementation slice is understood and recorded. No unique work is overwritten or discarded. Remaining reconciliation continues alongside software development.
 
-### Phase 0 test policy — one-time baseline, targeted regression thereafter
+### Unified testing policy — final acceptance at the end
 
-Phase 0 establishes the initial quality baseline for the existing system. Its comprehensive suite is run once against the frozen baseline candidate and its exact commit is recorded with logs and artifacts.
+Prioritize implementation throughput. Do not run comprehensive test campaigns at Phase 0 or repeat broad test suites at every phase.
 
-After Phase 0:
-1. Do not rerun the entire Phase 0 suite merely because a new phase begins.
-2. For each implementation unit, run only the tests that cover changed code, affected contracts, dependent modules, and identified risks.
-3. Run shared smoke tests for critical public journeys and protected administration whenever a change can affect them.
-4. Run the relevant security, accessibility, SEO, performance, migration, or recovery checks when the change touches those areas; do not run unrelated expensive checks.
-5. If a change exposes a defect in an earlier baseline area, add a focused regression test and fix it in the current phase. Reopen the baseline gate only if the defect invalidates the frozen baseline or creates a systemic safety/reliability concern.
-6. At the end of the program, run one integrated acceptance suite across all critical journeys and quality domains, including restore/recovery evidence, before release acceptance.
-7. A later test run supersedes an earlier result only for the same tested scope and exact commit/environment; it does not erase historical evidence.
-8. Keep a test evidence ledger: test ID, purpose, command/workflow, commit SHA, environment, result, artifacts, failures, and whether the check is baseline, change-focused, or final acceptance.
+During implementation:
+1. Do not schedule routine full-suite, full-browser, full-responsive, accessibility, performance, SEO, or regression campaigns at every phase.
+2. Focus engineering time on implementing approved requirements and recording exact files, migrations, contracts, and dependencies changed.
+3. Use lightweight diagnostic checks only when needed to resolve a blocking coding error or prevent an obviously unsafe change from propagating. These are not phase acceptance gates.
+4. Do not mark a feature as fully tested or accepted merely because it was implemented.
+5. Keep a concise list of test scenarios, changed contracts, known defects, and release risks for final acceptance.
+6. At the end of implementation, run one coordinated acceptance campaign on the exact release candidate: unit/integration/API/E2E, database/migration validation, security, authorization, privacy, accessibility, responsive RTL/LTR, SEO/sitemap/canonical/structured data, performance, backup/restore, and critical user journeys.
+7. Fix release-blocking findings, rerun only affected checks, then perform final integrated acceptance and production-readiness review.
 
-This policy prevents repeated full-suite work while preserving regression protection. A green baseline is not a permanent guarantee: code changes require proportionate, targeted verification.
+Features remain marked `IMPLEMENTED — FINAL VERIFICATION PENDING` until the end-of-program acceptance campaign is complete.
 
-## PHASE 1 — PRODUCT REQUIREMENTS & ARCHITECTURE SPECIFICATION
-**Goal:** Convert the product vision into implementable contracts.
+## PHASE 1 — UNIFIED PRODUCT REQUIREMENTS & ARCHITECTURE
+
+**Goal:** Convert both original plans into one implementable product and architecture contract.
 
 Tasks:
-1. Confirm product scope and exclusions.
-2. Define domain boundaries and ownership.
-3. Define public/private data classification.
-4. Define all supported content types.
-5. Define role and permission matrix.
-6. Define publication lifecycle.
-7. Define localization model.
-8. Define media lifecycle.
-9. Define integration boundaries.
-10. Define public API contracts.
-11. Define admin API contracts.
-12. Define caching and invalidation.
-13. Define search behavior.
-14. Define audit/revision model.
-15. Specify the independent admin static-host contract: exact API origin, exact-origin CORS allow-list, noindex/security headers, no API/data bindings on the Worker, and a tested rollback path.
-15. Define backup and recovery model.
-16. Record Architecture Decision Records.
+1. Confirm the complete unified product scope and exclusions.
+2. Define domain boundaries, shared services, and ownership.
+3. Define public/private classification for owner content, visitor submissions, and system records.
+4. Define all supported content types and their relationships.
+5. Define the identity and interaction model for comments, reactions, surveys, and polls without assuming public account registration.
+6. Define immediate-publication defaults and exceptional visibility states.
+7. Define one canonical content identity and the unified-feed projection.
+8. Define domain archives, permanent URLs, localization, and media lifecycle.
+9. Define academic years, terms, subjects, lectures, notes, assignments, exams, and progress relationships.
+10. Define college contributions, projects, activities, tasks, events, meetings, teams, and participants.
+11. Define survey/poll question types, response rules, anonymity, duplicate prevention, retention, and result visibility.
+12. Define reporting, calendar, reminders, goals, dashboard metrics, and exports.
+13. Define moderation, notifications, rate limits, abuse controls, and privacy boundaries.
+14. Define public/admin API contracts, caching, invalidation, search, SEO, sitemap, and structured data.
+15. Define audit/revision history, media/document metadata, extensibility, and recovery model.
+16. Record Architecture Decision Records and implementation dependencies.
 
 Deliverables:
-- Product Requirements Specification.
-- Domain Model.
-- API Contracts.
-- Permission Matrix.
-- Content Lifecycle Specification.
-- ADR register.
+- Unified Product Requirements Specification.
+- Domain Model and Content Type Registry.
+- API and interaction contracts.
+- Visibility and permission matrix.
+- Publication/feed/archive specification.
+- Academic, survey, event, and reporting specifications.
+- Architecture Decision Records.
 
 Exit gate:
-No unresolved P0 architectural ambiguity for the next implementation unit.
+The next implementation unit has clear data contracts, visibility rules, and dependencies. Lower-priority details may be refined when their implementation slice is reached without blocking unrelated modules.
 
 ## PHASE 2 — REPOSITORY GOVERNANCE & ENGINEERING FOUNDATION
 **Goal:** Make the current codebase safe to evolve.
@@ -1236,8 +1296,8 @@ No unauthorized operation succeeds; owner recovery is secure and demonstrably us
 Tasks:
 1. Dashboard overview based on actual data.
 2. Common validation and form patterns.
-3. Draft/review/approval/publish lifecycle.
-4. Preview rendering.
+3. Immediate public publication for owner-authored content after successful validation.
+4. Explicit optional scheduled/non-public states only when the owner chooses them.
 5. Revision history.
 6. Soft delete and restore.
 7. Search, filters and ordering.
@@ -1305,7 +1365,7 @@ Tasks:
 Exit gate:
 The same entity has one canonical record, and every relationship is accurately typed and attributable.
 
-## PHASE 10 — CREDENTIALS, EDUCATION & SKILLS
+## PHASE 10 — CREDENTIALS, ACADEMIC LIFE & SKILLS
 **Goal:** Provide a reliable professional and academic record.
 
 Tasks:
@@ -1345,7 +1405,7 @@ Tasks:
 Exit gate:
 Research outputs can be reproduced from recorded source and method evidence; no unpublished/private work is exposed.
 
-## PHASE 12 — LABS, MEDIA, DIARIES & STORIES
+## PHASE 12 — PERSONAL LIFE, PUBLISHING, MEDIA & INTERACTION
 **Goal:** Complete the technical-work and editorial layers.
 
 Tasks:
@@ -1363,6 +1423,33 @@ Tasks:
 
 Exit gate:
 Artifacts and editorial content have reliable source, visibility, version and publication state.
+
+### Additional Phase 10 implementation scope — academic life
+
+- Academic years, levels, semesters/terms, and historical academic archives.
+- Subject/course catalog with codes, descriptions, instructors where verified, references, and resources.
+- Lecture records, summaries, notes, concepts, terminology, study questions, and attached files.
+- Assignments, coursework projects, exams, due dates, completion states, and results only when provided.
+- Academic progress and semester summaries.
+- College contributions and participation records: student representation, committees, meetings, event organization, volunteering, initiatives, academic contributions, and evidence.
+- Link academic records to projects, events, teams, posts, media, and reports without duplicating records.
+
+### Additional Phase 12 implementation scope — personal life and interactive platform
+
+- Personal journal entries, notes, ideas, reflections, memories, experiences, goals, plans, milestones, and life timeline.
+- Posts, multi-image posts, stories, long-form articles, announcements, quotations, and project/academic updates.
+- Comments, threaded replies, reactions, mentions where supported, share links, bookmarks, notifications, moderation, and abuse reporting.
+- Photo galleries, albums, videos, audio, reusable media, and memories archive.
+- Events and meetings with agenda, participants, minutes, decisions, follow-up tasks, evidence, and post-event reports.
+- Teams and groups with members, responsibilities, tasks, discussions, shared files, meetings, and achievements.
+- Surveys with required question types, shareable public pages, response rules, duplicate prevention, anonymous/identified modes, exports, charts, and text analysis.
+- Polls, voting, suggestions, and result visibility rules.
+- Unified chronological feed that projects canonical content records and links back to original detail pages.
+- Independent archives for journal, posts, stories, activities, surveys, polls, gallery, events, achievements, documents, reports, and timeline.
+- Calendar, reminders, tasks, personal goals, academic goals, and progress tracking.
+- Daily, weekly, monthly, semester, yearly, and custom-period reports.
+- Owner dashboard with latest content, tasks, upcoming events, active projects, academic subjects, contributions, surveys, achievements, and quick-create actions.
+- AI-assisted summaries and organization grounded only in saved records, with no autonomous publication or invented claims.
 
 ## PHASE 13 — EXTERNAL INTEGRATIONS
 **Goal:** Connect external sources without surrendering canonical data control.
@@ -1443,33 +1530,26 @@ Tasks:
 Exit gate:
 No unresolved critical/high issue without a documented, owner-approved risk decision.
 
-## PHASE 17 — FULL INTEGRATION & REGRESSION
-**Goal:** Prove that all modules work together.
+## PHASE 17 — FINAL INTEGRATION, TESTING & ACCEPTANCE
 
-Mandatory scenarios:
-1. Create and publish a project.
-2. Link it to a repository and organization.
-3. Record ownership and contributors.
-4. Add and verify project media.
-5. Add a credential and issuer evidence.
-6. Link credential to a skill.
-7. Create a research record and import references.
-8. Generate a CV from approved records.
-9. Update Arabic and English content.
-10. Preview and publish.
-11. Verify public route and SEO metadata.
-12. Verify no draft/private record is exposed.
-13. Verify authorization and audit logs.
-14. Verify cache invalidation.
-15. Verify search and filters.
-16. Verify archive and restore.
-17. Verify old routes and redirects.
-18. Verify backup/restore and rollback path.
-19. Verify mobile/desktop and RTL/LTR.
-20. Verify production smoke tests.
+**Goal:** Perform the single coordinated verification campaign after implementation is complete and before production release.
+
+Tasks:
+1. Freeze the completed implementation as one release candidate and record its exact commit.
+2. Run the coordinated unit, integration, API, browser/E2E, and critical user-journey campaign.
+3. Validate the complete database schema, migration sequence, data integrity, and representative upgrade path.
+4. Verify authentication, authorization, owner access, interaction identity, privacy, moderation, and abuse controls.
+5. Verify immediate publication, canonical URLs, domain archives, unified feed, cache invalidation, sitemap, metadata, structured data, and indexing eligibility.
+6. Verify journal, posts, stories, academic, college contributions, projects, media, surveys, polls, events, reports, calendar, dashboard, and document workflows.
+7. Run responsive acceptance at 375px and 1440px, Arabic/English, RTL/LTR, and supported themes.
+8. Run accessibility, performance, security, dependency, and SEO checks.
+9. Verify backup, restore, rollback, and operational recovery evidence.
+10. Review failures and fix release-blocking issues; rerun only affected checks.
+11. Confirm private submissions, secrets, and internal records are not exposed.
+12. Produce the final evidence report and explicit acceptance status.
 
 Exit gate:
-No critical functional, data, security, visual, accessibility, or route regression.
+All critical user journeys pass on the exact release candidate; no unresolved release-blocking defect remains; remaining exceptions are documented and explicitly accepted.
 
 ## PHASE 18 — PRODUCTION READINESS & CONTROLLED RELEASE
 **Goal:** Release only a verified, recoverable version.
@@ -1790,38 +1870,35 @@ One approval does not imply another.
 
 # 17. CI/CD & AUTOMATED QUALITY GATES
 
-The CI pipeline should include relevant stages:
+The CI pipeline may retain automated checks, but execution is optimized for implementation throughput.
 
+## During implementation
+
+- Do not run full test suites or broad acceptance campaigns at every phase.
+- Do not make repeated screenshot, accessibility, performance, SEO, or browser campaigns mandatory phase gates.
+- Keep existing test scripts and CI definitions available, but defer the coordinated full execution to Phase 17.
+- Use a narrow diagnostic check only when needed to resolve a blocking compile/runtime issue or avoid propagating an obviously unsafe change.
+- Record features as `IMPLEMENTED — FINAL VERIFICATION PENDING` until Phase 17.
+- Maintain a final verification matrix listing changed modules, relevant commands, expected outcomes, and known risks.
+
+## Final acceptance campaign — Phase 17
+
+Run one coordinated campaign on the frozen release candidate:
 1. Dependency installation using the lockfile.
-2. Formatting validation.
-3. ESLint.
-4. TypeScript.
-5. Unit tests.
-6. Backend/API tests.
-7. Database contract tests.
-8. Accessibility checks.
-9. SEO/sitemap/structured-data tests.
-10. Security-header tests.
-11. Dependency and secret scans.
-12. Project/content regression tests.
-13. Production build.
-14. Preview deployment checks.
-15. Browser E2E tests where supported.
-16. Change-scoped regression selection based on touched paths, dependency contracts, and risk classification.
-17. A final integrated acceptance profile, executed once against the release candidate before production approval.
+2. Formatting, ESLint, TypeScript, and production build.
+3. Unit and domain tests.
+4. Backend/API and authorization tests.
+5. Database contract, migration, integrity, and recovery tests.
+6. End-to-end workflows for all owner content domains.
+7. Unified feed, archives, publication, cache invalidation, SEO, sitemap, and structured-data checks.
+8. Security, privacy, rate-limit, moderation, and secret scanning.
+9. Accessibility and responsive checks.
+10. Arabic/English and RTL/LTR acceptance.
+11. Performance and media optimization checks.
+12. Backup/restore and rollback verification.
+13. Production-candidate smoke tests.
 
-Execution rule:
-- Phase 0 baseline profile: one comprehensive run, captured and frozen.
-- Development profile: focused tests for changed behavior plus directly affected contracts.
-- Shared critical smoke profile: run when relevant to changed journeys or interfaces.
-- Final acceptance profile: one full integrated run on the final release candidate.
-- Scheduled security/dependency and operational checks remain periodic because their risk changes over time.
-
-Do not add expensive or redundant checks without a clear failure mode they protect against. Do not rerun a full baseline suite solely to create a new phase label.
-
-Production deployment must use the approved release workflow. A successful build alone is not release acceptance.
-
----
+After fixing failures, rerun only affected checks and then perform the final integrated acceptance pass. Do not describe a feature as verified before its exact release-candidate evidence exists.
 
 # 18. TASK REGISTRY & STATUS MODEL
 
@@ -1938,26 +2015,27 @@ Never invent a commit, test result, merge, deployment, database operation, or ap
 The platform is accepted only when all critical requirements have been implemented and verified.
 
 ## Functional
-- Public bilingual identity platform.
-- Project, credential, organization and institution directories.
-- Private authenticated management.
-- Structured persistent content for approved domains.
-- Media/document management.
-- Draft/review/publish/archive workflows.
-- Search, filtering and reusable detail pages.
-- CV generation.
-- Research and publication records.
-- Audit and revision history.
-- External integrations with scoped permissions.
+- Public bilingual identity and personal-life platform.
+- Personal journal, posts, stories, articles, memories, goals, and life timeline.
+- Academic terms, subjects, lectures, notes, assignments, exams, and academic progress.
+- College participation, committees, activities, volunteering, and evidence records.
+- Projects, tasks, events, meetings, teams, and group activities.
+- Surveys, polls, voting, suggestions, response management, analysis, and exports.
+- Comments, replies, reactions, sharing, bookmarks, notifications, and moderation.
+- Unified chronological feed and independent domain archives using canonical records.
+- Achievements, credentials, documents, media, albums, and reports.
+- Calendar, reminders, tasks, goals, and owner dashboard.
+- Immediate publication by default for owner-authored content.
+- Private authenticated owner management and privacy-safe visitor submissions.
+- Structured persistent content, reusable rendering, search, filtering, and stable detail pages.
+- CV generation, research, publications, external integrations, audit, and revision history.
 
 ## Engineering
 - Documented modular architecture.
-- Stable data model.
-- Canonical migration process.
+- Stable data model and canonical migration process.
 - Tested backups and restore.
 - Secure authentication and authorization.
-- Automated quality pipeline.
-- API and integration tests.
+- Final integrated quality campaign with evidence.
 - Monitoring and recovery runbooks.
 - No unresolved critical security defects.
 - Regression coverage for existing routes and features.
@@ -1973,43 +2051,32 @@ The platform is accepted only when all critical requirements have been implement
 
 ## Proof-of-function
 An authorized owner must be able to:
-1. Log into the private dashboard.
-2. Create a project.
-3. Link repository, organization and contributors.
-4. Add media and evidence.
-5. Enter Arabic and English content.
-6. Preview and review.
-7. Publish.
-8. See the public detail page generated from the approved record.
-9. Edit and inspect revision history.
-10. Archive and restore.
-11. Perform the same lifecycle on credentials and other supported content.
-12. Verify that unauthorized users cannot access drafts or administrative actions.
-
----
+1. Access the owner dashboard.
+2. Create and immediately publish a journal entry, post, project, academic record, event, survey, or achievement.
+3. See each item in its canonical detail page, relevant domain archive, and unified feed without duplication.
+4. Link records to subjects, projects, events, teams, and media.
+5. Manage comments, reactions, survey responses, and moderation according to the defined access rules.
+6. Edit, inspect revision history, archive, and restore records.
+7. View accurate calendar, task, dashboard, and periodic report summaries.
+8. Verify that private visitor submissions and administrative records are not exposed.
 
 # 22. IMMEDIATE EXECUTION ORDER
 
-After the owner formally accepts this roadmap, execution begins with **PHASE 0 only**.
+The unified roadmap is the single execution plan. Start with the smallest necessary source/dependency inspection, then move directly into the first implementation-ready product slice.
 
-The first task batch:
+Immediate order:
+1. Preserve exact current main/PR heads and identify overlapping unmerged work for the next files being changed.
+2. Confirm the current implementation and data contract for the first selected product slice.
+3. Map the slice to this roadmap and create its task record.
+4. Implement the first dependency-ready vertical slice end to end, including persistence, owner management, public rendering, and feed/archive integration where applicable.
+5. Continue the next dependency-ready slice without waiting for a full test campaign.
+6. Continue branch/PR reconciliation and data inventory in parallel, preserving unique work.
+7. Record migrations and data impact before execution.
+8. Complete all product modules in roadmap order.
+9. Run the single coordinated final acceptance campaign in Phase 17.
+10. Complete production readiness and release approval in Phase 18.
 
-1. Capture exact current `main` SHA and Vercel Production commit.
-2. Complete the full 172-branch inventory and compare every branch.
-3. Reconcile all 24 open PRs and their dependencies.
-4. Inventory all routes, pages, APIs, admin modules and tests.
-5. Run current quality checks and record failures.
-6. Read Neon schema and 13-row migration ledger.
-7. Reconcile all SQL migration sources and checksums.
-8. Verify admin owner/authentication state without exposing credentials.
-9. Reconcile the current 33 credential records and project/org/institution data.
-10. Record current deployment, SEO, accessibility and performance evidence.
-11. Create the gap register and prioritized Task Registry.
-12. Present Phase 0 acceptance report before implementation begins.
-
-**No feature development, production migration, PR merge, branch deletion, secret change, infrastructure retirement, or deployment is implied by the baseline audit.**
-
----
+Do not spend implementation time repeating unchanged baseline suites or broad tests at every phase. Do not claim features are verified until the final campaign. Implementation completion does not itself imply a production deployment.
 
 # 23. CHANGE CONTROL & DOCUMENT VERSIONING
 
@@ -2039,7 +2106,7 @@ Historical versions must remain recoverable through Git history. Do not erase pr
 
 The final product is:
 
-**M.GH.AL — A Unified Professional Digital Identity & Technology Ecosystem Platform**
+**M.GH.AL — Unified Personal, Academic & Interactive Life Platform within the M.GH.AL Technology Ecosystem**
 
 A secure, bilingual, accessible, evidence-led platform that unifies the owner's professional identity, academic record, credentials, projects, organizations, institutions, research, technical work, and approved external references under one coherent identity.
 
@@ -2112,5 +2179,41 @@ The following project records were inspected or used to establish the baseline. 
 **Historical-document warning:** reports with older dates may describe superseded D1, Worker, Render, migration, credential, or deployment states. Always use the newest verified evidence and this roadmap's governance rules. Do not execute old operational instructions merely because they remain in Git history.
 
 ---
+
+# APPENDIX C — UNIFIED PLAN DECISION LOG
+
+## Version 2.0.0 — 2026-12-18
+
+Owner-directed consolidation of the former independent "M.GH.AL Personal, Academic & Interactive Life Platform" plan into this master roadmap.
+
+Consolidated domains:
+- Personal journal and life archive.
+- Posts, stories, articles, and social interactions.
+- Academic life and study management.
+- College participation and contributions.
+- Projects, activities, tasks, events, meetings, and teams.
+- Surveys, polls, voting, and suggestions.
+- Photos, memories, media, and documents.
+- Unified chronological feed and independent domain archives.
+- Reports, calendar, goals, dashboard, and content creation center.
+- Immediate-publication defaults, SEO discoverability, and extensible content architecture.
+- Evidence-grounded AI assistance.
+
+Execution policy:
+- Implementation throughput is the priority.
+- Comprehensive test campaigns are deferred to Phase 17 after implementation.
+- Routine full-suite testing is not a phase gate.
+- Minimal diagnostic checks may be used only to unblock a concrete coding issue or avoid propagating an obvious unsafe change.
+- All features remain pending final verification until the final release-candidate campaign.
+
+Publication policy:
+- Owner-authored content is public and immediately published by default after successful validation.
+- Visitor-submitted data, private responses, system/security records, secrets, and third-party personal data retain separate privacy controls.
+- A canonical content record may appear in multiple views, but is never duplicated merely to populate multiple sections.
+
+Repository state:
+- This update is committed to the existing documentation branch for PR #163.
+- PR #163 remains the integration vehicle for the single unified roadmap.
+- This documentation change does not modify application code, change the database, merge a pull request, or deploy the website.
 
 **END OF CANONICAL ROADMAP — MGHAL-MASTER-ROADMAP-001**
