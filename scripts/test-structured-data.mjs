@@ -28,7 +28,7 @@ assert.ok(identity.includes('https://github.com/mghalaosimi-web'),'The official 
 assert.ok(identity.includes('Al-Manar College for Science and Technology')&&schema.includes('name:canonicalIdentity.institution.en'),'The confirmed academic affiliation must be represented accurately.');
 assert.ok(layout.includes("images: [{url:profilePortrait,alt:"),'Root Open Graph preview must use the authentic portrait.');
 assert.ok(layout.includes("images: [profilePortrait]"),'Root Twitter preview must use the authentic portrait.');
-assert.ok(seo.includes("image='/profile-gallery/mghal-official-portrait-2026.png'"),'Localized social previews must default to the newly approved official portrait.');
+assert.ok(seo.includes('image=canonicalIdentity.portrait')&&seo.includes('canonicalIdentity.website'),'Localized social previews must use the canonical portrait and site origin.');
 
 const homeAr=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
 const homeEn=readFileSync(new URL('../app/HomePageEnglish.tsx',import.meta.url),'utf8');
