@@ -34,7 +34,18 @@
 | articles | 0 | 0 | No rows in either database at snapshot |
 | achievements | 0 | 0 | No rows in either database at snapshot |
 
-## 2. Important schema/data differences
+## 2. Code-to-database identity reconciliation
+
+### Credentials
+The current code catalog `lib/credentials-data.ts` contains 33 records with stable code IDs such as `cisco-01`, `edraak-01`, `emc-01` and `jsnad-01`. The Production database has 33 rows but does not have a `source_key` column; only seven code IDs match the descriptive database slugs literally. Staging adds `source_key` and maps all 33 code IDs exactly to their corresponding database records. This proves the Staging source-key mapping is materially important for stable detail routes and source traceability.
+
+### Projects
+The current `data/projects.ts` code catalogue contains 19 slugs. Staging has 19 portfolio-visible rows, but the sets are not identical: `fixtrack` exists in code but not in the Staging project table, while `abdulmalik-erp` is portfolio-visible in Staging but is not in the current code catalogue. Seven other Staging database-only rows are hidden from portfolio visibility. Do not assume equal counts mean equal content.
+
+### Organizations and institutions
+The two slugs in `data/organizations.ts` match the two Staging organization slugs exactly. The two institutional records in Staging correspond to Al-Manar College and EduNivora represented in the current institution page. Current Production has no normalized tables for these domains.
+
+## 3. Important schema/data differences
 
 ### Credentials
 - Both environments contain 33 certificate records and all 33 have `verification_url`.
