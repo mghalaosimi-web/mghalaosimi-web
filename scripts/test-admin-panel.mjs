@@ -43,8 +43,8 @@ assert.match(apiHandler,/\/role\$\/\)\&\&method===\"PATCH\"/,'role update route 
 assert.match(apiHandler,/Only the owner may change administrative roles/,'role changes must be owner-only');
 assert.match(apiHandler,/OWNER_ROLE_PROTECTED/,'the owner role must not be editable through role assignment');
 assert.match(apiHandler,/FROM audit_logs a LEFT JOIN admin_users/,'audit feed must use persisted audit records');
-assert.match(js,/data-view="audit"/,'audit navigation must be present');
-assert.match(js,/data-view="access"/,'access-control navigation must be present');
+assert.match(html,/data-view="audit"/,'audit navigation must be present');
+assert.match(html,/data-view="access"/,'access-control navigation must be present');
 console.log('Central admin control center checks passed: dashboard, audit, access-control, role assignment and existing content operations.');
 
 assert.match(apiHandler,/action,resource_type,resource_id,before_json,after_json/,'audit records must capture privileged before/after state');
