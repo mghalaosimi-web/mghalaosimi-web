@@ -111,3 +111,13 @@ Phase 0 quality gate remains **FAIL / PARTIAL**:
 - Live production smoke: NOT RUN / NOT VERIFIED.
 
 Do not report the platform as fully tested or production-ready based only on a passing build.
+
+## Supplemental CI workflow inspection — 2026-12-18
+
+The current `.github/workflows/mghal-next-quality.yml` on the PR #165 head defines a `pull_request` trigger for base branch `main` and a `push` trigger for selected integration branches. It runs the root `npm run build`, which chains the project's test/audit suite and `next build`, then installs Chromium and runs responsive acceptance capture scripts. The workflow does not define `workflow_dispatch`.
+
+PR #165 targets `main`, so its base branch matches the workflow's pull-request filter. However, GitHub Actions returned no workflow run for its exact head SHA `63d855dd47470d8a26f559a970739dbffdc10451` at this inspection. The combined commit status still reports a Vercel failure with the build-rate-limit target. Therefore the portrait assertion fix remains UNTESTED in CI, not accepted. There is no authorized manual-dispatch route for this workflow in its current YAML.
+
+The root quality workflow currently expects a local production server and browser automation. The content matrix script covers 9 routes × 2 locales × 2 themes × 3 viewport sizes (375×812, 768×1024, 1440×1000), plus Labs modal interaction checks. Its successful execution and screenshot artifacts are required evidence; source inspection alone is not acceptance.
+
+The backend and Node API workflows separately define `workflow_dispatch`, but they are not substitutes for the root Next.js quality workflow and are not relevant to the portrait-only change unless a future patch touches their configured paths.
