@@ -420,5 +420,21 @@
       "Academic project",
       "M.GH.AL"
     ]
+  },
+  {
+    "title": "M.GH.AL WebPilot | أتمتة المتصفح وMCP",
+    "url": "/projects/mghal-webpilot",
+    "description": "منصة أتمتة المتصفح وأدوات MCP باستخدام Playwright وStagehand الاختياري.",
+    "keywords": [
+      "M.GH.AL WebPilot",
+      "WebPilot",
+      "browser automation",
+      "MCP",
+      "Playwright",
+      "Stagehand",
+      "M.GH.AL",
+      "أتمتة المتصفح",
+      "أدوات MCP"
+    ]
   }
 ]
