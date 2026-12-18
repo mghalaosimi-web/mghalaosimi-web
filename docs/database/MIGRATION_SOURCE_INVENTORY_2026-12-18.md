@@ -96,3 +96,35 @@ The final machine-readable manifest must include:
 - Do not change Production credentials or environment settings.
 
 **This inventory is not a migration approval.**
+
+## 7. Live ledger re-check — 2026-12-18 (read-only)
+
+A fresh read-only SELECT of `public._mghal_migrations` was executed against both Neon branches on 2026-12-18. No rows were inserted, updated or deleted.
+
+| Environment | Branch ID | Rows | Latest ID |
+|---|---|---:|---|
+| Production | `br-morning-cherry-b9l25msz` | 13 | `0013_credentials_catalog_sync` |
+| Staging | `br-plain-thunder-b9zubygw` | 22 | `0022_project_division_ownership_reconciliation` |
+
+The live Production and Staging ledgers both contain `0006_google_follower_identity` with checksum `postgres-google-follower-identity-v1-2026-11-11`. This checksum matches the PostgreSQL artifact's embedded guard value. It does not match the historical SQLite-style artifact's intent or contents.
+
+### Exact duplicate-name evidence
+
+| Path | Git blob SHA | Engine evidence | Ledger checksum block |
+|---|---|---|---|
+| `mghal-backend/migrations/0006_google_follower_identity.sql` | `a06d21954f3488ca37510d2649010260e4c67052` | SQLite-style integer boolean check and `CURRENT_TIMESTAMP` defaults | Absent |
+| `mghal-backend/postgres/0006_google_follower_identity.sql` | `413af97a13591c9937e48904290ed0e661c07c78` | PostgreSQL timestamp expressions and PL/pgSQL `DO` block | Present; guarded against checksum mismatch |
+
+**Disposition:** this is a same-name, same-logical-ID cross-engine historical collision, not a byte-identical duplicate. Preserve both historical artifacts. Do not rename, delete, replay or consolidate them as part of Phase 0. The PostgreSQL file is the artifact whose embedded checksum agrees with both live ledgers; this still does not establish a complete canonical migration runner or source manifest.
+
+### Runner evidence
+
+The current `mghal-backend/package.json` scripts expose typecheck, lint, tests, build and production syntax checks; they do not define a migration command. The backend's `mghal-backend/migrations/README.md` labels that directory historical lineage and explicitly says it is not a deployment mechanism. The PostgreSQL README states that a canonical checked-in runner/source sequence has not been established. Therefore Phase 0 must not claim that either directory is selected by a verified automated runner.
+
+### Required next evidence
+
+1. Trace every migration-related script, deployment workflow and operational runbook across all relevant branches.
+2. Produce an exact-byte SHA-256 manifest for every SQL artifact; Git blob SHA is not a substitute for SHA-256 of file bytes.
+3. Map all 13 Production and 22 Staging ledger rows to immutable source artifacts and applied timestamps.
+4. Decide the forward-only manifest and runner design through an architecture decision record; do not rewrite historical artifacts.
+5. Keep all database operations read-only until a separate migration is reviewed and explicitly approved.
