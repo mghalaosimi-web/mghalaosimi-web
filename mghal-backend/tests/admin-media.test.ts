@@ -17,12 +17,14 @@ const mediaRow = {
   created_at: "2026-12-19T00:00:00.000Z",
 };
 
-function harness({ permissions = ["content.read", "media.manage"], referenceCount = 0 } = {}) {
+function harness({ permissions = ["content.read", "media.manage"], referenceCount = 0, latestRevision = null } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   const q = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
     return {
       async first() {
+        if (sql.includes("SELECT asset_group_id,revision_number,media_id FROM media_asset_revisions")) return latestRevision;
+        if (sql.includes("SELECT asset_group_id FROM media_asset_revisions WHERE media_id=?")) return { asset_group_id: "media-group-1" };
         if (sql.includes("INSERT INTO media(")) return mediaRow;
         if (sql.includes("SELECT m.id,m.original_name,meta.lifecycle_state")) return { id: "media-1", original_name: "portrait.png", lifecycle_state: "active", visibility: "public" };
         if (sql.includes("SELECT (SELECT COUNT(*) FROM projects")) return { count: referenceCount };
@@ -85,6 +87,24 @@ describe("admin media governance service", () => {
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
     const insert = api.calls.find((call) => call.sql.includes("INSERT INTO media("));
     expect(insert?.params).toContain("https://site.example/api/public/media/media-1");
+  });
+
+  it("adds a new immutable revision to the existing asset group", async () => {
+    const api = harness({ latestRevision: { asset_group_id: "media-group-1", revision_number: 2, media_id: "media-old" } });
+    const form = new FormData();
+    form.append("asset_group_id", "media-group-1");
+    form.append("file", new File([new Uint8Array([
+      0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+      0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+      0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+      0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
+    ])], "portrait-v2.png", { type: "image/png" }));
+    const response = await api.call("/api/admin/media", "POST", new Request("https://api.example.test/api/admin/media", { method: "POST", body: form }));
+    expect(response?.status).toBe(201);
+    const revision = api.calls.find((call) => call.sql.includes("INSERT INTO media_asset_revisions"));
+    expect(revision?.params).toContain("media-group-1");
+    expect(revision?.params).toContain(3);
+    expect(revision?.params).toContain("media-old");
   });
 
   it("prevents archiving a media item that is still referenced", async () => {
