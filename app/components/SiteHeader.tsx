@@ -19,6 +19,7 @@ const links = [
   { href: '/photos', ar: 'الصور', en: 'Photos' },
   { href: '/diaries', ar: 'اليوميات', en: 'Diaries' },
   { href: '/posts', ar: 'المنشورات', en: 'Posts' },
+  { href: '/timeline', ar: 'الموجز الزمني', en: 'Timeline' },
   { href: '/contact', ar: 'التواصل', en: 'Contact' },
 ];
 
