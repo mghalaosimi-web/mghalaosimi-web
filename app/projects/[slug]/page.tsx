@@ -33,6 +33,7 @@ const items=projectRegistry.map((project)=>({
  summary:project.summaryEn,summaryAr:project.summary,stack:project.stack,url:project.repository,
  readme:project.readme,liveUrl:project.liveUrl,contribution:project.contribution,contributionEn:contributionEnBySlug[project.slug],division:project.division
 }));
+type ProjectDetailItem=(typeof items)[number];
 
 type Props={params:Promise<{slug:string}>};
 const galleryBySlug:Record<string,{src:string;alt:string;caption:string}[]>={
@@ -46,7 +47,7 @@ const galleryBySlug:Record<string,{src:string;alt:string;caption:string}[]>={
   {src:'https://raw.githubusercontent.com/Alosimi-Education-Technology/almanar-college-portal/main/docs/images/portal_overview.png',alt:'واجهة خدمات البوابة الأكاديمية',caption:'خدمات البوابة — من المستودع العام'}
  ]
 };
-async function getProjectItems(){
+async function getProjectItems():Promise<ProjectDetailItem[]>{
  const rows=await getPublicCatalogResource('projects');
  if(!rows.length)return items;
  return rows.map((row:any)=>{
