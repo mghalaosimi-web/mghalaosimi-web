@@ -168,6 +168,17 @@ export default function SkillsExplorer({locale='ar',initialSkills,initialProject
   const [query,setQuery]=useState('');
   const [expanded,setExpanded]=useState<string[]>(['engineering','systems']);
   const hasQuery=query.trim().length>0;
+  const catalogProjects:{slug:string;name:string;status:string;statusEn:string;summary:string;summaryEn:string;stack:string[]}[]=initialProjects?.length
+    ? initialProjects.map((project)=>({
+      slug:project.slug==='abdulmalik-erp'?'fixtrack':project.slug,
+      name:project.name,
+      status:project.status_label_ar||project.status,
+      statusEn:project.status_label_en||project.status,
+      summary:project.short_description_ar||project.short_description||'',
+      summaryEn:project.short_description||'',
+      stack:Array.isArray(project.stack_json)?project.stack_json:[],
+    }))
+    : staticProjects.map((project)=>({slug:project.slug,name:project.name,status:project.status,statusEn:project.statusEn,summary:project.summary,summaryEn:project.summaryEn,stack:project.stack}));
   const visible=useMemo(()=>{
     const term=query.trim().toLowerCase();
     return domains
