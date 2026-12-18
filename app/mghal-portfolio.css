@@ -594,6 +594,8 @@ html[dir="rtl"] .mghal-reading-progress{transform-origin:right}
 .mghal-diary-card-meta{display:flex;flex-wrap:wrap;gap:8px 12px;color:var(--mghal-muted);font-size:11px}
 .mghal-diary-card-meta span:first-child{color:var(--mghal-color-focus);font-weight:700}
 .mghal-diary-card h3{margin:10px 0;color:var(--mghal-ivory);font-size:20px}
+.mghal-diary-card h3 a{color:inherit;text-decoration:none}
+.mghal-diary-card h3 a:hover,.mghal-diary-card h3 a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .mghal-diary-body{margin:0;color:var(--mghal-muted);font-size:14px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}
 .mghal-diary-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--mghal-shell-line)}
 .mghal-diary-card-actions button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid transparent;border-radius:8px;background:var(--mghal-color-surface-raised);color:var(--mghal-ivory);font-size:12px;cursor:pointer}
