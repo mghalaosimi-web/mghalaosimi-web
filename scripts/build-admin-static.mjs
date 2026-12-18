@@ -32,7 +32,8 @@ await mkdir(resolve(output, 'messages'), { recursive: true });
 
 let adminHtml = await readFile(resolve(root, 'public/admin/index.html'), 'utf8');
 adminHtml = adminHtml.replace('<link rel="icon" href="/favicon.svg">', '');
-adminHtml = adminHtml.replace('href="/admin/messages/"', 'href="/messages/"');
+adminHtml = adminHtml.replaceAll('href="/admin/messages/"', 'href="/messages/"');
+adminHtml = adminHtml.replaceAll('href="/admin/messages"', 'href="/messages/"');
 
 let messagesHtml = await readFile(resolve(root, 'public/admin/messages/index.html'), 'utf8');
 messagesHtml = messagesHtml.replace('<link rel="icon" href="/favicon.svg">', '');
