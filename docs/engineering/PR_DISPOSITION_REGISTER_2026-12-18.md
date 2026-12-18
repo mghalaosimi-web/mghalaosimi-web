@@ -61,3 +61,45 @@ The baseline search returned 25 open PRs. PR #164 was created afterward to hold 
 - REQUIRES OWNER DECISION
 
 The initial dispositions above are provisional until patch-level comparison and CI/dependency review are complete.
+
+## Patch-level footprint inventory
+
+The GitHub PR patch endpoint was used to retrieve the changed-file patch set for all 25 baseline open PRs. File counts below are the actual returned patch file counts. This confirms the file-level footprint; full semantic review of every changed hunk remains a separate task.
+
+| PR | Patch files | Patch bytes | High-level overlap / risk |
+|---:|---:|---:|---|
+| #163 | 1 | 86,478 | Canonical roadmap only |
+| #134 | 11 | 73,698 | Credentials route, SEO paths, sitemap, certificate tests |
+| #115 | 25 | 117,127 | Overlaps #134 on credentials, sitemap, SEO and tests; also homepage/profile/photo assets |
+| #109 | 8 | 18,165 | Header, homepage and social-engagement API/client files |
+| #87 | 17 | 133,238 | Credentials archive/detail, sitemap and Vercel routing; overlaps #134/#115 |
+| #85 | 7 | 40,554 | Social engagement API, hydration and component assets; overlaps #109 domain |
+| #83 | 4 | 19,160 | Mobile controls, layout, CSS and navigation tests |
+| #78 | 6 | 33,131 | Header/search, credentials/photos and accessibility; overlaps #115/#134 |
+| #72 | 4 | 12,245 | Mobile navigation CSS and test; overlaps #83 |
+| #70 | 23 | 127,016 | About/projects UI, design audit, project images and image tests |
+| #47 | 1 | 17,141 | Knowledge Hub plan document only |
+| #41 | 109 | 936,271 | Static-to-React migration, admin route, middleware, route files and legacy HTML; very high conflict surface |
+| #31 | 9 | 97,252 | Recovery and architecture audit documents only |
+| #26 | 11 | 43,453 | Legacy Node/Worker backend, workflows and project generation; non-main base |
+| #22 | 26 | 364,402 | Legacy HTML and brand assets; overlaps #9/#10/#11/#12 |
+| #16 | 9 | 60,490 | Legacy social engagement and D1 migration/Worker files; non-main base |
+| #15 | 8 | 100,148 | Legacy social engagement and static assets; non-main base |
+| #14 | 5 | 10,151 | AI provider module and tests; non-main base |
+| #12 | 102 | 986,504 | Historical complete platform, static pages, Worker/D1 and Render config; overlaps #8/#9/#10/#11 |
+| #11 | 69 | 925,046 | Historical dual deployment/static platform; overlaps #8/#9/#10/#12 |
+| #10 | 66 | 919,049 | Historical visual redesign/static platform; overlaps #9/#11/#12 |
+| #9 | 34 | 488,215 | Historical visual redesign/static pages; overlaps #10/#11/#12 |
+| #8 | 78 | 666,390 | Historical complete platform, admin, D1/Worker and static pages; overlaps #5/#11/#12 |
+| #5 | 98 | 866,468 | Historical original platform foundation, Worker/D1, static pages and workflows; overlaps #8/#12 |
+| #4 | 4 | 58,510 | Early static profile and credential gallery pages |
+
+### High-confidence overlap groups
+
+1. **Credentials and SEO:** #134, #115, #87 and #78 share credential routes, SEO paths, sitemap and acceptance tests. Resolve one canonical route design and one test contract before selecting changes.
+2. **Mobile navigation:** #83 and #72 both change navigation/layout styles and navigation tests. Select unique fixes after comparing current main behavior.
+3. **Social/identity:** #109 and #85 overlap the engagement API/client surface; #16/#15 are older Worker/D1 implementations on non-main bases.
+4. **Static redesign/platform lineage:** #4, #5, #8, #9, #10, #11, #12 and #22 share broad static HTML/assets/Worker/Render changes. They form historical lineage and must not be merged independently.
+5. **Static-to-React migration:** #41 touches 109 files including `app/admin/page.tsx`, middleware, locale catch-all routes and legacy HTML. It must be evaluated as a dedicated architectural migration, not cherry-picked wholesale.
+
+No patch from these PRs was merged or applied to main.
