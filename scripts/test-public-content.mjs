@@ -100,6 +100,8 @@ assert.match(postDetail, /getPublishedArticleBySlug/);
 assert.match(postsSitemap, /https:\/\/mghalaosimi-web\.vercel\.app\/posts<\/loc>/);
 assert.ok(dynamicSitemap.includes("getPublicSitemapEntries"));
 assert.ok(robots.includes("/public-sitemap.xml"));
+assert.ok(postsRuntime.includes("resource_type=\\'daily_posts\\'"), "archived diary records must not be exposed in the public sitemap");
+assert.ok(postsRuntime.includes("status = 'Published'"), "the article sitemap must include published records only");
 
 console.log('Engagement tests passed: explicit follow consent, browser-linked unsubscribe, project/article reactions, sharing and moderated comments.');
 const sharedSite=readFileSync('public/assets/site.js','utf8'),visitorTracking=readFileSync('public/assets/visitor-tracking.js','utf8');
