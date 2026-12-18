@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import OrganizationsDirectory from './OrganizationsDirectory';
 import { localizedAlternates } from '../../lib/seo';
+import { getPublicCatalogResource } from '../../lib/mghal-api-runtime.mjs';
 
 export async function generateMetadata(): Promise<Metadata> {
   const isEn = (await cookies()).get('portfolio-locale')?.value === 'en';
@@ -20,5 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function OrganizationsPage() {
   const isEn = (await cookies()).get('portfolio-locale')?.value === 'en';
-  return <OrganizationsDirectory isEn={isEn} />;
+  const [initialOrganizations, initialRepositories] = await Promise.all([getPublicCatalogResource('organizations'), getPublicCatalogResource('organization-repositories')]);
+  return <OrganizationsDirectory isEn={isEn} initialOrganizations={initialOrganizations} initialRepositories={initialRepositories} />;
 }
