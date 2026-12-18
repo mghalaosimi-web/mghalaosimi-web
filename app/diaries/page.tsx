@@ -1,3 +1,4 @@
+import {canonicalIdentity} from '../../lib/identity';
 import SiteEditorialDepth from "../components/SiteEditorialDepth";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
@@ -12,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const title = en ? "Daily Diaries & Stories" : "اليوميات والقصص";
   const description = en
-    ? "Personal updates, learning notes, and project milestones from Mohammed Ghaleb Alaosimi."
-    : "يوميات محمد غالب العصيمي: تحديثات شخصية وملاحظات تعلّم ومحطات تطوير المشاريع.";
+    ? "Personal updates, learning notes, and project milestones from canonicalIdentity.names.en."
+    : "يوميات canonicalIdentity.names.arCommon: تحديثات شخصية وملاحظات تعلّم ومحطات تطوير المشاريع.";
   return {
     title, description,
     alternates: localizedAlternates("/diaries", en ? "en" : "ar"),
