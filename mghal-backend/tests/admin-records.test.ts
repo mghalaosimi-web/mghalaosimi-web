@@ -120,7 +120,7 @@ describe("admin structured record service", () => {
     });
     expect(response?.status).toBe(200);
     expect(api.calls.some((call) => call.sql.includes("WITH previous AS") && call.sql.includes("version=version+1"))).toBe(true);
-    expect(api.calls.some((call) => call.sql.includes("INSERT INTO admin_record_revisions"))).toBe(false);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO admin_record_revisions"))).toBe(true);
   });
 
   it("archives records reversibly instead of hard-deleting them", async () => {
