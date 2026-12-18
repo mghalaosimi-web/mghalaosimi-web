@@ -10,7 +10,7 @@ The master roadmap section 3.2 defines the owner management center across 20 cap
 The current API-backed UI exposes:
 - Dashboard metrics from `GET /api/admin/dashboard`.
 - CRUD for identity, projects, certificates, articles, skills, education, technologies, and achievements.
-- Daily journal publishing through the existing diary endpoint.
+- Daily journal publishing and editing through the authenticated diary API.
 - Media upload/list/download/delete through existing media endpoints.
 - Follower status management and comment moderation.
 - Contact inbox on the independent `/messages/` route.
@@ -23,7 +23,7 @@ The current API-backed UI exposes:
 - Only the owner role may change an existing non-owner account between `editor` and `analyst`.
 - The owner cannot change their own role; the last-owner protection remains unchanged.
 - Audit output deliberately omits `before_json`, `after_json`, token values, password hashes, and private message bodies.
-- No database schema or migration changes are included.
+- No database schema or migration changes are included. Existing article creation now follows the roadmap's publish-by-default rule unless an explicit status is selected.
 
 ## Explicitly not represented as implemented
 The roadmap's academic workspace (terms, subjects, lectures, notes, assignments, exams), college contributions, tasks/milestones, events/meetings, teams, surveys/polls, unified calendar, exports, localization completeness, organization/institution/repository relationship management, and advanced search are not yet exposed as complete API-backed management modules in the current admin backend. They must not be presented as operational CRUD until their domain contracts, API services, and persistence are implemented.
