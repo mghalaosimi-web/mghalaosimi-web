@@ -514,9 +514,49 @@ if(path==="/api/diaries"&&method==="POST"){
   if(admin&&path.startsWith("/api/admin/")&&method==="GET"&&resources[path.split("/")[3]]){
    if(!(await can("content.read")))return fail(403,"FORBIDDEN","Missing content.read permission");const name=path.split("/")[3],c=resources[name],orderBy=c.cols.includes("created_at")?"created_at DESC":c.cols.includes("sort_order")?"sort_order ASC":c.cols.includes("updated_at")?"updated_at DESC":"id ASC",rows=await q("SELECT "+c.cols.join(",")+" FROM "+c.table+" ORDER BY "+orderBy+" LIMIT 200").all();return out({data:rows.results,total:rows.results.length});
   }
-  if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(method)&&resources[path.split("/")[3]]){
-   const name=path.split("/")[3],c=resources[name],id=path.split("/")[4];if(method==="DELETE"){if(!(await can("content.delete")))return fail(403,"FORBIDDEN","Missing content.delete permission");if(!id)return fail(400,"INVALID_ID","Record id required");const before=await q("SELECT "+c.cols.join(",")+" FROM "+c.table+" WHERE id=?",id).first();if(!before)return fail(404,"NOT_FOUND","Record not found");await q("DELETE FROM "+c.table+" WHERE id=?",id).run();await q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),current.id,"delete",c.table,id,JSON.stringify(before)).run();return out({success:true,id});}
-   if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");const b=await json();if(!b||typeof b!=="object"||Array.isArray(b))return fail(400,"VALIDATION_ERROR","Invalid content payload");const keys=Object.keys(b);if(!keys.length||keys.some(k=>!c.fields.includes(k)))return fail(400,"VALIDATION_ERROR","Unsupported or empty content fields");
+     const resourceRestore=path.match(/^\/api\/admin\/([^/]+)\/([^/]+)\/restore$/);
+   if(admin&&resourceRestore&&method==="POST"&&resources[resourceRestore[1]]){
+    if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");
+    const name=resourceRestore[1],id=decodeURIComponent(resourceRestore[2]),c=resources[name];
+    const archive=await q("SELECT id,snapshot FROM admin_resource_archive_snapshots WHERE resource_table=? AND resource_id=? AND restored_at IS NULL ORDER BY archived_at DESC LIMIT 1",name,id).first();
+    if(!archive)return fail(404,"ARCHIVE_NOT_FOUND","No active archive snapshot exists");
+    let snapshot=archive.snapshot;if(typeof snapshot==="string"){try{snapshot=JSON.parse(snapshot)}catch{return fail(500,"ARCHIVE_CORRUPT","Archive snapshot could not be decoded")}}
+    const keys=c.fields.filter(key=>Object.prototype.hasOwnProperty.call(snapshot,key));
+    if(c.cols.includes("updated_at")&&!keys.includes("updated_at")){keys.push("updated_at");snapshot.updated_at=new Date().toISOString()}
+    if(!keys.length)return fail(409,"RESTORE_UNSUPPORTED","No restorable fields are available");
+    const row=await q("UPDATE "+c.table+" SET "+keys.map(key=>key+"=?").join(",")+" WHERE id=? RETURNING "+c.cols.join(","),...keys.map(key=>snapshot[key]),id).first();
+    if(!row)return fail(404,"NOT_FOUND","Archived record no longer exists");
+    await env.DB.batch([
+     q("UPDATE admin_resource_archive_snapshots SET restored_at=? WHERE id=? AND restored_at IS NULL",new Date().toISOString(),archive.id),
+     q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"restore",c.table,id,JSON.stringify({archived:true}),JSON.stringify(row))
+    ]);
+    return out({success:true,record:row});
+   }
+if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(method)&&resources[path.split("/")[3]]){
+   const name=path.split("/")[3],c=resources[name],id=path.split("/")[4];if(method==="DELETE"){
+     if(!(await can("content.delete")))return fail(403,"FORBIDDEN","Missing content.delete permission");
+     if(!id)return fail(400,"INVALID_ID","Record id required");
+     const before=await q("SELECT "+c.cols.join(",")+" FROM "+c.table+" WHERE id=?",id).first();
+     if(!before)return fail(404,"NOT_FOUND","Record not found");
+     const activeArchive=await q("SELECT id FROM admin_resource_archive_snapshots WHERE resource_table=? AND resource_id=? AND restored_at IS NULL LIMIT 1",name,id).first();
+     if(activeArchive)return fail(409,"ALREADY_ARCHIVED","This record is already archived");
+     const assignments=[],values=[],after={...before};
+     if(c.cols.includes("archived")){assignments.push("archived=1");after.archived=1;}
+     if(c.cols.includes("is_published")){assignments.push("is_published=0");after.is_published=0;}
+     if(c.cols.includes("status")&&["projects","articles"].includes(name)){assignments.push("status='Archived'");after.status="Archived";}
+     const now=new Date().toISOString();
+     if(c.cols.includes("updated_at")){assignments.push("updated_at=?");values.push(now);after.updated_at=now;}
+     if(!assignments.length)return fail(409,"ARCHIVE_UNSUPPORTED","This resource has no safe archive state");
+     values.push(id);
+     const batch=await env.DB.batch([
+      q("INSERT INTO admin_resource_archive_snapshots(id,resource_table,resource_id,snapshot,actor_user_id,reason) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),name,id,JSON.stringify(before),current.id,"owner_archive"),
+      q("UPDATE "+c.table+" SET "+assignments.join(",")+" WHERE id=?",...values),
+      q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"archive",c.table,id,JSON.stringify(before),JSON.stringify(after))
+     ]);
+     if(Number(batch?.[1]?.meta?.changes||0)!==1)return fail(409,"ARCHIVE_FAILED","The record could not be archived safely");
+     return out({success:true,id,archived:true});
+    }
+    if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");const b=await json();if(!b||typeof b!=="object"||Array.isArray(b))return fail(400,"VALIDATION_ERROR","Invalid content payload");const keys=Object.keys(b);if(!keys.length||keys.some(k=>!c.fields.includes(k)))return fail(400,"VALIDATION_ERROR","Unsupported or empty content fields");
    if(name==="projects"&&!(["Completed","In Progress","Experimental","Incomplete","Paused","Planned","Archived"].includes(b.status)))return fail(400,"VALIDATION_ERROR","Invalid project status");if(name==="articles"&&((b.locale!==undefined&& !["ar","en"].includes(b.locale))||(b.status!==undefined&& !["Draft","Scheduled","Published","Archived"].includes(b.status))||(b.body!==undefined&&(typeof b.body!=="string"||b.body.length>50000))||(method==="POST"&&(!["ar","en"].includes(b.locale)||typeof b.body!=="string"))))return fail(400,"VALIDATION_ERROR","Invalid article fields");
    if(method==="POST"){const newId=crypto.randomUUID(),now=new Date().toISOString(),data={...b};if(name==="articles"&&!data.status)data.status="Published";if(c.cols.includes("created_at"))data.created_at=now;if(c.cols.includes("updated_at"))data.updated_at=now;if(c.cols.includes("author_id")&&!data.author_id)data.author_id=current.id;if(name==="articles"&&data.status==="Published"&&!data.published_at)data.published_at=now;const insertKeys=Object.keys(data);const row=await q("INSERT INTO "+c.table+" (id,"+insertKeys.join(",")+") VALUES ("+insertKeys.map(()=>"?").join(",")+") RETURNING "+c.cols.join(","),newId,...insertKeys.map(k=>data[k])).first();await q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),current.id,"create",c.table,newId,JSON.stringify(row)).run();return out(row,201);}
    if(method==="PATCH"){if(!id)return fail(400,"INVALID_ID","Record id required");const before=await q("SELECT "+c.cols.join(",")+" FROM "+c.table+" WHERE id=?",id).first();if(!before)return fail(404,"NOT_FOUND","Record not found");const data={...b};if(name==="articles"&&data.status==="Published"&&!data.published_at)data.published_at=new Date().toISOString();if(c.cols.includes("updated_at"))data.updated_at=new Date().toISOString();const updateKeys=Object.keys(data);const row=await q("UPDATE "+c.table+" SET "+updateKeys.map(k=>k+"=?").join(",")+" WHERE id=? RETURNING "+c.cols.join(","),...updateKeys.map(k=>data[k]),id).first();await q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"update",c.table,id,JSON.stringify(before),JSON.stringify(row)).run();return out(row);}
