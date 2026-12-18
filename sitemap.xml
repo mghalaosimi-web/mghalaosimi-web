@@ -920,4 +920,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/organizations/edunivora"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/organizations/edunivora"/>
   </url>
+<url>
+    <loc>https://mghalaosimi-web.vercel.app/posts</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mghalaosimi-web.vercel.app/posts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mghalaosimi-web.vercel.app/en/posts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mghalaosimi-web.vercel.app/posts"/>
+  </url>
 </urlset>
