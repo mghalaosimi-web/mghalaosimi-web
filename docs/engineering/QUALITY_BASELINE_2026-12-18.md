@@ -106,7 +106,7 @@ Phase 0 quality gate remains **FAIL / PARTIAL**:
 - Lint: PASS (observed GitHub Actions step).
 - Build: PASS (observed GitHub Actions step).
 - Unit/integration checks preceding screenshot matrix: PASS (observed workflow steps).
-- Screenshot acceptance matrix: FAIL.
+- Screenshot acceptance matrix on main: FAIL; correction PR #165 is Draft and has no own Actions run yet.
 - Vercel deployment for current main: NOT VERIFIED; build-rate-limit status.
 - Live production smoke: NOT RUN / NOT VERIFIED.
 
