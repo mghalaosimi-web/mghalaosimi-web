@@ -286,3 +286,36 @@ At the latest job snapshot, the `validate` job was still IN PROGRESS. The follow
 PR #165 remains on exact head `63d855dd47470d8a26f559a970739dbffdc10451`; a fresh query still returns no Actions run for that exact PR head. Both PR #164 and PR #165 currently show a Vercel check failure caused by the provider's deployment-rate limit. This Vercel status is separate from GitHub Actions and does not negate or replace the in-progress GitHub workflow.
 
 No CI was bypassed, no workflow definition was changed, and no merge, deployment, database write, secret change or infrastructure mutation occurred during this refresh. Phase 0 remains OPEN until the complete required checks and artifacts are available and the remaining non-CI exit gates are satisfied.
+
+
+## 13. Follow-up provider audit — 2026-12-18
+
+This section records read-only checks performed after the initial Phase 0 snapshot. It does not rewrite the historical baseline above.
+
+### Vercel environment metadata
+
+- The Vercel project environment inventory was read with decryption disabled.
+- `MGHAL_API_BASE` exists only in the Development target and points to the legacy `mghal-node-api-preview.onrender.com` service.
+- A source search of the current default branch found no active application-code reference to `MGHAL_API_BASE`; matches are in historical documentation and audit records.
+- No Production `MGHAL_API_BASE` variable was returned.
+- `ALLOWED_ORIGINS` is not currently listed as a configured Vercel environment variable. The current API handler therefore falls back to its source default, which permits the canonical Vercel public origin only. The independent admin host must be added as one exact HTTPS origin after its final hostname is deployed; no wildcard is permitted.
+- No environment variable was changed and no secret value was decrypted.
+
+### Render service inventory
+
+A read-only inventory of the connected Render workspace returned 15 unsuspended services linked to `mghalaosimi-web/mghalaosimi-web`. All 15 currently have automatic deploys enabled. They include historical preview services, the legacy static `mghal-official` service on the `main` branch, and the old `mghal-node-api-preview` service. The workspace also contains a separate `mghal-digital-os` service linked to a different repository; it is not part of the 15-service repository inventory.
+
+Other workspace services for DEBWAN LIVE, Al-Nasr previews and scheduling systems were identified as separate products and were not included in the M.GH.AL retirement scope.
+
+The current repository source does not use the Render API URL for its Vercel-native production API path. However, external traffic, DNS references, historical consumers and rollback dependencies for the Render service URLs have not been exhaustively verified. No Render service was suspended, deleted or modified. Retire the 15 repository services only after the Vercel production path, public domain, independent admin host and required rollback checks are accepted.
+
+### Cloudflare account capability
+
+- The connected Cloudflare account is accessible.
+- Its existing Workers subdomain is `m-gh-alaosimi`, so a free `*.workers.dev` address can be used without registering a custom domain.
+- The account currently has no custom DNS zones.
+- No Worker, Pages project, D1 database, or other Cloudflare data resource was created during this audit.
+
+### Owner-approved administration hosting change
+
+On 2026-12-18, the owner approved an independent static-only administration host. The public website and Node.js API remain on Vercel, and Neon PostgreSQL remains the only application database. The Worker is limited to serving static admin assets and security headers; it must not host API routes or bind to D1/KV/R2. Implementation is tracked in PR #166 and remains unmerged/un deployed pending build, security and browser acceptance.
