@@ -52,6 +52,7 @@ assert.ok(detailPage.includes('"@type": "BlogPosting"'), "diary detail pages mus
 assert.ok(detailPage.includes("notFound()"), "unknown diary slugs must return a real not-found response.");
 assert.ok(runtime.includes("export async function getDailyPostBySlug"), "the server runtime must support direct slug lookup.");
 assert.ok(client.includes('"/diaries/"+post.slug'), "diary share links must use canonical detail URLs.");
+assert.ok(client.includes('<Link href={"/diaries/"+post.slug}>'), "archive cards must link to canonical detail pages.");
 assert.ok(storyRail.includes('"/diaries/"+post.slug'), "story links must use canonical diary detail URLs.");
 
 assert.ok(page.includes('localizedAlternates("/diaries"'));
