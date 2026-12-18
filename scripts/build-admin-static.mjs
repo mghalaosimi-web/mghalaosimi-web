@@ -56,6 +56,7 @@ await writeFile(resolve(output, 'assets/admin-messages.js'), messagesJs);
 await cp(resolve(root, 'public/assets/admin.css'), resolve(output, 'assets/admin.css'));
 await cp(resolve(root, 'public/assets/design-tokens.css'), resolve(output, 'assets/design-tokens.css'));
 await writeFile(resolve(output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+await writeFile(resolve(output, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: no-store\n');
 
 console.log('Built independent M.GH.AL admin assets at ' + output);
 console.log('Admin API origin: ' + apiBase);
