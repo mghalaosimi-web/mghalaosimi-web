@@ -9,14 +9,14 @@ const words=en?{
  follow:'Become a public follower',following:'You are following M.GH.AL.',notFollowing:'You are not following yet.',
  unfollow:'Stop following',privacy:'Guest following uses a random browser token. The site cannot read your email account automatically. Add a public name only with your consent.',
  count:'Public followers',guests:'Anonymous guest follows',like:'Like',clap:'Applaud',reactionHelp:'Like or applaud to record a reaction. Select the same action again to remove it; counts come from the server.',followActionHint:'This button publishes the display name above only after you check the consent box. Anonymous guest following does not publish your name.',unfollowHint:'Stop following to remove this browser session from active follower counts. Your public name is no longer shown.',saving:'Saving…',savingShort:'…',saved:'Reaction saved.',removed:'Reaction removed.',savedCountPending:'Reaction saved; the count could not be refreshed yet.',countUnavailable:'Counts are temporarily unavailable.',previewDisabled:'Preview interactions are disabled until an isolated preview API is configured.',followSaved:'Your public follow is saved.',unfollowSaved:'You have stopped following M.GH.AL.',googleConnecting:'Connecting…',share:'Share',shared:'Link copied / ready to share',
- google:'Continue with Google',googleConnected:'Google account verified. Your email remains private.',googleDisabled:'Google sign-in is not configured yet.', error:'Could not complete the action. Please try again.',liked:'Reaction updated.',comments:'Comments',noComments:'No approved comments yet.'
+ google:'Continue with Google',googleConnected:'Google account verified. Your email remains private.',googleDisabled:'Google sign-in is not configured yet.', error:'Could not complete the action. Please try again.',liked:'Reaction updated.',comments:'Comments',noComments:'No approved comments yet.',commentLabel:'Write a comment',commentPlaceholder:'Share a respectful comment…',commentSubmit:'Submit comment',commentPending:'Your comment was received and is awaiting moderation.',commentLoadError:'Comments are temporarily unavailable.',commentVisitor:'Visitor'
 }:{followTitle:'تابع M.GH.AL',followCopy:'اختر طريقة المتابعة التي تناسبك. لن تُسجّل متابعتك لمجرد زيارة الموقع.',guestFollow:'تابع كمستخدم مجهول',guestFollowSaved:'أصبحت تتابع M.GH.AL كمستخدم مجهول.',pageLike:'أعجبني الموقع',pageLikeHelp:'سجّل إعجابك بالهوية الرقمية المهنية لـ M.GH.AL.',
  guest:'أنت تتابع الآن كضيف مجهول. لا ننشر اسمك أو بريدك الإلكتروني، ولا نرسل إليك رسائل بريدية.',
  name:'الاسم الذي سيظهر علناً',consent:'أوافق على نشر هذا الاسم ضمن قائمة متابعي M.GH.AL.',
  follow:'حوّل المتابعة إلى متابعة باسمك',following:'أنت تتابع M.GH.AL حالياً.',notFollowing:'أنت لا تتابع الموقع حالياً.',
  unfollow:'إيقاف المتابعة',privacy:'تُحفظ متابعة الضيف بمعرّف عشوائي لهذا المتصفح. لا يستطيع الموقع قراءة بريدك تلقائياً. لن يظهر اسم علني إلا بموافقتك.',
  count:'المتابعون بأسماء معلنة',guests:'متابعات الضيوف المجهولة',like:'إعجاب',clap:'أعجبني جداً',reactionHelp:'يسجل الزر تفاعلك على هذا المحتوى، ويمكنك إلغاء التفاعل بالضغط عليه مجدداً. الأعداد المعروضة تأتي من الخادم.',followActionHint:'هذا الزر ينشر الاسم المكتوب أعلاه فقط بعد تحديد مربع الموافقة. متابعة الضيف المجهولة لا تنشر اسمك.',unfollowHint:'إيقاف المتابعة يزيل هذا المتصفح من عدد المتابعين النشطين، ولن يظهر اسمك ضمن القائمة العامة.',saving:'جارٍ الحفظ…',savingShort:'…',saved:'تم حفظ التفاعل.',removed:'تم إلغاء التفاعل.',savedCountPending:'تم حفظ التفاعل، لكن تعذر تحديث العداد حالياً.',countUnavailable:'العدادات غير متاحة مؤقتاً.',previewDisabled:'التفاعلات معطّلة في المعاينة حتى إعداد API وقاعدة بيانات منفصلين.',followSaved:'تم حفظ متابعتك بالاسم المعلن.',unfollowSaved:'تم إيقاف متابعة M.GH.AL.',googleConnecting:'جارٍ الاتصال…',share:'مشاركة',shared:'تم نسخ الرابط أو تجهيزه للمشاركة',
- google:'المتابعة باستخدام Google',googleConnected:'تم توثيق حساب Google. بريدك الإلكتروني خاص ولن يُنشر.',googleDisabled:'تسجيل Google غير مفعّل حالياً.',error:'تعذر تنفيذ العملية. حاول مرة أخرى.',liked:'تم تحديث التفاعل.',comments:'التعليقات',noComments:'لا توجد تعليقات منشورة بعد.'
+ google:'المتابعة باستخدام Google',googleConnected:'تم توثيق حساب Google. بريدك الإلكتروني خاص ولن يُنشر.',googleDisabled:'تسجيل Google غير مفعّل حالياً.',error:'تعذر تنفيذ العملية. حاول مرة أخرى.',liked:'تم تحديث التفاعل.',comments:'التعليقات',noComments:'لا توجد تعليقات منشورة بعد.',commentLabel:'اكتب تعليقاً',commentPlaceholder:'شارك تعليقاً مناسباً…',commentSubmit:'إرسال التعليق',commentPending:'تم استلام تعليقك وهو بانتظار مراجعة المالك قبل النشر.',commentLoadError:'التعليقات غير متاحة مؤقتاً.',commentVisitor:'زائر'
 };
 let visitorPromise=window.__mghalVisitorPromise||null,googleEnabled=false;
 function storedToken(){try{const value=localStorage.getItem(VISITOR_KEY);return typeof value==='string'&&value.length>=32&&value.length<=128?value:null}catch{return null}}
@@ -91,6 +91,53 @@ function reactionWidget(type,id){
   }catch(error){if(error.code==='PREVIEW_API_NOT_CONFIGURED'){like.disabled=true;clap.disabled=true;feedback.textContent=words.previewDisabled;feedback.dataset.state='error'}else if(!countsReady){like.textContent=words.like+' · —';clap.textContent=words.clap+' · —';feedback.textContent=words.countUnavailable;feedback.dataset.state='error'}return false}
  }
  refresh();return box;
+}
+function articleComments(articleId){
+ const section=document.createElement('section');section.className='mghal-article-comments';
+ const heading=document.createElement('h2');heading.textContent=words.comments;
+ const list=document.createElement('div');list.className='mghal-article-comments-list';list.setAttribute('aria-live','polite');
+ const status=document.createElement('p');status.className='mghal-article-comment-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ const form=document.createElement('form');form.className='mghal-article-comment-form';
+ const label=document.createElement('label');label.textContent=words.commentLabel;
+ const textarea=document.createElement('textarea');textarea.name='body';textarea.minLength=2;textarea.maxLength=2000;textarea.required=true;textarea.placeholder=words.commentPlaceholder;
+ const submit=document.createElement('button');submit.type='submit';submit.className='mghal-social-btn';submit.textContent=words.commentSubmit;
+ label.append(textarea);form.append(label,submit);section.append(heading,list,form,status);
+ async function load(){
+  try{
+   const data=await json('/api/public/comments?articleId='+encodeURIComponent(articleId));
+   list.replaceChildren();
+   const rows=Array.isArray(data.data)?data.data:[];
+   if(!rows.length){const empty=document.createElement('p');empty.className='mghal-article-comments-empty';empty.textContent=words.noComments;list.append(empty);return}
+   for(const row of rows){
+    const item=document.createElement('article');item.className='mghal-article-comment';
+    const author=document.createElement('strong');author.textContent=row.display_name||words.commentVisitor;
+    const body=document.createElement('p');body.textContent=row.body||'';
+    const time=document.createElement('time');const date=new Date(row.created_at||'');
+    if(!Number.isNaN(date.getTime())){time.dateTime=date.toISOString();time.textContent=new Intl.DateTimeFormat(en?'en':'ar',{dateStyle:'medium'}).format(date)}
+    item.append(author,body);if(time.textContent)item.append(time);list.append(item);
+   }
+  }catch{list.replaceChildren();const error=document.createElement('p');error.textContent=words.commentLoadError;list.append(error)}
+ }
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();if(submit.disabled||!form.reportValidity())return;
+  submit.disabled=true;status.textContent=words.saving;status.dataset.state='pending';
+  try{
+   const visitorToken=await visitor(),result=await json('/api/public/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorToken,articleId,body:textarea.value.trim()})});
+   if(!result.id||result.status!=='pending')throw new Error(words.error);
+   textarea.value='';status.textContent=words.commentPending;status.dataset.state='success';
+  }catch(error){status.textContent=error.message||words.error;status.dataset.state='error'}
+  finally{submit.disabled=false}
+ });
+ load();return section;
+}
+function articleDetail(){
+ const host=$('[data-mghal-article-id]');if(!host||host.dataset.socialReady==='1')return;
+ const id=host.dataset.mghalArticleId,title=host.dataset.mghalArticleTitle||document.title;if(!id)return;
+ host.dataset.socialReady='1';
+ const heading=document.createElement('h2');heading.textContent=en?'Join the conversation':'شارك في النقاش';
+ const row=document.createElement('div');row.className='mghal-card-social';
+ row.append(reactionWidget('article',id),shareButton(location.href,title));
+ host.append(heading,row,articleComments(id));
 }
 function addHomeLikePanel(){
  const main=$('main.home-v2');if(!main||$('#mghal-home-like'))return;
@@ -185,7 +232,7 @@ async function projectDetail(){
  }catch{}
 }
 function positionHomeEngagement(){const main=$('main.home-v2'),hero=main?.querySelector('.hv-hero'),like=$('#mghal-home-like');if(!hero)return;if(like)hero.after(like)}
-function setup(){HomeCompactFollowBar();positionHomeEngagement();projectCards();projectDetail();const grid=$('main .grid');if(grid&&'MutationObserver'in window)new MutationObserver(()=>projectCards()).observe(grid,{childList:true,subtree:true})}
+function setup(){HomeCompactFollowBar();positionHomeEngagement();projectCards();projectDetail();articleDetail();const grid=$('main .grid');if(grid&&'MutationObserver'in window)new MutationObserver(()=>projectCards()).observe(grid,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 // Rebuild idempotent engagement widgets after browser back/forward cache restores or history navigation.
 window.addEventListener('pageshow',setup);
