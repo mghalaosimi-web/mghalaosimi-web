@@ -10,6 +10,7 @@ const aboutExperience=read('../app/about/AboutExperience.tsx');
 const editorialDepth=read('../app/components/SiteEditorialDepth.tsx');
 const arCv=read('../public/resume.html');
 const enCv=read('../public/en/resume.html');
+const searchIndex=read('../public/assets/search-index.json');
 
 for(const value of [
   'محمد غالب ناصر العصيمي',
@@ -21,6 +22,7 @@ for(const value of [
 ]) assert.ok(identity.includes(value),'Canonical identity is missing alias: '+value);
 
 assert.ok(identity.includes('Full-Stack Developer | Software Engineer | IT Student'),'The public role must remain accurate.');
+for(const alias of ['محمد غالب ناصر العصيمي','محمد غالب العصيمي','محمد العصيمي','Mohammed Ghaleb Alaosimi','Mohammed Alaosimi','M.GH.AL']) assert.ok(searchIndex.includes(alias),'Public search index must include '+alias);
 assert.ok(identity.includes('Information Technology'),'The academic field must remain Information Technology.');
 assert.ok(identity.includes('Al-Manar College for Science and Technology'),'The canonical institution must be present.');
 assert.ok(identity.includes('https://github.com/mghalaosimi-web'),'Official GitHub link must be centralized.');
