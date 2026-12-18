@@ -10,7 +10,7 @@ import { localizedAlternates, localizedSocialMetadata } from "../../../lib/seo";
 type Props = { params: Promise<{ slug: string }> };
 type ArticleRecord = {
   id: string; slug: string; locale: "ar" | "en"; title: string; excerpt: string | null; body: string;
-  coverImageUrl: string | null; publishedAt: string; seoTitle: string | null; seoDescription: string | null;
+  coverImageUrl: string | null; publishedAt: string; seoTitle: string | null; seoDescription: string | null; availableLocales: string[];
 };
 const siteUrl = "https://mghalaosimi-web.vercel.app";
 const getArticle = cache((slug: string, locale: string) => getPublishedArticleBySlug(slug, locale));
@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${title} | M.GH.AL`,
     description,
-    alternates: localizedAlternates(path, locale),
+    alternates: (() => {
+      const base = localizedAlternates(path, locale);
+      const bothLocales = article.availableLocales?.includes("ar") && article.availableLocales?.includes("en");
+      return bothLocales ? { ...base, languages: { ar: path, en: "/en" + path, "x-default": path } } : base;
+    })(),
     ...localizedSocialMetadata(path, locale, title, description),
     robots: { index: true, follow: true },
   };
