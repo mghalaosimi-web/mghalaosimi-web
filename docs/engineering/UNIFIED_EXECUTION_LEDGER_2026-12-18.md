@@ -121,5 +121,16 @@ All of the above were read through `information_schema` SELECT queries. No schem
 4. Keep comprehensive testing deferred to Phase 17.
 5. Do not mark any feature verified until the final release-candidate campaign.
 
+## 7. Subsequent architecture and interaction findings
+
+- Main advanced to `29fdfe533a80861bedf79da52f07aefbe9334754` after the original ledger snapshot. The latest READY production deployment remains sourced from `236fca5956be1687869b2891c0270fda3aa8ded9`; the inspected main branch is nine commits ahead of that deployment.
+- Phase 1 product/domain architecture specification has been authored in PR #170: [Unified Product Requirements & Domain Architecture](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/170). It is open/draft and not merged. It documents the domain model, content identity target, visibility matrix, API contracts, academic/survey/event/reporting rules, and deferred migration decisions.
+- PR #168 remains open/draft, unmerged, with the diary detail and no-demo implementation. Its branch is behind current main; recheck the diff and mergeability before integration.
+- PR #169 remains open/draft and contains this ledger. It is a supporting record, not a second roadmap.
+
+### Existing engagement schema boundary
+
+The Production `comments` table is currently article-bound through `article_id`, and the current public comments endpoints accept an `articleId`. The Production `reactions` table stores `target_type`, `target_id`, `follower_id`, and `reaction`; current public reaction handlers allow `article` and `project` targets. Therefore, comments/reactions are not yet a generic interaction contract for diary records. Do not attach diary comments by reusing `article_id`, and do not widen constraints or add interaction tables until the migration sequence and canonical content identity are approved.
+
 ---
 This ledger records observed repository state and work status only. It does not declare Phase 0 complete, approve a production data change, or authorize deployment.
