@@ -265,3 +265,8 @@ A check of current backend package scripts and both migration READMEs did not id
 The exact head SHA of PR #164 at this check was `d2159c6b7dd8aa9b2f3a17ee8e0be0232155e3eb`. GitHub Actions returned no workflow run for that exact SHA/event; the only combined status was a failing Vercel check reporting the deployment rate limit. This is not a passing CI result. PR #164 remains draft and unmerged.
 
 No Production/Staging database writes, migration execution, merge, deployment, environment change or infrastructure action occurred.
+
+
+## 13. Branch and PR inventory refresh
+
+Current GitHub API state: 175 branches (174 non-main) and 25 open PRs. The original branch comparison covered 172 non-main refs; the two Phase 0 branches have now been separately compared with main and are ahead-only (PR #164: 72 commits / 18 files; PR #165: 1 commit / 1 file). A complete current PR-by-PR disposition table was added to the PR register. No branch or PR was deleted, rewritten, merged or deployed.
