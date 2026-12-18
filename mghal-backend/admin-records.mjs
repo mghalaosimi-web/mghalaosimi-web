@@ -202,6 +202,9 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     }
     const before = await q("SELECT * FROM admin_localization_entries WHERE id=?", id).first();
     if (!before) return fail(404, "NOT_FOUND", "Localization entry not found");
+    if (body.status === "complete" && !String(body.value ?? before.value ?? "").trim()) {
+      return fail(400, "VALIDATION_ERROR", "A complete translation requires a value");
+    }
     const keys = Object.keys(body);
     const values = keys.map((key) => key === "value" ? body.value : body[key]);
     const row = await q(
