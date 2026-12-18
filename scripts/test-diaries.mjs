@@ -10,6 +10,7 @@ const projectMigration = read("mghal-backend/postgres/0012_project_stories_follo
 const api = read("mghal-backend/api-handler.mjs");
 const runtime = read("lib/mghal-api-runtime.mjs");
 const page = read("app/diaries/page.tsx");
+const detailPage = read("app/diaries/[slug]/page.tsx");
 const client = read("app/diaries/DiariesExperience.tsx");
 const home = read("app/page.tsx");
 const homeEn = read("app/HomePageEnglish.tsx");
@@ -45,6 +46,14 @@ assert.ok(runtime.includes("LIMIT $1"), "SSR reads must parameterize limits");
 
 assert.ok(page.includes('export const dynamic = "force-dynamic"'));
 assert.ok(page.includes("generateMetadata"));
+assert.ok(detailPage.includes("getDailyPostBySlug"), "diary detail routes must load the persisted canonical record.");
+assert.ok(detailPage.includes('localizedAlternates(path, locale)'), "diary detail routes must expose localized canonical metadata.");
+assert.ok(detailPage.includes('"@type": "BlogPosting"'), "diary detail pages must provide BlogPosting structured data.");
+assert.ok(detailPage.includes("notFound()"), "unknown diary slugs must return a real not-found response.");
+assert.ok(runtime.includes("export async function getDailyPostBySlug"), "the server runtime must support direct slug lookup.");
+assert.ok(client.includes('"/diaries/"+post.slug'), "diary share links must use canonical detail URLs.");
+assert.ok(storyRail.includes('"/diaries/"+post.slug'), "story links must use canonical diary detail URLs.");
+
 assert.ok(page.includes('localizedAlternates("/diaries"'));
 assert.ok(page.includes('params.view === "reels" ? "reels" : "diaries"'));
 assert.ok(client.includes('initialTab="diaries"'));
