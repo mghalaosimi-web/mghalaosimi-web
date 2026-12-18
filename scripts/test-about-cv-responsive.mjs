@@ -37,6 +37,8 @@ assert.match(en, /<body class="resume-page">/, "English CV must activate its ded
 assert.match(ar, /data-cv-download/, "Arabic CV must expose a clearly labeled PDF print action");
 assert.match(en, /data-cv-download/, "English CV must expose a clearly labeled PDF print action");
 assert.ok(ar.includes('href="/assets/brand-resume.css"') && en.includes('href="/assets/brand-resume.css"'), "Both CVs must load the shared print stylesheet");
+assert.ok(ar.includes("33 شهادة واعتماداً موثقاً") && en.includes("33 documented credentials"), "Both CV editions must reflect the 33 credential records in the current baseline.");
+assert.ok(!ar.includes(">Render<") && !en.includes(">Render<"), "CVs must not list a hosting platform excluded from the current public technology profile.");
 assert.match(ar, /اختر «حفظ كملف PDF»/, "Arabic CV must explain how to save the print output as PDF");
 assert.match(en, /choose Save as PDF/, "English CV must explain how to save the print output as PDF");
 assert.match(css, /@page\{size:A4 portrait;margin:12mm\}/, "CV stylesheet must define clean A4 portrait output");
