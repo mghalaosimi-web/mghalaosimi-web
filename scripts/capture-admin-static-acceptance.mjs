@@ -54,12 +54,15 @@ try{
     await search.fill('');
     assert.equal(await page.locator('#nav [data-view]').count(),18,'Clearing search must restore all management views.');
     // Hash navigation must stay synchronized with browser back/forward controls.
+    // On mobile, open the off-canvas navigation before interacting with its items.
+    if(viewport.id==='375') await page.locator('#menu').click();
     await page.locator('#nav [data-view="projects"]').click();
     assert.equal(new URL(page.url()).hash,'#projects','Selecting a view must update the URL hash.');
     await page.locator('#nav-back').click();
     await page.waitForFunction(()=>location.hash!=='#projects');
     await page.locator('#nav-forward').click();
     await page.waitForFunction(()=>location.hash==='#projects');
+    if(viewport.id==='375') await page.locator('#sidebar-close').click();
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
     assert.equal(overflow,false,'Admin shell must not overflow horizontally at '+viewport.id+'px.');
     if(viewport.id==='375'){
