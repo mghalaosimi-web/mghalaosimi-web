@@ -6,6 +6,7 @@ import '../../mghal-portfolio.css';
 import '../projects-v2.css';
 import {localizedAlternates,localizedSocialMetadata} from '../../../lib/seo';
 import { projects as projectRegistry } from '../../../data/projects';
+import { getPublicCatalogResource } from '../../../lib/mghal-api-runtime.mjs';
 const contributionEnBySlug:Record<string,string>={
  waynah:'I develop WAYNAH within the M.GH.AL ecosystem, documenting its geographic data model, architecture, and information-verification approach.',
  'debwan-live':'I develop and operate DEBWAN LIVE within M.GH.AL; operational status is based on my confirmation and user feedback.',
@@ -45,11 +46,24 @@ const galleryBySlug:Record<string,{src:string;alt:string;caption:string}[]>={
   {src:'https://raw.githubusercontent.com/Alosimi-Education-Technology/almanar-college-portal/main/docs/images/portal_overview.png',alt:'واجهة خدمات البوابة الأكاديمية',caption:'خدمات البوابة — من المستودع العام'}
  ]
 };
-export async function getProjectStaticParams(){return items.map(item=>({slug:item.slug}));}
+async function getProjectItems(){
+ const rows=await getPublicCatalogResource('projects');
+ if(!rows.length)return items;
+ return rows.map((row:any)=>{
+  const slug=row.slug==='abdulmalik-erp'?'fixtrack':row.slug;
+  const fallback=items.find(item=>item.slug===slug);
+  return { ...(fallback||{}), slug, name:row.name, status:row.status_label_en||row.status, statusAr:row.status_label_ar||row.status,
+   summary:row.short_description||row.description||'', summaryAr:row.short_description_ar||row.description_ar||'',
+   stack:Array.isArray(row.stack_json)?row.stack_json:[], url:row.repository_url||'', readme:row.readme_url||'',
+   liveUrl:row.live_url||undefined, division:row.division||fallback?.division||'personal' };
+ });
+}
+export async function getProjectStaticParams(){return (await getProjectItems()).map(item=>({slug:item.slug}));}
 export async function generateStaticParams(){return getProjectStaticParams();}
 export async function generateProjectMetadata({params}:Props,forcedLocale?:'ar'|'en'):Promise<Metadata>{
  const {slug}=await params;
- const p=items.find(x=>x.slug===slug);
+ const dbItems=await getProjectItems();
+ const p=dbItems.find(x=>x.slug===slug);
  if(!p)return {title:'Project not found',robots:{index:false,follow:false}};
  const en=forcedLocale?forcedLocale==='en':(await cookies()).get('portfolio-locale')?.value==='en';
  const locale=en?'en':'ar';
@@ -71,7 +85,7 @@ function ProjectChapters({en}:{en:boolean}){
  return <nav className="p2-chapter-nav" aria-label={en?'Jump to chapter':'الانتقال إلى فصل'}>{labels.map((label,i)=><a key={label} href={'#project-chapter-'+(i+1)}>{String(i+1).padStart(2,'0')}</a>)}</nav>;
 }
 export default async function ProjectDetail({params,localeOverride}:Props & {localeOverride?:'ar'|'en'}){
- const {slug}=await params,p=items.find(x=>x.slug===slug);if(!p)notFound();
+ const {slug}=await params;const dbItems=await getProjectItems();const p=dbItems.find(x=>x.slug===slug);if(!p)notFound();
  const gallery=galleryBySlug[slug]??[]; const siblingItems=items.filter(item=>item.division===p.division); const currentIndex=siblingItems.findIndex(x=>x.slug===slug); const previous=siblingItems[currentIndex-1],next=siblingItems[currentIndex+1];
  const en=localeOverride?localeOverride==='en':(await cookies()).get('portfolio-locale')?.value==='en';
  const labels=en?chapterLabels.en:chapterLabels.ar;
