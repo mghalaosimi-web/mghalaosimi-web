@@ -20,15 +20,15 @@
 4. Centralized the M.GH.AL brand, approved public role, Information Technology academic field, Al-Manar institution name, Yemen location, official portrait path, ORCID identifier, and public account links.
 5. Updated root layout, homepage, and About metadata to consume the canonical identity source instead of maintaining separate descriptions.
 6. Updated the shared localized social-metadata helper to use the canonical site origin, portrait, and English image alt text.
-6. Reused the canonical Arabic and English names in metadata for Photos, Posts, Diaries, Skills, Projects, Research, and Contact.
-7. Verified that the public search index contains the canonical Arabic and English name variants.
-7. Connected the Arabic and English homepage, shared site header, footer links, and contact channels to canonical public profile URLs.
-8. Updated the Arabic and English CV headings/metadata and moved both CV portraits to the approved official portrait asset.
-9. Recorded the approved portrait's repository blob SHA and updated the responsive CV regression assertions.
-10. Added the canonical identity test to the build chain and updated the master roadmap with the partial implementation state.
-11. Updated Person JSON-LD to use the canonical name variants, public links, role, institution, name parts, ORCID identifier, and portrait.
-12. Aligned the Arabic and English CV Person structured data with the same public name variants, canonical role, and all six public profile links.
-13. Updated the existing structured-data regression assertions to check the canonical source.
+7. Reused the canonical Arabic and English names in metadata for Photos, Posts, Diaries, Skills, Projects, Research, and Contact.
+8. Verified that the public search index contains the canonical Arabic and English name variants.
+9. Connected the Arabic and English homepage, shared site header, footer links, and contact channels to canonical public profile URLs.
+10. Updated the Arabic and English CV headings/metadata and moved both CV portraits to the approved official portrait asset.
+11. Recorded the approved portrait's repository blob SHA and updated the responsive CV regression assertions.
+12. Added the canonical identity test to the build chain and updated the master roadmap with the partial implementation state.
+13. Updated Person JSON-LD to use the canonical name variants, public links, role, institution, name parts, ORCID identifier, and portrait.
+14. Aligned the Arabic and English CV Person structured data with the same public name variants, canonical role, and all six public profile links.
+15. Updated the existing structured-data regression assertions to check the canonical source.
 
 ## Deliberately not changed
 
