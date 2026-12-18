@@ -1,3 +1,3 @@
 "use client";
 import AboutExperience from "./AboutExperience";
-export default function AboutTabs({initialTrack,children}:{initialTrack:"professional"|"personal";children?:import("react").ReactNode}){return <AboutExperience locale="en" initialTrack={initialTrack}>{children}</AboutExperience>}
+export default function AboutTabsEnglish({initialTrack,initialProfile,initialResume,children}:{initialTrack:"professional"|"personal";initialProfile?:Record<string,unknown>|null;initialResume?:Array<Record<string,unknown>>;children?:import("react").ReactNode}){return <AboutExperience locale="en" initialTrack={initialTrack} initialProfile={initialProfile} initialResume={initialResume}>{children}</AboutExperience>}
