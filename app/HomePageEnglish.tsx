@@ -20,7 +20,14 @@ const skillGroups=[
  {title:'Web Development',detail:'JavaScript · TypeScript · React · Next.js · Node.js'},
  {title:'Data & Systems',detail:'PostgreSQL · SQLite · Prisma · Firebase · Supabase · Docker'}
 ];
-export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
+type HomeCatalog={projects:any[];credentials:any[];wallet:any[];skills:any[];organizations:any[];organizationRepositories:any[];institutions:any[];institutionPeople:any[];institutionRepositories:any[]};
+function mapHomeProjects(rows:any[]){return rows.map(row=>({slug:row.slug==='abdulmalik-erp'?'fixtrack':row.slug,name:row.name,label:row.label_ar||row.label_en||row.category_ar||'',status:row.status_label_ar||row.status,statusEn:row.status_label_en||row.status,summary:row.short_description_ar||row.short_description||'',summaryEn:row.short_description||'',stack:Array.isArray(row.stack_json)?row.stack_json:[],repository:row.repository_url||'',readme:row.readme_url||'',liveUrl:row.live_url||undefined,division:row.division||'personal'}));}
+function mapHomeSkills(rows:any[]){const groups=[{keys:['Programming','Frontend','Backend'],title:'Software Engineering'},{keys:['Database','Systems'],title:'Data & Systems'},{keys:['Tooling','Deployment','DevOps','Mobile'],title:'Tools & Platforms'}];return groups.map(group=>({title:group.title,detail:rows.filter(row=>group.keys.includes(row.category)).map(row=>row.name).join(' · ')})).filter(group=>group.detail);}
+export default function HomePageEnglish({posts,catalog}:{posts:DailyPost[];catalog:HomeCatalog}){
+ const projects=catalog.projects.length?mapHomeProjects(catalog.projects):staticProjects;
+ const credentials=catalog.credentials.length?catalog.credentials.map(row=>({provider:row.provider_key||row.provider})):staticCredentials;
+ const credlySkillsWallet=catalog.wallet.length?catalog.wallet:staticWallet;
+ const homeSkills=mapHomeSkills(catalog.skills);
  const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>{
   const project=projects.find(item=>item.slug===slug);
   return project?[project]:[];
@@ -75,8 +82,8 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    </Link></div>)}</div>
   </section>
 
-<EcosystemOrganizations locale="en"/>
-<InstitutionsSection locale="en"/>
+<EcosystemOrganizations locale="en" initialOrganizations={catalog.organizations}/>
+<InstitutionsSection locale="en" initialInstitutions={catalog.institutions} initialPeople={catalog.institutionPeople} initialRepositories={catalog.institutionRepositories}/>
 <section className="hv-disciplines" aria-labelledby="disciplines-title">
    <div className="hv-section-top"><span>03 / AREAS OF FOCUS</span><span>CORE DISCIPLINES</span></div>
    <div className="hv-section-intro"><div><p className="hv-kicker">WHAT I WORK ON</p><h2 id="disciplines-title">Three disciplines.<br/><em>One engineering mindset.</em></h2></div><p>I bring together software engineering, enterprise systems, and user experience to build practical, maintainable technical solutions.</p></div>
