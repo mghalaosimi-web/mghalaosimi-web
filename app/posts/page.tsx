@@ -1,3 +1,4 @@
+import {canonicalIdentity} from '../../lib/identity';
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,8 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const path = "/posts";
   const title = en ? "Posts & Articles" : "المنشورات والمقالات";
   const description = en
-    ? "Published posts and articles by Mohammed Ghaleb Alaosimi."
-    : "المنشورات والمقالات المنشورة بقلم محمد غالب العصيمي.";
+    ? "Published posts and articles by canonicalIdentity.names.en."
+    : "المنشورات والمقالات المنشورة بقلم canonicalIdentity.names.arCommon.";
   return { title: `${title} | M.GH.AL`, description, alternates: localizedAlternates(path, locale), ...localizedSocialMetadata(path, locale, title, description) };
 }
 
