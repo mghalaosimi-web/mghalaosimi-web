@@ -253,3 +253,15 @@ A one-file test-only correction is prepared in [PR #165](https://github.com/mgha
 9. Publish the Phase 0 acceptance report and obtain owner review before Phase 1 implementation work.
 
 **Phase 0 exit status: OPEN.**
+
+## 12. Supplemental verification — 2026-12-18
+
+The Production and Staging migration ledgers were queried again using read-only SELECT statements. Results remained 13 rows in Production through `0013_credentials_catalog_sync`, and 22 rows in Staging through `0022_project_division_ownership_reconciliation`. Both ledgers record migration 0006 with checksum `postgres-google-follower-identity-v1-2026-11-11`.
+
+The duplicate-name migration finding is now more precise: the two 0006 files are different cross-engine artifacts, not identical duplicates. The historical `mghal-backend/migrations/` version is SQLite-style; the `mghal-backend/postgres/` version is PostgreSQL-specific and its embedded checksum guard agrees with the live ledger. The source files were not changed and neither was replayed.
+
+A check of current backend package scripts and both migration READMEs did not identify a canonical checked-in migration runner. The migration source/runner gate therefore remains PARTIALLY VERIFIED and OPEN. A full operational-script and workflow trace plus immutable source-to-ledger manifest is still required.
+
+The exact head SHA of PR #164 at this check was `d2159c6b7dd8aa9b2f3a17ee8e0be0232155e3eb`. GitHub Actions returned no workflow run for that exact SHA/event; the only combined status was a failing Vercel check reporting the deployment rate limit. This is not a passing CI result. PR #164 remains draft and unmerged.
+
+No Production/Staging database writes, migration execution, merge, deployment, environment change or infrastructure action occurred.
