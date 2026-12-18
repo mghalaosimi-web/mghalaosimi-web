@@ -1,0 +1,91 @@
+# M.GH.AL — Data Catalog Reconciliation Snapshot
+
+**Snapshot:** 2026-12-18  
+**Source:** Read-only `COUNT(*)` and schema catalog queries on Neon Production main and Staging.  
+**No row content or private user data was read. No database writes were made.**
+
+## 1. Production vs Staging counts
+
+| Table/domain | Production main | Staging | Interpretation |
+|---|---:|---:|---|
+| projects | 21 | 26 | Staging contains five additional rows |
+| published projects | 19 | 25 | Publication state differs |
+| visible-in-portfolio projects | Field absent | 19 | Staging visibility rule is new |
+| certificates | 33 | 33 | Same record count |
+| certificates with verification URL | 33 | 33 | All records have verification URL |
+| certificates with `source_key` | Column absent | 33 | Staging adds a stable source/route key |
+| skills | 21 | 39 | Staging adds 18 records |
+| published skills | 21 | 39 | All counted skill records are published |
+| technologies | 53 | 53 | Same record count |
+| education | 1 | 1 | Same record count |
+| identity profiles | 2 | 2 | Same record count |
+| organizations | Table absent | 2 | New Staging domain |
+| organization repositories | Table absent | 10 | New Staging relationships |
+| institutions | Table absent | 2 | New Staging domain |
+| institution people | Table absent | 3 | New Staging relationships |
+| institution repositories | Table absent | 3 | New Staging relationships |
+| resume sections | Table absent | 12 | New Staging domain |
+| profile links | Table absent | 7 | New Staging domain |
+| Credly skill wallet | Table absent | 84 | New Staging domain |
+| learning progress | Table absent | 3 | New Staging domain |
+| daily posts | 19 | 19 | Same record count |
+| followers | 1,548 | 1,546 | Two-row difference; reconcile snapshot/write history |
+| media | 0 | 0 | No rows in either database at snapshot |
+| articles | 0 | 0 | No rows in either database at snapshot |
+| achievements | 0 | 0 | No rows in either database at snapshot |
+
+## 2. Important schema/data differences
+
+### Credentials
+- Both environments contain 33 certificate records and all 33 have `verification_url`.
+- Production does not have a `source_key` column.
+- Staging has `source_key` for all 33 records.
+- This field is part of the new stable route/source identity work. It must be integrated without breaking existing slugs or legacy `/certificates` aliases.
+
+### Projects
+- Production has 21 rows, 19 published and 20 non-archived.
+- Staging has 26 rows, 25 published, and 19 visible in the portfolio.
+- Staging separates publication from portfolio visibility and adds division/ownership metadata.
+- Do not equate `published` with `visible in portfolio`; these are different lifecycle concepts.
+
+### Skills and Credly
+- Production has 21 skill records.
+- Staging has 39 skill records and a separate Credly wallet of 84 entries.
+- The 84 Credly entries must remain separate from the curated skills table unless an explicit, field-mapped synchronization contract is approved.
+
+### Organizations and institutions
+- Production main has no organizations/institutions catalog tables.
+- Staging has two organizations, ten organization repositories, two institutions, three institution people and three institution repositories.
+- Repository links and institutional affiliations must not be confused with project ownership or employment.
+
+### Resume and profile links
+- Staging has 12 resume sections and seven profile links; Production has no corresponding tables.
+- These records require review against the current public CV and identity links before they become the source of truth.
+
+### Followers
+- Production has 1,548 follower rows and Staging has 1,546.
+- The difference is not explained by this read-only snapshot. Review branch creation time and any subsequent test writes before treating it as loss or corruption.
+
+## 3. Empty content tables
+
+Both environments currently return zero rows for:
+- `media`
+- `articles`
+- `achievements`
+
+This means those tables are not currently populated in the captured databases, even though related API/UI code exists. Do not treat a route or CRUD handler as proof of populated content.
+
+## 4. Reconciliation rules
+
+1. Use the canonical roadmap's domain model and source-of-truth rules.
+2. Preserve all 33 credential records and verification URLs.
+3. Add stable source keys only through reviewed, additive SQL migrations.
+4. Preserve the existing public slug routes and redirect behavior.
+5. Reconcile 21 Production projects against 26 Staging projects by stable IDs and repository evidence; do not blindly insert all rows.
+6. Keep project publication, portfolio visibility, development status and ownership as distinct fields.
+7. Keep the Credly wallet separate from curated skill claims.
+8. Preserve organization/institution relationships without implying ownership or employment.
+9. Reconcile the 1,548 vs 1,546 follower difference from a known snapshot and audit history.
+10. Keep empty articles/media/achievements tables distinct from code-backed static content.
+
+**This is a count-level reconciliation snapshot. It does not validate every row's content or approve a data migration.**
