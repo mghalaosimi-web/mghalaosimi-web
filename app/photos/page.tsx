@@ -1,3 +1,4 @@
+import {canonicalIdentity} from '../../lib/identity';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
@@ -11,8 +12,8 @@ const photos = [
     kind: "personal",
     titleAr: "صورة شخصية في مناسبة العيد",
     titleEn: "Eid occasion portrait",
-    altAr: "محمد غالب العصيمي في صورة شخصية خلال مناسبة العيد",
-    altEn: "Mohammed Ghaleb Alaosimi in a personal portrait during an Eid celebration"
+    altAr: "canonicalIdentity.names.arCommon في صورة شخصية خلال مناسبة العيد",
+    altEn: "canonicalIdentity.names.en in a personal portrait during an Eid celebration"
   },
   {
     id: "cultural-portrait",
@@ -20,8 +21,8 @@ const photos = [
     kind: "personal",
     titleAr: "بورتريه بطابع تراثي",
     titleEn: "Heritage-style portrait",
-    altAr: "بورتريه لمحمد غالب العصيمي ضمن جلسة تصوير بطابع تراثي",
-    altEn: "A heritage-inspired portrait of Mohammed Ghaleb Alaosimi"
+    altAr: "بورتريه لcanonicalIdentity.names.arCommon ضمن جلسة تصوير بطابع تراثي",
+    altEn: "A heritage-inspired portrait of canonicalIdentity.names.en"
   },
   {
     id: "official-portrait-2026",
@@ -29,8 +30,8 @@ const photos = [
     kind: "personal",
     titleAr: "الصورة الشخصية الرسمية الجديدة",
     titleEn: "New official portrait",
-    altAr: "الصورة الشخصية الرسمية الجديدة لمحمد غالب ناصر العصيمي — M.GH.AL",
-    altEn: "The newly approved official portrait of Mohammed Ghaleb Alaosimi — M.GH.AL"
+    altAr: "الصورة الشخصية الرسمية الجديدة لcanonicalIdentity.names.ar — M.GH.AL",
+    altEn: "The newly approved official portrait of canonicalIdentity.names.en — M.GH.AL"
   },
   {
     id: "reading-portrait",
@@ -38,8 +39,8 @@ const photos = [
     kind: "personal",
     titleAr: "لحظة قراءة",
     titleEn: "Reading moment",
-    altAr: "محمد غالب العصيمي أثناء القراءة في لحظة شخصية هادئة",
-    altEn: "Mohammed Ghaleb Alaosimi reading in a quiet personal moment"
+    altAr: "canonicalIdentity.names.arCommon أثناء القراءة في لحظة شخصية هادئة",
+    altEn: "canonicalIdentity.names.en reading in a quiet personal moment"
   },
   {
     id: "with-companion",
@@ -47,8 +48,8 @@ const photos = [
     kind: "personal",
     titleAr: "صورة من مناسبة",
     titleEn: "Event photograph",
-    altAr: "محمد غالب العصيمي برفقة شخص آخر في صورة من مناسبة اجتماعية",
-    altEn: "Mohammed Ghaleb Alaosimi with another person in an event photograph"
+    altAr: "canonicalIdentity.names.arCommon برفقة شخص آخر في صورة من مناسبة اجتماعية",
+    altEn: "canonicalIdentity.names.en with another person in an event photograph"
   },
   {
     id: "july-portrait",
@@ -56,8 +57,8 @@ const photos = [
     kind: "personal",
     titleAr: "صورة شخصية — يوليو 2026",
     titleEn: "Personal portrait — July 2026",
-    altAr: "صورة شخصية لمحمد غالب العصيمي من أرشيف يوليو 2026 بالملابس البنية",
-    altEn: "Mohammed Ghaleb Alaosimi in a brown-jacket portrait from the July 2026 photo archive"
+    altAr: "صورة شخصية لcanonicalIdentity.names.arCommon من أرشيف يوليو 2026 بالملابس البنية",
+    altEn: "canonicalIdentity.names.en in a brown-jacket portrait from the July 2026 photo archive"
   },
   {
     id: "professional-poster",
@@ -65,8 +66,8 @@ const photos = [
     kind: "identity",
     titleAr: "ملصق الهوية المهنية",
     titleEn: "Professional identity poster",
-    altAr: "ملصق تعريفي للهوية المهنية M.GH.AL يتضمن اسم محمد غالب العصيمي وصورته",
-    altEn: "M.GH.AL professional identity poster featuring the name and portrait of Mohammed Ghaleb Alaosimi"
+    altAr: "ملصق تعريفي للهوية المهنية M.GH.AL يتضمن اسم canonicalIdentity.names.arCommon وصورته",
+    altEn: "M.GH.AL professional identity poster featuring the name and portrait of canonicalIdentity.names.en"
   },
   {
     id: "brand-visual",
@@ -89,15 +90,15 @@ const photos = [
 ] as const;
 export async function generateMetadata(): Promise<Metadata> {
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
- const title=en?'Photo Gallery | Mohammed Ghaleb Alaosimi':'معرض صور محمد غالب العصيمي';
- const description=en?'Personal photographs and selected M.GH.AL identity and project visuals from the official digital profile of Mohammed Ghaleb Alaosimi.':'الصور الشخصية والتصاميم المختارة لهوية M.GH.AL ومشاريعه ضمن الملف الرقمي الرسمي لمحمد غالب العصيمي.';
- return {title,description,alternates:localizedAlternates('/photos', en ? 'en' : 'ar'),...localizedSocialMetadata('/photos',en?'en':'ar',title,description,`${site}/profile-gallery/mghal-official-portrait-2026.png`,en?'Mohammed Ghaleb Alaosimi — M.GH.AL':'محمد غالب العصيمي — M.GH.AL')};
+ const title=en?'Photo Gallery | canonicalIdentity.names.en':'معرض صور canonicalIdentity.names.arCommon';
+ const description=en?'Personal photographs and selected M.GH.AL identity and project visuals from the official digital profile of canonicalIdentity.names.en.':'الصور الشخصية والتصاميم المختارة لهوية M.GH.AL ومشاريعه ضمن الملف الرقمي الرسمي لcanonicalIdentity.names.arCommon.';
+ return {title,description,alternates:localizedAlternates('/photos', en ? 'en' : 'ar'),...localizedSocialMetadata('/photos',en?'en':'ar',title,description,`${site}/profile-gallery/mghal-official-portrait-2026.png`,en?'canonicalIdentity.names.en — M.GH.AL':'canonicalIdentity.names.arCommon — M.GH.AL')};
 }
 export default async function PhotosPage(){
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
- const jsonLd={'@context':'https://schema.org','@type':'ImageGallery',name:en?'Mohammed Ghaleb Alaosimi — Official Image Gallery':'معرض صور محمد غالب العصيمي — M.GH.AL',url:`${site}${en?'/en/photos':'/photos'}`,inLanguage:en?'en':'ar',about:{'@type':'Person',name:'Mohammed Ghaleb Alaosimi',alternateName:['محمد غالب العصيمي','محمد غالب ناصر العصيمي','M.GH.AL'],url:site},image:photos.map(p=>({'@type':'ImageObject',contentUrl:`${site}${p.src}`,name:en?p.titleEn:p.titleAr,caption:en?p.altEn:p.altAr,description:en?p.altEn:p.altAr}))};
+ const jsonLd={'@context':'https://schema.org','@type':'ImageGallery',name:en?'canonicalIdentity.names.en — Official Image Gallery':'معرض صور canonicalIdentity.names.arCommon — M.GH.AL',url:`${site}${en?'/en/photos':'/photos'}`,inLanguage:en?'en':'ar',about:{'@type':'Person',name:'canonicalIdentity.names.en',alternateName:['canonicalIdentity.names.arCommon','canonicalIdentity.names.ar','M.GH.AL'],url:site},image:photos.map(p=>({'@type':'ImageObject',contentUrl:`${site}${p.src}`,name:en?p.titleEn:p.titleAr,caption:en?p.altEn:p.altAr,description:en?p.altEn:p.altAr}))};
  return <main dir={en?'ltr':'rtl'} lang={en?'en':'ar'} className="mghal-photo-page" style={{ color: 'var(--mghal-dark-text, #EEE9DF)' }}>
-  <header className="mghal-photo-header"><p className="mghal-photo-kicker">M.GH.AL · OFFICIAL IMAGE ARCHIVE</p><h1>{en?'Mohammed Ghaleb Alaosimi — Photo Gallery':'معرض صور محمد غالب العصيمي'}</h1><p>{en?'A curated archive of personal photographs and selected visual identity and project artwork. Photographs and designed brand assets are separated for clarity.':'أرشيف منتقى للصور الشخصية والتصاميم المختارة للهوية والمشاريع. فُصلت الصور الفوتوغرافية عن الأعمال التصميمية لتسهيل التصفح.'}</p></header>
+  <header className="mghal-photo-header"><p className="mghal-photo-kicker">M.GH.AL · OFFICIAL IMAGE ARCHIVE</p><h1>{en?'canonicalIdentity.names.en — Photo Gallery':'معرض صور canonicalIdentity.names.arCommon'}</h1><p>{en?'A curated archive of personal photographs and selected visual identity and project artwork. Photographs and designed brand assets are separated for clarity.':'أرشيف منتقى للصور الشخصية والتصاميم المختارة للهوية والمشاريع. فُصلت الصور الفوتوغرافية عن الأعمال التصميمية لتسهيل التصفح.'}</p></header>
   <Link href={en?'/en':'/'} style={{ display: 'inline-block', marginTop: 8, color: '#BCA477' }}>{en?'Return to the home page →':'العودة إلى الصفحة الرئيسية ←'}</Link>
   <PhotosGalleryClient photos={[...photos]} en={en}/>
   <p className="mghal-photo-rights">{en?'Some items are designed identity artwork rather than original photographs. Image rights remain with their respective owners.':'بعض العناصر تصاميم للهوية وليست صورًا فوتوغرافية أصلية. حقوق الصور والتصاميم لأصحابها.'}</p>
