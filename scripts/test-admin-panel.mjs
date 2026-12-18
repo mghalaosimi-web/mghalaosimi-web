@@ -14,7 +14,7 @@ const mediaMigration=readFileSync('mghal-backend/migrations/0004_d1_media_storag
 const technologyMigration=readFileSync('mghal-backend/migrations/0005_technology_visibility.sql','utf8');
 const databaseContent=readFileSync('public/assets/database-content.js','utf8');
 const certificateSync=readFileSync('public/assets/certificate-sync.js','utf8');
-for(const view of ['dashboard','identity','projects','certificates','articles','diaries','technologies','skills','education','achievements','followers','comments','analytics','media','users','access','audit'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
+for(const view of ['dashboard','identity','projects','certificates','articles','diaries','technologies','skills','education','achievements','followers','comments','analytics','media','users','access','audit','seo'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
 for(const route of ['/api/admin/audit-logs','/api/admin/access-control','/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/media','/api/admin/users'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
 assert.match(html,/name="robots" content="noindex,nofollow,noarchive"/);
 assert.ok(html.includes('id="bootstrap-rotate-form"'),'admin UI must expose the one-time token rotation form');
@@ -33,7 +33,7 @@ assert.match(apiHandler,/postgres:"\+id/);
 assert.match(apiHandler,/api\/public\/media\//);assert.match(apiHandler,/file.size>1572864/);assert.match(apiHandler,/method===\"DELETE\"/);assert.match(js,/التخزين داخل قاعدة البيانات الحالية/);
 assert.match(apiHandler,/content\.write/);assert.match(apiHandler,/content\.delete/);assert.match(migration,/followers\.manage/);
 assert.match(localization,/name_ar/);assert.match(mediaMigration,/ALTER TABLE media ADD COLUMN blob_data BLOB/);assert.match(apiHandler,/short_description_ar/);assert.match(databaseContent,/api\/public\/projects\?locale=/);assert.match(certificateSync,/api\/public\/certificates/);assert.match(databaseContent,/project\.name \|\| staticRecord/);assert.match(databaseContent,/querySelectorAll\('\.tag'\)/);
-assert.ok(js.includes('sessionStorage'));assert.ok(js.includes('Do Not Track')===false);assert.ok(css.includes('--navy:var(--mghal-brand-navy)'));
+assert.ok(js.includes('sessionStorage'));assert.match(js,/function navigateView/);assert.match(js,/window\.addEventListener\('popstate'/);assert.match(js,/mghal-admin-theme/);assert.match(js,/media-alt-ar/);assert.match(js,/الفهرسة وتهيئة محركات البحث/);assert.ok(js.includes('Do Not Track')===false);assert.ok(css.includes('--navy:var(--mghal-brand-navy)'));
 assert.ok(existsSync('public/article.html')&&existsSync('public/en/article.html'));
 assert.ok(readFileSync('public/knowledge.html','utf8').includes('published-articles'));
 console.log('Admin/platform tests passed: auth bootstrap, RBAC, content CRUD, users, followers, moderation, analytics, media adapter and bilingual article presentation.');

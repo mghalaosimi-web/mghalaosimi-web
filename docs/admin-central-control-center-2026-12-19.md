@@ -46,3 +46,14 @@ The roadmap's academic workspace (terms, subjects, lectures, notes, assignments,
 - PR #173 contains a useful authenticated diary-edit lifecycle; its admin/API portion was selectively integrated here, with audit logging added. PRs #171 and #172 contain article publication-default/validation changes relevant to the CMS; the relevant API behavior was selectively integrated here. Their public-page/timeline work was not bundled into this admin PR.
 - PRs #169 and #170 are supporting execution-ledger and domain-architecture documents; they inform the required scope but are not silently merged as part of a UI/API change.
 - No historical branch was deleted, reset, rewritten, or merged wholesale. A complete machine-readable semantic disposition of every branch and every open PR remains a separate Phase 0 governance deliverable; this PR only resolves the admin-overlapping slice needed for the current implementation.
+
+
+## Administration experience enhancement — 2026-12-19 (PR #180)
+
+- Adds browser back/forward navigation between admin views and restores the current view from the URL hash.
+- Adds a locally persisted light/dark workspace toggle using the existing M.GH.AL navy/gold design direction.
+- Improves media selection with local image/PDF preview, Arabic and English alternative-text fields, file-size/type checks, and explicit upload feedback.
+- Media API capability remains unchanged: JPEG, PNG, WebP, SVG, and PDF up to 1.5 MB. Video upload is not implemented because the current API rejects video MIME types and the public media delivery contract is image/PDF-only.
+- Adds an SEO/indexing workspace linking to Search Console, sitemap.xml, robots.txt, and the public website. Search Console metrics are explicitly marked unavailable until a verified integration exists; sitemap presence is not represented as proof of Google indexing.
+- No API handlers, database schema, migrations, public-site routes, secrets, RBAC rules, or hosting resources are changed.
+- Responsive static acceptance and admin source tests are extended for the new view and navigation behavior. Final CI and authenticated browser acceptance are release gates.
