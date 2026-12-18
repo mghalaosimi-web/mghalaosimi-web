@@ -228,3 +228,60 @@ The classifications above are risk dispositions, not approvals or merge instruct
 Credential route ownership is contested across PRs #87, #115 and #134: #87 proposes `/certificates` as canonical, while the accepted baseline uses `/credentials` and treats `/certificates` as legacy. This is a release-blocking SEO contract conflict and must be resolved once in the route registry, redirects, metadata, sitemap, tests and internal links.
 
 Reaction persistence is also split between the dedicated `reactions` table and `analytics_events` event rows in different PR generations (#85 and #109/#15). One canonical contract and a data-preserving reconciliation plan are required before enabling community features.
+
+## 10. Additional review notes — design, accessibility and legacy platform PRs
+
+### PR #78 — post-deploy accessibility and credential asset fixes
+
+- Touches shared header/search, credential content, photos page, social styling and accessibility assertions.
+- The credential diff removes several credential records from a locally embedded archive while the current database catalogue and other PRs carry a different source. This is a content-integrity risk unless the removed records are confirmed duplicates or invalid from issuer evidence.
+- **Disposition:** retain for selective review. Verify each credential against the canonical DB and issuer source before accepting removals; re-run accessibility and bilingual route checks on the exact head.
+
+### PR #72 — UI/UX parallel refinements
+
+- Changes project-card semantics and touch targets, including converting project cards from clickable surfaces to article-like non-clickable cards.
+- **Risk:** changing interaction semantics can remove expected navigation if the card action links are not retained in every locale and responsive state.
+- **Disposition:** potentially extractable; require keyboard navigation, focus, touch-target and project deep-link acceptance before merge.
+
+### PR #70 — Figma public-page alignment
+
+- Adds project cover artwork for numerous catalogue entries and changes About and project archive presentation.
+- Its own asset inventory correctly notes that asset names/source placement do not prove image rights or factual suitability. Several covers are labelled conceptual.
+- **Disposition:** visual assets are not evidence of actual screenshots or shipped product states. Keep conceptual artwork clearly labelled; verify every project slug and ownership claim against the canonical project registry before any extraction.
+
+### PR #47 — Knowledge Hub plan
+
+- Documentation-only implementation plan, but its base is a non-main English-route branch.
+- **Disposition:** preserve as planning history. Merge only after reconciling its intended public/private publication model with current content governance and the canonical roadmap.
+
+### PR #26 — historical Phase 1 audit and Worker implementation
+
+- Its base is the historical Node backend branch; the patch changes Worker production code, Node API server, workflow files and project page generation/tests.
+- **Risk:** mixes a historical runtime migration with audit notes from a provider state that has since changed. It is not a safe isolated fix against current main.
+- **Disposition:** retain audit evidence; no wholesale merge. Any Node/Neon implementation must be based on current architecture and verified deployment mapping.
+
+### PRs #22 and #21 — legacy brand and reference styling
+
+- Both modify many legacy static HTML pages and shared CSS rather than the current Next.js component system.
+- PR #22 also carries older host and sitemap conventions in parts of its legacy content; PR #21 is mostly broad static styling.
+- **Disposition:** preserve historical design references; do not merge the legacy static page bundles into the current route architecture.
+
+### PR #12 — legacy full-platform expansion
+
+- This is a 102-file historical platform bundle containing static HTML, Worker/D1 implementation, `wrangler.toml`, `render.yaml`, legacy API origins, content scripts, and generated project pages.
+- It includes a D1 migration and deployment assumptions that conflict with the current Vercel + Neon direction and the explicit prohibition on recreating Cloudflare D1.
+- **Disposition:** historical archive only. Do not merge, deploy, or replay any migration from this PR. Reuse content only after validation against the canonical database.
+
+### PR #4 — legacy profile-media and credential HTML
+
+- Updates four static HTML pages and historical host/credential metadata, with no current React route/data integration.
+- **Disposition:** superseded by the current React/DB-backed content path; preserve as history, do not merge.
+
+### PRs #8, #9, #10, #11 and #5 — historical platform/design lines
+
+- These PRs are based on earlier platform/design branches rather than a coherent current-main integration line. The older platform chain includes static-site output and legacy deployment assumptions.
+- **Disposition:** keep historical branches and evidence. Do not merge the chain wholesale; extract only discrete changes proven absent from main and compatible with current Vercel/Neon architecture.
+
+### Overall integration rule
+
+No open PR is approved for wholesale merge by this audit. Low-risk UI changes can be extracted later, but database, identity, credentials, route, sitemap, deployment and generated-output changes require exact-head CI and acceptance evidence first.
