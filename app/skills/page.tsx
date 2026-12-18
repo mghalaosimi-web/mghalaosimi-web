@@ -8,8 +8,8 @@ export async function generateMetadata():Promise<Metadata>{
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
  const title=en?'Skills & Capabilities':'المهارات والقدرات';
  const description=en
-  ?'canonicalIdentity.names.en’s skills in software development, systems engineering, data and application platforms.'
-  :'المهارات التقنية لcanonicalIdentity.names.arCommon في تطوير البرمجيات وهندسة الأنظمة والبيانات.';
+  ?`${canonicalIdentity.names.en}’s skills in software development, systems engineering, data and application platforms.`
+  :`المهارات التقنية لـ${canonicalIdentity.names.arCommon} في تطوير البرمجيات وهندسة الأنظمة والبيانات.`;
  return {
   title,
   description,
