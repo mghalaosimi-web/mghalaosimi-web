@@ -1,0 +1,352 @@
+const RECORD_DOMAINS = new Set([
+  "academic", "contributions", "project_operations", "events", "teams",
+  "surveys", "research", "calendar", "goals", "localization", "operations",
+]);
+
+const RECORD_COLUMNS = Object.freeze({
+  domain: "domain",
+  recordType: "record_type",
+  slug: "slug",
+  titleAr: "title_ar",
+  titleEn: "title_en",
+  summaryAr: "summary_ar",
+  summaryEn: "summary_en",
+  bodyAr: "body_ar",
+  bodyEn: "body_en",
+  payload: "payload",
+  visibility: "visibility",
+  status: "status",
+  scheduledAt: "scheduled_at",
+  publishedAt: "published_at",
+  startsAt: "starts_at",
+  endsAt: "ends_at",
+  dueAt: "due_at",
+  sortOrder: "sort_order",
+});
+
+const RECORD_SELECT = [
+  "id", "domain", "record_type", "slug", "title_ar", "title_en",
+  "summary_ar", "summary_en", "body_ar", "body_en", "payload",
+  "visibility", "status", "scheduled_at", "published_at", "starts_at",
+  "ends_at", "due_at", "sort_order", "version", "created_by",
+  "updated_by", "created_at", "updated_at", "archived_at",
+].join(",");
+
+const isPlainObject = (value) =>
+  value !== null && typeof value === "object" && !Array.isArray(value);
+
+function validateRecord(value, { partial = false } = {}) {
+  if (!isPlainObject(value)) return "Invalid record payload";
+  const allowed = [...Object.keys(RECORD_COLUMNS), "expectedVersion", "reason"];
+  if (Object.keys(value).some((key) => !allowed.includes(key))) return "Unsupported record fields";
+
+  if (!partial && (!RECORD_DOMAINS.has(value.domain) ||
+      typeof value.recordType !== "string" ||
+      !/^[a-z][a-z0-9_]{0,59}$/.test(value.recordType))) {
+    return "Invalid record domain or type";
+  }
+  if (value.domain !== undefined && !RECORD_DOMAINS.has(value.domain)) return "Invalid record domain";
+  if (value.recordType !== undefined &&
+      (typeof value.recordType !== "string" || !/^[a-z][a-z0-9_]{0,59}$/.test(value.recordType))) {
+    return "Invalid record type";
+  }
+
+  for (const key of ["titleAr", "titleEn"]) {
+    if ((!partial || value[key] !== undefined) &&
+        (typeof value[key] !== "string" || value[key].trim().length < 2 || value[key].length > 200)) {
+      return "Arabic and English titles are required and must be under 200 characters";
+    }
+  }
+  for (const key of ["summaryAr", "summaryEn"]) {
+    if (value[key] !== undefined && value[key] !== null &&
+        (typeof value[key] !== "string" || value[key].length > 1200)) return "Summary is too long";
+  }
+  for (const key of ["bodyAr", "bodyEn"]) {
+    if (value[key] !== undefined && value[key] !== null &&
+        (typeof value[key] !== "string" || value[key].length > 30000)) return "Body is too long";
+  }
+  if (value.slug !== undefined && value.slug !== null && value.slug !== "" &&
+      (typeof value.slug !== "string" || value.slug.length > 120 ||
+       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.slug))) return "Invalid slug";
+  if (value.visibility !== undefined && !["public", "private", "unlisted"].includes(value.visibility)) {
+    return "Invalid visibility";
+  }
+  if (value.status !== undefined && !["draft", "published", "scheduled", "archived"].includes(value.status)) {
+    return "Invalid publication status";
+  }
+  if (value.payload !== undefined &&
+      (!isPlainObject(value.payload) || JSON.stringify(value.payload).length > 100000)) {
+    return "Payload must be a JSON object under 100 KB";
+  }
+  for (const key of ["scheduledAt", "publishedAt", "startsAt", "endsAt", "dueAt"]) {
+    const date = value[key];
+    if (date !== undefined && date !== null && date !== "" &&
+        (typeof date !== "string" || date.length > 40 || !Number.isFinite(Date.parse(date)))) {
+      return "Invalid date value: " + key;
+    }
+  }
+  if (value.sortOrder !== undefined &&
+      (!Number.isSafeInteger(value.sortOrder) || value.sortOrder < 0 || value.sortOrder > 100000)) {
+    return "Invalid sort order";
+  }
+  if (value.expectedVersion !== undefined &&
+      (!Number.isSafeInteger(value.expectedVersion) || value.expectedVersion < 1)) {
+    return "Invalid expected version";
+  }
+  if (value.reason !== undefined && (typeof value.reason !== "string" || value.reason.length > 500)) {
+    return "Invalid revision reason";
+  }
+  return null;
+}
+
+function decodePathValue(value) {
+  try { return decodeURIComponent(value); } catch { return ""; }
+}
+
+export async function handleAdminRecords({ path, method, url, request, current, can, q, out, fail }) {
+  if (!path.startsWith("/api/admin/records") && !path.startsWith("/api/admin/surveys/")) return null;
+
+  const recordIdMatch = path.match(/^\/api\/admin\/records\/([^/]+)$/);
+  const revisionsMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/revisions$/);
+  const restoreMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/restore$/);
+  const relationsMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/relations(?:\/([^/]+))?$/);
+  const responsesMatch = path.match(/^\/api\/admin\/surveys\/([^/]+)\/responses$/);
+
+  if (path === "/api/admin/records" && method === "GET") {
+    if (!(await can("records.read"))) return fail(403, "FORBIDDEN", "Missing records.read permission");
+    const domain = url.searchParams.get("domain") || "";
+    const type = url.searchParams.get("type") || "";
+    const status = url.searchParams.get("status") || "";
+    const visibility = url.searchParams.get("visibility") || "";
+    const search = String(url.searchParams.get("q") || "").trim().slice(0, 120);
+    if (domain && !RECORD_DOMAINS.has(domain)) return fail(400, "VALIDATION_ERROR", "Invalid record domain");
+    if (type && !/^[a-z][a-z0-9_]{0,59}$/.test(type)) return fail(400, "VALIDATION_ERROR", "Invalid record type filter");
+    if (status && !["all", "draft", "published", "scheduled", "archived"].includes(status)) {
+      return fail(400, "VALIDATION_ERROR", "Invalid status filter");
+    }
+    if (visibility && !["all", "public", "private", "unlisted"].includes(visibility)) {
+      return fail(400, "VALIDATION_ERROR", "Invalid visibility filter");
+    }
+    const rawLimit = Number(url.searchParams.get("limit") || 100);
+    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(200, Math.trunc(rawLimit))) : 100;
+    const filters = [];
+    const params = [];
+    const add = (clause, value) => { filters.push(clause); params.push(value); };
+    if (domain) add("domain=?", domain);
+    if (type) add("record_type=?", type);
+    if (status && status !== "all") add("status=?", status);
+    if (visibility && visibility !== "all") add("visibility=?", visibility);
+    if (search) {
+      filters.push("(title_ar ILIKE ? OR title_en ILIKE ? OR COALESCE(slug,'') ILIKE ? OR record_type ILIKE ?)");
+      for (let i = 0; i < 4; i += 1) params.push("%" + search + "%");
+    }
+    params.push(limit);
+    const where = filters.length ? " WHERE " + filters.join(" AND ") : "";
+    const rows = await q("SELECT " + RECORD_SELECT + " FROM admin_records" + where +
+      " ORDER BY updated_at DESC,id ASC LIMIT ?", ...params).all();
+    return out({ data: rows.results, total: rows.results.length, limit });
+  }
+
+  if (path === "/api/admin/records" && method === "POST") {
+    if (!(await can("records.write"))) return fail(403, "FORBIDDEN", "Missing records.write permission");
+    const body = await request.json().catch(() => null);
+    const invalid = validateRecord(body);
+    if (invalid) return fail(400, "VALIDATION_ERROR", invalid);
+    const status = body.status || "published";
+    const visibility = body.visibility || "public";
+    if (status === "scheduled" && !body.scheduledAt) {
+      return fail(400, "VALIDATION_ERROR", "Scheduled records require scheduledAt");
+    }
+    const now = new Date().toISOString();
+    const id = crypto.randomUUID();
+    const publishedAt = status === "published" ? (body.publishedAt || now) : null;
+    const row = await q(
+      "INSERT INTO admin_records(id,domain,record_type,slug,title_ar,title_en,summary_ar,summary_en,body_ar,body_en,payload,visibility,status,scheduled_at,published_at,starts_at,ends_at,due_at,sort_order,created_by,updated_by) " +
+      "VALUES(?,?,?,?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?,?,?,?) RETURNING " + RECORD_SELECT,
+      id, body.domain, body.recordType, body.slug || null, body.titleAr.trim(), body.titleEn.trim(),
+      body.summaryAr || null, body.summaryEn || null, body.bodyAr || null, body.bodyEn || null,
+      JSON.stringify(body.payload || {}), visibility, status, body.scheduledAt || null, publishedAt,
+      body.startsAt || null, body.endsAt || null, body.dueAt || null, body.sortOrder || 0, current.id, current.id,
+    ).first();
+    if (!row) return fail(500, "RECORD_CREATE_FAILED", "Record could not be created");
+    await q(
+      "INSERT INTO admin_record_revisions(id,record_id,version,snapshot,actor_user_id,reason) VALUES(?,?,?,?::jsonb,?,?)",
+      crypto.randomUUID(), id, 1, JSON.stringify(row), current.id, "create",
+    ).run();
+    await q(
+      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
+      crypto.randomUUID(), current.id, "create", "admin_records", id, JSON.stringify(row),
+    ).run();
+    return out(row, 201);
+  }
+
+  if (recordIdMatch && method === "PATCH") {
+    if (!(await can("records.write"))) return fail(403, "FORBIDDEN", "Missing records.write permission");
+    const id = decodePathValue(recordIdMatch[1]);
+    const body = await request.json().catch(() => null);
+    const invalid = validateRecord(body, { partial: true });
+    if (invalid) return fail(400, "VALIDATION_ERROR", invalid);
+    const before = await q("SELECT * FROM admin_records WHERE id=? LIMIT 1", id).first();
+    if (!before) return fail(404, "NOT_FOUND", "Record not found");
+    const expectedVersion = Number(body.expectedVersion ?? before.version);
+    if (expectedVersion !== Number(before.version)) {
+      return fail(409, "VERSION_CONFLICT", "The record changed elsewhere. Reload it before saving.");
+    }
+    const nextStarts = body.startsAt ?? before.starts_at;
+    const nextEnds = body.endsAt ?? before.ends_at;
+    if (nextStarts && nextEnds && Date.parse(nextEnds) < Date.parse(nextStarts)) {
+      return fail(400, "VALIDATION_ERROR", "End date must not precede start date");
+    }
+    const nextStatus = body.status ?? before.status;
+    const nextScheduled = body.scheduledAt ?? before.scheduled_at;
+    if (nextStatus === "scheduled" && !nextScheduled) {
+      return fail(400, "VALIDATION_ERROR", "Scheduled records require scheduledAt");
+    }
+    const updateKeys = Object.keys(RECORD_COLUMNS).filter((key) => Object.prototype.hasOwnProperty.call(body, key));
+    if (!updateKeys.length) return fail(400, "VALIDATION_ERROR", "No editable fields supplied");
+    const setParts = updateKeys.map((key) => RECORD_COLUMNS[key] + (key === "payload" ? "=?::jsonb" : "=?"));
+    const values = updateKeys.map((key) => key === "payload" ? JSON.stringify(body[key]) : body[key]);
+    if (body.status === "published" && !body.publishedAt && !before.published_at) {
+      setParts.push("published_at=?");
+      values.push(new Date().toISOString());
+    }
+    if (body.status === "archived") {
+      setParts.push("archived_at=?");
+      values.push(new Date().toISOString());
+      if (body.visibility === undefined) setParts.push("visibility='private'");
+    } else if (body.status !== undefined) {
+      setParts.push("archived_at=NULL");
+    }
+    const row = await q(
+      "WITH previous AS (SELECT to_jsonb(r) AS snapshot FROM admin_records r WHERE r.id=? AND r.version=? FOR UPDATE), " +
+      "updated AS (UPDATE admin_records SET " + setParts.join(",") +
+      ",version=version+1,updated_by=?,updated_at=? WHERE id=? AND version=? RETURNING *), " +
+      "revision AS (INSERT INTO admin_record_revisions(id,record_id,version,snapshot,actor_user_id,reason) " +
+      "SELECT ?,updated.id,(previous.snapshot->>'version')::integer,previous.snapshot,?,? FROM updated CROSS JOIN previous RETURNING id), " +
+      "audit AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) " +
+      "SELECT ?,?,'update','admin_records',updated.id,previous.snapshot::text,to_jsonb(updated)::text FROM updated CROSS JOIN previous RETURNING id) " +
+      "SELECT * FROM updated",
+      id, expectedVersion, ...values, current.id, new Date().toISOString(), id, expectedVersion,
+      crypto.randomUUID(), current.id, body.reason || "update", crypto.randomUUID(), current.id,
+    ).first();
+    if (!row) return fail(409, "VERSION_CONFLICT", "The record changed while saving. Reload it before retrying.");
+    return out(row);
+  }
+
+  if (recordIdMatch && method === "DELETE") {
+    if (!(await can("records.archive"))) return fail(403, "FORBIDDEN", "Missing records.archive permission");
+    const id = decodePathValue(recordIdMatch[1]);
+    const now = new Date().toISOString();
+    const row = await q(
+      "WITH previous AS (SELECT to_jsonb(r) AS snapshot FROM admin_records r WHERE r.id=? FOR UPDATE), " +
+      "updated AS (UPDATE admin_records SET status='archived',visibility='private',archived_at=?,version=version+1,updated_at=?,updated_by=? " +
+      "WHERE id=? AND status<>'archived' RETURNING *), " +
+      "revision AS (INSERT INTO admin_record_revisions(id,record_id,version,snapshot,actor_user_id,reason) " +
+      "SELECT ?,updated.id,(previous.snapshot->>'version')::integer,previous.snapshot,?,'archive' FROM updated CROSS JOIN previous RETURNING id), " +
+      "audit AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) " +
+      "SELECT ?,?,'archive','admin_records',updated.id,previous.snapshot::text,to_jsonb(updated)::text FROM updated CROSS JOIN previous RETURNING id) " +
+      "SELECT * FROM updated",
+      id, now, now, current.id, id, crypto.randomUUID(), current.id, crypto.randomUUID(), current.id,
+    ).first();
+    if (!row) return fail(404, "NOT_FOUND", "Record not found or already archived");
+    return out({ success: true, record: row });
+  }
+
+  if (restoreMatch && method === "POST") {
+    if (!(await can("records.archive"))) return fail(403, "FORBIDDEN", "Missing records.archive permission");
+    const id = decodePathValue(restoreMatch[1]);
+    const now = new Date().toISOString();
+    const row = await q(
+      "WITH previous AS (SELECT to_jsonb(r) AS snapshot FROM admin_records r WHERE r.id=? AND r.status='archived' FOR UPDATE), " +
+      "updated AS (UPDATE admin_records SET status='draft',visibility='private',published_at=NULL,archived_at=NULL,version=version+1,updated_at=?,updated_by=? " +
+      "WHERE id=? AND status='archived' RETURNING *), " +
+      "revision AS (INSERT INTO admin_record_revisions(id,record_id,version,snapshot,actor_user_id,reason) " +
+      "SELECT ?,updated.id,(previous.snapshot->>'version')::integer,previous.snapshot,?,'restore' FROM updated CROSS JOIN previous RETURNING id), " +
+      "audit AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) " +
+      "SELECT ?,?,'restore','admin_records',updated.id,previous.snapshot::text,to_jsonb(updated)::text FROM updated CROSS JOIN previous RETURNING id) " +
+      "SELECT * FROM updated",
+      id, now, current.id, id, crypto.randomUUID(), current.id, crypto.randomUUID(), current.id,
+    ).first();
+    if (!row) return fail(404, "NOT_FOUND", "Archived record not found");
+    return out(row);
+  }
+
+  if (revisionsMatch && method === "GET") {
+    if (!(await can("records.read"))) return fail(403, "FORBIDDEN", "Missing records.read permission");
+    const id = decodePathValue(revisionsMatch[1]);
+    const rows = await q(
+      "SELECT id,record_id,version,snapshot,actor_user_id,reason,created_at FROM admin_record_revisions WHERE record_id=? ORDER BY version DESC,created_at DESC LIMIT 50",
+      id,
+    ).all();
+    return out({ data: rows.results });
+  }
+
+  if (relationsMatch && method === "GET") {
+    if (!(await can("records.read"))) return fail(403, "FORBIDDEN", "Missing records.read permission");
+    const id = decodePathValue(relationsMatch[1]);
+    const rows = await q(
+      "SELECT rel.id,rel.source_record_id,rel.target_record_id,rel.relation_type,rel.metadata,rel.created_at,target.domain,target.record_type,target.title_ar,target.title_en " +
+      "FROM admin_record_relations rel JOIN admin_records target ON target.id=rel.target_record_id WHERE rel.source_record_id=? ORDER BY rel.created_at DESC LIMIT 100",
+      id,
+    ).all();
+    return out({ data: rows.results });
+  }
+
+  if (relationsMatch && method === "POST" && !relationsMatch[2]) {
+    if (!(await can("records.write"))) return fail(403, "FORBIDDEN", "Missing records.write permission");
+    const id = decodePathValue(relationsMatch[1]);
+    const body = await request.json().catch(() => null);
+    if (!isPlainObject(body) || typeof body.targetRecordId !== "string" ||
+        body.targetRecordId === id || typeof body.relationType !== "string" ||
+        !/^[a-z][a-z0-9_]{0,59}$/.test(body.relationType) ||
+        Object.keys(body).some((key) => !["targetRecordId", "relationType", "metadata"].includes(key)) ||
+        (body.metadata !== undefined && !isPlainObject(body.metadata))) {
+      return fail(400, "VALIDATION_ERROR", "Invalid record relation");
+    }
+    const source = await q("SELECT id FROM admin_records WHERE id=?", id).first();
+    const target = await q("SELECT id FROM admin_records WHERE id=?", body.targetRecordId).first();
+    if (!source || !target) return fail(404, "NOT_FOUND", "Source or related record not found");
+    const row = await q(
+      "INSERT INTO admin_record_relations(id,source_record_id,target_record_id,relation_type,metadata,created_by) " +
+      "VALUES(?,?,?,?,?::jsonb,?) ON CONFLICT(source_record_id,target_record_id,relation_type) DO NOTHING RETURNING *",
+      crypto.randomUUID(), id, body.targetRecordId, body.relationType, JSON.stringify(body.metadata || {}), current.id,
+    ).first();
+    if (!row) return fail(409, "RELATION_EXISTS", "This relation already exists");
+    await q(
+      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
+      crypto.randomUUID(), current.id, "link", "admin_record_relations", row.id, JSON.stringify(row),
+    ).run();
+    return out(row, 201);
+  }
+
+  if (relationsMatch && relationsMatch[2] && method === "DELETE") {
+    if (!(await can("records.write"))) return fail(403, "FORBIDDEN", "Missing records.write permission");
+    const id = decodePathValue(relationsMatch[1]);
+    const relationId = decodePathValue(relationsMatch[2]);
+    const before = await q("SELECT * FROM admin_record_relations WHERE id=? AND source_record_id=?", relationId, id).first();
+    if (!before) return fail(404, "NOT_FOUND", "Relation not found");
+    await q("DELETE FROM admin_record_relations WHERE id=? AND source_record_id=?", relationId, id).run();
+    await q(
+      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json) VALUES(?,?,?,?,?,?)",
+      crypto.randomUUID(), current.id, "unlink", "admin_record_relations", relationId, JSON.stringify(before),
+    ).run();
+    return out({ success: true, id: relationId });
+  }
+
+  if (responsesMatch && method === "GET") {
+    if (!(await can("surveys.responses.read"))) {
+      return fail(403, "FORBIDDEN", "Missing surveys.responses.read permission");
+    }
+    const surveyId = decodePathValue(responsesMatch[1]);
+    const survey = await q("SELECT id FROM admin_records WHERE id=? AND domain='surveys'", surveyId).first();
+    if (!survey) return fail(404, "SURVEY_NOT_FOUND", "Survey not found");
+    const rows = await q(
+      "SELECT id,survey_record_id,answers_json,consent_at,moderation_status,retention_until,created_at " +
+      "FROM admin_survey_responses WHERE survey_record_id=? ORDER BY created_at DESC LIMIT 200",
+      surveyId,
+    ).all();
+    return out({ data: rows.results, total: rows.results.length });
+  }
+
+  return null;
+}
