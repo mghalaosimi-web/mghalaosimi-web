@@ -11,7 +11,7 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | Phase | Status | Evidence / next gate |
 |---|---|---|
 | Phase 0 — Baseline, repository reconciliation & evidence freeze | IN PROGRESS | [Phase 0 baseline report](PHASE0_BASELINE_REPORT_2026-12-18.md); remaining gates listed there |
-| Phase 1 — Product requirements & architecture specification | NOT STARTED | Architecture baseline drafted; requires full domain/API/permission/content contracts and review |
+| Phase 1 — Product requirements & architecture specification | NOT STARTED (PREPARATORY DRAFTS ONLY) | As-is/target architecture, infrastructure, security boundary and content governance drafts are prepared in PR #164; formal Phase 1 starts only after Phase 0 acceptance |
 | Phase 2 — Repository governance & engineering foundation | NOT STARTED | Depends on Phase 0/1 decisions |
 | Phase 3 — Data model, dictionary & content provenance | IN PROGRESS (FOUNDATION EVIDENCE) | [Schema dictionary](../database/SCHEMA_DICTIONARY_2026-12-18.md) captured for Production and Staging; sensitivity, provenance and canonical relationship review remain |
 | Phase 4 — Database migration governance & recovery | BLOCKED BY EVIDENCE GAPS | Duplicate 0006 source confirmed; canonical manifest and restore drill not yet established |
