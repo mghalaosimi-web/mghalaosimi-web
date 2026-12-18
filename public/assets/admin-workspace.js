@@ -105,13 +105,13 @@
   async function render({ api, view, panel, notice }) {
     const domain = activeDomain();
     view.innerHTML = panel("مساحات الإدارة المتخصصة",
-      '<div class="workspace-intro"><div><span class="eyebrow">MGHAL · ADMIN WORKSPACES</span><h2>' + escapeHtml(domain.label) + '</h2><p>' + escapeHtml(domain.hint) + '</p></div><div class="workspace-stat"><strong id="workspace-total">—</strong><span>سجلات في المساحة</span></div></div>' +
+      '<div class="workspace-intro"><div><span class="eyebrow">MGHAL · ADMIN WORKSPACES</span><h2>' + escapeHtml(domain.label) + '</h2><p>' + escapeHtml(domain.hint) + '</p></div><div class="workspace-stat"><strong id="workspace-total">—</strong><span>' + (state.domain === "localization" ? "اكتمال الترجمة" : "سجلات في المساحة") + '</span></div></div>' +
       renderDomainCards() +
       '<div class="toolbar workspace-filters"><label class="field">بحث في السجلات<input id="workspace-search" type="search" maxlength="120" value="' + escapeHtml(state.query) + '" placeholder="ابحث بالعربية أو الإنجليزية أو الرابط"></label>' +
       '<label class="field">حالة السجل<select id="workspace-status"><option value="all">كل الحالات</option>' + (state.domain === "localization" ? '<option value="complete">مكتملة</option><option value="needs_review">تحتاج مراجعة</option><option value="missing">مفقودة</option>' : '<option value="published">منشور</option><option value="draft">مسودة</option><option value="scheduled">مجدول</option><option value="archived">مؤرشف</option>') + '</select></label>' +
       '<button type="button" class="btn btn-light" id="workspace-refresh">تحديث</button></div>' +
       '<div id="workspace-form-host">' + formMarkup(null) + '</div>' +
-      '<div class="workspace-list-heading"><div><h3>سجلات المساحة</h3><p>العمليات محفوظة في قاعدة البيانات، وكل تعديل يحتفظ بإصدار سابق وسجل تدقيق.</p></div></div>' +
+      '<div class="workspace-list-heading"><div><h3>' + (state.domain === "localization" ? "مفاتيح الترجمة" : "سجلات المساحة") + '</h3><p>العمليات محفوظة في قاعدة البيانات، وكل تعديل يحتفظ بإصدار سابق وسجل تدقيق.</p></div></div>' +
       '<div id="workspace-record-list"><div class="empty">جارٍ تحميل السجلات…</div></div>'
     );
 
