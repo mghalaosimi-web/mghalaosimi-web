@@ -15,6 +15,8 @@ export const canonicalIdentity = {
     en: 'Mohammed Ghaleb Alaosimi',
     enShort: 'Mohammed Alaosimi',
   },
+  nameParts: { ar: { given: 'محمد غالب ناصر', family: 'العصيمي' } },
+  identifiers: { orcid: '0009-0000-6007-3170' },
   alternateNames: [
     'محمد غالب العصيمي',
     'محمد غالب ناصر العصيمي',
