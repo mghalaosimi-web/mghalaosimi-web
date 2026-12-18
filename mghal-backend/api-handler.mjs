@@ -512,13 +512,13 @@ if(path==="/api/diaries"&&method==="POST"){
    if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");const id=path.split("/").pop(),b=await json();if(id===current.id)return fail(409,"SELF_STATUS_CHANGE_DENIED","You cannot change your own account status");if(!["active","disabled","locked"].includes(b?.status))return fail(400,"VALIDATION_ERROR","Invalid account status");const target=await q("SELECT u.id,u.status,r.name role FROM admin_users u LEFT JOIN admin_user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id WHERE u.id=?",id).first();if(!target)return fail(404,"NOT_FOUND","User not found");if(target.role==="owner"&&b.status!=="active"){const count=await q("SELECT COUNT(*) n FROM admin_users u JOIN admin_user_roles ur ON ur.user_id=u.id JOIN roles r ON r.id=ur.role_id WHERE r.name='owner' AND u.status='active'").first();if(Number(count?.n||0)<=1)return fail(409,"LAST_OWNER_PROTECTED","Cannot disable the last active owner");}await q("UPDATE admin_users SET status=?,updated_at=? WHERE id=?",b.status,new Date().toISOString(),id).run();await q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"status_change","admin_user",id,JSON.stringify({status:target.status}),JSON.stringify({status:b.status})).run();return out({success:true,id,status:b.status});
   }
   if(admin&&path.startsWith("/api/admin/")&&method==="GET"&&resources[path.split("/")[3]]){
-   if(!(await can("content.read")))return fail(403,"FORBIDDEN","Missing content.read permission");const name=path.split("/")[3],c=resources[name],orderBy=c.cols.includes("created_at")?"created_at DESC":c.cols.includes("sort_order")?"sort_order ASC":c.cols.includes("updated_at")?"updated_at DESC":"id ASC",rows=await q("SELECT "+c.cols.join(",")+",EXISTS(SELECT 1 FROM admin_resource_archive_snapshots s WHERE s.resource_table=? AND s.resource_id="+c.table+".id AND s.restored_at IS NULL) AS is_archived FROM "+c.table+" ORDER BY "+orderBy+" LIMIT 200",name).all();return out({data:rows.results,total:rows.results.length});
+   if(!(await can("content.read")))return fail(403,"FORBIDDEN","Missing content.read permission");const name=path.split("/")[3],c=resources[name],orderBy=c.cols.includes("created_at")?"created_at DESC":c.cols.includes("sort_order")?"sort_order ASC":c.cols.includes("updated_at")?"updated_at DESC":"id ASC",rows=await q("SELECT "+c.cols.join(",")+",EXISTS(SELECT 1 FROM admin_resource_archive_snapshots s WHERE s.resource_table=? AND s.resource_id="+c.table+".id AND s.restored_at IS NULL) AS is_archived FROM "+c.table+" ORDER BY "+orderBy+" LIMIT 200",c.table).all();return out({data:rows.results,total:rows.results.length});
   }
      const resourceRestore=path.match(/^\/api\/admin\/([^/]+)\/([^/]+)\/restore$/);
    if(admin&&resourceRestore&&method==="POST"&&resources[resourceRestore[1]]){
     if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");
     const name=resourceRestore[1],id=decodeURIComponent(resourceRestore[2]),c=resources[name];
-    const archive=await q("SELECT id,snapshot FROM admin_resource_archive_snapshots WHERE resource_table=? AND resource_id=? AND restored_at IS NULL ORDER BY archived_at DESC LIMIT 1",name,id).first();
+    const archive=await q("SELECT id,snapshot FROM admin_resource_archive_snapshots WHERE resource_table=? AND resource_id=? AND restored_at IS NULL ORDER BY archived_at DESC LIMIT 1",c.table,id).first();
     if(!archive)return fail(404,"ARCHIVE_NOT_FOUND","No active archive snapshot exists");
     let snapshot=archive.snapshot;if(typeof snapshot==="string"){try{snapshot=JSON.parse(snapshot)}catch{return fail(500,"ARCHIVE_CORRUPT","Archive snapshot could not be decoded")}}
     const keys=c.fields.filter(key=>Object.prototype.hasOwnProperty.call(snapshot,key));
@@ -538,7 +538,7 @@ if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(met
      if(!id)return fail(400,"INVALID_ID","Record id required");
      const before=await q("SELECT "+c.cols.join(",")+" FROM "+c.table+" WHERE id=?",id).first();
      if(!before)return fail(404,"NOT_FOUND","Record not found");
-     const activeArchive=await q("SELECT id FROM admin_resource_archive_snapshots WHERE resource_table=? AND resource_id=? AND restored_at IS NULL LIMIT 1",name,id).first();
+     const activeArchive=await q("SELECT id FROM admin_resource_archive_snapshots WHERE resource_table=? AND resource_id=? AND restored_at IS NULL LIMIT 1",c.table,id).first();
      if(activeArchive)return fail(409,"ALREADY_ARCHIVED","This record is already archived");
      const assignments=[],values=[],after={...before};
      if(c.cols.includes("archived")){assignments.push("archived=1");after.archived=1;}
@@ -549,7 +549,7 @@ if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(met
      if(!assignments.length)return fail(409,"ARCHIVE_UNSUPPORTED","This resource has no safe archive state");
      values.push(id);
      const batch=await env.DB.batch([
-      q("INSERT INTO admin_resource_archive_snapshots(id,resource_table,resource_id,snapshot,actor_user_id,reason) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),name,id,JSON.stringify(before),current.id,"owner_archive"),
+      q("INSERT INTO admin_resource_archive_snapshots(id,resource_table,resource_id,snapshot,actor_user_id,reason) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),c.table,id,JSON.stringify(before),current.id,"owner_archive"),
       q("UPDATE "+c.table+" SET "+assignments.join(",")+" WHERE id=?",...values),
       q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"archive",c.table,id,JSON.stringify(before),JSON.stringify(after))
      ]);
