@@ -52,3 +52,6 @@ assert.match(apiHandler,/"status_change","followers"/,'follower status changes m
 assert.match(apiHandler,/"moderate","comments"/,'comment moderation must be audited');
 assert.match(apiHandler,/"upload","media"/,'media uploads must be audited');
 assert.match(apiHandler,/"status_change","admin_user"/,'admin account status changes must be audited');
+
+assert.match(apiHandler,/if\(name===\"articles\"&&!data\.status\)data\.status=\"Published\"/,'article creation must default to publication unless an explicit state is selected');
+assert.match(js,/\['status','الحالة','select',true,\['Published','Draft','Scheduled','Archived'\]\]/,'article editor must default to the published state');
