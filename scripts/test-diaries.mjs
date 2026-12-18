@@ -40,18 +40,24 @@ assert.ok(api.includes('path==="/api/diaries"&&method==="GET"'));
 assert.ok(api.includes('path==="/api/diaries"&&method==="POST"'));
 assert.ok(api.includes('diaryEditMatch&&method==="PATCH"'), "diary edits must use the authenticated PATCH route");
 assert.ok(api.includes('diaryRevisionsMatch&&method==="GET"'), "diary revision history must be permission protected");
+assert.ok(api.includes('diaryLifecycleMatch&&method==="POST"'), "diary archive and restore must use the protected lifecycle route");
+assert.ok(api.includes("action IN ('archive','restore')"), "public diary reads must exclude archived records");
+assert.ok(runtime.includes("action IN ('archive','restore')"), "SSR diary reads must exclude archived records");
+assert.ok(runtime.includes("WHERE slug = $1 AND COALESCE"), "archived diary detail pages must not remain publicly addressable");
+assert.ok(adminJs.includes("/api/admin/diaries?limit=50") && adminJs.includes("row.isArchived?'استعادة':'أرشفة'"), "admin must list archived diaries and offer restore");
+
 assert.ok(api.includes("INSERT INTO audit_logs"), "diary create and edit must write audit records");
 assert.ok(api.includes("to_jsonb(b)::text") && api.includes("to_jsonb(u)::text"), "diary edits must retain before/after snapshots atomically");
 assert.ok(api.includes('can("content.read")'), "diary revision history must require content.read");
 assert.ok(api.includes('can("content.write")'), "diary publishing must require content.write");
 assert.ok(api.includes("env.DB.query("), "diary API must use direct parameterized PostgreSQL queries");
 assert.ok(api.includes("VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)"));
-assert.ok(api.includes("WHERE id=$1 RETURNING likes_count"));
+assert.ok(api.includes("WHERE id=$1 AND COALESCE") && api.includes("RETURNING likes_count"));
 assert.ok(api.includes('path.match(/^\\/api\\/diaries\\/'));
 assert.ok(runtime.includes("route === 'diaries' || route.startsWith('diaries/')"));
 assert.ok(runtime.includes("LIMIT $1"), "SSR reads must parameterize limits");
 assert.ok(runtime.includes("getDailyPostBySlug"), "diary detail lookup must be available to SSR");
-assert.ok(runtime.includes("WHERE slug = $1 LIMIT 1"), "diary detail lookup must use a parameterized slug");
+assert.ok(runtime.includes("WHERE slug = $1 AND COALESCE"), "diary detail lookup must use a parameterized slug and hide archived records");
 
 assert.ok(page.includes('export const dynamic = "force-dynamic"'));
 assert.ok(page.includes("generateMetadata"));
