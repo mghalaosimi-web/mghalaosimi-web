@@ -21,7 +21,8 @@ This document records the observed architecture and translates the canonical roa
 
 Adopt an **incremental modular monolith**:
 
-- One coherent Next.js application and Vercel deployment.
+- One coherent Next.js public application and Node.js API deployment on Vercel.
+- One separate static-only Cloudflare Workers Static Assets deployment for the admin presentation; it calls the existing Vercel API and has no database/API binding.
 - One primary Neon PostgreSQL database.
 - Explicit domain and application boundaries inside the repository.
 - A shared API runtime with PostgreSQL data access.
@@ -58,7 +59,8 @@ The shared handler in `mghal-backend/api-handler.mjs` contains request routing, 
 - The shared handler receives a PostgreSQL adapter as `env.DB`; this is not a Cloudflare D1 connection.
 
 ### 2.5 Infrastructure
-- Vercel Node.js functions host the Next.js application/API.
+- Vercel Node.js functions host the public Next.js application and shared API.
+- The owner-approved admin host is a separate static asset surface only; it does not host application logic or data.
 - Neon PostgreSQL 17 is the primary database.
 - GitHub stores source, SQL artifacts, workflows and documentation.
 - GitHub Actions run the quality pipeline.
@@ -220,7 +222,7 @@ This is a target boundary model, not a directive to restructure the repository i
 
 | ID | Decision / constraint | Status |
 |---|---|---|
-| ADR-001 | Keep an incremental modular monolith on Next.js + Vercel + Neon | Roadmap-directed; owner review |
+| ADR-001 | Keep an incremental modular monolith on Next.js + Vercel + Neon, with a separate static-only admin presentation host | Roadmap-directed; owner approval recorded 2026-12-18 |
 | ADR-002 | PostgreSQL is the single primary database; no D1 recreation | Fixed constraint |
 | ADR-003 | SQL migrations remain explicit and versioned; no `prisma db push` | Fixed constraint |
 | ADR-004 | No Prisma adoption is assumed; current main has `pg` and no Prisma schema/dependency | Observed state |
