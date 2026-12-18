@@ -339,6 +339,7 @@ The current open-PR search returned the following records. Their open status is 
 
 | PR | Subject | Initial disposition |
 |---|---|---|
+| #166 | Independent Cloudflare static admin host | Draft implementation; review build/CORS/security evidence; no merge or cutover until acceptance |
 | #134 | Canonical certificate sitemap alias | Review current diff and SEO test; likely focused SEO follow-up |
 | #87 | Credential archive, detail pages and stories | Review against current credentials route and merged catalog; avoid duplicate route behavior |
 | #12 | Expanded credentials, projects and research; historical broad platform branch | High divergence risk; inspect unique code only; do not merge wholesale |
