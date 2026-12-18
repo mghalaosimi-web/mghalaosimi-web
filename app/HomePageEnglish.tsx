@@ -4,9 +4,9 @@ import InstitutionsSection from './components/InstitutionsSection';
 import Link from 'next/link';
 import Image from 'next/image';
 import {ArrowUpRight,Code2,GraduationCap,Layers3,Github,Linkedin,Award,MessageCircle,Phone} from 'lucide-react';
-import {projects} from '../data/projects';
-import {credentials} from '../lib/credentials-data';
-import {credlySkillsWallet} from '../lib/credly-skills-wallet';
+import {projects as staticProjects} from '../data/projects';
+import {credentials as staticCredentials} from '../lib/credentials-data';
+import {credlySkillsWallet as staticWallet} from '../lib/credly-skills-wallet';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
 
