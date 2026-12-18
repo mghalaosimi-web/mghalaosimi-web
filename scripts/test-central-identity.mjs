@@ -34,4 +34,19 @@ for(const [label,source] of [['Arabic CV',arCv],['English CV',enCv]]) {
 }
 assert.ok(!home.includes("href='/profile'")&&!about.includes("href='/profile'"),'The implementation must not introduce a /profile route.');
 
+const publicConsumers=[
+  ['Arabic homepage','../app/page.tsx',"canonicalIdentity.links.github", "canonicalIdentity.links.linkedin", "canonicalIdentity.links.orcid", "canonicalIdentity.links.credly"],
+  ['English homepage','../app/HomePageEnglish.tsx',"canonicalIdentity.links.github", "canonicalIdentity.links.linkedin", "canonicalIdentity.links.orcid", "canonicalIdentity.links.credly"],
+  ['Arabic contact','../app/contact/page.tsx',"canonicalIdentity.links.github", "canonicalIdentity.links.linkedin", "canonicalIdentity.links.orcid", "canonicalIdentity.links.credly", "canonicalIdentity.links.instagram", "canonicalIdentity.links.tiktok"],
+  ['English contact','../app/contact/ContactPageEnglish.tsx',"canonicalIdentity.links.github", "canonicalIdentity.links.linkedin", "canonicalIdentity.links.orcid", "canonicalIdentity.links.credly", "canonicalIdentity.links.instagram", "canonicalIdentity.links.tiktok"],
+  ['Shared header','../app/components/SiteHeader.tsx',"canonicalIdentity.links.github"],
+  ['Shared layout','../app/layout.tsx',"canonicalIdentity.links.github", "canonicalIdentity.links.orcid", "canonicalIdentity.links.linkedin"]
+];
+for(const [label,path,...markers] of publicConsumers) {
+ const source=read(path);
+ assert.ok(source.includes('canonicalIdentity'),label+' must import the canonical identity source');
+ for(const marker of markers) assert.ok(source.includes(marker),label+' must use '+marker);
+}
+
+
 console.log('Central identity checks passed: canonical aliases, role, academic field, institution, public links, localized metadata, and CV identity markup.');
