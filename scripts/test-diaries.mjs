@@ -103,3 +103,9 @@ assert.match(portfolioStyles, /\.mghal-diaries-page\s+\.mghal-diaries-heading\s*
 assert.match(portfolioStyles, /\.mghal-diaries-page\s+\.mghal-diary-tabs\s*\{[^}]*margin:\s*4px 0 14px/);
 
 console.log("Daily diaries checks passed: additive migration, parameterized API, protected publishing, SSR SEO, stories, filters, home integration, admin form, and bilingual sitemap.");
+
+assert.ok(api.includes('diaryEditMatch&&method==="PATCH"'),"diary editing must require the authenticated admin route");
+assert.ok(api.includes('can("content.write")'),"diary editing must enforce content.write");
+assert.ok(api.includes('UPDATE daily_posts SET title=$1'),"diary editing must update the canonical PostgreSQL row");
+assert.ok(js.includes("data-editId")===false,"diary editing must not expose mutable slug IDs");
+assert.ok(js.includes("حفظ التعديلات"),"admin diary editor must support editing existing records");
