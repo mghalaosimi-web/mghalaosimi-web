@@ -21,8 +21,8 @@ export default async function EduNivoraPage(){
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
  const [institutions,people,repositories]=await Promise.all([getPublicCatalogResource('institutions'),getPublicCatalogResource('institution-people'),getPublicCatalogResource('institution-repositories')]);
  const institution=institutions.find((row:any)=>row.slug==='edunivora');
- const founders=people.filter((row:any)=>row.institution_id==='edunivora'&&row.relation_type==='co_founder');
- const products=repositories.filter((row:any)=>row.institution_id==='edunivora').map((row:any,index:number)=>({id:String(index+1).padStart(2,'0'),name:en?row.product_name_en:row.product_name_ar,kind:row.product_name_en.toUpperCase(),ar:row.description_ar||'',en:row.description_en||'',repo:row.repository_url,mark:index===0?'AOS':index===1?'MP':'YU',className:index===0?'academic':index===1?'portal':'universities'}));
+ const founders=people.filter((row:any)=>row.institution_id===institution?.id&&row.relation_type==='co_founder');
+ const products=repositories.filter((row:any)=>row.institution_id===institution?.id).map((row:any,index:number)=>({id:String(index+1).padStart(2,'0'),name:en?row.product_name_en:row.product_name_ar,kind:row.product_name_en.toUpperCase(),ar:row.description_ar||'',en:row.description_en||'',repo:row.repository_url,mark:index===0?'AOS':index===1?'MP':'YU',className:index===0?'academic':index===1?'portal':'universities'}));
  const productRows=products.length?products:fallbackProducts;
  const t=(ar:string,english:string)=>en?english:ar;
  return <main className="edunivora-page" dir={en?'ltr':'rtl'}><div className="edunivora-shell">
