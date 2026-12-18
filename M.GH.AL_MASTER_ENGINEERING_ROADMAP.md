@@ -1328,6 +1328,8 @@ Tasks:
 Exit gate:
 Public identity and generated CVs are consistent with approved source records.
 
+**Execution note (2026-12-19):** `MGH-P7-IDN-001` has established the code-level canonical bilingual identity source and connected public metadata, Person JSON-LD, homepage, header, contact profiles, and CV name variants. This is a partial foundation only; admin-managed aliases/links, education reconciliation, CV versioning/export, privacy controls, and migration governance remain open. See `docs/engineering/phase-7-idn-001.md`.
+
 ## PHASE 8 — PROJECTS, REPOSITORIES & OWNERSHIP
 **Goal:** Make the project catalogue evidence-based and maintainable.
 
