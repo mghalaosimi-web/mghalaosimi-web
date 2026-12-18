@@ -138,3 +138,14 @@ This is a test-selection policy, not a waiver of quality checks. The in-flight P
 - Search Console sitemap: 95 web and 20 image URLs submitted, zero warnings/errors, but provider reports zero indexed while direct URL inspection marks six key public routes indexed. Finalized Web performance 2026-11-20 to 2026-12-15: 107 impressions, 17 clicks, CTR 15.89%, average position 7.94.
 - Current live /institutions is 404 while its page source exists on main and Google says URL unknown. Credential detail pages under /credentials/[slug] still declare /certificates/[slug] canonical, contrary to the intended /credentials route contract.
 - Phase 0 remains OPEN. No PR was merged by this audit update; no production deployment, database write, secret read/change, infrastructure deletion, or branch deletion was performed.
+
+
+## Additional Phase 0 checks — 2026-12-18
+
+- Read-only schema diff: Staging br-plain-thunder-b9zubygw versus Production br-morning-cherry-b9l25msz. Staging contains nine additional catalog tables (Credly wallet, institutions, institution people/repositories, learning progress, organizations/repositories, profile links, resume sections), extensive localized credential/achievement/education/profile/skill/project columns, new foreign keys, indexes and runtime grants. This is structural drift in addition to ledger rows 0014–0022.
+- Staging was created from Production at parent timestamp 2026-12-18T16:16:50Z. Both branches are currently ready; Production remains default/primary. No schema change was made.
+- Neon snapshot inventory: one manual snapshot, pre-social-migrations-2026-12-05, created 2026-12-04T22:38:24Z from Production. No automatic snapshot schedule was returned for Production or Staging. No restore drill/restore acceptance evidence exists; no restore was attempted.
+- Structured PostgreSQL endpoint log search for _mghal_migrations over the last seven days returned no matches on either branch. This is a telemetry limitation, not proof that migrations were never executed.
+- Static admin origin fetch returned the Arabic entry page with noindex,nofollow,noarchive. /api, /api/health and /login returned 404; source rejects /api and serves only ASSETS. Authenticated login, browser CORS, RBAC and CRUD remain unverified. No owner token or secret was read.
+- PR #164 exact head 9b3ccaeca8653b71fba09debcc9f87086cb3141a run 50379952727 failed again at the duplicate portrait assertion: official 337×337 asset loaded, deferred duplicate with empty src did not. PR #165's test-only fix remains unverified (no Actions run on exact head 63d855dd47470d8a26f559a970739dbffdc10451) and is not present in PR #164.
+- Phase 0 remains OPEN. No DB writes, restore, production deployment, PR merge, branch deletion, secret read/change, or infrastructure deletion occurred.
