@@ -82,6 +82,7 @@ test("public diary GET uses a bound limit and returns diary rows", async () => {
   const query = queries.find((item) => item.sql.includes("FROM daily_posts WHERE COALESCE"));
   assert.ok(query);
   assert.match(query.sql, /LIMIT \$1/);
+  assert.match(query.sql, /action IN \('archive','restore'\)/, "public feeds must omit archived diaries");
   assert.deepEqual(query.params, [3]);
 });
 
