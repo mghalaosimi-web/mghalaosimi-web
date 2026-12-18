@@ -1,7 +1,7 @@
 # MGH-P7-IDN-001 — Canonical identity source and alias alignment
 
 - Phase: 7 — Core Identity & CV Modules
-- Status: **IMPLEMENTED — FINAL VERIFICATION PENDING**
+- Status: **PARTIAL — STATIC IDENTITY FOUNDATION IMPLEMENTED; FINAL VERIFICATION PENDING**
 - Branch: `feat/phase7-identity-cv-central-2026-12-19`
 - Depends on: MGH-P7-CV-001 (bilingual CV baseline alignment)
 - Data impact: no database writes; no schema changes; no production API or Cloudflare Worker changes.
