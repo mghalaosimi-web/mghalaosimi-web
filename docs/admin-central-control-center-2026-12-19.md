@@ -57,3 +57,12 @@ The roadmap's academic workspace (terms, subjects, lectures, notes, assignments,
 - Adds an SEO/indexing workspace linking to Search Console, sitemap.xml, robots.txt, and the public website. Search Console metrics are explicitly marked unavailable until a verified integration exists; sitemap presence is not represented as proof of Google indexing.
 - No API handlers, database schema, migrations, public-site routes, secrets, RBAC rules, or hosting resources are changed.
 - Responsive static acceptance and admin source tests are extended for the new view and navigation behavior. Final CI and authenticated browser acceptance are release gates.
+
+
+## Search Console and visitor-metric clarification — 2026-12-19
+
+- Created an OpenSEO project for the portfolio domain: https://app.openseo.so/p/3ffccc12-a117-4703-931b-e27979c418c7
+- OpenSEO reports Google Search Console as disconnected and returns no connected Google accounts. The admin SEO view links to the project's Google connection page and to Search Console directly.
+- Connecting Google in OpenSEO does not by itself expose that data to this static admin app. A secure backend integration is still required before GSC metrics can be rendered inside the admin; no credentials or tokens are placed in browser code.
+- Admin analytics groups distinct session hashes by day and event type. The displayed visitor count is therefore distinct sessions for that event group, not a deduplicated site-wide unique-visitor total. The UI label is clarified accordingly.
+- Dashboard totals remain event counts where that is the metric supplied by the existing API. No site-wide unique-visitor figure is invented.
