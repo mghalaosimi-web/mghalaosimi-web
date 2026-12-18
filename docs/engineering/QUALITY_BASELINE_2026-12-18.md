@@ -1,0 +1,92 @@
+# M.GH.AL — Quality and Deployment Baseline
+
+**Snapshot:** 2026-12-18  
+**Main HEAD:** `23854200ebc3eb8ae3a48abe0a213a1d1ac50af4`  
+**Status:** Current quality run captured; overall gate FAILS.
+
+## 1. GitHub Actions — current main
+
+Workflow run: [50125680935](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50125680935)  
+Workflow: M.GH.AL Next.js quality checks  
+Commit: `23854200ebc3eb8ae3a48abe0a213a1d1ac50af4`  
+Final result: **FAILURE**.
+
+Observed successful steps include:
+- dependency installation and production dependency audit;
+- credential, profile, design and PWA audits;
+- API runtime, security-header and structured-data tests;
+- project-page generation and URL normalization;
+- SEO, sitemap, clean-URL, diaries, certificate, project, navigation and search tests;
+- backend dependency installation and audit;
+- lint;
+- TypeScript typecheck;
+- Next.js production build;
+- certificate archive/detail browser captures;
+- diaries and homepage captures;
+- About V2 captures and artifact checks;
+- Organizations directory/detail captures and artifact checks.
+
+The only failing step in the observed job was:
+`Capture bilingual content acceptance matrix (9 routes × 2 locales × 2 themes × 2 viewports)`.
+
+The failure log shows:
+- The authentic homepage portrait loaded at 337×337.
+- A second hidden/deferred duplicate image had `complete:false`, zero dimensions and an empty source.
+- The assertion treated the hidden duplicate as a failed portrait.
+
+Therefore lint, typecheck and build passed on this main commit, but the complete workflow did not pass. The screenshot matrix needs a test correction that validates the visible/loaded image without weakening the requirement that the authentic approved portrait load.
+
+## 2. Vercel production metadata
+
+Project: `mghalaosimi-web`.
+
+| Deployment | Commit | State | Alias evidence |
+|---|---|---|---|
+| `dpl_6frNejou9QHMWyEpuThnJUSLGaAu` | `236fca5956be1687869b2891c0270fda3aa8ded9` | READY | Canonical `mghalaosimi-web.vercel.app` alias present |
+| `dpl_45ySYhBMUcEE3BFddnaCwrFGW1aj` | `ed98c2f07d2f79ed985fdeba15a2868867087a82` | ERROR | No canonical production alias in returned metadata |
+
+The ERROR deployment log reports a JavaScript syntax error in `scripts/test-organizations.mjs` at line 68. This deployment is from an older commit than current main.
+
+The current main HEAD `23854200...` has Vercel status checks reporting `build-rate-limit`. No successful Vercel deployment for the exact current main SHA was established in this snapshot.
+
+The current canonical alias was attached to the earlier READY deployment at commit `236fca...`; this is not proof that current main is deployed.
+
+## 3. PR #164 documentation check
+
+PR #164 is Draft and documentation-only. Its Vercel status check reports `build-rate-limit`; no GitHub Actions workflow run was returned for its documentation head at the time checked. This status is not a source-code test result.
+
+## 4. Browser acceptance evidence
+
+Current main workflow:
+- About V2 acceptance: passed, 16 isolated track screenshots, two header captures and CV print preview.
+- Organizations acceptance: passed, 24 screenshots covering two organizations, ten projects, search/filter, images, dark/light, RTL/LTR, 375px/1440px, keyboard focus and reduced motion.
+- Certificate archive/detail captures: passed at 375px and 1440px.
+- Diaries/home captures: passed at 375px.
+- Full 9-route bilingual/theme/viewport matrix: failed on duplicate hidden image assertion.
+
+A successful run on a separate feature branch is not substituted for the current main result.
+
+## 5. Not yet measured or verified
+
+- Public production HTTP smoke test for all canonical routes and API health/readiness.
+- Current Core Web Vitals and route-level performance baseline.
+- Current Lighthouse or equivalent accessibility report.
+- WCAG keyboard/screen-reader acceptance across the admin interface.
+- Full Arabic/English × dark/light × 375/1440 matrix on the current main after test correction.
+- Database backup and restore rehearsal.
+- Real browser Google OAuth flow.
+- Production admin owner recovery flow.
+- Current Search Console indexing and sitemap fetch evidence.
+
+## 6. Quality gate
+
+Phase 0 quality gate remains **FAIL / PARTIAL**:
+- Typecheck: PASS (observed GitHub Actions step).
+- Lint: PASS (observed GitHub Actions step).
+- Build: PASS (observed GitHub Actions step).
+- Unit/integration checks preceding screenshot matrix: PASS (observed workflow steps).
+- Screenshot acceptance matrix: FAIL.
+- Vercel deployment for current main: NOT VERIFIED; build-rate-limit status.
+- Live production smoke: NOT RUN / NOT VERIFIED.
+
+Do not report the platform as fully tested or production-ready based only on a passing build.
