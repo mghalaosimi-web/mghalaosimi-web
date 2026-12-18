@@ -87,3 +87,38 @@ Continue the next CMS/content lifecycle slice without duplicating the diary reco
 ### Verification
 - CI is pending for this branch.
 - No deployment or final acceptance claim is made.
+
+
+## MGH-P6-JRN-003 — Reversible diary archive and restore
+
+- **Phase:** 6 — CMS Core & Content Lifecycle
+- **Status:** IMPLEMENTED — CI VERIFICATION PENDING
+- **Priority:** P1
+- **Branch:** feat/journal-archive-restore-2026-12-19
+- **Depends on:** MGH-P6-JRN-001 (PR #173) and MGH-P6-JRN-002 (PR #175)
+- **Data source:** existing PostgreSQL audit_logs and daily_posts
+- **Database changes:** none
+- **Production/Staging writes:** none
+- **Deployment:** none
+
+### Implemented changes
+1. Adds authenticated owner-only archive and restore actions guarded by content.write.
+2. Appends archive/restore events with actor, resource identity, before/after state, and microsecond UTC timestamps.
+3. Uses the latest lifecycle event as the archive-state projection; the canonical daily_posts row is retained.
+4. Public API, server-rendered feeds, detail routes, and likes exclude archived diaries.
+5. Admin diary listing includes archived records and provides a restore action.
+6. Revision history includes create, update, archive, and restore events.
+7. Adds API contract assertions and Node tests for the protected lifecycle.
+
+### Design and safety
+- Uses the existing audit_logs table as the append-only lifecycle event stream; no migration is added.
+- Diary content, IDs, slugs, and creation timestamps are never deleted or rewritten by archive/restore.
+- All diary lifecycle events use microsecond UTC text timestamps for consistent chronological ordering.
+- No Production or Staging data was written.
+- This avoids colliding with the nine Staging-only migration IDs (0014–0022) while preserving reversibility.
+
+### Verification
+- CI is pending for this branch.
+- The SQL shapes for atomic diary create/update audit CTEs were parsed with read-only EXPLAIN on the Production schema; no statements were executed.
+- Archive/restore SQL still requires CI verification and isolated integration validation before acceptance.
+- No deployment or final acceptance claim is made.

@@ -62,6 +62,7 @@ export default {
   const actor=async()=>{const raw=request.headers.get("Authorization")||"",t=raw.startsWith("Bearer ")?raw.slice(7):"";if(!t||t.length>200)return null;return q("SELECT u.id,u.email FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1",await hash(t),new Date().toISOString()).first()};
   const diaryEditMatch=path.match(/^\/api\/diaries\/([0-9a-f-]{36})$/i);
   const diaryRevisionsMatch=path.match(/^\/api\/admin\/diaries\/([0-9a-f-]{36})\/revisions$/i);
+  const diaryLifecycleMatch=path.match(/^\/api\/admin\/diaries\/([0-9a-f-]{36})\/(archive|restore)$/i);
   const admin=path.startsWith("/api/admin/")||(path==="/api/diaries"&&method==="POST")||(!!diaryEditMatch&&method==="PATCH");
   const setupRoute=path==="/api/admin/bootstrap/status"||path==="/api/admin/bootstrap"||path==="/api/admin/bootstrap/rotate"||path==="/api/admin/auth/login";
   const resources={
@@ -159,15 +160,26 @@ export default {
     const result=await env.DB.query('SELECT project_slug AS "projectSlug" FROM follower_project_follows WHERE follower_id=$1 ORDER BY created_at DESC',[f.id]);
     return out({data:result.rows.map(row=>row.projectSlug)});
    }
+  if(path==="/api/admin/diaries"&&method==="GET"){
+   if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");
+   if(!(await can("content.read")))return fail(403,"FORBIDDEN","Missing content.read permission");
+   const rawLimit=Number(url.searchParams.get("limit")||50),limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(100,Math.trunc(rawLimit))):50;
+   const result=await env.DB.query(
+    `SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug",COALESCE((SELECT action FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=daily_posts.id AND action IN ('archive','restore') ORDER BY created_at DESC,id DESC LIMIT 1),'restore')='archive' AS "isArchived" FROM daily_posts ORDER BY created_at DESC LIMIT $1`,
+    [limit]
+   );
+   return out({data:result.rows,total:result.rows.length});
+  }
   if(path==="/api/diaries"&&method==="GET"){
    const requestedTag=url.searchParams.get("tag"),allowedTags=["يوميات","تطوير","مشاريع"];
    if(requestedTag&&!allowedTags.includes(requestedTag))return fail(400,"VALIDATION_ERROR","Invalid diary tag");
    const rawLimit=Number(url.searchParams.get("limit")||20),limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(50,Math.trunc(rawLimit))):20;
    const params=requestedTag?[requestedTag,limit]:[limit];
    const columns='id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug"';
+   const activeFilter="COALESCE((SELECT action FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=daily_posts.id AND action IN ('archive','restore') ORDER BY created_at DESC,id DESC LIMIT 1),'restore') <> 'archive'";
    const sql=requestedTag
-    ?`SELECT ${columns} FROM daily_posts WHERE tag=$1 ORDER BY created_at DESC LIMIT $2`
-    :`SELECT ${columns} FROM daily_posts ORDER BY created_at DESC LIMIT $1`;
+    ?`SELECT ${columns} FROM daily_posts WHERE tag=$1 AND ${activeFilter} ORDER BY created_at DESC LIMIT $2`
+    :`SELECT ${columns} FROM daily_posts WHERE ${activeFilter} ORDER BY created_at DESC LIMIT $1`;
    const result=await env.DB.query(sql,params);
    return out({data:result.rows,total:result.rows.length});
   }
@@ -195,7 +207,7 @@ export default {
    if(duplicate.rows.length)return fail(409,"SLUG_EXISTS","A diary with this slug already exists");
    const id=crypto.randomUUID();
    const result=await env.DB.query(
-    'WITH created AS (INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story,media_type,is_reel,project_url,project_slug) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id,slug,title,body,tag,location,image_url,is_story,likes_count,created_at,media_type,is_reel,project_url,project_slug), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) SELECT $13,$14,\'create\',\'daily_posts\',created.id,to_jsonb(created)::text FROM created RETURNING id) SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug" FROM created',
+    'WITH created AS (INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story,media_type,is_reel,project_url,project_slug) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id,slug,title,body,tag,location,image_url,is_story,likes_count,created_at,media_type,is_reel,project_url,project_slug), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json,created_at) SELECT $13,$14,\'create\',\'daily_posts\',created.id,to_jsonb(created)::text,to_char(clock_timestamp() AT TIME ZONE \'UTC\',\'YYYY-MM-DD"T"HH24:MI:SS.US"Z"\') FROM created RETURNING id) SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug" FROM created',
     [id,slug,title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null,projectSlug||null,crypto.randomUUID(),current.id]
    );
    return out(result.rows[0],201);
@@ -219,24 +231,37 @@ export default {
    if(imageUrl&&(!imageUrl.startsWith("/")||imageUrl.startsWith("//")||imageUrl.includes("\\")||imageUrl.length>500))return fail(400,"VALIDATION_ERROR","Media URL must be a same-site absolute path");
    if(projectUrl&&(!projectUrl.startsWith("/")||projectUrl.startsWith("//")||projectUrl.includes("\\")||projectUrl.length>300))return fail(400,"VALIDATION_ERROR","Project URL must be a same-site absolute path");
    const result=await env.DB.query(
-    'WITH before AS (SELECT id,slug,title,body,tag,location,image_url,is_story,likes_count,created_at,media_type,is_reel,project_url,project_slug FROM daily_posts WHERE id=$11 FOR UPDATE), updated AS (UPDATE daily_posts d SET title=$1,body=$2,tag=$3,location=$4,image_url=$5,is_story=$6,media_type=$7,is_reel=$8,project_url=$9,project_slug=$10 FROM before b WHERE d.id=b.id RETURNING d.id,d.slug,d.title,d.body,d.tag,d.location,d.image_url,d.is_story,d.likes_count,d.created_at,d.media_type,d.is_reel,d.project_url,d.project_slug), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) SELECT $12,$13,\'update\',\'daily_posts\',u.id,to_jsonb(b)::text,to_jsonb(u)::text FROM before b JOIN updated u ON u.id=b.id RETURNING id) SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug" FROM updated',
+    'WITH before AS (SELECT id,slug,title,body,tag,location,image_url,is_story,likes_count,created_at,media_type,is_reel,project_url,project_slug FROM daily_posts WHERE id=$11 FOR UPDATE), updated AS (UPDATE daily_posts d SET title=$1,body=$2,tag=$3,location=$4,image_url=$5,is_story=$6,media_type=$7,is_reel=$8,project_url=$9,project_slug=$10 FROM before b WHERE d.id=b.id RETURNING d.id,d.slug,d.title,d.body,d.tag,d.location,d.image_url,d.is_story,d.likes_count,d.created_at,d.media_type,d.is_reel,d.project_url,d.project_slug), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json,created_at) SELECT $12,$13,\'update\',\'daily_posts\',u.id,to_jsonb(b)::text,to_jsonb(u)::text,to_char(clock_timestamp() AT TIME ZONE \'UTC\',\'YYYY-MM-DD"T"HH24:MI:SS.US"Z"\') FROM before b JOIN updated u ON u.id=b.id RETURNING id) SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug" FROM updated',
     [title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null,projectSlug||null,diaryEditMatch[1],crypto.randomUUID(),current.id]
    );
    if(!result.rows.length)return fail(404,"DIARY_NOT_FOUND","Diary not found");
    return out(result.rows[0]);
   }
+  if(diaryLifecycleMatch&&method==="POST"){
+   if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");
+   if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");
+   const action=diaryLifecycleMatch[2].toLowerCase(),id=diaryLifecycleMatch[1];
+   const result=await env.DB.query(
+    `WITH target AS (SELECT id,slug,title,body,tag FROM daily_posts WHERE id=$1 FOR UPDATE), latest_event AS (SELECT action FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=$1 AND action IN ('archive','restore') ORDER BY created_at DESC,id DESC LIMIT 1), recorded AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json,created_at) SELECT $2,$3,$4,'daily_posts',target.id,to_jsonb(target)::text,jsonb_build_object('archived',$5)::text,to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') FROM target WHERE ($4='archive' AND COALESCE((SELECT action FROM latest_event),'restore')<>'archive') OR ($4='restore' AND (SELECT action FROM latest_event)='archive') RETURNING resource_id,action,created_at) SELECT EXISTS(SELECT 1 FROM target) AS "exists",EXISTS(SELECT 1 FROM recorded) AS "changed",(SELECT action FROM recorded LIMIT 1) AS action,(SELECT created_at FROM recorded LIMIT 1) AS "createdAt"`,
+    [id,crypto.randomUUID(),current.id,action,action==="archive"]
+   );
+   const state=result.rows[0];
+   if(!state?.exists)return fail(404,"DIARY_NOT_FOUND","Diary not found");
+   if(!state.changed)return fail(409,action==="archive"?"ALREADY_ARCHIVED":"NOT_ARCHIVED",action==="archive"?"Diary is already archived":"Diary is not archived");
+   return out({success:true,id,action,archived:action==="archive",createdAt:state.createdAt});
+  }
   if(diaryRevisionsMatch&&method==="GET"){
    if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");
    if(!(await can("content.read")))return fail(403,"FORBIDDEN","Missing content.read permission");
    const result=await env.DB.query(
-    "SELECT id,action,before_json AS \"before\",after_json AS \"after\",created_at AS \"createdAt\" FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=$1 AND action IN ('create','update') ORDER BY created_at DESC,id DESC LIMIT 50",
+    "SELECT id,action,before_json AS \"before\",after_json AS \"after\",created_at AS \"createdAt\" FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=$1 AND action IN ('create','update','archive','restore') ORDER BY created_at DESC,id DESC LIMIT 50",
     [diaryRevisionsMatch[1]]
    );
    return out({data:result.rows,total:result.rows.length});
   }
   const diaryLikeMatch=path.match(/^\/api\/diaries\/([0-9a-f-]{36})\/like$/i);
   if(diaryLikeMatch&&method==="POST"){
-   const result=await env.DB.query("UPDATE daily_posts SET likes_count=likes_count+1 WHERE id=$1 RETURNING likes_count",[diaryLikeMatch[1]]);
+   const result=await env.DB.query("UPDATE daily_posts SET likes_count=likes_count+1 WHERE id=$1 AND COALESCE((SELECT action FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=daily_posts.id AND action IN ('archive','restore') ORDER BY created_at DESC,id DESC LIMIT 1),'restore') <> 'archive' RETURNING likes_count",[diaryLikeMatch[1]]);
    if(!result.rows.length)return fail(404,"DIARY_NOT_FOUND","Diary not found");
    return out({success:true,likesCount:Number(result.rows[0].likes_count)});
   }
