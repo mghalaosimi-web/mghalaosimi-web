@@ -41,6 +41,7 @@ The following work is isolated to the Neon staging branch and must not be interp
 - Staging migrations applied: `0014` through `0022`, including the public catalog, bilingual credential metadata, identity/institution normalization, unified skill catalog, and project division/ownership reconciliation.
 - The project ownership reconciliation keeps 9 personal projects in the personal division, 5 Business Systems projects in `business-systems`, and 5 Education & Technology projects in `education-technology`. The sourced automation project remains `upstream_based`; CampusOS remains `shared`.
 - Staging catalog verification: 19 visible projects, 2 organizations, 10 organization repositories, 2 institutions, 33 credentials, 39 technical skills, 84 Credly wallet skills, 3 learning-progress records, 12 CV sections, and 7 public profile links.
+- Credential detail routes use the 33 unique `source_key` values as stable route identifiers; descriptive database `slug` values remain available as catalog metadata. Legacy `/certificates/:id` details redirect to `/credentials/:id`.
 - Production remains unchanged at its separately recorded 13 migration rows. Do not replay migrations `0014`–`0022` against Production without a separate review and explicit approval.
 
 ## Migration source layout and operational caution
