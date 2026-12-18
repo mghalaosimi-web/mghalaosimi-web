@@ -3,12 +3,26 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, Building2, ExternalLink, GitBranch, Layers3, Search, ShieldCheck } from 'lucide-react';
-import { organizations } from '../../data/organizations';
+import { organizations as staticOrganizations } from '../../data/organizations';
 import '../projects/projects-v2.css';
 
-type Props = { isEn: boolean };
+type Props = { isEn: boolean; initialOrganizations?: any[]; initialRepositories?: any[] };
 
-export default function OrganizationsDirectory({ isEn }: Props) {
+export default function OrganizationsDirectory({ isEn, initialOrganizations, initialRepositories }: Props) {
+  const organizations = initialOrganizations?.length ? initialOrganizations.map((org) => ({
+    slug: org.slug, name: org.name_en, nameAr: org.name_ar, tagline: org.tagline_en || '', taglineAr: org.tagline_ar || '',
+    description: org.description_en || '', descriptionAr: org.description_ar || '', mission: org.mission_en || '', missionAr: org.mission_ar || '',
+    logo: org.logo_url || '', github: org.github_url, publicRepositoryCount: Number(org.public_repository_count || 0),
+    projects: (initialRepositories || []).filter((project) => project.organization_id === org.id).map((project) => ({
+      id: project.id, productName: project.product_name_en, productNameAr: project.product_name_ar,
+      repository: project.repository_name, url: project.repository_url, readme: project.readme_url || '',
+      stack: Array.isArray(project.stack_json) ? project.stack_json : [],
+      description: project.description_en || '', descriptionAr: project.description_ar || '',
+      category: project.category_en || '', categoryAr: project.category_ar || '',
+      status: project.status_en || '', statusAr: project.status_ar || '',
+      note: project.note_en || '', noteAr: project.note_ar || '', image: project.image_url || '',
+    })),
+  })) : staticOrganizations;
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const Arrow = isEn ? ArrowUpRight : ArrowUpLeft;
@@ -68,9 +82,9 @@ export default function OrganizationsDirectory({ isEn }: Props) {
         </section>
 
         <section className="org-metrics" aria-label={isEn ? 'Organization repository counts' : 'إحصاءات مستودعات المنظمات'}>
-          <article><span>01</span><strong>02</strong><small>{isEn ? 'Organization branches' : 'فرعان تنظيميّان'}</small></article>
-          <article><span>02</span><strong>10</strong><small>{isEn ? 'Project repositories' : 'مستودعات مشاريع'}</small></article>
-          <article><span>03</span><strong>12</strong><small>{isEn ? 'Public repositories' : 'مستودعاً عاماً'}</small></article>
+          <article><span>01</span><strong>{organizations.length}</strong><small>{isEn ? 'Organization branches' : 'فروع تنظيمية'}</small></article>
+          <article><span>02</span><strong>{organizations.reduce((n, org) => n + org.projects.length, 0)}</strong><small>{isEn ? 'Project repositories' : 'مستودعات مشاريع'}</small></article>
+          <article><span>03</span><strong>{organizations.reduce((n, org) => n + (org.publicRepositoryCount || org.projects.length), 0)}</strong><small>{isEn ? 'Public repositories' : 'مستودعاً عاماً'}</small></article>
           <article><span>04</span><strong>02</strong><small>{isEn ? 'Ecosystem languages' : 'لغتان للعرض'}</small></article>
         </section>
 
