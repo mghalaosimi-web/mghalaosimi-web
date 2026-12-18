@@ -56,3 +56,34 @@ Extend the existing diary/journal owner workflow from create-and-publish to safe
 
 ### Next dependency
 Continue the next CMS/content lifecycle slice without duplicating the diary record model. Before adding a new content table, reconcile the migration lineage and Production/Staging schema through the roadmap's database governance phases.
+
+
+## MGH-P6-JRN-002 — Atomic diary audit trail and revision history
+
+- **Phase:** 6 — CMS Core & Content Lifecycle
+- **Status:** IMPLEMENTED — CI VERIFICATION PENDING
+- **Priority:** P1
+- **Branch:** feat/journal-audit-revision-history-2026-12-19
+- **Depends on:** MGH-P6-JRN-001 (PR #173)
+- **Data source:** existing PostgreSQL audit_logs and daily_posts
+- **Database changes:** none
+- **Production/Staging writes:** none
+- **Deployment:** none
+
+### Implemented changes
+1. Diary creation writes an audit event in the same PostgreSQL statement as the canonical insert.
+2. Diary edits lock and read the previous row, update the canonical row, and append before/after snapshots in one SQL statement.
+3. The audit trail stores actor, action, resource identity, before/after JSON, and database timestamp without storing credentials or session tokens.
+4. Added an owner-admin revision-history endpoint requiring content.read.
+5. Added a management-interface action to inspect the latest 50 diary revisions.
+6. Added static contract assertions for atomic audit writes and permission enforcement.
+
+### Safety and limitations
+- Reuses the existing audit_logs table; no new migration is introduced.
+- Existing diary IDs, slugs, and creation timestamps remain unchanged.
+- No production or staging data was written.
+- Soft archive/restore remains blocked on migration-lineage reconciliation because Production has 13 ledger IDs while the current Staging branch has nine additional IDs (0014–0022). Do not add a new migration until the canonical sequence is reconciled.
+
+### Verification
+- CI is pending for this branch.
+- No deployment or final acceptance claim is made.
