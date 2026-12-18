@@ -49,6 +49,8 @@ This ledger tracks evidence and implementation state. It does not replace or red
 | E-012 | Recovery | Backup branches exist, but restore drill not evidenced | UNVERIFIED |
 | E-013 | Schema | Live schema dictionary generated: Production 31 tables/239 columns/100 constraints/73 indexes; Staging 40 tables/416 columns/139 constraints/92 indexes | VERIFIED READ-ONLY |
 | E-014 | API/CMS | Source-level route inventory captured; current main exposes 8 generic admin resources and 7 public resources; new staging catalog tables are not yet in those allow-lists | VERIFIED SOURCE; END-TO-END UNVERIFIED |
+| E-015 | Production smoke | Health and readiness return healthy/connected; owner bootstrap status says owner exists and rotation not required | VERIFIED READ-ONLY |
+| E-016 | Public routes | Main public routes extracted successfully; `/institutions` returns 404 on the canonical live alias despite the route existing in main | VERIFIED LIVE MISMATCH |
 
 ## Task status vocabulary
 
