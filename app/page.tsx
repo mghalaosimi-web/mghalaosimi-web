@@ -23,6 +23,7 @@ import {projects} from '../data/projects';
 import {credentials} from '../lib/credentials-data';
 import {credlySkillsWallet} from '../lib/credly-skills-wallet';
 import {localizedAlternates,localizedSocialMetadata} from '../lib/seo';
+import {canonicalIdentity} from '../lib/identity';
 import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
 import StoryRail from './diaries/StoryRail';
 import {getDailyPosts} from '../lib/mghal-api-runtime.mjs';
