@@ -38,7 +38,9 @@ const profileImage=readFileSync(new URL('../public/profile-gallery/mghal-cultura
 const isPng=profileImage[0]===0x89 && profileImage[1]===0x50 && profileImage[2]===0x4e && profileImage[3]===0x47;
 const isJpeg=profileImage[0]===0xff && profileImage[1]===0xd8 && profileImage[2]===0xff;
 assert.ok(profileImage.length>10000 && (isPng || isJpeg),'The legacy profile image must exist and contain valid PNG or JPEG bytes.');
-assert.ok(homeAr.includes('src="/profile-gallery/mghal-official-portrait-2026.png"') && homeEn.includes('/profile-gallery/mghal-official-portrait-2026.png'),'Both homepages must use the newly approved official portrait.');
+assert.ok(homeAr.includes('src={profile?.avatar_url || "/profile-gallery/mghal-official-portrait-2026.png"}') && homeEn.includes('src={profile?.avatar_url || "/profile-gallery/mghal-official-portrait-2026.png"}'),'Both homepages must use the database-backed official portrait with the approved image as fallback.');
+const officialPortrait=readFileSync(new URL('../public/profile-gallery/mghal-official-portrait-2026.png',import.meta.url));
+assert.ok(officialPortrait.length>100000 && officialPortrait[0]===0x89 && officialPortrait[1]===0x50 && officialPortrait[2]===0x4e && officialPortrait[3]===0x47,'The approved official profile portrait must exist as a valid PNG asset.');
 assert.ok(homeAr.includes('محمد غالب ناصر <span>العصيمي</span>'),'The Arabic homepage heading must use the full canonical name.');
 assert.ok(homeEn.includes('Mohammed Ghaleb <span>Alaosimi</span>'),'The English homepage heading must use the canonical English name.');
 for(const [source,label] of [[homeAr,'Arabic'],[homeEn,'English']]){
