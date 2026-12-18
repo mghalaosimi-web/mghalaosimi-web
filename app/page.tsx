@@ -113,7 +113,7 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
           </div>
           <p className="hv-role">FULL-STACK DEVELOPER <i>×</i> SOFTWARE ENGINEER <i>×</i> IT STUDENT</p>
           <h1 id="home-title">محمد غالب ناصر <span>العصيمي</span></h1>
-          <a className="hv-hero-orcid" href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer">
+          <a className="hv-hero-orcid" href=canonicalIdentity.links.orcid target="_blank" rel="noopener noreferrer">
             <span className="hv-orcid-mark">iD</span>
             <span>معرّف ORCID</span>
             <strong>0009-0000-6007-3170</strong>
@@ -274,12 +274,12 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
           <Link href="/contact" className="hv-button hv-button-primary">ابدأ التواصل <ArrowUpLeft size={17}/></Link>
         </div>
         <div className="hv-social-links">
-          <a href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer">
+          <a href=canonicalIdentity.links.orcid target="_blank" rel="noopener noreferrer">
             <span className="hv-orcid-mark">iD</span><span>ORCID</span><small>0009-0000-6007-3170</small><ArrowUpRight size={14}/>
           </a>
-          <a href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a>
-          <a href="https://www.linkedin.com/in/mohammed-alaosimi-038155443/" target="_blank" rel="noopener noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={14}/></a>
-          <a href="https://www.credly.com/users/mohammed-ghaleb-al-aosimi" target="_blank" rel="noopener noreferrer"><GraduationCap size={18}/> Credly <ArrowUpRight size={14}/></a>
+          <a href=canonicalIdentity.links.github target="_blank" rel="noopener noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a>
+          <a href=canonicalIdentity.links.linkedin target="_blank" rel="noopener noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={14}/></a>
+          <a href=canonicalIdentity.links.credly target="_blank" rel="noopener noreferrer"><GraduationCap size={18}/> Credly <ArrowUpRight size={14}/></a>
           <a href="mailto:m.gh.alaosimi@gmail.com"><Mail size={18}/> Email <ArrowUpRight size={14}/></a>
           <a href="https://wa.me/967776778675" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> WhatsApp <small>+967 776 778 675</small><ArrowUpRight size={14}/></a>
           <a href="tel:+967776778675"><Phone size={18}/> Call <small>+967 776 778 675</small><ArrowUpRight size={14}/></a>
