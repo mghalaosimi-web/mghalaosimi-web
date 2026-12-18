@@ -100,3 +100,10 @@ This means those tables are not currently populated in the captured databases, e
 10. Keep empty articles/media/achievements tables distinct from code-backed static content.
 
 **This is a count-level reconciliation snapshot. It does not validate every row's content or approve a data migration.**
+
+## 2026-12-18 read-only refresh
+
+- Production remains at 13 ledger rows; Staging remains at 22. First 13 ledger IDs/checksum labels/applied timestamps match; Staging alone contains 0014–0022.
+- Read-only schema comparison confirms Staging has nine additional catalog tables and new localized/project/credential/profile/skill fields, indexes, foreign keys and runtime grants. See PHASE0_BASELINE_REPORT_2026-12-18.md section 17.1 for the exact structural summary.
+- Staging has 26 project rows, 25 published and 19 portfolio-visible. The staged seed explicitly marks nasr-market-pro and humanity-system published and portfolio-visible. This conflicts with the owner's existing public-portfolio exclusion for those projects. Do not promote Staging catalog migrations/data to Production in the current state.
+- No database writes were issued. This is a reconciliation blocker, not an approved data correction.
