@@ -90,9 +90,9 @@ const photos = [
 ] as const;
 export async function generateMetadata(): Promise<Metadata> {
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
- const title=en?'Photo Gallery | canonicalIdentity.names.en':'معرض صور canonicalIdentity.names.arCommon';
- const description=en?'Personal photographs and selected M.GH.AL identity and project visuals from the official digital profile of canonicalIdentity.names.en.':'الصور الشخصية والتصاميم المختارة لهوية M.GH.AL ومشاريعه ضمن الملف الرقمي الرسمي لcanonicalIdentity.names.arCommon.';
- return {title,description,alternates:localizedAlternates('/photos', en ? 'en' : 'ar'),...localizedSocialMetadata('/photos',en?'en':'ar',title,description,`${site}/profile-gallery/mghal-official-portrait-2026.png`,en?'canonicalIdentity.names.en — M.GH.AL':'canonicalIdentity.names.arCommon — M.GH.AL')};
+ const title=en?`Photo Gallery | ${canonicalIdentity.names.en}`:`معرض صور ${canonicalIdentity.names.arCommon}`;
+ const description=en?`Personal photographs and selected M.GH.AL identity and project visuals from the official digital profile of ${canonicalIdentity.names.en}.`:`الصور الشخصية والتصاميم المختارة لهوية M.GH.AL ومشاريعه ضمن الملف الرقمي الرسمي لـ${canonicalIdentity.names.arCommon}.`;
+ return {title,description,alternates:localizedAlternates('/photos', en ? 'en' : 'ar'),...localizedSocialMetadata('/photos',en?'en':'ar',title,description,`${site}/profile-gallery/mghal-official-portrait-2026.png`,en?`${canonicalIdentity.names.en} — M.GH.AL`:`${canonicalIdentity.names.arCommon} — M.GH.AL`)};
 }
 export default async function PhotosPage(){
  const en=(await cookies()).get('portfolio-locale')?.value==='en';
