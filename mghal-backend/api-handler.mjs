@@ -197,6 +197,7 @@ export default {
     'INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story,media_type,is_reel,project_url,project_slug) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug"',
     [id,slug,title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null,projectSlug||null]
    );
+   await env.DB.query("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES($1,$2,$3,$4,$5,$6)",[crypto.randomUUID(),current.id,"create","daily_posts",id,JSON.stringify(result.rows[0])]);
    return out(result.rows[0],201);
   }
   if(diaryEditMatch&&method==="PATCH"){
