@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test, { afterEach, mock } from "node:test";
-import worker from "../cloudflare/admin-worker.mjs";
+import worker from "../../../cloudflare/admin-worker.mjs";
 
 afterEach(() => mock.restoreAll());
 
