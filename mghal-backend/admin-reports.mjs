@@ -73,6 +73,7 @@ export async function handleAdminReports({ path, method, url, current, can, q, h
   const rawLimit = Number(url.searchParams.get("limit") || 1000);
   const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(1000, Math.trunc(rawLimit))) : 1000;
   const filters = {};
+  const now = new Date().toISOString();
   let columns, rows;
 
   if (resource === "admin_records") {
@@ -87,7 +88,10 @@ export async function handleAdminReports({ path, method, url, current, can, q, h
     const where = [];
     const params = [];
     if (domain) { where.push("domain=?"); params.push(domain); filters.domain = domain; }
-    if (publicOnly) where.push("visibility='public' AND status='published'");
+    if (publicOnly) {
+      where.push("visibility='public' AND status='published' AND published_at IS NOT NULL AND published_at<=?");
+      params.push(now);
+    }
     filters.publicOnly = publicOnly;
     params.push(limit);
     rows = await q(
@@ -120,7 +124,6 @@ export async function handleAdminReports({ path, method, url, current, can, q, h
   }
 
   const data = rows.results || [];
-  const now = new Date().toISOString();
   const jobId = crypto.randomUUID();
   await q(
     "INSERT INTO admin_export_jobs(id,requested_by,report_key,filters_json,output_format,status,result_metadata,finished_at) " +
