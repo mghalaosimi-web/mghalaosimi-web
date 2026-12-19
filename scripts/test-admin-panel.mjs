@@ -22,6 +22,12 @@ const technologyMigration=readFileSync('mghal-backend/migrations/0005_technology
 const databaseContent=readFileSync('public/assets/database-content.js','utf8');
 const certificateSync=readFileSync('public/assets/certificate-sync.js','utf8');
 assert.ok(html.includes('data-view="workspace"'),'specialized management workspace navigation must be present');
+const topbar=html.match(/<header class="topbar">([\\s\\S]*?)<\\/header>/)?.[1]||'';
+assert.ok(topbar.includes('id="refresh-view"'),'top toolbar must retain the single refresh action');
+assert.doesNotMatch(topbar,/id="nav-back"|id="nav-forward"|id="theme-toggle"|id="admin-search"/,'top toolbar must not contain back, forward, theme, or search controls');
+assert.equal((topbar.match(/class="btn/g)||[]).length,1,'top toolbar must contain exactly one action button');
+assert.ok(html.includes('sidebar-search')&&html.indexOf('sidebar-search')<html.indexOf('<nav id="nav"'),'section search must live in the sidebar, outside the top toolbar');
+
 assert.ok(js.includes('MGHALAdminWorkspace.render'),'admin router must load the specialized workspace');
 assert.ok(js.includes('MGHALAdminMedia.render'),'admin router must load the media governance workspace');
 assert.ok(html.includes('src="/assets/admin-media.js"'),'media governance client must be loaded by the admin document');
