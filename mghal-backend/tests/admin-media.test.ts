@@ -17,11 +17,14 @@ const mediaRow = {
   created_at: "2026-12-19T00:00:00.000Z",
 };
 
-function harness({ permissions = ["content.read", "media.manage"], referenceCount = 0, latestRevision = null }: { permissions?: string[]; referenceCount?: number; latestRevision?: { asset_group_id: string; revision_number: number; media_id: string } | null } = {}) {
+function harness({ permissions = ["content.read", "media.manage"], referenceCount = 0, latestRevision = null, batchFailureAt = -1 }: { permissions?: string[]; referenceCount?: number; latestRevision?: { asset_group_id: string; revision_number: number; media_id: string } | null; batchFailureAt?: number } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
-  const q = (sql: string, ...params: unknown[]) => {
+  let committedBatches = 0;
+  const q: any = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
     return {
+      sql,
+      params,
       async first() {
         if (sql.includes("SELECT asset_group_id,revision_number,media_id FROM media_asset_revisions")) return latestRevision;
         if (sql.includes("SELECT asset_group_id FROM media_asset_revisions WHERE media_id=?")) return { asset_group_id: "media-group-1" };
@@ -36,6 +39,20 @@ function harness({ permissions = ["content.read", "media.manage"], referenceCoun
       async run() { return { success: true, meta: { changes: 1 } }; },
     };
   };
+  q.batch = async (statements: Array<{ sql: string; params: unknown[] }>) => {
+    const batchNumber = committedBatches + 1;
+    if (batchFailureAt === batchNumber) throw new Error("simulated transactional batch failure");
+    const results = statements.map((statement) => {
+      if (statement.sql.includes("INSERT INTO media(")) return { success: true, results: [mediaRow] };
+      if (statement.sql.includes("INSERT INTO media_admin_metadata") && statement.sql.includes("RETURNING")) {
+        return { success: true, results: [{ media_id: "media-1", visibility: "private", lifecycle_state: statement.sql.includes("'archived'") ? "archived" : "active" }] };
+      }
+      if (statement.sql.startsWith("SELECT m.id,m.alt_ar,m.alt_en")) return { success: true, results: [{ ...mediaRow, visibility: "private" }] };
+      return { success: true, results: [] };
+    });
+    committedBatches += 1;
+    return results;
+  };
   const can = async (permission: string) => permissions.includes(permission);
   const out = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Access-Control-Allow-Origin": "https://site.example" } });
   const fail = (status: number, code: string, message: string) => out({ error: { code, message } }, status);
@@ -43,7 +60,7 @@ function harness({ permissions = ["content.read", "media.manage"], referenceCoun
   const env = { PUBLIC_SITE_URL: "https://site.example" };
   const call = (path: string, method: string, request = new Request("https://api.example.test" + path, { method })) =>
     handleAdminMedia({ path, method, request, current: owner, can, q, out, fail, headers, env });
-  return { call, calls };
+  return { call, calls, get committedBatches() { return committedBatches; } };
 }
 
 describe("admin media governance service", () => {
@@ -106,6 +123,23 @@ describe("admin media governance service", () => {
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
     const insert = api.calls.find((call) => call.sql.includes("INSERT INTO media("));
     expect(String(insert?.params[2])).toMatch(/^https:\/\/site\.example\/api\/public\/media\/[0-9a-f-]{36}$/i);
+  });
+
+  it("rolls back a media upload when a later statement in the atomic batch fails", async () => {
+    const api = harness({ batchFailureAt: 1 });
+    const form = new FormData();
+    form.append("file", new File([new Uint8Array([
+      0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+      0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+      0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+      0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
+    ])], "atomic.png", { type: "image/png" }));
+    form.append("alt_ar", "صورة اختبار");
+    form.append("alt_en", "Atomic test image");
+    await expect(api.call("/api/admin/media", "POST", new Request("https://api.example.test/api/admin/media", { method: "POST", body: form })))
+      .rejects.toThrow("simulated transactional batch failure");
+    expect(api.calls.filter((call) => /INSERT INTO (media|media_admin_metadata|media_asset_revisions|audit_logs)/.test(call.sql))).toHaveLength(4);
+    expect(api.committedBatches).toBe(0);
   });
 
   it("defaults newly uploaded media to private unless visibility is explicitly selected", async () => {
