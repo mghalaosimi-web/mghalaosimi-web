@@ -60,6 +60,17 @@ describe("privacy-aware admin exports", () => {
     expect(api.calls.some((call) => !call.sql.includes("visibility='public'"))).toBe(true);
   });
 
+  it("uses the actual PostgreSQL certificate date columns in exports", async () => {
+    const api = harness();
+    const response = await api.call("?resource=certificates&format=csv");
+    expect(response?.status).toBe(200);
+    const select = api.calls.find((call) => call.sql.includes("FROM certificates"));
+    expect(select?.sql).toContain("issued_at");
+    expect(select?.sql).toContain("expires_at");
+    expect(select?.sql).not.toContain("issue_date");
+    expect(select?.sql).not.toContain("expiry_date");
+  });
+
   it("rejects unsupported resources and formats", async () => {
     const api = harness();
     const badResource = await api.call("?resource=admin_users&format=csv");
