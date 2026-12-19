@@ -26,14 +26,19 @@ try{
   browser=await chromium.launch({headless:true});
   for(const viewport of [{id:'375',width:375,height:812},{id:'1440',width:1440,height:960}]){
     const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
-    const pageErrors=[];
+    const pageErrors=[],revokedSessions=[];
     page.on('pageerror',error=>pageErrors.push(error.message));
     await page.route('**/api/health',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({database:'connected'})}));
     await page.route('**/api/admin/**',route=>{
-      const pathname=new URL(route.request().url()).pathname;
-      if(pathname==='/api/admin/bootstrap/status')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ownerExists:true,available:false,rotationRequired:false})});
-      if(pathname==='/api/admin/dashboard')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({projects:0,certificates:0,articles:0,followers:0,guest_followers:0,comments:0,analytics_events:0})});
-      return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:[],total:0})});
+      const pathname=new URL(route.request().url()).pathname,method=route.request().method();
+      const respond=(data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
+      if(pathname==='/api/admin/bootstrap/status')return respond({ownerExists:true,available:false,rotationRequired:false});
+      if(pathname==='/api/admin/dashboard')return respond({projects:0,certificates:0,articles:0,followers:0,guest_followers:0,comments:0,analytics_events:0});
+      if(pathname==='/api/admin/users')return respond({data:[{id:'owner-1',email:'owner@example.test',display_name:'Owner Account',roles:'owner',status:'active',last_login_at:'2026-12-19T10:00:00.000Z'},{id:'editor-1',email:'editor@example.test',display_name:'Content Editor',roles:'editor',status:'active',last_login_at:'2026-12-19T09:00:00.000Z'}],total:2});
+      if(pathname==='/api/admin/access-control')return respond({data:['owner','administrator','editor','reviewer','analyst','read_only'].map(role=>({role}))});
+      if(pathname==='/api/admin/sessions')return respond({data:[{id:'session-current',email:'owner@example.test',display_name:'Owner Account',created_at:'2026-12-19T10:00:00.000Z',expires_at:'2026-12-19T18:00:00.000Z',user_agent:'Chrome / Android',is_current:1},{id:'session-other',email:'editor@example.test',display_name:'Content Editor',created_at:'2026-12-19T09:00:00.000Z',expires_at:'2026-12-19T17:00:00.000Z',user_agent:'Firefox / Linux',is_current:0}].filter(session=>!revokedSessions.includes(session.id)),total:2-revokedSessions.length});
+      if(pathname.match(/^\\/api\\/admin\\/sessions\\/[^/]+\\/revoke$/)&&method==='POST'){const id=pathname.split('/')[4];revokedSessions.push(id);return respond({success:true,id});}
+      return respond({data:[],total:0});
     });
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await page.waitForFunction(()=>document.querySelector('#api-status')?.textContent!=='جارٍ الفحص',{timeout:5000}).catch(()=>{});
@@ -68,6 +73,18 @@ try{
     const dashboardOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
     assert.equal(dashboardOverflow,false,'Authenticated dashboard must not overflow horizontally at '+viewport.id+'px.');
     await page.screenshot({path:output+'/admin-dashboard-'+viewport.id+'.png',fullPage:true,animations:'disabled'});
+    await page.locator('#nav [data-view="users"]').click();
+    await page.waitForSelector('#admin-session-table tbody tr',{timeout:5000});
+    assert.equal(await page.locator('#admin-session-table tbody tr').count(),2,'Owner workspace must render current and other active sessions.');
+    assert.equal(await page.locator('#admin-session-table [data-session-revoke]').count(),1,'Only sessions other than the current session may be revoked.');
+    assert.equal(await page.locator('#admin-session-table').getByText('الجلسة الحالية').count(),1,'The current owner session must be clearly identified.');
+    const ownerWorkspaceOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
+    assert.equal(ownerWorkspaceOverflow,false,'Owner accounts and sessions view must not overflow horizontally at '+viewport.id+'px.');
+    await page.screenshot({path:output+'/admin-owner-sessions-'+viewport.id+'.png',fullPage:true,animations:'disabled'});
+    page.once('dialog',dialog=>dialog.accept());
+    await page.locator('[data-session-revoke="session-other"]').click();
+    await page.waitForFunction(()=>document.querySelectorAll('#admin-session-table tbody tr').length===1);
+    assert.deepEqual(revokedSessions,['session-other'],'Owner must be able to revoke another session and the list must refresh.');
     for(const asset of ['/assets/admin.css','/assets/admin.js','/assets/admin-workspace.js','/assets/admin-media.js','/assets/design-tokens.css']){
       const response=await page.request.get('http://127.0.0.1:4173'+asset);
       assert.equal(response.status(),200,'Admin asset failed: '+asset);
@@ -80,7 +97,7 @@ try{
     assert.match(headers['x-robots-tag']||'',/noindex/,'Admin host must remain excluded from indexing.');
     await page.close();
   }
-  console.log('Admin login and authenticated dashboard acceptance passed at 375px and 1440px using isolated API fixtures; toolbar, mobile drawer, contrast, inbox route, assets, noindex headers and API isolation verified.');
+  console.log('Admin login, authenticated dashboard and owner session management acceptance passed at 375px and 1440px using isolated API fixtures; session revocation, toolbar, mobile drawer, contrast, inbox route, assets, noindex headers and API isolation verified.');
 }finally{
   await browser?.close();
   await new Promise(resolveClose=>server.close(resolveClose));
