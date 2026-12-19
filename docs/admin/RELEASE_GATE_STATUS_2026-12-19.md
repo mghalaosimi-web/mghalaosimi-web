@@ -104,3 +104,39 @@ This was a direct database reconciliation, not a byte-for-byte replay attestatio
 5. Deploy the candidate API to Vercel Production, then verify and coordinate the Cloudflare Worker upstream only after the preceding gates pass.
 
 **Release status: NOT READY for Production promotion.** The database is now reconciled; the remaining blockers are application verification, recovery proof, accessibility, and deployment quota/authenticated acceptance. No PR merge, Vercel Production deployment, or Worker redeployment has occurred.
+
+
+## Superseding release-gate status — 2026-12-20
+
+This update supersedes earlier workflow states in this file. It does not waive any release gate.
+
+### Exact candidate revision
+- PR: [#196](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/196) — Draft, open, unmerged.
+- Branch: `feat/admin-master-roadmap-v2-2026-12-19`.
+- Candidate head at this status update: `8dcec42051a5f2db80fb3d2275a1d59955f0c9a5`.
+
+### CI evidence — all green on the exact head
+| Workflow | Run | Result |
+|---|---:|---|
+| M.GH.AL Backend CI | 50540439985 | PASS |
+| M.GH.AL Node API CI | 50540439891 | PASS |
+| M.GH.AL Next.js quality checks | 50540440005 | PASS |
+| Projects Center v2 verification | 50540439916 | PASS (rerun completed) |
+
+### Owner portal acceptance
+The owner reports a successful sign-in and manual exercise of the initial administration interface. The candidate also contains owner active-session listing/revocation and atomic audit-backed mutations. This does not yet constitute full authenticated end-to-end acceptance of all candidate APIs and role boundaries through the intended Cloudflare Worker/API route.
+
+### Infrastructure and database safety
+- Production remains read-only for this continuation; no Production migrations, data writes, or Worker redeployments were made.
+- Production snapshot confirmed earlier: 26 migration ledger entries, 49 public base tables, six RBAC roles.
+- The Vercel Git integration created one SSO-protected Preview for the candidate branch. It was not promoted. A branch-specific ignored-build command has been configured to prevent additional candidate previews; main's Production path remains enabled. No manual deployment or promotion was performed.
+- Historical migration provenance for 0001–0013 and the canonical migration runner remain unresolved; the 0014–0026 candidate manifest is not a full executed-byte replay attestation.
+
+### Remaining mandatory gates
+1. Authenticated end-to-end owner/API acceptance through the intended Worker and candidate API against the intended DB, including unauthorized-role tests.
+2. Backup/restore and rollback rehearsal with recorded evidence.
+3. Manual keyboard, screen-reader and WCAG 2.2 AA acceptance.
+4. Migration source provenance, checksum and canonical locking runner reconciliation.
+5. Review of all responsive/theme/locale screenshot artifacts and documented coverage.
+
+**Release decision: NOT READY for Production.** Do not merge PR #196, deploy Vercel Production, write to Production DB, or redeploy the Cloudflare Worker until every gate above has evidence. After all gates pass, ship one consolidated Production release only.
