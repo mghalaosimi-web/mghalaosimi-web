@@ -68,6 +68,35 @@ function harness({ permissions = ["records.read", "records.write", "records.arch
 }
 
 describe("admin structured record service", () => {
+  it("publishes only public, published records through a safe public projection", async () => {
+    const api = harness({ rows: [sampleRecord] });
+    const response = await api.call("/api/public/records", "GET", undefined, "?domain=academic&q=systems&limit=10");
+    expect(response?.status).toBe(200);
+    const query = api.calls[0].sql;
+    expect(query).toContain("visibility='public'");
+    expect(query).toContain("status='published'");
+    expect(query).toContain("published_at IS NOT NULL");
+    expect(query).not.toContain("payload");
+    expect(query).not.toContain("created_by");
+    expect(api.calls[0].params).toContain("academic");
+  });
+
+  it("never exposes internal localization or operations domains publicly", async () => {
+    const api = harness();
+    const response = await api.call("/api/public/records", "GET", undefined, "?domain=localization");
+    expect(response?.status).toBe(400);
+    expect(api.calls).toHaveLength(0);
+  });
+
+  it("resolves public records by domain and slug without exposing internal fields", async () => {
+    const api = harness();
+    const response = await api.call("/api/public/records/academic/systems-analysis", "GET");
+    expect(response?.status).toBe(200);
+    expect(api.calls[0].sql).toContain("domain=? AND slug=?");
+    expect(api.calls[0].sql).toContain("visibility='public'");
+    expect(api.calls[0].sql).not.toContain("payload");
+  });
+
   it("creates bilingual localization entries with a review state and audit record", async () => {
     const api = harness();
     const response = await api.call("/api/admin/localizations", "POST", {
