@@ -175,13 +175,22 @@ function loginDb(user: { id: string; email: string; password_hash: string; statu
 
 function adminCrudDb(permissions: string[] = []) {
   return {
-    async batch(statements: Array<{ run: () => Promise<{ success: boolean; meta: { changes: number } }> }>) {
-      return Promise.all(statements.map((statement) => statement.run()));
+    async batch(statements: Array<{ sql?: string; run: () => Promise<{ success: boolean; meta: { changes: number } }> }>) {
+      return Promise.all(statements.map(async (statement) => {
+        const result = await statement.run();
+        return {
+          ...result,
+          results: statement.sql?.includes("INSERT INTO media_admin_metadata")
+            ? [{ media_id: "media-1", visibility: "private", lifecycle_state: "archived", archived_at: "2026-12-19T00:00:00.000Z" }]
+            : [],
+        };
+      }));
     },
     prepare(sql: string) {
       return {
         bind(...params: unknown[]) {
           return {
+            sql,
             async run() { return { success: true, meta: { changes: 1 } }; },
             async first() {
               if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) return { value_json: "1" };
