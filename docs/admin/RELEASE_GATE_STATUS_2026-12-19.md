@@ -31,9 +31,11 @@ Read-only Neon queries confirmed:
 - No Production SQL writes or DDL were performed in this review.
 
 ### Transaction and audit consistency review
-- Record create/update/archive/restore paths use data-changing CTEs that persist the record, revision and audit row in one statement.
-- Record-relation create/delete, media upload/update/archive/restore, and report export persist the primary change/job and audit event through separate database calls. The current PostgreSQL adapter executes each prepared call independently unless an explicit batch is used.
-- This creates a partial-commit risk: the primary mutation may succeed while its revision/audit write fails, or the caller may receive an error after data has already changed. These paths need a transaction-backed batch/CTE implementation and failure-injection tests before Production release.
+- The PostgreSQL adapter already supports transactional `batch()`; the API handler now exposes it as `q.batch()` to the shared administration services.
+- Media upload, metadata update, restore and archive now persist the primary mutation and audit event in one transaction batch. Archive also repeats the reference guard in the write statement to close the pre-check race.
+- Structured-record creation, localization create/update, relation creation, export-job creation and their audit events now use transaction batches. Relation deletion uses one data-changing CTE so the audit snapshot is taken from the exact deleted row.
+- Failure-injection tests were added for media upload, structured-record creation and export-job persistence. PostgreSQL adapter tests assert COMMIT on success and ROLLBACK on a later-statement failure.
+- The implementation is committed to the candidate branch. These tests are not yet verified by a completed exact-head CI run; Production release remains blocked until they pass and authenticated live acceptance is completed.
 
 ### Security and privacy review
 - Candidate media code defaults missing visibility metadata to private and rejects unrecognized visibility values.
@@ -53,7 +55,7 @@ Read-only Neon queries confirmed:
 3. Migrations 0014–0022 mix schema changes with public catalog/identity/credential/skill/project data updates. They must be separated and reviewed as distinct schema and data release units.
 4. Migration source history 0001–0013 still lacks one canonical checked-in source mapping and checksum runner. In particular, 0001 is a clean-database baseline and 0006 exists in two locations with different contents.
 5. A new fresh Production-derived validation branch could not be created during this pass because Neon returned `branches limit exceeded`. Existing branches were not deleted or overwritten to make room.
-6. Multi-statement media/relation/export writes are not yet atomic with their audit rows; transaction-backed writes and failure-injection tests are required.
+6. Exact-head CI must complete successfully for the new transaction batches and failure-injection tests.
 7. Real authenticated end-to-end acceptance, backup/restore rehearsal, and rollback rehearsal remain outstanding.
 
 ## Safe execution order
