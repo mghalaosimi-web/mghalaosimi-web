@@ -240,6 +240,7 @@ function adminRoleUpdateDb(actorRole = "owner", targetRole = "editor") {
       return {
         bind(...params: unknown[]) {
           return {
+            sql,
             async run() { return { success: true, meta: { changes: 1 } }; },
             async first() {
               if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) return { value_json: "1" };
