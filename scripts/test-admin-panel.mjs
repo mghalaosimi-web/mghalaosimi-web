@@ -90,8 +90,8 @@ assert.match(apiHandler,/OWNER_ROLE_PROTECTED/,'the owner role must not be edita
 assert.match(apiHandler,/FROM audit_logs a LEFT JOIN admin_users/,'audit feed must use persisted audit records');
 assert.match(html,/data-view="audit"/,'audit navigation must be present');
 assert.match(apiHandler,/session_revoke/,'owner session revocation must create an audit event');
-assert.match(adminJs,/api\('\/api\/admin\/sessions'\)/,'owner account workspace must load active sessions');
-assert.match(adminJs,/data-session-revoke/,'owner account workspace must expose session revocation controls');
+assert.match(js,/api\('\/api\/admin\/sessions'\)/,'owner account workspace must load active sessions');
+assert.match(js,/data-session-revoke/,'owner account workspace must expose session revocation controls');
 assert.match(html,/data-view="access"/,'access-control navigation must be present');
 execFileSync(process.execPath,['--check','public/assets/admin.js'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','public/assets/admin-workspace.js'],{stdio:'inherit'});
