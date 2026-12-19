@@ -77,6 +77,8 @@ describe("admin structured record service", () => {
     expect(query).toContain("visibility='public'");
     expect(query).toContain("status='published'");
     expect(query).toContain("published_at IS NOT NULL");
+    expect(query).toContain("CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)");
+    expect(Number.isFinite(Date.parse(String(api.calls[0].params[0])))).toBe(true);
     expect(query).not.toContain("payload");
     expect(query).not.toContain("created_by");
     expect(api.calls[0].params).toContain("academic");
@@ -95,6 +97,7 @@ describe("admin structured record service", () => {
     expect(response?.status).toBe(200);
     expect(api.calls[0].sql).toContain("domain=? AND slug=?");
     expect(api.calls[0].sql).toContain("visibility='public'");
+    expect(api.calls[0].sql).toContain("CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)");
     expect(api.calls[0].sql).not.toContain("payload");
   });
 
