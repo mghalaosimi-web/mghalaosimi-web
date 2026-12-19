@@ -37,7 +37,7 @@ try{
       if(pathname==='/api/admin/users')return respond({data:[{id:'owner-1',email:'owner@example.test',display_name:'Owner Account',roles:'owner',status:'active',last_login_at:'2026-12-19T10:00:00.000Z'},{id:'editor-1',email:'editor@example.test',display_name:'Content Editor',roles:'editor',status:'active',last_login_at:'2026-12-19T09:00:00.000Z'}],total:2});
       if(pathname==='/api/admin/access-control')return respond({data:['owner','administrator','editor','reviewer','analyst','read_only'].map(role=>({role}))});
       if(pathname==='/api/admin/sessions')return respond({data:[{id:'session-current',email:'owner@example.test',display_name:'Owner Account',created_at:'2026-12-19T10:00:00.000Z',expires_at:'2026-12-19T18:00:00.000Z',user_agent:'Chrome / Android',is_current:1},{id:'session-other',email:'editor@example.test',display_name:'Content Editor',created_at:'2026-12-19T09:00:00.000Z',expires_at:'2026-12-19T17:00:00.000Z',user_agent:'Firefox / Linux',is_current:0}].filter(session=>!revokedSessions.includes(session.id)),total:2-revokedSessions.length});
-      if(pathname.match(/^\\/api\\/admin\\/sessions\\/[^/]+\\/revoke$/)&&method==='POST'){const id=pathname.split('/')[4];revokedSessions.push(id);return respond({success:true,id});}
+      if(pathname.match(/^\/api\/admin\/sessions\/[^/]+\/revoke$/)&&method==='POST'){const id=pathname.split('/')[4];revokedSessions.push(id);return respond({success:true,id});}
       return respond({data:[],total:0});
     });
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
