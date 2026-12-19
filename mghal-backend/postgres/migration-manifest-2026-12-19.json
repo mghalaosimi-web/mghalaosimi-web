@@ -3,7 +3,7 @@
   "verifiedAt": "2026-12-19",
   "repository": "mghalaosimi-web/mghalaosimi-web",
   "candidateBranch": "feat/admin-master-roadmap-v2-2026-12-19",
-  "scope": "Candidate migrations 0014–0026 only; integrity manifest, not a complete migration runner.",
+  "scope": "Candidate migrations 0014–0026; integrity inventory plus reconciliation evidence. Not a complete canonical migration runner.",
   "sourceLineage": {
     "migrations0014to0022": {
       "sourceBranch": "feat/mghal-content-catalog-unification",
@@ -39,10 +39,12 @@
   },
   "production": {
     "branchId": "br-morning-cherry-b9l25msz",
-    "ledgerRows": 13,
-    "publicBaseTables": 31,
+    "ledgerRows": 26,
+    "publicBaseTables": 49,
     "mediaRows": 0,
-    "productionWritesPerformed": false
+    "productionWritesPerformed": true,
+    "reconciliationStatus": "Reconciled on the official Production branch on 2026-12-19; schema diff against validation branch is empty; public content row counts and RBAC matrix were verified.",
+    "executionCaveat": "The Production reconciliation used reviewed DDL and migration SQL statements through transactional Neon execution, with descriptive ledger labels. It is not a byte-for-byte replay attestation of the original migration files. Historical 0001–0013 executed-byte provenance remains unresolved."
   },
   "statementPolicy": {
     "dropStatementsAllowed": 0,
@@ -64,7 +66,8 @@
       "updateCount": 0,
       "deleteFromCount": 0,
       "scope": "Organization/institution tables and related schema.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0015_public_catalog_seed",
@@ -78,7 +81,8 @@
       "updateCount": 5,
       "deleteFromCount": 0,
       "scope": "Public catalog seed and reconciliation; duplicated BEGIN marker.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0016_portfolio_project_visibility",
@@ -92,7 +96,8 @@
       "updateCount": 1,
       "deleteFromCount": 0,
       "scope": "Project visibility fields and reconciliation.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0017_credential_source_and_learning_progress",
@@ -106,7 +111,8 @@
       "updateCount": 0,
       "deleteFromCount": 0,
       "scope": "Credential source and learning-progress schema.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0018_credentials_and_learning_progress_seed",
@@ -120,7 +126,8 @@
       "updateCount": 1,
       "deleteFromCount": 0,
       "scope": "Credential and learning-progress seed.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0019_project_localized_display_copy",
@@ -134,7 +141,8 @@
       "updateCount": 1,
       "deleteFromCount": 0,
       "scope": "Localized project display content.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0020_identity_and_institution_location",
@@ -148,7 +156,8 @@
       "updateCount": 3,
       "deleteFromCount": 0,
       "scope": "Identity and institution location data.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0021_unified_skill_catalog",
@@ -162,7 +171,8 @@
       "updateCount": 0,
       "deleteFromCount": 0,
       "scope": "Unified skill catalog.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0022_project_division_ownership_reconciliation",
@@ -176,7 +186,8 @@
       "updateCount": 1,
       "deleteFromCount": 0,
       "scope": "Project division and ownership reconciliation.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0023_admin_domain_management",
@@ -190,7 +201,8 @@
       "updateCount": 0,
       "deleteFromCount": 0,
       "scope": "Administration records, revisions, relations, surveys, exports, localization and media metadata.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0024_admin_resource_archive_snapshots",
@@ -204,7 +216,8 @@
       "updateCount": 0,
       "deleteFromCount": 0,
       "scope": "Reversible resource archive snapshots.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0025_admin_role_matrix",
@@ -218,7 +231,8 @@
       "updateCount": 0,
       "deleteFromCount": 0,
       "scope": "Administrator, reviewer and read-only roles.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     },
     {
       "id": "0026_administrator_least_privilege",
@@ -232,7 +246,24 @@
       "updateCount": 1,
       "deleteFromCount": 1,
       "scope": "Deletes six owner-only administrator role_permissions; user-role assignments unchanged.",
-      "productionApplied": false
+      "productionApplied": true,
+      "productionReconciledAt": "2026-12-19"
     }
-  ]
+  ],
+  "executionEvidence": {
+    "method": "Direct transactional reconciliation on official Production branch; no new Neon branch created.",
+    "schemaDiffAgainstValidation": "empty",
+    "publicContentTablesCompared": 15,
+    "adminMediaTablesEmpty": 9,
+    "rolePermissionCounts": {
+      "owner": 21,
+      "administrator": 15,
+      "editor": 12,
+      "analyst": 6,
+      "reviewer": 4,
+      "read_only": 3
+    },
+    "migrationLedger": "26 entries (0001–0026)",
+    "exactSourceReplayAttested": false
+  }
 }
