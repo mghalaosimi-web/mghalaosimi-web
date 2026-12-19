@@ -1,6 +1,6 @@
 # PostgreSQL Data Dictionary — M.GH.AL
 
-**Snapshot date:** 2026-12-19 22:xx +03:00 (read-only metadata inspection)
+**Snapshot date:** 2026-12-19 (read-only metadata inspection)
 **Database:** `mghal_portfolio` / PostgreSQL 17
 **Production branch:** `br-morning-cherry-b9l25msz`
 **Validation branch:** `br-raspy-band-b9ng2i52`
