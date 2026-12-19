@@ -190,6 +190,9 @@ function adminCrudDb(permissions: string[] = []) {
               if (sql.startsWith("INSERT INTO projects")) return { id: params[0], slug: params[1], name: params[2], status: params[3] };
               if (sql.startsWith("UPDATE projects SET")) return { id: params[params.length - 1], status: params[0] };
               if (sql.includes("FROM media WHERE id=?")) return { id: params[0], original_name: "brand-mark.webp" };
+              if (sql.includes("FROM media m LEFT JOIN media_admin_metadata")) return { id: params[0], original_name: "brand-mark.webp", lifecycle_state: "active", visibility: "private" };
+              if (sql.includes("SELECT (SELECT COUNT(*) FROM projects WHERE cover_media_id=?")) return { count: 0 };
+              if (sql.includes("INSERT INTO media_admin_metadata(media_id,visibility,lifecycle_state")) return { media_id: params[0], visibility: "private", lifecycle_state: "archived" };
               return null;
             },
             async all() {
