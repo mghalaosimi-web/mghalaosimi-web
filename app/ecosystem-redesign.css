@@ -1,0 +1,172 @@
+/* M.GH.AL ecosystem redesign — unified cross-route presentation layer.
+   Scope: frontend presentation only. Existing route data, API contracts and business logic remain unchanged. */
+:root{
+  --ux-bg:#0B1220;--ux-surface:#111B2B;--ux-surface-2:#16243A;--ux-surface-3:#1D3049;
+  --ux-text:#F3F5F8;--ux-muted:#AAB7C8;--ux-line:rgba(212,175,55,.22);
+  --ux-accent:#D4AF37;--ux-blue:#315A85;--ux-radius:18px;
+  --ux-content:min(1220px,calc(100% - 48px));
+  --ux-shadow:0 18px 50px rgba(0,0,0,.18);
+  color-scheme:dark;
+}
+html[data-mghal-theme="light"]{
+  --ux-bg:#FFFFFF;--ux-surface:#FFFFFF;--ux-surface-2:#F3F5F7;--ux-surface-3:#E9EEF4;
+  --ux-text:#172B4D;--ux-muted:#5C6B7E;--ux-line:rgba(15,41,88,.14);
+  --ux-accent:#E5850A;--ux-blue:#1E3A8A;--ux-shadow:0 14px 36px rgba(15,41,88,.08);
+  color-scheme:light;
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--ux-bg);color:var(--ux-text);font-family:Inter,"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+body,main,section,article,header,footer,nav,aside,div{min-width:0}
+img,video,svg,canvas{max-width:100%}
+a{transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s ease}
+:where(button,input,textarea,select){font:inherit}
+:where(button,a,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--ux-accent)!important;outline-offset:3px!important}
+::selection{background:rgba(212,175,55,.28);color:var(--ux-text)}
+.skip-link{z-index:1000}
+.mghal-reading-progress{position:fixed;inset-block-start:0;inset-inline-start:0;z-index:1001;width:calc(var(--mghal-reading-progress,0)*100%);height:3px;background:var(--ux-accent);pointer-events:none}
+
+/* Shared navigation shell */
+.mghal-header{
+  min-height:76px;padding:10px max(20px,calc((100vw - 1280px)/2));
+  background:color-mix(in srgb,var(--ux-bg) 92%,transparent);
+  border-block-end:1px solid var(--ux-line);box-shadow:0 8px 30px rgba(0,0,0,.08);
+  gap:12px;backdrop-filter:blur(18px) saturate(135%);
+}
+.mghal-header .mghal-logo{font-size:12px;letter-spacing:.16em;color:var(--ux-text)}
+.mghal-header .mghal-logo::before{width:42px;height:42px;border-radius:12px;border-color:var(--ux-line);background:var(--ux-surface-2);color:var(--ux-accent)}
+.mghal-primary-nav{gap:3px}
+.mghal-primary-nav a{min-height:40px;padding:8px 9px;border-radius:9px;color:var(--ux-muted);font-size:12px}
+.mghal-primary-nav a[aria-current=page]{background:color-mix(in srgb,var(--ux-accent) 12%,var(--ux-surface));border-color:var(--ux-line);color:var(--ux-accent);box-shadow:inset 0 -2px var(--ux-accent)}
+.mghal-language{padding:4px;border:1px solid var(--ux-line);border-radius:9px;background:var(--ux-surface)}
+.mghal-language a{min-width:30px;text-align:center}
+.mghal-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 11px;border:1px solid var(--ux-line);border-radius:10px;background:var(--ux-surface);color:var(--ux-text);cursor:pointer}
+.mghal-theme-toggle:hover{border-color:var(--ux-accent);color:var(--ux-accent)}
+.mghal-header-cta{min-height:40px;border:1px solid var(--ux-accent);border-radius:10px;background:var(--ux-accent);color:#101827;box-shadow:none}
+.mghal-header-cta:hover{background:transparent;color:var(--ux-accent);transform:translateY(-1px)}
+.mghal-footer{margin-block-start:76px;padding:34px max(20px,calc((100vw - 1220px)/2));background:var(--ux-surface);border-block-start:1px solid var(--ux-line);color:var(--ux-muted);gap:20px}
+.mghal-footer .mghal-logo{color:var(--ux-accent);font-weight:850;letter-spacing:.14em}
+.mghal-footer p{color:var(--ux-muted)}
+.mghal-footer-nav a,.mghal-footer>div a{min-height:34px;display:inline-flex;align-items:center;color:var(--ux-muted)}
+.mghal-footer-nav a:hover,.mghal-footer>div a:hover{color:var(--ux-accent)}
+.mghal-mobile-bottom-nav{z-index:80;background:color-mix(in srgb,var(--ux-bg) 95%,transparent);border-block-start:1px solid var(--ux-line);backdrop-filter:blur(18px)}
+.mghal-mobile-bottom-nav-item[aria-current=page]{background:color-mix(in srgb,var(--ux-accent) 12%,transparent);color:var(--ux-accent)}
+
+/* Consistent editorial content width and page rhythm */
+.mghal-archive,.mghal-institution-profile,.edunivora-page{width:100%;max-width:none;margin-inline:auto}
+.mghal-archive{max-width:1280px;padding:clamp(28px,5vw,68px) 24px 84px}
+.mghal-archive-hero{padding:clamp(28px,5vw,64px);border:1px solid var(--ux-line);border-radius:var(--ux-radius);background:linear-gradient(125deg,var(--ux-surface-2),var(--ux-surface));box-shadow:var(--ux-shadow)}
+.mghal-archive-hero:after{opacity:.35}
+.mghal-archive h1{font-size:clamp(34px,5.2vw,62px);letter-spacing:-.035em;line-height:1.18}
+.mghal-archive-hero p{max-width:760px;color:var(--ux-muted);font-size:clamp(14px,1.4vw,17px);line-height:2}
+.mghal-eyebrow,.mghal-archive .mghal-eyebrow{color:var(--ux-accent);letter-spacing:.14em}
+.mghal-section-head{margin-block:44px 20px}
+.mghal-section-head h2,.mghal-card h3,.mghal-skill-group h3,.mghal-skill-toggle b{color:var(--ux-text)}
+.mghal-grid{gap:18px}
+.mghal-card,.mghal-stat,.mghal-skill-domain,.mghal-verification-card,.mghal-post-card{
+  border:1px solid var(--ux-line);border-radius:15px;background:var(--ux-surface);
+  box-shadow:var(--ux-shadow);color:var(--ux-text)
+}
+.mghal-card{padding:22px;gap:14px}
+.mghal-card p,.mghal-muted,.mghal-stat span{color:var(--ux-muted)}
+.mghal-card a,.mghal-post-read-more{color:var(--ux-accent)}
+.mghal-tags span,.mghal-status,.mghal-skill-list span{background:var(--ux-surface-2);border:1px solid var(--ux-line);color:var(--ux-text)}
+.mghal-stat strong{color:var(--ux-accent)}
+.mghal-search,.mghal-filter-row button,.mghal-skill-toggle,.mghal-skill-note{
+  border-color:var(--ux-line);background:var(--ux-surface);color:var(--ux-text)
+}
+.mghal-filter-row button.active{background:var(--ux-blue);border-color:var(--ux-blue);color:white}
+.mghal-skill-note{border:1px solid var(--ux-line);border-radius:14px}
+.mghal-skill-note p{color:var(--ux-muted)}
+.mghal-archive a:not(.mghal-button):hover{color:var(--ux-accent)}
+.mghal-posts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-block:30px}
+.mghal-post-card{overflow:hidden;display:flex;flex-direction:column}
+.mghal-post-card-cover{position:relative;display:block;min-height:210px;background:var(--ux-surface-2)}
+.mghal-post-card-copy{display:grid;gap:12px;padding:22px}
+.mghal-post-card-copy time{color:var(--ux-muted);font-size:12px}
+.mghal-post-card-copy h2{margin:0;font-size:20px;line-height:1.5}
+.mghal-post-card-copy h2 a{color:var(--ux-text);text-decoration:none}
+.mghal-post-card-copy p{margin:0;color:var(--ux-muted);line-height:1.9}
+.mghal-posts-empty{margin-block:26px;padding:34px;border:1px dashed var(--ux-line);border-radius:15px;background:var(--ux-surface);text-align:center}
+.mghal-posts-empty p{color:var(--ux-muted)}
+.mghal-institution-profile{max-width:1200px;padding:clamp(28px,5vw,60px) 24px}
+.mghal-ip-hero,.mghal-ip-section,.mghal-ip-facts article{border-color:var(--ux-line);background:var(--ux-surface)}
+.mghal-ip-hero{border-radius:var(--ux-radius);box-shadow:var(--ux-shadow)}
+.mghal-ip-section{padding:clamp(22px,4vw,38px);border:1px solid var(--ux-line);border-radius:15px;margin-block:18px}
+.mghal-ip-section p,.mghal-ip-facts strong{color:var(--ux-muted)}
+.mghal-ip-section h2{color:var(--ux-text)}
+.edunivora-shell{max-width:1200px;margin-inline:auto;padding-inline:24px}
+.edunivora-page{color:var(--ux-text)}
+.edunivora-page .identity-frame,.edunivora-page .founders-frame,.edunivora-page .product-card{border-color:var(--ux-line);background:var(--ux-surface);color:var(--ux-text)}
+.edunivora-page p{color:var(--ux-muted)}
+.edunivora-page h1,.edunivora-page h2,.edunivora-page h3{color:var(--ux-text)}
+
+/* Home page — maintain its real portrait and verified content; improve hierarchy and containment */
+.home-v2{overflow:clip}
+.hv-hero,.hv-biography,.hv-work,.hv-disciplines,.hv-skills,.hv-credentials,.hv-contact{max-width:1320px;margin-inline:auto}
+.hv-hero{padding-inline:clamp(18px,4vw,58px)}
+.hv-hero h1{font-size:clamp(36px,5vw,66px);line-height:1.18;letter-spacing:-.04em}
+.hv-intro,.hv-biography-copy p{line-height:2.05}
+.hv-button{min-height:46px;border-radius:11px}
+.hv-button-primary{background:var(--ux-accent);color:#101827;border-color:var(--ux-accent)}
+.hv-button-ghost{border-color:var(--ux-line);color:var(--ux-text)}
+.hv-section-top{color:var(--ux-accent)}
+.hv-work,.hv-biography{padding-inline:clamp(18px,4vw,58px)}
+.hv-portrait-visual{border:1px solid var(--ux-line);border-radius:var(--ux-radius);overflow:hidden}
+.hv-portrait-image{object-fit:cover}
+.hv-project-card,.hv-discipline-card,.hv-skill-card{border:1px solid var(--ux-line);border-radius:15px;background:var(--ux-surface)}
+.hv-project-card p,.hv-discipline-card p{color:var(--ux-muted)}
+
+/* Forms, tables and overlays */
+:where(input,textarea,select){max-width:100%;border-radius:9px}
+:where(table){width:100%;border-collapse:collapse}
+:where(th,td){padding:11px 13px;border-block-end:1px solid var(--ux-line);text-align:start}
+:where(dialog,[role=dialog],.modal,.project-modal,.project-modal-backdrop){max-width:min(94vw,920px)}
+:where(button,.button,[role=button]){touch-action:manipulation}
+:where(.mghal-card,.mghal-stat,.mghal-post-card,.mghal-ip-section){min-width:0;overflow-wrap:anywhere}
+:where(.mghal-card,.mghal-stat,.mghal-post-card){transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+@media(hover:hover) and (pointer:fine){:where(.mghal-card,.mghal-post-card):hover{transform:translateY(-3px);border-color:var(--ux-accent)}}
+
+/* Light-mode contrast for the legacy route families */
+html[data-mghal-theme=light] body{background:var(--ux-bg);color:var(--ux-text)}
+html[data-mghal-theme=light] .mghal-archive-hero{background:linear-gradient(125deg,#F3F5F7,#FFFFFF)}
+html[data-mghal-theme=light] .mghal-archive h1,html[data-mghal-theme=light] .mghal-section-head h2,html[data-mghal-theme=light] .mghal-card h3{color:#0F2958}
+html[data-mghal-theme=light] .mghal-card,html[data-mghal-theme=light] .mghal-stat,html[data-mghal-theme=light] .mghal-skill-domain,html[data-mghal-theme=light] .mghal-post-card{background:#FFFFFF;border-color:#DCE2E8}
+html[data-mghal-theme=light] .mghal-card p,html[data-mghal-theme=light] .mghal-muted,html[data-mghal-theme=light] .mghal-archive-hero p{color:#52627A}
+html[data-mghal-theme=light] .mghal-tags span,html[data-mghal-theme=light] .mghal-status,html[data-mghal-theme=light] .mghal-skill-list span{background:#F3F5F7;color:#1E3A8A;border-color:#DCE2E8}
+html[data-mghal-theme=light] .mghal-ip-section,html[data-mghal-theme=light] .mghal-ip-facts article{background:#FFFFFF;border-color:#DCE2E8}
+html[data-mghal-theme=light] .mghal-ip-section h2{color:#0F2958}
+html[data-mghal-theme=light] .mghal-ip-section p{color:#52627A}
+
+/* Mobile, tablet and wide desktop */
+@media(max-width:1100px){
+ .mghal-header .mghal-theme-toggle span{display:none}
+ .mghal-posts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ :root{--ux-content:calc(100% - 28px);--ux-radius:14px}
+ html{scroll-padding-top:76px}
+ .mghal-header{min-height:62px;padding:9px 12px;gap:7px}
+ .mghal-header .mghal-logo::before{width:37px;height:37px}
+ .mghal-header-cta{min-height:38px;padding:7px 10px;font-size:11px}
+ .mghal-language{gap:2px}
+ .mghal-theme-toggle{min-width:39px;min-height:39px;padding:7px}
+ .mghal-archive{padding:26px 14px 58px}
+ .mghal-archive-hero{padding:25px 20px;border-radius:13px}
+ .mghal-archive h1{font-size:clamp(32px,9vw,44px)}
+ .mghal-grid,.mghal-skill-groups,.mghal-posts-grid{grid-template-columns:1fr}
+ .mghal-card,.mghal-stat{padding:17px}
+ .mghal-section-head{display:grid;gap:10px;margin-block:30px 14px}
+ .mghal-skill-toggle{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:15px}
+ .mghal-skill-note{align-items:flex-start;flex-wrap:wrap;padding:15px}
+ .mghal-skill-note a{margin-inline-start:0}
+ .mghal-institution-profile{padding:25px 14px}
+ .mghal-ip-section{padding:20px 16px}
+ .edunivora-shell{padding-inline:14px}
+ .hv-hero{padding-inline:16px}
+ .hv-hero h1{font-size:clamp(34px,10vw,48px)}
+ .hv-biography,.hv-work{padding-inline:16px}
+ .mghal-footer{margin-block-start:48px;padding:26px 14px}
+ .mghal-footer>*{width:100%;justify-content:center;text-align:center}
+}
+@media(min-width:1600px){.mghal-archive{max-width:1380px}.mghal-header{padding-inline:max(24px,calc((100vw - 1420px)/2))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
