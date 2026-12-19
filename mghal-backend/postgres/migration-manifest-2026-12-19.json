@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-19",
+  "repository": "mghalaosimi-web/mghalaosimi-web",
+  "candidateBranch": "feat/admin-master-roadmap-v2-2026-12-19",
+  "scope": "Candidate migrations 0014–0026 only; integrity manifest, not a complete migration runner.",
+  "sourceLineage": {
+    "migrations0014to0022": {
+      "sourceBranch": "feat/mghal-content-catalog-unification",
+      "byteIdentical": true,
+      "sourceBranchComparison": {
+        "aheadOfMain": 107,
+        "behindMain": 44
+      },
+      "note": "Each SQL file 0014–0022 was fetched from both branches and compared byte-for-byte. Do not merge the diverged branch wholesale."
+    },
+    "migrations0023to0026": {
+      "sourceBranch": "feat/admin-master-roadmap-v2-2026-12-19",
+      "scope": "Administration domain, archive snapshots, role matrix and least-privilege correction."
+    }
+  },
+  "validation": {
+    "branchId": "br-raspy-band-b9ng2i52",
+    "ledgerRows": 26,
+    "publicBaseTables": 49,
+    "roles": {
+      "owner": 21,
+      "administrator": 15,
+      "editor": 12,
+      "analyst": 6,
+      "reviewer": 4,
+      "read_only": 3
+    },
+    "emptyTables": {
+      "admin_records": 0,
+      "admin_survey_responses": 0,
+      "media_admin_metadata": 0
+    }
+  },
+  "production": {
+    "branchId": "br-morning-cherry-b9l25msz",
+    "ledgerRows": 13,
+    "publicBaseTables": 31,
+    "mediaRows": 0,
+    "productionWritesPerformed": false
+  },
+  "statementPolicy": {
+    "dropStatementsAllowed": 0,
+    "truncateStatementsAllowed": 0,
+    "deleteFromAllowedOnlyIn": "0026_administrator_least_privilege",
+    "deleteFromScope": "public.role_permissions rows for administrator and six named owner-only permissions",
+    "transactionWrapperException": "0015 contains two BEGIN markers and one COMMIT; isolated validation normalized transaction wrappers without changing the source file."
+  },
+  "migrations": [
+    {
+      "id": "0014_public_catalog_normalization",
+      "path": "mghal-backend/postgres/0014_public_catalog_normalization.sql",
+      "gitBlobSha": "c413bc100abd4a97c32a83392d3c53574641a0bc",
+      "validationLedgerChecksum": "postgres-public-catalog-normalization-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:37:44.165Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 1,
+      "updateCount": 0,
+      "deleteFromCount": 0,
+      "scope": "Organization/institution tables and related schema.",
+      "productionApplied": false
+    },
+    {
+      "id": "0015_public_catalog_seed",
+      "path": "mghal-backend/postgres/0015_public_catalog_seed.sql",
+      "gitBlobSha": "b2c872f7cab7ba796484fcce99d264bb962a53c7",
+      "validationLedgerChecksum": "postgres-public-catalog-seed-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:37:48.807Z",
+      "beginCount": 2,
+      "commitCount": 1,
+      "insertCount": 10,
+      "updateCount": 5,
+      "deleteFromCount": 0,
+      "scope": "Public catalog seed and reconciliation; duplicated BEGIN marker.",
+      "productionApplied": false
+    },
+    {
+      "id": "0016_portfolio_project_visibility",
+      "path": "mghal-backend/postgres/0016_portfolio_project_visibility.sql",
+      "gitBlobSha": "a07691877af19977ee70238670468141d7a978c1",
+      "validationLedgerChecksum": "postgres-portfolio-project-visibility-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:37:51.469Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 1,
+      "updateCount": 1,
+      "deleteFromCount": 0,
+      "scope": "Project visibility fields and reconciliation.",
+      "productionApplied": false
+    },
+    {
+      "id": "0017_credential_source_and_learning_progress",
+      "path": "mghal-backend/postgres/0017_credential_source_and_learning_progress.sql",
+      "gitBlobSha": "8a6d496751aa39c375b90bf53ed07956e1c099dc",
+      "validationLedgerChecksum": "postgres-credential-source-learning-progress-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:37:53.952Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 1,
+      "updateCount": 0,
+      "deleteFromCount": 0,
+      "scope": "Credential source and learning-progress schema.",
+      "productionApplied": false
+    },
+    {
+      "id": "0018_credentials_and_learning_progress_seed",
+      "path": "mghal-backend/postgres/0018_credentials_and_learning_progress_seed.sql",
+      "gitBlobSha": "33a304b5f56a94aae88bd7f5140fece7fc890bc1",
+      "validationLedgerChecksum": "postgres-credentials-progress-seed-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:37:57.455Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 2,
+      "updateCount": 1,
+      "deleteFromCount": 0,
+      "scope": "Credential and learning-progress seed.",
+      "productionApplied": false
+    },
+    {
+      "id": "0019_project_localized_display_copy",
+      "path": "mghal-backend/postgres/0019_project_localized_display_copy.sql",
+      "gitBlobSha": "f499d3596422fd57199dc6a7084a49153e0e5733",
+      "validationLedgerChecksum": "postgres-project-localized-display-copy-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:38:00.498Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 1,
+      "updateCount": 1,
+      "deleteFromCount": 0,
+      "scope": "Localized project display content.",
+      "productionApplied": false
+    },
+    {
+      "id": "0020_identity_and_institution_location",
+      "path": "mghal-backend/postgres/0020_identity_and_institution_location.sql",
+      "gitBlobSha": "3554203f07f94f43c39df0f5d050ca08efee1a01",
+      "validationLedgerChecksum": "postgres-identity-institution-location-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:38:03.445Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 1,
+      "updateCount": 3,
+      "deleteFromCount": 0,
+      "scope": "Identity and institution location data.",
+      "productionApplied": false
+    },
+    {
+      "id": "0021_unified_skill_catalog",
+      "path": "mghal-backend/postgres/0021_unified_skill_catalog.sql",
+      "gitBlobSha": "a5eeb58fb7764dcdb0f8dabbc548eb014b30d8ca",
+      "validationLedgerChecksum": "postgres-unified-skill-catalog-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:38:06.177Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 2,
+      "updateCount": 0,
+      "deleteFromCount": 0,
+      "scope": "Unified skill catalog.",
+      "productionApplied": false
+    },
+    {
+      "id": "0022_project_division_ownership_reconciliation",
+      "path": "mghal-backend/postgres/0022_project_division_ownership_reconciliation.sql",
+      "gitBlobSha": "8ab0838c62c6038079b085d6e402574064b0e5d4",
+      "validationLedgerChecksum": "postgres-project-ownership-reconciliation-v1-2026-12-18",
+      "validationAppliedAt": "2026-12-18T23:38:09.173Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 1,
+      "updateCount": 1,
+      "deleteFromCount": 0,
+      "scope": "Project division and ownership reconciliation.",
+      "productionApplied": false
+    },
+    {
+      "id": "0023_admin_domain_management",
+      "path": "mghal-backend/postgres/0023_admin_domain_management.sql",
+      "gitBlobSha": "43d07a85a9b92fe0101c0964918248327eee9f59",
+      "validationLedgerChecksum": "postgres-admin-domain-management-v1-2026-12-19",
+      "validationAppliedAt": "2026-12-18T23:40:32.947Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 3,
+      "updateCount": 0,
+      "deleteFromCount": 0,
+      "scope": "Administration records, revisions, relations, surveys, exports, localization and media metadata.",
+      "productionApplied": false
+    },
+    {
+      "id": "0024_admin_resource_archive_snapshots",
+      "path": "mghal-backend/postgres/0024_admin_resource_archive_snapshots.sql",
+      "gitBlobSha": "ab0117bdccc222cd0bea757f1c09833f4a8af50e",
+      "validationLedgerChecksum": "postgres-admin-resource-archive-v1-2026-12-19",
+      "validationAppliedAt": "2026-12-18T23:52:25.300Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 1,
+      "updateCount": 0,
+      "deleteFromCount": 0,
+      "scope": "Reversible resource archive snapshots.",
+      "productionApplied": false
+    },
+    {
+      "id": "0025_admin_role_matrix",
+      "path": "mghal-backend/postgres/0025_admin_role_matrix.sql",
+      "gitBlobSha": "30adc1082abcfa3d0737b8d78bf53318fef3af03",
+      "validationLedgerChecksum": "postgres-admin-role-matrix-v1-2026-12-19",
+      "validationAppliedAt": "2026-12-19T00:08:26.177Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 3,
+      "updateCount": 0,
+      "deleteFromCount": 0,
+      "scope": "Administrator, reviewer and read-only roles.",
+      "productionApplied": false
+    },
+    {
+      "id": "0026_administrator_least_privilege",
+      "path": "mghal-backend/postgres/0026_administrator_least_privilege.sql",
+      "gitBlobSha": "96e0e4f153bb7f89c75845f5905b7fd2498ec180",
+      "validationLedgerChecksum": "postgres-administrator-least-privilege-v1-2026-12-19",
+      "validationAppliedAt": "2026-12-19T00:17:48.397Z",
+      "beginCount": 1,
+      "commitCount": 1,
+      "insertCount": 1,
+      "updateCount": 1,
+      "deleteFromCount": 1,
+      "scope": "Deletes six owner-only administrator role_permissions; user-role assignments unchanged.",
+      "productionApplied": false
+    }
+  ]
+}

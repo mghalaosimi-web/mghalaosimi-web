@@ -47,6 +47,14 @@ function harness({ permissions = ["content.read", "media.manage"], referenceCoun
 }
 
 describe("admin media governance service", () => {
+  it("treats legacy media without governance metadata as private in the admin listing", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/media", "GET");
+    expect(response?.status).toBe(200);
+    const listing = api.calls.find((call) => call.sql.includes("FROM media m LEFT JOIN media_admin_metadata meta"));
+    expect(listing?.sql).toContain("COALESCE(meta.visibility,'private') AS visibility");
+  });
+
   it("denies upload without media.manage", async () => {
     const api = harness({ permissions: ["content.read"] });
     const form = new FormData();

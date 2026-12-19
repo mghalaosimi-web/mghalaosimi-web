@@ -120,3 +120,5 @@ assert.match(js,/\['status','الحالة','select',true,\['Published','Draft','
 
 execFileSync(process.execPath,['--test','mghal-backend/node/tests/admin-worker-proxy.node-test.mjs'],{stdio:'inherit'});
 console.log('Cloudflare Worker proxy origin, cookie, upstream failure and security-header checks passed.');
+
+execFileSync(process.execPath,['scripts/check-postgres-migration-manifest.mjs'],{stdio:'inherit'});

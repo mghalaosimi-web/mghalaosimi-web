@@ -469,3 +469,6 @@ body[data-theme="dark"] .media-workspace-intro{background:linear-gradient(120deg
 /* The top toolbar is intentionally limited to the single refresh action. */
 .menu-toggle{display:none}
 @media(max-width:760px){.menu-toggle{display:grid;place-items:center;position:fixed;inset-inline-start:16px;bottom:16px;z-index:30;width:48px;height:48px;border:1px solid #D4AF37;border-radius:14px;background:#0B1220;color:#D4AF37;font-size:22px;box-shadow:0 8px 28px rgba(0,0,0,.24)}.menu-toggle:focus-visible{outline:3px solid #D4AF37;outline-offset:3px}}
+
+body[data-theme="light"] .auth-card label,body[data-theme="light"] .field{color:#344256}
+body[data-theme="light"] .auth-card p{color:#64748B}

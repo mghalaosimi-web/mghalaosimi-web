@@ -7,7 +7,7 @@ const digest = async (value: string) => {
   return [...new Uint8Array(bytes)].map((part) => part.toString(16).padStart(2, "0")).join("");
 };
 
-function fakeDb(bootstrapHash = "", adminUserCount = 0, mediaRecord: { blob_data: Uint8Array; mime_type: string } | null = null, publishedCertificateReference = true, publishedImageReference = true) {
+function fakeDb(bootstrapHash = "", adminUserCount = 0, mediaRecord: { blob_data: Uint8Array; mime_type: string } | null = null, publishedCertificateReference = true, publishedImageReference = true, captureMediaQuery?: (sql: string) => void) {
   return {
     prepare(sql: string) {
       return {
@@ -21,6 +21,7 @@ function fakeDb(bootstrapHash = "", adminUserCount = 0, mediaRecord: { blob_data
               if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) return { value_json: "1" };
               if (sql.includes("SELECT 1 AS ok")) return { ok: 1 };
               if (sql.includes("SELECT m.blob_data,m.mime_type FROM media")) {
+                captureMediaQuery?.(sql);
                 if (mediaRecord?.mime_type === "application/pdf" && !publishedCertificateReference) return null;
                 if (mediaRecord?.mime_type?.startsWith("image/") && !publishedImageReference) return null;
                 return mediaRecord;
@@ -592,6 +593,15 @@ describe("Vercel API handler security contract", () => {
     } as never);
     expect(response.status).toBe(404);
     expect(await response.json()).toMatchObject({ error: { code: "MEDIA_NOT_FOUND" } });
+  });
+
+  it("fails closed for legacy media without explicit visibility metadata", async () => {
+    let mediaQuery = "";
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/public/media/legacy-image"), {
+      DB: fakeDb("", 0, null, true, true, (sql) => { mediaQuery = sql; }),
+    } as never);
+    expect(response.status).toBe(404);
+    expect(mediaQuery).toContain("COALESCE((SELECT visibility FROM media_admin_metadata meta WHERE meta.media_id=m.id),'private')");
   });
 
 

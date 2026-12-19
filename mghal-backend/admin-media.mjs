@@ -47,7 +47,7 @@ function safeHttpUrl(value) {
 const MEDIA_COLUMNS = [
   "m.id", "m.storage_provider", "m.storage_key", "m.public_url", "m.original_name",
   "m.mime_type", "m.size_bytes", "m.alt_ar", "m.alt_en", "m.created_at",
-  "COALESCE(meta.visibility,'public') AS visibility",
+  "COALESCE(meta.visibility,'private') AS visibility",
   "COALESCE(meta.lifecycle_state,'active') AS lifecycle_state",
   "meta.sha256", "meta.detected_mime_type", "meta.source_url", "meta.creator",
   "meta.rights_holder", "meta.license", "meta.permission_reference",
