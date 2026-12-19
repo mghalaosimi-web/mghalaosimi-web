@@ -7,8 +7,8 @@ const EXPORTS = Object.freeze({
   },
   certificates: {
     table: "certificates",
-    publicColumns: ["id","title","issuer","slug","issue_date","expiry_date","is_published"],
-    ownerColumns: ["id","title","issuer","slug","issue_date","expiry_date","description","is_published"],
+    publicColumns: ["id","title","issuer","slug","issued_at","expires_at","is_published"],
+    ownerColumns: ["id","title","issuer","slug","issued_at","expires_at","description","is_published"],
     where: "is_published=1",
   },
   articles: {
