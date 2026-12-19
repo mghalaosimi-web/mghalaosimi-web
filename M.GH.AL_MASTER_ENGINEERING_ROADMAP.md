@@ -2327,3 +2327,11 @@ Direct read-only queries were executed against Neon project `mghal-portfolio-db`
 - No INSERT/UPDATE/DELETE/DDL statement was issued. Production remained read-only and unchanged.
 
 **Migration review conclusion:** validation application is evidenced by the ledger and schema; Production promotion remains blocked. The checksum values in the ledger are descriptive strings rather than demonstrated cryptographic hashes of the current SQL files, so file-level checksum reconciliation must be performed before any migration is promoted. Migration 0014–0022 ownership/order reconciliation remains the highest-priority database gate.
+
+
+### Final status refresh — exact commit checks
+
+- PR #198 head `01a744353a852f8b0fed31d3678b411322808177` now has a successful Vercel status, Backend CI 901 PASS, Node API CI 513 PASS and Projects Center verification 576 PASS. Next.js quality run 2071 remains in progress at the last observed poll; the bilingual responsive capture step is still active. Therefore the full application verification campaign is not yet complete.
+- PR #199 latest head `3cc776fb2b6e0efe7bcc12cf971792659abaabb7` has a Vercel status of pending; no GitHub Actions workflow run was returned for that exact commit at refresh.
+- PR #200 test head `a1e7e8a6c5d4ba9d2513c084ce7f9b95273977fe` has a Vercel status of pending and no GitHub Actions workflow run was returned for that exact commit. The newly added Worker proxy tests have therefore not been executed by CI yet.
+- These pending statuses are not failures, but neither are they passes. Keep #199 and #200 in Draft and do not treat them as validated release artifacts.
