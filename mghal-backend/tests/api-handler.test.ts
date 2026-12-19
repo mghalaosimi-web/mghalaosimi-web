@@ -174,6 +174,9 @@ function loginDb(user: { id: string; email: string; password_hash: string; statu
 
 function adminCrudDb(permissions: string[] = []) {
   return {
+    async batch(statements: Array<{ run: () => Promise<{ success: boolean; meta: { changes: number } }> }>) {
+      return Promise.all(statements.map((statement) => statement.run()));
+    },
     prepare(sql: string) {
       return {
         bind(...params: unknown[]) {
@@ -187,6 +190,9 @@ function adminCrudDb(permissions: string[] = []) {
               if (sql.startsWith("INSERT INTO projects")) return { id: params[0], slug: params[1], name: params[2], status: params[3] };
               if (sql.startsWith("UPDATE projects SET")) return { id: params[params.length - 1], status: params[0] };
               if (sql.includes("FROM media WHERE id=?")) return { id: params[0], original_name: "brand-mark.webp" };
+              if (sql.includes("FROM media m LEFT JOIN media_admin_metadata")) return { id: params[0], original_name: "brand-mark.webp", lifecycle_state: "active", visibility: "private" };
+              if (sql.includes("SELECT (SELECT COUNT(*) FROM projects WHERE cover_media_id=?")) return { count: 0 };
+              if (sql.includes("INSERT INTO media_admin_metadata(media_id,visibility,lifecycle_state")) return { media_id: params[0], visibility: "private", lifecycle_state: "archived" };
               return null;
             },
             async all() {
@@ -224,6 +230,37 @@ function adminUserCreateDb(changes: [number, number]) {
     },
     async batch() { return changes.map(value => ({ meta: { changes: value } })); },
     get cleanup() { return cleanup; },
+  };
+}
+
+function adminRoleUpdateDb(actorRole = "owner", targetRole = "editor") {
+  const batches: string[][] = [];
+  return {
+    prepare(sql: string) {
+      return {
+        bind(...params: unknown[]) {
+          return {
+            sql,
+            async run() { return { success: true, meta: { changes: 1 } }; },
+            async first() {
+              if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) return { value_json: "1" };
+              if (sql.includes("SELECT u.id,u.email FROM admin_sessions")) return { id: "admin-1", email: "admin@example.test" };
+              if (sql.includes("SELECT 1 FROM admin_user_roles ur JOIN role_permissions")) return params[1] === "users.manage" ? { ok: 1 } : null;
+              if (sql.includes("SELECT r.name FROM admin_user_roles ur JOIN roles r")) return { name: actorRole };
+              if (sql.includes("SELECT id FROM roles WHERE name=?")) return ["editor","analyst","administrator","reviewer","read_only"].includes(String(params[0])) ? { id: "role-" + params[0] } : null;
+              if (sql.includes("SELECT u.id,r.name role FROM admin_users")) return { id: params[0], role: targetRole };
+              return null;
+            },
+            async all() { return { results: [] }; },
+          };
+        },
+      };
+    },
+    async batch(statements: Array<{ sql?: string }>) {
+      batches.push(statements.map((statement) => String(statement.sql || "")));
+      return [{ meta: { changes: 1 } }, { meta: { changes: 1 } }, { meta: { changes: 1 } }];
+    },
+    get batches() { return batches; },
   };
 }
 
@@ -651,7 +688,7 @@ describe("Vercel API handler security contract", () => {
     }), { DB: adminCrudDb(["content.write"]) } as never);
     const mediaRemove = await apiHandler.fetch(new Request("https://api.example.test/api/admin/media/media-1", {
       method: "DELETE", headers: { Authorization: "Bearer " + token },
-    }), { DB: adminCrudDb(["content.delete"]) } as never);
+    }), { DB: adminCrudDb(["media.manage"]) } as never);
     expect(read.status).toBe(200);
     expect(create.status).toBe(201);
     expect(update.status).toBe(200);
@@ -681,6 +718,32 @@ describe("Vercel API handler security contract", () => {
     expect(response.status).toBe(409);
     expect(await response.json()).toMatchObject({ error: { code: "USER_CREATE_FAILED" } });
     expect(db.cleanup).toBe(true);
+  });
+
+  it("allows the owner to assign reviewer and read-only roles", async () => {
+    const token = "test-admin-session";
+    const db = adminRoleUpdateDb("owner", "editor");
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/users/user-2/role", {
+      method: "PATCH",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "reviewer" }),
+    }), { DB: db } as never);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ success: true, id: "user-2", role: "reviewer" });
+    expect(db.batches[0][1]).toContain("role");
+  });
+
+  it("keeps role assignment owner-only even when another role has users.manage", async () => {
+    const token = "test-admin-session";
+    const db = adminRoleUpdateDb("administrator", "editor");
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/users/user-2/role", {
+      method: "PATCH",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "read_only" }),
+    }), { DB: db } as never);
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: { code: "FORBIDDEN" } });
+    expect(db.batches).toHaveLength(0);
   });
 
   it("creates a visitor session without silently following the site", async () => {

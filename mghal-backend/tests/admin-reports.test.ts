@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+// @ts-expect-error JavaScript service is validated by backend syntax checks.
+import { handleAdminReports } from "../admin-reports.mjs";
+
+function harness({ permissions = ["reports.export", "records.read"], rows = [] }: { permissions?: string[]; rows?: Array<Record<string, unknown>> } = {}) {
+  const calls: Array<{ sql: string; params: unknown[] }> = [];
+  const q = (sql: string, ...params: unknown[]) => {
+    calls.push({ sql, params });
+    return {
+      async all() { return { results: rows }; },
+      async run() { return { success: true, meta: { changes: 1 } }; },
+      async first() { return null; },
+    };
+  };
+  const can = async (permission: string) => permissions.includes(permission);
+  const headers = new Headers({ "Access-Control-Allow-Origin": "https://admin.example.test" });
+  const fail = (status: number, code: string, message: string) =>
+    Response.json({ error: { code, message } }, { status, headers });
+  const call = (query: string) => handleAdminReports({
+    path: "/api/admin/reports/export",
+    method: "GET",
+    url: new URL("https://api.example.test/api/admin/reports/export" + query),
+    current: { id: "owner-1" },
+    can,
+    q,
+    headers,
+    fail,
+  });
+  return { call, calls };
+}
+
+describe("privacy-aware admin exports", () => {
+  it("exports public records as CSV with formula injection protection", async () => {
+    const api = harness({ rows: [{ id: "r1", title_ar: "=HYPERLINK(1)", visibility: "public", status: "published" }] });
+    const response = await api.call("?resource=admin_records&domain=academic&format=csv");
+    expect(response?.status).toBe(200);
+    expect(response?.headers.get("Content-Type")).toContain("text/csv");
+    expect(response?.headers.get("Access-Control-Allow-Origin")).toBe("https://admin.example.test");
+    const csv = await response?.text();
+    expect(csv).toContain("'=HYPERLINK(1)");
+    expect(api.calls.some((call) => call.sql.includes("visibility='public' AND status='published'"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO admin_export_jobs"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
+  });
+
+  it("blocks private exports for analysts even if they request includePrivate", async () => {
+    const api = harness({ permissions: ["reports.export", "records.read"] });
+    const response = await api.call("?resource=admin_records&includePrivate=true");
+    expect(response?.status).toBe(403);
+    expect(api.calls).toHaveLength(0);
+  });
+
+  it("allows privileged content managers to request JSON exports including private records", async () => {
+    const api = harness({ permissions: ["reports.export", "records.write"], rows: [{ id: "r1", visibility: "private" }] });
+    const response = await api.call("?resource=admin_records&includePrivate=true&format=json");
+    expect(response?.status).toBe(200);
+    expect(response?.headers.get("Content-Type")).toContain("application/json");
+    const json = await response?.json() as { total: number; data: unknown[] };
+    expect(json.total).toBe(1);
+    expect(api.calls.some((call) => !call.sql.includes("visibility='public'"))).toBe(true);
+  });
+
+  it("rejects unsupported resources and formats", async () => {
+    const api = harness();
+    const badResource = await api.call("?resource=admin_users&format=csv");
+    expect(badResource?.status).toBe(400);
+    const badFormat = await api.call("?resource=projects&format=xlsx");
+    expect(badFormat?.status).toBe(400);
+  });
+});

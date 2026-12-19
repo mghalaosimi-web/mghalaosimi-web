@@ -16,10 +16,16 @@ try {
   const adminHtml = await readFile(join(output, 'index.html'), 'utf8');
   const messagesHtml = await readFile(join(output, 'messages/index.html'), 'utf8');
   const adminJs = await readFile(join(output, 'assets/admin.js'), 'utf8');
+  const workspaceJs = await readFile(join(output, 'assets/admin-workspace.js'), 'utf8');
+  const mediaJs = await readFile(join(output, 'assets/admin-media.js'), 'utf8');
   const messagesJs = await readFile(join(output, 'assets/admin-messages.js'), 'utf8');
   const worker = await readFile('cloudflare/admin-worker.mjs', 'utf8');
   const assets = await readdir(join(output, 'assets'));
 
+  assert.ok(adminHtml.includes('src="/assets/admin-media.js"'), 'admin page must load the media governance client');
+  assert.ok(mediaJs.includes('MGHALAdminMedia'), 'media governance client must expose its renderer');
+  assert.ok(adminHtml.includes('src="/assets/admin-workspace.js"'), 'admin page must load the structured workspace client');
+  assert.ok(workspaceJs.includes('MGHALAdminWorkspace'), 'structured workspace client must expose its renderer');
   assert.ok(adminHtml.includes('href="/messages/"'), 'admin navigation must use the independent messages route');
   assert.ok(!new RegExp('href="/messages"').test(adminHtml), 'the independent messages route must retain its directory slash on Cloudflare assets');
   assert.ok(!adminHtml.includes('/admin/messages/'), 'admin navigation must not depend on the old Vercel path');
@@ -33,7 +39,7 @@ try {
   assert.ok(messagesJs.includes("location.replace('/')"), 'expired sessions must return to the independent admin root');
   assert.doesNotMatch(adminJs + messagesJs, /onrender\.com|DATABASE_URL|NEON_DATABASE_URL|PGPASSWORD/i, 'the static bundle must not retain Render or database credentials/configuration');
   assert.ok(adminHtml.includes('noindex,nofollow,noarchive') && messagesHtml.includes('noindex,nofollow,noarchive'), 'both admin documents must remain noindex');
-  assert.ok(assets.includes('admin.css') && assets.includes('design-tokens.css'), 'admin styles must be included');
+  assert.ok(assets.includes('admin.css') && assets.includes('design-tokens.css') && assets.includes('admin-workspace.js') && assets.includes('admin-media.js'), 'all admin styles and workspace assets must be included');
   assert.ok(worker.includes('env.ASSETS.fetch(request)'), 'Worker must serve generated static assets');
   assert.ok(worker.includes("url.pathname.startsWith('/api/')"), 'Worker must not become a second API backend');
 
