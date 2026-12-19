@@ -125,7 +125,7 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     const rawLimit = Number(url.searchParams.get("limit") || 20);
     const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(50, Math.trunc(rawLimit))) : 20;
     const domains = [...PUBLIC_RECORD_DOMAINS];
-    const filters = ["visibility='public'", "status='published'", "published_at IS NOT NULL", "published_at<=?", "domain IN (" + domains.map(() => "?").join(",") + ")"];
+    const filters = ["visibility='public'", "status='published'", "published_at IS NOT NULL", "CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)", "domain IN (" + domains.map(() => "?").join(",") + ")"];
     const params = [new Date().toISOString(), ...domains];
     if (domain) { filters.push("domain=?"); params.push(domain); }
     if (type) { filters.push("record_type=?"); params.push(type); }
@@ -151,7 +151,7 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     }
     const row = await q(
       "SELECT " + PUBLIC_RECORD_SELECT + " FROM admin_records WHERE domain=? AND slug=? " +
-      "AND visibility='public' AND status='published' AND published_at IS NOT NULL AND published_at<=? LIMIT 1",
+      "AND visibility='public' AND status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ) LIMIT 1",
       domain, slug, new Date().toISOString(),
     ).first();
     if (!row) return fail(404, "NOT_FOUND", "Public record not found");
