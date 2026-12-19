@@ -90,3 +90,17 @@ The schema comparison also shows added columns on existing `achievements`, `cert
 No Production SQL writes, DDL, data changes, migration, PR merge, Vercel deployment, Worker redeployment, D1 recreation, `prisma db push`, or SSO bypass was performed in preparing this matrix. Existing Production data remains unchanged.
 
 **Conclusion:** the CI result is green, but Production compatibility is not. The safe path is a staged schema/data reconciliation followed by coordinated API → authenticated E2E → Worker promotion.
+
+## Superseding update — Production reconciliation completed
+
+The original snapshot above described the state before the user-directed Production reconciliation. Its 13-migration / 31-table figures are historical and are superseded by `docs/admin/PRODUCTION_DATA_RBAC_RECONCILIATION_2026-12-19.md`.
+
+As of the latest verified state on 2026-12-19:
+- Production `br-morning-cherry-b9l25msz` now has **49 public base tables** and **26 migration ledger entries** (0001–0026).
+- Candidate schema comparison against the existing validation branch returns an empty diff.
+- Public data counts match the validation reference across the 15 reconciled catalog/content tables; 24-table hash comparison confirms all rows match, excluding only natural created_at/updated_at timestamp differences on eight tables.
+- RBAC matrix matches the validation reference exactly: owner 21, administrator 15, editor 12, analyst 6, reviewer 4, read_only 3 permissions. Existing owner assignment count remains one.
+- The nine new admin/media tables are present and empty.
+- The archived branch `br-damp-bonus-b9imwnqu` was deleted after explicit user approval; no new Neon branch was created.
+
+The remaining release gates are exact-head CI completion, authenticated candidate API acceptance against the reconciled schema, and coordinated Vercel Production API / Cloudflare Worker promotion. No merge or Production application deployment is claimed by this database update.
