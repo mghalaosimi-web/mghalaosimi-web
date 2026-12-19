@@ -87,21 +87,21 @@ The migration is staged in source control and is not considered applied to Produ
 
 ## Unified administration domain schema — isolated validation checkpoint (2026-12-19)
 
-This checkpoint is isolated and is not Production state.
+This checkpoint is isolated and is not Production state. The counts below were re-queried directly on 2026-12-19; this section supersedes the earlier 23-row / 48-table checkpoint recorded during initial validation.
 
 - Validation branch: `admin-master-roadmap-validation-2026-12-19` (`br-raspy-band-b9ng2i52`).
 - Parent: Production `main` (`br-morning-cherry-b9l25msz`), parent LSN `0/5912000`, snapshot timestamp `2026-12-18T23:35:00Z`.
-- The exact sequence `0014`–`0022` was replayed on this clean branch, followed by additive migration `0023_admin_domain_management`.
-- Validation ledger: 23 rows through `0023_admin_domain_management`.
-- Validation schema: 48 public base tables.
-- Existing-content counts after the catalog migrations: 26 projects (19 visible), 33 certificates (33 unique source keys and credential IDs), 19 diaries, 39 general skills, and 84 separate Credly wallet skills.
-- Catalog records: 2 organizations, 10 organization repositories, 2 institutions, 3 learning-progress rows, 12 resume sections, and 7 profile links.
-- New administration tables from 0023: `admin_records`, `admin_record_relations`, `admin_record_revisions`, `admin_survey_responses`, `admin_export_jobs`, `admin_localization_entries`, `media_admin_metadata`, and `media_asset_revisions`.
-- The new generic record, media metadata, revision, export and survey-response tables are empty in this validation checkpoint; no demonstration records were inserted.
-- New permission grants were verified for owner, editor and analyst. Survey response access is owner-only; analyst receives read-only record access and export permission.
+- Validation migration ledger: 26 rows, IDs `0001` through `0013` inherited from Production plus `0014` through `0026` applied only on this validation branch.
+- Validation schema: 49 public base tables.
+- New administration tables from `0023`: `admin_records`, `admin_record_relations`, `admin_record_revisions`, `admin_survey_responses`, `admin_export_jobs`, `admin_localization_entries`, `media_admin_metadata`, and `media_asset_revisions`.
+- Validation counts for `admin_records` and `admin_record_revisions`: both zero. No synthetic record or revision rows were inserted.
+- Six application roles are present: owner, administrator, editor, reviewer, analyst, and read_only. The administrator role currently has 15 permissions; analyst has 6, editor 12, reviewer 4, read_only 3, and owner 21. Owner-only controls remain separate from operational administrator access.
+- The validation migration ledger records `0023_admin_domain_management`, `0024_admin_resource_archive_snapshots`, `0025_admin_role_matrix`, and `0026_administrator_least_privilege` with their reviewed checksums.
 
 Migration `0015_public_catalog_seed.sql` contains a duplicate transaction-start marker. The isolated validation runner removed transaction wrapper markers and submitted the migration statements as one transaction; the checked-in historical SQL file was preserved byte-for-byte. Do not rewrite an applied migration to remove this marker.
 
-The 0014–0022 files were recovered from the diverged catalog feature branch and copied individually, not merged wholesale. Their SQL was checked for DROP, TRUNCATE and DELETE statements; none were present. They do contain deliberate INSERT/UPSERT and UPDATE data reconciliation statements, so review their public-content effects before any future Production promotion.
+The `0014`–`0022` files were recovered from the diverged catalog feature branch and copied individually, not merged wholesale. Their SQL was checked for `DROP`, `TRUNCATE` and `DELETE` statements; none were present. They do contain deliberate `INSERT`/`UPSERT` and `UPDATE` data reconciliation statements, so review their public-content effects before any future Production promotion.
 
-Production was re-queried after validation and remains at 13 ledger rows, 31 public base tables, 21 projects, 33 certificates and 19 diaries. No Production SQL was executed, no Production migration was applied, and no Vercel/Render or Cloudflare deployment was attempted.
+Production was re-queried read-only on 2026-12-19 and remains at 13 migration ledger rows (`0001`–`0013`). No Production SQL write or migration was executed. The isolated validation branch is ahead of Production by migrations `0014`–`0026`; do not promote them as a blind batch. Reconcile the historical source lineage, seed effects, and canonical runner/checksum policy first.
+
+No Vercel, Render, or Cloudflare deployment was attempted as part of this database validation.
