@@ -2,9 +2,16 @@ import Link from 'next/link';
 import { getPublishedArticles } from '../../lib/mghal-api-runtime.mjs';
 
 type Props = { locale: 'ar' | 'en' };
+type PublishedArticle = {
+  id: string;
+  slug: string;
+  title: string;
+  publishedAt: string | Date;
+  excerpt?: string | null;
+};
 
 export default async function PublishedResearch({ locale }: Props) {
-  const articles = await getPublishedArticles(locale, 12);
+  const articles = await getPublishedArticles(locale, 12) as PublishedArticle[];
   const isEn = locale === 'en';
 
   return (
