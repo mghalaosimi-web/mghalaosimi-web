@@ -18,6 +18,8 @@ function responseWithSecurityHeaders(response) {
   });
 }
 
+const DEFAULT_API_ORIGIN = "https://mghalaosimi-web.vercel.app";
+
 function resolveApiOrigin(value) {
   if (typeof value !== "string" || !value.trim()) return null;
   try {
@@ -49,7 +51,7 @@ function isTrustedAdminOrigin(requestUrl, originHeader, env) {
 }
 
 async function proxyAdminApi(request, env, requestUrl) {
-  const apiOrigin = resolveApiOrigin(env.API_ORIGIN);
+  const apiOrigin = resolveApiOrigin(env.API_ORIGIN || DEFAULT_API_ORIGIN);
   if (!apiOrigin) {
     return new Response(JSON.stringify({
       error: {
