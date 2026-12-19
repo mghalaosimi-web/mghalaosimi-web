@@ -224,20 +224,23 @@ function adminCrudDb(permissions: string[] = []) {
 }
 
 function adminUserCreateDb(changes: [number, number]) {
-  let cleanup = false;
+  const queries: string[] = [];
   return {
     prepare(sql: string) {
       return {
-        bind(..._params: unknown[]) {
+        bind(...params: unknown[]) {
           return {
+            sql,
             async run() {
-              if (sql.startsWith("DELETE FROM admin_users WHERE id=? AND NOT EXISTS")) cleanup = true;
+              queries.push(sql);
               return { success: true, meta: { changes: 1 } };
             },
             async first() {
+              queries.push(sql);
               if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) return { value_json: "1" };
               if (sql.includes("SELECT u.id,u.email FROM admin_sessions")) return { id: "admin-1", email: "admin@example.test" };
               if (sql.includes("SELECT 1 FROM admin_user_roles")) return { ok: 1 };
+              if (sql.includes("WITH chosen_role AS")) return changes[0] === 1 && changes[1] === 1 ? { user_id: params[1] } : null;
               return null;
             },
             async all() { return { results: [] }; },
@@ -245,8 +248,7 @@ function adminUserCreateDb(changes: [number, number]) {
         },
       };
     },
-    async batch() { return changes.map(value => ({ meta: { changes: value } })); },
-    get cleanup() { return cleanup; },
+    get queries() { return queries; },
   };
 }
 
@@ -736,9 +738,10 @@ describe("Vercel API handler security contract", () => {
     }), { DB: db } as never);
     expect(response.status).toBe(201);
     expect(await response.json()).toMatchObject({ email: "editor@example.test", displayName: "Content Editor", role: "editor" });
+    expect(db.queries.some(sql => sql.includes("WITH chosen_role AS") && sql.includes("audit_event AS"))).toBe(true);
   });
 
-  it("cleans up a newly inserted admin account if role assignment fails", async () => {
+  it("keeps account creation and role assignment in one atomic SQL statement", async () => {
     const token = "test-admin-session";
     const db = adminUserCreateDb([1, 0]);
     const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/users", {
@@ -747,7 +750,8 @@ describe("Vercel API handler security contract", () => {
     }), { DB: db } as never);
     expect(response.status).toBe(409);
     expect(await response.json()).toMatchObject({ error: { code: "USER_CREATE_FAILED" } });
-    expect(db.cleanup).toBe(true);
+    expect(db.queries.some(sql => sql.includes("WITH chosen_role AS") && sql.includes("assigned_role AS") && sql.includes("audit_event AS"))).toBe(true);
+    expect(db.queries.some(sql => sql.startsWith("DELETE FROM admin_users"))).toBe(false);
   });
 
   it("allows the owner to assign reviewer and read-only roles", async () => {
