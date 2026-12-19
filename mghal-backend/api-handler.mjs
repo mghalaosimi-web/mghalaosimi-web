@@ -527,12 +527,14 @@ if(path==="/api/diaries"&&method==="POST"){
     const keys=c.fields.filter(key=>Object.prototype.hasOwnProperty.call(snapshot,key));
     if(c.cols.includes("updated_at")&&!keys.includes("updated_at")){keys.push("updated_at");snapshot.updated_at=new Date().toISOString()}
     if(!keys.length)return fail(409,"RESTORE_UNSUPPORTED","No restorable fields are available");
-    const row=await q("UPDATE "+c.table+" SET "+keys.map(key=>key+"=?").join(",")+" WHERE id=? RETURNING "+c.cols.join(","),...keys.map(key=>snapshot[key]),id).first();
-    if(!row)return fail(404,"NOT_FOUND","Archived record no longer exists");
-    await env.DB.batch([
-     q("UPDATE admin_resource_archive_snapshots SET restored_at=? WHERE id=? AND restored_at IS NULL",new Date().toISOString(),archive.id),
-     q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"restore",c.table,id,JSON.stringify({archived:true}),JSON.stringify(row))
+    const restoredAt=new Date().toISOString();
+    const batch=await env.DB.batch([
+     q("UPDATE "+c.table+" SET "+keys.map(key=>key+"=?").join(",")+" WHERE id=? RETURNING "+c.cols.join(","),...keys.map(key=>snapshot[key]),id),
+     q("UPDATE admin_resource_archive_snapshots SET restored_at=? WHERE id=? AND restored_at IS NULL",restoredAt,archive.id),
+     q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"restore",c.table,id,JSON.stringify({archived:true}),JSON.stringify({...snapshot,id,updated_at:restoredAt}))
     ]);
+    if(Number(batch?.[0]?.meta?.changes||0)!==1)return fail(404,"NOT_FOUND","Archived record no longer exists");
+    const row=batch?.[0]?.results?.[0]||{...snapshot,id,updated_at:restoredAt};
     return out({success:true,record:row});
    }
 if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(method)&&resources[path.split("/")[3]]){
