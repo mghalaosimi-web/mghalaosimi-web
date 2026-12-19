@@ -53,7 +53,7 @@ test("an explicitly configured additional UI origin is accepted", async () => {
   let upstreamCalled = false;
   mock.method(globalThis, "fetch", async () => {
     upstreamCalled = true;
-    return new Response("ok", { status: 204 });
+    return new Response(null, { status: 204 });
   });
 
   const response = await worker.fetch(new Request(
