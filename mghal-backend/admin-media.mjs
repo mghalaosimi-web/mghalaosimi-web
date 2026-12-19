@@ -282,18 +282,24 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     const archivedSnapshot = { media_id: id, visibility: "private", lifecycle_state: "archived", archived_at: archivedAt };
     const archived = await q.batch([
       q(
-        "INSERT INTO media_admin_metadata(media_id,visibility,lifecycle_state,archived_at,updated_at) VALUES(?,'private','archived',?,?) " +
+        "INSERT INTO media_admin_metadata(media_id,visibility,lifecycle_state,archived_at,updated_at) " +
+        "SELECT ?,'private','archived',?,? WHERE NOT EXISTS (SELECT 1 FROM projects WHERE cover_media_id=?) " +
+        "AND NOT EXISTS (SELECT 1 FROM identity_profiles WHERE avatar_media_id=?) " +
+        "AND NOT EXISTS (SELECT 1 FROM achievements WHERE media_id=?) " +
+        "AND NOT EXISTS (SELECT 1 FROM articles WHERE cover_media_id=?) " +
+        "AND NOT EXISTS (SELECT 1 FROM certificates WHERE image_media_id=? OR pdf_media_id=?) " +
         "ON CONFLICT(media_id) DO UPDATE SET visibility='private',lifecycle_state='archived',archived_at=excluded.archived_at,updated_at=excluded.updated_at " +
         "RETURNING media_id,visibility,lifecycle_state,archived_at",
-        id, archivedAt, archivedAt,
+        id, archivedAt, archivedAt, id, id, id, id, id, id,
       ),
       q(
-        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
-        crypto.randomUUID(), current.id, "archive", "media", id, JSON.stringify(before), JSON.stringify(archivedSnapshot),
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) " +
+        "SELECT ?,?,'archive','media',?,?,? WHERE EXISTS (SELECT 1 FROM media_admin_metadata WHERE media_id=? AND lifecycle_state='archived' AND archived_at=?)",
+        crypto.randomUUID(), current.id, id, JSON.stringify(before), JSON.stringify(archivedSnapshot), id, archivedAt,
       ),
     ]);
     const row = archived?.[0]?.results?.[0] ?? null;
-    if (!row) return fail(500, "MEDIA_ARCHIVE_FAILED", "Media could not be archived");
+    if (!row) return fail(409, "MEDIA_IN_USE", "This file is still referenced by content and cannot be archived.");
     return out({ success: true, media: row });
   }
 
