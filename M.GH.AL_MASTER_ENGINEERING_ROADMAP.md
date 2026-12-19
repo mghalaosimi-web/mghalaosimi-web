@@ -2304,3 +2304,12 @@ The #198 quality run was still active when recorded. Its final conclusion, compl
 ---
 
 **End of Phase 17 evidence update — canonical roadmap v2.0.0.**
+
+
+### Phase 17 evidence refresh — 2026-12-19
+
+- Projects Center verification run **576** for #198 head `01a744353a852f8b0fed31d3678b411322808177` subsequently completed with conclusion **success**. This changes that workflow from in-progress to passed.
+- Next.js quality run **2071** for the same #198 head remained **in progress** at the latest refresh. Its previously listed completed steps remain successful, but the overall run is not yet a pass and the bilingual responsive screenshot matrix had not completed.
+- Added draft PR [#200](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/200), stacked on #198, with six Node regression cases for the Worker proxy boundary: fixed HTTPS upstream and query preservation, cookie stripping, allowed/denied origins, fail-closed invalid upstream configuration, sanitized 502 behavior, and static security headers. The test is wired into the existing admin panel test gate. No runtime behavior was changed by #200.
+- PR #200 had no workflow run returned for its exact head at refresh; its test results are therefore **not yet verified**. It must not be represented as passed until Actions executes the new test.
+- PR #199 is the documentation-only canonical roadmap update. Its own Next.js quality run **2075** was still in progress at refresh; its CI is not part of the application implementation evidence.
