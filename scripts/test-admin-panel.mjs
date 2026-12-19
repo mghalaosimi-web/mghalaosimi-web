@@ -39,6 +39,10 @@ assert.match(js,/administrator:'مدير النظام'/,'admin UI must label the
 assert.match(js,/read_only:'قراءة فقط'/,'admin UI must label the read-only role');
 for(const resource of ['organizations','organization_repositories','institutions','institution_people','institution_repositories','resume_sections','profile_links','learning_progress','credly_skill_wallet'])assert.ok(apiHandler.includes(resource+':{table:'),`missing API resource ${resource}`);
 assert.match(recordsApi,/VERSION_CONFLICT/,'structured record updates must use optimistic version checks');
+assert.match(recordsApi,/PUBLIC_RECORD_DOMAINS/,'public record domains must be explicitly allow-listed');
+assert.match(recordsApi,/visibility='public'/,'public record projections must filter private and unlisted records');
+assert.match(recordsApi,/published_at IS NOT NULL/,'public record projections must exclude unpublished content');
+assert.match(recordsApi,/api\/public\/records/,'published workspace records must have public read endpoints');
 assert.doesNotMatch(apiHandler,/DELETE FROM \"\+c\.table\+\" WHERE id=/,'generic resource actions must not hard-delete content');
 assert.match(js,/data-restore/,'generic resource tables must expose restore actions');
 assert.match(js,/أرشفة هذا السجل/,'generic delete actions must be labeled as reversible archive');
