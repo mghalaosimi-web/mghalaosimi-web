@@ -2,6 +2,15 @@ const RECORD_DOMAINS = new Set([
   "academic", "contributions", "project_operations", "events", "teams",
   "surveys", "research", "calendar", "goals", "localization", "operations",
 ]);
+const PUBLIC_RECORD_DOMAINS = new Set([
+  "academic", "contributions", "project_operations", "events", "teams",
+  "surveys", "research", "calendar", "goals",
+]);
+const PUBLIC_RECORD_SELECT = [
+  "id", "domain", "record_type", "slug", "title_ar", "title_en",
+  "summary_ar", "summary_en", "body_ar", "body_en", "published_at",
+  "starts_at", "ends_at", "due_at", "sort_order",
+].join(",");
 
 const RECORD_COLUMNS = Object.freeze({
   domain: "domain",
@@ -104,7 +113,50 @@ function decodePathValue(value) {
 }
 
 export async function handleAdminRecords({ path, method, url, request, current, can, q, out, fail }) {
-  if (!path.startsWith("/api/admin/records") && !path.startsWith("/api/admin/surveys/") && !path.startsWith("/api/admin/localizations")) return null;
+  const isPublicRecordsPath = path === "/api/public/records" || path.startsWith("/api/public/records/");
+  if (!isPublicRecordsPath && !path.startsWith("/api/admin/records") && !path.startsWith("/api/admin/surveys/") && !path.startsWith("/api/admin/localizations")) return null;
+
+  if (path === "/api/public/records" && method === "GET") {
+    const domain = url.searchParams.get("domain") || "";
+    const type = url.searchParams.get("type") || "";
+    const search = String(url.searchParams.get("q") || "").trim().slice(0, 120);
+    if (domain && !PUBLIC_RECORD_DOMAINS.has(domain)) return fail(400, "VALIDATION_ERROR", "Invalid public record domain");
+    if (type && !/^[a-z][a-z0-9_]{0,59}$/.test(type)) return fail(400, "VALIDATION_ERROR", "Invalid public record type");
+    const rawLimit = Number(url.searchParams.get("limit") || 20);
+    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(50, Math.trunc(rawLimit))) : 20;
+    const domains = [...PUBLIC_RECORD_DOMAINS];
+    const filters = ["visibility='public'", "status='published'", "published_at IS NOT NULL", "published_at<=?", "domain IN (" + domains.map(() => "?").join(",") + ")"];
+    const params = [new Date().toISOString(), ...domains];
+    if (domain) { filters.push("domain=?"); params.push(domain); }
+    if (type) { filters.push("record_type=?"); params.push(type); }
+    if (search) {
+      filters.push("(title_ar ILIKE ? OR title_en ILIKE ? OR COALESCE(summary_ar,'') ILIKE ? OR COALESCE(summary_en,'') ILIKE ? OR COALESCE(slug,'') ILIKE ?)");
+      for (let index = 0; index < 5; index += 1) params.push("%" + search + "%");
+    }
+    params.push(limit);
+    const rows = await q(
+      "SELECT " + PUBLIC_RECORD_SELECT + " FROM admin_records WHERE " + filters.join(" AND ") +
+      " ORDER BY COALESCE(starts_at,published_at) DESC,id ASC LIMIT ?",
+      ...params,
+    ).all();
+    return out({ data: rows.results, total: rows.results.length, limit });
+  }
+
+  const publicRecordMatch = path.match(/^\/api\/public\/records\/([^/]+)\/([^/]+)$/);
+  if (publicRecordMatch && method === "GET") {
+    const domain = decodePathValue(publicRecordMatch[1]);
+    const slug = decodePathValue(publicRecordMatch[2]);
+    if (!PUBLIC_RECORD_DOMAINS.has(domain) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      return fail(404, "NOT_FOUND", "Public record not found");
+    }
+    const row = await q(
+      "SELECT " + PUBLIC_RECORD_SELECT + " FROM admin_records WHERE domain=? AND slug=? " +
+      "AND visibility='public' AND status='published' AND published_at IS NOT NULL AND published_at<=? LIMIT 1",
+      domain, slug, new Date().toISOString(),
+    ).first();
+    if (!row) return fail(404, "NOT_FOUND", "Public record not found");
+    return out(row);
+  }
 
   const recordIdMatch = path.match(/^\/api\/admin\/records\/([^/]+)$/);
   const revisionsMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/revisions$/);
