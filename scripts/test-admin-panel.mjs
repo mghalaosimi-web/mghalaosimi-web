@@ -85,6 +85,9 @@ assert.match(mediaApi,/lifecycle_state='archived'/,'media archive must be revers
 assert.match(apiHandler,/media_admin_metadata meta/,'public media delivery must respect visibility and archive state');
 assert.match(mediaJs,/data-media-archive/,'media library must expose reversible archive actions');
 assert.match(workspaceJs,/academic_year, term, subject, lecture/,'academic workspace must expose the core academic record types');
+assert.match(workspaceJs,/const domainIcons = Object\.freeze/,'workspace navigation must use consistent vector illustrations');
+assert.match(workspaceJs,/viewBox="0 0 24 24"/,'workspace illustrations must use scalable SVG view boxes');
+assert.match(css,/workspace-domain-mark svg/,'workspace SVG icons must have responsive sizing');
 assert.match(workspaceJs,/data-survey-responses/,'survey workspace must expose a controlled responses view');
 console.log('Central admin control center checks passed: dashboard, audit, access-control, role assignment and existing content operations.');
 console.log('Admin browser bundle JavaScript syntax check passed.');
