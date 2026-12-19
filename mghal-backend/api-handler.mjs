@@ -492,7 +492,7 @@ if(path==="/api/diaries"&&method==="POST"){
    const rows=await q("SELECT s.id,u.email,u.display_name,s.created_at,s.expires_at,s.user_agent,CASE WHEN s.token_hash=? THEN 1 ELSE 0 END is_current FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id WHERE s.revoked_at IS NULL AND s.expires_at::timestamptz>? ORDER BY s.created_at DESC LIMIT 100",tokenHash,now).all();
    return out({data:rows.results,total:rows.results.length});
   }
-  if(admin&&path.match(/^\\/api\\/admin\\/sessions\\/[^/]+\\/revoke$/)&&method==="POST"){
+  if(admin&&path.match(/^\/api\/admin\/sessions\/[^/]+\/revoke$/)&&method==="POST"){
    const actorRole=await q("SELECT r.name FROM admin_user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? LIMIT 1",current.id).first();
    if(actorRole?.name!=="owner")return fail(403,"FORBIDDEN","Only the owner may revoke administration sessions");
    const id=decodeURIComponent(path.split("/")[4]),raw=(request.headers.get("Authorization")||"").slice(7),tokenHash=await hash(raw);
