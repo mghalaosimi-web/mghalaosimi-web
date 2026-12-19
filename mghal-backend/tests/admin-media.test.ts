@@ -97,7 +97,7 @@ describe("admin media governance service", () => {
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO media_asset_revisions"))).toBe(true);
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
     const insert = api.calls.find((call) => call.sql.includes("INSERT INTO media("));
-    expect(insert?.params).toContain("https://site.example/api/public/media/media-1");
+    expect(String(insert?.params[2])).toMatch(/^https:\/\/site\.example\/api\/public\/media\/[0-9a-f-]{36}$/i);
   });
 
   it("adds a new immutable revision to the existing asset group", async () => {
