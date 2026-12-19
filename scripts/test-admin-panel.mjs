@@ -99,6 +99,8 @@ assert.match(workspaceJs,/viewBox="0 0 24 24"/,'workspace illustrations must use
 assert.match(css,/workspace-domain-mark svg/,'workspace SVG icons must have responsive sizing');
 assert.match(workspaceJs,/data-survey-responses/,'survey workspace must expose a controlled responses view');
 console.log('Central admin control center checks passed: dashboard, audit, access-control, role assignment and existing content operations.');
+
+execFileSync(process.execPath,['--test','mghal-backend/node/tests/admin-worker-proxy.node-test.mjs'],{stdio:'inherit'});
 console.log('Admin browser bundle JavaScript syntax check passed.');
 
 assert.match(apiHandler,/action,resource_type,resource_id,before_json,after_json/,'audit records must capture privileged before/after state');
