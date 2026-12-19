@@ -14,6 +14,8 @@ function fakeDb(bootstrapHash = "", adminUserCount = 0, mediaRecord: { blob_data
       return {
         bind(...params: unknown[]) {
           return {
+            sql,
+            params,
             async run() { return { success: true, meta: { changes: 1 } }; },
             async first() {
               if (sql.includes("SELECT COUNT(*) n FROM admin_users")) return { n: adminUserCount };
