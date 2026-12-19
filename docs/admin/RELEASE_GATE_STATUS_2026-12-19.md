@@ -2,12 +2,12 @@
 
 ## Executive result
 
-The candidate implementation is integrated and its exact-head CI is green, but Production release remains blocked. This is an evidence register, not a release authorization.
+The candidate implementation is integrated and targeted privacy hardening is committed. Production release remains blocked. This is an evidence register, not a release authorization.
 
 - Repository: `mghalaosimi-web/mghalaosimi-web`
 - Candidate PR: #196
 - Candidate branch: `feat/admin-master-roadmap-v2-2026-12-19`
-- Candidate commit inspected: `6ac862430ce7ac61abe2f601eb1b1745cef99508`
+- Latest candidate commit inspected: `7e56aa45e29bf01cc37b6a8d174c18d1cb13e40f`
 - Production Neon branch: `br-morning-cherry-b9l25msz`
 - Validation Neon branch: `br-raspy-band-b9ng2i52`
 
@@ -15,9 +15,9 @@ The candidate implementation is integrated and its exact-head CI is green, but P
 
 ### Integration and CI
 - PR #196 is open, Draft, unmerged, and mergeable.
-- Candidate branch is 143 commits ahead of main and 0 behind at inspection.
-- Exact candidate commit has four completed successful workflows: Node API CI, Backend CI, Projects Center v2 verification, and Next.js quality checks.
-- Vercel preview status check is successful. This is not a Production deployment.
+- Candidate branch is 164 commits ahead of current `main` and 0 behind; merge base is `1053aca2dff323dbb4d32ef0e4747629813e104f`.
+- On the latest candidate head, Node API CI (run 547) and Backend CI (run 935) completed successfully. Next.js quality checks (run 2108) and Projects Center v2 verification (run 608) were still in progress at the latest poll; this record does not claim all checks are green.
+- Current Vercel Production deployment `dpl_9vt89Ctp17VaqnsWmgtCBH3tRi6T` is READY for `main` commit `1053aca2dff323dbb4d32ef0e4747629813e104f`. It does not contain the candidate admin API handlers; no candidate Preview deployment was verified.
 
 ### Database and migration review
 Read-only Neon queries confirmed:
@@ -27,13 +27,15 @@ Read-only Neon queries confirmed:
 - The Validation branch is already populated by candidate migrations 0014–0026; it is not a fresh pre-migration baseline.
 - Validation administration tables are empty. Validation contains zero media rows.
 - Role matrix currently reads: owner 21 permissions, administrator 15, reviewer 4, read_only 3.
+- A fresh read-only query reconfirmed Production at 13 migrations / 31 public base tables (latest `0013_credentials_catalog_sync`) and Validation at 26 / 49 (latest `0026_administrator_least_privilege`).
 - No Production SQL writes or DDL were performed in this review.
 
 ### Security and privacy review
 - Candidate media code defaults missing visibility metadata to private and rejects unrecognized visibility values.
+- Public `admin_records` exports were hardened to exclude records without a publication timestamp and records scheduled after the export time; a regression test was added in the latest candidate commit.
 - Validation query found zero invalid media visibility values.
 - Worker proxy tests cover same-origin forwarding, fixed HTTPS upstream, and cookie stripping.
-- The successful browser capture uses isolated fixtures; it does not prove real owner authentication or live API behavior.
+- The browser acceptance workflow uses isolated fixtures; it does not prove real owner authentication or live API behavior.
 
 ### UI and accessibility review
 - Existing CI browser acceptance covers 375px and 1440px, login/dashboard fixtures, the 28-entry navigation, mobile drawer, toolbar action, and light-theme label contrast.
