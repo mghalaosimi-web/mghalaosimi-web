@@ -5,7 +5,7 @@ import { handleAdminReports } from "../admin-reports.mjs";
 function harness({ permissions = ["reports.export", "records.read"], rows = [], batchFailure = false }: { permissions?: string[]; rows?: Array<Record<string, unknown>>; batchFailure?: boolean } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   let committedBatches = 0;
-  const q: any = (sql: string, ...params: unknown[]) => {
+  const q = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
     return {
       sql,
@@ -15,11 +15,11 @@ function harness({ permissions = ["reports.export", "records.read"], rows = [], 
       async first() { return null; },
     };
   };
-  q.batch = async (statements: Array<{ sql: string; params: unknown[] }>) => {
+  Object.assign(q, { batch: async (statements: Array<{ sql: string; params: unknown[] }>) => {
     if (batchFailure) throw new Error("simulated transactional batch failure");
     committedBatches += 1;
     return statements.map(() => ({ success: true, results: [] }));
-  };
+  } });
   const can = async (permission: string) => permissions.includes(permission);
   const headers = new Headers({ "Access-Control-Allow-Origin": "https://admin.example.test" });
   const fail = (status: number, code: string, message: string) =>
