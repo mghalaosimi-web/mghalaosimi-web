@@ -125,17 +125,19 @@ export async function handleAdminReports({ path, method, url, current, can, q, h
 
   const data = rows.results || [];
   const jobId = crypto.randomUUID();
-  await q(
-    "INSERT INTO admin_export_jobs(id,requested_by,report_key,filters_json,output_format,status,result_metadata,finished_at) " +
-    "VALUES(?,?,?,?,?,'completed',?::jsonb,?)",
-    jobId, current.id, resource, JSON.stringify(filters), format,
-    JSON.stringify({ row_count: data.length, generated_at: now, public_only: filters.publicOnly }), now,
-  ).run();
-  await q(
-    "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
-    crypto.randomUUID(), current.id, "export", "admin_export_jobs", jobId,
-    JSON.stringify({ report_key: resource, format, row_count: data.length, public_only: filters.publicOnly }),
-  ).run();
+  await q.batch([
+    q(
+      "INSERT INTO admin_export_jobs(id,requested_by,report_key,filters_json,output_format,status,result_metadata,finished_at) " +
+      "VALUES(?,?,?,?,?,'completed',?::jsonb,?)",
+      jobId, current.id, resource, JSON.stringify(filters), format,
+      JSON.stringify({ row_count: data.length, generated_at: now, public_only: filters.publicOnly }), now,
+    ),
+    q(
+      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
+      crypto.randomUUID(), current.id, "export", "admin_export_jobs", jobId,
+      JSON.stringify({ report_key: resource, format, row_count: data.length, public_only: filters.publicOnly }),
+    ),
+  ]);
 
   const responseHeaders = new Headers(headers || {});
   responseHeaders.set("Cache-Control", "private, no-store");
