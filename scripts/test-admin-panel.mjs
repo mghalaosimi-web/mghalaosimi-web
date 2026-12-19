@@ -112,7 +112,7 @@ assert.match(apiHandler,/action,resource_type,resource_id,before_json,after_json
 assert.match(apiHandler,/SELECT \?,\?,'status_change','followers',updated\.id,to_jsonb\(prior\)::text,to_jsonb\(updated\)::text/,'follower status changes must be audited atomically');
 assert.match(apiHandler,/SELECT \?,\?,'moderate','comments',updated\.id,to_jsonb\(prior\)::text,to_jsonb\(updated\)::text/,'comment moderation must be audited atomically');
 assert.match(mediaApi,/"upload", "media"/,'media uploads must be audited');
-assert.match(apiHandler,/SELECT \?,\?'status_change','admin_user'/,'admin account status changes must be audited atomically');
+assert.match(apiHandler,/SELECT \?,\?,'status_change','admin_user'/,'admin account status changes must be audited atomically');
 
 assert.match(apiHandler,/if\(name===\"articles\"&&!data\.status\)data\.status=\"Published\"/,'article creation must default to publication unless an explicit state is selected');
 assert.match(js,/\['status','الحالة','select',true,\['Published','Draft','Scheduled','Archived'\]\]/,'article editor must default to the published state');
