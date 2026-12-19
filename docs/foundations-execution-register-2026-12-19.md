@@ -18,7 +18,7 @@
 | PR #201 | OPEN / DRAFT | Reconciled with main; head `aa5edf765b6b8280cc3f7181c02192ea3eeb29f6`, 8 commits ahead and 0 behind. Local build, navigation test, TypeScript, and lint passed. Current-head Vercel Preview and browser screenshot matrix remain pending. |
 | PR #195 | CLOSED / SUPERSEDED | Its tests targeted obsolete top-toolbar controls absent from current main; branch retained, no code merged. |
 | Vercel Production | READY on older source | Latest Production deployment `dpl_9vt89Ctp17VaqnsWmgtCBH3tRi6T`, source SHA `1053aca2dff323dbb4d32ef0e4747629813e104f`. Current main is newer. |
-| Cloudflare Admin | Worker v13 active at 100% | Static admin host is separate; root and bootstrap-status endpoint returned HTTP 200. |
+| Cloudflare Admin | Worker v13 active at 100% | Static admin host is separate; root and bootstrap-status endpoint returned HTTP 200. The active Worker script Git blob SHA exactly matches `cloudflare/admin-worker.mjs` in main (`e86b9bf0e60c5ffbb0f27a11c50eefc712c9be5a`). |
 | Neon Production | 49 tables, 26 migrations | Live read-only query against branch `br-morning-cherry-b9l25msz`. |
 | Neon Validation | 49 tables, 26 migrations | Live read-only query against branch `br-raspy-band-b9ng2i52`; all IDs/checksums match Production. |
 | Schema parity | MATCH | Neon schema comparison returned an empty diff. This does not compare application data values. |
@@ -33,6 +33,8 @@
 - A request with an untrusted Origin returned HTTP 403 (`ORIGIN_DENIED`).
 - These are unauthenticated smoke checks. They do not prove successful owner login, session lifecycle, role-specific CRUD, media upload, or authenticated exports.
 
+The active Worker source SHA matches the repository file exactly; the asset bundle version remains a separate deployment artifact and was not independently hash-compared.
+
 A production deployment was attempted once for the verified main SHA. Vercel rejected it with HTTP 402, `api-deployments-free-per-day`, and a 24-hour retry window. The CLI fallback was inspected but the sandbox was logged out of Vercel. No deployment was created and no account/billing settings were changed.
 
 ## 3. Database and migration state
@@ -41,7 +43,7 @@ A production deployment was attempted once for the verified main SHA. Vercel rej
 - The `_mghal_migrations` contract is `id`, `checksum`, `applied_at`; no `version` column exists.
 - All 26 migration IDs and checksum values match between Production and Validation.
 - The schema comparison is empty; both branches are PostgreSQL 17.
-- Migration sources and the runner still require a full provenance/manifest review. Matching ledger values and schemas do not establish a tested restore or rollback.
+- Migration sources and the runner still require a full provenance/manifest review. There are 27 SQL files split across `mghal-backend/postgres` and legacy `mghal-backend/migrations`; PostgreSQL has 0001 and 0006–0026, legacy migrations has 0002–0006, and 0006 is duplicated. No canonical PostgreSQL migration runner/manifest was found. Do not replay or reconstruct historical migrations without an approved provenance plan.
 - Migration 0014–0022 include catalog normalization/seeds and public content/identity data changes; 0023–0026 include administration structures, archive snapshots, and role/least-privilege work.
 - No migrations, data writes, table drops, branch deletions, or backup deletions were performed during this execution.
 
@@ -113,7 +115,7 @@ No GitHub branches were deleted. The full branch name/ancestry table is appended
 2. Obtain an authenticated owner session through the normal sign-in flow to run positive CRUD, role, media, archive/restore, export, survey, and audit-log E2E tests.
 3. Review the 184 diverged non-PR branches by unique diff and dependency; retain the 27 behind-only historical refs without deleting them.
 4. Perform a safe Neon backup restore rehearsal in an isolated branch; document RPO/RTO and rollback.
-5. Review migration runner/provenance and the 26 SQL source files without replaying any applied migration.
+5. Recover and review the complete 0001–0026 migration source provenance, then design a single idempotent PostgreSQL runner with explicit checksum/locking semantics. Do not replay any applied migration.
 6. Run the current-head PR #201 browser screenshot matrix once a current Preview can be created; keep the PR Draft until then.
 
 ## 7. Execution safety record
