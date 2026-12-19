@@ -22,7 +22,7 @@ const sampleRecord = {
   updated_by: "owner-1",
 };
 
-function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read", "localization.manage"], rows = [] } = {}) {
+function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read", "localization.manage"], rows = [] }: { permissions?: string[]; rows?: Array<Record<string, unknown>> } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   const q = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
