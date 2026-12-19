@@ -2,15 +2,23 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error JavaScript service is validated by backend syntax checks.
 import { handleAdminReports } from "../admin-reports.mjs";
 
-function harness({ permissions = ["reports.export", "records.read"], rows = [] }: { permissions?: string[]; rows?: Array<Record<string, unknown>> } = {}) {
+function harness({ permissions = ["reports.export", "records.read"], rows = [], batchFailure = false }: { permissions?: string[]; rows?: Array<Record<string, unknown>>; batchFailure?: boolean } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
-  const q = (sql: string, ...params: unknown[]) => {
+  let committedBatches = 0;
+  const q: any = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
     return {
+      sql,
+      params,
       async all() { return { results: rows }; },
       async run() { return { success: true, meta: { changes: 1 } }; },
       async first() { return null; },
     };
+  };
+  q.batch = async (statements: Array<{ sql: string; params: unknown[] }>) => {
+    if (batchFailure) throw new Error("simulated transactional batch failure");
+    committedBatches += 1;
+    return statements.map(() => ({ success: true, results: [] }));
   };
   const can = async (permission: string) => permissions.includes(permission);
   const headers = new Headers({ "Access-Control-Allow-Origin": "https://admin.example.test" });
@@ -26,7 +34,7 @@ function harness({ permissions = ["reports.export", "records.read"], rows = [] }
     headers,
     fail,
   });
-  return { call, calls };
+  return { call, calls, get committedBatches() { return committedBatches; } };
 }
 
 describe("privacy-aware admin exports", () => {
@@ -41,6 +49,14 @@ describe("privacy-aware admin exports", () => {
     expect(api.calls.some((call) => call.sql.includes("visibility='public' AND status='published'"))).toBe(true);
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO admin_export_jobs"))).toBe(true);
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
+  });
+
+  it("does not persist an export job without its audit event", async () => {
+    const api = harness({ batchFailure: true });
+    await expect(api.call("?resource=admin_records&format=json"))
+      .rejects.toThrow("simulated transactional batch failure");
+    expect(api.calls.filter((call) => call.sql.includes("INSERT INTO admin_export_jobs") || call.sql.includes("INSERT INTO audit_logs"))).toHaveLength(2);
+    expect(api.committedBatches).toBe(0);
   });
 
   it("blocks private exports for analysts even if they request includePrivate", async () => {
