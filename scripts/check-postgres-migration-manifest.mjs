@@ -22,7 +22,7 @@ for (const entry of manifest.migrations) {
   assert.equal(count(sql, /^\s*UPDATE\b/gim), entry.updateCount, 'UPDATE statement count changed: ' + entry.id);
   assert.equal(count(sql, /^\s*DELETE\s+FROM\b/gim), entry.deleteFromCount, 'DELETE statement count changed: ' + entry.id);
   if (entry.id === '0026_administrator_least_privilege') {
-    assert.match(sql, /DELETE FROM public\.role_permissions rp[\s\S]*AND r\.name='administrator'[\s\S]*AND p\.code IN\s*\(/);
+    assert.match(sql, /DELETE FROM public\.role_permissions rp[\s\S]*AND r\.name\s*=\s*'administrator'[\s\S]*AND p\.code\s+IN\s*\(/);
     assert.doesNotMatch(sql, /DELETE FROM public\.admin_user_roles/i);
   } else {
     assert.equal(entry.deleteFromCount, 0, 'Unexpected DELETE FROM statement in ' + entry.id);
