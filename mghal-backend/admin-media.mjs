@@ -99,7 +99,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     if ([altAr, altEn, creator, rightsHolder, license, permissionReference, sourceUrl].includes(undefined)) {
       return fail(400, "INVALID_MEDIA_METADATA", "Check the length and format of the media rights and description fields");
     }
-    const requestedVisibility = String(form.get("visibility") || (detectedType === "application/pdf" ? "private" : "public"));
+    const requestedVisibility = String(form.get("visibility") || "private");
     if (!["public", "private", "unlisted"].includes(requestedVisibility)) {
       return fail(400, "INVALID_MEDIA_METADATA", "Invalid media visibility");
     }
