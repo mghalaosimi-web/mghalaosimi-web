@@ -22,11 +22,14 @@ const sampleRecord = {
   updated_by: "owner-1",
 };
 
-function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read", "localization.manage"], rows = [] }: { permissions?: string[]; rows?: Array<Record<string, unknown>> } = {}) {
+function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read", "localization.manage"], rows = [], batchFailure = false }: { permissions?: string[]; rows?: Array<Record<string, unknown>>; batchFailure?: boolean } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
-  const q = (sql: string, ...params: unknown[]) => {
+  let committedBatches = 0;
+  const q: any = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
     return {
+      sql,
+      params,
       async first() {
         if (sql.includes("INSERT INTO admin_localization_entries")) return { id: "translation-1", namespace: "admin", entry_key: "save", locale: "ar", value: "حفظ", status: "complete" };
         if (sql.includes("SELECT * FROM admin_localization_entries WHERE namespace=?")) return null;
@@ -43,6 +46,19 @@ function harness({ permissions = ["records.read", "records.write", "records.arch
       async all() { return { results: rows }; },
       async run() { return { success: true, meta: { changes: 1 } }; },
     };
+  };
+  q.batch = async (statements: Array<{ sql: string; params: unknown[] }>) => {
+    if (batchFailure) throw new Error("simulated transactional batch failure");
+    const results = statements.map((statement) => {
+      if (statement.sql.includes("INSERT INTO admin_localization_entries") || statement.sql.includes("UPDATE admin_localization_entries")) {
+        return { success: true, results: [{ id: "translation-1", namespace: "admin", entry_key: "save", locale: "ar", value: "حفظ", status: "complete" }] };
+      }
+      if (statement.sql.includes("INSERT INTO admin_records")) return { success: true, results: [sampleRecord] };
+      if (statement.sql.includes("INSERT INTO admin_record_relations")) return { success: true, results: [{ id: "relation-1", source_record_id: "record-1", target_record_id: "record-2", relation_type: "related" }] };
+      return { success: true, results: [] };
+    });
+    committedBatches += 1;
+    return results;
   };
   const can = async (permission: string) => permissions.includes(permission);
   const out = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status });
@@ -65,7 +81,7 @@ function harness({ permissions = ["records.read", "records.write", "records.arch
       fail,
     });
   };
-  return { call, calls };
+  return { call, calls, get committedBatches() { return committedBatches; } };
 }
 
 describe("admin structured record service", () => {
@@ -180,6 +196,18 @@ describe("admin structured record service", () => {
     expect(insert?.params).toContain("public");
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO admin_record_revisions"))).toBe(true);
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
+  });
+
+  it("does not commit a record when its revision or audit batch fails", async () => {
+    const api = harness({ batchFailure: true });
+    await expect(api.call("/api/admin/records", "POST", {
+      domain: "academic",
+      recordType: "subject",
+      titleAr: "عنوان",
+      titleEn: "Title",
+    })).rejects.toThrow("simulated transactional batch failure");
+    expect(api.calls.filter((call) => /INSERT INTO (admin_records|admin_record_revisions|audit_logs)/.test(call.sql))).toHaveLength(3);
+    expect(api.committedBatches).toBe(0);
   });
 
   it("rejects unknown fields and malformed domains before writing", async () => {
