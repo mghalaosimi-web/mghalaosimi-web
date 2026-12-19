@@ -174,6 +174,9 @@ function loginDb(user: { id: string; email: string; password_hash: string; statu
 
 function adminCrudDb(permissions: string[] = []) {
   return {
+    async batch(statements: Array<{ run: () => Promise<{ success: boolean; meta: { changes: number } }> }>) {
+      return Promise.all(statements.map((statement) => statement.run()));
+    },
     prepare(sql: string) {
       return {
         bind(...params: unknown[]) {
