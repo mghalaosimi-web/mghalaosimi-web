@@ -41,7 +41,7 @@ try {
   assert.ok(adminHtml.includes('noindex,nofollow,noarchive') && messagesHtml.includes('noindex,nofollow,noarchive'), 'both admin documents must remain noindex');
   assert.ok(assets.includes('admin.css') && assets.includes('design-tokens.css') && assets.includes('admin-workspace.js') && assets.includes('admin-media.js'), 'all admin styles and workspace assets must be included');
   assert.ok(worker.includes('env.ASSETS.fetch(request)'), 'Worker must serve generated static assets');
-  assert.ok(worker.includes("url.pathname.startsWith('/api/')"), 'Worker must not become a second API backend');
+  assert.ok(/url\\.pathname\\s*===\\s*[\"']\\/api[\"']/.test(worker) && /url\\.pathname\\.startsWith\\([\"']\\/api\\/[\"']\\)/.test(worker) && worker.includes('proxyAdminApi(request, env, url)'), 'Worker must route same-origin API requests through the fixed API proxy, not implement a second API backend');
 
   const robots = await readFile(join(output, 'robots.txt'), 'utf8');
   assert.ok(robots.includes('Disallow: /'), 'the admin host must disallow crawler indexing');
