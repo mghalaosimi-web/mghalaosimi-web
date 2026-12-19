@@ -33,6 +33,8 @@ await mkdir(resolve(output, 'messages'), { recursive: true });
 
 let adminHtml = await readFile(resolve(root, 'public/admin/index.html'), 'utf8');
 adminHtml = adminHtml.replace('<link rel="icon" href="/favicon.svg">', '');
+adminHtml = adminHtml.replace('class="brand" href="/"', 'class="brand" href="https://mghalaosimi-web.vercel.app/"');
+adminHtml = adminHtml.replace('href="/" target="_blank"', 'href="https://mghalaosimi-web.vercel.app/" target="_blank"');
 adminHtml = adminHtml.replaceAll('href="/admin/messages/"', 'href="/messages/"');
 adminHtml = adminHtml.replaceAll('href="/admin/messages"', 'href="/messages/"');
 adminHtml = adminHtml.replaceAll('href="/messages"', 'href="/messages/"');
