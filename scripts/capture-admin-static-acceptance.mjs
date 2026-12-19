@@ -28,8 +28,8 @@ try{
     const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
     const pageErrors=[];
     page.on('pageerror',error=>pageErrors.push(error.message));
-    await page.route('https://mghalaosimi-web.vercel.app/api/health',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({database:'connected'})}));
-    await page.route('https://mghalaosimi-web.vercel.app/api/admin/bootstrap/status',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ownerExists:true,available:false,rotationRequired:false})}));
+    await page.route('http://127.0.0.1:4173/api/health',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({database:'connected'})}));
+    await page.route('http://127.0.0.1:4173/api/admin/bootstrap/status',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ownerExists:true,available:false,rotationRequired:false})}));
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await page.waitForFunction(()=>document.querySelector('#api-status')?.textContent!=='جارٍ الفحص',{timeout:5000}).catch(()=>{});
     await page.waitForSelector('#login-form',{state:'visible'});
