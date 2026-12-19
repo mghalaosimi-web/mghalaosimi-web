@@ -25,6 +25,7 @@ assert.ok(html.includes('data-view="workspace"'),'specialized management workspa
 const topbar=html.match(/<header class="topbar">([\s\S]*?)<\/header>/)?.[1]||'';
 assert.ok(topbar.includes('id="refresh-view"'),'top toolbar must retain the single refresh action');
 assert.doesNotMatch(topbar,/id="nav-back"|id="nav-forward"|id="theme-toggle"|id="admin-search"/,'top toolbar must not contain back, forward, theme, or search controls');
+assert.doesNotMatch(topbar,/id="menu"/,'mobile navigation trigger must remain outside the top toolbar');
 assert.equal((topbar.match(/class="btn/g)||[]).length,1,'top toolbar must contain exactly one action button');
 assert.ok(html.includes('sidebar-search')&&html.indexOf('sidebar-search')<html.indexOf('<nav id="nav"'),'section search must live in the sidebar, outside the top toolbar');
 
