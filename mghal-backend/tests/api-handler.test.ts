@@ -233,6 +233,36 @@ function adminUserCreateDb(changes: [number, number]) {
   };
 }
 
+function adminRoleUpdateDb(actorRole = "owner", targetRole = "editor") {
+  const batches: string[][] = [];
+  return {
+    prepare(sql: string) {
+      return {
+        bind(...params: unknown[]) {
+          return {
+            async run() { return { success: true, meta: { changes: 1 } }; },
+            async first() {
+              if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) return { value_json: "1" };
+              if (sql.includes("SELECT u.id,u.email FROM admin_sessions")) return { id: "admin-1", email: "admin@example.test" };
+              if (sql.includes("SELECT 1 FROM admin_user_roles ur JOIN role_permissions")) return params[1] === "users.manage" ? { ok: 1 } : null;
+              if (sql.includes("SELECT r.name FROM admin_user_roles ur JOIN roles r")) return { name: actorRole };
+              if (sql.includes("SELECT id FROM roles WHERE name=?")) return ["editor","analyst","administrator","reviewer","read_only"].includes(String(params[0])) ? { id: "role-" + params[0] } : null;
+              if (sql.includes("SELECT u.id,r.name role FROM admin_users")) return { id: params[0], role: targetRole };
+              return null;
+            },
+            async all() { return { results: [] }; },
+          };
+        },
+      };
+    },
+    async batch(statements: Array<{ sql?: string }>) {
+      batches.push(statements.map((statement) => String(statement.sql || "")));
+      return [{ meta: { changes: 1 } }, { meta: { changes: 1 } }, { meta: { changes: 1 } }];
+    },
+    get batches() { return batches; },
+  };
+}
+
 function idempotentReactionDb() {
   const base = engagementDb();
   let writes = 0;
@@ -687,6 +717,32 @@ describe("Vercel API handler security contract", () => {
     expect(response.status).toBe(409);
     expect(await response.json()).toMatchObject({ error: { code: "USER_CREATE_FAILED" } });
     expect(db.cleanup).toBe(true);
+  });
+
+  it("allows the owner to assign reviewer and read-only roles", async () => {
+    const token = "test-admin-session";
+    const db = adminRoleUpdateDb("owner", "editor");
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/users/user-2/role", {
+      method: "PATCH",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "reviewer" }),
+    }), { DB: db } as never);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ success: true, id: "user-2", role: "reviewer" });
+    expect(db.batches[0][1]).toContain("role");
+  });
+
+  it("keeps role assignment owner-only even when another role has users.manage", async () => {
+    const token = "test-admin-session";
+    const db = adminRoleUpdateDb("administrator", "editor");
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/users/user-2/role", {
+      method: "PATCH",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "read_only" }),
+    }), { DB: db } as never);
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: { code: "FORBIDDEN" } });
+    expect(db.batches).toHaveLength(0);
   });
 
   it("creates a visitor session without silently following the site", async () => {
