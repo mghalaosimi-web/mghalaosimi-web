@@ -9,6 +9,7 @@ const mediaApi=readFileSync('mghal-backend/admin-media.mjs','utf8');
 const recordsApi=readFileSync('mghal-backend/admin-records.mjs','utf8');
 const archiveMigration=readFileSync('mghal-backend/postgres/0024_admin_resource_archive_snapshots.sql','utf8');
 const roleMigration=readFileSync('mghal-backend/postgres/0025_admin_role_matrix.sql','utf8');
+const adminLeastPrivilegeMigration=readFileSync('mghal-backend/postgres/0026_administrator_least_privilege.sql','utf8');
 const css=readFileSync('public/assets/admin.css','utf8');
 const apiHandler=readFileSync('mghal-backend/api-handler.mjs','utf8');
 assert.match(apiHandler,/https:\/\/mghalaosimi-web\.vercel\.app/);
@@ -33,6 +34,10 @@ assert.match(archiveMigration,/admin_resource_archive_snapshots/,'reversible arc
 assert.match(roleMigration,/administrator/,'role migration must add the administrator role');
 assert.match(roleMigration,/reviewer/,'role migration must add the reviewer role');
 assert.match(roleMigration,/read_only/,'role migration must add the read-only role');
+assert.match(adminLeastPrivilegeMigration,/users\.manage/,'administrator must not inherit owner-only user management');
+assert.match(adminLeastPrivilegeMigration,/integrations\.manage/,'administrator must not inherit integration secret management');
+assert.match(adminLeastPrivilegeMigration,/surveys\.responses\.read/,'administrator must not inherit private survey response access');
+assert.match(adminLeastPrivilegeMigration,/content\.delete/,'administrator must not inherit destructive content deletion');
 assert.match(apiHandler,/administrator","reviewer","read_only/,'owner role assignment must recognize the full role matrix');
 assert.match(apiHandler,/Only the owner may change administrative roles/,'role assignment must remain owner-only');
 assert.match(js,/administrator:'مدير النظام'/,'admin UI must label the administrator role');
