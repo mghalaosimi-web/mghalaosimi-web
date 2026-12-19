@@ -17,7 +17,7 @@ const mediaRow = {
   created_at: "2026-12-19T00:00:00.000Z",
 };
 
-function harness({ permissions = ["content.read", "media.manage"], referenceCount = 0, latestRevision = null } = {}) {
+function harness({ permissions = ["content.read", "media.manage"], referenceCount = 0, latestRevision = null }: { permissions?: string[]; referenceCount?: number; latestRevision?: { asset_group_id: string; revision_number: number; media_id: string } | null } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   const q = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
