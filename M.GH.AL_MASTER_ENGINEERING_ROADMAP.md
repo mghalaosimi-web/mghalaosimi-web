@@ -2313,3 +2313,17 @@ The #198 quality run was still active when recorded. Its final conclusion, compl
 - Added draft PR [#200](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/200), stacked on #198, with six Node regression cases for the Worker proxy boundary: fixed HTTPS upstream and query preservation, cookie stripping, allowed/denied origins, fail-closed invalid upstream configuration, sanitized 502 behavior, and static security headers. The test is wired into the existing admin panel test gate. No runtime behavior was changed by #200.
 - PR #200 had no workflow run returned for its exact head at refresh; its test results are therefore **not yet verified**. It must not be represented as passed until Actions executes the new test.
 - PR #199 is the documentation-only canonical roadmap update. Its own Next.js quality run **2075** was still in progress at refresh; its CI is not part of the application implementation evidence.
+
+
+### Phase 17 database inspection addendum — read-only Neon verification
+
+Direct read-only queries were executed against Neon project `mghal-portfolio-db`, database `mghal_portfolio`, Production branch `br-morning-cherry-b9l25msz` and isolated validation branch `br-raspy-band-b9ng2i52`.
+
+- Production remains at **13** migration-ledger rows and **31** public base tables.
+- The isolated validation branch contains **26** migration-ledger rows and **49** public base tables. Its first 13 migration IDs and stored checksum strings exactly match Production; it has additional IDs 0014–0026. This confirms the branches have intentionally diverged by the 13 later migration entries; it does not by itself prove the SQL source files are canonical or safe to promote.
+- The validation branch has six role records: owner (21 permissions), administrator (15), editor (12), analyst (6), reviewer (4), and read_only (3), for 61 role-permission rows. One active admin-user record exists. This verifies the persisted matrix shape and counts, not successful login, correct assignment policy, or each endpoint's effective authorization.
+- Read-only schema inspection confirmed the new admin record constraints: enumerated domains/status/visibility, positive optimistic version, scheduled timestamp requirement, start/end ordering, creator/updater foreign keys and supporting indexes. Survey responses have a restricted FK to admin records, a constrained moderation state and retention/survey indexes. Media admin metadata defaults to private visibility and active lifecycle, validates dimensions/duration and prevents deletion of referenced media via a restrictive FK.
+- Validation data currently has **0** admin_records, **0** admin_survey_responses and no rows in media_admin_metadata. The schema exists, but these empty datasets mean real record lifecycle, survey privacy, archive/restore and media workflows cannot be declared end-to-end verified from live persisted examples.
+- No INSERT/UPDATE/DELETE/DDL statement was issued. Production remained read-only and unchanged.
+
+**Migration review conclusion:** validation application is evidenced by the ledger and schema; Production promotion remains blocked. The checksum values in the ledger are descriptive strings rather than demonstrated cryptographic hashes of the current SQL files, so file-level checksum reconciliation must be performed before any migration is promoted. Migration 0014–0022 ownership/order reconciliation remains the highest-priority database gate.
