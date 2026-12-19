@@ -250,7 +250,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
         id, ...metadataKeys.map((key) => values[key]), ...metadataKeys.map((key) => values[key]), now,
       ));
     }
-    const afterSnapshot = { ...before, ...values, updated_at: now };
+    const afterSnapshot = { ...before, ...values, ...(metadataKeys.length ? { updated_at: now } : {}) };
     statements.push(q(
       "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
       crypto.randomUUID(), current.id, "update", "media", id, JSON.stringify(before), JSON.stringify(afterSnapshot),
