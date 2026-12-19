@@ -132,7 +132,7 @@ describe("admin media governance service", () => {
     expect(response?.status).toBe(201);
     const metadata = api.calls.find((call) => call.sql.includes("INSERT INTO media_admin_metadata"));
     expect(metadata?.params[8]).toBe("private");
-    expect(api.calls.find((call) => call.sql.includes("INSERT INTO audit_logs"))?.params[6]).toContain('"visibility":"private"');
+    expect(api.calls.find((call) => call.sql.includes("INSERT INTO audit_logs"))?.params[5]).toContain('"visibility":"private"');
   });
 
   it("adds a new immutable revision to the existing asset group", async () => {
