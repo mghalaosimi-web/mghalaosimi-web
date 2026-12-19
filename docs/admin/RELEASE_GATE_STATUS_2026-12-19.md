@@ -30,6 +30,11 @@ Read-only Neon queries confirmed:
 - A fresh read-only query reconfirmed Production at 13 migrations / 31 public base tables (latest `0013_credentials_catalog_sync`) and Validation at 26 / 49 (latest `0026_administrator_least_privilege`).
 - No Production SQL writes or DDL were performed in this review.
 
+### Transaction and audit consistency review
+- Record create/update/archive/restore paths use data-changing CTEs that persist the record, revision and audit row in one statement.
+- Record-relation create/delete, media upload/update/archive/restore, and report export persist the primary change/job and audit event through separate database calls. The current PostgreSQL adapter executes each prepared call independently unless an explicit batch is used.
+- This creates a partial-commit risk: the primary mutation may succeed while its revision/audit write fails, or the caller may receive an error after data has already changed. These paths need a transaction-backed batch/CTE implementation and failure-injection tests before Production release.
+
 ### Security and privacy review
 - Candidate media code defaults missing visibility metadata to private and rejects unrecognized visibility values.
 - Public `admin_records` exports were hardened to exclude records without a publication timestamp and records scheduled after the export time; a regression test was added in the latest candidate commit.
@@ -48,7 +53,8 @@ Read-only Neon queries confirmed:
 3. Migrations 0014–0022 mix schema changes with public catalog/identity/credential/skill/project data updates. They must be separated and reviewed as distinct schema and data release units.
 4. Migration source history 0001–0013 still lacks one canonical checked-in source mapping and checksum runner. In particular, 0001 is a clean-database baseline and 0006 exists in two locations with different contents.
 5. A new fresh Production-derived validation branch could not be created during this pass because Neon returned `branches limit exceeded`. Existing branches were not deleted or overwritten to make room.
-6. Real authenticated end-to-end acceptance, backup/restore rehearsal, and rollback rehearsal remain outstanding.
+6. Multi-statement media/relation/export writes are not yet atomic with their audit rows; transaction-backed writes and failure-injection tests are required.
+7. Real authenticated end-to-end acceptance, backup/restore rehearsal, and rollback rehearsal remain outstanding.
 
 ## Safe execution order
 
