@@ -59,7 +59,7 @@ assert.doesNotMatch(apiHandler,/DELETE FROM \"\+c\.table\+\" WHERE id=/,'generic
 assert.match(js,/data-restore/,'generic resource tables must expose restore actions');
 assert.match(js,/أرشفة هذا السجل/,'generic delete actions must be labeled as reversible archive');
 for(const view of ['dashboard','identity','projects','certificates','articles','diaries','technologies','skills','education','achievements','followers','comments','analytics','media','users','access','audit','seo','workspace','organizations','organization_repositories','institutions','institution_people','institution_repositories','resume_sections','profile_links','learning_progress','credly_skill_wallet'])assert.ok(html.includes(`data-view="${view}"`),`missing admin view ${view}`);
-for(const route of ['/api/admin/audit-logs','/api/admin/access-control','/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/users'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
+for(const route of ['/api/admin/audit-logs','/api/admin/access-control','/api/admin/bootstrap/status','/api/admin/bootstrap/rotate','/api/admin/bootstrap','/api/admin/auth/login','/api/admin/dashboard','/api/admin/analytics','/api/admin/followers','/api/admin/comments','/api/admin/users','/api/admin/sessions'])assert.ok(apiHandler.includes(route),`missing API route ${route}`);
 assert.match(html,/name="robots" content="noindex,nofollow,noarchive"/);
 assert.ok(html.includes('id="bootstrap-rotate-form"'),'admin UI must expose the one-time token rotation form');
 assert.ok(js.includes('s.rotationRequired'),'admin UI must react to bootstrap rotation readiness');
@@ -89,6 +89,9 @@ assert.match(apiHandler,/Only the owner may change administrative roles/,'role c
 assert.match(apiHandler,/OWNER_ROLE_PROTECTED/,'the owner role must not be editable through role assignment');
 assert.match(apiHandler,/FROM audit_logs a LEFT JOIN admin_users/,'audit feed must use persisted audit records');
 assert.match(html,/data-view="audit"/,'audit navigation must be present');
+assert.match(apiHandler,/session_revoke/,'owner session revocation must create an audit event');
+assert.match(adminJs,/api\('\/api\/admin\/sessions'\)/,'owner account workspace must load active sessions');
+assert.match(adminJs,/data-session-revoke/,'owner account workspace must expose session revocation controls');
 assert.match(html,/data-view="access"/,'access-control navigation must be present');
 execFileSync(process.execPath,['--check','public/assets/admin.js'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','public/assets/admin-workspace.js'],{stdio:'inherit'});
