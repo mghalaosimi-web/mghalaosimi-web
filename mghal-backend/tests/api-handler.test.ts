@@ -252,6 +252,44 @@ function adminUserCreateDb(changes: [number, number]) {
   };
 }
 
+function adminSessionsDb(actorRole = "owner") {
+  const statements: string[] = [];
+  const sessions = [
+    { id: "session-current", email: "owner@example.test", display_name: "Owner", created_at: "2026-12-19T10:00:00.000Z", expires_at: "2026-12-19T18:00:00.000Z", user_agent: "Chrome / Android", is_current: 1 },
+    { id: "session-other", email: "editor@example.test", display_name: "Editor", created_at: "2026-12-19T09:00:00.000Z", expires_at: "2026-12-19T17:00:00.000Z", user_agent: "Firefox / Linux", is_current: 0 },
+  ];
+  return {
+    prepare(sql: string) {
+      return {
+        bind(...params: unknown[]) {
+          return {
+            sql,
+            params,
+            async first() {
+              statements.push(sql);
+              if (sql.includes("SELECT u.id,u.email FROM admin_sessions")) return { id: "owner-1", email: "owner@example.test" };
+              if (sql.includes("SELECT r.name FROM admin_user_roles ur JOIN roles r")) return { name: actorRole };
+              if (sql.includes("SELECT id FROM admin_sessions WHERE id=? AND token_hash=?")) return params[0] === "session-current" ? { id: "session-current" } : null;
+              if (sql.includes("WITH changed AS (UPDATE admin_sessions")) return { id: params[1] };
+              return null;
+            },
+            async all() {
+              statements.push(sql);
+              if (sql.includes("FROM admin_sessions s JOIN admin_users u")) return { results: sessions };
+              return { results: [] };
+            },
+            async run() {
+              statements.push(sql);
+              return { success: true, meta: { changes: 1 } };
+            },
+          };
+        },
+      };
+    },
+    get statements() { return statements; },
+  };
+}
+
 function adminRoleUpdateDb(actorRole = "owner", targetRole = "editor") {
   const batches: string[][] = [];
   return {
@@ -752,6 +790,36 @@ describe("Vercel API handler security contract", () => {
     expect(await response.json()).toMatchObject({ error: { code: "USER_CREATE_FAILED" } });
     expect(db.queries.some(sql => sql.includes("WITH chosen_role AS") && sql.includes("assigned_role AS") && sql.includes("audit_event AS"))).toBe(true);
     expect(db.queries.some(sql => sql.startsWith("DELETE FROM admin_users"))).toBe(false);
+  });
+
+  it("allows only the owner to inspect active administration sessions", async () => {
+    const token = "test-admin-session";
+    const ownerDb = adminSessionsDb("owner");
+    const ownerResponse = await apiHandler.fetch(new Request("https://api.example.test/api/admin/sessions", {
+      headers: { Authorization: "Bearer " + token },
+    }), { DB: ownerDb } as never);
+    expect(ownerResponse.status).toBe(200);
+    expect(await ownerResponse.json()).toMatchObject({ total: 2, data: [{ id: "session-current", is_current: 1 }, { id: "session-other", is_current: 0 }] });
+    const editorResponse = await apiHandler.fetch(new Request("https://api.example.test/api/admin/sessions", {
+      headers: { Authorization: "Bearer " + token },
+    }), { DB: adminSessionsDb("editor") } as never);
+    expect(editorResponse.status).toBe(403);
+  });
+
+  it("allows the owner to revoke another session but protects the current session", async () => {
+    const token = "test-admin-session";
+    const db = adminSessionsDb("owner");
+    const revoked = await apiHandler.fetch(new Request("https://api.example.test/api/admin/sessions/session-other/revoke", {
+      method: "POST", headers: { Authorization: "Bearer " + token },
+    }), { DB: db } as never);
+    expect(revoked.status).toBe(200);
+    expect(await revoked.json()).toMatchObject({ success: true, id: "session-other" });
+    expect(db.statements.some(sql => sql.includes("audited AS (INSERT INTO audit_logs"))).toBe(true);
+    const current = await apiHandler.fetch(new Request("https://api.example.test/api/admin/sessions/session-current/revoke", {
+      method: "POST", headers: { Authorization: "Bearer " + token },
+    }), { DB: db } as never);
+    expect(current.status).toBe(409);
+    expect(await current.json()).toMatchObject({ error: { code: "CURRENT_SESSION_REVOKE_USE_LOGOUT" } });
   });
 
   it("allows the owner to assign reviewer and read-only roles", async () => {
