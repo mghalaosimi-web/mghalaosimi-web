@@ -10,7 +10,7 @@
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="/" aria-label="M.GH.AL">M.GH.AL <small>UNIFIED CONTROL CENTER</small></a>
     <button id="sidebar-close" class="sidebar-close" type="button" aria-label="إغلاق القائمة">×</button>
-    <div class="sidebar-intro"><span class="side-label">مركز إدارة المنظومة</span><p>إدارة المحتوى والبيانات والتفاعل والصلاحيات من مكان واحد.</p></div>
+    <div class="sidebar-intro"><span class="side-label">مركز إدارة المنظومة</span><p>إدارة المحتوى والبيانات والتفاعل والصلاحيات من مكان واحد.</p><label class="admin-search sidebar-search"><span>بحث في الأقسام</span><input id="admin-search" type="search" placeholder="ابحث في أقسام الإدارة…" autocomplete="off"></label></div>
     <nav id="nav" aria-label="التنقل الإداري">
       <div class="nav-group"><span class="nav-group-title">الرئيسية</span><button class="nav-item active" data-view="dashboard"><span class="nav-icon">01</span>لوحة المعلومات</button></div>
       <div class="nav-group"><span class="nav-group-title">الهوية والمحتوى</span>
@@ -23,6 +23,20 @@
         <button class="nav-item" data-view="skills"><span class="nav-icon">08</span>المهارات</button>
         <button class="nav-item" data-view="technologies"><span class="nav-icon">09</span>التقنيات</button>
         <button class="nav-item" data-view="achievements"><span class="nav-icon">10</span>الإنجازات</button>
+      </div>
+      <div class="nav-group"><span class="nav-group-title">المساحات المتخصصة</span><button class="nav-item" data-view="workspace"><span class="nav-icon">20</span>مساحات الإدارة المتخصصة</button></div>
+      <div class="nav-group"><span class="nav-group-title">المنظمات والمؤسسات</span>
+        <button class="nav-item" data-view="organizations"><span class="nav-icon">21</span>المنظمات</button>
+        <button class="nav-item" data-view="organization_repositories"><span class="nav-icon">22</span>مستودعات المنظمات</button>
+        <button class="nav-item" data-view="institutions"><span class="nav-icon">23</span>المؤسسات التعليمية</button>
+        <button class="nav-item" data-view="institution_people"><span class="nav-icon">24</span>الأشخاص المرتبطون بالمؤسسات</button>
+        <button class="nav-item" data-view="institution_repositories"><span class="nav-icon">25</span>مستودعات المؤسسات</button>
+      </div>
+      <div class="nav-group"><span class="nav-group-title">السيرة والمسارات التعليمية</span>
+        <button class="nav-item" data-view="resume_sections"><span class="nav-icon">26</span>أقسام السيرة الذاتية</button>
+        <button class="nav-item" data-view="profile_links"><span class="nav-icon">27</span>روابط الملف الشخصي</button>
+        <button class="nav-item" data-view="learning_progress"><span class="nav-icon">28</span>التقدم التعليمي</button>
+        <button class="nav-item" data-view="credly_skill_wallet"><span class="nav-icon">29</span>مهارات Credly</button>
       </div>
       <div class="nav-group"><span class="nav-group-title">المجتمع والتواصل</span>
         <button class="nav-item" data-view="followers"><span class="nav-icon">11</span>المتابعون</button>
@@ -37,20 +51,17 @@
         <button class="nav-item" data-view="analytics"><span class="nav-icon">18</span>التحليلات</button><button class="nav-item" data-view="seo"><span class="nav-icon">19</span>الفهرسة وSEO</button>
       </div>
     </nav>
-    <div class="sidebar-foot"><span class="status-dot"></span><span>حالة اتصال API</span><strong id="api-status">جارٍ الفحص</strong></div>
+    <div class="sidebar-foot"><span class="status-dot"></span><span>حالة اتصال API</span><strong id="api-status">جارٍ الفحص</strong><a href="/" target="_blank" rel="noopener">عرض الموقع ↗</a><button id="logout" class="btn btn-light hidden" type="button">تسجيل الخروج</button></div>
   </aside>
   <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
   <main id="main-content" class="main">
     <header class="topbar">
-      <button id="menu" class="icon-btn menu-toggle" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
       <div class="page-heading"><span class="eyebrow">M.GH.AL / CENTRAL ADMINISTRATION</span><h1 id="page-title">لوحة المعلومات</h1></div>
       <div class="top-actions">
-        <label class="admin-search"><span>بحث</span><input id="admin-search" type="search" placeholder="ابحث في أقسام الإدارة…" autocomplete="off"></label>
-        <button id="nav-back" class="btn btn-light refresh-btn" type="button" aria-label="الرجوع">رجوع</button><button id="nav-forward" class="btn btn-light refresh-btn" type="button" aria-label="التقدم">تقدم</button><button id="theme-toggle" class="btn btn-light refresh-btn" type="button">الوضع الداكن</button><button id="refresh-view" class="btn btn-light refresh-btn" type="button">تحديث البيانات</button>
-        <a href="/" target="_blank" rel="noopener">عرض الموقع ↗</a>
-        <button id="logout" class="btn btn-light hidden">تسجيل الخروج</button>
+        <button id="refresh-view" class="btn btn-light refresh-btn" type="button" aria-label="تحديث القسم الحالي">تحديث البيانات</button>
       </div>
     </header>
+    <button id="menu" class="icon-btn menu-toggle" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
     <section id="auth-panel" class="auth-wrap">
       <div class="auth-card">
         <div class="auth-mark">M.GH.AL</div><span class="eyebrow">SECURE OWNER ACCESS</span><h2 id="auth-title">تسجيل دخول الإدارة</h2><p id="auth-copy">استخدم حساب الإدارة المعتمد للوصول إلى مركز التحكم الموحد.</p>
@@ -64,5 +75,7 @@
   </main>
 </div>
 <dialog id="editor"><form method="dialog" class="editor-card" id="editor-form"><div class="editor-head"><div><span class="eyebrow">CONTENT WORKSPACE</span><h2 id="editor-title">تحرير سجل</h2></div><button class="icon-btn" value="cancel" aria-label="إغلاق">×</button></div><div id="editor-fields" class="form-grid"></div><div class="editor-actions"><button class="btn btn-light" value="cancel">إلغاء</button><button class="btn btn-primary" id="save-record" value="default">حفظ التغييرات</button></div><p id="editor-message" class="message" role="status"></p></form></dialog>
+<script src="/assets/admin-media.js" defer></script>
+<script src="/assets/admin-workspace.js" defer></script>
 <script src="/assets/admin.js" defer></script>
 </body></html>
