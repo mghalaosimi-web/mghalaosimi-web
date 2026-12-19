@@ -72,3 +72,10 @@ The Node API server was started in the isolated sandbox using the `mghal_app_run
 | Same admin request with `Origin: https://evil.example` | `403 ORIGIN_DENIED` | Untrusted browser origin is rejected. |
 
 All requests were read-only GETs. No admin record, media, report, audit event, session, or permission was written. This validates the real Node-to-PostgreSQL connection and the unauthenticated/origin guards on the validation branch only. It does not constitute an authenticated owner-session or Worker-to-Vercel end-to-end test.
+
+
+## Vercel preview environment boundary
+
+Vercel project environment metadata was inspected without decrypting any secrets. No environment variables are scoped to the current administration branch `feat/admin-master-roadmap-v2-2026-12-19`. The production `DATABASE_URL` is Production-only; preview database variables are scoped to other historical branches. Therefore the candidate preview must fail closed rather than silently use Production. No Production database credential was copied to Preview.
+
+A future candidate preview needs a branch-specific `DATABASE_URL` pointing only to the isolated Neon validation database, plus its own exact-origin and callback settings. This environment setup alone will not bypass Vercel deployment protection or the current daily deployment quota, and it will not make the deployed Cloudflare Worker proxy to the preview API automatically. Keep the Worker pointed at Production until a separate, authenticated preview integration path is deliberately established.
