@@ -2218,3 +2218,89 @@ Repository state:
 - This documentation change does not modify application code, change the database, merge a pull request, or deploy the website.
 
 **END OF CANONICAL ROADMAP — MGHAL-MASTER-ROADMAP-001**
+
+
+---
+
+# PHASE 17 — FINAL EXECUTION & VERIFICATION EVIDENCE UPDATE
+
+> **Evidence snapshot:** 2026-12-19 (UTC). This section updates the canonical roadmap in place; it is not a separate execution ledger. It records repository/CI evidence visible at the time of this run. A CI run still marked in progress is not a pass.
+
+## Repository and integration state
+
+- Repository: `mghalaosimi-web/mghalaosimi-web`; default branch: `main`; repository is writable and not archived.
+- Latest inspected admin release PR: [#198](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/198), draft, open, mergeable at inspection, head `01a744353a852f8b0fed31d3678b411322808177`. Scope includes the Worker same-origin API proxy, admin API handlers, media/record/report services, independent static administration UI, tests, and prerequisite/admin SQL migrations. It remains unmerged and undeployed.
+- Main administration implementation PR: [#196](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/196), draft and open at inspection, head `fb60818c80cc54f335d1d86a3638747d6f51545f`. It contains the broad administration workspace implementation and supporting execution-register updates. It must not be assumed integrated into #198 or main.
+- Foundation evidence PR: [#197](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/197), draft and open; documentation-only evidence snapshot, not application implementation.
+- Mainline UI refinements PR #193 and bilingual publishing PR #192 are merged according to the inspected PR inventory. Other open PRs remain separate integration candidates; do not merge them as a batch.
+
+## Implementation evidence (not equivalent to release acceptance)
+
+- The inspected #198 diff adds an HTTPS-only, fixed-origin Worker proxy for `/api/*`, same-origin/configured-origin checks, request cookie stripping, manual redirect handling, no-store/security headers, and sanitized upstream errors.
+- The same PR adds admin media handling with byte-signature checks, bounded uploads, bilingual alt-text requirements, source/rights metadata, permission checks and media reference metadata; record/report services; admin API integration; role/migration changes; and static admin workspaces.
+- PR #196 describes 11 administration workspaces, versioned records/revision history, relation links, owner-controlled publishing, audit events, optimistic concurrency, restricted survey-response access, privacy-safe public projections, media metadata and reversible archive/export workflows. These are PR-described capabilities pending exact-commit acceptance and merge; they are not declared production-operational here.
+- Existing main package scripts already include SEO, sitemap, clean URL, structured-data, navigation/search, security-header, accessibility, PWA, image optimization, content, API runtime, admin panel/static build, and responsive acceptance checks. The final CI workflow invokes many of these checks plus lint, typecheck, build and viewport captures.
+
+## Final verification campaign — observed CI evidence
+
+| Commit / workflow | Observed result | Interpretation |
+|---|---|---|
+| #198 head — Backend CI run 901 | PASS | Backend `npm run check` and production dependency audit completed successfully. |
+| #198 head — Node API CI run 513 | PASS | Node API `npm run check` and syntax validation completed successfully. |
+| #198 head — Projects Center verification run 576 | In progress at snapshot | Lint, typecheck, SEO, sitemap, integrated build/checks and project mobile/desktop dark/light capture steps completed successfully; job had not finalized. |
+| #198 head — Next.js quality run 2071 | In progress at snapshot | Dependency installation/audit, credentials/profile/design/PWA audits, API runtime, security headers, structured data, SEO/sitemap/clean URLs, diaries/admin/static build/certificate/project/navigation/search checks, backend lint, typecheck and build all completed successfully. Responsive screenshot matrix was still running. |
+| #196 head — Next.js quality run 2059 | FAIL | Stopped at `test-admin-static-build`; later steps were skipped. Do not treat later checks as run. |
+| #196 head — Projects Center run 564 | FAIL | Stopped at TypeScript typecheck; later checks were skipped. |
+| #196 head — Backend CI run 889 | PASS | Backend CI passed for that commit. |
+| #196 head — Node API CI run 501 | PASS | Node API CI passed for that commit. |
+
+The #198 quality run was still active when recorded. Its final conclusion, complete screenshot uploads, and any browser acceptance output must be checked again before changing the task status to passed. The #196 failures are retained as historical evidence; they do not prove the newer #198 commit fails, nor do they disappear merely because other PRs pass.
+
+## Data, migration and security release gates
+
+- Production database changes remain prohibited in this execution. No production migration, data write, merge, or deployment was initiated by this run.
+- PR #198 includes migration files 0014, 0017 and 0023–0026; PR #196 reports validation-branch execution of migrations 0014–0026. The earlier migration lineage conflict for 0014–0022 remains unresolved. Do not promote this set to Production until a canonical migration manifest, file/checksum reconciliation against the Production ledger, dependency/order review, isolated fresh-branch replay, schema diff and explicit owner approval are recorded.
+- PR #196 reports Production at 13 ledger rows / 31 public tables and isolated validation at 26 ledger rows / 49 public tables. These are PR-reported snapshots, not independently re-queried during this final run.
+- Role definitions and least-privilege changes are present in the PRs, but authenticated owner/editor/reviewer/read-only acceptance, revoked-session checks, IDOR coverage, private survey/media privacy review and last-owner protection still require a complete security review against the exact release candidate.
+- The Worker proxy implementation is code-reviewed by diff inspection only in this run. Its deployed binding values, actual upstream Vercel routing, end-to-end authenticated session behavior and live API health have not been proven by the CI results listed above.
+
+## Responsive, localization, accessibility and SEO status
+
+- CI for #198 completed project capture steps and was actively executing the bilingual route/theme/viewport matrix. This is evidence of automated capture execution, not a substitute for visual review of the resulting artifacts.
+- The #198 quality workflow had completed the admin 375px/1440px capture, certificate 375px/1440px capture, diaries/homepage mobile capture, About V2 evidence verification, and organization directory/detail matrix across Arabic/English, dark/light and 375px/1440px. The final bilingual content matrix was still in progress.
+- SEO, sitemap, clean URL, navigation and search test steps passed in the observed #198 quality run. Actual search-engine indexing, external search-provider synchronization, analytics correctness in production, and content quality review remain separate operational checks.
+- A full manual WCAG 2.2 AA review, keyboard-only traversal, screen-reader testing, zoom/reflow review and human RTL/LTR visual sign-off are not evidenced by the workflow summaries inspected here.
+
+## Task status at this snapshot
+
+| Workstream | Status | Evidence / remaining gate |
+|---|---|---|
+| Public SEO/search/discovery | Automated checks passed on #198 CI while the run remained active | Search-engine indexing and external-provider synchronization remain unverified. |
+| Admin UI/API implementation | Implemented in draft PRs #196/#198 | Exact-commit CI finalization, API-origin/session E2E and owner acceptance remain. |
+| Security/RBAC/privacy | Partially implemented; not release-approved | Exact permission matrix, IDOR/revocation/privacy tests and human security review remain. |
+| Responsive/themes/locales | Automated capture work largely completed on #198 CI | Final CI result and human visual review remain. |
+| Accessibility | Automated checks are present and CI steps passed where observed | Manual WCAG 2.2 AA and assistive-technology checks remain. |
+| Schema/migrations | Validation-branch changes reported; Production untouched | Migration lineage and promotion review are P0 blockers. |
+| Integrations | Code paths exist for selected integrations | Real credential-backed end-to-end checks and failure/retry/observability checks remain. |
+| Reliability/recovery | Not fully evidenced | Backup/restore rehearsal, rollback rehearsal and operational monitoring remain. |
+| Production release | NOT AUTHORIZED / NOT PERFORMED | Requires final CI, migration review, security acceptance and explicit owner approval. |
+
+## Honest completion estimate
+
+**Estimated engineering implementation progress: 78% (±7 percentage points), not a release-readiness score.** Method: weighted workstream assessment across product surfaces and implementation (35%), API/data/integration implementation (25%), security/privacy controls (15%), automated verification (15%), and operational/release readiness (10%). Implemented draft-PR functionality receives partial credit; CI that is still running receives no final-pass credit; unresolved migration lineage and unverified live integrations reduce the score. The estimate is intentionally below completion because important security, migration, manual acceptance and operational recovery gates remain open.
+
+**Release readiness: NOT READY.** No claim of end-to-end production completion is made.
+
+## Next required actions
+
+1. Re-check the final conclusion and artifacts for #198 workflow runs 576 and 2071 on the exact head SHA.
+2. Fix any exact-commit failure on its owning branch and rerun the affected workflow; do not merge #196/#198 as a substitute for resolving the failures.
+3. Complete the migration lineage reconciliation and isolated replay before requesting any Production migration approval.
+4. Complete authenticated API/session, role/record-level authorization, privacy, upload and Worker proxy E2E tests.
+5. Review all responsive screenshots and complete manual accessibility and RTL/LTR acceptance.
+6. Verify external integrations, backups/restoration and rollback behavior.
+7. Keep all PRs unmerged and all production resources unchanged until the owner explicitly authorizes each release gate.
+
+---
+
+**End of Phase 17 evidence update — canonical roadmap v2.0.0.**
