@@ -459,3 +459,13 @@ body[data-theme="dark"] .workspace-domain-card.active{background:#d4af3718}
 .media-edit-panel h3{margin:0;font-size:16px}
 body[data-theme="dark"] .media-workspace-intro{background:linear-gradient(120deg,#111d2e,#0b1220)}
 @media(max-width:760px){.media-workspace-intro{flex-direction:column}.media-policy{width:100%}.media-list-heading{align-items:flex-start;flex-direction:column}}
+
+/* Sidebar search is part of navigation, not the top toolbar. */
+.sidebar-search{display:grid;grid-template-columns:1fr;gap:6px;margin-top:12px;align-items:stretch;width:100%}
+.sidebar-search input{width:100%;min-width:0;background:#121F30;color:#E8EDF5}
+.sidebar-foot a{color:#D4AF37;text-decoration:none;font-size:11px;margin-inline-start:auto}
+.sidebar-foot #logout{margin-top:8px}
+
+/* The top toolbar is intentionally limited to the single refresh action. */
+.menu-toggle{display:none}
+@media(max-width:760px){.menu-toggle{display:grid;place-items:center;position:fixed;inset-inline-start:16px;bottom:16px;z-index:30;width:48px;height:48px;border:1px solid #D4AF37;border-radius:14px;background:#0B1220;color:#D4AF37;font-size:22px;box-shadow:0 8px 28px rgba(0,0,0,.24)}.menu-toggle:focus-visible{outline:3px solid #D4AF37;outline-offset:3px}}
