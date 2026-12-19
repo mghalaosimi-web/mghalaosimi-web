@@ -120,34 +120,38 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     const checksum = await sha256(bytes);
     const siteUrl = (env.PUBLIC_SITE_URL || (env.VERCEL_ENV === "preview" && env.VERCEL_URL ? "https://" + env.VERCEL_URL : "https://mghalaosimi-web.vercel.app")).replace(/\/+$/, "");
     const publicUrl = detectedType.startsWith("image/") ? siteUrl + "/api/public/media/" + id : null;
-    const row = await q(
-      "INSERT INTO media(id,storage_provider,storage_key,public_url,original_name,mime_type,size_bytes,alt_ar,alt_en,uploaded_by,blob_data) " +
-      "VALUES(?,'postgres',?,?,?,?,?,?,?,?,?) RETURNING id,storage_provider,storage_key,public_url,original_name,mime_type,size_bytes,alt_ar,alt_en,created_at",
-      id, "postgres:" + id, publicUrl, String(file.name || "upload").slice(0, 255), detectedType,
-      file.size, altAr, altEn, current.id, bytes,
-    ).first();
-    if (!row) return fail(500, "MEDIA_UPLOAD_FAILED", "The file could not be stored");
     const metadata = {
       sha256: checksum, detected_mime_type: detectedType, source_url: sourceUrl,
       creator, rights_holder: rightsHolder, license, permission_reference: permissionReference,
       visibility: requestedVisibility,
     };
-    await q(
-      "INSERT INTO media_admin_metadata(media_id,sha256,detected_mime_type,source_url,creator,rights_holder,license,permission_reference,visibility) " +
-      "VALUES(?,?,?,?,?,?,?,?,?)",
-      id, checksum, detectedType, sourceUrl, creator, rightsHolder, license, permissionReference, requestedVisibility,
-    ).run();
-    await q(
-      "INSERT INTO media_asset_revisions(id,asset_group_id,media_id,revision_number,replaces_media_id,checksum_sha256,metadata_snapshot,created_by) " +
-      "VALUES(?,?,?,?,?,?,?::jsonb,?)",
-      crypto.randomUUID(), assetGroupId, id, revisionNumber, replacesMediaId, checksum,
-      JSON.stringify({ ...metadata, original_name: row.original_name, mime_type: detectedType, size_bytes: file.size }), current.id,
-    ).run();
-    await q(
-      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, "upload", "media", id,
-      JSON.stringify({ mime_type: detectedType, size_bytes: file.size, sha256: checksum, visibility: requestedVisibility }),
-    ).run();
+    const mediaInsert = q(
+      "INSERT INTO media(id,storage_provider,storage_key,public_url,original_name,mime_type,size_bytes,alt_ar,alt_en,uploaded_by,blob_data) " +
+      "VALUES(?,'postgres',?,?,?,?,?,?,?,?,?) RETURNING id,storage_provider,storage_key,public_url,original_name,mime_type,size_bytes,alt_ar,alt_en,created_at",
+      id, "postgres:" + id, publicUrl, String(file.name || "upload").slice(0, 255), detectedType,
+      file.size, altAr, altEn, current.id, bytes,
+    );
+    const batch = await q.batch([
+      mediaInsert,
+      q(
+        "INSERT INTO media_admin_metadata(media_id,sha256,detected_mime_type,source_url,creator,rights_holder,license,permission_reference,visibility) " +
+        "VALUES(?,?,?,?,?,?,?,?,?)",
+        id, checksum, detectedType, sourceUrl, creator, rightsHolder, license, permissionReference, requestedVisibility,
+      ),
+      q(
+        "INSERT INTO media_asset_revisions(id,asset_group_id,media_id,revision_number,replaces_media_id,checksum_sha256,metadata_snapshot,created_by) " +
+        "VALUES(?,?,?,?,?,?,?::jsonb,?)",
+        crypto.randomUUID(), assetGroupId, id, revisionNumber, replacesMediaId, checksum,
+        JSON.stringify({ ...metadata, original_name: String(file.name || "upload").slice(0, 255), mime_type: detectedType, size_bytes: file.size }), current.id,
+      ),
+      q(
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
+        crypto.randomUUID(), current.id, "upload", "media", id,
+        JSON.stringify({ mime_type: detectedType, size_bytes: file.size, sha256: checksum, visibility: requestedVisibility }),
+      ),
+    ]);
+    const row = batch?.[0]?.results?.[0] ?? null;
+    if (!row) return fail(500, "MEDIA_UPLOAD_FAILED", "The file could not be stored");
     return out({ ...row, ...metadata, asset_group_id: assetGroupId, revision_number: revisionNumber, replaces_media_id: replacesMediaId, reference_count: 0, lifecycle_state: "active" }, 201);
   }
 
@@ -173,14 +177,20 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     const id = decodeURIComponent(restoreMatch[1]);
     const before = await q("SELECT m.id,meta.lifecycle_state,meta.visibility FROM media m LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id WHERE m.id=?", id).first();
     if (!before) return fail(404, "MEDIA_NOT_FOUND", "Media not found");
-    const row = await q(
-      "INSERT INTO media_admin_metadata(media_id,lifecycle_state,visibility,archived_at,updated_at) VALUES(?,'active','private',NULL,?) ON CONFLICT(media_id) DO UPDATE SET lifecycle_state='active',visibility='private',archived_at=NULL,updated_at=excluded.updated_at RETURNING media_id,lifecycle_state,visibility",
-      id, new Date().toISOString(),
-    ).first();
-    await q(
-      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, "restore", "media", id, JSON.stringify(before), JSON.stringify(row),
-    ).run();
+    const restoredAt = new Date().toISOString();
+    const restored = await q.batch([
+      q(
+        "INSERT INTO media_admin_metadata(media_id,lifecycle_state,visibility,archived_at,updated_at) VALUES(?,'active','private',NULL,?) ON CONFLICT(media_id) DO UPDATE SET lifecycle_state='active',visibility='private',archived_at=NULL,updated_at=excluded.updated_at RETURNING media_id,lifecycle_state,visibility",
+        id, restoredAt,
+      ),
+      q(
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
+        crypto.randomUUID(), current.id, "restore", "media", id, JSON.stringify(before),
+        JSON.stringify({ media_id: id, lifecycle_state: "active", visibility: "private" }),
+      ),
+    ]);
+    const row = restored?.[0]?.results?.[0] ?? null;
+    if (!row) return fail(500, "MEDIA_RESTORE_FAILED", "Media could not be restored");
     return out({ success: true, media: row });
   }
 
@@ -222,23 +232,33 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     }
     const before = await q("SELECT m.id,m.alt_ar,m.alt_en,meta.* FROM media m LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id WHERE m.id=? LIMIT 1", id).first();
     if (!before) return fail(404, "MEDIA_NOT_FOUND", "Media not found");
+    const statements = [];
+    const now = new Date().toISOString();
     if (Object.keys(values).some((key) => key === "alt_ar" || key === "alt_en")) {
-      await q("UPDATE media SET alt_ar=?,alt_en=? WHERE id=?", Object.prototype.hasOwnProperty.call(values, "alt_ar") ? values.alt_ar : before.alt_ar, Object.prototype.hasOwnProperty.call(values, "alt_en") ? values.alt_en : before.alt_en, id).run();
+      statements.push(q(
+        "UPDATE media SET alt_ar=?,alt_en=? WHERE id=?",
+        Object.prototype.hasOwnProperty.call(values, "alt_ar") ? values.alt_ar : before.alt_ar,
+        Object.prototype.hasOwnProperty.call(values, "alt_en") ? values.alt_en : before.alt_en, id,
+      ));
     }
     const metadataKeys = Object.keys(values).filter((key) => !["alt_ar", "alt_en"].includes(key));
     if (metadataKeys.length) {
       const columns = metadataKeys.map((key) => key + "=?").join(",");
-      await q(
+      statements.push(q(
         "INSERT INTO media_admin_metadata(media_id," + metadataKeys.join(",") + ") VALUES(?," + metadataKeys.map(() => "?").join(",") + ") " +
         "ON CONFLICT(media_id) DO UPDATE SET " + columns + ",updated_at=?",
-        id, ...metadataKeys.map((key) => values[key]), ...metadataKeys.map((key) => values[key]), new Date().toISOString(),
-      ).run();
+        id, ...metadataKeys.map((key) => values[key]), ...metadataKeys.map((key) => values[key]), now,
+      ));
     }
-    const after = await q("SELECT m.id,m.alt_ar,m.alt_en,meta.* FROM media m LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id WHERE m.id=? LIMIT 1", id).first();
-    await q(
+    const afterSnapshot = { ...before, ...values, updated_at: now };
+    statements.push(q(
       "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, "update", "media", id, JSON.stringify(before), JSON.stringify(after),
-    ).run();
+      crypto.randomUUID(), current.id, "update", "media", id, JSON.stringify(before), JSON.stringify(afterSnapshot),
+    ));
+    statements.push(q("SELECT m.id,m.alt_ar,m.alt_en,meta.* FROM media m LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id WHERE m.id=? LIMIT 1", id));
+    const updated = await q.batch(statements);
+    const after = updated?.[updated.length - 1]?.results?.[0] ?? null;
+    if (!after) return fail(500, "MEDIA_UPDATE_FAILED", "Media metadata could not be updated");
     return out(after);
   }
 
@@ -258,16 +278,22 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     if (Number(references?.count || 0) > 0) {
       return fail(409, "MEDIA_IN_USE", "This file is still referenced by published or draft content. Replace or detach those references before archiving it.");
     }
-    const row = await q(
-      "INSERT INTO media_admin_metadata(media_id,visibility,lifecycle_state,archived_at,updated_at) VALUES(?,'private','archived',?,?) " +
-      "ON CONFLICT(media_id) DO UPDATE SET visibility='private',lifecycle_state='archived',archived_at=excluded.archived_at,updated_at=excluded.updated_at " +
-      "RETURNING media_id,visibility,lifecycle_state,archived_at",
-      id, new Date().toISOString(), new Date().toISOString(),
-    ).first();
-    await q(
-      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, "archive", "media", id, JSON.stringify(before), JSON.stringify(row),
-    ).run();
+    const archivedAt = new Date().toISOString();
+    const archivedSnapshot = { media_id: id, visibility: "private", lifecycle_state: "archived", archived_at: archivedAt };
+    const archived = await q.batch([
+      q(
+        "INSERT INTO media_admin_metadata(media_id,visibility,lifecycle_state,archived_at,updated_at) VALUES(?,'private','archived',?,?) " +
+        "ON CONFLICT(media_id) DO UPDATE SET visibility='private',lifecycle_state='archived',archived_at=excluded.archived_at,updated_at=excluded.updated_at " +
+        "RETURNING media_id,visibility,lifecycle_state,archived_at",
+        id, archivedAt, archivedAt,
+      ),
+      q(
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
+        crypto.randomUUID(), current.id, "archive", "media", id, JSON.stringify(before), JSON.stringify(archivedSnapshot),
+      ),
+    ]);
+    const row = archived?.[0]?.results?.[0] ?? null;
+    if (!row) return fail(500, "MEDIA_ARCHIVE_FAILED", "Media could not be archived");
     return out({ success: true, media: row });
   }
 
