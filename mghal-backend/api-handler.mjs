@@ -45,6 +45,7 @@ export default {
   const out=(data,status=200)=>Response.json(data,{status,headers});
   const fail=(status,code,message)=>out({error:{code,message}},status);
   const q=(sql,...params)=>env.DB.prepare(sql).bind(...params);
+  q.batch=(statements)=>env.DB.batch(statements);
   const hash=async value=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
   const constantTimeEqual=(a,b)=>{if(typeof a!=="string"||typeof b!=="string"||a.length!==b.length)return false;let difference=0;for(let i=0;i<a.length;i++)difference|=a.charCodeAt(i)^b.charCodeAt(i);return difference===0};
   const json=async()=>{try{return await request.json()}catch{return null}};
