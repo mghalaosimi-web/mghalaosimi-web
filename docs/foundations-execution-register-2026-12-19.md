@@ -35,6 +35,8 @@
 
 The active Worker source SHA matches the repository file exactly; the asset bundle version remains a separate deployment artifact and was not independently hash-compared.
 
+The active Worker script SHA exactly matches the repository's `cloudflare/admin-worker.mjs` blob SHA (`e86b9bf0e60c5ffbb0f27a11c50eefc712c9be5a`). The static asset bundle is a separate deployment artifact and was not independently hash-compared.
+
 A production deployment was attempted once for the verified main SHA. Vercel rejected it with HTTP 402, `api-deployments-free-per-day`, and a 24-hour retry window. The CLI fallback was inspected but the sandbox was logged out of Vercel. No deployment was created and no account/billing settings were changed.
 
 ## 3. Database and migration state
@@ -53,7 +55,7 @@ See [Production Data Dictionary](database/PRODUCTION_DATA_DICTIONARY_2026-12-20.
 
 | Task ID | Phase | Work package | Status | Exit evidence / remaining work |
 |---|---:|---|---|---|
-| MGHAL-P0-001 | 0 | Freeze main, Production, deployment, and DB baseline | IN_PROGRESS | Main SHA, deployment SHA, schema, and ledger captured. The 213-ref GitHub branch inventory is complete; attach the backup/restore reference evidence and complete the restore drill. |
+| MGHAL-P0-001 | 0 | Freeze main, Production, deployment, DB, and branch baseline | IN_PROGRESS | Main SHA, deployment SHA, schema, ledger, and full 213-ref ancestry inventory captured. A ready backup branch exists; restore drill and RPO/RTO evidence remain pending. |
 | MGHAL-P0-002 | 0 | Reconcile Phase 0 evidence PR #164 | IN_PROGRESS | PR #164 is 113 commits ahead / 266 behind main and contains 21 files. Do not merge wholesale; extract only current, unique evidence after checking its source timestamps. |
 | MGHAL-P1-001 | 1 | Consolidate product requirements and seven-domain architecture | IN_PROGRESS | Canonical roadmap is in main. PR #170 is a one-file architecture specification, 1 commit ahead / 262 behind; review for unique value before integrating. |
 | MGHAL-P1-002 | 1 | Define canonical entity identity, lifecycle, visibility, provenance | IN_PROGRESS | Roadmap and current admin records establish parts of the contract. Complete a field-level ownership/source-of-truth matrix and bilingual completeness rules. |
