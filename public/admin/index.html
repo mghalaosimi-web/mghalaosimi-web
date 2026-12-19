@@ -10,7 +10,7 @@
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="/" aria-label="M.GH.AL">M.GH.AL <small>UNIFIED CONTROL CENTER</small></a>
     <button id="sidebar-close" class="sidebar-close" type="button" aria-label="إغلاق القائمة">×</button>
-    <div class="sidebar-intro"><span class="side-label">مركز إدارة المنظومة</span><p>إدارة المحتوى والبيانات والتفاعل والصلاحيات من مكان واحد.</p></div>
+    <div class="sidebar-intro"><span class="side-label">مركز إدارة المنظومة</span><p>إدارة المحتوى والبيانات والتفاعل والصلاحيات من مكان واحد.</p><label class="admin-search sidebar-search"><span>بحث في الأقسام</span><input id="admin-search" type="search" placeholder="ابحث في أقسام الإدارة…" autocomplete="off"></label></div>
     <nav id="nav" aria-label="التنقل الإداري">
       <div class="nav-group"><span class="nav-group-title">الرئيسية</span><button class="nav-item active" data-view="dashboard"><span class="nav-icon">01</span>لوحة المعلومات</button></div>
       <div class="nav-group"><span class="nav-group-title">الهوية والمحتوى</span>
@@ -51,20 +51,17 @@
         <button class="nav-item" data-view="analytics"><span class="nav-icon">18</span>التحليلات</button><button class="nav-item" data-view="seo"><span class="nav-icon">19</span>الفهرسة وSEO</button>
       </div>
     </nav>
-    <div class="sidebar-foot"><span class="status-dot"></span><span>حالة اتصال API</span><strong id="api-status">جارٍ الفحص</strong></div>
+    <div class="sidebar-foot"><span class="status-dot"></span><span>حالة اتصال API</span><strong id="api-status">جارٍ الفحص</strong><a href="/" target="_blank" rel="noopener">عرض الموقع ↗</a><button id="logout" class="btn btn-light hidden" type="button">تسجيل الخروج</button></div>
   </aside>
   <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
   <main id="main-content" class="main">
     <header class="topbar">
-      <button id="menu" class="icon-btn menu-toggle" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
       <div class="page-heading"><span class="eyebrow">M.GH.AL / CENTRAL ADMINISTRATION</span><h1 id="page-title">لوحة المعلومات</h1></div>
       <div class="top-actions">
-        <label class="admin-search"><span>بحث</span><input id="admin-search" type="search" placeholder="ابحث في أقسام الإدارة…" autocomplete="off"></label>
-        <button id="nav-back" class="btn btn-light refresh-btn" type="button" aria-label="الرجوع">رجوع</button><button id="nav-forward" class="btn btn-light refresh-btn" type="button" aria-label="التقدم">تقدم</button><button id="theme-toggle" class="btn btn-light refresh-btn" type="button">الوضع الداكن</button><button id="refresh-view" class="btn btn-light refresh-btn" type="button">تحديث البيانات</button>
-        <a href="/" target="_blank" rel="noopener">عرض الموقع ↗</a>
-        <button id="logout" class="btn btn-light hidden">تسجيل الخروج</button>
+        <button id="refresh-view" class="btn btn-light refresh-btn" type="button" aria-label="تحديث القسم الحالي">تحديث البيانات</button>
       </div>
     </header>
+    <button id="menu" class="icon-btn menu-toggle" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
     <section id="auth-panel" class="auth-wrap">
       <div class="auth-card">
         <div class="auth-mark">M.GH.AL</div><span class="eyebrow">SECURE OWNER ACCESS</span><h2 id="auth-title">تسجيل دخول الإدارة</h2><p id="auth-copy">استخدم حساب الإدارة المعتمد للوصول إلى مركز التحكم الموحد.</p>
