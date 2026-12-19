@@ -204,8 +204,8 @@ function adminCrudDb(permissions: string[] = []) {
               if (sql.includes("SELECT u.id,u.email FROM admin_sessions")) return { id: "admin-1", email: "admin@example.test" };
               if (sql.includes("SELECT 1 FROM admin_user_roles")) return permissions.includes(String(params[1])) ? { ok: 1 } : null;
               if (sql.includes("FROM projects WHERE id=?")) return { id: "project-1", slug: "waynah", name: "WAYNAH", status: "Experimental" };
-              if (sql.startsWith("INSERT INTO projects")) return { id: params[0], slug: params[1], name: params[2], status: params[3] };
-              if (sql.startsWith("UPDATE projects SET")) return { id: params[params.length - 1], status: params[0] };
+              if (sql.includes("WITH created AS (INSERT INTO projects")) return { id: params[0], slug: params[1], name: params[2], status: params[3] };
+              if (sql.includes("WITH prior AS (SELECT") && sql.includes("UPDATE projects AS target")) return { id: params[0], status: params[1] };
               if (sql.includes("FROM media WHERE id=?")) return { id: params[0], original_name: "brand-mark.webp" };
               if (sql.includes("FROM media m LEFT JOIN media_admin_metadata")) return { id: params[0], original_name: "brand-mark.webp", lifecycle_state: "active", visibility: "private" };
               if (sql.includes("SELECT (SELECT COUNT(*) FROM projects WHERE cover_media_id=?")) return { count: 0 };
