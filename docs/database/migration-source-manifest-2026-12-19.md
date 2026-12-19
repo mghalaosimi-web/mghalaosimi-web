@@ -91,3 +91,20 @@ The Production ledger was queried read-only on 2026-12-19. It contains 13 identi
 7. The existing validation branch is already at 0026 and cannot substitute for a clean upgrade rehearsal. No existing Neon branch was deleted or altered to make room for another branch.
 
 **Decision:** Phase 4 remains open. Preserve every historical artifact; do not replay, rename, rewrite, or consolidate migrations; do not execute Production DDL or data writes. The next safe evidence step is to recover the exact historical deployment/execution records for 0002–0006 and verify the operational runner used for 0007–0013 before designing a canonical forward-only migration process.
+
+
+## Superseding Production reconciliation update — 2026-12-19
+
+The Production baseline figures and statements above are historical snapshots and are superseded by this section. The user directed a single operational database and explicitly approved deletion of the archived Neon branch; the reconciliation was therefore performed directly on official Production branch `br-morning-cherry-b9l25msz`, with no new Neon branch created.
+
+Current read-back from Neon confirms:
+- Production ledger: **26 entries**, identifiers `0001–0026`.
+- Production public base tables: **49**.
+- Schema comparison against validation branch `br-raspy-band-b9ng2i52`: **empty diff**.
+- Production RBAC counts: owner 21, administrator 15, editor 12, analyst 6, reviewer 4, read_only 3.
+- Reviewed public content row counts match validation across 15 tables. A 24-table JSON content comparison found 16 exact matches; the other 8 match after excluding natural `created_at` / `updated_at` differences.
+- Nine admin/media tables are present and empty.
+
+**Execution provenance caveat:** Production was reconciled using reviewed DDL and SQL statements executed transactionally, then the migration ledger was reconciled with descriptive labels. This is not a byte-for-byte attestation that every original migration file was replayed unchanged. The historical `0001–0013` executed-byte lineage and a canonical checksum-enforcing migration runner remain unresolved. Do not represent the descriptive ledger labels as cryptographic checksums.
+
+The manifest JSON now records Production reconciliation status and explicitly preserves this caveat. This update supersedes earlier statements that Production had 13 migrations / 31 tables or had no writes. No PR merge, Vercel Production deployment, or Worker redeployment has occurred.
