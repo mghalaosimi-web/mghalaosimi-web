@@ -498,7 +498,7 @@ if(path==="/api/diaries"&&method==="POST"){
    if(actorRole?.name!=="owner")return fail(403,"FORBIDDEN","Only the owner may change administrative roles");
    const id=path.split("/")[4],b=await json();
    if(id===current.id)return fail(409,"SELF_ROLE_CHANGE_DENIED","You cannot change your own role");
-   if(!["editor","analyst"].includes(b?.role))return fail(400,"VALIDATION_ERROR","Only editor or analyst roles may be assigned here");
+   if(!["editor","analyst","administrator","reviewer","read_only"].includes(b?.role))return fail(400,"VALIDATION_ERROR","Unsupported administrative role");
    const assignableRole=await q("SELECT id FROM roles WHERE name=?",b.role).first();if(!assignableRole)return fail(409,"ROLE_NOT_CONFIGURED","The requested role is not configured");
    const target=await q("SELECT u.id,r.name role FROM admin_users u LEFT JOIN admin_user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id WHERE u.id=? LIMIT 1",id).first();
    if(!target)return fail(404,"NOT_FOUND","User not found");
