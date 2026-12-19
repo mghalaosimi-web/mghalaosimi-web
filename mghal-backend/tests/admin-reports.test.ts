@@ -65,7 +65,7 @@ describe("privacy-aware admin exports", () => {
     const response = await api.call("?resource=admin_records&format=json");
     expect(response?.status).toBe(200);
     const select = api.calls.find((call) => call.sql.includes("FROM admin_records"));
-    expect(select?.sql).toContain("visibility='public' AND status='published' AND published_at IS NOT NULL AND published_at<=");
+    expect(select?.sql).toContain("visibility='public' AND status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)");
     expect(typeof select?.params[0]).toBe("string");
     expect(Number.isFinite(Date.parse(String(select?.params[0])))).toBe(true);
   });
