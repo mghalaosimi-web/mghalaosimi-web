@@ -20,7 +20,7 @@ const mediaRow = {
 function harness({ permissions = ["content.read", "media.manage"], referenceCount = 0, latestRevision = null, batchFailureAt = -1 }: { permissions?: string[]; referenceCount?: number; latestRevision?: { asset_group_id: string; revision_number: number; media_id: string } | null; batchFailureAt?: number } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   let committedBatches = 0;
-  const q: any = (sql: string, ...params: unknown[]) => {
+  const q = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
     return {
       sql,
@@ -39,7 +39,7 @@ function harness({ permissions = ["content.read", "media.manage"], referenceCoun
       async run() { return { success: true, meta: { changes: 1 } }; },
     };
   };
-  q.batch = async (statements: Array<{ sql: string; params: unknown[] }>) => {
+  Object.assign(q, { batch: async (statements: Array<{ sql: string; params: unknown[] }>) => {
     const batchNumber = committedBatches + 1;
     if (batchFailureAt === batchNumber) throw new Error("simulated transactional batch failure");
     const results = statements.map((statement) => {
@@ -52,7 +52,7 @@ function harness({ permissions = ["content.read", "media.manage"], referenceCoun
     });
     committedBatches += 1;
     return results;
-  };
+  } });
   const can = async (permission: string) => permissions.includes(permission);
   const out = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Access-Control-Allow-Origin": "https://site.example" } });
   const fail = (status: number, code: string, message: string) => out({ error: { code, message } }, status);
