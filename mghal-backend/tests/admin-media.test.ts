@@ -117,6 +117,24 @@ describe("admin media governance service", () => {
     expect(metadata?.params[8]).toBe("private");
   });
 
+  it("defaults newly uploaded media to private unless visibility is explicitly selected", async () => {
+    const api = harness();
+    const form = new FormData();
+    form.append("file", new File([new Uint8Array([
+      0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+      0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+      0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+      0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
+    ])], "private.png", { type: "image/png" }));
+    form.append("alt_ar", "صورة خاصة");
+    form.append("alt_en", "Private image");
+    const response = await api.call("/api/admin/media", "POST", new Request("https://api.example.test/api/admin/media", { method: "POST", body: form }));
+    expect(response?.status).toBe(201);
+    const metadata = api.calls.find((call) => call.sql.includes("INSERT INTO media_admin_metadata"));
+    expect(metadata?.params[8]).toBe("private");
+    expect(api.calls.find((call) => call.sql.includes("INSERT INTO audit_logs"))?.params[6]).toContain('"visibility":"private"');
+  });
+
   it("adds a new immutable revision to the existing asset group", async () => {
     const api = harness({ latestRevision: { asset_group_id: "media-group-1", revision_number: 2, media_id: "media-old" } });
     const form = new FormData();
