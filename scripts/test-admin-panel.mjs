@@ -116,3 +116,7 @@ assert.match(apiHandler,/"status_change","admin_user"/,'admin account status cha
 
 assert.match(apiHandler,/if\(name===\"articles\"&&!data\.status\)data\.status=\"Published\"/,'article creation must default to publication unless an explicit state is selected');
 assert.match(js,/\['status','الحالة','select',true,\['Published','Draft','Scheduled','Archived'\]\]/,'article editor must default to the published state');
+
+
+execFileSync(process.execPath,['--test','mghal-backend/node/tests/admin-worker-proxy.node-test.mjs'],{stdio:'inherit'});
+console.log('Cloudflare Worker proxy origin, cookie, upstream failure and security-header checks passed.');
