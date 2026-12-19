@@ -75,3 +75,32 @@ Read-only Neon queries confirmed:
 **NOT READY FOR PRODUCTION.**
 
 Do not merge or promote PR #196 yet: the Vercel-connected main branch is the Production API deployment source, and merging the candidate before its required Production schema exists would expose incomplete admin API functionality. No Production migration, merge, or Production deployment was performed in this review.
+
+
+## Superseding live status — Production database reconciled
+
+This section supersedes earlier Production database figures and migration statements in this document.
+
+### Database state, read back from Neon
+- Official Production branch: `br-morning-cherry-b9l25msz`.
+- Migration ledger: **26 entries (0001–0026)**.
+- Public base tables: **49**.
+- Schema comparison against validation branch `br-raspy-band-b9ng2i52`: empty diff.
+- RBAC permission counts match validation: owner 21, administrator 15, editor 12, analyst 6, reviewer 4, read_only 3.
+- Fifteen public catalog/content table row counts match validation. Twenty-four-table content hash comparison confirms 16 exact matches and 8 matches after excluding timestamps naturally changed by seed execution.
+- Nine admin/media tables are present and empty.
+
+### What was performed
+Reviewed DDL and migration SQL statements were executed transactionally on the official Production branch. Public catalog, identity, credentials, learning progress, skill/project reconciliation and RBAC were applied. No new Neon branch was created. The previously approved archived branch was deleted to clear the Neon branch limit.
+
+### Important provenance limitation
+This was a direct database reconciliation, not a byte-for-byte replay attestation of all source migration files. The Production ledger labels for 0014–0026 are descriptive labels, not proven cryptographic checksums. Historical 0001–0013 executed-byte provenance and a canonical checksum/locking migration runner remain unresolved. The manifest has been updated to make this explicit.
+
+### Remaining release gates
+1. Exact-head GitHub Actions must complete; Node API CI and Backend CI are already green, Projects Center verification has been rerun after cancellation, and Next.js quality checks remain in progress at this update.
+2. Candidate API must be tested against the reconciled Production schema using a safe, authenticated owner session. Preview remains SSO-protected and Vercel deployment quota has prevented a fresh candidate deployment.
+3. Finish backup/restore and rollback rehearsals.
+4. Complete manual keyboard, screen-reader and WCAG 2.2 AA acceptance.
+5. Deploy the candidate API to Vercel Production, then verify and coordinate the Cloudflare Worker upstream only after the preceding gates pass.
+
+**Release status: NOT READY for Production promotion.** The database is now reconciled; the remaining blockers are application verification, recovery proof, accessibility, and deployment quota/authenticated acceptance. No PR merge, Vercel Production deployment, or Worker redeployment has occurred.
