@@ -56,3 +56,19 @@ The exact verified sandbox source revision `dfa7fe3...` includes subsequent docu
 - Backup/restore and rollback rehearsals, accessibility acceptance, canonical migration runner/provenance, and safe Production migration sequencing remain release gates.
 
 **Decision:** code/build verification is substantially stronger, but Production release remains NOT READY until the live-system and database recovery gates above are closed.
+
+
+## Live API smoke test against the Neon validation branch
+
+The Node API server was started in the isolated sandbox using the `mghal_app_runtime` role and the validation branch connection only. The connection string was passed as an ephemeral process environment variable and was not written into the repository or logs.
+
+| Request | Result | Interpretation |
+|---|---|---|
+| `GET /ready` | `200`, database `connected` | Node runtime reached the PostgreSQL validation branch. |
+| `GET /api/admin/records` without bearer token | `401 UNAUTHENTICATED` | Admin handler requires an authenticated session. |
+| `GET /api/admin/reports/export?resource=certificates&format=csv` without bearer token | `401 UNAUTHENTICATED` | Export route is behind the same authentication boundary. |
+| `GET /api/admin/media` without bearer token | `401 UNAUTHENTICATED` | Media route is behind the same authentication boundary. |
+| Same admin request with configured allowed Origin | `401` with matching `Access-Control-Allow-Origin` | Allowed-origin response proceeds to authentication. |
+| Same admin request with `Origin: https://evil.example` | `403 ORIGIN_DENIED` | Untrusted browser origin is rejected. |
+
+All requests were read-only GETs. No admin record, media, report, audit event, session, or permission was written. This validates the real Node-to-PostgreSQL connection and the unauthenticated/origin guards on the validation branch only. It does not constitute an authenticated owner-session or Worker-to-Vercel end-to-end test.
