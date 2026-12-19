@@ -1,4 +1,5 @@
 import SiteEditorialDepth from '../components/SiteEditorialDepth';
+import PublishedResearch from './PublishedResearch';
 import type {Metadata} from 'next';
 import {cookies} from 'next/headers';
 import Link from 'next/link';
@@ -210,6 +211,8 @@ export default async function ResearchPage(){
         </a>
       </div>
     </section>
+
+    <PublishedResearch locale={en?'en':'ar'}/>
 
     <aside className="rs-authorship-note">
       <div className="rs-note-icon"><Fingerprint/></div>
