@@ -73,6 +73,7 @@ try{
     const dashboardOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
     assert.equal(dashboardOverflow,false,'Authenticated dashboard must not overflow horizontally at '+viewport.id+'px.');
     await page.screenshot({path:output+'/admin-dashboard-'+viewport.id+'.png',fullPage:true,animations:'disabled'});
+    if(viewport.id==='375')await page.locator('#menu').click();
     await page.locator('#nav [data-view="users"]').click();
     await page.waitForSelector('#admin-session-table tbody tr',{timeout:5000});
     assert.equal(await page.locator('#admin-session-table tbody tr').count(),2,'Owner workspace must render current and other active sessions.');
