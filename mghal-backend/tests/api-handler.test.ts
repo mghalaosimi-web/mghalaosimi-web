@@ -8,6 +8,7 @@ const digest = async (value: string) => {
 };
 
 function fakeDb(bootstrapHash = "", adminUserCount = 0, mediaRecord: { blob_data: Uint8Array; mime_type: string } | null = null, publishedCertificateReference = true, publishedImageReference = true, captureMediaQuery?: (sql: string) => void) {
+  const batchCalls: string[][] = [];
   return {
     prepare(sql: string) {
       return {
@@ -32,7 +33,11 @@ function fakeDb(bootstrapHash = "", adminUserCount = 0, mediaRecord: { blob_data
         },
       };
     },
-    async batch() { return [{ meta: { changes: 1 } }, { meta: { changes: 1 } }, { meta: { changes: 1 } }]; },
+    async batch(statements: Array<{ sql: string }>) {
+      batchCalls.push(statements.map((statement) => statement.sql));
+      return [{ meta: { changes: 1 } }, { meta: { changes: 1 } }, { meta: { changes: 1 } }, { meta: { changes: 1 } }];
+    },
+    batchCalls,
   };
 }
 
@@ -446,15 +451,19 @@ describe("Vercel API handler security contract", () => {
     expect(calls).toHaveLength(2);
   });
 
-  it("creates the first owner only through the one-time bootstrap token", async () => {
+  it("creates the first owner only through the one-time bootstrap token and serializes concurrent setup attempts", async () => {
     const token = "test-bootstrap-token-with-enough-entropy-0001";
+    const db = fakeDb(await digest(token));
     const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/bootstrap", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token, email: "owner@example.test", displayName: "Platform Owner", password: "a-very-long-test-password-12345" }),
-    }), { DB: fakeDb(await digest(token)), OWNER_BOOTSTRAP_TOKEN: token } as never);
+    }), { DB: db, OWNER_BOOTSTRAP_TOKEN: token } as never);
     expect(response.status).toBe(201);
     expect(await response.json()).toMatchObject({ success: true });
+    expect(db.batchCalls).toHaveLength(1);
+    expect(db.batchCalls[0][0]).toContain("pg_advisory_xact_lock");
+    expect(db.batchCalls[0]).toHaveLength(4);
   });
 
   it("keeps first-owner bootstrap unavailable when the server-side bootstrap secret is missing", async () => {
