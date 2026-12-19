@@ -3,12 +3,13 @@ import { resolve } from 'node:path';
 
 const root = process.cwd();
 const output = resolve(root, process.env.MGHAL_ADMIN_OUTPUT_DIR || '.cloudflare/admin-dist');
-const configuredApiBase = process.env.MGHAL_ADMIN_API_BASE || 'https://mghalaosimi-web.vercel.app';
+const configuredApiBase = process.env.MGHAL_ADMIN_API_BASE || '';
 
 function validateApiBase(value) {
+  if (value === '') return ''; // Empty means same-origin; Cloudflare Worker proxies /api/* to Vercel.
   let parsed;
   try { parsed = new URL(value); }
-  catch { throw new Error('MGHAL_ADMIN_API_BASE must be a valid absolute HTTPS origin.'); }
+  catch { throw new Error('MGHAL_ADMIN_API_BASE must be a valid absolute HTTPS origin when explicitly configured.'); }
 
   if (parsed.protocol !== 'https:' || parsed.username || parsed.password ||
       parsed.pathname !== '/' || parsed.search || parsed.hash) {
