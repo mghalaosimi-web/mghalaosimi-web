@@ -25,7 +25,7 @@ Verified directly against the current Production branch using catalog queries an
 - `articles`: 0 rows.
 - `media`: 0 rows.
 - Existing `media` schema stores bytes in PostgreSQL `BYTEA`; metadata includes storage provider/key, MIME type, size, localized alt text, uploader and creation timestamp.
-- Existing media API accepts JPEG, PNG, WebP, SVG and PDF up to 1.5 MiB; current upload authorization is `content.write`. Video upload is not implemented.
+- The modular admin media API accepts JPEG, PNG, WebP, sanitized SVG and PDF up to 1.5 MiB. Uploads require the dedicated `media.manage` permission; new files default to private visibility. Public delivery is limited to approved media types linked to published content. Video upload is not implemented.
 
 No Production row, schema, setting, migration ledger entry, or deployment was changed during this audit.
 
@@ -92,13 +92,26 @@ The following roadmap capabilities remain incomplete or are not proven as full C
 - Confirm static admin assets remain noindex and API routes remain on the existing backend origin.
 - Prepare one consolidated Cloudflare Worker release only after acceptance. Production migration and final deployment remain separate gated actions.
 
-## 6. Current work state
+## 6. Current work state — post-approval execution
 
-- GitHub implementation branch created from `main`: `feat/admin-master-roadmap-v2-2026-12-19`.
-- Neon validation branch created from current Production `main`: `br-raspy-band-b9ng2i52`.
-- Migrations 0014–0023 were executed only on the new isolated validation branch. The branch now has 23 ledger rows and 48 public base tables; Production remains at 13 rows and 31 tables.
-- Migration 0023 adds the structured domain-record model, relation links, revision snapshots, private survey responses, export-job tracking, localization entries, media rights metadata and media revision lineage.
-- A protected API service for structured records, relations, revisions, archive/restore, and owner-only survey-response reads has been added on the feature branch, with Vitest coverage authored. CI execution is still pending.
-- A new responsive workspace client exposes 11 specialized domains from one navigation workspace, with bilingual fields, publication/visibility controls, JSON payloads, edit, archive, restore, revision history and survey-response inspection. Static bundle and browser acceptance tests were updated; execution is pending.
-- No Production migration or deployment was performed.
-- This audit is evidence and sequencing, not a claim that all 20 domains or all media workflows are already complete.
+- Unified implementation PR: [#196](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/196), draft and not merged. Working branch: `feat/admin-master-roadmap-v2-2026-12-19`.
+- The PR contains the new structured workspace API, media-governance API, privacy-aware exports, bilingual localization, reversible archive/restore, organization/institution catalog editors, the expanded role matrix, and responsive administration UI changes.
+- The administration navigation now exposes 28 sections. The unified structured workspace covers 11 domains: academic, contributions, project operations, events, teams, surveys, research, calendar, goals, localization and operations. Organization/institution/repository records and résumé/profile-link catalogs are exposed through their own editors.
+- New structured records publish by default after validation unless the owner explicitly chooses draft/scheduled/private state. Updates use optimistic version checks, revision snapshots and audit records. Archive/restore is reversible; legacy archive and restore operations use transactional batches.
+- Media management includes file-signature checks, safe SVG rejection rules, bilingual alt text, source/rights/license fields, private-by-default visibility, revision lineage, reference-aware archive and restore. Current storage remains PostgreSQL `BYTEA` with a 1.5 MiB cap. Video and larger-file upload are not supported. Neon object storage is available on the isolated branch but has not been provisioned or wired into the admin upload path.
+- The role matrix on the isolated validation branch contains owner, administrator, editor, reviewer, analyst and read_only. Administrator has operational permissions, reviewer has read/review permissions, read_only has read/analytics permissions, and only the owner may change assigned roles.
+- Neon validation branch `admin-master-roadmap-validation-2026-12-19` (`br-raspy-band-b9ng2i52`): 25 migration ledger rows, 49 public base tables, six roles. New domain tables contain zero records; no synthetic user/content records were added.
+- Production branch `main` (`br-morning-cherry-b9l25msz`) remains at 13 migration ledger rows and 31 public base tables. Read-only baseline remains: 21 projects, 33 certificates, 19 daily posts, 0 articles and 0 media rows. No Production migration or data write has been performed.
+- Backend CI passed on commit `05f383565877e3a927993c2c5842a2f966bf6a8a`. The latest combined verification for the exact current branch commit is still running; do not treat earlier passing runs as final evidence for later commits.
+- The PR's Vercel status check reported the deployment rate limit. No manual Vercel/Render deployment was initiated. Cloudflare Worker Version 10 remains the stable deployed admin bundle; no new Cloudflare deployment was made.
+- The browser acceptance workflow is capturing mobile/desktop evidence. The final coordinated test result, screenshot review, and security review remain release gates.
+- Production migration, PR merge, and final Cloudflare deployment are not authorized by this approval; they remain separate gated actions after validation.
+
+## 7. Explicit remaining release gates
+
+1. Obtain green Backend CI, Node API CI, full Next.js quality/build, static admin build and responsive acceptance captures on one exact commit.
+2. Review the captured 375px and 1440px evidence for RTL/LTR and light/dark themes; verify keyboard focus, reduced motion, contrast, touch targets and error recovery.
+3. Perform an API security review for authorization, IDOR, CSRF, rate limits, private/public projection, audit redaction and archive concurrency.
+4. Reconcile the staging-only migration lineage 0014–0022 against Production before proposing any promotion path. Do not merge the old diverged content-catalog branch.
+5. Evaluate a separate object-storage design and backup/recovery plan before supporting video or large uploads. Do not add R2, D1 or KV.
+6. Prepare one consolidated Cloudflare Worker release only after all checks pass. Production database migration and deployment require separate explicit approval.
