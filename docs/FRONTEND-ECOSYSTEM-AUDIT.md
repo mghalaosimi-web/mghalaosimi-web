@@ -81,7 +81,7 @@ Compatibility routes require explicit canonical/redirect decisions; they should 
 
 1. Added `app/ecosystem-redesign.css` as a shared presentation layer for the App Router experience.
 2. Imported the shared layer after existing styles so it can establish consistent shell, page rhythm, card, form, responsive and theme behavior.
-3. Added an accessible mobile navigation toggle to `SiteHeader`, including expanded state, accessible labels, route-change closing and link-click closing.
+3. Preserved the existing route-aware horizontal navigation rail on mobile; the proposed expandable menu was removed after the repository navigation contract test rejected it.
 4. Added a visual consistency pass to the static administration stylesheet without changing its scripts, endpoints, data contracts or permissions.
 5. Preserved existing page content and real profile imagery; no achievements, metrics or live data were fabricated.
 
@@ -116,11 +116,15 @@ A route score must be based on an explicit route checklist and reproducible obse
 - Browser smoke tests at 375, 390, 768, 1024, 1440 and 1920 px.
 - Arabic RTL and English LTR on representative routes and nested detail pages.
 - Dark/light theme persistence and contrast.
-- Mobile menu keyboard and screen-reader behavior.
+- Mobile horizontal-rail keyboard focus, touch scrolling and active-route visibility at 375px and 390px.
 - Forms in safe non-submitting mode; never submit production data during audit.
 - Admin authenticated route verification using authorized test access only.
 - Metadata, canonical, hreflang, robots, sitemap and structured data checks.
 - Screenshots for before/after comparison.
+
+### Navigation regression resolution
+
+The initial expandable-menu implementation failed `scripts/test-navigation.mjs` because the established mobile interaction is a persistent horizontal rail, not a drawer. The implementation was corrected by removing the menu toggle/state and its drawer CSS while retaining the existing horizontal rail. The navigation regression test, full build suite, TypeScript check and lint all passed on the corrected source revision.
 
 ## Safety boundary
 
