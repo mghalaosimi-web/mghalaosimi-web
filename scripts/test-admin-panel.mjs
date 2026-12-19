@@ -22,6 +22,13 @@ const technologyMigration=readFileSync('mghal-backend/migrations/0005_technology
 const databaseContent=readFileSync('public/assets/database-content.js','utf8');
 const certificateSync=readFileSync('public/assets/certificate-sync.js','utf8');
 assert.ok(html.includes('data-view="workspace"'),'specialized management workspace navigation must be present');
+const topbar=html.match(/<header class="topbar">([\s\S]*?)<\/header>/)?.[1]||'';
+assert.ok(topbar.includes('id="refresh-view"'),'top toolbar must retain the single refresh action');
+assert.doesNotMatch(topbar,/id="nav-back"|id="nav-forward"|id="theme-toggle"|id="admin-search"/,'top toolbar must not contain back, forward, theme, or search controls');
+assert.doesNotMatch(topbar,/id="menu"/,'mobile navigation trigger must remain outside the top toolbar');
+assert.equal((topbar.match(/class="btn/g)||[]).length,1,'top toolbar must contain exactly one action button');
+assert.ok(html.includes('sidebar-search')&&html.indexOf('sidebar-search')<html.indexOf('<nav id="nav"'),'section search must live in the sidebar, outside the top toolbar');
+
 assert.ok(js.includes('MGHALAdminWorkspace.render'),'admin router must load the specialized workspace');
 assert.ok(js.includes('MGHALAdminMedia.render'),'admin router must load the media governance workspace');
 assert.ok(html.includes('src="/assets/admin-media.js"'),'media governance client must be loaded by the admin document');
@@ -99,8 +106,6 @@ assert.match(workspaceJs,/viewBox="0 0 24 24"/,'workspace illustrations must use
 assert.match(css,/workspace-domain-mark svg/,'workspace SVG icons must have responsive sizing');
 assert.match(workspaceJs,/data-survey-responses/,'survey workspace must expose a controlled responses view');
 console.log('Central admin control center checks passed: dashboard, audit, access-control, role assignment and existing content operations.');
-
-execFileSync(process.execPath,['--test','mghal-backend/node/tests/admin-worker-proxy.node-test.mjs'],{stdio:'inherit'});
 console.log('Admin browser bundle JavaScript syntax check passed.');
 
 assert.match(apiHandler,/action,resource_type,resource_id,before_json,after_json/,'audit records must capture privileged before/after state');
@@ -111,3 +116,7 @@ assert.match(apiHandler,/"status_change","admin_user"/,'admin account status cha
 
 assert.match(apiHandler,/if\(name===\"articles\"&&!data\.status\)data\.status=\"Published\"/,'article creation must default to publication unless an explicit state is selected');
 assert.match(js,/\['status','الحالة','select',true,\['Published','Draft','Scheduled','Archived'\]\]/,'article editor must default to the published state');
+
+
+execFileSync(process.execPath,['--test','mghal-backend/node/tests/admin-worker-proxy.node-test.mjs'],{stdio:'inherit'});
+console.log('Cloudflare Worker proxy origin, cookie, upstream failure and security-header checks passed.');
