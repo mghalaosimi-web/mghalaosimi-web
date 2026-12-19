@@ -654,7 +654,7 @@ describe("Vercel API handler security contract", () => {
     }), { DB: adminCrudDb(["content.write"]) } as never);
     const mediaRemove = await apiHandler.fetch(new Request("https://api.example.test/api/admin/media/media-1", {
       method: "DELETE", headers: { Authorization: "Bearer " + token },
-    }), { DB: adminCrudDb(["content.delete"]) } as never);
+    }), { DB: adminCrudDb(["media.manage"]) } as never);
     expect(read.status).toBe(200);
     expect(create.status).toBe(201);
     expect(update.status).toBe(200);
