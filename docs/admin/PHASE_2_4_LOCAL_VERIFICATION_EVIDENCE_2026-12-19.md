@@ -40,7 +40,7 @@ On application code commit `013a51cf0fcd2c42a5e1bab17e25c681cdade35d`:
 - Node API CI: PASS.
 - Backend CI: PASS.
 - Next.js quality checks: PASS (all 50 job steps completed).
-- Projects Center v2 verification: rerun requested after a cancellation; the latest observed attempt was queued/pending. It must not be marked PASS until its verification job completes.
+- Projects Center v2 verification: PASS after rerunning the cancelled job (run 50532415611; job 155924033346; all 29 job steps completed successfully).
 
 The exact verified sandbox source revision `dfa7fe3...` includes subsequent documentation, current-main CV synchronization, and strengthened certificate CSV header assertions. The sandbox command suite passed on this exact revision. GitHub Actions did not expose a newly triggered workflow set for that later head through the connected integration.
 
