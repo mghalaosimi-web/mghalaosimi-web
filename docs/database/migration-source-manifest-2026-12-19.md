@@ -58,3 +58,36 @@ The CI guard `scripts/check-postgres-migration-manifest.mjs` recomputes each Git
 5. Production migration approval remains separate and has not been granted by this document.
 
 **Release rule:** no migration in this register is to be applied to Production automatically. No `prisma db push`, baseline replay, D1 recreation, destructive change, or Production data write is authorized.
+
+
+## Production baseline lineage audit — Phase 4
+
+The Production ledger was queried read-only on 2026-12-19. It contains 13 identifiers, from `0001_core_platform` through `0013_credentials_catalog_sync`. The repository tree was inspected at candidate commit `3491c0c7831dabe7189e5bab5c07228e6c522ecb`.
+
+| Production ledger ID | Candidate source artifact | Finding | Mapping confidence |
+|---|---|---|---|
+| `0001_core_platform` | `mghal-backend/postgres/0001_initial.sql` | PostgreSQL clean-database baseline; must not be replayed on populated Production. | Strong filename/schema lineage; not a replay instruction |
+| `0002_admin_permissions` | `mghal-backend/migrations/0002_admin_permissions.sql` | Only matching numbered artifact found in the historical directory. It uses SQLite/D1-style `INSERT OR IGNORE`; no corresponding PostgreSQL migration file was found. | Unresolved PostgreSQL execution source |
+| `0003_project_localization` | `mghal-backend/migrations/0003_project_localization.sql` | Only matching numbered artifact found in the historical directory; no matching file under `postgres/`. | Unresolved PostgreSQL execution source |
+| `0004_d1_media_storage` | `mghal-backend/migrations/0004_d1_media_storage.sql` | Historical D1-named artifact. The PostgreSQL README explicitly says the name is historical metadata, not an active D1 dependency. | Ledger label mapped; execution provenance still needs evidence |
+| `0005_technology_visibility` | `mghal-backend/migrations/0005_technology_visibility.sql` | Only matching numbered artifact found in the historical directory; no matching file under `postgres/`. | Unresolved PostgreSQL execution source |
+| `0006_google_follower_identity` | Both `mghal-backend/migrations/0006_google_follower_identity.sql` and `mghal-backend/postgres/0006_google_follower_identity.sql` | Two different Git blobs exist: historical file SHA `a06d21954f3488ca37510d2649010260e4c67052` (1,404 bytes), PostgreSQL file SHA `413af97a13591c9937e48904290ed0e661c07c78` (2,407 bytes). The Production ledger label matches the PostgreSQL artifact's embedded descriptive checksum, but that is not a byte-level checksum proof. | PostgreSQL candidate is more plausible; authoritative executed bytes not proven |
+| `0007_rate_limit_retention` | `mghal-backend/postgres/0007_rate_limit_retention.sql` | Unique PostgreSQL source artifact. | Strong filename lineage; deployed-byte hash not recorded |
+| `0008_contact_messages` | `mghal-backend/postgres/0008_contact_messages.sql` | Unique PostgreSQL source artifact. | Strong filename lineage; deployed-byte hash not recorded |
+| `0009_contact_inbox_permissions` | `mghal-backend/postgres/0009_contact_inbox_permissions.sql` | Unique PostgreSQL source artifact. | Strong filename lineage; deployed-byte hash not recorded |
+| `0010_daily_posts` | `mghal-backend/postgres/0010_daily_posts.sql` | Unique PostgreSQL source artifact. | Strong filename lineage; deployed-byte hash not recorded |
+| `0011_daily_posts_media_reels` | `mghal-backend/postgres/0011_daily_posts_media_reels.sql` | Unique PostgreSQL source artifact. | Strong filename lineage; deployed-byte hash not recorded |
+| `0012_project_stories_follows` | `mghal-backend/postgres/0012_project_stories_follows.sql` | Unique PostgreSQL source artifact. | Strong filename lineage; deployed-byte hash not recorded |
+| `0013_credentials_catalog_sync` | `mghal-backend/postgres/0013_credentials_catalog_sync.sql` | Unique PostgreSQL source artifact; its descriptive checksum is recorded in the PostgreSQL README and Production ledger. | Strong filename lineage; deployed-byte hash not recorded |
+
+### Phase 4 conclusions
+
+1. The repository now has a useful candidate mapping for all 13 Production ledger IDs, but it does **not** yet have a proven, byte-exact execution history for all 13.
+2. IDs 0002–0005 remain the critical provenance gap: their only matching files are in the historical `migrations/` directory, and the current tree has no corresponding PostgreSQL source files for those IDs. Do not replay those files against PostgreSQL based on filename similarity.
+3. ID 0006 is a concrete duplicate-source conflict. Do not delete, rename, or consolidate either artifact until deployment provenance is recovered.
+4. IDs 0007–0013 have unique PostgreSQL source files, but the current ledger stores descriptive checksum labels rather than demonstrated cryptographic file hashes.
+5. `0001_initial.sql` is a baseline for an empty isolated database, not a migration to run against Production.
+6. No complete canonical runner, advisory-lock policy, byte-level ledger checksum policy, clean Production-derived upgrade rehearsal, or verified restore drill has been established by this audit.
+7. The existing validation branch is already at 0026 and cannot substitute for a clean upgrade rehearsal. No existing Neon branch was deleted or altered to make room for another branch.
+
+**Decision:** Phase 4 remains open. Preserve every historical artifact; do not replay, rename, rewrite, or consolidate migrations; do not execute Production DDL or data writes. The next safe evidence step is to recover the exact historical deployment/execution records for 0002–0006 and verify the operational runner used for 0007–0013 before designing a canonical forward-only migration process.
