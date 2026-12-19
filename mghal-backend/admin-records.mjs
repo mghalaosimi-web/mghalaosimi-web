@@ -225,16 +225,23 @@ export async function handleAdminRecords({ path, method, url, request, current, 
       body.namespace, body.entryKey, body.locale,
     ).first();
     const now = new Date().toISOString();
-    const row = await q(
-      "INSERT INTO admin_localization_entries(id,namespace,entry_key,locale,value,source,status,updated_by,updated_at) " +
-      "VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(namespace,entry_key,locale) DO UPDATE SET value=excluded.value,source=excluded.source,status=excluded.status,updated_by=excluded.updated_by,updated_at=excluded.updated_at RETURNING *",
-      crypto.randomUUID(), body.namespace, body.entryKey, body.locale, body.value, body.source || null, status, current.id, now,
-    ).first();
-    await q(
-      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, before ? "update" : "create", "admin_localization_entries", row.id,
-      before ? JSON.stringify(before) : null, JSON.stringify(row),
-    ).run();
+    const entryId = crypto.randomUUID();
+    const batch = await q.batch([
+      q(
+        "INSERT INTO admin_localization_entries(id,namespace,entry_key,locale,value,source,status,updated_by,updated_at) " +
+        "VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(namespace,entry_key,locale) DO UPDATE SET value=excluded.value,source=excluded.source,status=excluded.status,updated_by=excluded.updated_by,updated_at=excluded.updated_at RETURNING *",
+        entryId, body.namespace, body.entryKey, body.locale, body.value, body.source || null, status, current.id, now,
+      ),
+      q(
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) " +
+        "SELECT ?,?,?,'admin_localization_entries',entry.id,?,to_jsonb(entry)::text FROM admin_localization_entries entry " +
+        "WHERE entry.namespace=? AND entry.entry_key=? AND entry.locale=?",
+        crypto.randomUUID(), current.id, before ? "update" : "create",
+        before ? JSON.stringify(before) : null, body.namespace, body.entryKey, body.locale,
+      ),
+    ]);
+    const row = batch?.[0]?.results?.[0] ?? null;
+    if (!row) return fail(500, "LOCALIZATION_SAVE_FAILED", "Localization entry could not be saved");
     return out(row, before ? 200 : 201);
   }
 
@@ -259,15 +266,20 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     }
     const keys = Object.keys(body);
     const values = keys.map((key) => key === "value" ? body.value : body[key]);
-    const row = await q(
-      "UPDATE admin_localization_entries SET " + keys.map((key) => (key === "entryKey" ? "entry_key" : key) + "=?").join(",") +
-      ",updated_by=?,updated_at=? WHERE id=? RETURNING *",
-      ...values, current.id, new Date().toISOString(), id,
-    ).first();
-    await q(
-      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, "update", "admin_localization_entries", id, JSON.stringify(before), JSON.stringify(row),
-    ).run();
+    const batch = await q.batch([
+      q(
+        "UPDATE admin_localization_entries SET " + keys.map((key) => (key === "entryKey" ? "entry_key" : key) + "=?").join(",") +
+        ",updated_by=?,updated_at=? WHERE id=? RETURNING *",
+        ...values, current.id, new Date().toISOString(), id,
+      ),
+      q(
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) " +
+        "SELECT ?,?,'update','admin_localization_entries',entry.id,?,to_jsonb(entry)::text FROM admin_localization_entries entry WHERE entry.id=?",
+        crypto.randomUUID(), current.id, JSON.stringify(before), id,
+      ),
+    ]);
+    const row = batch?.[0]?.results?.[0] ?? null;
+    if (!row) return fail(404, "NOT_FOUND", "Localization entry not found");
     return out(row);
   }
 
@@ -320,23 +332,28 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     const now = new Date().toISOString();
     const id = crypto.randomUUID();
     const publishedAt = status === "published" ? (body.publishedAt || now) : null;
-    const row = await q(
-      "INSERT INTO admin_records(id,domain,record_type,slug,title_ar,title_en,summary_ar,summary_en,body_ar,body_en,payload,visibility,status,scheduled_at,published_at,starts_at,ends_at,due_at,sort_order,created_by,updated_by) " +
-      "VALUES(?,?,?,?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?,?,?,?) RETURNING " + RECORD_SELECT,
-      id, body.domain, body.recordType, body.slug || null, body.titleAr.trim(), body.titleEn.trim(),
-      body.summaryAr || null, body.summaryEn || null, body.bodyAr || null, body.bodyEn || null,
-      JSON.stringify(body.payload || {}), visibility, status, body.scheduledAt || null, publishedAt,
-      body.startsAt || null, body.endsAt || null, body.dueAt || null, body.sortOrder || 0, current.id, current.id,
-    ).first();
+    const batch = await q.batch([
+      q(
+        "INSERT INTO admin_records(id,domain,record_type,slug,title_ar,title_en,summary_ar,summary_en,body_ar,body_en,payload,visibility,status,scheduled_at,published_at,starts_at,ends_at,due_at,sort_order,created_by,updated_by) " +
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?,?,?,?) RETURNING " + RECORD_SELECT,
+        id, body.domain, body.recordType, body.slug || null, body.titleAr.trim(), body.titleEn.trim(),
+        body.summaryAr || null, body.summaryEn || null, body.bodyAr || null, body.bodyEn || null,
+        JSON.stringify(body.payload || {}), visibility, status, body.scheduledAt || null, publishedAt,
+        body.startsAt || null, body.endsAt || null, body.dueAt || null, body.sortOrder || 0, current.id, current.id,
+      ),
+      q(
+        "INSERT INTO admin_record_revisions(id,record_id,version,snapshot,actor_user_id,reason) " +
+        "SELECT ?,r.id,r.version,to_jsonb(r),?,'create' FROM admin_records r WHERE r.id=?",
+        crypto.randomUUID(), current.id, id,
+      ),
+      q(
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) " +
+        "SELECT ?,?,'create','admin_records',r.id,to_jsonb(r)::text FROM admin_records r WHERE r.id=?",
+        crypto.randomUUID(), current.id, id,
+      ),
+    ]);
+    const row = batch?.[0]?.results?.[0] ?? null;
     if (!row) return fail(500, "RECORD_CREATE_FAILED", "Record could not be created");
-    await q(
-      "INSERT INTO admin_record_revisions(id,record_id,version,snapshot,actor_user_id,reason) VALUES(?,?,?,?::jsonb,?,?)",
-      crypto.randomUUID(), id, 1, JSON.stringify(row), current.id, "create",
-    ).run();
-    await q(
-      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, "create", "admin_records", id, JSON.stringify(row),
-    ).run();
     return out(row, 201);
   }
 
@@ -466,16 +483,21 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     const source = await q("SELECT id FROM admin_records WHERE id=?", id).first();
     const target = await q("SELECT id FROM admin_records WHERE id=?", body.targetRecordId).first();
     if (!source || !target) return fail(404, "NOT_FOUND", "Source or related record not found");
-    const row = await q(
-      "INSERT INTO admin_record_relations(id,source_record_id,target_record_id,relation_type,metadata,created_by) " +
-      "VALUES(?,?,?,?,?::jsonb,?) ON CONFLICT(source_record_id,target_record_id,relation_type) DO NOTHING RETURNING *",
-      crypto.randomUUID(), id, body.targetRecordId, body.relationType, JSON.stringify(body.metadata || {}), current.id,
-    ).first();
+    const relationId = crypto.randomUUID();
+    const batch = await q.batch([
+      q(
+        "INSERT INTO admin_record_relations(id,source_record_id,target_record_id,relation_type,metadata,created_by) " +
+        "VALUES(?,?,?,?,?::jsonb,?) ON CONFLICT(source_record_id,target_record_id,relation_type) DO NOTHING RETURNING *",
+        relationId, id, body.targetRecordId, body.relationType, JSON.stringify(body.metadata || {}), current.id,
+      ),
+      q(
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) " +
+        "SELECT ?,?,'link','admin_record_relations',rel.id,to_jsonb(rel)::text FROM admin_record_relations rel WHERE rel.id=?",
+        crypto.randomUUID(), current.id, relationId,
+      ),
+    ]);
+    const row = batch?.[0]?.results?.[0] ?? null;
     if (!row) return fail(409, "RELATION_EXISTS", "This relation already exists");
-    await q(
-      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) VALUES(?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, "link", "admin_record_relations", row.id, JSON.stringify(row),
-    ).run();
     return out(row, 201);
   }
 
@@ -485,11 +507,13 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     const relationId = decodePathValue(relationsMatch[2]);
     const before = await q("SELECT * FROM admin_record_relations WHERE id=? AND source_record_id=?", relationId, id).first();
     if (!before) return fail(404, "NOT_FOUND", "Relation not found");
-    await q("DELETE FROM admin_record_relations WHERE id=? AND source_record_id=?", relationId, id).run();
-    await q(
-      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json) VALUES(?,?,?,?,?,?)",
-      crypto.randomUUID(), current.id, "unlink", "admin_record_relations", relationId, JSON.stringify(before),
-    ).run();
+    await q.batch([
+      q("DELETE FROM admin_record_relations WHERE id=? AND source_record_id=?", relationId, id),
+      q(
+        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json) VALUES(?,?,?,?,?,?)",
+        crypto.randomUUID(), current.id, "unlink", "admin_record_relations", relationId, JSON.stringify(before),
+      ),
+    ]);
     return out({ success: true, id: relationId });
   }
 
