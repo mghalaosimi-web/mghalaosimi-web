@@ -33,6 +33,7 @@ function harness({ permissions = ["records.read", "records.write", "records.arch
         if (sql.includes("SELECT * FROM admin_localization_entries WHERE id=?")) return { id: "translation-1", namespace: "admin", entry_key: "save", locale: "ar", value: "حفظ", status: "needs_review" };
         if (sql.includes("UPDATE admin_localization_entries")) return { id: "translation-1", namespace: "admin", entry_key: "save", locale: "ar", value: "حفظ", status: "missing" };
         if (sql.includes("INSERT INTO admin_records")) return sampleRecord;
+        if (sql.includes("FROM admin_records WHERE domain=? AND slug=?")) return sampleRecord;
         if (sql.includes("SELECT * FROM admin_records WHERE id=? LIMIT 1")) return sampleRecord;
         if (sql.includes("WITH previous AS")) return { ...sampleRecord, version: 2, status: "archived", visibility: "private" };
         if (sql.includes("SELECT id FROM admin_records WHERE id=? AND domain='surveys'")) return { id: "survey-1" };
