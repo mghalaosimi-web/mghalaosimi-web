@@ -507,13 +507,13 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     const relationId = decodePathValue(relationsMatch[2]);
     const before = await q("SELECT * FROM admin_record_relations WHERE id=? AND source_record_id=?", relationId, id).first();
     if (!before) return fail(404, "NOT_FOUND", "Relation not found");
-    await q.batch([
-      q("DELETE FROM admin_record_relations WHERE id=? AND source_record_id=?", relationId, id),
-      q(
-        "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json) VALUES(?,?,?,?,?,?)",
-        crypto.randomUUID(), current.id, "unlink", "admin_record_relations", relationId, JSON.stringify(before),
-      ),
-    ]);
+    const removed = await q(
+      "WITH removed AS (DELETE FROM admin_record_relations WHERE id=? AND source_record_id=? RETURNING *) " +
+      "INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json) " +
+      "SELECT ?,?,'unlink','admin_record_relations',removed.id,to_jsonb(removed)::text FROM removed RETURNING resource_id",
+      relationId, id, crypto.randomUUID(), current.id,
+    ).first();
+    if (!removed) return fail(404, "NOT_FOUND", "Relation not found");
     return out({ success: true, id: relationId });
   }
 
