@@ -43,8 +43,6 @@ a{transition:color .18s ease,border-color .18s ease,background-color .18s ease,t
 .mghal-theme-toggle:hover{border-color:var(--ux-accent);color:var(--ux-accent)}
 .mghal-header-cta{min-height:40px;border:1px solid var(--ux-accent);border-radius:10px;background:var(--ux-accent);color:#101827;box-shadow:none}
 .mghal-header-cta:hover{background:transparent;color:var(--ux-accent);transform:translateY(-1px)}
-.mghal-menu-toggle{display:none;min-width:42px;min-height:42px;border:1px solid var(--ux-line);border-radius:10px;background:var(--ux-surface);color:var(--ux-text);font-size:20px;cursor:pointer}
-.mghal-header.is-menu-open .mghal-primary-nav{display:flex}
 .mghal-footer{margin-block-start:76px;padding:34px max(20px,calc((100vw - 1220px)/2));background:var(--ux-surface);border-block-start:1px solid var(--ux-line);color:var(--ux-muted);gap:20px}
 .mghal-footer .mghal-logo{color:var(--ux-accent);font-weight:850;letter-spacing:.14em}
 .mghal-footer p{color:var(--ux-muted)}
@@ -141,11 +139,6 @@ html[data-mghal-theme=light] .mghal-ip-section p{color:#52627A}
 
 /* Mobile, tablet and wide desktop */
 @media(max-width:1100px){
- .mghal-header{flex-wrap:wrap;justify-content:space-between}
- .mghal-menu-toggle{display:inline-flex;align-items:center;justify-content:center;margin-inline-start:auto}
- .mghal-primary-nav{display:none;order:10;flex:0 0 100%;width:100%;max-height:min(68vh,520px);overflow:auto;flex-direction:column;align-items:stretch;padding:12px 0;border-block-start:1px solid var(--ux-line)}
- .mghal-header.is-menu-open .mghal-primary-nav{display:flex}
- .mghal-primary-nav a{justify-content:flex-start;min-height:46px;padding-inline:14px}
  .mghal-header .mghal-theme-toggle span{display:none}
  .mghal-posts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -157,7 +150,6 @@ html[data-mghal-theme=light] .mghal-ip-section p{color:#52627A}
  .mghal-header-cta{min-height:38px;padding:7px 10px;font-size:11px}
  .mghal-language{gap:2px}
  .mghal-theme-toggle{min-width:39px;min-height:39px;padding:7px}
- .mghal-menu-toggle{min-width:40px;min-height:40px}
  .mghal-archive{padding:26px 14px 58px}
  .mghal-archive-hero{padding:25px 20px;border-radius:13px}
  .mghal-archive h1{font-size:clamp(32px,9vw,44px)}

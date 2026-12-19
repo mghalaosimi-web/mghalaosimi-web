@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import SiteSearch from './SiteSearch';
@@ -29,7 +29,6 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
   const router = useRouter();
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -48,8 +47,6 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     setTheme(next);
     try { window.localStorage.setItem('mghal:theme', next); } catch { /* Storage may be disabled. */ }
   }
-
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   useEffect(() => {
     const activeLink = document.querySelector<HTMLElement>('.mghal-primary-nav a[aria-current="page"]');
@@ -119,13 +116,12 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
   }, [localePathname, isEn, router]);
 
   return (
-    <header className={`mghal-header${menuOpen ? " is-menu-open" : ""}`} data-site-header>
+    <header className="mghal-header" data-site-header>
       <Link className="mghal-logo" href="/" aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
-      <button type="button" className="mghal-menu-toggle" aria-label={menuOpen ? (isEn ? "Close navigation" : "إغلاق القائمة") : (isEn ? "Open navigation" : "فتح القائمة")} aria-expanded={menuOpen} aria-controls="mghal-primary-navigation" onClick={() => setMenuOpen((open) => !open)}><span className="sr-only">{menuOpen ? (isEn ? "Close menu" : "إغلاق القائمة") : (isEn ? "Open menu" : "فتح القائمة")}</span>{menuOpen ? <X size={20} aria-hidden="true"/> : <Menu size={20} aria-hidden="true"/>}</button>
-      <nav id="mghal-primary-navigation" className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
+      <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
         {links.map((item) => {
           const active = item.href !== '/#institutions' && (localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/')));
-          return <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
+          return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
       </nav>
       <SiteSearch isEn={isEn}/>
