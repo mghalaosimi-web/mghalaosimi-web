@@ -69,6 +69,9 @@ describe("privacy-aware admin exports", () => {
     expect(select?.sql).toContain("expires_at");
     expect(select?.sql).not.toContain("issue_date");
     expect(select?.sql).not.toContain("expiry_date");
+    const csv = await response?.text();
+    expect(csv?.split("\\r\\n")[0]).toContain('"issued_at"');
+    expect(csv?.split("\\r\\n")[0]).toContain('"expires_at"');
   });
 
   it("rejects unsupported resources and formats", async () => {
