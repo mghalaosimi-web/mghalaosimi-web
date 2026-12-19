@@ -100,23 +100,6 @@ describe("admin media governance service", () => {
     expect(String(insert?.params[2])).toMatch(/^https:\/\/site\.example\/api\/public\/media\/[0-9a-f-]{36}$/i);
   });
 
-  it("defaults uploads to private when visibility is omitted", async () => {
-    const api = harness();
-    const form = new FormData();
-    form.append("file", new File([new Uint8Array([
-      0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
-      0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
-      0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
-      0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
-    ])], "private.png", { type: "image/png" }));
-    form.append("alt_ar", "صورة خاصة");
-    form.append("alt_en", "Private image");
-    const response = await api.call("/api/admin/media", "POST", new Request("https://api.example.test/api/admin/media", { method: "POST", body: form }));
-    expect(response?.status).toBe(201);
-    const metadata = api.calls.find((call) => call.sql.includes("INSERT INTO media_admin_metadata"));
-    expect(metadata?.params[8]).toBe("private");
-  });
-
   it("defaults newly uploaded media to private unless visibility is explicitly selected", async () => {
     const api = harness();
     const form = new FormData();
