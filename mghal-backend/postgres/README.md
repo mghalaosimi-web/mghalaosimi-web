@@ -83,3 +83,25 @@ The existing administrator, followers, engagement data, content, certificates, p
 `mghal-backend/postgres/0010_daily_posts.sql` adds only the new `public.daily_posts` table and two indexes. It records migration ID `0010_daily_posts` with checksum `postgres-daily-posts-v1-2026-12-03` in `_mghal_migrations`. The table and indexes use `IF NOT EXISTS`; the ledger insert uses `ON CONFLICT (id) DO NOTHING`, so rerunning the migration preserves the existing ledger entry.
 
 The migration is staged in source control and is not considered applied to Production until it has been tested on an isolated Neon branch, the resulting table/index/ledger state has been verified, and Production migration approval has been explicitly confirmed. Do not replay `0001_initial.sql`.
+
+
+## Unified administration domain schema — isolated validation checkpoint (2026-12-19)
+
+This checkpoint is isolated and is not Production state. The counts below were re-queried directly on 2026-12-19; this section supersedes the earlier 23-row / 48-table checkpoint recorded during initial validation.
+
+- Validation branch: `admin-master-roadmap-validation-2026-12-19` (`br-raspy-band-b9ng2i52`).
+- Parent: Production `main` (`br-morning-cherry-b9l25msz`), parent LSN `0/5912000`, snapshot timestamp `2026-12-18T23:35:00Z`.
+- Validation migration ledger: 26 rows, IDs `0001` through `0013` inherited from Production plus `0014` through `0026` applied only on this validation branch.
+- Validation schema: 49 public base tables.
+- New administration tables from `0023`: `admin_records`, `admin_record_relations`, `admin_record_revisions`, `admin_survey_responses`, `admin_export_jobs`, `admin_localization_entries`, `media_admin_metadata`, and `media_asset_revisions`.
+- Validation counts for `admin_records` and `admin_record_revisions`: both zero. No synthetic record or revision rows were inserted.
+- Six application roles are present: owner, administrator, editor, reviewer, analyst, and read_only. The administrator role currently has 15 permissions; analyst has 6, editor 12, reviewer 4, read_only 3, and owner 21. Owner-only controls remain separate from operational administrator access.
+- The validation migration ledger records `0023_admin_domain_management`, `0024_admin_resource_archive_snapshots`, `0025_admin_role_matrix`, and `0026_administrator_least_privilege` with their reviewed checksums.
+
+Migration `0015_public_catalog_seed.sql` contains a duplicate transaction-start marker. The isolated validation runner removed transaction wrapper markers and submitted the migration statements as one transaction; the checked-in historical SQL file was preserved byte-for-byte. Do not rewrite an applied migration to remove this marker.
+
+The `0014`–`0022` files were recovered from the diverged catalog feature branch and copied individually, not merged wholesale. Their SQL was checked for `DROP`, `TRUNCATE` and `DELETE` statements; none were present. They do contain deliberate `INSERT`/`UPSERT` and `UPDATE` data reconciliation statements, so review their public-content effects before any future Production promotion.
+
+Production was re-queried read-only on 2026-12-19 and remains at 13 migration ledger rows (`0001`–`0013`). No Production SQL write or migration was executed. The isolated validation branch is ahead of Production by migrations `0014`–`0026`; do not promote them as a blind batch. Reconcile the historical source lineage, seed effects, and canonical runner/checksum policy first.
+
+No Vercel, Render, or Cloudflare deployment was attempted as part of this database validation.

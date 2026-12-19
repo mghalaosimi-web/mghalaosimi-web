@@ -68,3 +68,20 @@ The repository still has two SQL directories with overlapping numbering:
 - No Cloudflare D1 was created or used.
 - No restore, drop, truncate, or baseline replay was performed.
 - Future Production migrations still require explicit user authorization and an isolated Neon branch test.
+
+
+## Isolated admin schema validation — 2026-12-19 (not Production)
+
+- Validation branch: `admin-master-roadmap-validation-2026-12-19` / `br-raspy-band-b9ng2i52`.
+- Parent Production main: `br-morning-cherry-b9l25msz`, parent LSN `0/5912000`.
+- Applied only on the validation branch: migrations `0014`–`0022`, `0023_admin_domain_management`, `0024_admin_resource_archive_snapshots`, `0025_admin_role_matrix` and `0026_administrator_least_privilege`.
+- Validation ledger: 26 rows; public base tables: 49.
+- Verified counts: 26 projects (19 visible), 33 certificates with 33 unique source keys and credential IDs, 19 diaries, 39 general skills, 84 Credly wallet skills, 2 organizations, 10 organization repositories, 2 institutions, 3 learning-progress records, 12 resume sections and 7 profile links.
+- New empty tables: admin_records, admin_record_relations, admin_record_revisions, admin_survey_responses, admin_export_jobs, admin_localization_entries, media_admin_metadata and media_asset_revisions.
+- Permission matrix verified on the validation branch: six roles exist (owner, administrator, editor, reviewer, analyst, read_only). The owner retains all new permissions including private survey responses; editor can read/write/archive/publish records and manage media/localization; analyst has record read and report export only; reviewer has limited read/review permissions; read_only has read/analytics permissions. Role assignment remains owner-only. Migration 0026 removes owner-only user, settings, integration-secret, private survey-response and destructive content permissions from the administrator role; its validated matrix now has 15 permissions, compared with the owner's 21.
+- `0024_admin_resource_archive_snapshots.sql` adds reversible snapshots for legacy-resource archive/restore without deleting source rows. `0025_admin_role_matrix.sql` adds the administrator, reviewer and read_only roles without changing existing role assignments. `0026_administrator_least_privilege.sql` narrows the administrator role without modifying any user-to-role assignment.
+- Media uploads are private by default in the current candidate API. Explicit public visibility still requires a linked published resource before the public media route serves the file.
+- `0015_public_catalog_seed.sql` contains a duplicate BEGIN marker. It was handled by the isolated statement runner without changing the historical SQL file.
+- The catalog migrations include INSERT/UPSERT and UPDATE statements that reconcile public profile/project/credential data. Review the exact content diff before any Production promotion.
+- Important lineage blocker: migrations `0014`–`0022` originated on the older, diverged `feat/mghal-content-catalog-unification` branch and were copied into this candidate. Although they were executed successfully on the isolated validation branch, their promotion path and canonical migration ownership have not been reconciled with Production. Do not merge or apply this sequence to Production until each migration ID/checksum and data effect has been reviewed against the current main branch.
+- Production remains unchanged at 13 ledger rows, 31 public tables, 21 projects, 33 certificates and 19 diaries. No Production migration or deployment was performed.
