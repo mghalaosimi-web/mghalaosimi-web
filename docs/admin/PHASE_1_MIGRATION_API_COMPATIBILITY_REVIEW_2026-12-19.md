@@ -21,7 +21,9 @@
 | 0017 `credential_source_and_learning_progress` | DDL | Additive certificate fields and learning-progress table/index. |
 | 0018 `credentials_and_learning_progress_seed` | Data update/seed | Rewrites credential metadata and inserts/updates learning progress. Requires source-to-target diff and row-count assertions. |
 | 0019 `project_localized_display_copy` | DDL + data update | Adds localized fields and updates project display copy. Review every target slug and current values. |
-| 0020–0022 | Mixed / must be individually classified | Do not batch until exact SQL, target tables, row counts, and reversibility are reviewed. |
+| 0020 `identity_and_institution_location` | DDL + data update | Adds identity/institution location fields and updates identity/institution data; validate current values and target row counts. |
+| 0021 `unified_skill_catalog` | DDL + seed | Adds the unified skill catalog and inserts its initial catalog rows; reconcile duplicates and source records. |
+| 0022 `project_division_ownership_reconciliation` | DDL + data update | Adds/reconciles project division and ownership metadata; review each targeted project and ownership attribution. |
 | 0023 `admin_domain_management` | Admin DDL | Creates the structured-record, survey, export, localization and media-governance tables. Validate FK targets, indexes, defaults and role/permission dependencies. |
 | 0024 `admin_resource_archive_snapshots` | Admin DDL | Creates archive snapshot storage and index. |
 | 0025 `admin_role_matrix` | RBAC data seed | Inserts roles and role-permission assignments. Compare against existing role IDs and permissions before execution. |
