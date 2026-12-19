@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error JavaScript service is validated by backend syntax checks.
 import { handleAdminReports } from "../admin-reports.mjs";
 
-function harness({ permissions = ["reports.export", "records.read"], rows = [] } = {}) {
+function harness({ permissions = ["reports.export", "records.read"], rows = [] }: { permissions?: string[]; rows?: Array<Record<string, unknown>> } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   const q = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
