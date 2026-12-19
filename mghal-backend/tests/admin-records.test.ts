@@ -25,7 +25,7 @@ const sampleRecord = {
 function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read", "localization.manage"], rows = [], batchFailure = false }: { permissions?: string[]; rows?: Array<Record<string, unknown>>; batchFailure?: boolean } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   let committedBatches = 0;
-  const q: any = (sql: string, ...params: unknown[]) => {
+  const q = (sql: string, ...params: unknown[]) => {
     calls.push({ sql, params });
     return {
       sql,
@@ -47,7 +47,7 @@ function harness({ permissions = ["records.read", "records.write", "records.arch
       async run() { return { success: true, meta: { changes: 1 } }; },
     };
   };
-  q.batch = async (statements: Array<{ sql: string; params: unknown[] }>) => {
+  Object.assign(q, { batch: async (statements: Array<{ sql: string; params: unknown[] }>) => {
     if (batchFailure) throw new Error("simulated transactional batch failure");
     const results = statements.map((statement) => {
       if (statement.sql.includes("INSERT INTO admin_localization_entries") || statement.sql.includes("UPDATE admin_localization_entries")) {
@@ -59,7 +59,7 @@ function harness({ permissions = ["records.read", "records.write", "records.arch
     });
     committedBatches += 1;
     return results;
-  };
+  } });
   const can = async (permission: string) => permissions.includes(permission);
   const out = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status });
   const fail = (status: number, code: string, message: string) => out({ error: { code, message } }, status);
