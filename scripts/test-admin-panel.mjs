@@ -49,7 +49,7 @@ assert.match(js,/تعذر الوصول إلى خادم الإدارة/,'network 
 assert.match(js,/\[HTTP '/,'API failures must expose their HTTP status');
 assert.match(js,/جارٍ إنشاء حساب المالك/,'bootstrap submission must expose an in-progress state');
 assert.match(apiHandler,/PBKDF2/);assert.match(apiHandler,/LAST_OWNER_PROTECTED/);assert.match(mediaApi,/storage_provider,storage_key,public_url,original_name,mime_type,size_bytes,alt_ar,alt_en,uploaded_by,blob_data/);
-assert.match(mediaApi,/postgres:"\+id/);
+assert.match(mediaApi,/postgres:" \\+ id/);
 assert.match(apiHandler,/api\/public\/media\//);assert.match(mediaApi,/file\.size\s*>\s*1572864/);assert.match(apiHandler,/method===\"DELETE\"/);assert.match(js,/التخزين داخل قاعدة البيانات الحالية/);
 assert.match(apiHandler,/content\.write/);assert.match(apiHandler,/content\.delete/);assert.match(migration,/followers\.manage/);
 assert.match(localization,/name_ar/);assert.match(mediaMigration,/ALTER TABLE media ADD COLUMN blob_data BLOB/);assert.match(apiHandler,/short_description_ar/);assert.match(databaseContent,/api\/public\/projects\?locale=/);assert.match(certificateSync,/api\/public\/certificates/);assert.match(databaseContent,/project\.name \|\| staticRecord/);assert.match(databaseContent,/querySelectorAll\('\.tag'\)/);
