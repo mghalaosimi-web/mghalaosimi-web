@@ -31,9 +31,9 @@ try {
   assert.ok(!adminHtml.includes('/admin/messages/'), 'admin navigation must not depend on the old Vercel path');
   assert.ok(messagesHtml.includes('href="/">'), 'messages page must return to the independent admin root');
   assert.ok(messagesHtml.includes('src="/assets/admin-messages.js"'), 'messages page must load its static client');
-  const messagesTopbar = messagesHtml.match(/<header class="topbar">([\\s\\S]*?)<\\/header>/)?.[1] || '';
+  const messagesTopbar = messagesHtml.match(/<header class="topbar">([\s\S]*?)<\/header>/)?.[1] || '';
   assert.ok(messagesTopbar.includes('id="refresh"'), 'contact inbox top toolbar must retain its refresh action');
-  assert.equal((messagesTopbar.match(/<button\\b/g) || []).length, 1, 'contact inbox top toolbar must contain only one action');
+  assert.equal((messagesTopbar.match(/<button\b/g) || []).length, 1, 'contact inbox top toolbar must contain only one action');
   assert.doesNotMatch(messagesTopbar, /id="logout"|العودة إلى لوحة الإدارة/, 'contact inbox top toolbar must not contain logout or back controls');
   assert.ok(messagesHtml.indexOf('id="logout"') < messagesHtml.indexOf('<main class="main">'), 'contact inbox logout must live in the sidebar');
 
