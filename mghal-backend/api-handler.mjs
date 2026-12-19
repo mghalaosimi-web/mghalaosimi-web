@@ -152,7 +152,7 @@ export default {
    const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(b.password),"PBKDF2",false,["deriveBits"]);
    const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:Number(n)},key,256);
    const actual=btoa(String.fromCharCode(...new Uint8Array(bits)));if(!constantTimeEqual(actual,expected))return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
-   const t=token(),expires=new Date(Date.now()+28800000).toISOString();await q("INSERT INTO admin_sessions(id,user_id,token_hash,expires_at) VALUES(?,?,?,?)",crypto.randomUUID(),u.id,await hash(t),expires).run();await q("UPDATE admin_users SET last_login_at=?,updated_at=? WHERE id=?",new Date().toISOString(),new Date().toISOString(),u.id).run();return out({token:t,expiresAt:expires,user:{id:u.id,email:u.email}});
+   const t=token(),expires=new Date(Date.now()+28800000).toISOString(),ipHash=await hash(ip),userAgent=(request.headers.get("User-Agent")||"").slice(0,300)||null;await q("INSERT INTO admin_sessions(id,user_id,token_hash,expires_at,ip_hash,user_agent) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),u.id,await hash(t),expires,ipHash,userAgent).run();await q("UPDATE admin_users SET last_login_at=?,updated_at=? WHERE id=?",new Date().toISOString(),new Date().toISOString(),u.id).run();return out({token:t,expiresAt:expires,user:{id:u.id,email:u.email}});
   }
   let current=null;if(admin&&!setupRoute){current=await actor();if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");}
   const can=async code=>!!(await q("SELECT 1 FROM admin_user_roles ur JOIN role_permissions rp ON rp.role_id=ur.role_id JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=? AND p.code=? LIMIT 1",current?.id||"",code).first());
@@ -484,6 +484,24 @@ if(path==="/api/diaries"&&method==="POST"){
    if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");
    const rows=await q("SELECT r.name role,p.code,p.description FROM roles r LEFT JOIN role_permissions rp ON rp.role_id=r.id LEFT JOIN permissions p ON p.id=rp.permission_id ORDER BY r.name,p.code").all();
    return out({data:rows.results.filter(row=>row.code)});
+  }
+  if(admin&&path==="/api/admin/sessions"&&method==="GET"){
+   const actorRole=await q("SELECT r.name FROM admin_user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? LIMIT 1",current.id).first();
+   if(actorRole?.name!=="owner")return fail(403,"FORBIDDEN","Only the owner may inspect administration sessions");
+   const raw=(request.headers.get("Authorization")||"").slice(7),tokenHash=await hash(raw),now=new Date().toISOString();
+   const rows=await q("SELECT s.id,u.email,u.display_name,s.created_at,s.expires_at,s.user_agent,CASE WHEN s.token_hash=? THEN 1 ELSE 0 END is_current FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id WHERE s.revoked_at IS NULL AND s.expires_at::timestamptz>? ORDER BY s.created_at DESC LIMIT 100",tokenHash,now).all();
+   return out({data:rows.results,total:rows.results.length});
+  }
+  if(admin&&path.match(/^\\/api\\/admin\\/sessions\\/[^/]+\\/revoke$/)&&method==="POST"){
+   const actorRole=await q("SELECT r.name FROM admin_user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? LIMIT 1",current.id).first();
+   if(actorRole?.name!=="owner")return fail(403,"FORBIDDEN","Only the owner may revoke administration sessions");
+   const id=decodeURIComponent(path.split("/")[4]),raw=(request.headers.get("Authorization")||"").slice(7),tokenHash=await hash(raw);
+   const ownSession=await q("SELECT id FROM admin_sessions WHERE id=? AND token_hash=? AND revoked_at IS NULL",id,tokenHash).first();
+   if(ownSession)return fail(409,"CURRENT_SESSION_REVOKE_USE_LOGOUT","Use the normal sign-out action to end the current session");
+   const now=new Date().toISOString();
+   const revoked=await q("WITH changed AS (UPDATE admin_sessions SET revoked_at=? WHERE id=? AND revoked_at IS NULL AND expires_at::timestamptz>? AND token_hash<>? RETURNING id,user_id,expires_at), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) SELECT ?,?,'session_revoke','admin_session',changed.id,jsonb_build_object('user_id',changed.user_id,'expires_at',changed.expires_at)::text FROM changed RETURNING id) SELECT id FROM changed",now,id,now,tokenHash,crypto.randomUUID(),current.id).first();
+   if(!revoked)return fail(404,"SESSION_NOT_FOUND","Active administration session not found");
+   return out({success:true,id:revoked.id});
   }
   if(admin&&path==="/api/admin/users"&&method==="GET"){
    if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");
