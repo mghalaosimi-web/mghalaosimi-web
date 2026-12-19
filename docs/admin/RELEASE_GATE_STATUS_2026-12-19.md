@@ -7,7 +7,7 @@ The candidate implementation is integrated and targeted privacy hardening is com
 - Repository: `mghalaosimi-web/mghalaosimi-web`
 - Candidate PR: #196
 - Candidate branch: `feat/admin-master-roadmap-v2-2026-12-19`
-- Latest candidate commit inspected: `7e56aa45e29bf01cc37b6a8d174c18d1cb13e40f`
+- Latest candidate commit inspected: `01ca88dc6674a58b8fc4aec7834d8a7ec933b614`
 - Production Neon branch: `br-morning-cherry-b9l25msz`
 - Validation Neon branch: `br-raspy-band-b9ng2i52`
 
@@ -16,7 +16,8 @@ The candidate implementation is integrated and targeted privacy hardening is com
 ### Integration and CI
 - PR #196 is open, Draft, unmerged, and mergeable.
 - Candidate branch is 164 commits ahead of current `main` and 0 behind; merge base is `1053aca2dff323dbb4d32ef0e4747629813e104f`.
-- On the latest candidate head, Node API CI (run 547) and Backend CI (run 935) completed successfully. Next.js quality checks (run 2108) and Projects Center v2 verification (run 608) were still in progress at the latest poll; this record does not claim all checks are green.
+- On exact candidate head `01ca88dc6674a58b8fc4aec7834d8a7ec933b614`, Backend CI (run 951) and Node API CI (run 563) completed successfully. Next.js quality checks (run 2124) and Projects Center v2 verification (run 624) were still in progress at the latest poll; no all-green claim is made.
+- Backend CI run 950 exposed a test-double mismatch in the media archive batch response (the mock omitted returned rows); the test double was corrected and run 951 passed.
 - Current Vercel Production deployment `dpl_9vt89Ctp17VaqnsWmgtCBH3tRi6T` is READY for `main` commit `1053aca2dff323dbb4d32ef0e4747629813e104f`. It does not contain the candidate admin API handlers; no candidate Preview deployment was verified.
 
 ### Database and migration review
@@ -55,7 +56,7 @@ Read-only Neon queries confirmed:
 3. Migrations 0014–0022 mix schema changes with public catalog/identity/credential/skill/project data updates. They must be separated and reviewed as distinct schema and data release units.
 4. Migration source history 0001–0013 still lacks one canonical checked-in source mapping and checksum runner. In particular, 0001 is a clean-database baseline and 0006 exists in two locations with different contents.
 5. A new fresh Production-derived validation branch could not be created during this pass because Neon returned `branches limit exceeded`. Existing branches were not deleted or overwritten to make room.
-6. Exact-head CI must complete successfully for the new transaction batches and failure-injection tests.
+6. Next.js quality checks and Projects Center v2 verification must complete successfully on the latest candidate head.
 7. Real authenticated end-to-end acceptance, backup/restore rehearsal, and rollback rehearsal remain outstanding.
 
 ## Safe execution order
