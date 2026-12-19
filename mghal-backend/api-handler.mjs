@@ -137,6 +137,7 @@ export default {
    const salt=crypto.getRandomValues(new Uint8Array(16)),key=await crypto.subtle.importKey("raw",new TextEncoder().encode(b.password),"PBKDF2",false,["deriveBits"]),bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:210000},key,256),b64=x=>btoa(String.fromCharCode(...x));
    const passwordHash="pbkdf2-sha256$210000$"+b64(salt)+"$"+b64(new Uint8Array(bits)),id=crypto.randomUUID(),email=b.email.trim().toLowerCase();
    const batch=await env.DB.batch([
+    q("SELECT pg_advisory_xact_lock(hashtext('mghal'), hashtext('owner-bootstrap'))"),
     q("INSERT INTO admin_users(id,email,password_hash,display_name,status) SELECT ?,?,?,?,'active' WHERE (SELECT COUNT(*) FROM admin_users)=0 AND (SELECT value_json FROM site_settings WHERE key='owner_bootstrap_hash')=?",id,email,passwordHash,b.displayName.trim(),supplied),
     q("INSERT INTO admin_user_roles(user_id,role_id) SELECT ?,id FROM roles WHERE name='owner' AND EXISTS(SELECT 1 FROM admin_users WHERE id=?)",id,id),
     q("DELETE FROM site_settings WHERE key='owner_bootstrap_hash' AND EXISTS(SELECT 1 FROM admin_users WHERE id=?)",id)
