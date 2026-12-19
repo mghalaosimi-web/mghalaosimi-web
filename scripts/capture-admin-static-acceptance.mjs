@@ -35,12 +35,14 @@ try{
     await page.waitForSelector('#login-form',{state:'visible'});
     assert.equal(await page.locator('#nav [data-view]').count(),28,'All current management sections must be present in the navigation.');
     assert.equal(await page.locator('.top-actions button').count(),1,'Top toolbar must expose only the current-section refresh action.');
+    assert.equal(await page.locator('.topbar #menu').count(),0,'Mobile menu trigger must not appear in the top toolbar.');
     assert.equal(await page.locator('#topbar #nav-back, #nav-forward, #theme-toggle, .top-actions #admin-search').count(),0,'Top toolbar must not expose back, forward, theme, or search controls.');
     assert.equal(await page.locator('.sidebar-search #admin-search').count(),1,'Section search must be available in the sidebar.');
     assert.equal(await page.locator('#api-status').textContent(),'متصل','The mocked readiness indicator must render. Browser errors: '+pageErrors.join(' | '));
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
     assert.equal(overflow,false,'Admin shell must not overflow horizontally at '+viewport.id+'px.');
     if(viewport.id==='375'){
+      assert.equal(await page.locator('#menu').evaluate(el=>getComputedStyle(el).position),'fixed','Mobile menu trigger must be anchored outside the top toolbar.');
       await page.locator('#menu').click();
       assert.equal(await page.locator('#sidebar.open').count(),1,'Mobile navigation drawer must open.');
       await page.waitForTimeout(250);
