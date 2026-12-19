@@ -31,6 +31,12 @@ try {
   assert.ok(!adminHtml.includes('/admin/messages/'), 'admin navigation must not depend on the old Vercel path');
   assert.ok(messagesHtml.includes('href="/">'), 'messages page must return to the independent admin root');
   assert.ok(messagesHtml.includes('src="/assets/admin-messages.js"'), 'messages page must load its static client');
+  const messagesTopbar = messagesHtml.match(/<header class="topbar">([\s\S]*?)<\/header>/)?.[1] || '';
+  assert.ok(messagesTopbar.includes('id="refresh"'), 'contact inbox top toolbar must retain its refresh action');
+  assert.equal((messagesTopbar.match(/<button\b/g) || []).length, 1, 'contact inbox top toolbar must contain only one action');
+  assert.doesNotMatch(messagesTopbar, /id="logout"|العودة إلى لوحة الإدارة/, 'contact inbox top toolbar must not contain logout or back controls');
+  assert.ok(messagesHtml.indexOf('id="logout"') < messagesHtml.indexOf('<main class="main">'), 'contact inbox logout must live in the sidebar');
+
   assert.ok(adminJs.includes("const API='" + testApiOrigin + "',PROXY='',TOKEN_KEY="), 'admin client must call the configured API origin');
   assert.ok(adminJs.includes("fetch(API+'/api/health'"), 'health probe must use the configured API origin');
   assert.ok(adminJs.includes("fetch(API+'/api/admin/bootstrap/status'"), 'bootstrap status must use the configured API origin');
@@ -41,7 +47,8 @@ try {
   assert.ok(adminHtml.includes('noindex,nofollow,noarchive') && messagesHtml.includes('noindex,nofollow,noarchive'), 'both admin documents must remain noindex');
   assert.ok(assets.includes('admin.css') && assets.includes('design-tokens.css') && assets.includes('admin-workspace.js') && assets.includes('admin-media.js'), 'all admin styles and workspace assets must be included');
   assert.ok(worker.includes('env.ASSETS.fetch(request)'), 'Worker must serve generated static assets');
-  assert.ok((worker.includes('url.pathname === "/api"') || worker.includes("url.pathname === '/api'")) && (worker.includes('url.pathname.startsWith("/api/")') || worker.includes("url.pathname.startsWith('/api/')")) && worker.includes('proxyAdminApi(request, env, url)'), 'Worker must route same-origin API requests through the fixed API proxy, not implement a second API backend');
+  assert.match(worker,/url\.pathname\s*===\s*["']\/api["']\s*\|\|\s*url\.pathname\.startsWith\(["']\/api\/["']\)/,'Worker must proxy same-origin API routes without implementing a second API backend');
+  assert.match(worker,/return proxyAdminApi\(request,\s*env,\s*url\)/,'Worker API routes must forward to the canonical API origin');
 
   const robots = await readFile(join(output, 'robots.txt'), 'utf8');
   assert.ok(robots.includes('Disallow: /'), 'the admin host must disallow crawler indexing');
