@@ -116,3 +116,24 @@ The following roadmap capabilities remain incomplete or are not proven as full C
 4. Reconcile the staging-only migration lineage 0014–0022 against Production before proposing any promotion path. Do not merge the old diverged content-catalog branch.
 5. Evaluate a separate object-storage design and backup/recovery plan before supporting video or large uploads. Do not add R2, D1 or KV.
 6. Prepare one consolidated Cloudflare Worker release only after all checks pass. Production database migration and deployment require separate explicit approval.
+
+
+## 8. Superseding implementation and verification snapshot — 2026-12-20
+
+This section supersedes stale counts and workflow states above where they conflict; prior entries remain as historical snapshots.
+
+- Unified candidate remains PR [#196](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/196), Draft and unmerged, on branch `feat/admin-master-roadmap-v2-2026-12-19` at exact head `8dcec42051a5f2db80fb3d2275a1d59955f0c9a5` at the time of this audit update.
+- Exact-head GitHub Actions are green: Backend CI run `50540439985`, Node API CI run `50540439891`, Next.js quality checks run `50540440005`, and Projects Center v2 verification run `50540439916`. The Projects Center workflow was rerun after cancellation and completed successfully. This is CI evidence, not a substitute for manual accessibility or production integration acceptance.
+- Owner portal implementation on this candidate includes serialized first-owner bootstrap, atomic account/role/audit creation, atomic generic record mutations with audit, atomic follower/comment/contact status changes, owner-only active-session listing and revocation, and session metadata limited to hashed IP plus bounded user-agent. The API does not return token hashes or raw IP addresses. The owner-session browser acceptance is included in the Next.js workflow.
+- The owner has independently confirmed successful login to the administration portal and has manually exercised the initial interface. This is user-reported acceptance of that initial entry path; it does not prove every module, role boundary, or API operation.
+- Read-only Production inspection previously confirmed 26 migration ledger entries (0001–0026), 49 public base tables, six RBAC roles and expected permission assignments. No Production DDL, data write, or migration was performed during this continuation.
+- Candidate branch still has a single SSO-protected Vercel Preview created automatically by Git integration; it was not promoted to Production. A branch-specific ignored-build command was configured to suppress further candidate-branch previews while leaving main's Production path unaffected. No manual deploy or promotion was initiated.
+- The historical migration provenance limitation remains: the candidate manifest fingerprints 0014–0026, while executed-byte provenance for 0001–0013 and a canonical, locked migration runner still require reconciliation. No `prisma db push` is permitted.
+
+### Remaining release blockers — do not waive
+1. Run authenticated owner/API end-to-end acceptance against the candidate API through the intended Cloudflare Worker routing and intended database, including role-denial cases and session revocation. The owner's successful UI login is not a substitute.
+2. Produce and review a backup/restore plus rollback rehearsal with recoverability evidence.
+3. Complete manual keyboard-only, screen-reader and WCAG 2.2 AA review; CI screenshots do not prove this.
+4. Resolve historical migration provenance and define the canonical migration runner/checksum/locking policy before any Production schema promotion.
+5. Review the captured mobile/desktop artifacts and confirm all required RTL/LTR and light/dark combinations; document any uncovered combinations.
+6. Only after every blocker is evidenced, prepare the single final Vercel Production release and coordinated Cloudflare Worker update. No merge, Production deployment, Production DB write, or Worker redeploy is authorized by this audit update.
