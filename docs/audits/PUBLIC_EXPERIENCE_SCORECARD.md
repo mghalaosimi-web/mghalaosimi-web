@@ -42,3 +42,8 @@ This does not mean the site scored zero. It means the requested scoring threshol
 8. SEO: per-route metadata/canonical/hreflang/robots/schema checks, internal link crawl and redirect chain verification.
 9. Stability/security: production console/network evidence, security headers, safe form/API behavior and dependency findings.
 10. Content: page-by-page AR/EN claim/link/project-status review with source-of-truth references.
+
+
+## Navigation evidence clarification (2026-12-21)
+
+The 1440px Arabic Playwright failure is a confirmed **test-harness failure**, but not yet proof of a visible production navigation defect. The script evaluates all anchors under `.mghal-primary-nav`, including seven secondary links inside a closed `details.mghal-nav-more` disclosure. Source CSS sets `.mghal-nav-more-links` to `display:none` until the disclosure opens. Hidden anchors have no visible layout rectangle, so comparing their rectangles against the nav rectangle can produce the reported failure even when visible direct links are correctly laid out. The corrected acceptance test must: (1) assert the six direct links and More summary while closed, (2) open More and assert the seven secondary links and their bounds, and (3) test keyboard/focus behavior. Navigation remains unscored until that visibility-aware browser test passes.
