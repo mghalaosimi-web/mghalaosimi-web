@@ -66,20 +66,33 @@ try{
     await page.goto(baseURL+'/about',{waitUntil:'networkidle'});
     const header=page.locator('[data-site-header]');
     const nav=header.locator('.mghal-primary-nav');
-    const links=await nav.locator('a').evaluateAll(nodes=>nodes.map(node=>{
+    const allLinks=nav.locator('a');
+    assert.equal(await allLinks.count(),13,'All thirteen navigation destinations, including the More disclosure destinations, must render');
+    const visibleLinks=await nav.locator(':scope > a').evaluateAll(nodes=>nodes.map(node=>{
       const r=node.getBoundingClientRect();
       return {text:node.textContent.trim(),left:r.left,right:r.right,width:r.width,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
     }));
     const navRect=await nav.boundingBox();
-    assert.equal(links.length,13,'All thirteen primary navigation links, including the new posts archive, must render');
-    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'المنظمات':'Organizations')),'Organizations link must be present in full');
-    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'المؤسسات':'Institutions')),'Institutions link must be present in full');
-    for(const link of links){
-      assert.ok(link.left>=navRect.x-1&&link.right<=navRect.x+navRect.width+1,`${locale.id} navigation link is clipped/outside the nav: ${link.text}`);
-      assert.ok(link.scrollWidth<=link.clientWidth+1,`${locale.id} navigation label is text-clipped: ${link.text}`);
+    assert.equal(visibleLinks.length,6,'Six primary destinations must remain directly visible');
+    assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'الرئيسية':'Home')),'Home link must be present in full');
+    assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'التواصل':'Contact')),'Contact link must be present in full');
+    for(const link of visibleLinks){
+      assert.ok(link.width>0&&link.left>=navRect.x-1&&link.right<=navRect.x+navRect.width+1,`${locale.id} visible navigation link is clipped/outside the nav: ${link.text}`);
+      assert.ok(link.scrollWidth<=link.clientWidth+1,`${locale.id} visible navigation label is text-clipped: ${link.text}`);
     }
-    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'الرئيسية':'Home')),'Home link must be present in full');
-    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'التواصل':'Contact')),'Contact link must be present in full');
+    const more=nav.locator('details.mghal-nav-more');
+    const moreSummary=more.locator('summary');
+    assert.equal(await moreSummary.isVisible(),true,'More disclosure trigger must be visible');
+    await moreSummary.click();
+    const moreLinks=more.locator('.mghal-nav-more-links a');
+    assert.equal(await moreLinks.count(),7,'All seven secondary destinations must be available in More');
+    for(const link of await moreLinks.all()){
+      await link.waitFor({state:'visible'});
+      const label=await link.evaluate(node=>({text:node.textContent.trim(),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth}));
+      assert.ok(label.clientWidth>0&&label.scrollWidth<=label.clientWidth+1,`${locale.id} More menu label is clipped: ${label.text}`);
+    }
+    assert.ok(await moreLinks.filter({hasText:locale.id==='ar'?'المنظمات':'Organizations'}).count()===1,'Organizations link must be present in More');
+    assert.ok(await moreLinks.filter({hasText:locale.id==='ar'?'المؤسسات':'Institutions'}).count()===1,'Institutions link must be present in More');
     await page.screenshot({path:outputDir+`/header-${locale.id}-1440.png`,fullPage:false,animations:'disabled'});
     await context.close();
   }
