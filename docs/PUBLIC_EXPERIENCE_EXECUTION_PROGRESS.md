@@ -2,7 +2,7 @@
 
 **Execution branch:** `feat/public-experience-two-day-plan-2026-12-20`  
 **PR:** [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206) — open, Draft, unmerged  
-**Latest recorded commit:** `c5bf58a97a2b331584504e2ecf4cd8f14e406eca`  
+**Latest recorded commit:** `6768d01c774d40792534eca6540270cdd111b672`  
 **Execution status:** IN_PROGRESS — no release or production deployment.
 
 ## Evidence and safety baseline
@@ -21,7 +21,7 @@
 
 | Task | Priority | State | Files | Change | Verification |
 |---|---|---|---|---|---|
-| PE-002 — primary-only swipe navigation | P0 | IMPLEMENTED; runtime verification pending | `app/components/SiteHeader.tsx`, `scripts/test-navigation.mjs` | Swipe gestures now use a dedicated six-route primary sequence (Home → About → Skills → Projects → Research → Contact); hidden More destinations cannot unexpectedly enter swipe order. Static navigation test now asserts this invariant. | Re-fetched both committed sources. Test script execution is pending CI. |
+| PE-002 — primary-only swipe navigation | P0 | IMPLEMENTED; runtime verification pending | `app/components/SiteHeader.tsx`, `scripts/test-navigation.mjs` | Swipe gestures now use a dedicated six-route primary sequence (Home → About → Skills → Projects → Research → Contact); hidden More destinations cannot unexpectedly enter swipe order. Static navigation test now asserts this invariant. | GitHub Actions quality run #2244 passed `npm run test:navigation`, `npm run audit:design`, backend lint, TypeScript and full build. Browser screenshot review for swipe gesture itself remains pending. |
 | PE-041 — visibility-aware navigation acceptance | P1 | VERIFIED | `scripts/capture-about-acceptance.mjs` | Replaced hidden-anchor geometry assertions with visible top-level and opened More menu checks, panel/viewport bounds, clipping and keyboard open/close behavior. | GitHub Actions quality run #2244: About V2 capture step 37 and evidence verification step 38 both PASSED. The test ran in the Arabic and English scenarios and generated the required screenshot set. |
 | PE-046 — independent acceptance evidence groups | P1 | IMPLEMENTED; CI verification pending | `.github/workflows/mghal-next-quality.yml` | Independent browser capture groups now continue after one group fails; per-group evidence checks are conditional; artifact uploads run even after capture failures; a final explicit gate fails the workflow if any capture, verification or upload did not succeed. | Workflow source re-fetched. New GitHub Actions run is required to validate YAML/runtime behavior. |
 
