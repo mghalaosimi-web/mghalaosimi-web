@@ -67,9 +67,11 @@ These are repository file sizes. Actual optimized image variants, caching, lazy-
 - `app/diaries/page.tsx` exports `dynamic = 'force-dynamic'` and requests `getDailyPosts(50)`.
 - No cache conversion is recommended in this audit. Data freshness, publication invalidation, authorization and privacy semantics must be mapped first.
 
-## Latest CI context — PR head `96d0ed6`
+## Latest CI context — PR head `61c07c93e73e9d0b60db89872fd9bafef63e434a`
 
-The production build passed in the latest quality workflow. Static browser captures passed for the administration center at 375px and 1440px, certificate archive/detail at both widths, and diaries/reels/homepage at 375px. About captures completed for AR/EN, dark/light and 375/1440px (16 track/theme/viewport combinations) before the script failed on the navigation bounds assertion. These are screenshot acceptance runs against the local CI production build, not live-production performance tests. No timings from these steps are treated as LCP, TTFB or transfer-size metrics.
+The current quality workflow [50685177077](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177077) **failed** at About V2 browser acceptance. Before that failure, the production build, lint, typecheck, dependency audits, API/security/SEO/sitemap/navigation/search and other scripted checks passed. Chromium captures passed for the admin control center (375/1440), certificate archive/detail (375/1440), and diaries/reels/homepage (375px). About professional/personal tracks were captured for AR/EN × dark/light × 375/1440 (16 combinations) before the navigation assertion failed. Later Organizations and bilingual route-matrix captures were skipped. The separate Projects Center v2 verification [50685177191](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177191) passed.
+
+The failure message is `ar navigation link is clipped/outside the nav: المنشورات`. Source review indicates the test includes seven hidden More-menu links while the disclosure is closed. Treat this as an unresolved CI acceptance-harness blocker until the visibility-aware browser test passes; it is not evidence of a confirmed visible clipping defect. These are local CI production-build screenshots, not live-production performance tests. No timings from these steps are treated as LCP, TTFB, INP or transfer-size metrics.
 
 ## Measurement plan for closure
 
