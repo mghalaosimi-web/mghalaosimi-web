@@ -57,70 +57,125 @@ jobs:
       - name: Build independent administration static bundle
         run: npm run build:admin-static
       - name: Capture and verify admin control center at 375px and 1440px
+        id: capture_admin
+        continue-on-error: true
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-admin-static-acceptance.mjs'
       - name: Capture certificate archive and detail at 375px and 1440px
+        id: capture_certificates
+        continue-on-error: true
         run: bash scripts/capture-mobile-acceptance.sh
       - name: Capture diaries, reels and homepage at 375px
+        id: capture_diaries
+        continue-on-error: true
         run: bash scripts/capture-diaries-acceptance.sh
       - name: Capture About V2 acceptance screenshots
+        id: capture_about
+        continue-on-error: true
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-about-acceptance.mjs'
       - name: Verify About V2 review evidence
+        id: verify_about
+        if: always() && steps.capture_about.outcome == 'success'
+        continue-on-error: true
         run: |
           test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 19
           test -s artifacts/about-v2-acceptance/cv-print-preview.png
           test -s artifacts/about-v2-acceptance/header-ar-1440.png
           test -s artifacts/about-v2-acceptance/header-en-1440.png
       - name: Capture Organizations directory and details (AR/EN × dark/light × 375/1440)
+        id: capture_organizations
+        continue-on-error: true
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-organizations-acceptance.mjs'
       - name: Verify Organizations review evidence
+        id: verify_organizations
+        if: always() && steps.capture_organizations.outcome == 'success'
+        continue-on-error: true
         run: test "$(find artifacts/organizations-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 24
       - name: Capture bilingual content acceptance matrix (9 routes × 2 locales × 2 themes × 2 viewports)
+        id: capture_content_matrix
+        continue-on-error: true
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-content-matrix.mjs'
       - name: Upload administration control center acceptance screenshots
+        id: upload_admin
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: mghal-admin-control-center-375-1440
           path: artifacts/admin-control-center/*.png
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
       - name: Upload certificate acceptance screenshots
+        id: upload_certificates
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: mghal-certificate-acceptance-375-1440
           path: artifacts/certificate-acceptance/*.png
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
       - name: Upload diaries and homepage acceptance screenshots
+        id: upload_diaries
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: mghal-diaries-acceptance-375
           path: artifacts/diaries-acceptance/*.png
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
       - name: Upload bilingual content acceptance screenshots
+        id: upload_content_matrix
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: mghal-content-acceptance-ar-en-dark-light-375-1440
           path: artifacts/content-acceptance/*.png
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
       - name: Upload Organizations acceptance screenshots
+        id: upload_organizations
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: mghal-organizations-acceptance-ar-en-dark-light-375-1440
           path: artifacts/organizations-acceptance/*.png
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
       - name: Upload About V2 review screenshots (flat archive, no nested ZIP)
+        id: upload_about
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: about-v2-acceptance-review
           path: artifacts/about-v2-acceptance/*.png
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
 
-
+      - name: Fail workflow if any independent acceptance group or artifact upload failed
+        if: always()
+        run: |
+          failed=0
+          for result in \
+            "${{ steps.capture_admin.outcome }}" \
+            "${{ steps.capture_certificates.outcome }}" \
+            "${{ steps.capture_diaries.outcome }}" \
+            "${{ steps.capture_about.outcome }}" \
+            "${{ steps.verify_about.outcome }}" \
+            "${{ steps.capture_organizations.outcome }}" \
+            "${{ steps.verify_organizations.outcome }}" \
+            "${{ steps.capture_content_matrix.outcome }}" \
+            "${{ steps.upload_admin.outcome }}" \
+            "${{ steps.upload_certificates.outcome }}" \
+            "${{ steps.upload_diaries.outcome }}" \
+            "${{ steps.upload_content_matrix.outcome }}" \
+            "${{ steps.upload_organizations.outcome }}" \
+            "${{ steps.upload_about.outcome }}"
+          do
+            if [ "$result" != "success" ]; then
+              echo "::error::Acceptance evidence step did not succeed: $result"
+              failed=1
+            fi
+          done
+          exit "$failed"
