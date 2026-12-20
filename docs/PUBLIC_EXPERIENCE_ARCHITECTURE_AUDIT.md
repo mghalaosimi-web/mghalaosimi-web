@@ -103,3 +103,13 @@ Import order in `app/layout.tsx` is confirmed: globals, portfolio, certificate U
 ## 10. Required next inspection
 
 Before design sign-off, trace all route entrypoints and import graphs; enumerate all `'use client'` modules; inspect runtime API endpoint map and cache headers; scan CSS token/selector definitions and import graph; identify public asset references; inspect workflow branch filters; and confirm content facts from authoritative owner-approved records.
+
+## Current-head CI evidence addendum — 2026-12-21
+
+The source audit above is a historical static snapshot and its statement that no CI run was performed applies to that audit activity. Subsequent current-head CI evidence is now available:
+
+- PR head at the latest captured run: `33634570ee75131b74a1e639a2de3edb356d9f36`.
+- Quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) failed at About V2 navigation assertion step 37 after earlier audits, lint, typecheck, build and selected captures passed.
+- Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed.
+- The failed script checks all 13 nav anchors while seven secondary anchors are inside a closed More disclosure. Source indicates a test-harness defect; actual visible clipping remains unproven. PE-041/PE-046 track correction and evidence resilience.
+- This CI result does not complete the full runtime/component/API dependency inventory or prove live performance.
