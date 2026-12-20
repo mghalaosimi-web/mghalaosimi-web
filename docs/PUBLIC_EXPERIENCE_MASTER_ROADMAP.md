@@ -114,3 +114,7 @@
 ## Additional production and browser evidence
 
 A read-only production/browser acceptance audit has also been recorded under [docs/audits/PUBLIC_EXPERIENCE_COMPREHENSIVE_AUDIT.md](audits/PUBLIC_EXPERIENCE_COMPREHENSIVE_AUDIT.md), with its [defect register](audits/PUBLIC_EXPERIENCE_DEFECT_REGISTER.md), [UX/visual findings](audits/PUBLIC_EXPERIENCE_UX_VISUAL_FINDINGS.md), [performance measurement status](audits/PUBLIC_EXPERIENCE_PERFORMANCE_RESULTS.md), and [scorecard](audits/PUBLIC_EXPERIENCE_SCORECARD.md). These reports provide additional evidence but explicitly do not issue a release sign-off or fabricated numeric score. The confirmed navigation failure and localization findings are tracked in PE-041–PE-045 below.
+
+## Final planning consolidation
+
+The single planning entry point is now [PUBLIC_EXPERIENCE_FINAL_MASTER_PLAN.md](PUBLIC_EXPERIENCE_FINAL_MASTER_PLAN.md), with the formal status recorded in [PUBLIC_EXPERIENCE_PLANNING_CLOSURE.md](PUBLIC_EXPERIENCE_PLANNING_CLOSURE.md). The authoritative task register contains PE-001–PE-046 (P0 9 / P1 27 / P2 10). The current reviewed HEAD is `33634570ee75131b74a1e639a2de3edb356d9f36`; latest quality CI failed at About acceptance step 37, while Projects Center verification passed. Gate 1 is not closed until the evidence and owner conditions in the closure record are satisfied.
