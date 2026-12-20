@@ -35,6 +35,8 @@
 - `ca5a4be328ebbf281316d78aa18b3353de3e8d91` — add navigation regression assertions for the primary-only swipe sequence.
 - `8a6e507cfa3557978fc7b816c3b09d5a4fa563e3` — isolate independent CI capture groups and retain artifacts after failures.
 - `cd62e7017b7d6c0f5ad5590917fcb36a1cad0953` — update PE-002, PE-041 and PE-046 task states.
+- `4707bfabb00b0c4bba5d55c1b088275a60e042fb` — expand interim implementation report.
+- `7949436dfd44d7ee58e3e04fdb2dcab0e4e756d1` — preserve strict artifact requirements while allowing capture groups to continue.
 
 ## Remaining work and blockers
 
@@ -55,8 +57,10 @@
 | Latest script content persisted | VERIFIED by fetching the committed file |
 | PE-041 task register state persisted | VERIFIED by fetching the task register |
 | Playwright About acceptance | NOT RUN |
-| TypeScript / lint / unit tests | NOT RUN |
-| Next.js production build | NOT RUN |
+| TypeScript | PASSED in quality run #2244 on `ca5a4be328ebbf281316d78aa18b3353de3e8d91` |
+| Backend lint (`npm run lint`) | PASSED in quality run #2244 |
+| Other listed static/unit checks through step 30 | PASSED in quality run #2244 |
+| Next.js production build and integrated script chain | PASSED in quality run #2244 on `ca5a4be328ebbf281316d78aa18b3353de3e8d91` |
 | Responsive visual review / screenshots | NOT RUN |
 | Accessibility audit | NOT RUN |
 | LCP / INP / CLS measurements | NOT RUN |
