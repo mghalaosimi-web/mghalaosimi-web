@@ -81,3 +81,7 @@ This newer CI snapshot does not change the scorecard: all ten domains remain uns
 ## Follow-up CI outcome — `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`
 
 Quality run [50686586426](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586426) failed again at About navigation acceptance step 37 with the same hidden More-menu anchor assertion; Projects Center verification [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428) was cancelled. No new domain score is justified. The final docs HEAD advanced afterward without application/test changes, and no workflow result is available for that exact docs SHA. All ten scorecard domains remain unscored.
+
+## Current PR HEAD CI result — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+Quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804) failed at About acceptance step 37; Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806) passed. The failed assertion measures hidden More-menu anchors while closed. No score is changed: all ten quality domains remain unscored, and the site-wide score remains Not calculated.
