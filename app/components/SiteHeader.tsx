@@ -123,7 +123,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
           const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
-        <details className="mghal-nav-more">
+        <details className="mghal-nav-more" data-active={links.some((item) => ['/posts', '/organizations', '/institutions', '/labs', '/credentials', '/photos', '/diaries'].includes(item.href) && (localePathname === item.href || localePathname.startsWith(item.href + '/'))) ? 'true' : 'false'}>
           <summary>{isEn ? 'More' : 'المزيد'}</summary>
           <div className="mghal-nav-more-links">
             {links.filter((item) => ['/posts', '/organizations', '/institutions', '/labs', '/credentials', '/photos', '/diaries'].includes(item.href)).map((item) => {
