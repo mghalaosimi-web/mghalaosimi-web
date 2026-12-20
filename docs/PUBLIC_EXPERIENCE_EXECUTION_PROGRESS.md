@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|
 | PE-002 — primary-only swipe navigation | P0 | IMPLEMENTED; runtime verification pending | `app/components/SiteHeader.tsx`, `scripts/test-navigation.mjs` | Swipe gestures now use a dedicated six-route primary sequence (Home → About → Skills → Projects → Research → Contact); hidden More destinations cannot unexpectedly enter swipe order. Static navigation test now asserts this invariant. | GitHub Actions quality run #2265 on `8754ea8491633d496115d2d5d9c51f794dde8ecc` passed `npm run test:navigation`, `npm run audit:design`, backend lint, TypeScript and the integrated production build. Browser screenshot review for swipe gesture itself remains pending. |
 | PE-041 — visibility-aware navigation acceptance | P1 | VERIFIED | `scripts/capture-about-acceptance.mjs` | Replaced hidden-anchor geometry assertions with visible top-level and opened More menu checks, panel/viewport bounds, clipping and keyboard open/close behavior. | GitHub Actions quality run #2244: About V2 capture step 37 and evidence verification step 38 both PASSED. The test ran in the Arabic and English scenarios and generated the required screenshot set. |
-| PE-046 — independent acceptance evidence groups | P1 | IMPLEMENTED; CI verification pending | `.github/workflows/mghal-next-quality.yml` | Independent browser capture groups now continue after one group fails; per-group evidence checks are conditional; artifact uploads run even after capture failures; a final explicit gate fails the workflow if any capture, verification or upload did not succeed. | Workflow source re-fetched and extended with `if: always()` on independent capture stages. The final aggregate gate now includes Chromium installation and the independent admin static bundle as prerequisites, each capture/evidence check, and every artifact upload. Latest workflow candidate run #2276 on `546fcb8e20522632c4456031893afc685b7d5d94` is in progress; fault-injection verification remains pending. |
+| PE-046 — independent acceptance evidence groups | P1 | IMPLEMENTED; CI verification pending | `.github/workflows/mghal-next-quality.yml` | Independent browser capture groups now continue after one group fails; per-group evidence checks are conditional; artifact uploads run even after capture failures; a final explicit gate fails the workflow if any capture, verification or upload did not succeed. | Workflow source re-fetched and extended with `if: always()` on independent capture stages. The final aggregate gate now includes Chromium installation and the independent admin static bundle as prerequisites, each capture/evidence check, and every artifact upload. Quality run #2277 on `546fcb8e20522632c4456031893afc685b7d5d94` passed the updated workflow, including prerequisites, all independent captures, evidence checks, six uploads and the aggregate gate; fault-injection verification remains pending. |
 
 ### Commits created on the requested branch
 
@@ -43,7 +43,7 @@
 | Task / area | Priority | State | Reason / next evidence |
 |---|---|---|---|
 | PE-041 browser verification | P1 | VERIFIED on run SHA `ca5a4be` | About V2 capture and evidence verification passed in Arabic/English. The workflow used at that run was still the pre-PE-046 serial workflow. Organization directory/detail capture and its 24-image evidence-count check also PASSED (steps 39–40). The bilingual route matrix capture was still running at the last check. |
-| PE-046 CI capture isolation | P1 | IMPLEMENTED; latest CI verification pending | Capture steps use `if: always()`; strict artifact uploads and final aggregate gate cover prerequisites, captures and evidence checks. Candidate run #2276 is still running; no deliberate failure-injection fixture has been executed. |
+| PE-046 CI capture isolation | P1 | IMPLEMENTED; normal-path CI verified | Quality run #2277 passed the updated workflow, including Chromium/admin-bundle prerequisites, all capture/evidence steps, six uploads and aggregate gate. Deliberate failure-injection fixture remains pending. |
 | Design-system consolidation PE-004/005 | P0 | NOT_STARTED | Requires computed-style and route regression evidence before CSS ownership changes. |
 | Shared shell/navigation implementation PE-001/002 | P0 | IN_PROGRESS | Swipe order is now restricted to six primary routes; responsive layout and keyboard/touch behavior still require browser evidence. |
 | Remaining public pages, responsive, accessibility, SEO, performance | P1/P2 | NOT_STARTED | No browser/build/performance evidence available; avoid speculative global changes. |
@@ -97,3 +97,10 @@
 - All six artifact uploads passed. The final aggregate evidence gate passed.
 - This run used the workflow revision before the latest PE-046 prerequisite IDs/gate update. Run #2276 on the newer workflow candidate is still pending.
 - Screenshot files were downloaded and sampled visually for the admin dashboard/login, homepage, Diaries and certificate archive/detail. This is a sample visual inspection, not a manual review of every screenshot or every route.
+
+
+## PE-046 updated workflow verification
+
+- Quality run #2277 (`50690302564`) on `546fcb8e20522632c4456031893afc685b7d5d94` completed **success**.
+- The new workflow revision successfully executed Chromium installation, independent admin static bundle, every capture group, About/Organizations evidence checks, all six artifact uploads and the final aggregate gate.
+- This proves the normal successful path on the revised workflow. A deliberate failing-capture fixture was not injected, so the failure-isolation behavior is supported by the explicit `if: always()` conditions and aggregate-gate implementation but is not yet fault-injection tested.
