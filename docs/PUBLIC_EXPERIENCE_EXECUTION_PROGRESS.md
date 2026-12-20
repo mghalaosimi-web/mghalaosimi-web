@@ -2,7 +2,7 @@
 
 **Execution branch:** `feat/public-experience-two-day-plan-2026-12-20`  
 **PR:** [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206) — open, Draft, unmerged  
-**Latest recorded commit:** `f3288010aea3dad493210d6dfc0a66a970e661d9`  
+**Latest recorded commit:** `cd62e7017b7d6c0f5ad5590917fcb36a1cad0953`  
 **Execution status:** IN_PROGRESS — no release or production deployment.
 
 ## Evidence and safety baseline
@@ -21,7 +21,9 @@
 
 | Task | Priority | State | Files | Change | Verification |
 |---|---|---|---|---|---|
-| PE-041 — visibility-aware navigation acceptance | P1 | IMPLEMENTED; runtime verification pending | `scripts/capture-about-acceptance.mjs` | Replaced geometry assertions over all anchors in a collapsed disclosure with separate checks for six visible top-level links, the More trigger, and seven secondary links after opening the disclosure. Added dropdown viewport/panel bounds, text-clipping, and keyboard open/close assertions. | Re-fetched committed source and confirmed the new assertions are present. Playwright/browser execution has NOT been run. No VERIFIED state claimed. |
+| PE-002 — primary-only swipe navigation | P0 | IMPLEMENTED; runtime verification pending | `app/components/SiteHeader.tsx`, `scripts/test-navigation.mjs` | Swipe gestures now use a dedicated six-route primary sequence (Home → About → Skills → Projects → Research → Contact); hidden More destinations cannot unexpectedly enter swipe order. Static navigation test now asserts this invariant. | Re-fetched both committed sources. Test script execution is pending CI. |
+| PE-041 — visibility-aware navigation acceptance | P1 | IMPLEMENTED; runtime verification pending | `scripts/capture-about-acceptance.mjs` | Replaced geometry assertions over all anchors in a collapsed disclosure with separate checks for six visible top-level links, the More trigger, and seven secondary links after opening the disclosure. Added dropdown viewport/panel bounds, text-clipping, and keyboard open/close assertions. | Re-fetched committed source and confirmed assertions. Playwright/browser execution pending. |
+| PE-046 — independent acceptance evidence groups | P1 | IMPLEMENTED; CI verification pending | `.github/workflows/mghal-next-quality.yml` | Independent browser capture groups now continue after one group fails; per-group evidence checks are conditional; artifact uploads run even after capture failures; a final explicit gate fails the workflow if any capture, verification or upload did not succeed. | Workflow source re-fetched. New GitHub Actions run is required to validate YAML/runtime behavior. |
 
 ### Commits created on the requested branch
 
@@ -29,15 +31,19 @@
 - `0fecf30255f8135f2ca38022343a288948551838` — dropdown panel bounds and keyboard interaction assertions.
 - `db97c5ecd80cf20fd8edbaa6289a56fadefaf288` — measure secondary links against the actual dropdown panel.
 - `f3288010aea3dad493210d6dfc0a66a970e661d9` — record PE-041 implementation state in the task register.
+- `fc13210b160b5382285def1afbd88f2b79828127` — restrict page-swipe navigation to primary destinations.
+- `ca5a4be328ebbf281316d78aa18b3353de3e8d91` — add navigation regression assertions for the primary-only swipe sequence.
+- `8a6e507cfa3557978fc7b816c3b09d5a4fa563e3` — isolate independent CI capture groups and retain artifacts after failures.
+- `cd62e7017b7d6c0f5ad5590917fcb36a1cad0953` — update PE-002, PE-041 and PE-046 task states.
 
 ## Remaining work and blockers
 
 | Task / area | Priority | State | Reason / next evidence |
 |---|---|---|---|
 | PE-041 browser verification | P1 | IN_PROGRESS | Run the About acceptance Playwright script on the exact latest SHA in CI; inspect Arabic/English, dark/light, 375/1440 screenshots. |
-| PE-046 CI capture isolation | P1 | NOT_STARTED | Workflow changes need inspection and a reliable CI run; no workflow dispatch tool or successful run evidence available in this session. |
+| PE-046 CI capture isolation | P1 | IN_PROGRESS | Workflow now isolates capture failures and preserves available artifacts; verify the new run's independent execution and final failing gate. |
 | Design-system consolidation PE-004/005 | P0 | NOT_STARTED | Requires computed-style and route regression evidence before CSS ownership changes. |
-| Shared shell/navigation implementation PE-001/002 | P0 | NOT_STARTED | The acceptance false positive was corrected; actual browser layout and mobile behavior remain unverified. |
+| Shared shell/navigation implementation PE-001/002 | P0 | IN_PROGRESS | Swipe order is now restricted to six primary routes; responsive layout and keyboard/touch behavior still require browser evidence. |
 | Remaining public pages, responsive, accessibility, SEO, performance | P1/P2 | NOT_STARTED | No browser/build/performance evidence available; avoid speculative global changes. |
 | Runtime API/media/cache/DB/sitemap evidence | P0/P1 | BLOCKED where access is required | Preserve current data/cache behavior; no production DB or provider access was used. |
 
@@ -55,7 +61,7 @@
 | Accessibility audit | NOT RUN |
 | LCP / INP / CLS measurements | NOT RUN |
 | SEO route/canonical matrix | NOT RUN |
-| Latest commit CI status | Vercel check FAILURE: build-rate-limit notice; not a passing check |
+| Latest commit CI status | Pending new quality and Projects Center workflow runs; previous Vercel status showed build-rate-limit notice |
 
 ## Next execution order
 
