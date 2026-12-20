@@ -119,10 +119,19 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     <header className="mghal-header" data-site-header>
       <Link className="mghal-logo" href="/" aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
       <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
-        {links.map((item) => {
-          const active = item.href !== '/#institutions' && (localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/')));
+        {links.filter((item) => ['/', '/about', '/skills', '/projects', '/research', '/contact'].includes(item.href)).map((item) => {
+          const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
+        <details className="mghal-nav-more">
+          <summary>{isEn ? 'More' : 'المزيد'}</summary>
+          <div className="mghal-nav-more-links">
+            {links.filter((item) => ['/posts', '/organizations', '/institutions', '/labs', '/credentials', '/photos', '/diaries'].includes(item.href)).map((item) => {
+              const active = localePathname === item.href || localePathname.startsWith(item.href + '/');
+              return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
+            })}
+          </div>
+        </details>
       </nav>
       <SiteSearch isEn={isEn}/>
       <button type="button" className="mghal-theme-toggle" onClick={toggleTheme}
