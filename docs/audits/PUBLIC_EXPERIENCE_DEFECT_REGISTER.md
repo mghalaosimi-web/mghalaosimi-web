@@ -1,7 +1,7 @@
 # M.GH.AL Public Experience — Defect Register
 
 Audit date: 2026-12-21  
-Reviewed commit: `fc93cd9db20cb5f50dddc2a03a184d26bd29b239`
+Reviewed source commit: `f3382b87bdb176c22ca719823ba33e802db9fc58`
 
 Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user or release impact; P2 medium; P3 low-priority improvement.
 
@@ -9,7 +9,7 @@ Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user 
 |---|---|---|---|---|
 | AUDIT-001 | CI acceptance / Navigation | About header, AR, Playwright 1440px | P1 | Confirmed test-harness defect; UI clipping not established |
 | AUDIT-002 | Content / Localization | `/en/diaries`, production | P2 | Confirmed from rendered page extraction |
-| AUDIT-003 | Content / Localization | `/en`, production | P2 | Confirmed from rendered page extraction |
+| AUDIT-003 | Content / Localization | English homepage diary feed, production/source | P2 | Raw Arabic diary fields are reused in EN; project summaries themselves are localized |
 | AUDIT-004 | SEO / Localization | `/en/institutions`, production | P2 | Observed; confirm metadata with persistent locale |
 | AUDIT-005 | Performance / Assets | Repository asset inventory | P2 | Large source assets; actual transfer impact unmeasured |
 | AUDIT-006 | Architecture / Performance | Global CSS imports and 38 CSS files | P2 | Source-level maintainability/performance risk |
@@ -39,24 +39,24 @@ Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user 
 - Domain: Content consistency / localization
 - Route: `/en/diaries`
 - Priority: P2
-- Evidence: English page title “Daily Diaries & Stories”; first project story and multiple project descriptions are Arabic.
-- Cause hypothesis: project-story records are not localized or English component uses Arabic fallback fields.
-- User impact: mixed-language content reduces comprehension and polish.
-- Likely files: `app/diaries/StoryRail.tsx`, `app/diaries/DiariesExperience.tsx`, diary/project story data modules.
+- Evidence: `getDailyPosts()` selects a single `title` and `body` pair from `daily_posts`; it does not select locale-specific fields. `StoryRail.toStory()` assigns those same values to both `titleAr/titleEn` and `altAr/altEn`. `DiariesExperience` renders `post.title` and `post.body` directly, including its English route. This is a source-confirmed localization gap for database-backed diary/story records; the exact currently published records should still be enumerated in a locale-persisted browser session.
+- Cause: diary/story content has one shared language payload and the English UI reuses it without translation or an English fallback policy.
+- User impact: Arabic diary/story titles and descriptions can appear inside English routes and story viewers.
+- Likely files: `lib/mghal-api-runtime.mjs`, `app/diaries/StoryRail.tsx`, `app/diaries/DiariesExperience.tsx`, diary content model/API.
 - Fix direction: provide reviewed English descriptions or omit unlocalized descriptions in EN; preserve verified project status and claims.
 - Verification: inspect `/en/diaries` and all English story details; assert no unintended Arabic paragraphs.
 
-## AUDIT-003 — Arabic project summaries on English homepage
+## AUDIT-003 — Arabic diary content in the English homepage feed
 
 - Domain: Content consistency / localization
-- Route: `/en`
+- Route: `/en` (homepage compact diary feed)
 - Priority: P2
-- Evidence: English title and hero copy coexist with Arabic descriptions in selected project cards.
-- Cause hypothesis: shared project data uses Arabic descriptions in English homepage cards.
-- User impact: inconsistent language and reduced localization quality.
-- Likely files: `app/page.tsx`, homepage sections and project data/localization helpers.
-- Fix direction: map reviewed English summaries; preserve project status and claim accuracy.
-- Verification: audit all visible cards on `/en`.
+- Evidence: `HomePageEnglish.tsx` passes database posts to `<DiariesExperience posts={posts} compact en hideStories />`. The compact feed renders `post.title` and `post.body` without locale-specific mapping. The project-card section itself uses `project.summaryEn` and `project.statusEn`, so the earlier classification as Arabic project summaries is not supported by the current source and is corrected here.
+- Cause: same single-language `daily_posts.title/body` payload is reused in the English compact feed.
+- User impact: Arabic diary entries may appear within the English homepage despite the surrounding interface being English.
+- Likely files: `app/HomePageEnglish.tsx`, `app/diaries/DiariesExperience.tsx`, `lib/mghal-api-runtime.mjs`, diary content model/API.
+- Fix direction: provide reviewed locale-specific diary fields or an explicit English publication/fallback policy; do not machine-translate public claims without review.
+- Verification: inspect every visible homepage diary card under a persisted English locale and assert language consistency.
 
 ## AUDIT-004 — English institutions route title mismatch
 
