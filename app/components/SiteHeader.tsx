@@ -49,7 +49,8 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
   }
 
   useEffect(() => {
-    const activeLink = document.querySelector<HTMLElement>('.mghal-primary-nav a[aria-current="page"]');
+    const activeLink = document.querySelector<HTMLElement>('.mghal-nav-more[data-active="true"] > summary')
+      ?? document.querySelector<HTMLElement>('.mghal-primary-nav a[aria-current="page"]');
     if (!activeLink) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     activeLink.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
