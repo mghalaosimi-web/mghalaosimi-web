@@ -61,17 +61,17 @@ No application CSS or shared component code was changed in this pass.
 | PE-041 task-register update persisted | Verified by re-fetching the branch file |
 | Playwright About V2 acceptance | PASSED in quality run #2244; capture step 37 and evidence verification step 38 succeeded |
 | Organizations responsive/theme/locale capture | PASSED in quality run #2244; capture step 39 and 24-image verification step 40 succeeded |
-| Navigation static regression script | PASSED in GitHub Actions quality run #2244 on `ca5a4be328ebbf281316d78aa18b3353de3e8d91` |
+| Navigation static regression script | PASSED in quality run #2265 on `8754ea8491633d496115d2d5d9c51f794dde8ecc` after fixing the declaration-order parser |
 | Design audit, credentials/profile/PWA checks, API runtime/security headers/structured data, SEO/sitemap/clean URLs, diaries/admin/certificates/projects/search checks | PASSED in quality run #2244 through step 26 |
 | Backend lint | PASSED in quality run #2244 |
 | TypeScript | PASSED in quality run #2244 |
-| Full integrated `npm run build` chain and Next.js build | PASSED in quality run #2244 through step 31 |
-| Lint | Not run |
-| Unit/integration tests | Not run |
-| Full `npm run build` chain | Not run |
-| Browser screenshots | Not captured |
-| Accessibility audit | Not run |
-| SEO route matrix | Not run |
+| Full integrated `npm run build` chain and Next.js build | PASSED in quality run #2265 on `8754ea8491633d496115d2d5d9c51f794dde8ecc` |
+| Backend lint (`npm run lint`) | PASSED in quality run #2265 |
+| Configured static/API/SEO/content acceptance checks | PASSED in quality run #2265, including API runtime and security-header tests |
+| Full `npm run build` chain | PASSED in quality run #2265 |
+| Browser screenshots | Captured successfully for all configured groups; six artifact uploads passed in quality run #2265 |
+| Automated accessibility-related assertions | Included in the integrated build chain and keyboard/focus acceptance checks; full manual WCAG 2.2 AA audit remains open |
+| SEO static/canonical/sitemap checks | PASSED in quality run #2265; live deployed URL inspection remains open |
 | Performance measurement | Not run |
 
 A shallow clone of the exact branch was attempted for local validation but failed because the container could not resolve `github.com` (DNS/network unavailable), so dependencies and local Playwright/build checks could not be run. GitHub Actions quality run #2244 on commit `ca5a4be328ebbf281316d78aa18b3353de3e8d91` passed all listed static checks, backend lint, TypeScript, and the full integrated build through step 33; the admin static bundle and 375/1440 admin screenshots also passed. The admin static bundle and 375/1440 admin captures passed; certificate and diaries/home captures passed; About V2 capture and evidence verification passed; Organizations directory/detail capture and its 24-image evidence-count check passed for AR/EN × dark/light × 375/1440. The bilingual route matrix was still running at the last check; artifact uploads remained pending. The Projects Center run #724 was cancelled after its SEO/sitemap checks and before full build. A later commit modified the quality workflow to isolate captures; that workflow revision requires a subsequent Actions run on the latest SHA. The previous Vercel combined status indicated a build-rate-limit/upgrade notice; it is an external provider/build-capacity constraint, not evidence of source success or failure.
@@ -137,3 +137,37 @@ The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) hav
 
 **Final status: IN PROGRESS — NOT RELEASE READY.**  
 PR #206 remains Draft, open and unmerged. This report does not declare the overall project complete.
+
+
+## 11. Execution update — completed quality run #2265
+
+Quality run \`50689996488\` (run #2265) completed with **success** on commit \`8754ea8491633d496115d2d5d9c51f794dde8ecc\`.
+
+### Newly confirmed results
+
+- The corrected navigation route-order regression passed.
+- The full integrated \`npm run build\` chain passed, including backend lint, TypeScript, the project acceptance scripts and Next.js production build.
+- Admin, certificate archive/detail, Diaries/reels/home, About V2, Organizations and bilingual route-matrix browser captures all passed their respective assertions.
+- About V2 produced the expected 19-image evidence set; Organizations produced the expected 24-image evidence set.
+- The bilingual matrix passed 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000), including direction/language, overflow, broken-image, homepage portrait and Labs modal/focus assertions. It generated 108 route screenshots plus 12 Labs modal screenshots.
+- All six artifact uploads and the workflow's aggregate evidence gate passed.
+- The screenshot artifacts were sampled visually for the admin dashboard/login, homepage, Diaries and certificate archive/detail. This is not a complete human review of every image or every route.
+
+### Current implementation state
+
+| Task | Current state | Remaining gate |
+|---|---|---|
+| PE-002 | Static navigation regression passed; primary swipe sequence restricted to six routes | Real touch-swipe verification on supported mobile browsers and full responsive interaction review |
+| PE-004 | Canonical brand primitives, semantic aliases and ecosystem compatibility aliases implemented; design audit passed | Computed-style/theme parity and full route regression |
+| PE-041 | About V2 AR/EN visibility-aware capture and evidence checks verified; broader matrix also passed | Manual visual/accessibility review beyond the captured assertions |
+| PE-046 | Independent capture stages use \`if: always()\`; final gate checks browser prerequisites, captures, evidence checks and artifact uploads | Latest workflow revision on candidate \`546fcb8\` still running; deliberate failure-injection fixture not yet executed |
+| PE-036 | Source-level API route/method/auth/data-source matrix Ready | Runtime positive/negative authorization and deployed header verification |
+
+### Release and external-provider status
+
+- GitHub quality run #2265 passed, but it used the workflow revision before the latest PE-046 prerequisite IDs and aggregate-gate additions.
+- Candidate workflow run #2276 on commit \`546fcb8e20522632c4456031893afc685b7d5d94\` remains in progress at the bilingual capture matrix at the latest check.
+- Vercel reports a build-rate-limit/upgrade notice. No successful preview deployment or production deployment is claimed.
+- PR #206 remains Draft/open/unmerged. No database/schema/migration, D1, admin/auth/permission, secret, production configuration, or asset deletion changes were made.
+
+**Overall status remains IN PROGRESS — NOT RELEASE READY.** The 46-task plan is not complete; only the task states above are advanced by this evidence.
