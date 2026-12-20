@@ -97,3 +97,7 @@ This current-head record supersedes the older CI snapshot above; historical run 
 Quality run [50686586426](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586426) failed again at About acceptance step 37 with the same hidden More-menu anchor assertion. Projects Center verification [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428) was cancelled. The final documentation HEAD later advanced to `821732f04e676b51d9a63c7c5e6116550d8172ed` without application/test source changes; no run was returned for that exact SHA.
 
 This does not change the performance measurement status: LCP, INP, CLS, FCP, TTFB, resource transfer, request count, hydration and memory remain **Not measured**. CI build completion is not a performance result.
+
+## Current PR HEAD CI outcome — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+Quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804) failed at About acceptance step 37 after steps 1–36 passed. Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806) passed. This does not provide performance measurements: LCP, INP, CLS, FCP, TTFB, JS/CSS/image/font bytes, request count, hydration and memory remain Not measured.
