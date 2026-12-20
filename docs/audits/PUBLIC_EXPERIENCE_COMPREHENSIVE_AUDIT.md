@@ -50,8 +50,8 @@ These are route/content inspections, not proof that every interactive state or n
 ## Highest-confidence findings
 
 - **AUDIT-001 — P1 CI test blocker, not confirmed UI defect:** About Playwright acceptance fails because the script includes hidden links inside the closed More dropdown in a bounding-box assertion. The CSS explicitly hides `.mghal-nav-more-links` until `.mghal-nav-more[open]`. Test visible direct links separately; open More before testing dropdown items.
-- **AUDIT-002 — P2:** Source inspection confirms that the diary/story data path supplies one shared `title/body` pair and reuses it as both Arabic and English story text. English diary routes therefore lack a reliable localization boundary; the exact live records require persisted-locale enumeration.
-- **AUDIT-003 — P2:** The English homepage compact diary feed reuses the same untranslated database fields. The English project-card component uses `summaryEn/statusEn`; the earlier claim that those project summaries were Arabic is withdrawn.
+- **AUDIT-002 — P2:** Current production extraction of `/en/diaries` (document language `en`, English page title/description) includes Arabic story descriptions. Source inspection confirms the shared diary/story data path reuses one `title/body` pair as both Arabic and English story text.
+- **AUDIT-003 — P2:** Current production extraction of `/en` also includes Arabic diary-feed entries. The English homepage compact diary feed reuses the same untranslated database fields. The English project-card component uses `summaryEn/statusEn`; the earlier claim that those project summaries were Arabic is withdrawn.
 - **AUDIT-004 — P2 pending metadata confirmation:** The fetched English institutions route reports an Arabic title while the extracted body is English.
 - **AUDIT-005 — P2 investigation:** Large source assets exist (12,221,718-byte PDF and several ~2.2–2.4 MB PNGs). Actual transfer and first-view loading are not measured.
 - **AUDIT-006 — P2 investigation:** 38 CSS files exist; the largest is 222,127 bytes. This is a maintainability/delivery-cost signal, not proof that all CSS is shipped on every route.
@@ -73,7 +73,7 @@ In the failed quality job, dependency installation/audit, project/profile audits
 - `app/diaries/DiariesExperience.tsx` renders `post.title` and `post.body` directly, including when `en` is true.
 - `app/HomePageEnglish.tsx` passes posts to the compact English diary feed. In contrast, its project cards use `project.summaryEn` and `project.statusEn`; the earlier project-card localization finding is corrected to identify the homepage diary feed instead.
 
-This establishes a source-level localization defect in the diary/story pipeline. It does not establish the language of every current production record; that requires a locale-persisted production browser inspection.
+This establishes a source-level localization defect and confirms that the current extracted English production pages contain Arabic diary/story content. Extraction confirms rendered text and page metadata but does not replace a manually controlled interactive browser session.
 
 ## Release assessment
 
