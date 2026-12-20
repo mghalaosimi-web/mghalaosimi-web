@@ -2,7 +2,7 @@
 
 Audit date: 2026-12-21  
 Production URL: https://mghalaosimi-web.vercel.app  
-Reviewed source commit: `f3382b87bdb176c22ca719823ba33e802db9fc58`
+Reviewed source commit: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`
 
 ## Evidence scope
 
@@ -75,6 +75,10 @@ These are implementation and limited test observations, not a full WCAG certific
 - Horizontal overflow, clipping, touch target size and keyboard focus visibility.
 - Full-page screenshots with actual browser rendering and saved artifacts.
 
+
+## Latest CI capture status — PR head `96d0ed6`
+
+The About script completed captures for AR/EN × dark/light × 375/1440px and confirmed distinct professional/personal tracks at each viewport before failing at the navigation bounds assertion. Administration, certificate and mobile diary/home captures passed earlier in the same workflow. Organization captures and the bilingual 9-route × 2-locale × 2-theme × 2-viewport matrix were skipped. This is local CI build evidence, not a full production screenshot audit.
 
 ## Source-level localization clarification (PR head `f3382b87`)
 
