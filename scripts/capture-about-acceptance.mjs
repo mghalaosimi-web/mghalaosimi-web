@@ -86,7 +86,9 @@ try{
     await moreSummary.click();
     const moreLinks=more.locator('.mghal-nav-more-links a');
     assert.equal(await moreLinks.count(),7,'All seven secondary destinations must be available in More');
-    const disclosureRect=await more.boundingBox();
+    const menuRect=await more.locator('.mghal-nav-more-links').boundingBox();
+    const viewport=page.viewportSize();
+    assert.ok(menuRect&&viewport&&menuRect.x>=0&&menuRect.x+menuRect.width<=viewport.width+1,'More menu must remain within the viewport');
     for(const link of await moreLinks.all()){
       await link.waitFor({state:'visible'});
       const label=await link.evaluate(node=>{
@@ -94,7 +96,7 @@ try{
         return {text:node.textContent.trim(),left:r.left,right:r.right,top:r.top,bottom:r.bottom,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
       });
       assert.ok(label.clientWidth>0&&label.scrollWidth<=label.clientWidth+1,`${locale.id} More menu label is clipped: ${label.text}`);
-      assert.ok(label.left>=disclosureRect.x-1&&label.right<=disclosureRect.x+disclosureRect.width+1,`${locale.id} More menu item escapes its disclosure bounds: ${label.text}`);
+      assert.ok(label.left>=menuRect.x-1&&label.right<=menuRect.x+menuRect.width+1,`${locale.id} More menu item escapes its disclosure bounds: ${label.text}`);
     }
     assert.ok(await moreLinks.filter({hasText:locale.id==='ar'?'المنظمات':'Organizations'}).count()===1,'Organizations link must be present in More');
     assert.ok(await moreLinks.filter({hasText:locale.id==='ar'?'المؤسسات':'Institutions'}).count()===1,'Institutions link must be present in More');
