@@ -104,7 +104,7 @@ jobs:
       - name: Upload bilingual content acceptance screenshots
         uses: actions/upload-artifact@v6
         with:
-          name: mghal-content-acceptance-ar-en-dark-light-375-1440
+          name: mghal-content-acceptance-ar-en-dark-light-375-768-1440
           path: artifacts/content-acceptance/*.png
           if-no-files-found: error
           retention-days: 7
