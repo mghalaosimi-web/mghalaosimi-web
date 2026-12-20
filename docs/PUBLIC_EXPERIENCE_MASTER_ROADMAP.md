@@ -109,3 +109,8 @@
 ## 10. حالة التخطيط
 
 هذه الوثيقة تحول نتائج القراءة الساكنة إلى عقد عمل. لا تعتبر بوابة التصميم معتمدة لمجرد إنشاء الوثائق. تبقى قرارات freshness/cache، Endlover، مدى اعتماد legacy public assets، والتحقق البصري الحي نقاطاً تحتاج أدلة أو قرار مالك. لا يبدأ التصميم إلا بعد اعتماد هذه النقاط أو تسجيل قبول واعٍ لمخاطرها.
+
+
+## Additional production and browser evidence
+
+A read-only production/browser acceptance audit has also been recorded under [docs/audits/PUBLIC_EXPERIENCE_COMPREHENSIVE_AUDIT.md](audits/PUBLIC_EXPERIENCE_COMPREHENSIVE_AUDIT.md), with its [defect register](audits/PUBLIC_EXPERIENCE_DEFECT_REGISTER.md), [UX/visual findings](audits/PUBLIC_EXPERIENCE_UX_VISUAL_FINDINGS.md), [performance measurement status](audits/PUBLIC_EXPERIENCE_PERFORMANCE_RESULTS.md), and [scorecard](audits/PUBLIC_EXPERIENCE_SCORECARD.md). These reports provide additional evidence but explicitly do not issue a release sign-off or fabricated numeric score. The confirmed navigation failure and localization findings are tracked in PE-041–PE-045 below.

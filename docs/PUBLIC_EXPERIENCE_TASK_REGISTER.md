@@ -52,3 +52,26 @@
 | **Total** | **35** |
 
 Priority counts are derived from the rows above. Estimates are engineering effort, not calendar promises. Tasks PE-018, PE-020, PE-021, PE-030 and PE-031 have low confidence until authoritative content/API behavior is inspected.
+
+
+## Production/browser evidence follow-up tasks (2026-12-21)
+
+| ID | Domain | Task / confirmed evidence | Target solution | Files affected | Priority | Depends on | Size / estimate / confidence | Risk | Acceptance criteria | Verification | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| PE-041 | Navigation | Playwright acceptance reports Arabic `المنشورات` outside primary-nav bounds at 1440px | Correct header layout geometry without hiding the link or weakening the assertion | `app/components/SiteHeader.tsx`, header CSS, `scripts/capture-about-acceptance.mjs` | P1 | PE-001, PE-002, PE-005 | M / 3–6h / High | primary route inaccessible/clipped | all primary links fit inside nav bounds for AR/EN at 1440px; labels remain visible | rerun exact Playwright workflow + screenshots | Planned |
+| PE-042 | Localization | Production extraction confirms Arabic project-story copy on English Diaries and English homepage | Provide reviewed English fields or suppress unsupported translations; preserve status/meaning | `app/diaries/StoryRail.tsx`, Diaries data/renderers, `app/page.tsx`, English home components and project data | P2 | PE-009, PE-012, PE-020 | L / 6–10h / Medium | inaccurate or mixed-language content | English routes show approved English descriptions for displayed items; no unsupported machine-translated claims | production content crawl + source review | Planned |
+| PE-043 | SEO/localization | Production extraction observes Arabic title on English Institutions route | Align route metadata generation with resolved locale and canonical alternates | `app/institutions/page.tsx`, middleware, `lib/seo.ts` | P2 | PE-023 | M / 3–5h / Medium | incorrect SERP/share title | direct English response has English title/description and correct canonical/hreflang | response metadata inspection + SEO tests | Planned |
+| PE-044 | Performance/assets | Source inventory identifies large PDFs/images; transfer and LCP effect remains unmeasured | Measure route-level image/PDF bytes and generate derivative strategy while retaining originals | `public/**`, home/gallery/credentials components, image pipeline | P2 | PE-026, PE-028, PE-029 | L / 6–12h / Medium | slow first load or degraded document fidelity | byte/dimension map; measured first-viewport payload; originals unchanged; preview/download verified | browser waterfall + asset inventory + visual quality review | Planned |
+| PE-045 | UX/content density | CI captures show very long About documents across tested locales/viewports; height alone is not a defect | Review hierarchy, repeated content, section navigation and reading flow without arbitrary page-height cap | `app/about/**`, About tabs and editorial components | P2 | PE-010, PE-024 | M / 4–8h / Medium | important content buried or repeated | no duplicate tracks; section hierarchy and navigation improve scanability; content retained | AR/EN screenshots at 375/1440 + content review | Planned |
+
+### Updated priority totals
+
+| Priority | Count |
+|---|---:|
+| P0 | 9 |
+| P1 | 26 |
+| P2 | 10 |
+| P3 | 0 |
+| **Total** | **45** |
+
+These counts include the 35 original tasks, PE-036–PE-040 from the source-level verification addendum, and PE-041–PE-045 from production/browser evidence. Estimates remain planning ranges; no new task is marked complete by discovery alone.
