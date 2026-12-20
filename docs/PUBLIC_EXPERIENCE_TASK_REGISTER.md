@@ -90,3 +90,43 @@ These counts include the 35 original tasks, PE-036–PE-040 from the source-leve
 | **Total** | **46** |
 
 PE-046 is a planning task only; no workflow configuration was changed. PE-041 remains the direct fix for the current failing assertion.
+
+## Source-verification tasks integrated into the authoritative register
+
+The following five tasks were previously specified in the source verification addendum but were absent as rows in this register. They are now integrated so IDs PE-001–PE-046 are continuous and the priority totals are auditable.
+
+| ID | Domain | Task / current problem | Target solution | Files / evidence | Priority | Depends on | Size / estimate / confidence | Risk | Acceptance criteria | Verification | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PE-036 | API security / architecture | Full handler route × method × authentication × permission × data-source matrix is incomplete | Map every matched public/admin route family and method, auth exceptions, permission gates, cache policy, source/query and negative cases | `app/api/[...path]/route.ts`, `lib/mghal-api-runtime.mjs`, `mghal-backend/api-handler.mjs`; source matrix | P0 | PE-025, PE-030 | L / 8–12h / Medium | private data exposure or authorization regression | Every handler branch and supported method is mapped; bootstrap/login exceptions, 404s, anonymous/authorized/unauthorized outcomes and backing source are explicit; each boundary links to a test | Static branch trace + API tests; no admin app changes | Planned |
+| PE-037 | Media/cache | Public media uses a one-day cache header but immutability and invalidation are unverified | Prove media identifier replacement semantics, public/unlisted lifecycle, unpublish/archive behavior, CDN caching and purge/invalidation; then record retain/change recommendation | API runtime/handler, media routes, Vercel/CDN response evidence | P0 | PE-025, PE-030 | M / 4–8h / Low | stale or no-longer-public media remains cached | All lifecycle transitions and URL identity semantics documented; cache policy is safe for replacement/unpublish; no private media is shared-cached | Read-only source + HTTP/CDN behavior tests; no TTL change in planning | Planned |
+| PE-038 | Database performance | Diary archive correlated lookup has no verified query plan/index evidence | Inspect representative read-only EXPLAIN plan, relevant indexes, row counts and latency | Diary query helpers, Neon read-only evidence where authorized | P1 | PE-026, PE-030 | M / 3–6h / Low | slow archive/detail/sitemap query | Query plan, index coverage, row-count assumptions and measurement conditions recorded; no schema/index change in this scope | Authorized read-only EXPLAIN (ANALYZE, BUFFERS) on representative data; otherwise remain Blocked | Planned |
+| PE-039 | Sitemap reliability | Dynamic sitemap query failure may collapse into an empty result without an explicit failure signal | Verify partial/full database failure behavior and generated XML semantics | Sitemap route/helper, article and diary query helpers | P1 | PE-023, PE-030 | M / 3–5h / Medium | search engines receive incomplete sitemap as success | Valid empty dataset is distinguishable from dependency failure; partial failure behavior and status/output are documented and tested | Failure-injection/integration test + XML validation | Planned |
+| PE-040 | Asset dependencies | 47 public HTML files and related CSS/JS may have hidden internal/external consumers | Build a machine-readable inbound reference graph before any cleanup or consolidation | `public/**/*.html`, `public/**/*.css`, `public/**/*.js`, Next imports, sitemap and public URL references | P1 | PE-005, PE-032 | L / 6–12h / Low | broken legacy pages or inbound links | Every asset has a classified owner and inbound references; unresolved/external consumers are retained; no file deleted without proof | Repository-wide reference scan + route/link verification | Planned |
+
+## Execution phase and ownership contract
+
+- **Accountable approver:** Project owner — approves scope, factual content, material residual risks and phase/release gates.
+- **Responsible implementer:** Engineering lead / assigned developer — implements task and supplies commit-level evidence.
+- **Verification:** QA/engineering reviewer — executes the listed checks and records exact SHA, environment, outcome and artifact.
+- **Content facts/translations:** owner-approved source evidence is required before publication; no assumed affiliation or unreviewed translation.
+
+| Primary phase | Task IDs |
+|---|---|
+| 0 — Prepare and verify baseline | PE-001, PE-025, PE-030, PE-035, PE-036 |
+| 1 — Unify design system | PE-004, PE-005, PE-032, PE-034 |
+| 2 — Shared shell and components | PE-003, PE-006, PE-007, PE-008 |
+| 3 — Navigation and UX | PE-001, PE-002, PE-041 |
+| 4 — Page-by-page public experience | PE-009–PE-023, PE-042, PE-043, PE-045 |
+| 5 — Performance and data delivery | PE-020, PE-026–PE-031, PE-037–PE-039, PE-044 |
+| 6 — Accessibility and responsive | PE-024 and applicable component/page fixes |
+| 7 — Content and SEO | PE-014, PE-015, PE-017, PE-018, PE-021, PE-023, PE-033, PE-042, PE-043 |
+| 8 — Comprehensive tests | PE-035 and full test strategy |
+| 9 — Defect/regression closure | PE-041, PE-046, AUDIT-001–007 |
+| 10 — Readiness and release | All accepted tasks and phase gates |
+
+## Task register integrity
+
+- IDs: PE-001 through PE-046, with no gaps.
+- Priority totals: P0 9, P1 27, P2 10, P3 0; total 46.
+- All tasks remain Planned except PE-018 (Blocked pending authoritative source evidence). Discovery or documentation does not mark an implementation task Done.
+- Estimates are effort ranges, not delivery promises. Dependencies and task-specific acceptance/verification columns remain authoritative.
