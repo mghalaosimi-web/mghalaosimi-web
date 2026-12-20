@@ -2,8 +2,8 @@
 
 **Document status:** Final consolidated planning baseline; formal Gate 1 remains blocked pending evidence listed in the closure record.  
 **Snapshot branch:** `feat/public-experience-two-day-plan-2026-12-20`  
-**Current documentation HEAD:** `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`  
-**Source/CI evidence snapshot:** `33634570ee75131b74a1e639a2de3edb356d9f36` (application/test source was not changed by the subsequent documentation-only commits).  
+**Current branch HEAD:** see PR #206 for the live value.  
+**Source/CI evidence:** application/test source snapshot `33634570ee75131b74a1e639a2de3edb356d9f36`; follow-up CI snapshot `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`. Later commits in this planning follow-up changed documentation only.  
 **Pull request:** [#206 — Draft, open, unmerged](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206)  
 **Production URL:** https://mghalaosimi-web.vercel.app  
 **Scope:** Public visitor-facing M.GH.AL website only. Planning and analysis; no implementation authorization is implied.
