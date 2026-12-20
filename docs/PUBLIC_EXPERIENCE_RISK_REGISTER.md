@@ -33,3 +33,11 @@
 - **Medium:** track and address according to priority; do not ignore if it affects a primary journey.
 - A low-probability/high-impact event remains material and needs mitigation.
 - Every update must include date, evidence and changed owner gate.
+
+| R-21 | Serial browser acceptance failure suppresses unrelated screenshots and evidence uploads | High | High | High | PE-041 makes the nav assertion visibility-aware without reducing coverage; PE-046 separates independent capture groups and uploads artifacts on failure while preserving overall failure status | CI gate |
+| R-22 | Route/locale metadata and legacy assets may be misclassified from source-only inventory | Medium | High | High | Complete route/canonical matrix and public asset reference graph; preserve unresolved routes/assets | Route/SEO gate |
+| R-23 | Diary and sitemap database failures may appear as valid empty content | Medium | High | High | PE-038/039 read-only query and failure-injection evidence; no schema changes | Data reliability gate |
+
+## Current evidence note — 2026-12-21
+
+The latest current-head quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) failed at About acceptance step 37 after steps 1–36 passed; Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed. R-21 remains open until PE-041/046 are implemented and rerun on one fixed SHA. No risk is closed by documentation alone.
