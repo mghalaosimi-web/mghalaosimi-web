@@ -2,7 +2,7 @@
 
 Audit date: 2026-12-21  
 Production URL: https://mghalaosimi-web.vercel.app  
-Reviewed commit: `fc93cd9db20cb5f50dddc2a03a184d26bd29b239`
+Reviewed source commit: `f3382b87bdb176c22ca719823ba33e802db9fc58`
 
 ## Evidence scope
 
@@ -74,3 +74,8 @@ These are implementation and limited test observations, not a full WCAG certific
 - Cards, long tables, photo gallery, project detail, credential detail, forms, empty/loading/error states.
 - Horizontal overflow, clipping, touch target size and keyboard focus visibility.
 - Full-page screenshots with actual browser rendering and saved artifacts.
+
+
+## Source-level localization clarification (PR head `f3382b87`)
+
+The English project-card implementation is localized through `summaryEn/statusEn`. The reproducible source issue is the diary/story data path: the API selects one `title/body` pair, the story rail maps it to both language variants, and the English diary feed renders it unchanged. The live content should still be checked record-by-record with the English locale cookie persisted.
