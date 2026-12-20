@@ -175,6 +175,8 @@ jobs:
         run: |
           failed=0
           for result in \
+            "${{ steps.install_chromium.outcome }}" \
+            "${{ steps.build_admin_static.outcome }}" \
             "${{ steps.capture_admin.outcome }}" \
             "${{ steps.capture_certificates.outcome }}" \
             "${{ steps.capture_diaries.outcome }}" \
