@@ -12,7 +12,7 @@
 
 This document is the single planning index and execution contract. It consolidates the architecture, page, design, navigation, performance, accessibility, content/SEO, testing, risk, dependency and task documents linked below.
 
-**Planning outcome: NOT CLOSED — BLOCKED.** The work is sufficiently structured to begin bounded, non-destructive implementation-preparation tasks, but the formal planning exit criteria are not all evidenced. The remaining blockers are not hidden: full API route/method/permission/data-source matrix, public media cache lifecycle, public legacy asset reference graph, unresolved Endlover primary-source classification, remaining route/canonical and runtime verification, and explicit owner approval of the consolidated baseline. No performance score is available. The latest quality workflow on this exact HEAD failed at the About navigation acceptance assertion; that CI issue is tracked as an implementation task, not silently treated as a pass.
+**Planning outcome: NOT CLOSED — BLOCKED.** The work is sufficiently structured to begin bounded, non-destructive implementation-preparation tasks, but the formal planning exit criteria are not all evidenced. The remaining blockers are not hidden: runtime API permission/method/header verification against the mapped source matrix (PE-036), public media cache lifecycle, public legacy asset reference graph, unresolved Endlover primary-source classification, remaining route/canonical and runtime verification, and explicit owner approval of the consolidated baseline. No performance score is available. The latest quality workflow on this exact HEAD failed at the About navigation acceptance assertion; that CI issue is tracked as an implementation task, not silently treated as a pass.
 
 The planning task does **not** authorize code changes, database changes, migrations, admin/auth changes, deployment, merge or paid infrastructure.
 
@@ -293,7 +293,7 @@ The task register is the authoritative detailed backlog: [PUBLIC_EXPERIENCE_TASK
 
 | Phase | Goal and ordered task groups | Exit evidence |
 |---|---|---|
-| 0 — Prepare and verify baseline | PE-001, PE-025, PE-030, PE-035, PE-036; refresh SHA/routes/env; verify API map and CI commands | reproducible baseline, route map, API boundaries, exact candidate SHA |
+| 0 — Prepare and verify baseline | PE-001, PE-025, PE-030, PE-035, PE-036; refresh SHA/routes/env; execute the already documented API matrix and verify CI commands | reproducible baseline, route map, API boundaries, exact candidate SHA |
 | 1 — Unify design system | PE-004, PE-005, PE-032, PE-034; settle token ownership, cascade graph, theme bootstrap decision | canonical tokens, selector ownership, no competing palette, theme behavior proven |
 | 2 — Shared shell/components | PE-003, PE-006, PE-007, PE-008 | shared primitives/variants and page-family mapping; component tests |
 | 3 — Navigation and UX | PE-001, PE-002, PE-041; navigation hierarchy, active state, More disclosure, mobile shortcuts | all destinations reachable by pointer/keyboard/touch, no clipping, route journey evidence |
