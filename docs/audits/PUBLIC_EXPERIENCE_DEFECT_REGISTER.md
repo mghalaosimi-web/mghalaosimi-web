@@ -127,3 +127,10 @@ Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user 
 The latest quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) reproduced the same failure in step 37, `scripts/capture-about-acceptance.mjs:78`, after steps 1–36 passed. Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed. The quality workflow remains failed; About follow-up, Organizations captures, bilingual route matrix and artifacts were skipped.
 
 Source-level cause is confirmed: the test checks all nav anchors, including seven inside the closed More disclosure, as visible. Actual visible navigation clipping remains unproven. Keep AUDIT-001 open until PE-041 passes with direct links tested while closed and secondary links tested after expanding More. Keep PE-046 open until independent capture groups retain evidence/artifacts without hiding an overall failure.
+
+## Follow-up CI reproduction — `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`
+
+- Quality workflow [50686586426](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586426), run #2217, failed at step 37 with the same Arabic hidden More-menu anchor assertion at `scripts/capture-about-acceptance.mjs:78`.
+- Projects Center v2 workflow [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428), run #697, was cancelled.
+- This reproduces AUDIT-001; PE-041 and PE-046 remain open. The assertion failure is not evidence of visible clipping.
+- Final documentation HEAD subsequently advanced to `821732f04e676b51d9a63c7c5e6116550d8172ed` with no application/test source changes; no workflow result was returned for that exact SHA.
