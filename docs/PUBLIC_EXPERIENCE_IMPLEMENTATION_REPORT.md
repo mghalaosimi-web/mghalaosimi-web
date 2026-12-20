@@ -4,7 +4,7 @@
 **Repository:** `mghalaosimi-web/mghalaosimi-web`  
 **Branch:** `feat/public-experience-two-day-plan-2026-12-20`  
 **PR:** [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206)  
-**Latest source baseline when this report was prepared:** `426bd9766f5234a202ad9eea71b4b6a4a547a03a`  
+**Latest source baseline when this report was prepared:** `79933642ea49235c91c65ddefdc9b79d302d0c23`  
 **PR state:** Open / Draft / Unmerged  
 **Release state:** Not approved; no production deployment.
 
@@ -18,14 +18,19 @@ This is an implementation change, not a completed verification. The browser test
 
 | Task | Priority | Result |
 |---|---|---|
-| PE-041 — visibility-aware navigation acceptance | P1 | Implemented in source; browser verification pending |
-| Execution progress ledger | — | Created at `docs/PUBLIC_EXPERIENCE_EXECUTION_PROGRESS.md` |
-| Task register state | — | PE-041 updated to “Implemented — runtime verification pending” |
+| PE-002 — primary-only swipe navigation | P0 | Implemented in `SiteHeader`; swipe sequence now follows only the six visible primary routes, with regression assertions added |
+| PE-041 — visibility-aware navigation acceptance | P1 | Implemented in Playwright source; runtime verification pending |
+| PE-046 — CI capture isolation | P1 | Implemented in quality workflow; CI verification pending |
+| Execution progress ledger | — | Created and updated at `docs/PUBLIC_EXPERIENCE_EXECUTION_PROGRESS.md` |
+| Task register state | — | PE-002, PE-041 and PE-046 updated to implementation-pending-verification states |
 
 ## 3. Files changed
 
+- `app/components/SiteHeader.tsx` — swipe gestures restricted to the six primary routes; secondary More destinations no longer enter the swipe sequence.
+- `scripts/test-navigation.mjs` — regression assertions for the primary-only swipe sequence.
 - `scripts/capture-about-acceptance.mjs` — corrected visible-element geometry checks and added disclosure interaction assertions.
-- `docs/PUBLIC_EXPERIENCE_TASK_REGISTER.md` — PE-041 implementation state recorded.
+- `.github/workflows/mghal-next-quality.yml` — independent visual capture groups continue after individual failures; conditional evidence checks, artifact uploads and a final aggregate failure gate preserve the required failing result.
+- `docs/PUBLIC_EXPERIENCE_TASK_REGISTER.md` — PE-002, PE-041 and PE-046 implementation states recorded.
 - `docs/PUBLIC_EXPERIENCE_EXECUTION_PROGRESS.md` — execution evidence and outstanding work ledger.
 
 No application CSS or shared component code was changed in this pass.
@@ -35,7 +40,7 @@ No application CSS or shared component code was changed in this pass.
 - Architecture: no runtime architecture changes.
 - Design system: no token or CSS ownership changes; computed-style/browser evidence is still required.
 - Shared components: no component implementation changes; existing SiteHeader disclosure behavior was tested at source level only.
-- Navigation UX: acceptance test now reflects the actual disclosure interaction rather than treating collapsed links as visible.
+- Navigation UX: swipe navigation now follows the six primary destinations only; all seven secondary links remain under More. The acceptance test reflects the actual disclosure interaction rather than treating collapsed links as visible.
 - Public pages: no page content or route behavior changed.
 - Localization: the new navigation assertions run in the existing Arabic and English test contexts, but neither browser scenario has been executed after the change.
 - Responsive: no responsive pass is claimed.
@@ -54,8 +59,9 @@ No application CSS or shared component code was changed in this pass.
 | Repository/branch/PR metadata | Verified from GitHub repository metadata |
 | Updated Playwright source persisted | Verified by re-fetching the branch file |
 | PE-041 task-register update persisted | Verified by re-fetching the branch file |
-| Playwright browser acceptance | Not run |
-| TypeScript | Not run |
+| Playwright browser acceptance | Pending the new GitHub Actions run |
+| Navigation static regression script | Pending the new GitHub Actions run |
+| TypeScript | Not run in the execution container |
 | Lint | Not run |
 | Unit/integration tests | Not run |
 | Full `npm run build` chain | Not run |
@@ -64,7 +70,7 @@ No application CSS or shared component code was changed in this pass.
 | SEO route matrix | Not run |
 | Performance measurement | Not run |
 
-A shallow clone of the exact branch was attempted for local validation but failed because the container could not resolve `github.com` (DNS/network unavailable), so dependencies and local Playwright/build checks could not be run. The latest observed combined commit status was a Vercel check failure linking to a build-rate-limit/upgrade notice. This is an external provider/build-capacity blocker; it is not evidence that the source builds successfully or fails due to code. No new successful GitHub Actions run was available for the changed commit at report time.
+A shallow clone of the exact branch was attempted for local validation but failed because the container could not resolve `github.com` (DNS/network unavailable), so dependencies and local Playwright/build checks could not be run. A quality workflow and Projects Center verification workflow were observed running for commit `ca5a4be328ebbf281316d78aa18b3353de3e8d91`. At observation, dependency installation was in progress and the test/capture steps were still pending. A later commit modified the quality workflow itself, so a subsequent run on the latest SHA is required to validate the isolation changes. The previous Vercel combined status indicated a build-rate-limit/upgrade notice; it is an external provider/build-capacity constraint, not evidence of source success or failure.
 
 ## 7. Commits
 
@@ -73,16 +79,21 @@ A shallow clone of the exact branch was attempted for local validation but faile
 - `db97c5ecd80cf20fd8edbaa6289a56fadefaf288` — measure menu items against dropdown panel bounds.
 - `f3288010aea3dad493210d6dfc0a66a970e661d9` — record PE-041 implementation status.
 - `426bd9766f5234a202ad9eea71b4b6a4a547a03a` — add execution progress ledger.
+- `fc13210b160b5382285def1afbd88f2b79828127` — restrict swipe navigation to the six primary destinations.
+- `ca5a4be328ebbf281316d78aa18b3353de3e8d91` — add primary-only swipe regression assertions.
+- `8a6e507cfa3557978fc7b816c3b09d5a4fa563e3` — isolate CI capture groups and preserve partial evidence artifacts.
+- `cd62e7017b7d6c0f5ad5590917fcb36a1cad0953` — update PE-002/041/046 task register.
+- `79933642ea49235c91c65ddefdc9b79d302d0c23` — update execution progress ledger.
 
 ## 8. Quantitative progress
 
-The task register contains 46 tasks. One task (PE-041) has an implementation change recorded; it is not yet verified. The unweighted task-count ratio is therefore **1/46 = 2.17% implemented**, with **0/46 newly verified by runtime tests** in this execution session. This is a raw count only, not a weighted project completion score; the tasks have different effort and risk.
+The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) have implementation changes recorded; none is yet runtime-verified in this execution session. The unweighted task-count ratio is therefore **3/46 = 6.52% implemented**, with **0/46 newly verified by runtime tests** in this execution session. This is a raw count only, not a weighted project completion score; the tasks have different effort and risk.
 
 | Domain | Evidence-backed status |
 |---|---|
 | Design system | 0% newly implemented in this pass |
 | Shared components | 0% newly implemented in this pass |
-| Navigation and UX | PE-041 test-harness correction implemented; runtime verification pending |
+| Navigation and UX | PE-002 swipe behavior + PE-041 test-harness correction implemented; runtime verification pending |
 | Homepage | 0% newly implemented in this pass |
 | Internal pages | 0% newly implemented in this pass |
 | Performance | Not measured |
@@ -90,7 +101,7 @@ The task register contains 46 tasks. One task (PE-041) has an implementation cha
 | Accessibility | Test assertions added; not executed |
 | Arabic and English | Scenarios authored; not executed |
 | SEO | 0% newly implemented in this pass |
-| Tests | One test-harness correction implemented; no tests executed |
+| Tests | PE-041 acceptance assertions and PE-002 regression assertions updated; execution pending |
 | Regression handling | Pending runtime evidence |
 | Documentation | Execution ledger and interim report created |
 | Release readiness | Not established |
