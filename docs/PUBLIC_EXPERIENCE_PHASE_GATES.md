@@ -92,3 +92,11 @@
 - Do not start comprehensive testing until implementation is complete.
 - Do not deploy production before final verification and owner approval.
 - PR #206 remains open and draft/not-ready during planning; do not merge it in this task.
+
+## Current Gate 1 status — consolidated planning snapshot
+
+The consolidated plan is available at [Final Master Plan](PUBLIC_EXPERIENCE_FINAL_MASTER_PLAN.md), with the formal status and blockers in [Planning Closure](PUBLIC_EXPERIENCE_PLANNING_CLOSURE.md).
+
+**Gate 1 remains BLOCKED.** Static architecture, route-family, token ownership, design target, user journeys, performance protocol, WCAG 2.2 AA requirements, SEO/content contract, 46-task register and risk controls are documented. The following evidence is still incomplete: complete API method/auth/permission/data-source matrix (PE-036), public-media cache lifecycle (PE-037), public legacy asset reference graph (PE-040), diary query plan if authorized (PE-038), sitemap failure semantics (PE-039), route/locale/canonical runtime verification (PE-001/023/033/043), Endlover primary-source evidence (PE-018), visibility-aware CI retest and artifact resilience (PE-041/046), and explicit owner acceptance.
+
+Latest current-head CI: quality run [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) failed at About acceptance step 37; Projects Center v2 [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed. Do not treat Gate 1 as passed because documentation has been consolidated. Do not start broad design/implementation until the owner accepts the remaining evidence gaps or they are resolved.
