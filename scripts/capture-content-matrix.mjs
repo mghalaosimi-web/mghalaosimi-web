@@ -11,7 +11,7 @@ const outputDir='artifacts/content-acceptance';
 const routes=[
   ['home','/'],['about','/about'],['skills','/skills'],['projects','/projects'],
   ['labs','/labs'],['research','/research'],['credentials','/credentials'],
-  ['diaries','/diaries'],['contact','/contact']
+  ['diaries','/diaries'],['posts','/posts'],['contact','/contact']
 ];
 const locales=['ar','en'];
 const themes=['dark','light'];
@@ -106,7 +106,7 @@ try{
     }
   }
   assert.deepEqual(pageErrors,[],'Uncaught browser page errors: '+JSON.stringify(pageErrors,null,2));
-  console.log('Bilingual content acceptance passed: 108 route screenshots plus 12 Labs modal screenshots across 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000).');
+  console.log('Bilingual content acceptance passed: 120 route screenshots plus 12 Labs modal screenshots across 10 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000).');
 }finally{
   if(browser) await browser.close();
   server.kill('SIGTERM');
