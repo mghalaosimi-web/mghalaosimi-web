@@ -128,3 +128,10 @@ This section supersedes earlier CI status snapshots above for the current PR hea
 - Required implementation tasks: PE-041 (visibility-aware assertion, preserving all coverage) and PE-046 (independent capture jobs/artifact retention). Re-run on one immutable SHA after those changes.
 
 The planning task did not execute a local test campaign and did not modify workflow or application code.
+
+## 11. Latest completed follow-up run — documentation commit `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`
+
+- Quality workflow [50686586426](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586426), run #2217: **FAILED** at the same About V2 capture step 37 with the same assertion `ar navigation link is clipped/outside the nav: المنشورات` at `scripts/capture-about-acceptance.mjs:78`. The log confirms the failure; earlier steps through build passed. The later About review, Organizations captures, bilingual route matrix and artifact uploads did not run.
+- Projects Center v2 workflow [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428), run #697: **CANCELLED**, not passed.
+- This rerun confirms the same test-harness failure remains. It does not establish a visible clipping defect.
+- The final docs HEAD has since advanced to `821732f04e676b51d9a63c7c5e6116550d8172ed` through documentation-only commits. No workflow run was returned for that exact SHA. The application/test source was unchanged, so the same code-level CI defect remains applicable.
