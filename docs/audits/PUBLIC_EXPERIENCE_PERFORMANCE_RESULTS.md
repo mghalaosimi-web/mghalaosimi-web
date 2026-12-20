@@ -81,3 +81,13 @@ The failure message is `ar navigation link is clipped/outside the nav: المن�
 4. Record request count, transferred bytes by resource type, image/font sizes and cache headers.
 5. Run one weak-network profile and record LCP/INP/TBT diagnostics.
 6. Separate lab data from field CrUX/RUM data and explicitly report when field data is unavailable.
+
+## Current PR-head CI clarification — `33634570ee75131b74a1e639a2de3edb356d9f36`
+
+This current-head record supersedes the older CI snapshot above; historical run details remain valid for their respective commits.
+
+- Quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) failed at About V2 acceptance step 37 after steps 1–36 passed, including build, lint, typecheck and selected responsive captures.
+- Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed.
+- The About assertion measures hidden secondary navigation anchors while the More disclosure is closed. This is a source-confirmed harness flaw; it is not proof of visible clipping.
+- Organizations and full bilingual route-matrix captures were skipped. Overall quality CI is not green.
+- None of these CI outcomes supplies LCP, INP, CLS, FCP, TTFB, JS/CSS transfer, image/font transfer or request-waterfall measurements. All performance metrics remain **Not measured**.
