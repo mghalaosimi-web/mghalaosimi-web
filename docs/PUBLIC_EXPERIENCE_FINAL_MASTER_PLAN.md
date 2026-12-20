@@ -383,3 +383,10 @@ A task may be specified and still require execution measurement. Do not use a pl
 The execution lead starts by checking out the exact approved branch/HEAD, refreshing the route and CI baseline, then taking PE-001 and PE-025/030/036 in dependency order. Do not begin broad styling until PE-004/005 ownership and selector graph are reviewed. Implement one small task group at a time, reference task IDs in commits/PR notes, capture focused evidence, update task status only after acceptance, and preserve rollback. Do not change API/cache/database/admin behavior as a side effect of a visual task. The final campaign starts after implementation is complete and runs on one immutable candidate SHA.
 
 **This master plan is the single navigation/index document; detailed specialist specs remain linked references and the task register remains the authoritative task-level contract.**
+
+## 10.1 Latest current-HEAD CI result — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+- Quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804), run #2229: **FAILED** at step 37, About V2 acceptance, with `ar navigation link is clipped/outside the nav: المنشورات` at `scripts/capture-about-acceptance.mjs:78`. Steps 1–36 passed; About review, Organizations, bilingual matrix and artifact-upload steps 38–47 were skipped.
+- Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806), run #709: **PASSED**.
+- Source confirms that the script measures all 13 nav anchors while seven are inside a closed More disclosure. The test-harness defect is confirmed; visible clipping remains unproven.
+- The quality workflow is not green. PE-041 and PE-046 remain required implementation tasks. The passing sibling workflow does not override the quality failure.
