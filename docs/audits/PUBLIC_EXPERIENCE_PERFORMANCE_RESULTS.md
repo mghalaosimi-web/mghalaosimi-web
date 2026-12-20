@@ -2,11 +2,11 @@
 
 Audit date: 2026-12-21  
 Production origin: https://mghalaosimi-web.vercel.app  
-Reviewed source commit: `fc93cd9db20cb5f50dddc2a03a184d26bd29b239`
+Reviewed source commit: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`
 
 ## Status
 
-**No valid Lighthouse or Core Web Vitals results were obtained.** The public PageSpeed Insights endpoint request through the available extraction interface returned `invalid_redirect_url`. No browser DevTools performance trace or production RUM/CrUX report was available in this audit run.
+**No valid Lighthouse or Core Web Vitals results were obtained. The latest PR-head CI build and static acceptance steps passed before the About capture assertion failed; these CI timings are not Lighthouse or field performance measurements.** The public PageSpeed Insights endpoint request through the available extraction interface returned `invalid_redirect_url`. No browser DevTools performance trace or production RUM/CrUX report was available in this audit run.
 
 Do not interpret extraction-service latency as website loading performance.
 
@@ -66,6 +66,10 @@ These are repository file sizes. Actual optimized image variants, caching, lazy-
 - `app/api/[...path]/route.ts` exports `dynamic = 'force-dynamic'` and dispatches GET, HEAD, POST, PATCH, DELETE and OPTIONS to the shared API runtime.
 - `app/diaries/page.tsx` exports `dynamic = 'force-dynamic'` and requests `getDailyPosts(50)`.
 - No cache conversion is recommended in this audit. Data freshness, publication invalidation, authorization and privacy semantics must be mapped first.
+
+## Latest CI context — PR head `96d0ed6`
+
+The production build passed in the latest quality workflow. Static browser captures passed for the administration center at 375px and 1440px, certificate archive/detail at both widths, and diaries/reels/homepage at 375px. About captures completed for AR/EN, dark/light and 375/1440px (16 track/theme/viewport combinations) before the script failed on the navigation bounds assertion. These are screenshot acceptance runs against the local CI production build, not live-production performance tests. No timings from these steps are treated as LCP, TTFB or transfer-size metrics.
 
 ## Measurement plan for closure
 
