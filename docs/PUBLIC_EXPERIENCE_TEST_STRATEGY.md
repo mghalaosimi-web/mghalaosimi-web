@@ -135,3 +135,9 @@ The planning task did not execute a local test campaign and did not modify workf
 - Projects Center v2 workflow [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428), run #697: **CANCELLED**, not passed.
 - This rerun confirms the same test-harness failure remains. It does not establish a visible clipping defect.
 - The final docs HEAD has since advanced to `821732f04e676b51d9a63c7c5e6116550d8172ed` through documentation-only commits. No workflow run was returned for that exact SHA. The application/test source was unchanged, so the same code-level CI defect remains applicable.
+
+## 12. Current PR HEAD CI result — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+- Quality run [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804): **FAILED** at step 37 with the same `المنشورات` hidden-anchor bounds assertion. Steps 1–36 passed; subsequent review/capture/artifact steps were skipped.
+- Projects Center v2 run [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806): **PASSED**.
+- These results are for the current PR HEAD. The required quality workflow remains failed until PE-041 and PE-046 are implemented and the same full acceptance campaign passes on one candidate SHA.
