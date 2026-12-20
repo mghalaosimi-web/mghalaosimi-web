@@ -167,7 +167,8 @@ This was a planning/documentation task. No claim is made that all application be
 - [ ] Public-media cache lifecycle proven.
 - [ ] Public asset reference graph complete.
 - [x] Neutral “Organization” fallback selected; unsupported institutional/ownership claims excluded. (Specific classification remains PE-018 Blocked.)
-- [x] Source-level route/locale/redirect map documented; [ ] runtime canonical/metadata matrix still pending.
+- [x] Source-level route/locale/redirect map documented.
+- [ ] Runtime canonical/metadata matrix verified across persisted Arabic/English locale states.
 - [x] 46 tasks registered with priorities, dependencies and acceptance criteria.
 - [x] Risks and implementation phase order documented.
 - [x] Final master plan and this closure record created.
