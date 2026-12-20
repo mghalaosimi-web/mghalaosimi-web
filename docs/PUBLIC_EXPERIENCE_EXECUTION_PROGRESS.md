@@ -13,7 +13,7 @@
 - PR #206 is open, Draft, mergeable, and unmerged.
 - Existing plan and closure documents were read. The closure document explicitly records unresolved evidence gates and does not declare planning closed.
 - Package scripts were inspected. `npm run lint` delegates to `mghal-backend`; `npm run build` is a long sequential acceptance chain ending in `next build`.
-- No local checkout, package install, browser runtime, or Playwright execution was available through the connected repository interface in this execution session. Do not treat source inspection as test success.
+- Attempted a shallow Git clone of the exact branch for local validation; the execution container could not resolve `github.com` (DNS/network unavailable). Consequently no local checkout, package install, browser runtime, or Playwright execution was possible. Do not treat source inspection as test success.
 - Latest commit combined status reports a Vercel check failure whose target URL identifies a build-rate-limit/upgrade notice. This is an external CI/provider constraint, not a verified source-code failure.
 - No database, migration, D1, admin/auth, production configuration, asset deletion, PR merge, or production deployment was touched.
 
