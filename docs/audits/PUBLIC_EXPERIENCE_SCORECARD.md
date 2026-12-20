@@ -1,7 +1,7 @@
 # M.GH.AL Public Experience — Scorecard
 
 Audit date: 2026-12-21  
-Reviewed PR head: `f3382b87bdb176c22ca719823ba33e802db9fc58`
+Reviewed PR head: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`
 
 ## Scoring policy
 
@@ -44,11 +44,17 @@ This does not mean the site scored zero. It means the requested scoring threshol
 10. Content: page-by-page AR/EN claim/link/project-status review with source-of-truth references.
 
 
+## Latest CI evidence — PR head `96d0ed6abfe1fae60838bdbfa0956b6f31491854`
+
+Workflow run `50682687063` (`M.GH.AL Next.js quality checks`) completed with failure in job `validate`. Steps 1–36 passed, including dependency installation/audit, credential/profile/design/PWA/API/security-header/structured-data/SEO/sitemap/clean-URL/diaries/admin/certificate/project/navigation/search checks, backend dependency audit, lint, typecheck, production build, admin acceptance at 375px and 1440px, certificate acceptance at both widths, and diaries/reels/homepage mobile captures. Step 37 (`Capture About V2 acceptance screenshots`) failed on the Arabic navigation assertion for `المنشورات`; subsequent About evidence verification, Organizations captures, bilingual 9-route matrix and screenshot uploads were skipped. Projects Center v2 verification run `50682687039` passed. Vercel Preview Comments check passed but is not a production deployment or performance test.
+
+This is a stronger CI status than the previous snapshot: the main code-quality/build pipeline passed, but the overall workflow remains failed because the About browser-acceptance step fails. The 10-domain scorecard remains unscored; CI pass status is not a substitute for user-experience or field performance measurements.
+
 ## Navigation evidence clarification (2026-12-21)
 
 The 1440px Arabic Playwright failure is a confirmed **test-harness failure**, not proof of a visible production navigation defect. The script evaluates all anchors under `.mghal-primary-nav`, including seven secondary links inside a closed `details.mghal-nav-more` disclosure. Source CSS sets `.mghal-nav-more-links` to `display:none` until the disclosure opens. Hidden anchors have no visible layout rectangle, so comparing their rectangles against the nav rectangle can fail even when visible direct links are correctly laid out. The corrected acceptance test must assert the six direct links and More summary while closed, then open More and assert the seven secondary links and keyboard/focus behavior. Navigation remains unscored until that visibility-aware browser test passes.
 
-## Source-level localization clarification (PR head `f3382b87`)
+## Source-level localization clarification (PR head `96d0ed6`)
 
 - `getDailyPosts()` returns one `title/body` pair from `daily_posts`, without locale-specific alternatives.
 - `StoryRail.toStory()` assigns those same values to Arabic and English story text fields.
