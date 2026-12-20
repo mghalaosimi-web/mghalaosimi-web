@@ -71,3 +71,9 @@ This is source-confirmed localization architecture risk; exact live content shou
 - The About capture matrix covered AR/EN × dark/light × 375/1440 for professional/personal tracks, then failed on the Arabic `المنشورات` navigation bounds assertion. Downstream About evidence, Organizations and 9-route bilingual matrix captures were skipped.
 - Projects Center v2 verification [50685177191](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177191): **PASSED**.
 - Overall score remains uncalculated. Passing individual CI steps does not convert the failed workflow into a pass or provide performance/accessibility/user-experience scores.
+
+## Current PR-head evidence update — `33634570ee75131b74a1e639a2de3edb356d9f36`
+
+The latest quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) failed at About V2 navigation acceptance step 37 after steps 1–36 passed; Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed. The failed assertion counts seven hidden More-menu anchors while the disclosure is closed. This is a confirmed harness defect, not a confirmed visible clipping defect. Organization and bilingual route captures were skipped.
+
+This newer CI snapshot does not change the scorecard: all ten domains remain unscored because complete domain-level acceptance evidence is unavailable. Performance and Core Web Vitals remain unmeasured. Do not convert passing build/lint/typecheck steps into a UX, accessibility or performance percentage.
