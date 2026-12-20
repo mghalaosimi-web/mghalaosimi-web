@@ -12,6 +12,7 @@ const robots = read('public/robots.txt');
 const header = read('app/components/SiteHeader.tsx');
 const social = read('public/assets/social-engagement.js');
 const socialCss = read('public/assets/social-engagement.css');
+const contentMatrix = read('scripts/capture-content-matrix.mjs');
 
 assert.match(archive, /getPublishedArticles/);
 assert.match(archive, /ArticleSummary\[\]/);
@@ -26,6 +27,7 @@ assert.ok(middleware.includes("'/public-sitemap.xml'"), 'dynamic sitemap must by
 assert.ok(sitemap.includes('/posts') && sitemap.includes('/en/posts'), 'static sitemap must include both archive locales');
 assert.ok(robots.includes('/public-sitemap.xml'), 'robots.txt must advertise the dynamic content sitemap');
 assert.ok(header.includes("href: '/posts'"), 'posts archive must be discoverable from primary navigation');
+assert.ok(contentMatrix.includes("['posts','/posts']"), 'content acceptance matrix must include the posts archive');
 assert.match(social, /function articleComments\(articleId\)/);
 assert.ok(social.includes("commentLabel:'Write a comment'") && social.includes("commentLabel:'اكتب تعليقاً'"), 'article comment form labels must be defined in Arabic and English');
 assert.ok(social.includes("commentPlaceholder:'Share a respectful comment…'") && social.includes("commentPlaceholder:'شارك تعليقاً مناسباً…'"), 'article comment placeholders must be defined in Arabic and English');
