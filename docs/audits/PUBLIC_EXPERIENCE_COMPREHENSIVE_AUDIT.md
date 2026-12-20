@@ -5,7 +5,7 @@
 - Repository: https://github.com/mghalaosimi-web/mghalaosimi-web
 - Reviewed branch: `feat/public-experience-two-day-plan-2026-12-20`
 - PR: [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206) — Draft, open
-- Reviewed source commit: `fc93cd9db20cb5f50dddc2a03a184d26bd29b239`
+- Reviewed source commit: `f3382b87bdb176c22ca719823ba33e802db9fc58`
 - Audit documentation commit: `e370cf9b1641d1cc587d6c533f89972b0f58ac97`
 - Scope: read-only audit. No application code, configuration, database, or production resource was modified.
 
@@ -13,7 +13,7 @@
 
 **This is an evidence-based interim audit, not a release sign-off.** Public rendered content was fetched from the production origin, the live robots and sitemap documents were read, repository source was inspected, and the GitHub Actions browser-acceptance run for the reviewed PR commit was examined.
 
-The quality workflow failed in the About acceptance script, but source inspection shows that the failing assertion likely contains a test-harness defect: it measures all 13 anchor elements, including seven links inside a deliberately closed `More` disclosure, and asserts that every anchor's rectangle is inside the nav rectangle. Hidden dropdown links have no visible layout box while the disclosure is closed, so the assertion can fail without any visible clipping. This must be corrected by testing visible primary links separately and testing dropdown links after opening `More`. The current failure is a CI blocker, not yet a confirmed production navigation defect.
+The quality workflow failed in the About acceptance script. Current source confirms the test-harness defect: it queries all 13 anchors, including seven links inside a deliberately closed `More` disclosure, then asserts every anchor rectangle is inside the nav rectangle without opening the disclosure. The CSS hides those seven links until `details[open]`; hidden links cannot satisfy visible geometry assertions. The fix is to test six direct links plus the More summary while closed, then open More and test the seven secondary links, including keyboard operation. This failure is a CI blocker, not proof of visible production clipping.
 
 The current evidence does not support a defensible overall percentage or final "ready for release" verdict. Lighthouse/Core Web Vitals, repeat cold/warm load tests, network transfer sizes, interactive production-browser journeys, the nine requested viewport widths, keyboard-only flows, screen-reader checks and live API/database timings remain unmeasured.
 
@@ -50,8 +50,8 @@ These are route/content inspections, not proof that every interactive state or n
 ## Highest-confidence findings
 
 - **AUDIT-001 — P1 CI test blocker, not confirmed UI defect:** About Playwright acceptance fails because the script includes hidden links inside the closed More dropdown in a bounding-box assertion. The CSS explicitly hides `.mghal-nav-more-links` until `.mghal-nav-more[open]`. Test visible direct links separately; open More before testing dropdown items.
-- **AUDIT-002 — P2:** Production English diaries includes Arabic project-story descriptions.
-- **AUDIT-003 — P2:** Production English homepage includes Arabic project-card descriptions.
+- **AUDIT-002 — P2:** Source inspection confirms that the diary/story data path supplies one shared `title/body` pair and reuses it as both Arabic and English story text. English diary routes therefore lack a reliable localization boundary; the exact live records require persisted-locale enumeration.
+- **AUDIT-003 — P2:** The English homepage compact diary feed reuses the same untranslated database fields. The English project-card component uses `summaryEn/statusEn`; the earlier claim that those project summaries were Arabic is withdrawn.
 - **AUDIT-004 — P2 pending metadata confirmation:** The fetched English institutions route reports an Arabic title while the extracted body is English.
 - **AUDIT-005 — P2 investigation:** Large source assets exist (12,221,718-byte PDF and several ~2.2–2.4 MB PNGs). Actual transfer and first-view loading are not measured.
 - **AUDIT-006 — P2 investigation:** 38 CSS files exist; the largest is 222,127 bytes. This is a maintainability/delivery-cost signal, not proof that all CSS is shipped on every route.
@@ -65,6 +65,15 @@ For PR head `fc93cd9`:
 - Vercel commit status: **success**.
 
 In the failed quality job, dependency installation/audit, project/profile audits, design/PWA/API/security/structured-data/SEO/sitemap/clean-URL/diaries/admin/certificate/project/navigation/search checks, backend install/audit, lint, typecheck and production build all completed successfully before the About acceptance script failed. Later About review-evidence verification, organization/content acceptance captures and artifact uploads were skipped. No artifacts were attached to the failed run.
+
+## Source-level localization follow-up (PR head `f3382b87`)
+
+- `lib/mghal-api-runtime.mjs#getDailyPosts()` selects one `title` and `body` pair from `daily_posts`; there are no locale-specific diary fields in this read path.
+- `app/diaries/StoryRail.tsx#toStory()` copies the same `post.title` into `titleAr` and `titleEn`, and the same `post.body` into `altAr` and `altEn`.
+- `app/diaries/DiariesExperience.tsx` renders `post.title` and `post.body` directly, including when `en` is true.
+- `app/HomePageEnglish.tsx` passes posts to the compact English diary feed. In contrast, its project cards use `project.summaryEn` and `project.statusEn`; the earlier project-card localization finding is corrected to identify the homepage diary feed instead.
+
+This establishes a source-level localization defect in the diary/story pipeline. It does not establish the language of every current production record; that requires a locale-persisted production browser inspection.
 
 ## Release assessment
 
