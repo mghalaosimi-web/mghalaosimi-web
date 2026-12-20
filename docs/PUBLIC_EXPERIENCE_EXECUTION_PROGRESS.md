@@ -42,7 +42,7 @@
 
 | Task / area | Priority | State | Reason / next evidence |
 |---|---|---|---|
-| PE-041 browser verification | P1 | VERIFIED on run SHA `ca5a4be` | About V2 capture and evidence verification passed in Arabic/English. The workflow used at that run was still the pre-PE-046 serial workflow. |
+| PE-041 browser verification | P1 | VERIFIED on run SHA `ca5a4be` | About V2 capture and evidence verification passed in Arabic/English. The workflow used at that run was still the pre-PE-046 serial workflow. Organization directory/detail capture and its 24-image evidence-count check also PASSED (steps 39–40). The bilingual route matrix capture was still running at the last check. |
 | PE-046 CI capture isolation | P1 | IN_PROGRESS | Workflow now isolates capture failures and preserves available artifacts; verify the new run's independent execution and final failing gate. |
 | Design-system consolidation PE-004/005 | P0 | NOT_STARTED | Requires computed-style and route regression evidence before CSS ownership changes. |
 | Shared shell/navigation implementation PE-001/002 | P0 | IN_PROGRESS | Swipe order is now restricted to six primary routes; responsive layout and keyboard/touch behavior still require browser evidence. |
