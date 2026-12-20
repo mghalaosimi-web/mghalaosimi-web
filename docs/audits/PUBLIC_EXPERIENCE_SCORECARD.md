@@ -77,3 +77,7 @@ This is source-confirmed localization architecture risk; exact live content shou
 The latest quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) failed at About V2 navigation acceptance step 37 after steps 1–36 passed; Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed. The failed assertion counts seven hidden More-menu anchors while the disclosure is closed. This is a confirmed harness defect, not a confirmed visible clipping defect. Organization and bilingual route captures were skipped.
 
 This newer CI snapshot does not change the scorecard: all ten domains remain unscored because complete domain-level acceptance evidence is unavailable. Performance and Core Web Vitals remain unmeasured. Do not convert passing build/lint/typecheck steps into a UX, accessibility or performance percentage.
+
+## Follow-up CI outcome — `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`
+
+Quality run [50686586426](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586426) failed again at About navigation acceptance step 37 with the same hidden More-menu anchor assertion; Projects Center verification [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428) was cancelled. No new domain score is justified. The final docs HEAD advanced afterward without application/test changes, and no workflow result is available for that exact docs SHA. All ten scorecard domains remain unscored.
