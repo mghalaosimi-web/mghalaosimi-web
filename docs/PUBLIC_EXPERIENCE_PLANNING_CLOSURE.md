@@ -166,7 +166,7 @@ This was a planning/documentation task. No claim is made that all application be
 - [x] Source-level API route/method/auth/permission/data-source matrix documented; runtime tests remain pending.
 - [ ] Public-media cache lifecycle proven.
 - [ ] Public asset reference graph complete.
-- [ ] Endlover primary-source classification resolved or formally accepted as neutral.
+- [x] Neutral “Organization” fallback selected; unsupported institutional/ownership claims excluded. (Specific classification remains PE-018 Blocked.)
 - [x] Source-level route/locale/redirect map documented; [ ] runtime canonical/metadata matrix still pending.
 - [x] 46 tasks registered with priorities, dependencies and acceptance criteria.
 - [x] Risks and implementation phase order documented.
