@@ -113,3 +113,7 @@ The source audit above is a historical static snapshot and its statement that no
 - Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed.
 - The failed script checks all 13 nav anchors while seven secondary anchors are inside a closed More disclosure. Source indicates a test-harness defect; actual visible clipping remains unproven. PE-041/PE-046 track correction and evidence resilience.
 - This CI result does not complete the full runtime/component/API dependency inventory or prove live performance.
+
+## Current source/CI result — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+Quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804) failed at About V2 acceptance step 37; Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806) passed. The same source-confirmed test-harness defect remains; visible clipping is not established. This does not complete runtime API, route, cache, component-dependency or performance verification.
