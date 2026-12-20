@@ -5,6 +5,7 @@ import './globals.css';
 import './mghal-portfolio.css';
 import './certificates/certificate-ui.css';
 import './site-experience-v1.css';
+import './ecosystem-redesign.css';
 import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
 import MobileBottomNav from './components/MobileBottomNav';
