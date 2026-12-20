@@ -86,14 +86,27 @@ try{
     await moreSummary.click();
     const moreLinks=more.locator('.mghal-nav-more-links a');
     assert.equal(await moreLinks.count(),7,'All seven secondary destinations must be available in More');
+    const disclosureRect=await more.boundingBox();
     for(const link of await moreLinks.all()){
       await link.waitFor({state:'visible'});
-      const label=await link.evaluate(node=>({text:node.textContent.trim(),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth}));
+      const label=await link.evaluate(node=>{
+        const r=node.getBoundingClientRect();
+        return {text:node.textContent.trim(),left:r.left,right:r.right,top:r.top,bottom:r.bottom,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
+      });
       assert.ok(label.clientWidth>0&&label.scrollWidth<=label.clientWidth+1,`${locale.id} More menu label is clipped: ${label.text}`);
+      assert.ok(label.left>=disclosureRect.x-1&&label.right<=disclosureRect.x+disclosureRect.width+1,`${locale.id} More menu item escapes its disclosure bounds: ${label.text}`);
     }
     assert.ok(await moreLinks.filter({hasText:locale.id==='ar'?'المنظمات':'Organizations'}).count()===1,'Organizations link must be present in More');
     assert.ok(await moreLinks.filter({hasText:locale.id==='ar'?'المؤسسات':'Institutions'}).count()===1,'Institutions link must be present in More');
     await page.screenshot({path:outputDir+`/header-${locale.id}-1440.png`,fullPage:false,animations:'disabled'});
+    await moreSummary.click();
+    assert.equal(await more.evaluate(node=>node.open),false,'More disclosure must close after its trigger is activated');
+    await moreSummary.focus();
+    await moreSummary.press('Enter');
+    assert.equal(await more.evaluate(node=>node.open),true,'More disclosure must open with the keyboard');
+    assert.equal(await moreLinks.first().isVisible(),true,'Secondary navigation links must be keyboard reachable');
+    await moreSummary.press('Enter');
+    assert.equal(await more.evaluate(node=>node.open),false,'More disclosure must close with the keyboard');
     await context.close();
   }
 
