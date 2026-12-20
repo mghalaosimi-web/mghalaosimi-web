@@ -101,56 +101,62 @@ jobs:
       - name: Upload administration control center acceptance screenshots
         id: upload_admin
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-admin-control-center-375-1440
           path: artifacts/admin-control-center/*.png
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
       - name: Upload certificate acceptance screenshots
         id: upload_certificates
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-certificate-acceptance-375-1440
           path: artifacts/certificate-acceptance/*.png
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
       - name: Upload diaries and homepage acceptance screenshots
         id: upload_diaries
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-diaries-acceptance-375
           path: artifacts/diaries-acceptance/*.png
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
       - name: Upload bilingual content acceptance screenshots
         id: upload_content_matrix
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-content-acceptance-ar-en-dark-light-375-1440
           path: artifacts/content-acceptance/*.png
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
       - name: Upload Organizations acceptance screenshots
         id: upload_organizations
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-organizations-acceptance-ar-en-dark-light-375-1440
           path: artifacts/organizations-acceptance/*.png
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
       - name: Upload About V2 review screenshots (flat archive, no nested ZIP)
         id: upload_about
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: about-v2-acceptance-review
           path: artifacts/about-v2-acceptance/*.png
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
       - name: Fail workflow if any independent acceptance group or artifact upload failed
