@@ -41,3 +41,7 @@
 ## Current evidence note — 2026-12-21
 
 The latest current-head quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) failed at About acceptance step 37 after steps 1–36 passed; Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed. R-21 remains open until PE-041/046 are implemented and rerun on one fixed SHA. No risk is closed by documentation alone.
+
+## Current source/CI evidence — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+Quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804) failed at About acceptance step 37 with the hidden More-menu anchor assertion. Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806) passed. R-21 remains open until PE-041/046 are implemented and the full workflow passes with evidence preserved.
