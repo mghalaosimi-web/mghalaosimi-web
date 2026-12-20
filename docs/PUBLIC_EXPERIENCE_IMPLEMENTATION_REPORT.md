@@ -60,8 +60,11 @@ No application CSS or shared component code was changed in this pass.
 | Updated Playwright source persisted | Verified by re-fetching the branch file |
 | PE-041 task-register update persisted | Verified by re-fetching the branch file |
 | Playwright browser acceptance | Pending the new GitHub Actions run |
-| Navigation static regression script | Pending the new GitHub Actions run |
-| TypeScript | Not run in the execution container |
+| Navigation static regression script | PASSED in GitHub Actions quality run #2244 on `ca5a4be328ebbf281316d78aa18b3353de3e8d91` |
+| Design audit, credentials/profile/PWA checks, API runtime/security headers/structured data, SEO/sitemap/clean URLs, diaries/admin/certificates/projects/search checks | PASSED in quality run #2244 through step 26 |
+| Backend lint | PASSED in quality run #2244 |
+| TypeScript | PASSED in quality run #2244 |
+| Full integrated `npm run build` chain and Next.js build | PASSED in quality run #2244 through step 31 |
 | Lint | Not run |
 | Unit/integration tests | Not run |
 | Full `npm run build` chain | Not run |
@@ -70,7 +73,7 @@ No application CSS or shared component code was changed in this pass.
 | SEO route matrix | Not run |
 | Performance measurement | Not run |
 
-A shallow clone of the exact branch was attempted for local validation but failed because the container could not resolve `github.com` (DNS/network unavailable), so dependencies and local Playwright/build checks could not be run. A quality workflow and Projects Center verification workflow were observed running for commit `ca5a4be328ebbf281316d78aa18b3353de3e8d91`. At observation, dependency installation was in progress and the test/capture steps were still pending. A later commit modified the quality workflow itself, so a subsequent run on the latest SHA is required to validate the isolation changes. The previous Vercel combined status indicated a build-rate-limit/upgrade notice; it is an external provider/build-capacity constraint, not evidence of source success or failure.
+A shallow clone of the exact branch was attempted for local validation but failed because the container could not resolve `github.com` (DNS/network unavailable), so dependencies and local Playwright/build checks could not be run. GitHub Actions quality run #2244 on commit `ca5a4be328ebbf281316d78aa18b3353de3e8d91` passed all listed static checks, backend lint, TypeScript, and the full integrated build through step 33; the admin static bundle and 375/1440 admin screenshots also passed. At the last check, certificate screenshot capture was in progress, with diaries, About, organizations, bilingual matrix and artifact uploads still pending. The Projects Center run #724 was cancelled after its SEO/sitemap checks and before full build. A later commit modified the quality workflow to isolate captures; that workflow revision requires a subsequent Actions run on the latest SHA. The previous Vercel combined status indicated a build-rate-limit/upgrade notice; it is an external provider/build-capacity constraint, not evidence of source success or failure.
 
 ## 7. Commits
 
@@ -84,6 +87,7 @@ A shallow clone of the exact branch was attempted for local validation but faile
 - `8a6e507cfa3557978fc7b816c3b09d5a4fa563e3` — isolate CI capture groups and preserve partial evidence artifacts.
 - `cd62e7017b7d6c0f5ad5590917fcb36a1cad0953` — update PE-002/041/046 task register.
 - `79933642ea49235c91c65ddefdc9b79d302d0c23` — update execution progress ledger.
+- `babcec0fa1bd1e4218e54ff25279bc2747dd09c5` — record passing static checks, lint, typecheck, build and admin captures from quality run #2244.
 
 ## 8. Quantitative progress
 
@@ -93,7 +97,7 @@ The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) hav
 |---|---|
 | Design system | 0% newly implemented in this pass |
 | Shared components | 0% newly implemented in this pass |
-| Navigation and UX | PE-002 swipe behavior + PE-041 test-harness correction implemented; runtime verification pending |
+| Navigation and UX | PE-002 static navigation regression passed; browser acceptance and screenshot review pending |
 | Homepage | 0% newly implemented in this pass |
 | Internal pages | 0% newly implemented in this pass |
 | Performance | Not measured |
@@ -101,7 +105,7 @@ The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) hav
 | Accessibility | Test assertions added; not executed |
 | Arabic and English | Scenarios authored; not executed |
 | SEO | 0% newly implemented in this pass |
-| Tests | PE-041 acceptance assertions and PE-002 regression assertions updated; execution pending |
+| Tests | Navigation regression, design audit, API/security/SEO/content checks, lint, typecheck and build passed on `ca5a4be`; browser captures still running/pending |
 | Regression handling | Pending runtime evidence |
 | Documentation | Execution ledger and interim report created |
 | Release readiness | Not established |
