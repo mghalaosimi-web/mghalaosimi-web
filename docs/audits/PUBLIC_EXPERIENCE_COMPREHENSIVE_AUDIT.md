@@ -5,7 +5,7 @@
 - Repository: https://github.com/mghalaosimi-web/mghalaosimi-web
 - Reviewed branch: `feat/public-experience-two-day-plan-2026-12-20`
 - PR: [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206) — Draft, open
-- Reviewed source commit: `f3382b87bdb176c22ca719823ba33e802db9fc58`
+- Reviewed source commit: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`
 - Audit documentation commit: `e370cf9b1641d1cc587d6c533f89972b0f58ac97`
 - Scope: read-only audit. No application code, configuration, database, or production resource was modified.
 
@@ -74,6 +74,10 @@ In the failed quality job, dependency installation/audit, project/profile audits
 - `app/HomePageEnglish.tsx` passes posts to the compact English diary feed. In contrast, its project cards use `project.summaryEn` and `project.statusEn`; the earlier project-card localization finding is corrected to identify the homepage diary feed instead.
 
 This establishes a source-level localization defect and confirms that the current extracted English production pages contain Arabic diary/story content. Extraction confirms rendered text and page metadata but does not replace a manually controlled interactive browser session.
+
+## Latest CI evidence — PR head `96d0ed6`
+
+Quality workflow `50682687063` failed only after the earlier 36 steps passed; the failing step was About V2 acceptance capture at the Arabic nav bounds assertion. The remaining About evidence verification, Organizations captures, bilingual content matrix and artifact uploads were skipped. Projects Center v2 verification `50682687039` passed. Therefore lint/typecheck/build and the preceding targeted checks passed, but the overall quality workflow is not green and the required visual acceptance evidence is incomplete.
 
 ## Release assessment
 
