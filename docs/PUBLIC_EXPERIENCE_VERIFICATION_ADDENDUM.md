@@ -270,3 +270,7 @@ All `/api/admin/*` routes require an authenticated admin actor except the explic
 - Request body limit, Node runtime, process-global PostgreSQL pool and no-store default are source-observed; runtime configuration and deployed headers still need verification.
 - Public article/record/media reads apply published/visibility/lifecycle constraints. Admin exports default to public-safe columns/data unless the actor also has the required privileged permission.
 - The route map is now sufficiently detailed for planning and test-case design. **Runtime permission tests, negative/positive actor fixtures, cache/header tests and deployed configuration verification remain execution evidence**, not completed test results.
+
+## Current PR HEAD follow-up — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+At this source snapshot, quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804) failed at About acceptance step 37 with the same hidden More-menu anchor assertion; Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806) passed. The detailed API route/method/permission source matrix and route/locale source map are now included in this addendum and the route acceptance matrix. Runtime permission/header tests, cache lifecycle, database query-plan evidence, sitemap failure tests and legacy asset graph remain pending.
