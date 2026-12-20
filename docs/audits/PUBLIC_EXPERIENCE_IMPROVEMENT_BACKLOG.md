@@ -3,67 +3,63 @@
 Audit date: 2026-12-21  
 Source baseline: PR #206 head `fc93cd9db20cb5f50dddc2a03a184d26bd29b239`
 
-This backlog records follow-up work only. No implementation changes were made as part of the audit.
+This backlog records follow-up work only. No application implementation changes were made as part of the audit.
 
 ## P1 — Before PR #206 can be considered ready
 
-### IMP-001 — Resolve desktop primary-navigation geometry failure
-- Linked defect: AUDIT-001
-- Reproduce the failing 1440px Arabic header assertion.
-- Inspect the rendered bounding boxes for all 13 links and nav container.
-- Correct layout constraints without hiding navigation destinations or weakening the assertion.
-- Add/retain equivalent EN assertion and capture both screenshots.
-- Acceptance: all anchors fully inside nav; no text clipping; no horizontal page overflow; CI acceptance succeeds.
+### IMP-001 — Correct the About navigation acceptance assertion
+- Linked finding: AUDIT-001
+- Separate visible direct navigation links from hidden More-menu links.
+- While More is closed, verify the six direct links and More summary are visible and within bounds.
+- Open More, then verify all seven secondary links, bounds, focus order and keyboard operation.
+- Keep the test strict; do not hide destinations or remove the disclosure to make CI pass.
+- Acceptance: AR/EN at 1440px; all visible links fully within bounds; dropdown links visible only after opening; CI passes and screenshots upload.
 
 ## P2 — Before public release quality sign-off
 
 ### IMP-002 — Complete English diary localization
-- Linked defect: AUDIT-002
-- Inventory all stories rendered in `/en/diaries` and their detail routes.
-- Add editorially reviewed English copy or exclude unlocalized card summaries from English presentation.
-- Acceptance: no unintended Arabic paragraphs in English diary routes; project names and claims remain accurate.
+- Linked finding: AUDIT-002
+- Inventory story cards and detail routes.
+- Add reviewed English copy or suppress unlocalized descriptions on EN routes.
+- Acceptance: no unintended Arabic paragraphs in English diary routes; claims/status remain accurate.
 
 ### IMP-003 — Localize homepage project summaries
-- Linked defect: AUDIT-003
+- Linked finding: AUDIT-003
 - Trace homepage project card data and locale selection.
-- Ensure each English card has an approved English title, summary and status.
-- Acceptance: all visible project cards on `/en` are consistently English and status-accurate.
+- Acceptance: all visible project summaries on `/en` are English and status-accurate.
 
-### IMP-004 — Verify localized metadata for institutions
-- Linked defect: AUDIT-004
+### IMP-004 — Verify localized institutions metadata
+- Linked finding: AUDIT-004
 - Re-test `/institutions` and `/en/institutions` with persistent locale state.
-- Compare document title, description, canonical, hreflang and OG metadata.
-- Acceptance: each locale emits its own correct metadata and reciprocal language alternates.
+- Compare title, description, canonical, hreflang and OG metadata.
+- Acceptance: each locale emits its own correct metadata and reciprocal alternates.
 
 ### IMP-005 — Review About content density
-- Linked defect: AUDIT-007
-- Review full-page captures at mobile and desktop for content density, repeated content and hierarchy.
-- Consider in-page section navigation or progressive disclosure only if usability evidence supports it.
-- Acceptance: professional and personal tracks remain distinct, complete and navigable; no unnecessary repeated blocks.
+- Linked finding: AUDIT-007
+- Review full-page captures at mobile and desktop for density, repetition and hierarchy.
+- Acceptance: professional and personal tracks remain distinct, complete and navigable.
 
 ### IMP-006 — Establish actual asset delivery baseline
-- Linked defect: AUDIT-005
-- Trace asset usage and determine which large images/PDFs load in the first viewport.
-- Measure actual transferred bytes, srcset selection, lazy-loading and cache policy.
-- Acceptance: no unneeded large asset is downloaded during initial view; archival documents remain accessible.
+- Linked finding: AUDIT-005
+- Trace large asset consumers; measure first-viewport downloads, responsive variants, lazy loading and cache policy.
+- Acceptance: no unnecessary large asset is fetched during initial view; archival documents remain accessible.
 
 ### IMP-007 — Establish CSS ownership and payload map
-- Linked defect: AUDIT-006
-- Map global stylesheets, design tokens, component styles and route consumers.
-- Inspect production CSS chunks by route and identify duplicate selectors/cascade conflicts.
+- Linked finding: AUDIT-006
+- Map global stylesheets, tokens, component styles and route consumers.
 - Acceptance: each shared token has an owner; no stylesheet is removed without consumer and visual-regression evidence.
 
 ## P3 — Later improvements after evidence collection
 
-- Complete all nine viewport widths for all principal routes.
-- Add browser-level journeys for More menu, mobile bottom navigation, language switch, theme persistence, browser back/forward and search.
-- Add automated AR/EN copy consistency checks for dynamic content sources.
+- Complete all nine viewport widths for principal routes.
+- Add journeys for More, mobile bottom navigation, language/theme persistence, browser back/forward and search.
+- Add automated AR/EN content consistency checks.
 - Add per-route accessibility checks and manual keyboard/screen-reader verification.
-- Add a repeatable production Lighthouse/CWV measurement workflow with saved JSON artifacts and medians.
+- Add repeatable production Lighthouse/CWV measurement with saved JSON artifacts and medians.
 
 ## Do not change without separate evidence/authorization
 
-- Do not convert `force-dynamic` routes to static/ISR until publication invalidation, freshness, access control and privacy are mapped.
+- Do not convert `force-dynamic` routes until publication invalidation, freshness, access control and privacy are mapped.
 - Do not delete legacy CSS/assets based on filename or apparent duplication.
 - Do not alter production data, migrations, authentication, database, D1 or deployment settings as part of this audit.
 - Do not invent project completion states, credential details or performance claims.
