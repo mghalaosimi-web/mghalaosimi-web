@@ -78,4 +78,4 @@ These are implementation and limited test observations, not a full WCAG certific
 
 ## Source-level localization clarification (PR head `f3382b87`)
 
-The English project-card implementation is localized through `summaryEn/statusEn`. The reproducible source issue is the diary/story data path: the API selects one `title/body` pair, the story rail maps it to both language variants, and the English diary feed renders it unchanged. The live content should still be checked record-by-record with the English locale cookie persisted.
+The English project-card implementation is localized through `summaryEn/statusEn`. The reproducible source issue is the diary/story data path: the API selects one `title/body` pair, the story rail maps it to both language variants, and the English diary feed renders it unchanged. Current extraction of `/en` and `/en/diaries` reports `language=en` and still contains Arabic diary/story text. The extractor is evidence of rendered content, not a substitute for manual interactive browser inspection.
