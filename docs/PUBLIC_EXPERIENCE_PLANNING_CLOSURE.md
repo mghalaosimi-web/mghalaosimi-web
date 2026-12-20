@@ -193,3 +193,10 @@ No application redesign, CSS migration, route behavior change, API modification,
 **Final status: BLOCKED — PLANNING NOT CLOSED**
 
 The plan is consolidated and the next work is actionable, but the formal closure conditions above are not all satisfied. No “CLOSED — PLANNING COMPLETE” declaration is issued.
+
+### Current-HEAD CI result — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+- PR #206 remains open, Draft and unmerged.
+- Quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804), run #2229: **FAILED** at About V2 step 37 with the same Arabic hidden More-menu anchor assertion at `scripts/capture-about-acceptance.mjs:78`. Steps 1–36 passed; subsequent About verification, Organizations, bilingual route matrix and artifact uploads were skipped.
+- Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806), run #709: **PASSED**.
+- This is the current-HEAD result; no workflow is pending. Overall quality CI is not green, and PE-041/PE-046 remain open.
