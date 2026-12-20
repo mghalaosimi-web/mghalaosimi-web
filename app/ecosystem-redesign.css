@@ -170,3 +170,9 @@ html[data-mghal-theme=light] .mghal-ip-section p{color:#52627A}
 }
 @media(min-width:1600px){.mghal-archive{max-width:1380px}.mghal-header{padding-inline:max(24px,calc((100vw - 1420px)/2))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Keep the complete desktop navigation visible without clipping labels. */
+@media(min-width:1101px){
+ .mghal-primary-nav{flex-wrap:wrap;align-content:center;gap:2px;}
+ .mghal-primary-nav a{min-height:34px;padding:5px 6px;font-size:11px;}
+}
