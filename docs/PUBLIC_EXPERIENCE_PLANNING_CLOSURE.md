@@ -1,0 +1,194 @@
+# M.GH.AL Public Experience — Planning Closure Record
+
+**Review date:** 2026-12-21  
+**Branch:** `feat/public-experience-two-day-plan-2026-12-20`  
+**Reviewed HEAD:** `33634570ee75131b74a1e639a2de3edb356d9f36`  
+**PR:** [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206) — open, Draft, unmerged  
+**Decision:** **BLOCKED — PLANNING NOT CLOSED**
+
+## 1. Scope covered
+
+The planning work reviewed and consolidated the public website's:
+- App Router structure and route entrypoints;
+- shared shell, server/client boundaries and major data paths;
+- CSS/token ownership and design-system governance;
+- route families, navigation and user journeys;
+- performance metrics, scenarios and optimization evidence requirements;
+- WCAG 2.2 AA requirements and responsive/locale/theme coverage;
+- content integrity, metadata, canonical/locale behavior and SEO;
+- existing scripts, CI workflows and acceptance evidence;
+- risks, dependencies, task priorities and release gates.
+
+This was a planning/documentation task. No claim is made that all application behavior, database behavior, deployment settings or live performance has been exhaustively verified.
+
+## 2. Documents reviewed
+
+### User-designated documents
+- `docs/PUBLIC_EXPERIENCE_TWO_DAY_EXECUTION_PLAN.md`
+- `docs/PUBLIC_EXPERIENCE_BASELINE_AUDIT.md`
+- `docs/PUBLIC_DESIGN_SYSTEM_OWNERSHIP.md`
+- `docs/PUBLIC_EXPERIENCE_ARCHITECTURE_INVENTORY.md`
+- `docs/PUBLIC_EXPERIENCE_ROUTE_ACCEPTANCE_MATRIX.md`
+- `docs/PUBLIC_EXPERIENCE_PERFORMANCE_MEASUREMENT_PLAN.md`
+- `docs/PUBLIC_EXPERIENCE_UX_VISUAL_AUDIT.md`
+- `docs/PUBLIC_EXPERIENCE_ACCESSIBILITY_AUDIT.md`
+- `docs/PUBLIC_EXPERIENCE_CONTENT_SEO_INTEGRITY.md`
+- `docs/PUBLIC_EXPERIENCE_RISK_REGISTER.md`
+- `docs/PUBLIC_EXPERIENCE_TEST_RELEASE_GATES.md` — checked on the requested branch; file does not exist (404). Existing `PUBLIC_EXPERIENCE_PHASE_GATES.md` and `PUBLIC_EXPERIENCE_TEST_STRATEGY.md` cover related material; no duplicate file was created.
+
+### Additional planning/audit documents
+- `PUBLIC_EXPERIENCE_MASTER_ROADMAP.md`
+- `PUBLIC_EXPERIENCE_ARCHITECTURE_AUDIT.md`
+- `PUBLIC_EXPERIENCE_PAGE_AUDIT.md`
+- `PUBLIC_EXPERIENCE_DESIGN_SPEC.md`
+- `PUBLIC_EXPERIENCE_PERFORMANCE_PLAN.md`
+- `PUBLIC_EXPERIENCE_PHASE_GATES.md`
+- `PUBLIC_EXPERIENCE_DECISION_LOG.md`
+- `PUBLIC_EXPERIENCE_VERIFICATION_ADDENDUM.md`
+- `PUBLIC_EXPERIENCE_TEST_STRATEGY.md`
+- `PUBLIC_EXPERIENCE_TASK_REGISTER.md`
+- Audit evidence: comprehensive audit, defect register, UX/visual findings, performance results, scorecard and improvement backlog.
+
+### Source/configuration reviewed for current evidence
+- `app/layout.tsx`, `app/components/SiteHeader.tsx`, `app/ecosystem-redesign.css`
+- `public/assets/design-tokens.css`, `app/mghal-portfolio.css`
+- `scripts/capture-about-acceptance.mjs`
+- `package.json`
+- Existing CI workflow run/job/step/log evidence for the reviewed HEAD.
+
+## 3. Repository and CI state
+
+- PR #206 is open, Draft and unmerged; branch is the requested branch; base is `main`.
+- Reviewed HEAD: `33634570ee75131b74a1e639a2de3edb356d9f36`.
+- Latest quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) failed at About V2 step 37 after steps 1–36 passed. Failure: the test checks all 13 nav anchors, including seven inside a closed More disclosure, as though they were visible. Source confirms the test-harness defect; actual visible clipping is not established. Subsequent organization/route-matrix evidence and artifact uploads were skipped.
+- Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed.
+- The overall quality workflow is not green. No final comprehensive test campaign was run for this planning task.
+- PR already contains earlier app/test-script changes. This planning task's intended delta is documentation only; it does not authorize modifying those application changes.
+
+## 4. Decisions settled for implementation planning
+
+1. Public website scope remains separate from `mghal-admin`.
+2. Existing Neon PostgreSQL, API contracts and data sources are preserved; no schema/migration/new database.
+3. Canonical token ownership: public design-token primitives → Next semantic aliases → legacy compatibility aliases.
+4. Approved brand palette: dark `#0B1220` + gold `#D4AF37`; light `#FFFFFF`, navy `#0F2958`, blue `#1E3A8A`, orange `#E5850A`; no green decorative accent.
+5. Use existing local/system font stack first; do not add font dependency before file/coverage/transfer/license audit.
+6. Use page-family templates rather than a universal template.
+7. Server Components by default; Client Components only for real interaction.
+8. Keep current route and locale behavior until canonical/redirect matrix is verified.
+9. Keep Diaries/Posts dynamic and media cache policy unchanged until freshness, authorization, lifecycle and invalidation are proven.
+10. Keep original media unchanged; optimized derivatives are separate files.
+11. WCAG 2.2 AA is the acceptance target, not a compliance claim.
+12. No public facts, affiliations, statuses, awards, numbers or translations without evidence/review.
+13. CI failures remain failures; a successful sibling workflow does not override them.
+14. No merge, production deploy or release without a separate explicit owner approval.
+
+## 5. Work completed and classified
+
+| Area | Planning result | Classification |
+|---|---|---|
+| Architecture | App Router, shell, API/runtime, main data paths and style ownership documented; full transitive component and API branch map incomplete | Specified / evidence gap |
+| Pages/routes | 25 App Router page entrypoints inventoried; route families and core acceptance documented; legacy static routes and all locale/canonical behavior not exhaustively traced | Partially specified |
+| Design system | Token ownership and palette settled; target scale specified; computed styles and visual parity not measured | Specified / implementation required |
+| UX/navigation | Six direct + seven More destinations documented; test flaw identified; mobile journeys still need runtime evidence | Specified / implementation required |
+| Performance | metrics, thresholds, scenarios and median protocol specified; no LCP/INP/CLS/FCP/TTFB/bundle/waterfall results | Execution measurement required |
+| Accessibility | WCAG 2.2 AA checklist and manual/automated plan specified; no complete compliance audit | Execution required |
+| SEO/content | integrity and metadata contract specified; diary localization and English Institutions metadata issues identified | Implementation + runtime verification required |
+| Tests/CI | test layers and commands documented; current quality workflow failed; downstream captures skipped | CI implementation and later final testing required |
+| Risks | 20 risks documented; evidence gates and mitigations defined | Specified; residual risks open |
+| Tasks | 46 task IDs and priority/dependency/acceptance register; PE-018 blocked on source evidence | Specified; all implementation tasks remain planned |
+| Unified docs | master plan and closure record created; missing requested test-release filename confirmed absent, existing gates reused | Completed for documentation |
+
+## 6. Open blockers — exact reasons and next actions
+
+### B-01 — API route × method × permission × data-source matrix
+**Missing:** a complete branch-by-branch mapping for all public/admin handlers, methods, authentication exceptions, permission checks, cache policy and backing data sources.  
+**Why unresolved:** source addendum inventories route families and selected auth rules but explicitly says the full matrix is not exhaustive.  
+**Action:** complete PE-036 from current handler source and map tests to every security boundary. Keep admin app itself out of scope; do not change auth.
+
+### B-02 — Public media cache lifecycle
+**Missing:** proof of URL/media identifier immutability, replacement behavior, unpublish/archive lifecycle, CDN cache behavior and invalidation.  
+**Why unresolved:** source shows a one-day public cache header, but no runtime/CDN test proves purge or immutability.  
+**Action:** PE-037; verify read-only and through existing provider behavior. Do not change TTL or content lifecycle during planning.
+
+### B-03 — Legacy public asset reference graph
+**Missing:** a machine-readable inbound-reference graph covering all 47 legacy HTML files, CSS/JS, public URLs, generated output and external consumers.  
+**Why unresolved:** a simple filename inventory does not prove whether resources are referenced by deployed pages or inbound links.  
+**Action:** PE-040 and PE-032; preserve unresolved assets.
+
+### B-04 — Endlover primary-source classification
+**Missing:** authoritative source evidence for the correct entity category and relationship.  
+**Why unresolved:** source inspection does not establish legal/institutional status or ownership.  
+**Action:** PE-018; until evidence exists, use a neutral “Organization” label and omit unsupported relationship/status claims. Do not block unrelated page planning on an invented classification.
+
+### B-05 — Route, locale and SEO canonical matrix
+**Missing:** complete route × locale × redirect × canonical × hreflang verification, including persisted English locale metadata and `/certificates` compatibility behavior.  
+**Why unresolved:** route source and sampled production extraction reveal mixed cookie and explicit `/en/*` paths; one English Institutions title mismatch is observed but requires persisted-locale verification.  
+**Action:** PE-001/023/033/043; inspect response metadata and direct route behavior before changing redirects or canonical URLs.
+
+### B-06 — Browser acceptance and CI evidence resilience
+**Missing:** visibility-aware retest and independent evidence/artifact retention after a capture group fails.  
+**Why unresolved:** latest quality run failed at step 37; later organization and bilingual captures were skipped.  
+**Action:** PE-041 repairs test assertions without weakening coverage; PE-046 isolates capture groups and preserves artifacts while keeping overall workflow failed if any required group fails. Then rerun on one fixed SHA.
+
+### B-07 — Performance baseline
+**Missing:** repeated Lighthouse/DevTools/field measurements, transfer waterfall, bundle sizes, resource count and provider metrics.  
+**Why unresolved:** CI build/capture durations and source asset byte sizes are not browser performance metrics.  
+**Action:** PE-026–029 and PE-044; at least three repetitions per scenario, median and spread, lab/field separation. No percentage score before evidence.
+
+### B-08 — Read-only database query-plan evidence
+**Missing:** representative diary query plan, indexes, row counts and timings.  
+**Why unresolved:** no Neon query was executed; no database access or authorized production-like dataset was used.  
+**Action:** PE-038 if authorized read-only access is available. No schema/index/migration change is part of this task.
+
+### B-09 — Sitemap failure semantics
+**Missing:** proof of behavior when one or both dynamic sitemap queries fail and whether the result is distinguishable from a valid empty sitemap.  
+**Why unresolved:** source shows catch/fallback behavior but no DB-failure integration test was run.  
+**Action:** PE-039; test partial/full failure and generated XML.
+
+### B-10 — Owner approval
+**Missing:** explicit approval of this final consolidated planning baseline and its remaining accepted risks.  
+**Why unresolved:** the request authorizes the planning work but does not convert engineering evidence gaps into owner-accepted residual risk automatically.  
+**Action:** owner reviews this closure record and either accepts residual items with documented limits or keeps Gate 1 blocked until they are resolved.
+
+## 7. Formal exit checklist
+
+- [x] Requested planning documents reviewed; missing `PUBLIC_EXPERIENCE_TEST_RELEASE_GATES.md` confirmed absent and existing phase/test documents reused.
+- [x] Current branch, HEAD, PR state and CI runs verified.
+- [x] High-level architecture and 25 App Router page entrypoints inventoried.
+- [ ] Full transitive component dependency map and every public/legacy route acceptance verified.
+- [x] Design token ownership and palette contract specified.
+- [x] Target navigation model and main journeys specified.
+- [x] Performance plan, target metrics and measurement protocol specified.
+- [x] WCAG 2.2 AA requirements specified.
+- [x] Content/SEO preservation contract specified.
+- [x] Test layers, commands and release evidence specified.
+- [ ] Full API permission/data-source matrix complete.
+- [ ] Public-media cache lifecycle proven.
+- [ ] Public asset reference graph complete.
+- [ ] Endlover primary-source classification resolved or formally accepted as neutral.
+- [ ] Route/locale/canonical matrix verified against runtime responses.
+- [x] 46 tasks registered with priorities, dependencies and acceptance criteria.
+- [x] Risks and implementation phase order documented.
+- [x] Final master plan and this closure record created.
+- [ ] Current quality CI fully green after PE-041/046 retest.
+- [ ] Project owner approval of final baseline and residual risk.
+
+## 8. Ready-to-execute handoff
+
+The next engineer must not repeat the general audit. Start with:
+1. Refresh branch HEAD and route/workflow evidence.
+2. Complete PE-001 route/canonical inventory and PE-025/030/036 API/data boundary map.
+3. Complete PE-037 cache lifecycle, PE-039 sitemap failure and PE-040 asset graph; do not mutate production.
+4. Resolve PE-018 from primary evidence or retain neutral Organization classification.
+5. Repair PE-041 and PE-046 as CI/test-infrastructure implementation tasks; preserve test coverage and artifact evidence.
+6. Then start Phase 1 design-system consolidation in PE-004/005 after PE-003/route dependencies; proceed strictly by task dependencies.
+7. Update task states only when commits and matching evidence exist. Run the final campaign on one immutable SHA after implementation, not during this planning closure.
+8. Do not merge/deploy or change DB/admin/auth without explicit separate approval.
+
+## 9. Non-executed work and reason
+
+No application redesign, CSS migration, route behavior change, API modification, database query/migration, cache policy change, auth/permission change, admin deployment, asset deletion, paid service, production deployment or PR merge was performed. These actions are outside the planning-only authority.
+
+**Final status: BLOCKED — PLANNING NOT CLOSED**
+
+The plan is consolidated and the next work is actionable, but the formal closure conditions above are not all satisfied. No “CLOSED — PLANNING COMPLETE” declaration is issued.
