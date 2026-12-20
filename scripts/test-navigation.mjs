@@ -13,6 +13,10 @@ for (const route of routes) {
   assert.ok(header.includes(`href: '${route}'`), `Navigation is missing route ${route}`);
 }
 assert.ok(header.includes("aria-current={active ? 'page' : undefined}"), "The active route must be exposed accessibly.");
+assert.ok(header.includes('className="mghal-nav-more"'), "Secondary destinations must be grouped behind the More disclosure.");
+assert.ok(header.includes("['/posts', '/organizations', '/institutions', '/labs', '/credentials', '/photos', '/diaries']"), "Every secondary destination must remain available in the grouped menu.");
+assert.ok(header.includes("data-active={links.some("), "The grouped menu must indicate when a secondary destination is active.");
+
 assert.ok(header.includes("useRouter"), "Swipe navigation must use Next.js client routing.");
 assert.ok(header.includes("touchstart") && header.includes("touchend"), "Horizontal swipe listeners are required.");
 assert.ok(header.includes("Math.abs(dx) < 72"), "A deliberate horizontal swipe threshold is required.");
