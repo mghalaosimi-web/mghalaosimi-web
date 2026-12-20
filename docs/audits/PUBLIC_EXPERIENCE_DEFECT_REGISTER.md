@@ -1,7 +1,7 @@
 # M.GH.AL Public Experience — Defect Register
 
 Audit date: 2026-12-21  
-Reviewed source commit: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`
+Reviewed source baseline: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`; latest CI candidate: `61c07c93e73e9d0b60db89872fd9bafef63e434a`
 
 Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user or release impact; P2 medium; P3 low-priority improvement.
 
@@ -111,3 +111,13 @@ Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user 
 - Source file size is not network transfer size.
 - Absence of CSP in one config file does not prove deployed CSP absence.
 - Vercel success does not prove CWV or UX quality.
+
+
+## Current CI/CD status — PR head `61c07c9`
+
+- Quality workflow [50685177077](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177077): **FAILED**, job `validate`, step 37.
+- Steps 1–36 passed, including dependency installation/audit, targeted audits/tests, lint, typecheck, build and selected browser captures.
+- Failure: `AssertionError: ar navigation link is clipped/outside the nav: المنشورات` at `scripts/capture-about-acceptance.mjs:78`.
+- About AR/EN × dark/light × 375/1440 captures were produced before the assertion; downstream About evidence, Organizations, bilingual route matrix and artifact uploads were skipped.
+- Separate Projects Center v2 verification [50685177191](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177191) passed.
+- Required action remains PE-041: visibility-aware assertion, expanded disclosure keyboard/focus test, then rerun the full matrix. Do not close AUDIT-001 before the rerun passes.
