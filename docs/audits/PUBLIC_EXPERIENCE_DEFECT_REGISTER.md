@@ -121,3 +121,9 @@ Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user 
 - About AR/EN × dark/light × 375/1440 captures were produced before the assertion; downstream About evidence, Organizations, bilingual route matrix and artifact uploads were skipped.
 - Separate Projects Center v2 verification [50685177191](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177191) passed.
 - Required action remains PE-041: visibility-aware assertion, expanded disclosure keyboard/focus test, then rerun the full matrix. Do not close AUDIT-001 before the rerun passes.
+
+## Current PR-head update — `33634570ee75131b74a1e639a2de3edb356d9f36`
+
+The latest quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233) reproduced the same failure in step 37, `scripts/capture-about-acceptance.mjs:78`, after steps 1–36 passed. Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111) passed. The quality workflow remains failed; About follow-up, Organizations captures, bilingual route matrix and artifacts were skipped.
+
+Source-level cause is confirmed: the test checks all nav anchors, including seven inside the closed More disclosure, as visible. Actual visible navigation clipping remains unproven. Keep AUDIT-001 open until PE-041 passes with direct links tested while closed and secondary links tested after expanding More. Keep PE-046 open until independent capture groups retain evidence/artifacts without hiding an overall failure.
