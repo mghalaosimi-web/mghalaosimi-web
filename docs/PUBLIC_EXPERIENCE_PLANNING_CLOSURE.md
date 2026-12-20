@@ -2,8 +2,8 @@
 
 **Review date:** 2026-12-21  
 **Branch:** `feat/public-experience-two-day-plan-2026-12-20`  
-**Current documentation HEAD:** `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`  
-**Source/CI evidence snapshot:** `33634570ee75131b74a1e639a2de3edb356d9f36` (later commits in this planning follow-up changed documentation only).  
+**Current branch HEAD:** see PR #206 for the live value.  
+**Application source snapshot:** `33634570ee75131b74a1e639a2de3edb356d9f36`; **follow-up CI snapshot:** `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`. Later commits in this planning follow-up changed documentation only.  
 **PR:** [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206) — open, Draft, unmerged  
 **Decision:** **BLOCKED — PLANNING NOT CLOSED**
 
