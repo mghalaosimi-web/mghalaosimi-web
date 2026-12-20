@@ -2,7 +2,7 @@
 
 **Execution branch:** `feat/public-experience-two-day-plan-2026-12-20`  
 **PR:** [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206) — open, Draft, unmerged  
-**Latest recorded commit:** `6768d01c774d40792534eca6540270cdd111b672`  
+**Latest recorded commit:** `f08aa87c52ad0b81ef0304dc4d7556d1d0013c4a`  
 **Execution status:** IN_PROGRESS — no release or production deployment.
 
 ## Evidence and safety baseline
@@ -21,9 +21,9 @@
 
 | Task | Priority | State | Files | Change | Verification |
 |---|---|---|---|---|---|
-| PE-002 — primary-only swipe navigation | P0 | IMPLEMENTED; runtime verification pending | `app/components/SiteHeader.tsx`, `scripts/test-navigation.mjs` | Swipe gestures now use a dedicated six-route primary sequence (Home → About → Skills → Projects → Research → Contact); hidden More destinations cannot unexpectedly enter swipe order. Static navigation test now asserts this invariant. | GitHub Actions quality run #2244 passed `npm run test:navigation`, `npm run audit:design`, backend lint, TypeScript and full build. Browser screenshot review for swipe gesture itself remains pending. |
+| PE-002 — primary-only swipe navigation | P0 | IMPLEMENTED; runtime verification pending | `app/components/SiteHeader.tsx`, `scripts/test-navigation.mjs` | Swipe gestures now use a dedicated six-route primary sequence (Home → About → Skills → Projects → Research → Contact); hidden More destinations cannot unexpectedly enter swipe order. Static navigation test now asserts this invariant. | GitHub Actions quality run #2265 on `8754ea8491633d496115d2d5d9c51f794dde8ecc` passed `npm run test:navigation`, `npm run audit:design`, backend lint, TypeScript and the integrated production build. Browser screenshot review for swipe gesture itself remains pending. |
 | PE-041 — visibility-aware navigation acceptance | P1 | VERIFIED | `scripts/capture-about-acceptance.mjs` | Replaced hidden-anchor geometry assertions with visible top-level and opened More menu checks, panel/viewport bounds, clipping and keyboard open/close behavior. | GitHub Actions quality run #2244: About V2 capture step 37 and evidence verification step 38 both PASSED. The test ran in the Arabic and English scenarios and generated the required screenshot set. |
-| PE-046 — independent acceptance evidence groups | P1 | IMPLEMENTED; CI verification pending | `.github/workflows/mghal-next-quality.yml` | Independent browser capture groups now continue after one group fails; per-group evidence checks are conditional; artifact uploads run even after capture failures; a final explicit gate fails the workflow if any capture, verification or upload did not succeed. | Workflow source re-fetched. New GitHub Actions run is required to validate YAML/runtime behavior. |
+| PE-046 — independent acceptance evidence groups | P1 | IMPLEMENTED; CI verification pending | `.github/workflows/mghal-next-quality.yml` | Independent browser capture groups now continue after one group fails; per-group evidence checks are conditional; artifact uploads run even after capture failures; a final explicit gate fails the workflow if any capture, verification or upload did not succeed. | Workflow source re-fetched and extended with `if: always()` on the independent capture stages so earlier test failures do not skip later evidence groups. Quality run #2266 on `c0e1fc67d1f149442af1e857fe3e37cb58731eb7` is in progress; full runtime and fault-injection verification remain pending. |
 
 ### Commits created on the requested branch
 
@@ -60,7 +60,7 @@
 | TypeScript | PASSED in quality run #2244 on `ca5a4be328ebbf281316d78aa18b3353de3e8d91` |
 | Backend lint (`npm run lint`) | PASSED in quality run #2244 |
 | Other listed static/unit checks through step 30 | PASSED in quality run #2244 |
-| Next.js production build and integrated script chain | PASSED in quality run #2244 on `ca5a4be328ebbf281316d78aa18b3353de3e8d91` |
+| Next.js production build and integrated script chain | PASSED in quality run #2265 on `8754ea8491633d496115d2d5d9c51f794dde8ecc` |
 | Responsive visual review / screenshots | NOT RUN |
 | Accessibility audit | NOT RUN |
 | LCP / INP / CLS measurements | NOT RUN |
@@ -75,3 +75,13 @@
 4. Run the full repository test chain and browser checks on one immutable SHA.
 5. Update this ledger only with evidence-backed states; do not use VERIFIED for unexecuted checks.
 6. Keep PR #206 Draft/open/unmerged and do not deploy production.
+
+
+## Execution update — 2026-12-20
+
+- Fixed the primary navigation order assertion in `scripts/test-navigation.mjs`. The prior regex matched a literal backslash before the opening brace and always produced an empty array; the corrected parser first isolates the `const links = [...]` declaration and then reads its route entries.
+- Quality run #2265 on `8754ea8491633d496115d2d5d9c51f794dde8ecc`: all source/static checks, backend dependency audit, backend lint, TypeScript and integrated production build passed. Browser captures for admin, certificates and Diaries/home passed; About V2 capture was still running at the last check.
+- Updated `.github/workflows/mghal-next-quality.yml`: Chromium installation, independent static admin bundle and each browser capture now use `if: always()`. This allows evidence collection to continue after an earlier quality failure; per-group verification and strict artifact upload failures remain intact. Run #2266 on `c0e1fc67d1f149442af1e857fe3e37cb58731eb7` is exercising this workflow revision.
+- Task register now reflects PE-002 (static regression passed; touch acceptance open), PE-004 (token mapping/static audit implemented; computed-style parity open), PE-041 (scoped About acceptance verified), PE-046 (workflow change implemented; CI verification pending), and PE-036 (source matrix Ready; runtime permission checks open).
+- Vercel reports a build-rate-limit/upgrade notice on the candidate commits. This external provider status is not a successful preview deployment and does not negate the GitHub Actions source/build evidence.
+- No merge, production deployment, database/schema/migration change, D1 recreation, admin/auth/permission modification, secret change, asset deletion, or paid infrastructure was performed.
