@@ -81,7 +81,9 @@ assert.ok(legacyCss.includes("touch-action:pan-x"), "Legacy navigation must supp
 assert.ok(legacyCss.includes("prefers-reduced-motion:reduce"), "Legacy navigation must respect reduced motion.");
 assert.ok(legacyCss.includes(".site-menu-button") && legacyCss.includes("display:none!important"), "The expanding mobile menu must remain disabled.");
 
-assert.ok(header.includes("const currentIndex = links.findIndex((item) => localePathname === item.href)"), "Page swipes must use the normalized route so English rewrites retain top-level navigation.");
+assert.ok(header.includes("const swipeLinks = links.filter((item) => ['/', '/about', '/skills', '/projects', '/research', '/contact'].includes(item.href));"), "Page swipes must be restricted to the six primary destinations, not hidden More-menu routes.");
+assert.ok(header.includes("const currentIndex = swipeLinks.findIndex((item) => localePathname === item.href)"), "Page swipes must use the normalized route and primary route order so English rewrites retain predictable navigation.");
+assert.ok(header.includes("router.push(swipeLinks[nextIndex].href)"), "Swipe navigation must never route through the secondary disclosure destinations.");
 assert.ok(header.includes("pathname === '/en' || pathname === '/en/'") && header.includes("pathname.startsWith('/en/')"), "English rewrite paths must normalize to their canonical route before active navigation renders.");
 assert.ok(header.includes("window.getComputedStyle(ancestor)") && header.includes("ancestor.scrollWidth > ancestor.clientWidth + 1"), "Nested horizontal scrollers must not be intercepted by page-swipe navigation.");
 console.log("Next.js navigation tests passed: 9 routes, sticky horizontal rail, RTL/LTR swipe, control guards, edge gestures, and shared brand tokens.");
