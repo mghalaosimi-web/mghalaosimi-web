@@ -39,7 +39,7 @@ Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user 
 - Domain: Content consistency / localization
 - Route: `/en/diaries`
 - Priority: P2
-- Evidence: `getDailyPosts()` selects a single `title` and `body` pair from `daily_posts`; it does not select locale-specific fields. `StoryRail.toStory()` assigns those same values to both `titleAr/titleEn` and `altAr/altEn`. `DiariesExperience` renders `post.title` and `post.body` directly, including its English route. This is a source-confirmed localization gap for database-backed diary/story records; the exact currently published records should still be enumerated in a locale-persisted browser session.
+- Evidence: `getDailyPosts()` selects a single `title` and `body` pair from `daily_posts`; it does not select locale-specific fields. `StoryRail.toStory()` assigns those same values to both `titleAr/titleEn` and `altAr/altEn`. `DiariesExperience` renders `post.title` and `post.body` directly, including its English route. This is confirmed by current production extraction: `/en/diaries` has an English title/description but Arabic story descriptions, and the English homepage extraction also contains Arabic diary-feed entries. The source explains why this occurs. The extractor reports `language=en`; this remains rendered-content evidence rather than a manually controlled interactive browser session.
 - Cause: diary/story content has one shared language payload and the English UI reuses it without translation or an English fallback policy.
 - User impact: Arabic diary/story titles and descriptions can appear inside English routes and story viewers.
 - Likely files: `lib/mghal-api-runtime.mjs`, `app/diaries/StoryRail.tsx`, `app/diaries/DiariesExperience.tsx`, diary content model/API.
