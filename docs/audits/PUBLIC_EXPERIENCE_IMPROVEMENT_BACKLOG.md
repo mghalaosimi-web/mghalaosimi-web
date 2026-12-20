@@ -63,3 +63,11 @@ This backlog records follow-up work only. No application implementation changes 
 - Do not delete legacy CSS/assets based on filename or apparent duplication.
 - Do not alter production data, migrations, authentication, database, D1 or deployment settings as part of this audit.
 - Do not invent project completion states, credential details or performance claims.
+
+
+## CI follow-up — 2026-12-21 / PR head `96d0ed6`
+
+- Reproduced the About acceptance failure in workflow `50682687063`, job `156391630457`, at `scripts/capture-about-acceptance.mjs:78` for Arabic `المنشورات`.
+- Keep the test-harness correction as a release-blocking P1: test direct links and the More summary while closed, then expand More and test all secondary links and keyboard behavior.
+- Confirmed that dependency audits, targeted checks, lint, typecheck, production build, admin acceptance, certificate acceptance and mobile diary/home captures passed before this failure.
+- Do not mark the broader route/theme/viewport matrix complete: organization captures and the bilingual content matrix were skipped.
