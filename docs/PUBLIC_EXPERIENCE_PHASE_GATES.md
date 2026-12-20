@@ -105,3 +105,7 @@ Latest current-head CI: quality run [50685660233](https://github.com/mghalaosimi
 ## Latest CI evidence update
 
 Quality run [50686586426](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586426) reproduced the About navigation assertion failure at step 37; Projects Center verification [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428) was cancelled. The failure remains PE-041/PE-046 implementation work. It is not a planning pass and the full quality workflow is not green. The final planning HEAD is available from PR #206; no workflow run was returned for the final docs-only SHA.
+
+## Current source/CI snapshot — `5580214b26e3f83b9a154708775f860ccddb13a6`
+
+Quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804) failed at About V2 step 37 with the hidden More-menu anchor assertion; Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806) passed. The workflow failure is not a visual clipping diagnosis. PE-041 and PE-046 remain implementation tasks. Overall quality CI is not green.
