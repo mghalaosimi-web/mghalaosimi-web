@@ -169,3 +169,9 @@ Add these task IDs to the existing task register; keep them Planned until eviden
 The additional source evidence improves the static architecture and API map, but **does not close Phase 1**. The API permission matrix, public-media cache lifecycle decision, read-only query-plan evidence (where access is available), public asset consumer graph, Endlover source evidence, runtime/browser checks and owner approval remain open.
 
 Phase 2 (design) remains not started. This document does not authorize application, stylesheet, API, database, admin, or deployment changes.
+
+## Current consolidated planning snapshot — 2026-12-21
+
+The latest reviewed PR head at the time of closure drafting is `33634570ee75131b74a1e639a2de3edb356d9f36`. The five source-verification tasks PE-036–PE-040 are now integrated into the authoritative [task register](PUBLIC_EXPERIENCE_TASK_REGISTER.md), alongside PE-041–PE-046. Total: 46 tasks (P0 9 / P1 27 / P2 10). Earlier inventory counts in this addendum remain historical snapshot counts and must be refreshed if implementation begins from a later SHA.
+
+Current CI evidence is recorded in [test strategy](PUBLIC_EXPERIENCE_TEST_STRATEGY.md), [performance results](audits/PUBLIC_EXPERIENCE_PERFORMANCE_RESULTS.md), [scorecard](audits/PUBLIC_EXPERIENCE_SCORECARD.md) and [defect register](audits/PUBLIC_EXPERIENCE_DEFECT_REGISTER.md). The overall quality workflow is failed; the Projects Center verification workflow passed. No LCP/Core Web Vitals or complete route-matrix results are claimed.
