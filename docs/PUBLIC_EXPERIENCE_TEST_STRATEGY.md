@@ -95,3 +95,22 @@ Targets: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at 75th percentile when field dat
 ## 8. Release evidence checklist
 
 For every failure, record severity, reproduction, route, viewport/locale/theme, screenshot/log and linked task. Release is blocked by any P0/P1 failure, broken canonical route, exposed private data, inaccurate public claim, inaccessible primary journey, or failed build/typecheck/lint. Preserve the final candidate SHA and test artifacts.
+
+## 9. Existing CI/CD evidence snapshot — PR #206
+
+Checked against PR head `61c07c93e73e9d0b60db89872fd9bafef63e434a` on 2026-12-21. This is an existing GitHub Actions run, not a newly executed local test campaign.
+
+- Quality workflow run [50685177077](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177077): **FAILED** at job `validate`, step 37, About V2 Playwright acceptance.
+- Projects Center v2 verification run [50685177191](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177191): **PASSED**.
+- In the quality workflow, steps 1–36 passed: dependency installation and production dependency audit; credential/profile/design/PWA audits; API runtime, security headers and structured data; SEO, sitemap, clean URLs, diaries, admin panel/static build, certificates, project pages, navigation and search tests; backend dependency installation/audit; lint; typecheck; production build; Chromium setup; admin acceptance at 375/1440; certificate archive/detail at 375/1440; diaries/reels/homepage mobile captures; and About track captures for AR/EN × dark/light × 375/1440.
+- The failure is `AssertionError: ar navigation link is clipped/outside the nav: المنشورات` at `scripts/capture-about-acceptance.mjs:78`. The About track screenshots were captured first; subsequent About evidence verification, Organizations captures, the 9-route bilingual matrix and artifact uploads were skipped.
+- Source review indicates the script measures seven links inside the closed More disclosure. The current evidence classifies this as a CI acceptance-harness defect pending the visibility-aware retest, not as proof of production clipping.
+- A successful build, lint, typecheck, selected test steps or Vercel status does not override the failed workflow conclusion. Do not report the overall quality pipeline as green.
+
+### CI/CD closure criteria
+
+1. Repair the acceptance assertion without weakening coverage: test visible direct links and More summary while closed; expand More and test all secondary links, bounds, keyboard access and focus behavior.
+2. Prevent one route capture failure from suppressing unrelated evidence: isolate independent route/theme/viewport groups into separate jobs or ensure diagnostics/artifact upload run with an appropriate always condition.
+3. Preserve per-job summaries and artifacts even when a sibling matrix entry fails; fail the workflow overall when any required acceptance job fails.
+4. Rerun on one exact candidate SHA and record workflow URL, job/step conclusions, artifacts and commit SHA.
+5. Only then mark the CI navigation blocker resolved. Final regression remains a later Gate 4 activity after implementation is complete.
