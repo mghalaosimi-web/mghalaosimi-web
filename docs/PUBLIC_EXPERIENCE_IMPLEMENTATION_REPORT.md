@@ -60,6 +60,7 @@ No application CSS or shared component code was changed in this pass.
 | Updated Playwright source persisted | Verified by re-fetching the branch file |
 | PE-041 task-register update persisted | Verified by re-fetching the branch file |
 | Playwright About V2 acceptance | PASSED in quality run #2244; capture step 37 and evidence verification step 38 succeeded |
+| Organizations responsive/theme/locale capture | PASSED in quality run #2244; capture step 39 and 24-image verification step 40 succeeded |
 | Navigation static regression script | PASSED in GitHub Actions quality run #2244 on `ca5a4be328ebbf281316d78aa18b3353de3e8d91` |
 | Design audit, credentials/profile/PWA checks, API runtime/security headers/structured data, SEO/sitemap/clean URLs, diaries/admin/certificates/projects/search checks | PASSED in quality run #2244 through step 26 |
 | Backend lint | PASSED in quality run #2244 |
@@ -73,7 +74,7 @@ No application CSS or shared component code was changed in this pass.
 | SEO route matrix | Not run |
 | Performance measurement | Not run |
 
-A shallow clone of the exact branch was attempted for local validation but failed because the container could not resolve `github.com` (DNS/network unavailable), so dependencies and local Playwright/build checks could not be run. GitHub Actions quality run #2244 on commit `ca5a4be328ebbf281316d78aa18b3353de3e8d91` passed all listed static checks, backend lint, TypeScript, and the full integrated build through step 33; the admin static bundle and 375/1440 admin screenshots also passed. At the last check, certificate screenshot capture was in progress, with diaries, About, organizations, bilingual matrix and artifact uploads still pending. The Projects Center run #724 was cancelled after its SEO/sitemap checks and before full build. A later commit modified the quality workflow to isolate captures; that workflow revision requires a subsequent Actions run on the latest SHA. The previous Vercel combined status indicated a build-rate-limit/upgrade notice; it is an external provider/build-capacity constraint, not evidence of source success or failure.
+A shallow clone of the exact branch was attempted for local validation but failed because the container could not resolve `github.com` (DNS/network unavailable), so dependencies and local Playwright/build checks could not be run. GitHub Actions quality run #2244 on commit `ca5a4be328ebbf281316d78aa18b3353de3e8d91` passed all listed static checks, backend lint, TypeScript, and the full integrated build through step 33; the admin static bundle and 375/1440 admin screenshots also passed. The admin static bundle and 375/1440 admin captures passed; certificate and diaries/home captures passed; About V2 capture and evidence verification passed; Organizations directory/detail capture and its 24-image evidence-count check passed for AR/EN × dark/light × 375/1440. The bilingual route matrix was still running at the last check; artifact uploads remained pending. The Projects Center run #724 was cancelled after its SEO/sitemap checks and before full build. A later commit modified the quality workflow to isolate captures; that workflow revision requires a subsequent Actions run on the latest SHA. The previous Vercel combined status indicated a build-rate-limit/upgrade notice; it is an external provider/build-capacity constraint, not evidence of source success or failure.
 
 ## 7. Commits
 
@@ -100,6 +101,7 @@ The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) hav
 | Design system | 0% newly implemented in this pass |
 | Shared components | 0% newly implemented in this pass |
 | Navigation and UX | PE-041 About AR/EN browser acceptance verified; PE-002 static regression passed but touch-swipe acceptance remains pending |
+| Organizations page visuals | Directory/detail captures passed in Arabic/English, dark/light and 375/1440; semantic content review remains open |
 | Homepage | 0% newly implemented in this pass |
 | Internal pages | 0% newly implemented in this pass |
 | Performance | Not measured |
@@ -107,7 +109,7 @@ The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) hav
 | Accessibility | Test assertions added; not executed |
 | Arabic and English | Scenarios authored; not executed |
 | SEO | 0% newly implemented in this pass |
-| Tests | Navigation regression, design audit, API/security/SEO/content checks, lint, typecheck and build passed on `ca5a4be`; About V2 browser capture and evidence checks also passed; organizations and bilingual captures pending |
+| Tests | Navigation regression, design audit, API/security/SEO/content checks, lint, typecheck and build passed on `ca5a4be`; About and Organizations browser evidence checks also passed; bilingual matrix and artifact uploads pending |
 | Regression handling | Pending runtime evidence |
 | Documentation | Execution ledger and interim report created |
 | Release readiness | Not established |
