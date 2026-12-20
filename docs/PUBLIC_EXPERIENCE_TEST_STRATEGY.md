@@ -114,3 +114,17 @@ Checked against PR head `61c07c93e73e9d0b60db89872fd9bafef63e434a` on 2026-12-21
 3. Preserve per-job summaries and artifacts even when a sibling matrix entry fails; fail the workflow overall when any required acceptance job fails.
 4. Rerun on one exact candidate SHA and record workflow URL, job/step conclusions, artifacts and commit SHA.
 5. Only then mark the CI navigation blocker resolved. Final regression remains a later Gate 4 activity after implementation is complete.
+
+## 10. Superseding CI snapshot — PR head `33634570ee75131b74a1e639a2de3edb356d9f36` (2026-12-21)
+
+This section supersedes earlier CI status snapshots above for the current PR head; those older runs remain historical evidence.
+
+- Quality workflow [50685660233](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660233), run #2209: **FAILED** in job `validate`, step 37, `Capture About V2 acceptance screenshots`.
+- Steps 1–36 passed, including dependency installation and audit, credential/profile/design/PWA/API/security/structured-data/SEO/sitemap/clean-URL/diary/admin/certificate/project/navigation/search checks, backend dependency audit, lint, typecheck, production build, Chromium setup, admin captures at 375/1440, certificate captures at 375/1440, diaries/reels/homepage at 375px, and About AR/EN × dark/light × 375/1440 captures.
+- Failure: `AssertionError: ar navigation link is clipped/outside the nav: المنشورات` at `scripts/capture-about-acceptance.mjs:78`. About evidence verification, Organizations captures, bilingual route matrix and artifact uploads were skipped.
+- Source confirms six direct navigation anchors and seven secondary anchors inside a closed `details.mghal-nav-more`. The script enumerates all 13 anchors without opening the disclosure or filtering visible elements, then checks all rectangles against the nav. This is a test-harness defect; visible clipping is not established.
+- Projects Center v2 verification [50685660111](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685660111), run #689: **PASSED**, including lint, typecheck, SEO/sitemap, build, project screenshots and artifact upload.
+- Overall quality CI remains failed. The passing Projects Center workflow does not override it.
+- Required implementation tasks: PE-041 (visibility-aware assertion, preserving all coverage) and PE-046 (independent capture jobs/artifact retention). Re-run on one immutable SHA after those changes.
+
+The planning task did not execute a local test campaign and did not modify workflow or application code.
