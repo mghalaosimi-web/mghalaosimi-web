@@ -54,9 +54,11 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - name: Install Chromium for mobile acceptance captures
+        id: install_chromium
         if: always()
         run: npx --yes playwright@1.57.0 install --with-deps chromium
       - name: Build independent administration static bundle
+        id: build_admin_static
         if: always()
         run: npm run build:admin-static
       - name: Capture and verify admin control center at 375px and 1440px
