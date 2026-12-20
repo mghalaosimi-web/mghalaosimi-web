@@ -2,7 +2,7 @@
 
 **Execution branch:** `feat/public-experience-two-day-plan-2026-12-20`  
 **PR:** [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206) — open, Draft, unmerged  
-**Latest recorded commit:** `f08aa87c52ad0b81ef0304dc4d7556d1d0013c4a`  
+**Latest code candidate:** `546fcb8e20522632c4456031893afc685b7d5d94`  
 **Execution status:** IN_PROGRESS — no release or production deployment.
 
 ## Evidence and safety baseline
@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|
 | PE-002 — primary-only swipe navigation | P0 | IMPLEMENTED; runtime verification pending | `app/components/SiteHeader.tsx`, `scripts/test-navigation.mjs` | Swipe gestures now use a dedicated six-route primary sequence (Home → About → Skills → Projects → Research → Contact); hidden More destinations cannot unexpectedly enter swipe order. Static navigation test now asserts this invariant. | GitHub Actions quality run #2265 on `8754ea8491633d496115d2d5d9c51f794dde8ecc` passed `npm run test:navigation`, `npm run audit:design`, backend lint, TypeScript and the integrated production build. Browser screenshot review for swipe gesture itself remains pending. |
 | PE-041 — visibility-aware navigation acceptance | P1 | VERIFIED | `scripts/capture-about-acceptance.mjs` | Replaced hidden-anchor geometry assertions with visible top-level and opened More menu checks, panel/viewport bounds, clipping and keyboard open/close behavior. | GitHub Actions quality run #2244: About V2 capture step 37 and evidence verification step 38 both PASSED. The test ran in the Arabic and English scenarios and generated the required screenshot set. |
-| PE-046 — independent acceptance evidence groups | P1 | IMPLEMENTED; CI verification pending | `.github/workflows/mghal-next-quality.yml` | Independent browser capture groups now continue after one group fails; per-group evidence checks are conditional; artifact uploads run even after capture failures; a final explicit gate fails the workflow if any capture, verification or upload did not succeed. | Workflow source re-fetched and extended with `if: always()` on the independent capture stages so earlier test failures do not skip later evidence groups. Quality run #2266 on `c0e1fc67d1f149442af1e857fe3e37cb58731eb7` is in progress; full runtime and fault-injection verification remain pending. |
+| PE-046 — independent acceptance evidence groups | P1 | IMPLEMENTED; CI verification pending | `.github/workflows/mghal-next-quality.yml` | Independent browser capture groups now continue after one group fails; per-group evidence checks are conditional; artifact uploads run even after capture failures; a final explicit gate fails the workflow if any capture, verification or upload did not succeed. | Workflow source re-fetched and extended with `if: always()` on independent capture stages. The final aggregate gate now includes Chromium installation and the independent admin static bundle as prerequisites, each capture/evidence check, and every artifact upload. Latest workflow candidate run #2276 on `546fcb8e20522632c4456031893afc685b7d5d94` is in progress; fault-injection verification remains pending. |
 
 ### Commits created on the requested branch
 
@@ -43,7 +43,7 @@
 | Task / area | Priority | State | Reason / next evidence |
 |---|---|---|---|
 | PE-041 browser verification | P1 | VERIFIED on run SHA `ca5a4be` | About V2 capture and evidence verification passed in Arabic/English. The workflow used at that run was still the pre-PE-046 serial workflow. Organization directory/detail capture and its 24-image evidence-count check also PASSED (steps 39–40). The bilingual route matrix capture was still running at the last check. |
-| PE-046 CI capture isolation | P1 | IN_PROGRESS | Workflow now isolates capture failures and preserves available artifacts; verify the new run's independent execution and final failing gate. |
+| PE-046 CI capture isolation | P1 | IMPLEMENTED; latest CI verification pending | Capture steps use `if: always()`; strict artifact uploads and final aggregate gate cover prerequisites, captures and evidence checks. Candidate run #2276 is still running; no deliberate failure-injection fixture has been executed. |
 | Design-system consolidation PE-004/005 | P0 | NOT_STARTED | Requires computed-style and route regression evidence before CSS ownership changes. |
 | Shared shell/navigation implementation PE-001/002 | P0 | IN_PROGRESS | Swipe order is now restricted to six primary routes; responsive layout and keyboard/touch behavior still require browser evidence. |
 | Remaining public pages, responsive, accessibility, SEO, performance | P1/P2 | NOT_STARTED | No browser/build/performance evidence available; avoid speculative global changes. |
@@ -61,11 +61,11 @@
 | Backend lint (`npm run lint`) | PASSED in quality run #2244 |
 | Other listed static/unit checks through step 30 | PASSED in quality run #2244 |
 | Next.js production build and integrated script chain | PASSED in quality run #2265 on `8754ea8491633d496115d2d5d9c51f794dde8ecc` |
-| Responsive visual review / screenshots | NOT RUN |
+| Responsive browser captures | PASSED for captured acceptance sets; manual visual review is sampled, not a full route-by-route human review |
 | Accessibility audit | NOT RUN |
 | LCP / INP / CLS measurements | NOT RUN |
 | SEO route/canonical matrix | NOT RUN |
-| Latest commit CI status | Pending new quality and Projects Center workflow runs; previous Vercel status showed build-rate-limit notice |
+| Latest commit CI status | GitHub quality run #2265 PASSED on `8754ea8`, including integrated build, all configured browser captures, evidence checks and six artifact uploads. Updated workflow candidate #2276 remains in progress. Vercel still reports build-rate-limit/upgrade notice. |
 
 ## Next execution order
 
@@ -85,3 +85,15 @@
 - Task register now reflects PE-002 (static regression passed; touch acceptance open), PE-004 (token mapping/static audit implemented; computed-style parity open), PE-041 (scoped About acceptance verified), PE-046 (workflow change implemented; CI verification pending), and PE-036 (source matrix Ready; runtime permission checks open).
 - Vercel reports a build-rate-limit/upgrade notice on the candidate commits. This external provider status is not a successful preview deployment and does not negate the GitHub Actions source/build evidence.
 - No merge, production deployment, database/schema/migration change, D1 recreation, admin/auth/permission modification, secret change, asset deletion, or paid infrastructure was performed.
+
+
+## Quality run #2265 — completed acceptance evidence
+
+**Result:** PASSED — run `50689996488`, run number `2265`, commit `8754ea8491633d496115d2d5d9c51f794dde8ecc`.
+
+- All pre-capture quality steps passed: dependency audit, credentials/profile/design/PWA checks, API runtime and security headers, structured data, SEO/sitemap/clean URLs, Diaries/admin/certificate/project/navigation/search checks, backend dependency audit, backend lint, TypeScript and the integrated `npm run build` chain (including the Next.js production build).
+- Browser capture groups passed: admin 375/1440, certificate archive/detail 375/1440, Diaries/reels/home at 375, About V2 AR/EN capture and 19-file evidence check, Organizations AR/EN × dark/light × 375/1440 and 24-file evidence check.
+- Bilingual content matrix passed for 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000), including broken-image checks, RTL/LTR document direction, language attributes, horizontal overflow checks, homepage portrait loading and Labs modal keyboard/focus behavior. It generated 108 route screenshots plus 12 Labs modal screenshots.
+- All six artifact uploads passed. The final aggregate evidence gate passed.
+- This run used the workflow revision before the latest PE-046 prerequisite IDs/gate update. Run #2276 on the newer workflow candidate is still pending.
+- Screenshot files were downloaded and sampled visually for the admin dashboard/login, homepage, Diaries and certificate archive/detail. This is a sample visual inspection, not a manual review of every screenshot or every route.
