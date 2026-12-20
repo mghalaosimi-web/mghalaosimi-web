@@ -171,3 +171,8 @@ Quality run \`50689996488\` (run #2265) completed with **success** on commit \`8
 - PR #206 remains Draft/open/unmerged. No database/schema/migration, D1, admin/auth/permission, secret, production configuration, or asset deletion changes were made.
 
 **Overall status remains IN PROGRESS — NOT RELEASE READY.** The 46-task plan is not complete; only the task states above are advanced by this evidence.
+
+
+## PE-046 normal-path verification — run #2277
+
+The revised quality workflow on commit `546fcb8e20522632c4456031893afc685b7d5d94` completed successfully in run `50690302564` (run #2277). The new prerequisite IDs, independent capture groups, conditional evidence checks, six artifact uploads and final aggregate gate all reported success. This verifies the successful path. A deliberately failing capture fixture was not injected, so the workflow's continue-after-failure behavior remains without fault-injection evidence.
