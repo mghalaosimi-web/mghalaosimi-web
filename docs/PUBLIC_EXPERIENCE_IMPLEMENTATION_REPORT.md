@@ -64,7 +64,7 @@ No application CSS or shared component code was changed in this pass.
 | SEO route matrix | Not run |
 | Performance measurement | Not run |
 
-The latest observed combined commit status was a Vercel check failure linking to a build-rate-limit/upgrade notice. This is an external provider/build-capacity blocker; it is not evidence that the source builds successfully or fails due to code. No new successful GitHub Actions run was available for the changed commit at report time.
+A shallow clone of the exact branch was attempted for local validation but failed because the container could not resolve `github.com` (DNS/network unavailable), so dependencies and local Playwright/build checks could not be run. The latest observed combined commit status was a Vercel check failure linking to a build-rate-limit/upgrade notice. This is an external provider/build-capacity blocker; it is not evidence that the source builds successfully or fails due to code. No new successful GitHub Actions run was available for the changed commit at report time.
 
 ## 7. Commits
 
