@@ -134,3 +134,7 @@ Source-level cause is confirmed: the test checks all nav anchors, including seve
 - Projects Center v2 workflow [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428), run #697, was cancelled.
 - This reproduces AUDIT-001; PE-041 and PE-046 remain open. The assertion failure is not evidence of visible clipping.
 - Final documentation HEAD subsequently advanced to `821732f04e676b51d9a63c7c5e6116550d8172ed` with no application/test source changes; no workflow result was returned for that exact SHA.
+
+## Current PR HEAD — confirmed reproduction
+
+Quality run [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804) failed again at `scripts/capture-about-acceptance.mjs:78` with the Arabic More-menu anchor assertion. Projects Center verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806) passed. AUDIT-001 remains open; PE-041 must test visible direct links while closed and secondary links after expanding More; PE-046 must preserve independent capture evidence. Actual visible clipping is still unproven.
