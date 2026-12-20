@@ -4,7 +4,7 @@
 **Repository:** `mghalaosimi-web/mghalaosimi-web`  
 **Branch:** `feat/public-experience-two-day-plan-2026-12-20`  
 **PR:** [#206](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/206)  
-**Latest source baseline when this report was prepared:** `79933642ea49235c91c65ddefdc9b79d302d0c23`  
+**Latest source baseline when this report was prepared:** `2798e2ce3ebec8df9a5fae1daf0f70eeae1ac340`  
 **PR state:** Open / Draft / Unmerged  
 **Release state:** Not approved; no production deployment.
 
@@ -19,7 +19,7 @@ This is an implementation change, not a completed verification. The browser test
 | Task | Priority | Result |
 |---|---|---|
 | PE-002 — primary-only swipe navigation | P0 | Implemented in `SiteHeader`; swipe sequence now follows only the six visible primary routes, with regression assertions added |
-| PE-041 — visibility-aware navigation acceptance | P1 | Implemented in Playwright source; runtime verification pending |
+| PE-041 — visibility-aware navigation acceptance | P1 | VERIFIED: About V2 Playwright capture and evidence verification both passed in quality run #2244 (steps 37–38) |
 | PE-046 — CI capture isolation | P1 | Implemented in quality workflow; CI verification pending |
 | Execution progress ledger | — | Created and updated at `docs/PUBLIC_EXPERIENCE_EXECUTION_PROGRESS.md` |
 | Task register state | — | PE-002, PE-041 and PE-046 updated to implementation-pending-verification states |
@@ -59,7 +59,7 @@ No application CSS or shared component code was changed in this pass.
 | Repository/branch/PR metadata | Verified from GitHub repository metadata |
 | Updated Playwright source persisted | Verified by re-fetching the branch file |
 | PE-041 task-register update persisted | Verified by re-fetching the branch file |
-| Playwright browser acceptance | Pending the new GitHub Actions run |
+| Playwright About V2 acceptance | PASSED in quality run #2244; capture step 37 and evidence verification step 38 succeeded |
 | Navigation static regression script | PASSED in GitHub Actions quality run #2244 on `ca5a4be328ebbf281316d78aa18b3353de3e8d91` |
 | Design audit, credentials/profile/PWA checks, API runtime/security headers/structured data, SEO/sitemap/clean URLs, diaries/admin/certificates/projects/search checks | PASSED in quality run #2244 through step 26 |
 | Backend lint | PASSED in quality run #2244 |
@@ -88,16 +88,18 @@ A shallow clone of the exact branch was attempted for local validation but faile
 - `cd62e7017b7d6c0f5ad5590917fcb36a1cad0953` — update PE-002/041/046 task register.
 - `79933642ea49235c91c65ddefdc9b79d302d0c23` — update execution progress ledger.
 - `babcec0fa1bd1e4218e54ff25279bc2747dd09c5` — record passing static checks, lint, typecheck, build and admin captures from quality run #2244.
+- `c5bf58a97a2b331584504e2ecf4cd8f14e406eca` — mark PE-041 verified after About browser acceptance passed.
+- `2798e2ce3ebec8df9a5fae1daf0f70eeae1ac340` — update execution progress with verified About acceptance.
 
 ## 8. Quantitative progress
 
-The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) have implementation changes recorded; none is yet runtime-verified in this execution session. The unweighted task-count ratio is therefore **3/46 = 6.52% implemented**, with **0/46 newly verified by runtime tests** in this execution session. This is a raw count only, not a weighted project completion score; the tasks have different effort and risk.
+The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) have implementation changes recorded; PE-041 is now runtime-verified through the About V2 browser capture/evidence checks. The unweighted task-count ratio is **3/46 = 6.52% implemented**; one task has passed its scoped verification and two remain pending full verification. This is not a weighted project completion score. This is a raw count only, not a weighted project completion score; the tasks have different effort and risk.
 
 | Domain | Evidence-backed status |
 |---|---|
 | Design system | 0% newly implemented in this pass |
 | Shared components | 0% newly implemented in this pass |
-| Navigation and UX | PE-002 static navigation regression passed; browser acceptance and screenshot review pending |
+| Navigation and UX | PE-041 About AR/EN browser acceptance verified; PE-002 static regression passed but touch-swipe acceptance remains pending |
 | Homepage | 0% newly implemented in this pass |
 | Internal pages | 0% newly implemented in this pass |
 | Performance | Not measured |
@@ -105,7 +107,7 @@ The task register contains 46 tasks. Three tasks (PE-002, PE-041 and PE-046) hav
 | Accessibility | Test assertions added; not executed |
 | Arabic and English | Scenarios authored; not executed |
 | SEO | 0% newly implemented in this pass |
-| Tests | Navigation regression, design audit, API/security/SEO/content checks, lint, typecheck and build passed on `ca5a4be`; browser captures still running/pending |
+| Tests | Navigation regression, design audit, API/security/SEO/content checks, lint, typecheck and build passed on `ca5a4be`; About V2 browser capture and evidence checks also passed; organizations and bilingual captures pending |
 | Regression handling | Pending runtime evidence |
 | Documentation | Execution ledger and interim report created |
 | Release readiness | Not established |
