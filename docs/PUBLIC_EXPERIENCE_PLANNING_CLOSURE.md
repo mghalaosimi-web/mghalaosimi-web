@@ -163,7 +163,7 @@ This was a planning/documentation task. No claim is made that all application be
 - [x] WCAG 2.2 AA requirements specified.
 - [x] Content/SEO preservation contract specified.
 - [x] Test layers, commands and release evidence specified.
-- [ ] Full API permission/data-source matrix complete.
+- [x] Source-level API route/method/auth/permission/data-source matrix documented; runtime tests remain pending.
 - [ ] Public-media cache lifecycle proven.
 - [ ] Public asset reference graph complete.
 - [ ] Endlover primary-source classification resolved or formally accepted as neutral.
