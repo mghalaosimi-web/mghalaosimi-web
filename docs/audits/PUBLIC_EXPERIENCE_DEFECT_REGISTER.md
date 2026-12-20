@@ -1,19 +1,28 @@
 # M.GH.AL Public Experience — Defect Register
 
 Audit date: 2026-12-21  
-Reviewed source commit: `f3382b87bdb176c22ca719823ba33e802db9fc58`
+Reviewed source commit: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`
 
 Severity definitions: P0 critical blocker/security/data-loss risk; P1 high user or release impact; P2 medium; P3 low-priority improvement.
 
 | ID | Domain | Route / environment | Priority | Status |
 |---|---|---|---|---|
-| AUDIT-001 | CI acceptance / Navigation | About header, AR, Playwright 1440px | P1 | Confirmed test-harness defect; UI clipping not established |
+| AUDIT-001 | CI acceptance / Navigation | About header, AR, Playwright 1440px | P1 | Reproduced on latest PR head; test-harness defect confirmed; UI clipping not established |
 | AUDIT-002 | Content / Localization | `/en/diaries`, production | P2 | Confirmed from rendered page extraction |
 | AUDIT-003 | Content / Localization | English homepage diary feed, production/source | P2 | Raw Arabic diary fields are reused in EN; project summaries themselves are localized |
 | AUDIT-004 | SEO / Localization | `/en/institutions`, production | P2 | Observed; confirm metadata with persistent locale |
 | AUDIT-005 | Performance / Assets | Repository asset inventory | P2 | Large source assets; actual transfer impact unmeasured |
 | AUDIT-006 | Architecture / Performance | Global CSS imports and 38 CSS files | P2 | Source-level maintainability/performance risk |
 | AUDIT-007 | UX / Content density | About route, CI Playwright heights | P2 | Investigate; not yet confirmed defect |
+
+## Latest CI rerun — PR head `96d0ed6`
+
+- Quality workflow: [run 50682687063](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50682687063), job `156391630457`.
+- The run completed with failure at step 37 (`Capture About V2 acceptance screenshots`).
+- Steps 1–36 passed, including install/audit, targeted source tests, lint, typecheck, build, admin acceptance (375/1440), certificates (375/1440), and diaries/reels/homepage mobile captures.
+- The failure repeated at `scripts/capture-about-acceptance.mjs:78`: `ar navigation link is clipped/outside the nav: المنشورات`.
+- About review evidence, organizations captures, bilingual content matrix and screenshot uploads were skipped as downstream steps.
+- Projects Center v2 verification passed in run `50682687039`.
 
 ## AUDIT-001 — About acceptance test treats hidden More-menu anchors as visible
 
