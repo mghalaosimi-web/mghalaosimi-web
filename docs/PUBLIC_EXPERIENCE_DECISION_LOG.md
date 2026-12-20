@@ -21,3 +21,17 @@
 | ADR-PE-014 | 2026-12-21 | No cache TTL or revalidation interval set during planning | Data freshness and publish invalidation are not yet traced | Set global TTL by guess | Prevents stale/private cache defects | Open; depends on PE-030/031 |
 | ADR-PE-015 | 2026-12-21 | Keep existing route and locale behavior until canonical matrix is verified | Cookie locale and explicit `/en/*` paths coexist | Route restructuring now | Avoids canonical and inbound-link regression | Open; PE-001/023 |
 | ADR-PE-016 | 2026-12-21 | Do not add font or UI dependencies before inventory | Existing font assets/dependencies not fully measured | Add new font/UI package | Avoids unnecessary weight and style drift | Open; design phase |
+
+## Final planning decisions — 2026-12-21
+
+| ID | Decision | Rationale | Status |
+|---|---|---|---|
+| ADR-PE-017 | Retain the existing declared font stack; no new font dependency until font-file, coverage, licensing and transfer audit | Avoid unneeded downloads and glyph/weight regressions | Accepted planning target |
+| ADR-PE-018 | Adopt the numeric type, spacing, radius, content-width and breakpoint target scales in the Final Master Plan | Current styles contain multiple local scales; a measurable target is required before consolidation | Accepted planning target; browser validation required |
+| ADR-PE-019 | Keep six direct navigation links and group seven supporting destinations under More; preserve all destinations | Balances discoverability with current route breadth; no route removal | Accepted planning target; keyboard/mobile retest required |
+| ADR-PE-020 | Until primary-source evidence exists, classify Endlover neutrally as “Organization” and omit legal/institutional/ownership claims | Avoids unsupported institutional status while preserving content discoverability | Accepted safe fallback; PE-018 remains blocked for specific classification |
+| ADR-PE-021 | Use existing `/credentials` as the archive candidate and preserve `/certificates` compatibility behavior until runtime canonical/redirect checks pass | Prevents duplicate archives and broken inbound links | Provisional until PE-001/015/023 verification |
+| ADR-PE-022 | No global cache TTL or revalidation interval is selected during planning | Data lifecycle, locale, privacy and invalidation differ by endpoint | Deferred to PE-030/031/037 evidence |
+| ADR-PE-023 | Quality CI is not considered green while run 50685660233 fails; Projects Center run 50685660111 does not override it | Same-HEAD workflow evidence shows a failed required acceptance job | Accepted evidence rule |
+| ADR-PE-024 | The About nav-bounds assertion is a test-harness defect because it measures hidden More anchors while closed; visible clipping remains unproven | Script and CSS source confirm hidden disclosure behavior | Source-confirmed diagnosis; PE-041 retest required |
+| ADR-PE-025 | Planning closure requires evidence gaps and owner gate to be explicitly closed or accepted; documentation alone is insufficient | Phase-gate governance | Accepted |
