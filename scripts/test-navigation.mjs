@@ -82,6 +82,8 @@ assert.ok(legacyCss.includes("prefers-reduced-motion:reduce"), "Legacy navigatio
 assert.ok(legacyCss.includes(".site-menu-button") && legacyCss.includes("display:none!important"), "The expanding mobile menu must remain disabled.");
 
 assert.ok(header.includes("const swipeLinks = links.filter((item) => ['/', '/about', '/skills', '/projects', '/research', '/contact'].includes(item.href));"), "Page swipes must be restricted to the six primary destinations, not hidden More-menu routes.");
+const primaryRouteOrder = [...header.matchAll(/\\{ href: '([^']+)'/g)].map((match) => match[1]).slice(0, 6);
+assert.deepEqual(primaryRouteOrder, ["/", "/about", "/skills", "/projects", "/research", "/contact"], "The route declaration order must match the six visible primary navigation destinations.");
 assert.ok(header.includes("const currentIndex = swipeLinks.findIndex((item) => localePathname === item.href)"), "Page swipes must use the normalized route and primary route order so English rewrites retain predictable navigation.");
 assert.ok(header.includes("router.push(swipeLinks[nextIndex].href)"), "Swipe navigation must never route through the secondary disclosure destinations.");
 assert.ok(header.includes("pathname === '/en' || pathname === '/en/'") && header.includes("pathname.startsWith('/en/')"), "English rewrite paths must normalize to their canonical route before active navigation renders.");
