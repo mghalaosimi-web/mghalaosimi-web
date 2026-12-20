@@ -3,8 +3,12 @@
 **Status:** Planned; tasks have not been implemented by this planning commit.  
 **Estimate convention:** S 1–3h, M 3–6h, L 6–12h, XL 12–24h engineering effort, excluding external approval and full regression. Ranges are rough and confidence is shown per task.
 
-| ID | Domain | Task / current problem | Target solution | Files likely affected | Priority | Depends on | Size / estimate / confidence | Risk | Acceptance criteria | Verification | Status |
-|---|---|---|---|---|---|---|---|---|---|---|
+## Consolidated authoritative task table (sorted PE-001–PE-046)
+
+This is the single authoritative ordered task table. Earlier task discoveries and addenda have been consolidated here; no task row is repeated in separate historical subtables.
+
+| ID | Domain | Task / current problem | Target solution | Files / evidence | Priority | Depends on | Size / estimate / confidence | Risk | Acceptance criteria | Verification | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
 | PE-001 | Navigation | Route taxonomy is mixed across core/supporting/localized paths | Build canonical route inventory and primary/secondary grouping | `app/components/SiteHeader.tsx`, route pages, `lib/seo.ts` | P0 | — | M / 4–6h / High | Hidden route or SEO regression | Every approved route reachable; canonical mapping documented | route inventory + browser links | Planned |
 | PE-002 | Navigation | Header behavior changed in PR but not browser-verified | Verify disclosure active state, focus and mobile overflow | `SiteHeader.tsx`, `site-experience-v1.css`, `ecosystem-redesign.css` | P0 | PE-001 | M / 3–5h / Medium | inaccessible or clipped menu | Keyboard, touch, nested active routes pass | manual 375/1440 + keyboard | Planned |
 | PE-003 | Shell | Global layout combines several client and CSS layers | Document shared shell contract and client boundaries | `app/layout.tsx`, shell components | P1 | PE-001 | M / 4–6h / High | layout regression | one documented owner per shell concern | source review + route smoke | Planned |
@@ -40,46 +44,19 @@
 | PE-033 | SEO | Structured data and sitemap need route parity | Align canonical routes, sitemap and JSON-LD | `lib/structured-data.ts`, sitemap routes, robots | P1 | PE-023 | M / 4–6h / Medium | wrong indexing signals | no noncanonical duplicates; schema validates | structured data/sitemap tests | Planned |
 | PE-034 | Theme | Theme stored client-side may flash at first paint | Choose and implement safe theme bootstrap after browser proof | layout, SiteHeader, theme CSS | P2 | PE-004 | M / 4–6h / Medium | hydration mismatch | no visible flash and no server/client mismatch | throttled browser test | Planned |
 | PE-035 | Quality | Build command is a long test chain | Define one final consolidated acceptance run and evidence archive | package scripts, CI docs | P1 | PE-024–PE-033 | M / 4–6h / Medium | incomplete gate | exact commands and outputs attached to release report | final pipeline | Planned |
-
-## Priority summary
-
-| Priority | Count |
-|---|---:|
-| P0 | 7 |
-| P1 | 22 |
-| P2 | 6 |
-| P3 | 0 |
-| **Total** | **35** |
-
-Priority counts are derived from the rows above. Estimates are engineering effort, not calendar promises. Tasks PE-018, PE-020, PE-021, PE-030 and PE-031 have low confidence until authoritative content/API behavior is inspected.
-
-
-## Production/browser evidence follow-up tasks (2026-12-21)
-
-| ID | Domain | Task / confirmed evidence | Target solution | Files affected | Priority | Depends on | Size / estimate / confidence | Risk | Acceptance criteria | Verification | Status |
-|---|---|---|---|---|---|---|---|---|---|---|
+| PE-036 | API security / architecture | Runtime verification of route × method × authentication × permission × data-source boundaries remains | Maintain the source-level matrix and execute positive/negative permission, method and response tests in the implementation/final test phases | `app/api/[...path]/route.ts`, `lib/mghal-api-runtime.mjs`, `mghal-backend/api-handler.mjs`, `admin-records.mjs`, `admin-media.mjs`, `admin-reports.mjs`; source matrix in verification addendum | P0 | PE-025, PE-030 | L / 8–12h / Medium | private data exposure or authorization regression | Every mapped route family has positive/negative test cases; bootstrap/login exceptions, 404/405, anonymous/authorized/unauthorized outcomes, cache headers and source are checked on one candidate SHA | Static source matrix complete; runtime API/permission tests + deployed header checks still required; no admin app changes | Ready |
+| PE-037 | Media/cache | Public media uses a one-day cache header but immutability and invalidation are unverified | Prove media identifier replacement semantics, public/unlisted lifecycle, unpublish/archive behavior, CDN caching and purge/invalidation; then record retain/change recommendation | API runtime/handler, media routes, Vercel/CDN response evidence | P0 | PE-025, PE-030 | M / 4–8h / Low | stale or no-longer-public media remains cached | All lifecycle transitions and URL identity semantics documented; cache policy is safe for replacement/unpublish; no private media is shared-cached | Read-only source + HTTP/CDN behavior tests; no TTL change in planning | Planned |
+| PE-038 | Database performance | Diary archive correlated lookup has no verified query plan/index evidence | Inspect representative read-only EXPLAIN plan, relevant indexes, row counts and latency | Diary query helpers, Neon read-only evidence where authorized | P1 | PE-026, PE-030 | M / 3–6h / Low | slow archive/detail/sitemap query | Query plan, index coverage, row-count assumptions and measurement conditions recorded; no schema/index change in this scope | Authorized read-only EXPLAIN (ANALYZE, BUFFERS) on representative data; otherwise remain Blocked | Planned |
+| PE-039 | Sitemap reliability | Dynamic sitemap query failure may collapse into an empty result without an explicit failure signal | Verify partial/full database failure behavior and generated XML semantics | Sitemap route/helper, article and diary query helpers | P1 | PE-023, PE-030 | M / 3–5h / Medium | search engines receive incomplete sitemap as success | Valid empty dataset is distinguishable from dependency failure; partial failure behavior and status/output are documented and tested | Failure-injection/integration test + XML validation | Planned |
+| PE-040 | Asset dependencies | 47 public HTML files and related CSS/JS may have hidden internal/external consumers | Build a machine-readable inbound reference graph before any cleanup or consolidation | `public/**/*.html`, `public/**/*.css`, `public/**/*.js`, Next imports, sitemap and public URL references | P1 | PE-005, PE-032 | L / 6–12h / Low | broken legacy pages or inbound links | Every asset has a classified owner and inbound references; unresolved/external consumers are retained; no file deleted without proof | Repository-wide reference scan + route/link verification | Planned |
 | PE-041 | Navigation / QA | Playwright measures all 13 nav anchors, including seven links inside a closed More disclosure; the reported `المنشورات` bounds failure may be a hidden-element false positive | Make the geometry test visibility-aware; validate six direct links and More summary while closed, then open More and validate its seven secondary links, bounds and keyboard behavior | `app/components/SiteHeader.tsx`, `app/ecosystem-redesign.css`, `scripts/capture-about-acceptance.mjs` | P1 | PE-001, PE-002, PE-005 | M / 3–6h / High | false CI blocker or missed real clipping | visible direct links and More summary fit in nav; after opening, all secondary links are visible, within disclosure bounds and keyboard reachable in AR/EN | rerun Playwright with visible-element assertions + screenshots | Planned |
 | PE-042 | Localization | Production extraction confirms Arabic diary/story descriptions in English Diaries and the English homepage feed | Provide reviewed English fields or suppress unsupported translations; preserve status/meaning | `app/diaries/StoryRail.tsx`, Diaries data/renderers, `app/page.tsx`, English home components and project data | P2 | PE-009, PE-012, PE-020 | L / 6–10h / Medium | inaccurate or mixed-language content | English routes show approved English descriptions for displayed items; no unsupported machine-translated claims | production content crawl + source review | Planned |
 | PE-043 | SEO/localization | Production extraction observes Arabic title on English Institutions route | Align route metadata generation with resolved locale and canonical alternates | `app/institutions/page.tsx`, middleware, `lib/seo.ts` | P2 | PE-023 | M / 3–5h / Medium | incorrect SERP/share title | direct English response has English title/description and correct canonical/hreflang | response metadata inspection + SEO tests | Planned |
 | PE-044 | Performance/assets | Source inventory identifies large PDFs/images; transfer and LCP effect remains unmeasured | Measure route-level image/PDF bytes and generate derivative strategy while retaining originals | `public/**`, home/gallery/credentials components, image pipeline | P2 | PE-026, PE-028, PE-029 | L / 6–12h / Medium | slow first load or degraded document fidelity | byte/dimension map; measured first-viewport payload; originals unchanged; preview/download verified | browser waterfall + asset inventory + visual quality review | Planned |
 | PE-045 | UX/content density | CI captures show very long About documents across tested locales/viewports; height alone is not a defect | Review hierarchy, repeated content, section navigation and reading flow without arbitrary page-height cap | `app/about/**`, About tabs and editorial components | P2 | PE-010, PE-024 | M / 4–8h / Medium | important content buried or repeated | no duplicate tracks; section hierarchy and navigation improve scanability; content retained | AR/EN screenshots at 375/1440 + content review | Planned |
-
-### Updated priority totals
-
-| Priority | Count |
-|---|---:|
-| P0 | 9 |
-| P1 | 26 |
-| P2 | 10 |
-| P3 | 0 |
-| **Total** | **45** |
-
-These counts include the 35 original tasks, PE-036–PE-040 from the source-level verification addendum, and PE-041–PE-045 from production/browser evidence. Estimates remain planning ranges; no new task is marked complete by discovery alone.
-
-
 | PE-046 | CI/CD reliability | A failure in one serial browser-capture step skips later independent route/theme/viewport evidence and artifact uploads | Separate independent acceptance groups into jobs or matrix entries; retain diagnostic and screenshot artifacts on failure while preserving an overall failing conclusion | `.github/workflows/*quality*.yml`, `scripts/capture-about-acceptance.mjs`, acceptance scripts | P1 | PE-041, PE-035 | M / 4–8h / Medium | incomplete evidence and hard-to-localize regressions | one failing route does not suppress unrelated capture groups; every group reports status and uploads available artifacts; workflow remains failed if any required group fails | CI run with deliberately failing isolated fixture plus full successful rerun | Planned |
 
-### Revised priority totals
+## Consolidated priority summary
 
 | Priority | Count |
 |---|---:|
@@ -89,19 +66,7 @@ These counts include the 35 original tasks, PE-036–PE-040 from the source-leve
 | P3 | 0 |
 | **Total** | **46** |
 
-PE-046 is a planning task only; no workflow configuration was changed. PE-041 remains the direct fix for the current failing assertion.
-
-## Source-verification tasks integrated into the authoritative register
-
-The following five tasks were previously specified in the source verification addendum but were absent as rows in this register. They are now integrated so IDs PE-001–PE-046 are continuous and the priority totals are auditable.
-
-| ID | Domain | Task / current problem | Target solution | Files / evidence | Priority | Depends on | Size / estimate / confidence | Risk | Acceptance criteria | Verification | Status |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| PE-036 | API security / architecture | Runtime verification of route × method × authentication × permission × data-source boundaries remains | Maintain the source-level matrix and execute positive/negative permission, method and response tests in the implementation/final test phases | `app/api/[...path]/route.ts`, `lib/mghal-api-runtime.mjs`, `mghal-backend/api-handler.mjs`, `admin-records.mjs`, `admin-media.mjs`, `admin-reports.mjs`; source matrix in verification addendum | P0 | PE-025, PE-030 | L / 8–12h / Medium | private data exposure or authorization regression | Every mapped route family has positive/negative test cases; bootstrap/login exceptions, 404/405, anonymous/authorized/unauthorized outcomes, cache headers and source are checked on one candidate SHA | Static source matrix complete; runtime API/permission tests + deployed header checks still required; no admin app changes | Ready |
-| PE-037 | Media/cache | Public media uses a one-day cache header but immutability and invalidation are unverified | Prove media identifier replacement semantics, public/unlisted lifecycle, unpublish/archive behavior, CDN caching and purge/invalidation; then record retain/change recommendation | API runtime/handler, media routes, Vercel/CDN response evidence | P0 | PE-025, PE-030 | M / 4–8h / Low | stale or no-longer-public media remains cached | All lifecycle transitions and URL identity semantics documented; cache policy is safe for replacement/unpublish; no private media is shared-cached | Read-only source + HTTP/CDN behavior tests; no TTL change in planning | Planned |
-| PE-038 | Database performance | Diary archive correlated lookup has no verified query plan/index evidence | Inspect representative read-only EXPLAIN plan, relevant indexes, row counts and latency | Diary query helpers, Neon read-only evidence where authorized | P1 | PE-026, PE-030 | M / 3–6h / Low | slow archive/detail/sitemap query | Query plan, index coverage, row-count assumptions and measurement conditions recorded; no schema/index change in this scope | Authorized read-only EXPLAIN (ANALYZE, BUFFERS) on representative data; otherwise remain Blocked | Planned |
-| PE-039 | Sitemap reliability | Dynamic sitemap query failure may collapse into an empty result without an explicit failure signal | Verify partial/full database failure behavior and generated XML semantics | Sitemap route/helper, article and diary query helpers | P1 | PE-023, PE-030 | M / 3–5h / Medium | search engines receive incomplete sitemap as success | Valid empty dataset is distinguishable from dependency failure; partial failure behavior and status/output are documented and tested | Failure-injection/integration test + XML validation | Planned |
-| PE-040 | Asset dependencies | 47 public HTML files and related CSS/JS may have hidden internal/external consumers | Build a machine-readable inbound reference graph before any cleanup or consolidation | `public/**/*.html`, `public/**/*.css`, `public/**/*.js`, Next imports, sitemap and public URL references | P1 | PE-005, PE-032 | L / 6–12h / Low | broken legacy pages or inbound links | Every asset has a classified owner and inbound references; unresolved/external consumers are retained; no file deleted without proof | Repository-wide reference scan + route/link verification | Planned |
+Estimates are engineering effort ranges, not calendar promises. PE-036 is Ready for execution after its source-level matrix was documented. PE-018 remains Blocked for any more specific Endlover classification; the safe neutral “Organization” fallback is already specified. No task is marked Done by documentation alone.
 
 ## Execution phase and ownership contract
 
