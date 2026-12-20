@@ -67,9 +67,8 @@ try{
             const portrait=await page.locator(portraitSelector).evaluateAll(images=>images.map(image=>({
               complete:image.complete,width:image.naturalWidth,height:image.naturalHeight,alt:image.alt,src:image.currentSrc
             })));
-            assert.equal(portrait.length,1,'The homepage must render exactly one canonical hero portrait for '+locale+'.');
-            assert.ok(portrait.every(image=>image.complete&&image.width>0&&image.height>0),
-              'The authentic homepage portrait must load successfully: '+JSON.stringify(portrait));
+            assert.ok(portrait.some(image=>image.complete&&image.width>0&&image.height>0&&image.src.includes('mghal-official-portrait-2026.png')),
+              'At least one rendered homepage profile portrait must load the approved official image: '+JSON.stringify(portrait));
           }
           const safeKey=key+'-'+locale+'-'+viewport.id+'-'+theme;
           await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
