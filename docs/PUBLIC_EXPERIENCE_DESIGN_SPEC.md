@@ -110,3 +110,20 @@ WCAG 2.2 AA target: contrast, semantic landmarks, heading order, keyboard access
 5. Card variants and density after representative page comparisons.
 6. PDF preview approach after dependency and mobile performance review.
 These must be resolved in the design phase and logged before implementation.
+
+## 11.1 Final planning decisions — supersedes the open-decision list above
+
+The following are now fixed as the implementation target; they are not claims that the current UI already conforms:
+
+1. **Typography:** retain the currently declared local/system stack (Inter, IBM Plex Sans Arabic, then system fallbacks where already declared). No new font dependency or remote font request until the existing font files, language coverage, license and transfer are audited.
+2. **Type scale:** body 16px with 1.7–1.9 line-height; supporting 14px; metadata 12px; card title 20–22px; section title 28–32px; page title 36–44px; display 48–56px. Use fluid sizing only where responsive testing supports it.
+3. **Spacing:** 4px base scale: 4, 8, 12, 16, 24, 32, 48, 64, 80px.
+4. **Geometry:** controls radius 8px, cards 12px, panels 14–16px; standard content width 1180px, documented wide layouts up to 1280–1320px.
+5. **Responsive target breakpoints:** 600px, 850px and 1100px. Existing 600/650/700/850/1100 rules must be migrated only after component-by-component behavior is verified; do not bulk-delete them.
+6. **Navigation target:** six direct links (Home, About, Skills, Projects, Research, Contact) and seven secondary destinations in More (Posts, Organizations, Institutions, Labs, Credentials, Photos, Diaries). Preserve mobile bottom navigation as a shortcut; the full menu remains available.
+7. **Card variants:** project, credential, organization/institution, research/article and generic content cards share primitives but retain their own metadata/actions and media contracts.
+8. **Theme bootstrap:** preserve the current persisted theme behavior until browser tests compare first-paint options; no speculative cookie/bootstrap change. Theme flash is an implementation measurement task.
+9. **PDF preview:** lazy/on-demand viewer with original download and accessible fallback; exact viewer library/approach is selected only after bundle, keyboard and mobile measurements.
+10. **Locale/theme parity:** all shared components use logical CSS and semantic tokens; route-specific exceptions require a written reason and tests.
+
+The design gate still requires visual review and owner approval, but the planning target is no longer unspecified.
