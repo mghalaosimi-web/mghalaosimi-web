@@ -10,17 +10,18 @@ const links = [
   { href: '/', ar: 'الرئيسية', en: 'Home' },
   { href: '/about', ar: 'نبذة عني', en: 'About' },
   { href: '/skills', ar: 'المهارات', en: 'Skills' },
-  { href: '/posts', ar: 'المنشورات', en: 'Posts' },
   { href: '/projects', ar: 'المشاريع', en: 'Projects' },
+  { href: '/research', ar: 'الأبحاث', en: 'Research' },
+  { href: '/contact', ar: 'التواصل', en: 'Contact' },
+  { href: '/posts', ar: 'المنشورات', en: 'Posts' },
   { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
   { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
   { href: '/labs', ar: 'المعامل', en: 'Labs' },
-  { href: '/research', ar: 'الأبحاث', en: 'Research' },
   { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
   { href: '/photos', ar: 'الصور', en: 'Photos' },
   { href: '/diaries', ar: 'اليوميات', en: 'Diaries' },
-  { href: '/contact', ar: 'التواصل', en: 'Contact' },
 ];
+const swipeLinks = links.filter((item) => ['/', '/about', '/skills', '/projects', '/research', '/contact'].includes(item.href));
 
 export default function SiteHeader({ isEn }: SiteHeaderProps) {
   const pathname = usePathname() || '/';
@@ -58,7 +59,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
 
   useEffect(() => {
     // Page swipes are limited to top-level routes; nested project/detail pages keep their context.
-    const currentIndex = links.findIndex((item) => localePathname === item.href);
+    const currentIndex = swipeLinks.findIndex((item) => localePathname === item.href);
     if (currentIndex < 0) return;
 
     let startX = 0;
@@ -101,8 +102,8 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
 
       const logicalNext = isEn ? dx < 0 : dx > 0;
       const nextIndex = currentIndex + (logicalNext ? 1 : -1);
-      if (nextIndex < 0 || nextIndex >= links.length) return;
-      router.push(links[nextIndex].href);
+      if (nextIndex < 0 || nextIndex >= swipeLinks.length) return;
+      router.push(swipeLinks[nextIndex].href);
     };
 
     const onTouchCancel = () => { startTarget = null; };
