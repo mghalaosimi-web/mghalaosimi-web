@@ -1,7 +1,7 @@
 # M.GH.AL Public Experience — Scorecard
 
 Audit date: 2026-12-21  
-Reviewed PR head: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`
+Reviewed source baseline: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`; latest CI candidate: `61c07c93e73e9d0b60db89872fd9bafef63e434a`
 
 ## Scoring policy
 
@@ -62,3 +62,12 @@ The 1440px Arabic Playwright failure is a confirmed **test-harness failure**, no
 - `HomePageEnglish` passes posts into the compact English diary feed. Its featured project cards use `summaryEn/statusEn`, so the earlier claim that those project-card summaries were Arabic is withdrawn and reclassified as untranslated diary-feed content.
 
 This is source-confirmed localization architecture risk; exact live content should be verified with persisted English locale and the current production records.
+
+
+## Latest CI evidence — PR head `61c07c9`
+
+- Quality workflow [50685177077](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177077): **FAILED** at step 37, About V2 Playwright acceptance.
+- Steps 1–36 passed, including dependency/security audits, design/PWA/API/security/SEO/sitemap/route/navigation/search tests, lint, typecheck, build and selected 375/1440 browser captures.
+- The About capture matrix covered AR/EN × dark/light × 375/1440 for professional/personal tracks, then failed on the Arabic `المنشورات` navigation bounds assertion. Downstream About evidence, Organizations and 9-route bilingual matrix captures were skipped.
+- Projects Center v2 verification [50685177191](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50685177191): **PASSED**.
+- Overall score remains uncalculated. Passing individual CI steps does not convert the failed workflow into a pass or provide performance/accessibility/user-experience scores.
