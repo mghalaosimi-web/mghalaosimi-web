@@ -91,3 +91,9 @@ This current-head record supersedes the older CI snapshot above; historical run 
 - The About assertion measures hidden secondary navigation anchors while the More disclosure is closed. This is a source-confirmed harness flaw; it is not proof of visible clipping.
 - Organizations and full bilingual route-matrix captures were skipped. Overall quality CI is not green.
 - None of these CI outcomes supplies LCP, INP, CLS, FCP, TTFB, JS/CSS transfer, image/font transfer or request-waterfall measurements. All performance metrics remain **Not measured**.
+
+## Latest completed follow-up CI — `05cb6ca99dab1fdb4fcf775bc59a73dc0b357078`
+
+Quality run [50686586426](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586426) failed again at About acceptance step 37 with the same hidden More-menu anchor assertion. Projects Center verification [50686586428](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50686586428) was cancelled. The final documentation HEAD later advanced to `821732f04e676b51d9a63c7c5e6116550d8172ed` without application/test source changes; no run was returned for that exact SHA.
+
+This does not change the performance measurement status: LCP, INP, CLS, FCP, TTFB, resource transfer, request count, hydration and memory remain **Not measured**. CI build completion is not a performance result.
