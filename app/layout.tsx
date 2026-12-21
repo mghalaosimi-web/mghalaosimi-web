@@ -6,6 +6,7 @@ import './mghal-portfolio.css';
 import './certificates/certificate-ui.css';
 import './site-experience-v1.css';
 import './ecosystem-redesign.css';
+import Script from 'next/script';
 import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
 import MobileBottomNav from './components/MobileBottomNav';
@@ -58,6 +59,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
 
   return (
     <html lang={locale} dir={isEn?'ltr':'rtl'} data-mghal-theme="dark">
+      <Script src="/assets/theme-bootstrap.js" strategy="beforeInteractive"/>
       <head>
         <link rel="stylesheet" href="/assets/design-tokens.css"/>
         <link rel="stylesheet" href="/assets/social-engagement.css"/>
