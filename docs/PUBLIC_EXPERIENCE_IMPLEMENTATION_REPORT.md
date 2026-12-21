@@ -208,3 +208,9 @@ The dynamic sitemap now distinguishes valid empty results from an unavailable da
 The About acceptance capture now additionally creates 375×812 mobile Chromium contexts with touch enabled for Arabic and English. It dispatches a horizontal touch sequence on page content, checks Home → About navigation through the locale-specific URL, then confirms a nested project detail route does not participate in page-level swipe navigation.
 
 **State:** Test implementation added; latest CI run pending. This is emulated Chromium touch coverage and does not replace physical-device/browser confirmation.
+
+## 17. PE-037 public media lifecycle test coverage
+
+Added a backend Node test that exercises the public media route through the API handler with a controlled database adapter. It asserts the one-day cache header, nosniff, sandbox CSP, public/unlisted visibility, active lifecycle and linkage to published content. An ineligible/missing media record returns the same 404 result.
+
+**State:** Handler-level tests implemented; latest CI pending. CDN invalidation, replacement immutability and actual browser/CDN cache behavior remain open. No cache policy or media record was changed.
