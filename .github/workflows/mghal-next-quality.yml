@@ -80,6 +80,18 @@ jobs:
         id: install_chromium
         if: always()
         run: npx --yes playwright@1.57.0 install --with-deps chromium
+      - name: Capture deployed public performance baseline (AR/EN × 375/1440)
+        if: success()
+        run: |
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-performance-baseline.mjs'
+      - name: Upload deployed performance baseline
+        if: always() && hashFiles('artifacts/performance-baseline.json') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-public-performance-baseline
+          path: artifacts/performance-baseline.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Build independent administration static bundle
         id: build_admin_static
         if: always()
