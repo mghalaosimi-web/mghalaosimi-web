@@ -104,3 +104,9 @@
 - Quality run #2277 (`50690302564`) on `546fcb8e20522632c4456031893afc685b7d5d94` completed **success**.
 - The new workflow revision successfully executed Chromium installation, independent admin static bundle, every capture group, About/Organizations evidence checks, all six artifact uploads and the final aggregate gate.
 - This proves the normal successful path on the revised workflow. A deliberate failing-capture fixture was not injected, so the failure-isolation behavior is supported by the explicit `if: always()` conditions and aggregate-gate implementation but is not yet fault-injection tested.
+
+## PE-001 — source-backed route inventory
+
+- Added `docs/PUBLIC_ROUTE_INVENTORY.md` with observed App Router route owners, dynamic detail patterns, primary/More navigation groups, SEO locale/canonical mappings and legacy rewrite/redirect behavior.
+- Recorded known taxonomy gaps rather than treating helper mappings as proof of live route availability: `/posts` discoverability, English legacy/static route behavior, credentials/certificates compatibility and the dedicated Edunivora route.
+- PE-001 is now **IMPLEMENTED — source inventory captured**. Deployed HTTP status, redirect, canonical/hreflang and discoverability checks remain open; this is not a Verified state.
