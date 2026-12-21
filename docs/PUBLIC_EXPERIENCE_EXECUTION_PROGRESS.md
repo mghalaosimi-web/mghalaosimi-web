@@ -159,3 +159,10 @@
 - This confirms the current automated suites for RBAC, exact-origin CORS, contact API, health, worker proxy, PostgreSQL compatibility, SQL adapter, Vercel runtime and diary API all passed on that run.
 - PE-036 is advanced from Ready to **IMPLEMENTED — existing automated security/compatibility suites included and passing**. Exhaustive endpoint × method × role × permission tests and deployed header/CORS checks remain open.
 - The same run failed the first route-inventory test because its navigation matcher was over-escaped; that matcher has since been corrected. This run does not verify the latest route/homepage/sitemap changes.
+
+## PE-002 — mobile swipe browser acceptance added
+
+- Extended `scripts/capture-about-acceptance.mjs` with mobile Chromium touch-event acceptance in Arabic and English.
+- The check dispatches a horizontal swipe on the page content and expects Home → About navigation using the locale-appropriate public URL.
+- It also verifies that the same gesture on a nested project detail does not trigger page-level navigation.
+- This is emulated mobile browser coverage, not physical-device confirmation. The capture step and latest CI run are pending.
