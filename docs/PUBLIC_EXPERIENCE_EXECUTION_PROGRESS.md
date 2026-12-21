@@ -268,3 +268,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - Added the media inventory command to the production build chain and CI workflow.
 - Extended the photo gallery regression test to require locale-specific alt text, responsive `sizes`, and non-priority thumbnails.
 - The generated inventory and latest CI are pending; browser transfer sizes, LCP/CLS, external/database media and derivative CDN behavior remain unmeasured.
+
+
+## PE-042 — English diary/story content integrity
+
+- Source inspection confirmed that dynamic Arabic diary titles and bodies were being copied into the English story model as `titleEn` and `altEn`.
+- Added Arabic-script detection to the English story rail and diary feed; entries without reviewed English copy are omitted rather than mislabeled as English.
+- English diary views no longer fall back to Arabic demo entries when no reviewed English content is available.
+- English detail metadata returns noindex for Arabic-only entries, and the English detail route returns not-found instead of rendering untranslated Arabic. Arabic-only detail metadata no longer advertises a nonexistent English alternate.
+- Added regression assertions to `test:diaries`. CI and production crawl remain pending; reviewed English translations can be added later without changing this suppression policy.
