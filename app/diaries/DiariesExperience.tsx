@@ -17,7 +17,7 @@ const demoPosts:DailyPost[]=[
  {id:"demo-waynah",slug:"waynah-yemen-guide",title:"وَيْنَه؟ — دليل محلي يبدأ من اليمن",body:"تصوّر منتج رقمي يربط المحافظات والمديريات والعُزل بالأماكن والخدمات، مع اهتمام بالبيانات الموثوقة وتجربة تعمل بكفاءة مع الاتصال المحدود.",tag:"مشاريع",location:"مشروع وَيْنَه؟ · اليمن",imageUrl:"/assets/projects/waynah.svg",isStory:true,likesCount:0,createdAt:"2026-12-03T08:00:00.000Z",mediaType:"image",isReel:true,projectUrl:"/projects/waynah",isDemo:true},
  {id:"demo-almanar",slug:"almanar-it-journey",title:"محطة أكاديمية — تقنية المعلومات في كلية المنار",body:"توثيق المسار الأكاديمي في تقنية المعلومات، وربط دراسة تحليل النظم وتطوير البرمجيات والحوسبة السحابية بالتطبيق العملي وبناء المنتجات.",tag:"يوميات",location:"كلية المنار للعلوم والتكنولوجيا · اليمن",imageUrl:"/profile-gallery/mghal-professional-poster-01.png",isStory:true,likesCount:0,createdAt:"2026-12-02T08:00:00.000Z",mediaType:"image",isReel:true,projectUrl:"/about",isDemo:true},
 ];
-function readSet(key:string):Set<string>{try{const value:unknown=JSON.parse(localStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value.filter((item):item is string=>typeof item==="string"):[])}catch{return new Set()}}
+const hasArabicScript=(value:string)=>/[\\u0600-\\u06FF]/.test(value);\nfunction readSet(key:string):Set<string>{try{const value:unknown=JSON.parse(localStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value.filter((item):item is string=>typeof item==="string"):[])}catch{return new Set()}}
 function writeSet(key:string,values:Set<string>){try{localStorage.setItem(key,JSON.stringify([...values]))}catch{/* Storage can be unavailable. */}}
 function formatDate(value:string,en:boolean){const date=new Date(value);if(Number.isNaN(date.getTime()))return"";return new Intl.DateTimeFormat(en?"en":"ar",{dateStyle:"medium",timeZone:"UTC"}).format(date)}
 export default function DiariesExperience({posts,en=false,compact=false,hideStories=false,initialTab="diaries"}:Props){
@@ -25,7 +25,7 @@ export default function DiariesExperience({posts,en=false,compact=false,hideStor
  const [liked,setLiked]=useState<Set<string>>(new Set()),[saved,setSaved]=useState<Set<string>>(new Set()),[counts,setCounts]=useState<Record<string,number>>({});
  const [storyIndex,setStoryIndex]=useState(0),[storyOpen,setStoryOpen]=useState(false),[feedback,setFeedback]=useState<Record<string,string>>({});
  useEffect(()=>{setLiked(readSet(likedKey));setSaved(readSet(savedKey))},[]);
- const contentPosts=posts.length?posts:demoPosts;
+ const localizedPosts=en?posts.filter(post=>!hasArabicScript(post.title+' '+post.body)):posts;\n const contentPosts=localizedPosts.length?localizedPosts:(en?[]:posts.length?posts:demoPosts);
  const visiblePosts=useMemo(()=>filter==="all"?contentPosts:contentPosts.filter(post=>post.tag===filter),[filter,contentPosts]);
  const diaryStories:StoryViewerItem[]=contentPosts.filter(post=>post.isStory).map(post=>({id:"diary-"+post.id,src:post.imageUrl||fallbackDiaryImage,titleAr:post.title,titleEn:post.title,altAr:post.body.slice(0,180),altEn:post.body.slice(0,180),mediaType:post.mediaType||"image",shareUrl:(en?"/en":"")+"/diaries/"+encodeURIComponent(post.slug),detailUrl:(en?"/en":"")+"/diaries/"+encodeURIComponent(post.slug)}));
  const storyItems:StoryViewerItem[]=[
