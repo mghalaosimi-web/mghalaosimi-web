@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { chromium } from process.env.PLAYWRIGHT_MODULE || 'playwright';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const origin=process.env.PERFORMANCE_BASELINE_ORIGIN||'https://mghalaosimi-web.vercel.app';
 const routes=['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'];
