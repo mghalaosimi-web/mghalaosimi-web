@@ -66,7 +66,7 @@ assert.match(directory, /org-joint-institution/);
 console.log('EduNivora checks passed: independent route, both founders, three official repositories, bilingual discovery links, and legacy redirect.');
 console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
 assert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات'/);
-assert.match(institutionProfile, /Al-Manar College for Science and Technology/);
+assert.match(institutionProfile, /Al-Manar University College for Science and Technology/);
 assert.match(institutionProfile, /EduNivora/);
 assert.match(institutionProfile, /ror\.org\/00fnphk74/);
 assert.match(institutionCard, /EduNivoraInstitution/);
@@ -75,10 +75,18 @@ assert.match(institutionCard, /كلية المنار للعلوم والتكنو
 
 const edunivoraIndex = institutionProfile.indexOf('id="edunivora"');
 const alManarIndex = institutionProfile.indexOf('id="al-manar"');
-assert.ok(edunivoraIndex >= 0 && alManarIndex > edunivoraIndex, "EduNivora must appear before Al-Manar in the institutional directory.");
-assert.match(institutionProfile, /mghal-ip-index">01 \/ .*INDEPENDENT INITIATIVE/);
-assert.match(institutionProfile, /mghal-ip-index">02 \/ .*INSTITUTIONAL OVERVIEW/);
+const endloverIndex = institutionalPage.indexOf('id="endlover"');
+assert.ok(endloverIndex >= 0 && edunivoraIndex > endloverIndex && alManarIndex > edunivoraIndex, "Endlover must appear first, followed by EduNivora and Al-Manar.");
+assert.match(institutionProfile, /mghal-ip-index">01 \/ .*INDEPENDENT JOINT INSTITUTION/);
+assert.match(institutionProfile, /mghal-ip-index">02 \/ .*INDEPENDENT INITIATIVE/);
+assert.match(institutionProfile, /mghal-ip-index">03 \/ .*INSTITUTIONAL OVERVIEW/);
 assert.match(institutionProfile, /https:\/\/edunivora\.pages\.dev/, "The independent Cloudflare Pages site must be linked from the directory.");
+assert.match(institutionProfile, /id="endlover"/);
+assert.match(institutionProfile, /Endlover is a joint institution and initiative between Mohammed Ghaleb Alaosimi and Arfat Alkamali/);
+assert.match(institutionProfile, /16 technology badges/);
+assert.match(institutionProfile, /6 completion certificates/);
+assert.match(institutionProfile, /10 completion certificates/);
+assert.match(institutionProfile, /not as universities or degree-awarding institutions/);
 
 const organizationData = read('../data/organizations.ts');
 const institutionalPage = read('../app/institutions/page.tsx');
