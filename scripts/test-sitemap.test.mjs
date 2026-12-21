@@ -4,6 +4,7 @@ import test from 'node:test';
 const sitemap=readFileSync(new URL('../public/sitemap.xml',import.meta.url),'utf8');
 const robots=readFileSync(new URL('../public/robots.txt',import.meta.url),'utf8');
 const rootSitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
+const dynamicSitemapRoute=readFileSync(new URL('../app/public-sitemap.xml/route.ts',import.meta.url),'utf8');
 const base='https://mghalaosimi-web.vercel.app';
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 const locations=new Set(urls);
@@ -207,4 +208,12 @@ test('redirect-only certificates index is excluded from sitemap', () => {
 
 test('photo gallery lastmod reflects the verified 2026-12-16 gallery update',()=>{
  for(const path of ['/photos','/en/photos']) assert.equal(sitemapLastmodByUrl.get(base+path),'2026-12-16','stale photo gallery lastmod: '+path);
+});
+
+
+test('dynamic sitemap dependency failures return a retryable non-cacheable 503 instead of empty XML',()=>{
+ assert.ok(dynamicSitemapRoute.includes('if (entries.unavailable)'));
+ assert.ok(dynamicSitemapRoute.includes('status: 503'));
+ assert.ok(dynamicSitemapRoute.includes('"Cache-Control": "no-store"'));
+ assert.ok(dynamicSitemapRoute.includes('"Retry-After": "300"'));
 });
