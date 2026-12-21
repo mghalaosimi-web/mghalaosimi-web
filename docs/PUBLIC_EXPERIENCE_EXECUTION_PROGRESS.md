@@ -216,3 +216,12 @@
 - Added `docs/PUBLIC_ASSET_DEPENDENCY_INVENTORY.md` with scope limits and a no-delete-without-proof retention policy.
 - Registered the scanner in the build chain and CI workflow.
 - The scan is source-level only: dynamic paths, database/CMS content and external inbound links still require runtime/external evidence. No public asset was deleted or renamed.
+
+
+## PE-015 / PE-023 — credential detail canonical consolidation
+
+- Source inspection found that the current `/credentials/:slug` route emitted a canonical under the legacy `/certificates/:slug` path, while the compatibility certificate detail route independently emitted a canonical under the legacy path.
+- Updated both metadata generators to use `/credentials/:slug` as the canonical archive path, with locale-aware English URLs under `/en/credentials/:slug`.
+- Extended `resolveLocalizedAlternates` to recognize both current and legacy credential detail paths and return the same reciprocal Arabic/English pair plus `x-default`.
+- Added regression coverage for current and compatibility credential detail paths.
+- CI and deployed URL inspection remain pending; no certificate records or source documents were changed.
