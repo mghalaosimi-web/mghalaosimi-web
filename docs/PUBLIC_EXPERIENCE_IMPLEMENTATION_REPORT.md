@@ -184,3 +184,9 @@ The revised quality workflow on commit `546fcb8e20522632c4456031893afc685b7d5d94
 - `docs/PUBLIC_API_ROUTE_DATA_INVENTORY.md` maps the catch-all request flow, public/admin endpoint families, methods, source-level auth/permission gates and data tables. PE-025/PE-030 are implemented at source-inventory level; runtime permission/method/CORS/cache tests remain open.
 - Quality run #2280 (`50690919921`) completed successfully after the prior report update. All 30 pre-capture steps, integrated build, browser capture groups, six artifact uploads and final aggregate gate passed. The run's code candidate was `e98b5f04699e12010a1b6d4d9aa7d2d3cd47ebfe`; subsequent commits in this stream update documentation only.
 - The source inventories do not certify deployment behavior and do not authorize schema, migration, admin, authentication, permission, cache-policy or asset-removal changes.
+
+## 13. PE-009 homepage data streaming change
+
+The Arabic and English homepage no longer await the optional diary query in the root page component. The query now runs in `app/diaries/HomeDiarySections.tsx`, rendered behind a localized React Suspense fallback in both home experiences. Existing diary/story components and their empty-data behavior are preserved. A static regression test was added to the integrated build and to a named CI step.
+
+**State:** Implemented; pending CI on the latest candidate and deployed/browser performance evidence (TTFB, LCP, CLS). No cache TTL, publication filtering, or API behavior was changed.
