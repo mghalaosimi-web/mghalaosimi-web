@@ -79,3 +79,14 @@ assert.ok(edunivoraIndex >= 0 && alManarIndex > edunivoraIndex, "EduNivora must 
 assert.match(institutionProfile, /mghal-ip-index">01 \/ .*INDEPENDENT INITIATIVE/);
 assert.match(institutionProfile, /mghal-ip-index">02 \/ .*INSTITUTIONAL OVERVIEW/);
 assert.match(institutionProfile, /https:\/\/edunivora\.pages\.dev/, "The independent Cloudflare Pages site must be linked from the directory.");
+
+const organizationData = read('../data/organizations.ts');
+const institutionalPage = read('../app/institutions/page.tsx');
+const entityTaxonomy = read('../docs/PUBLIC_ENTITY_TAXONOMY.md');
+assert.match(entityTaxonomy, /## Entity classes/);
+assert.match(entityTaxonomy, /Independent collaborative initiative/);
+assert.match(entityTaxonomy, /Al-Manar College for Science and Technology/);
+assert.doesNotMatch(organizationData, /slug: 'edunivora'/, 'EduNivora must not be misclassified as an M.GH.AL organization record.');
+assert.match(institutionalPage, /not part of the organizations directory or an M\.G\.H\.AL branch/);
+assert.match(institutionalPage, /independent collaborative initiative co-founded by Arfat Alkamali and Mohammed Ghaleb Alaosimi/i);
+console.log('Entity taxonomy checks passed: organizations, educational institution, independent collaboration and product/repository distinctions remain separate.');
