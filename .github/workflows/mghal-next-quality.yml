@@ -139,7 +139,7 @@ jobs:
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-about-acceptance.mjs'
       - name: Verify About V2 review evidence
         id: verify_about
-        if: always() && steps.capture_about.outcome == 'success'
+        if: always()
         continue-on-error: true
         run: |
           test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 19
