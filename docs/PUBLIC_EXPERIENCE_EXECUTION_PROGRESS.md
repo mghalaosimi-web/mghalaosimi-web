@@ -145,3 +145,10 @@
 - The first integrated run after the homepage streaming refactor exposed a stale assertion in `scripts/test-structured-data.mjs`: it expected StoryRail to be rendered inline by the root page rather than through the new `HomeDiarySections` boundary.
 - Updated the acceptance test to assert the streamed component is present after the credentials summary for both locales. No production behavior was reverted.
 - Correction committed as `fd1bcbd84629942b463131230da39335da22030a`. A successful CI run on the latest head is still required.
+
+## PE-039 — dynamic sitemap failure signaling
+
+- Changed `getPublicSitemapEntries` to distinguish an unconfigured database or query failure from a valid empty dataset via an explicit `unavailable` state.
+- The dynamic sitemap route now returns HTTP 503 with `Cache-Control: no-store` and `Retry-After: 300` when its data source is unavailable, rather than returning a misleading successful empty XML document.
+- Added Node failure-injection tests for an unconfigured pool, a valid empty dataset and a partial query failure; added a route-level contract assertion.
+- PE-039 is **IMPLEMENTED — runtime failure-injection tests added; CI pending**. No schema, migration, data or cache policy for published content was changed.
