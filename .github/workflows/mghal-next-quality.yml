@@ -33,6 +33,10 @@ jobs:
       - run: npm run audit:design
       - name: Verify public CSS cascade inventory
         run: npm run test:css-cascade-inventory
+      - name: Verify public shell ownership contract
+        run: npm run test:public-shell-contract
+      - name: Audit public asset dependency graph
+        run: npm run audit:public-assets
       - run: npm run audit:pwa
       - run: npm run test:api-runtime
       - run: npm run test:security-headers
