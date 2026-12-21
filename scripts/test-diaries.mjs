@@ -106,7 +106,7 @@ assert.ok(client.includes('<Image src={story.src} alt=""'), 'Story category thum
 assert.ok(storyRail.includes('aria-label={(en?"Open stories: ":"عرض قصص: ")+item.label}'), 'Story rail buttons must expose a localized accessible name.');
 assert.ok(storyRail.includes('src={item.src} alt=""'), 'Story rail thumbnails duplicate the button label and must remain decorative.');
 assert.ok(client.includes("projectUrl"));
-assert.ok(client.includes('"/diaries/"+encodeURIComponent(post.slug)'), "published diary cards and stories must link to permanent detail URLs");
+assert.ok(client.includes('+"/diaries/"+encodeURIComponent(post.slug)'), "published diary cards and stories must link to permanent detail URLs with the correct locale prefix.");
 assert.ok(storyViewer.includes("Share2"));
 assert.ok(storyViewer.includes("detailUrl"));
 assert.ok(storyViewer.includes('mediaType==="video"'));
