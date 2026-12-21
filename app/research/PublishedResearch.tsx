@@ -36,7 +36,7 @@ export default async function PublishedResearch({ locale }: Props) {
               </time>
               <h3>{article.title}</h3>
               {article.excerpt ? <p>{article.excerpt}</p> : null}
-              <Link href={`/${isEn ? 'en/' : ''}article.html?slug=${encodeURIComponent(article.slug)}`}>
+              <Link href={`/${isEn ? 'en/' : ''}posts/${encodeURIComponent(article.slug)}`}>
                 {isEn ? 'Read article' : 'قراءة المقال'}
               </Link>
             </article>
