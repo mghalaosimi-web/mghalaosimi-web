@@ -214,3 +214,9 @@ The About acceptance capture now additionally creates 375×812 mobile Chromium c
 Added a backend Node test that exercises the public media route through the API handler with a controlled database adapter. It asserts the one-day cache header, nosniff, sandbox CSP, public/unlisted visibility, active lifecycle and linkage to published content. An ineligible/missing media record returns the same 404 result.
 
 **State:** Handler-level tests implemented; latest CI pending. CDN invalidation, replacement immutability and actual browser/CDN cache behavior remain open. No cache policy or media record was changed.
+
+## 18. PE-004 computed theme token acceptance
+
+The bilingual route matrix now asserts computed brand primitives for every captured route, locale, theme and viewport. It expects the approved dark navy/blue/gold values and the approved light navy/blue/gold values. This closes the gap between source-level token scans and actual browser-resolved root token values.
+
+**State:** Implemented; latest CI pending. Full component contrast, selector collision and manual visual parity review remain open.
