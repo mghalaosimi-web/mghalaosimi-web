@@ -62,3 +62,11 @@ assert.equal((about.match(/date:/g)||[]).length,10,"Arabic and English personal 
 assert.doesNotMatch(portfolioCss, /\.ab2-(?:shell|professional|personal|timeline|milestone-card)\{[^}]*max-height/, "About long-form content must not be hidden behind arbitrary height caps.");
 const readingFlow = read("../docs/PUBLIC_ABOUT_READING_FLOW_REVIEW.md");
 assert.ok(readingFlow.includes("Do not shorten verified content or add an arbitrary height cap."));
+
+assert.ok(about.includes('className="ab2-section-nav"'), "Professional profile must provide an in-page section navigator.");
+for (const id of ["overview", "academic", "focus", "work", "learning", "principles"]) {
+  assert.ok(about.includes('href={"#ab2-section-"+id}'), "Section navigator must link to " + id);
+  assert.ok(about.includes('id={"ab2-section-"+id}'), "Professional section must expose a stable anchor for " + id);
+}
+assert.match(portfolioCss, /\.ab2-section-nav\{display:flex;gap:8px;overflow-x:auto/, "Section navigation must remain horizontally scrollable on narrow screens.");
+assert.match(portfolioCss, /\.ab2-professional-timeline>\.ab2-milestone\{scroll-margin-top:100px\}/, "In-page anchors must account for the sticky site header.");
