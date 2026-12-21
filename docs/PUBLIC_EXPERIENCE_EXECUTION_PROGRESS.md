@@ -366,3 +366,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - Added first-viewport image count and transfer-byte measurements for each route/locale/theme/viewport combination.
 - The public media inventory separately records original image/PDF byte sizes and dimensions; originals remain unchanged and credential files remain direct links.
 - Added contract assertions and updated the baseline specification. First report, image derivative visual review and PDF transfer journey remain pending.
+
+
+## PE-034 — pre-hydration theme bootstrap
+
+- Added same-origin `public/assets/theme-bootstrap.js`; it safely reads only the saved `mghal:theme` preference and applies `dark|light` to the root theme attribute, falling back to dark if storage is unavailable.
+- Registered the script in the root layout with Next.js `beforeInteractive` so the preference is applied before client hydration.
+- Extended the performance baseline to record theme state at DOMContentLoaded, first animation frame and subsequent attribute changes.
+- Added regression assertions to the performance baseline contract.
+- Browser throttling, first-paint screenshot comparison and hydration console checks remain pending; no claim of flash-free behavior until those measurements pass.
