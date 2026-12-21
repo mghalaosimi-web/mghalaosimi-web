@@ -152,3 +152,10 @@
 - The dynamic sitemap route now returns HTTP 503 with `Cache-Control: no-store` and `Retry-After: 300` when its data source is unavailable, rather than returning a misleading successful empty XML document.
 - Added Node failure-injection tests for an unconfigured pool, a valid empty dataset and a partial query failure; added a route-level contract assertion.
 - PE-039 is **IMPLEMENTED — runtime failure-injection tests added; CI pending**. No schema, migration, data or cache policy for published content was changed.
+
+## PE-036 — API security test-suite evidence
+
+- Quality run #2317 (`50834066768`) passed the expanded `npm run test:api-runtime` step after `test:api-runtime` was extended to include all nine existing backend Node test files.
+- This confirms the current automated suites for RBAC, exact-origin CORS, contact API, health, worker proxy, PostgreSQL compatibility, SQL adapter, Vercel runtime and diary API all passed on that run.
+- PE-036 is advanced from Ready to **IMPLEMENTED — existing automated security/compatibility suites included and passing**. Exhaustive endpoint × method × role × permission tests and deployed header/CORS checks remain open.
+- The same run failed the first route-inventory test because its navigation matcher was over-escaped; that matcher has since been corrected. This run does not verify the latest route/homepage/sitemap changes.
