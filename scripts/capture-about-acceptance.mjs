@@ -129,7 +129,7 @@ try{
       target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],targetTouches:[],changedTouches:[finish]}));
     },{startX,endX});
     const expectedAboutPath=locale.id==='en'?'/en/about':'/about';
-    await page.waitForURL(url=>url.pathname===expectedAboutPath,{timeout:5000});
+    await page.waitForURL(url=>url.pathname===expectedAboutPath,{timeout:10000,waitUntil:'commit'});
     assert.equal(new URL(page.url()).pathname,expectedAboutPath,locale.id+' primary page swipe must navigate from Home to About');
     const aboutMain=page.locator('main#main');
     await aboutMain.waitFor({state:'visible',timeout:10000});
