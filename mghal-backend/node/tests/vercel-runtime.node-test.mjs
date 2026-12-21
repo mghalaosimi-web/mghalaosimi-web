@@ -12,7 +12,7 @@ test('removes legacy sslmode query flags while preserving other PostgreSQL conne
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { handleMghalApiRequest } from '../../../lib/mghal-api-runtime.mjs';
+import { handleMghalApiRequest, getPublicSitemapEntries } from '../../../lib/mghal-api-runtime.mjs';
 import { normalizePostgresConnectionString } from '../postgres-adapter.mjs';
 
 test('API fails closed when a preview deployment has no isolated database URL', async () => {
@@ -175,4 +175,27 @@ test('stops reading an oversized streaming request body as soon as the limit is 
   });
   assert.equal(cancelled, true);
   assert.equal(pulls, 2);
+});
+
+
+test('dynamic sitemap distinguishes an unconfigured database from a valid empty dataset', async () => {
+  const unavailable = await getPublicSitemapEntries({ getPool: () => null });
+  assert.deepEqual(unavailable, { articles: [], diaries: [], unavailable: true });
+
+  const empty = await getPublicSitemapEntries({
+    getPool: () => ({ query: async () => ({ rows: [] }) }),
+  });
+  assert.deepEqual(empty, { articles: [], diaries: [], unavailable: false });
+});
+
+test('dynamic sitemap marks partial query failures unavailable instead of returning a valid empty sitemap', async () => {
+  const result = await getPublicSitemapEntries({
+    getPool: () => ({
+      query: async (sql) => {
+        if (sql.includes('FROM daily_posts')) throw Object.assign(new Error('injected dependency failure'), { code: 'ECONNRESET' });
+        return { rows: [] };
+      },
+    }),
+  });
+  assert.deepEqual(result, { articles: [], diaries: [], unavailable: true });
 });
