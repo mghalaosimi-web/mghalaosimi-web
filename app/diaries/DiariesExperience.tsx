@@ -18,6 +18,7 @@ const demoPosts:DailyPost[]=[
  {id:"demo-almanar",slug:"almanar-it-journey",title:"محطة أكاديمية — تقنية المعلومات في كلية المنار",body:"توثيق المسار الأكاديمي في تقنية المعلومات، وربط دراسة تحليل النظم وتطوير البرمجيات والحوسبة السحابية بالتطبيق العملي وبناء المنتجات.",tag:"يوميات",location:"كلية المنار للعلوم والتكنولوجيا · اليمن",imageUrl:"/profile-gallery/mghal-professional-poster-01.png",isStory:true,likesCount:0,createdAt:"2026-12-02T08:00:00.000Z",mediaType:"image",isReel:true,projectUrl:"/about",isDemo:true},
 ];
 const hasArabicScript=(value:string)=>/[\u0600-\u06FF]/.test(value);
+function readSet(key:string):Set<string>{try{const value:unknown=JSON.parse(localStorage.getItem(key)||"[]");return new Set(Array.isArray(value)?value.filter((item):item is string=>typeof item==="string"):[])}catch{return new Set()}}
 function writeSet(key:string,values:Set<string>){try{localStorage.setItem(key,JSON.stringify([...values]))}catch{/* Storage can be unavailable. */}}
 function formatDate(value:string,en:boolean){const date=new Date(value);if(Number.isNaN(date.getTime()))return"";return new Intl.DateTimeFormat(en?"en":"ar",{dateStyle:"medium",timeZone:"UTC"}).format(date)}
 export default function DiariesExperience({posts,en=false,compact=false,hideStories=false,initialTab="diaries"}:Props){
