@@ -1,0 +1,45 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const origin=process.env.ACCESSIBILITY_AUDIT_ORIGIN||'https://mghalaosimi-web.vercel.app';
+const axePath=process.env.AXE_CORE_PATH;
+if(!axePath)throw new Error('AXE_CORE_PATH is required; install axe-core alongside Playwright.');
+const routes=['/','/en','/about','/en/about','/projects','/en/projects','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'];
+const viewports=[{name:'mobile-375',width:375,height:812,isMobile:true,hasTouch:true},{name:'desktop-1440',width:1440,height:900,isMobile:false,hasTouch:false}];
+const themes=['dark','light'];
+const browser=await chromium.launch({headless:true});
+const results=[];
+try{
+ for(const viewport of viewports){
+  const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},isMobile:viewport.isMobile,hasTouch:viewport.hasTouch});
+  for(const theme of themes){
+   for(const route of routes){
+    await context.clearCookies();
+    const locale=route==='/en'||route.startsWith('/en/')?'en':'ar';
+    await context.addCookies([{name:'portfolio-locale',value:locale,url:origin+'/'}]);
+    const page=await context.newPage();
+    await page.addInitScript(value=>{try{localStorage.setItem('mghal:theme',value)}catch{}},theme);
+    let status=null,error=null,violations=[];
+    try{
+     const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
+     status=response?.status()??null;
+     await page.waitForTimeout(800);
+     await page.addScriptTag({path:axePath});
+     const audit=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
+     violations=audit.violations.map(item=>({id:item.id,impact:item.impact,help:item.help,helpUrl:item.helpUrl,nodes:item.nodes.map(node=>({target:node.target,summary:node.failureSummary}))}));
+    }catch(e){error=String(e).slice(0,500)}
+    results.push({route,locale,theme,viewport:viewport.name,url:origin+route,status,error,violations});
+    await page.close();
+   }
+  }
+  await context.close();
+ }
+}finally{await browser.close()}
+const counts={critical:0,serious:0,moderate:0,minor:0};
+for(const result of results)for(const violation of result.violations)counts[violation.impact||'minor']=(counts[violation.impact||'minor']||0)+1;
+const report={generatedAt:new Date().toISOString(),targetOrigin:origin,sourceCommit:process.env.GITHUB_SHA||null,standard:'axe-core WCAG 2.0/2.1/2.2 A/AA tags',environment:'deployed public routes; read-only browser audit',measurements:results.length,violationInstances:counts,results,limitations:['Automated axe results do not replace manual keyboard, screen-reader, zoom, motion or cognitive accessibility review.','This run audits initial route states; open dialogs, menus, search, form validation and dynamic interaction states need dedicated journey checks.','The target is the currently deployed site and may not contain the candidate branch changes.']};
+await mkdir('artifacts',{recursive:true});
+await writeFile('artifacts/accessibility-audit.json',JSON.stringify(report,null,2)+'\n');
+const failed=results.filter(x=>!x.status||x.status>=400||x.error);
+console.log(JSON.stringify({measurements:report.measurements,violationInstances:counts,failedRoutes:failed.map(x=>({route:x.route,theme:x.theme,viewport:x.viewport,status:x.status,error:x.error})),topViolations:results.flatMap(x=>x.violations.map(v=>({route:x.route,theme:x.theme,viewport:x.viewport,id:v.id,impact:v.impact,nodes:v.nodes.length}))).slice(0,100)},null,2));
+if(failed.length)process.exitCode=1;
+if(process.env.ACCESSIBILITY_FAIL_ON_SERIOUS==='true'&&(counts.critical+counts.serious)>0)process.exitCode=1;
