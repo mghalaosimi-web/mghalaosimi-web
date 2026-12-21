@@ -233,3 +233,14 @@
 - Recorded the existing source-backed boundaries: the two M.GH.AL organizations remain in the organization registry; EduNivora remains an independent collaboration; Al-Manar remains an educational institution; products remain products rather than organizations.
 - Extended `scripts/test-organizations.mjs` to guard against classifying EduNivora as an M.GH.AL organization and to preserve the independent-initiative and institutional wording.
 - CI and content review evidence remain pending.
+
+
+## PE-011–PE-014 — evidence-led page contracts
+
+Source review confirmed that these page contracts already exist and are enforced by dedicated regression scripts included in the production build chain:
+
+- **PE-011 Skills:** five domains, 34 unique entries, explicit project/practice/learning evidence classification, exact project-stack matching and accessible filters/disclosures.
+- **PE-012 Projects:** central 19-record registry, bilingual catalogue parity, cover/gallery metadata and alt/caption requirements, project/organization ownership separation, localized detail routes and sitemap checks.
+- **PE-013 Labs:** 17 matching Arabic/English tracks, per-track translated detail data, explicit isolation/safety boundaries, accessible modal/filter behavior and responsive acceptance capture assertions.
+- **PE-014 Research:** three bilingual research directions with distinct non-publication statuses; the publication feed queries only published articles and communicates that rule.
+- Updated the authoritative task register to reflect implementation status; latest candidate CI and visual/content review remain pending.
