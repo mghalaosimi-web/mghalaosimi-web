@@ -17,6 +17,13 @@ try{
    await page.setCacheEnabled(false);
    await page.addInitScript(()=>{
     window.__mghalVitals={lcp:null,cls:0};
+    window.__mghalThemeAudit={initialTheme:null,firstFrameTheme:null,changes:[]};
+    document.addEventListener('DOMContentLoaded',()=>{
+     const root=document.documentElement;
+     window.__mghalThemeAudit.initialTheme=root.getAttribute('data-mghal-theme');
+     new MutationObserver(()=>window.__mghalThemeAudit.changes.push({theme:root.getAttribute('data-mghal-theme'),at:performance.now()})).observe(root,{attributes:true,attributeFilter:['data-mghal-theme']});
+     requestAnimationFrame(()=>{window.__mghalThemeAudit.firstFrameTheme=root.getAttribute('data-mghal-theme')});
+    },{once:true});
     try{
      new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)window.__mghalVitals.cls+=entry.value}).observe({type:'layout-shift',buffered:true});
      new PerformanceObserver(list=>{const entries=list.getEntries();const last=entries[entries.length-1];if(last)window.__mghalVitals.lcp=last.startTime}).observe({type:'largest-contentful-paint',buffered:true});
@@ -51,6 +58,9 @@ try{
      lcpMs:window.__mghalVitals?.lcp??null,
      cls:window.__mghalVitals?.cls??null,
      horizontalOverflow:document.documentElement.scrollWidth>innerWidth,
+     themeAtDomContentLoaded:window.__mghalThemeAudit?.initialTheme??null,
+     themeAtFirstFrame:window.__mghalThemeAudit?.firstFrameTheme??null,
+     themeChanges:window.__mghalThemeAudit?.changes??[],
     };
    }).catch(e=>({evaluationError:String(e)}));
    results.push({route,viewport:viewport.name,url:origin+route,status:responseStatus,error,elapsedMs:Date.now()-started,...metrics});
