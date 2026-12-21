@@ -375,3 +375,6 @@ Source review confirmed that these page contracts already exist and are enforced
 - Extended the performance baseline to record theme state at DOMContentLoaded, first animation frame and subsequent attribute changes.
 - Added regression assertions to the performance baseline contract.
 - Browser throttling, first-paint screenshot comparison and hydration console checks remain pending; no claim of flash-free behavior until those measurements pass.
+
+
+- Theme bootstrap follow-up: added `suppressHydrationWarning` to the root HTML element for the intentional pre-hydration `data-mghal-theme` preference update, and extended the theme baseline contract test to guard this behavior. Browser console verification remains pending.
