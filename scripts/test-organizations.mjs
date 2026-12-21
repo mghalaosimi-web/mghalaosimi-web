@@ -75,7 +75,7 @@ assert.match(institutionCard, /كلية المنار للعلوم والتكنو
 
 const edunivoraIndex = institutionProfile.indexOf('id="edunivora"');
 const alManarIndex = institutionProfile.indexOf('id="al-manar"');
-const endloverIndex = institutionalPage.indexOf('id="endlover"');
+const endloverIndex = institutionProfile.indexOf('id="endlover"');
 assert.ok(endloverIndex >= 0 && edunivoraIndex > endloverIndex && alManarIndex > edunivoraIndex, "Endlover must appear first, followed by EduNivora and Al-Manar.");
 assert.match(institutionProfile, /mghal-ip-index">01 \/ .*INDEPENDENT JOINT INSTITUTION/);
 assert.match(institutionProfile, /mghal-ip-index">02 \/ .*INDEPENDENT INITIATIVE/);
@@ -88,13 +88,11 @@ assert.match(institutionProfile, /6 completion certificates/);
 assert.match(institutionProfile, /10 completion certificates/);
 assert.match(institutionProfile, /not as universities or degree-awarding institutions/);
 
-const organizationData = read('../data/organizations.ts');
-const institutionalPage = read('../app/institutions/page.tsx');
 const entityTaxonomy = read('../docs/PUBLIC_ENTITY_TAXONOMY.md');
 assert.match(entityTaxonomy, /## Entity classes/);
 assert.match(entityTaxonomy, /Independent collaborative initiative/);
 assert.match(entityTaxonomy, /Al-Manar College for Science and Technology/);
-assert.doesNotMatch(organizationData, /slug: 'edunivora'/, 'EduNivora must not be misclassified as an M.GH.AL organization record.');
-assert.match(institutionalPage, /not part of the organizations directory or an M\.G\.H\.AL branch/);
-assert.match(institutionalPage, /independent collaborative initiative co-founded by Arfat Alkamali and Mohammed Ghaleb Alaosimi/i);
+assert.doesNotMatch(data, /slug: 'edunivora'/, 'EduNivora must not be misclassified as an M.GH.AL organization record.');
+assert.match(institutionProfile, /not part of the organizations directory or an M\.G\.H\.AL branch/);
+assert.match(institutionProfile, /independent collaborative initiative co-founded by Arfat Alkamali and Mohammed Ghaleb Alaosimi/i);
 console.log('Entity taxonomy checks passed: organizations, educational institution, independent collaboration and product/repository distinctions remain separate.');
