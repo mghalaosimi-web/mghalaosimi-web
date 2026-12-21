@@ -10,6 +10,7 @@ assert.ok(layout.includes('strategy="beforeInteractive"')&&layout.includes('/ass
 assert.ok(layout.includes('suppressHydrationWarning'),'The pre-hydration theme attribute difference must not create a React hydration warning.');
 assert.ok(themeBootstrap.includes("localStorage.getItem('mghal:theme')")&&themeBootstrap.includes("setAttribute('data-mghal-theme'"),'Theme bootstrap must safely restore only the saved theme preference.');
 assert.ok(capture.includes("await context.clearCookies()")&&capture.includes("name:'portfolio-locale',value:locale"),'Each route must receive an isolated locale cookie.');
+assert.ok(capture.includes('context.newCDPSession(page)')&&capture.includes("Network.setCacheDisabled")&&!capture.includes('page.setCacheEnabled'), 'Uncached measurements must disable Chromium cache through the supported CDP session API.');
 for(const metric of ['domContentLoadedMs','sameOriginTransferBytes','jsTransferBytes','cssTransferBytes','imageTransferBytes','firstViewportImageCount','firstViewportImageBytes','lcpMs','cls','horizontalOverflow','themeAtDomContentLoaded','themeAtFirstFrame','themeChanges'])assert.ok(capture.includes(metric),'Missing metric '+metric);
 assert.ok(capture.includes("artifacts/performance-baseline.json"),'Baseline report must be archived as a JSON artifact.');
 assert.ok(docs.includes('not field Core Web Vitals')&&docs.includes('not necessarily the deployed production commit'),'Measurement limits must be explicit.');
