@@ -93,6 +93,6 @@ assert.match(entityTaxonomy, /## Entity classes/);
 assert.match(entityTaxonomy, /Independent collaborative initiative/);
 assert.match(entityTaxonomy, /Al-Manar University College for Science and Technology/);
 assert.doesNotMatch(data, /slug: 'edunivora'/, 'EduNivora must not be misclassified as an M.GH.AL organization record.');
-assert.match(institutionProfile, /not part of the technology organizations directory or M\.G\.H\.AL branches/);
+assert.match(institutionProfile, /keeping it separate from the technology organizations directory and M\.G\.H\.AL branches/);
 assert.match(institutionProfile, /independent collaborative initiative co-founded by Arfat Alkamali and Mohammed Ghaleb Alaosimi/i);
 console.log('Entity taxonomy checks passed: organizations, educational institution, independent collaboration and product/repository distinctions remain separate.');
