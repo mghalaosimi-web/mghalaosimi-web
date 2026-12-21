@@ -277,3 +277,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - English diary views no longer fall back to Arabic demo entries when no reviewed English content is available.
 - English detail metadata returns noindex for Arabic-only entries, and the English detail route returns not-found instead of rendering untranslated Arabic. Arabic-only detail metadata no longer advertises a nonexistent English alternate.
 - Added regression assertions to `test:diaries`. CI and production crawl remain pending; reviewed English translations can be added later without changing this suppression policy.
+
+
+## PE-020 / PE-031 — public content freshness and cache policy
+
+- Added `docs/PUBLIC_CONTENT_FRESHNESS_POLICY.md` mapping the diary create/edit/archive/restore lifecycle, Posts publication status/locale behavior, request-time freshness and cache rules.
+- Added `scripts/test-public-content-freshness.mjs` and registered `test:public-content-freshness` in the build chain and CI workflow.
+- The test asserts dynamic Diaries/Posts routes, parameterized bounded reads, archived diary exclusion, published-only article queries, locale isolation and API `no-store` defaults.
+- No schema, migration, TTL or production data was changed.
+- Live read-after-write verification, deployed headers, DB query plans and latency measurements remain pending.
