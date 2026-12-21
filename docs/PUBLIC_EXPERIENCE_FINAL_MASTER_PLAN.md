@@ -390,3 +390,13 @@ The execution lead starts by checking out the exact approved branch/HEAD, refres
 - Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806), run #709: **PASSED**.
 - Source confirms that the script measures all 13 nav anchors while seven are inside a closed More disclosure. The test-harness defect is confirmed; visible clipping remains unproven.
 - The quality workflow is not green. PE-041 and PE-046 remain required implementation tasks. The passing sibling workflow does not override the quality failure.
+
+## Execution authorization addendum — 2026-12-21
+
+The original planning snapshot above remains historically accurate for its creation date. The project owner subsequently gave explicit authorization in the active conversation to execute the plan directly on the isolated feature branch and PR #206. Implementation is now underway under these boundaries:
+
+- Work only on `feat/public-experience-two-day-plan-2026-12-20`; do not merge PR #206 or deploy production.
+- Preserve database schemas, migrations, production data, Cloudflare D1 deletion state, authentication/authorization configuration, secrets, admin application behavior and original media assets.
+- Prefer source inventories and non-destructive changes before consolidation; do not remove legacy files until consumer evidence exists.
+- Record implementation separately from verification. A source inventory or static regression does not count as deployed/runtime verification.
+- Keep the release gate closed until the route, security, performance, accessibility, responsive, SEO and final acceptance criteria have evidence on a single candidate SHA.
