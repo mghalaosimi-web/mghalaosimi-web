@@ -251,3 +251,11 @@ Source review confirmed that these page contracts already exist and are enforced
 - **Posts:** source inspection confirms the archive and detail queries require `status = 'Published'` and non-null publication timestamps; locale is normalized to `ar|en`, result limits are capped at 50, and bilingual alternates are emitted only when both published locale records exist.
 - **Contact:** the bilingual form validates required fields and consent, sends without ambient credentials, uses a honeypot and no-store request, and presents explicit sending/success/error feedback. Backend tests cover successful storage, consent rejection, honeypot suppression, rate limiting and unauthenticated inbox denial.
 - Updated task status to implementation complete at source/test level; live database behavior and browser/keyboard submission acceptance remain pending.
+
+
+## PE-010 / PE-016 — About and credential document delivery
+
+- **About:** verified the professional/personal tracks are mutually exclusive, the journey selection is shareable through `?track=journey`, and the Arabic/English biography, timeline and CV print contracts have dedicated regression assertions.
+- **Credential documents:** confirmed originals remain direct open/download links; the credential detail page does not embed an iframe/object/PDF viewer, and image zoom opens only after user interaction.
+- Added regression assertions to `test:credentials-center` for the direct original-file link, deferred image zoom and absence of an embedded document viewer.
+- Updated the task register. Browser keyboard/focus checks, screenshot review and bundle/network evidence remain pending.
