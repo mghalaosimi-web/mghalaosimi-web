@@ -16,7 +16,7 @@ assert.ok(button.includes('disabled={disabled||loading}')&&button.includes('aria
 assert.ok(buttonCss.includes(':focus-visible')&&buttonCss.includes('min-height:44px'));
 assert.ok(field.includes('useId()')&&field.includes('htmlFor={fieldId}')&&field.includes('aria-describedby={describedBy}')&&field.includes('aria-invalid='));
 assert.ok(textarea.includes('useId()')&&textarea.includes('aria-describedby={describedBy}'));
-assert.ok(fieldCss.includes('.error{')&&fieldCss.includes('role="alert"'));
+assert.ok(fieldCss.includes('.error{')&&field.includes('role="alert"'));
 assert.ok(contact.includes('PublicField')&&contact.includes('PublicTextarea')&&contact.includes('PublicButton'));
 assert.ok(contactPage.includes('<PublicCard as="div"'));
 for(const section of ['## Primitives','## Accessibility requirements','## Extension rules'])assert.ok(contract.includes(section));
