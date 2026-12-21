@@ -341,3 +341,11 @@ Source review confirmed that these page contracts already exist and are enforced
 - Migrated the bilingual ContactForm inputs, textarea and submit button to the shared primitives, and wrapped its secure panel with PublicCard.
 - Added `PUBLIC_COMPONENT_VARIANT_CONTRACT.md` and `test:public-ui-primitives` to the build chain.
 - Other page-specific cards and the existing photo/story and credential dialogs have not been forcibly unified; broader adoption and manual keyboard/focus verification remain pending.
+
+
+## PE-008 — public page archetype and template ownership map
+
+- Added `docs/PUBLIC_PAGE_TEMPLATE_MAP.md` mapping the homepage, profile/CV, catalog/discovery, project detail, publication archive/detail, diary/journal, credential, gallery, contact, organization, institution and independent initiative archetypes.
+- Recorded shared shell owners and the rule that reusable primitives standardize interaction/surface behavior without forcing all routes into one layout.
+- Added `test:public-page-template-map` to verify route owners and shared shell boundaries in the build chain.
+- Broad template migration and before/after visual review remain pending; page-specific compositions are intentionally preserved.
