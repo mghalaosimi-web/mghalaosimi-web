@@ -313,3 +313,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - Captures response status, navigation timings, same-origin resource counts/bytes, JS/CSS/image byte estimates, LCP/CLS observations and horizontal overflow.
 - Added `docs/PUBLIC_PERFORMANCE_BASELINE.md`, a CI capture step and seven-day artifact retention.
 - This is a single-pass deployed lab baseline, not field Core Web Vitals; the first artifact and repeatability review remain pending.
+
+
+## PE-038 — read-only Neon diary query-plan evidence
+
+- Inspected the production/default Neon branch on PostgreSQL 17 using catalog reads, row counts and read-only `EXPLAIN ANALYZE` on the exact diary archive/detail SELECT shapes.
+- Observed 19 `daily_posts` rows, zero `audit_logs` rows/lifecycle events, and the existing diary indexes.
+- Feed plan used `idx_daily_posts_created_at`, returned 19 rows and completed in 0.624 ms; detail plan used `daily_posts_slug_key` and completed in 0.050 ms for an existing slug.
+- Both plans' correlated lifecycle subquery sequential-scans the currently empty `audit_logs`; this is a growth risk, not a present latency blocker.
+- Recorded evidence and a future index evaluation recommendation in `docs/PUBLIC_DATABASE_QUERY_PLAN_AUDIT.md`. No data, schema, index or migration was changed. Growth-scale and p95/p99 evidence remain pending.
