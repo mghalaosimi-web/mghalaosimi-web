@@ -32,7 +32,7 @@ for (const relativeRoot of sourceRoots) {
 
 const references = new Map();
 const externalReferences = new Map();
-const publicPathPattern = /(?:^|[("'\x60=:\s])((?:\/(?:assets|images|profile-gallery|certificates|documents|uploads|fonts|icons|media|photos|files)\/)[^\s"'\x60)<>?#]*)/g;
+const publicPathPattern = /(?:^|[(\"'\x60=:\s])(\/[A-Za-z0-9._~/-]+\.(?:html?|css|js|mjs|png|jpe?g|webp|avif|svg|gif|ico|pdf|woff2?|ttf|otf|json|xml|txt|webmanifest))(?=$|[?#\"'\x60)<>\s])/gi;
 const relativeAssetPattern = /(?:href|src|poster)\s*=\s*["']([^"'#?]+\.(?:html?|css|js|mjs|png|jpe?g|webp|avif|svg|gif|ico|pdf|woff2?|ttf|otf))["']/gi;
 
 for (const relative of files) {
