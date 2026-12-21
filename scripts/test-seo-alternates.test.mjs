@@ -210,3 +210,14 @@ test('credential detail routes canonicalize to the single credentials archive in
   assert.equal(ar.languages?.['x-default'],ar.canonical);
  }
 });
+
+test('Posts and independent EduNivora have reciprocal localized canonical routes',()=>{
+ for(const path of ['/posts','/edunivora']){
+  const ar=resolveLocalizedAlternates(path,'ar'),en=resolveLocalizedAlternates(path,'en');
+  assert.equal(ar.canonical,path);
+  assert.equal(en.canonical,'/en'+path);
+  assert.equal(ar.languages?.en,en.canonical);
+  assert.equal(en.languages?.ar,ar.canonical);
+  assert.equal(ar.languages?.['x-default'],ar.canonical);
+ }
+});
