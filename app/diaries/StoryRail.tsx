@@ -7,7 +7,7 @@ import StoryViewer,{type StoryViewerItem} from "../components/StoryViewer";
 type RailPost={id:string;slug:string;title:string;body:string;imageUrl:string|null;isStory:boolean;createdAt:string;mediaType?:"image"|"video";projectUrl?:string|null;projectSlug?:string|null};
 type Props={en?:boolean;posts?:RailPost[]};
 const VISITOR_KEY="mghal_visitor_v1";
-const hasArabicScript=(value:string)=>/[\\u0600-\\u06FF]/.test(value);
+const hasArabicScript=(value:string)=>/[\u0600-\u06FF]/.test(value);
 const staticStories:StoryViewerItem[]=[
  {id:"story-credentials",src:"/profile-gallery/mghal-professional-poster-01.png",titleAr:"الشهادات",titleEn:"Credentials",altAr:"أرشيف الشهادات والاعتمادات المهنية وروابط التحقق.",altEn:"Professional credentials and verification links.",detailUrl:"/certificates",shareUrl:"/certificates"},
  {id:"story-photos",src:"/profile-gallery/mghal-cultural-portrait-2026.png",titleAr:"الصور",titleEn:"Photos",altAr:"معرض الصور والهوية البصرية.",altEn:"Photo gallery and visual identity.",detailUrl:"/photos",shareUrl:"/photos"}
