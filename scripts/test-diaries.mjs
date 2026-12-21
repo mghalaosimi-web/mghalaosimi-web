@@ -147,3 +147,7 @@ assert.ok(api.includes("action IN ('archive','restore')"), "public diary reads m
 assert.ok(runtime.includes("action IN ('archive','restore')"), "SSR diary reads must exclude archived records");
 assert.ok(runtime.includes("WHERE slug = $1 AND COALESCE"), "archived diary detail pages must not remain publicly addressable");
 assert.ok(adminJs.includes("/api/admin/diaries?limit=50") && adminJs.includes("row.isArchived?'استعادة':'أرشفة'"), "admin must list archived diaries and offer restore");
+
+assert.ok(storyRail.includes("const localizedPosts=en?posts.filter(post=>!hasArabicScript(post.title+' '+post.body)):posts"), 'English story rail must suppress database posts without reviewed English copy.');
+assert.ok(client.includes("const localizedPosts=en?posts.filter(post=>!hasArabicScript(post.title+' '+post.body)):posts"), 'English diary feed must suppress unsupported Arabic-only post text.');
+assert.ok(client.includes("(en?[]:posts.length?posts:demoPosts)"), 'English diary feed must not fall back to Arabic demo content when no reviewed English posts exist.');
