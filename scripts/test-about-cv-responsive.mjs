@@ -53,3 +53,12 @@ assert.match(css, /body\.resume-page \.portrait\{display:block!important/, "CV p
 assert.match(portfolioCss, /ab2-cv-link/, "About styles must include the CV action treatment");
 
 console.log("About/CV responsive regression checks passed.");
+
+assert.match(about, /aria-label=\{isEn\?"Choose profile journey":"اختر المسار الذي تريد عرضه"\}/, "About track navigation must have a localized accessible label.");
+assert.match(about, /aria-pressed=\{track==="professional"\}/, "Professional track state must be exposed to assistive technology.");
+assert.match(about, /aria-pressed=\{track==="personal"\}/, "Personal track state must be exposed to assistive technology.");
+assert.match(about, /sections:\["نظرة عامة","المسار الأكاديمي","مجالات الاهتمام","المشاريع والمنظومة","التعلم والتطوير","الرؤية والمنهجية"\]/, "Professional content must retain six ordered scan-friendly sections.");
+assert.equal((about.match(/date:/g)||[]).length,10,"Arabic and English personal timelines must retain five milestones each.");
+assert.doesNotMatch(portfolioCss, /\.ab2-(?:shell|professional|personal|timeline|milestone-card)\{[^}]*max-height/, "About long-form content must not be hidden behind arbitrary height caps.");
+const readingFlow = read("../docs/PUBLIC_ABOUT_READING_FLOW_REVIEW.md");
+assert.ok(readingFlow.includes("Do not shorten verified content or add an arbitrary height cap."));
