@@ -61,11 +61,14 @@ The SEO helper explicitly declares Arabic/English pairs for:
 - Two approved organization detail slugs: `alaosimi-business-systems` and `alaosimi-education-technology`.
 - Retired `/profile` canonicalizes to the official homepage.
 
-**Important gap:** a canonical/hreflang mapping is not proof of a corresponding route implementation. The observed `app/en` tree contains English project routes and an English Diaries detail directory; the other English paths are served/expected through legacy static HTML and/or locale-aware source components. Their real HTTP status, redirect chain, canonical tags and content language must be checked on a deployed candidate before this inventory is treated as complete.
+**Locale execution path:** `middleware.ts` intercepts `/en` and `/en/*`, sets the `portfolio-locale=en` cookie and internally rewrites the request to the corresponding unprefixed path. This allows locale-aware shared page components (e.g. About, Skills, Research, Contact, Labs, Credentials, Photos, Organizations and Institutions) to render under a stable `/en/...` public URL. Legacy static HTML paths are explicitly preserved, and the homepage `/en` rewrites to `/` while retaining the English cookie.
 
-## 4. Legacy URL behavior (source: `next.config.ts`)
+**Important gap:** a canonical/hreflang mapping plus middleware rewrite is not proof that every localized destination resolves correctly. The real HTTP status, rewrite/redirect chain, canonical tags, reciprocal hreflang and content language must be checked on a deployed candidate before this inventory is treated as complete.
 
-- Rewrites: `/admin` to `/admin/index.html`; `/en` to `/en/index.html`; legacy static slugs `achievements`, `education`, `knowledge`, `profile`, `resume`, `showcase` to corresponding HTML files in Arabic and English.
+## 4. Locale middleware and legacy URL behavior (sources: `middleware.ts`, `next.config.ts`)
+
+- Middleware: `/en` rewrites internally to `/`; `/en/:path*` rewrites to the unprefixed route and sets the English locale cookie; selected legacy English static pages and project detail pages are preserved as HTML.
+- Next.js rewrites: `/admin` to `/admin/index.html`; `/en` to `/en/index.html`; legacy static slugs `achievements`, `education`, `knowledge`, `profile`, `resume`, `showcase` to corresponding HTML files in Arabic and English.
 - Permanent project redirects consolidate known retired slugs to current project destinations and normalize `.html`/index variants.
 - Do not delete legacy HTML/CSS/JS files based on this map alone; PE-032 and PE-040 require inbound reference and external-consumer evidence first.
 
