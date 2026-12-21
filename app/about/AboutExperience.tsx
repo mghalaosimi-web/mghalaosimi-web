@@ -118,7 +118,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
    catch{setShareMessage(t.shareFailed);}
   }
  }
- return <main className="content-page ab2" dir={isEn?"ltr":"rtl"} lang={locale}>
+ return <main id="main" className="content-page ab2" dir={isEn?"ltr":"rtl"} lang={locale}>
   <div className="ab2-shell">
    <div className="ab2-eyebrow"><span>{t.eyebrow}</span><span>M.GH.AL / PROFILE 001</span></div>
    <section className="ab2-hero">
