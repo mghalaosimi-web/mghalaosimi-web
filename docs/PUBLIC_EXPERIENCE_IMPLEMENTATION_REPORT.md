@@ -190,3 +190,9 @@ The revised quality workflow on commit `546fcb8e20522632c4456031893afc685b7d5d94
 The Arabic and English homepage no longer await the optional diary query in the root page component. The query now runs in `app/diaries/HomeDiarySections.tsx`, rendered behind a localized React Suspense fallback in both home experiences. Existing diary/story components and their empty-data behavior are preserved. A static regression test was added to the integrated build and to a named CI step.
 
 **State:** Implemented; pending CI on the latest candidate and deployed/browser performance evidence (TTFB, LCP, CLS). No cache TTL, publication filtering, or API behavior was changed.
+
+## 14. Acceptance-test updates following PE-009
+
+- The route-inventory test's over-escaped navigation-group matcher was corrected; the test now also checks the English locale middleware rewrite and cookie contract.
+- The homepage structured-data acceptance test was updated to validate the new streamed `HomeDiarySections` boundary rather than expecting StoryRail to be inline in the root page source.
+- A prior CI run exposed the stale structured-data assertion; it was corrected in `fd1bcbd84629942b463131230da39335da22030a`. Latest-head CI is pending, so neither the route test nor the homepage streaming refactor is marked verified yet.
