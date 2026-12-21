@@ -244,3 +244,10 @@ Source review confirmed that these page contracts already exist and are enforced
 - **PE-013 Labs:** 17 matching Arabic/English tracks, per-track translated detail data, explicit isolation/safety boundaries, accessible modal/filter behavior and responsive acceptance capture assertions.
 - **PE-014 Research:** three bilingual research directions with distinct non-publication statuses; the publication feed queries only published articles and communicates that rule.
 - Updated the authoritative task register to reflect implementation status; latest candidate CI and visual/content review remain pending.
+
+
+## PE-021 / PE-022 — publishing and contact flow source verification
+
+- **Posts:** source inspection confirms the archive and detail queries require `status = 'Published'` and non-null publication timestamps; locale is normalized to `ar|en`, result limits are capped at 50, and bilingual alternates are emitted only when both published locale records exist.
+- **Contact:** the bilingual form validates required fields and consent, sends without ambient credentials, uses a honeypot and no-store request, and presents explicit sending/success/error feedback. Backend tests cover successful storage, consent rejection, honeypot suppression, rate limiting and unauthenticated inbox denial.
+- Updated task status to implementation complete at source/test level; live database behavior and browser/keyboard submission acceptance remain pending.
