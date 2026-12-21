@@ -36,3 +36,9 @@ assert.ok(data.includes("1785613862401.png"));
 assert.ok(data.includes("SHR-2026-HK-0144"));
 assert.ok(data.includes("3d00128b-2e0e-4c9a-9ac5-a0372aa75433"));
 console.log("Credentials Center checks passed: 33 records, data integrity, featured JSNAD, filters, standalone detail navigation, theme and responsive rules.");
+
+const detailClient = read("app/credentials/CredentialDetailClient.tsx");
+assert.ok(detailClient.includes("const file = assetUrl(entry.file)"), "Original credential file URL must remain available.");
+assert.ok(detailClient.includes("{file && <a href={file} target=\"_blank\" rel=\"noopener noreferrer\">"), "Original PDF/document must remain a direct open/download link.");
+assert.ok(detailClient.includes("onClick={() => setZoomOpen(true)}") && detailClient.includes("{zoomOpen && preview"), "Image zoom must be deferred until explicit user interaction.");
+assert.doesNotMatch(detailClient, /<iframe|<object|<embed/, "Credential detail must not embed a PDF viewer in the initial page.");
