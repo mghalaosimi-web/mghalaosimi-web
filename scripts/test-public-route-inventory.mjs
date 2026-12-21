@@ -5,6 +5,7 @@ import { resolveLocalizedAlternates } from "../lib/seo-paths.mjs";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const header = read("../app/components/SiteHeader.tsx");
 const inventory = read("../docs/PUBLIC_ROUTE_INVENTORY.md");
+const middleware = read("../middleware.ts");
 
 const primary = ["/", "/about", "/skills", "/projects", "/research", "/contact"];
 const secondary = ["/posts", "/organizations", "/institutions", "/labs", "/credentials", "/photos", "/diaries"];
@@ -60,6 +61,9 @@ for (const routeFile of routeFiles) {
 }
 
 assert.ok(inventory.includes("## 1. Route ownership"), "The source-backed route inventory must exist");
+assert.ok(middleware.includes("pathname.startsWith('/en/')"), "English prefixed routes must be handled by locale middleware");
+assert.ok(middleware.includes("NextResponse.rewrite(destination"), "English prefixed routes must rewrite to their shared locale-aware page owner");
+assert.ok(middleware.includes("setEnglishLocale("), "English rewrites must persist the locale cookie for server-rendered content");
 assert.equal(resolveLocalizedAlternates("/", "en").canonical, "/en");
 assert.equal(resolveLocalizedAlternates("/certificates", "en").canonical, "/en/credentials");
 assert.equal(resolveLocalizedAlternates("/profile", "ar").canonical, "/");
