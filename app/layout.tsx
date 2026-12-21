@@ -58,7 +58,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
   const structuredData=JSON.stringify(siteJsonLd(isEn?'en':'ar')).replace(/</g,'\\u003c');
 
   return (
-    <html lang={locale} dir={isEn?'ltr':'rtl'} data-mghal-theme="dark">
+    <html lang={locale} dir={isEn?'ltr':'rtl'} data-mghal-theme="dark" suppressHydrationWarning>
       <Script src="/assets/theme-bootstrap.js" strategy="beforeInteractive"/>
       <head>
         <link rel="stylesheet" href="/assets/design-tokens.css"/>
