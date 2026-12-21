@@ -202,3 +202,9 @@ The Arabic and English homepage no longer await the optional diary query in the 
 The dynamic sitemap now distinguishes valid empty results from an unavailable database/query dependency. The data helper returns an explicit unavailable state when no pool exists or either query fails. The route responds with retryable HTTP 503, `Cache-Control: no-store`, and `Retry-After: 300` instead of returning an empty sitemap as a successful response. Unit tests inject an absent pool and a partial query failure; the static sitemap acceptance suite asserts the route response contract.
 
 **State:** Implemented; CI verification pending. No schema, migrations, production data, published-content filters, or cache TTLs were changed.
+
+## 16. PE-002 emulated mobile swipe acceptance
+
+The About acceptance capture now additionally creates 375×812 mobile Chromium contexts with touch enabled for Arabic and English. It dispatches a horizontal touch sequence on page content, checks Home → About navigation through the locale-specific URL, then confirms a nested project detail route does not participate in page-level swipe navigation.
+
+**State:** Test implementation added; latest CI run pending. This is emulated Chromium touch coverage and does not replace physical-device/browser confirmation.
