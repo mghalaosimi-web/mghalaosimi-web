@@ -181,3 +181,16 @@ test('legacy HTML entry points have explicit permanent redirects to clean canoni
   assert.equal(redirects.get(source)?.statusCode,301,'redirect must be permanent for '+source);
  }
 });
+
+test('institutions directory exposes reciprocal Arabic and English canonical metadata',()=>{
+ const source=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
+ assert.ok(source.includes("const title = en ? 'Institutions | M.GH.AL' : 'المؤسسات | M.GH.AL'"));
+ assert.ok(source.includes("localizedAlternates('/institutions', en ? 'en' : 'ar')"));
+ const ar=resolveLocalizedAlternates('/institutions','ar');
+ const en=resolveLocalizedAlternates('/institutions','en');
+ assert.equal(ar.canonical,'/institutions');
+ assert.equal(en.canonical,'/en/institutions');
+ assert.equal(ar.languages?.en,en.canonical);
+ assert.equal(en.languages?.ar,ar.canonical);
+ assert.equal(en.languages?.['x-default'],ar.canonical);
+});
