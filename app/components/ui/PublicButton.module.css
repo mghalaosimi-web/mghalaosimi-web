@@ -1,4 +1,4 @@
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:10px;font:700 13px/1.4 inherit;text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .18s}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:10px;font:inherit;font-weight:700;font-size:13px;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .18s}
 .button:focus-visible{outline:3px solid var(--mghal-color-focus,var(--ux-accent));outline-offset:3px}
 .button:disabled{opacity:.58;cursor:not-allowed;transform:none}
 .primary{background:var(--mghal-color-gold,var(--ux-accent));border-color:var(--mghal-color-gold,var(--ux-accent));color:var(--mghal-color-bg,#0B1220)}
