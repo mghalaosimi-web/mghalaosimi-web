@@ -322,3 +322,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - Feed plan used `idx_daily_posts_created_at`, returned 19 rows and completed in 0.624 ms; detail plan used `daily_posts_slug_key` and completed in 0.050 ms for an existing slug.
 - Both plans' correlated lifecycle subquery sequential-scans the currently empty `audit_logs`; this is a growth risk, not a present latency blocker.
 - Recorded evidence and a future index evaluation recommendation in `docs/PUBLIC_DATABASE_QUERY_PLAN_AUDIT.md`. No data, schema, index or migration was changed. Growth-scale and p95/p99 evidence remain pending.
+
+
+## PE-035 — consolidated acceptance runner
+
+- Added `scripts/run-public-experience-acceptance.mjs` and `npm run accept:public-experience`.
+- The runner executes lint, typecheck and the full build/test chain in sequence, continues after individual failures, and records exit status and duration for each gate.
+- Writes a JSON summary, Markdown summary and full per-command logs under `artifacts/public-experience-acceptance/`.
+- Replaced separate lint/typecheck/build workflow steps with the consolidated runner and configured 14-day artifact upload.
+- Added a source-level contract test. The first full candidate run and uploaded evidence remain pending.
