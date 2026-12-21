@@ -7,6 +7,7 @@ const themeBootstrap=readFileSync(new URL('../public/assets/theme-bootstrap.js',
 for(const route of ['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'])assert.ok(capture.includes("'"+route+"'"),'Missing route '+route);
 assert.ok(capture.includes("width:375,height:812")&&capture.includes("width:1440,height:900"),'Baseline must include 375px and 1440px viewports.');
 assert.ok(layout.includes('strategy="beforeInteractive"')&&layout.includes('/assets/theme-bootstrap.js'),'Theme preference must bootstrap before hydration.');
+assert.ok(layout.includes('suppressHydrationWarning'),'The pre-hydration theme attribute difference must not create a React hydration warning.');
 assert.ok(themeBootstrap.includes("localStorage.getItem('mghal:theme')")&&themeBootstrap.includes("setAttribute('data-mghal-theme'"),'Theme bootstrap must safely restore only the saved theme preference.');
 assert.ok(capture.includes("await context.clearCookies()")&&capture.includes("name:'portfolio-locale',value:locale"),'Each route must receive an isolated locale cookie.');
 for(const metric of ['domContentLoadedMs','sameOriginTransferBytes','jsTransferBytes','cssTransferBytes','imageTransferBytes','firstViewportImageCount','firstViewportImageBytes','lcpMs','cls','horizontalOverflow','themeAtDomContentLoaded','themeAtFirstFrame','themeChanges'])assert.ok(capture.includes(metric),'Missing metric '+metric);
