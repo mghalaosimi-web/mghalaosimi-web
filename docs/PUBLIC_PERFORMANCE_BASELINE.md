@@ -6,7 +6,7 @@ Run with:
 PERFORMANCE_BASELINE_ORIGIN=https://mghalaosimi-web.vercel.app npm run capture:performance-baseline
 ```
 
-The Playwright capture visits 18 representative public routes in Arabic/English at 375px and 1440px with browser cache disabled. It records response status, DOMContentLoaded/load/response-start timing, resource counts and same-origin byte totals, JavaScript/CSS/image byte totals where exposed, first-viewport image count/bytes, LCP/CLS observations, and horizontal overflow.
+The Playwright capture visits 18 representative public routes in Arabic/English at 375px and 1440px with browser cache disabled. It records response status, DOMContentLoaded/load/response-start timing, resource counts and same-origin byte totals, JavaScript/CSS/image byte totals where exposed, first-viewport image count/bytes, LCP/CLS observations, horizontal overflow, and theme attribute state at DOMContentLoaded/first animation frame.
 
 The CI report is archived as `artifacts/performance-baseline.json`.
 
