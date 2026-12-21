@@ -295,3 +295,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - Removed `/organizations/edunivora` from the sitemap because that legacy path redirects to the independent `/edunivora` profile.
 - Synchronized `public/sitemap.xml` and root `sitemap.xml`.
 - Added regression assertions in the SEO alternates and sitemap suites. XML parser/deployed crawler checks remain pending.
+
+
+## PE-027 / PE-029 — client bundle and PDF delivery evidence
+
+- Added `scripts/audit-client-bundle.mjs` and `npm run audit:client-bundle`, which read Next.js build manifests, measure emitted JS chunk bytes, estimate route-associated chunk bytes and write `artifacts/client-bundle-report.json`.
+- Added `docs/PUBLIC_CLIENT_BUNDLE_INVENTORY.md` explaining measurement scope and limitations.
+- Added a post-build CI step and seven-day artifact upload for the client bundle report.
+- PDF asset byte sizes are included in the public media inventory; credential detail keeps original documents as direct links and avoids an embedded viewer in the initial route.
+- The candidate build report and real compressed browser network waterfall are pending; emitted chunk bytes must not be described as compressed transfer size.
