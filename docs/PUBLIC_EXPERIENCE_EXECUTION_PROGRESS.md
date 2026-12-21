@@ -378,3 +378,12 @@ Source review confirmed that these page contracts already exist and are enforced
 
 
 - Theme bootstrap follow-up: added `suppressHydrationWarning` to the root HTML element for the intentional pre-hydration `data-mghal-theme` preference update, and extended the theme baseline contract test to guard this behavior. Browser console verification remains pending.
+
+
+## PE-045 — About reading-flow and content-density review
+
+- Reviewed the About source structure: one shared hero, mutually exclusive professional/personal tracks, six ordered professional sections and five bilingual chronological milestones.
+- Confirmed the track selector exposes active state with `aria-pressed`, has a localized accessible label and preserves shareable `?track=journey` state.
+- Confirmed long-form content is not hidden behind arbitrary max-height or clamping; the page uses responsive typography, section headings and timeline cards.
+- Added `docs/PUBLIC_ABOUT_READING_FLOW_REVIEW.md` and expanded `test:about-cv-responsive` with hierarchy, track state and no-height-cap assertions.
+- Current-candidate 375/1440 AR/EN dark/light screenshots and manual reading/keyboard review remain pending.
