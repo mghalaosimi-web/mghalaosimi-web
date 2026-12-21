@@ -25,8 +25,10 @@ assert.ok(layout.includes('<MobileBottomNav isEn={isEn}/>'), 'The fixed mobile n
 assert.ok(mobileNav.includes("href: '/diaries'") && mobileNav.includes("href: '/credentials'") && mobileNav.includes("normalized === '/certificates'") && mobileNav.includes("href: '/projects'") && mobileNav.includes("href: '/photos'"), 'Mobile navigation must include all five required destinations.');
 assert.ok(portfolioStyles.includes('.mghal-mobile-bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:40') && portfolioStyles.includes('height:64px'), 'Mobile navigation must be fixed, high priority, and 64px tall.');
 assert.ok(portfolioStyles.includes('html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{color:#0F2958') && portfolioStyles.includes('.mghal-mobile-bottom-nav-item[aria-current=page]{color:#D4AF37'), 'Active navigation colors must adapt to dark and light themes.');
-assert.ok(!layout.includes("from 'next/script'") && !layout.includes('visitor-tracking.js') && !layout.includes('social-engagement.js'),
+assert.ok(!layout.includes('visitor-tracking.js') && !layout.includes('social-engagement.js'),
   'Legacy engagement scripts must not be injected from the server-rendered root layout.');
+assert.ok(layout.includes('<Script src="/assets/theme-bootstrap.js" strategy="beforeInteractive"/>'),
+  'The lightweight theme bootstrap must remain beforeInteractive.');
 
 // Script loading must happen after hydration, only once, and in dependency order.
 assert.ok(experience.includes("if (process.env.NODE_ENV !== 'production') return;"),
