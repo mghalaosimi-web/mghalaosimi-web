@@ -110,3 +110,10 @@
 - Added `docs/PUBLIC_ROUTE_INVENTORY.md` with observed App Router route owners, dynamic detail patterns, primary/More navigation groups, SEO locale/canonical mappings and legacy rewrite/redirect behavior.
 - Recorded known taxonomy gaps rather than treating helper mappings as proof of live route availability: `/posts` discoverability, English legacy/static route behavior, credentials/certificates compatibility and the dedicated Edunivora route.
 - PE-001 is now **IMPLEMENTED — source inventory captured**. Deployed HTTP status, redirect, canonical/hreflang and discoverability checks remain open; this is not a Verified state.
+
+## PE-005, PE-025 and PE-030 — source inventories
+
+- Added `docs/PUBLIC_CSS_CASCADE_INVENTORY.md`: root stylesheet order, linked public CSS, initial ownership map, route-specific styles, existing audits and safe consolidation gates. No stylesheet order or file was changed.
+- Added `docs/PUBLIC_API_ROUTE_DATA_INVENTORY.md`: Next catch-all request flow, methods, public endpoint families, admin delegated handler families, data sources, source-level authorization checks and runtime verification gaps.
+- PE-005, PE-025 and PE-030 are recorded as implemented at the inventory stage only. Selector dependency graph, live API method/permission matrix, query plans and deployed cache/CORS evidence remain open.
+- Quality run #2280 (`50690919921`) completed successfully on the current code candidate `e98b5f0`: all 30 pre-capture steps, integrated production build, capture groups, six evidence uploads and final aggregate gate passed. Subsequent changes in this stream are documentation-only.
