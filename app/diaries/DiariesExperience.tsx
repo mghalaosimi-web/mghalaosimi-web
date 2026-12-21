@@ -26,8 +26,8 @@ export default function DiariesExperience({posts,en=false,compact=false,hideStor
  const [liked,setLiked]=useState<Set<string>>(new Set()),[saved,setSaved]=useState<Set<string>>(new Set()),[counts,setCounts]=useState<Record<string,number>>({});
  const [storyIndex,setStoryIndex]=useState(0),[storyOpen,setStoryOpen]=useState(false),[feedback,setFeedback]=useState<Record<string,string>>({});
  useEffect(()=>{setLiked(readSet(likedKey));setSaved(readSet(savedKey))},[]);
- const localizedPosts=en?posts.filter(post=>!hasArabicScript(post.title+' '+post.body)):posts;\n const contentPosts=localizedPosts.length?localizedPosts:(en?[]:posts.length?posts:demoPosts);
- const visiblePosts=useMemo(()=>filter==="all"?contentPosts:contentPosts.filter(post=>post.tag===filter),[filter,contentPosts]);
+ const localizedPosts=en?posts.filter(post=>!hasArabicScript(post.title+' '+post.body)):posts;
+ const contentPosts=localizedPosts.length?localizedPosts:(en?[]:posts.length?posts:demoPosts);
  const diaryStories:StoryViewerItem[]=contentPosts.filter(post=>post.isStory).map(post=>({id:"diary-"+post.id,src:post.imageUrl||fallbackDiaryImage,titleAr:post.title,titleEn:post.title,altAr:post.body.slice(0,180),altEn:post.body.slice(0,180),mediaType:post.mediaType||"image",shareUrl:(en?"/en":"")+"/diaries/"+encodeURIComponent(post.slug),detailUrl:(en?"/en":"")+"/diaries/"+encodeURIComponent(post.slug)}));
  const storyItems:StoryViewerItem[]=[
   ...(diaryStories.length?diaryStories:[{id:"story-diaries",src:fallbackDiaryImage,titleAr:"يومياتي",titleEn:"My diaries",altAr:"مساحة اليوميات والتحديثات الشخصية.",altEn:"Personal diary updates.",detailUrl:"/diaries"}]),
