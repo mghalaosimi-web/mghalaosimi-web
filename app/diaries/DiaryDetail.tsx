@@ -8,7 +8,7 @@ import {getDailyPostBySlug} from '../../lib/mghal-api-runtime.mjs';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 
 export type DiaryDetailProps={params:Promise<{slug:string}>};
-type DailyPost={id:string;slug:string;title:string;body:string;tag:string;location:string|null;imageUrl:string|null;createdAt:string;mediaType?:'image'|'video';projectUrl?:string|null};
+const hasArabicScript=(value:string)=>/[\\u0600-\\u06FF]/.test(value);\ntype DailyPost={id:string;slug:string;title:string;body:string;tag:string;location:string|null;imageUrl:string|null;createdAt:string;mediaType?:'image'|'video';projectUrl?:string|null};
 
 export async function generateDiaryMetadata({params}:DiaryDetailProps,forcedLocale?:'ar'|'en'):Promise<Metadata>{
  const {slug}=await params;
