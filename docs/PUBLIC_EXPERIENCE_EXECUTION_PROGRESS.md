@@ -132,3 +132,10 @@
 - Arabic and English homepages now render the main page shell independently and wrap the dynamic diary section in React Suspense with a localized loading state.
 - Added a focused `scripts/test-home-streaming.mjs` regression and `npm run test:home-streaming`; included in the integrated build and as a separately named CI step.
 - PE-009 is **IMPLEMENTED — static/dynamic boundary changed**. CI confirmation and browser TTFB/LCP/CLS comparison remain pending. No cache policy or data freshness behavior was changed.
+
+## Route-inventory test diagnosis and correction
+
+- The separately named CI step exposed a failure in the first version of `test-public-route-inventory.mjs`: the regex for extracting both rendered navigation groups was over-escaped and therefore matched zero groups.
+- Corrected the matcher in commit `a134e5b4611e50aca36080e27bc0ae62b5daeab9`; independently evaluated the matcher against the checked-in SiteHeader source and confirmed it extracts exactly the six primary links and seven More links.
+- Added assertions for the `middleware.ts` English-prefix rewrite and locale-cookie contract in commit `3e4e3b5c131f7e2e50eab98990851c508b7ead50`.
+- The prior failure is intentionally retained in the execution history. The corrected test is pending a successful GitHub Actions run on the latest head.
