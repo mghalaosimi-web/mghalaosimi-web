@@ -200,3 +200,19 @@
 - A GitHub Actions lint run identified malformed escaping in the two SQL string literals added for dynamic sitemap retrieval.
 - Replaced those literals with template strings containing the intended SQL directly, preserving query behavior and parameter-free static sitemap reads.
 - The corrective commit is present; CI on the corrected head is queued and has not yet verified the fix.
+
+
+## PE-003 — public shell ownership contract
+
+- Added `docs/PUBLIC_SHELL_OWNERSHIP_CONTRACT.md` defining the observed ownership of the server root layout, primary/secondary header navigation, delayed site enhancements, and mobile bottom navigation.
+- Added `scripts/test-public-shell-contract.mjs` and registered `test:public-shell-contract` in the build chain and Next.js quality workflow.
+- Static contract coverage checks locale-aware server markup, skip link, one-time shell composition, six-route swipe boundary, delayed enhancement setup, service worker registration, reading progress cleanup hooks, and mobile navigation target/current-page semantics.
+- Browser route smoke, keyboard/screen-reader checks and physical touch-device acceptance remain pending.
+
+## PE-032 / PE-040 — public asset dependency inventory
+
+- Added `scripts/audit-public-asset-references.mjs` and `npm run audit:public-assets`.
+- The scanner enumerates public files and emits a machine-readable graph of detected local references, unresolved paths, unreferenced files and external HTTP(S) URLs with source owners.
+- Added `docs/PUBLIC_ASSET_DEPENDENCY_INVENTORY.md` with scope limits and a no-delete-without-proof retention policy.
+- Registered the scanner in the build chain and CI workflow.
+- The scan is source-level only: dynamic paths, database/CMS content and external inbound links still require runtime/external evidence. No public asset was deleted or renamed.
