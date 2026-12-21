@@ -358,3 +358,11 @@ Source review confirmed that these page contracts already exist and are enforced
 - The report includes each violation's rule ID, impact, help URL and affected node targets; the JSON artifact is retained for 14 days.
 - Added a source-level test for route/theme/viewport coverage and documented manual-review limitations.
 - This is an automated baseline of the currently deployed site, not proof of WCAG conformance. Latest scan, violation remediation, keyboard, screen-reader, modal, zoom and reduced-motion checks remain pending.
+
+
+## PE-044 — first-viewport media payload instrumentation
+
+- Extended the deployed performance capture to include Next.js optimized `/_next/image` resources in total image transfer bytes.
+- Added first-viewport image count and transfer-byte measurements for each route/locale/theme/viewport combination.
+- The public media inventory separately records original image/PDF byte sizes and dimensions; originals remain unchanged and credential files remain direct links.
+- Added contract assertions and updated the baseline specification. First report, image derivative visual review and PDF transfer journey remain pending.
