@@ -220,3 +220,9 @@ Added a backend Node test that exercises the public media route through the API 
 The bilingual route matrix now asserts computed brand primitives for every captured route, locale, theme and viewport. It expects the approved dark navy/blue/gold values and the approved light navy/blue/gold values. This closes the gap between source-level token scans and actual browser-resolved root token values.
 
 **State:** Implemented; latest CI pending. Full component contrast, selector collision and manual visual parity review remain open.
+
+## 19. PE-005 CSS cascade regression
+
+A read-only CSS cascade contract test now enforces the five root App Router stylesheet imports in their documented order, the two linked public stylesheet order, stylesheet existence and local @import resolution. It runs in the integrated build and as a separately named CI step.
+
+**State:** Implemented; CI pending. This is not a selector-level duplicate/conflict graph and does not authorize stylesheet consolidation.
