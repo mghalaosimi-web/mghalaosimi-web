@@ -179,3 +179,10 @@
 - Extended the bilingual content Playwright matrix to read the browser-computed brand primitives from the document root on every route.
 - The test now asserts the approved dark values (navy #0B1220, blue #315A85, gold #D4AF37) and light values (navy #0F2958, blue #1E3A8A, gold #E5850A) across 9 routes × 2 locales × 2 themes × 3 viewports.
 - PE-004 is **IMPLEMENTED — computed token assertions added; latest CI pending**. This validates primitive resolution, not every component's contrast or all legacy selector overrides.
+
+## PE-005 — CSS cascade regression gate
+
+- Added scripts/test-css-cascade-inventory.mjs and npm run test:css-cascade-inventory.
+- The test asserts the exact five root App Router CSS import order, the two linked public stylesheet order, existence of each stylesheet, and resolution of local @import dependencies.
+- Added the test to the integrated build and as a named GitHub Actions step.
+- PE-005 is IMPLEMENTED — root load-order/local-import regression covered; selector-level ownership/conflict graph and any consolidation remain open.
