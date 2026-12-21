@@ -14,6 +14,7 @@ assert.ok(header.includes("الرئيسية") && header.includes("التواصل
 assert.match(page, /searchParams\?:Promise<\{track\?:string\}>/, "About route must accept the shareable track query");
 assert.match(page, /params\.track==='journey'\?'personal':'professional'/, "track=journey must server-render the personal journey");
 assert.match(about, /initialTrack:Track/, "About component must accept the server-selected track");
+assert.match(about, /<main id="main" className="content-page ab2"/, "About must expose the shared main landmark for skip links and mobile page navigation.");
 assert.match(about, /window\.history\.pushState\(\{track:next\}/, "Track selection must update the shareable URL");
 assert.match(about, /searchParams\.set\("track","journey"\)/, "Personal journey selection must create ?track=journey");
 assert.match(about, /track==="professional"\?\(/, "Professional and personal content must be mutually exclusive");
