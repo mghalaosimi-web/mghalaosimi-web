@@ -35,6 +35,8 @@ jobs:
         run: npm run test:css-cascade-inventory
       - name: Verify public shell ownership contract
         run: npm run test:public-shell-contract
+      - name: Verify public content freshness and visibility policy
+        run: npm run test:public-content-freshness
       - name: Audit public asset dependency graph
         run: npm run audit:public-assets
       - name: Inventory public media sizes and dimensions
