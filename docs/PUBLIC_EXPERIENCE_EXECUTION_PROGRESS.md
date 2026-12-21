@@ -117,3 +117,10 @@
 - Added `docs/PUBLIC_API_ROUTE_DATA_INVENTORY.md`: Next catch-all request flow, methods, public endpoint families, admin delegated handler families, data sources, source-level authorization checks and runtime verification gaps.
 - PE-005, PE-025 and PE-030 are recorded as implemented at the inventory stage only. Selector dependency graph, live API method/permission matrix, query plans and deployed cache/CORS evidence remain open.
 - Quality run #2280 (`50690919921`) completed successfully on the current code candidate `e98b5f0`: all 30 pre-capture steps, integrated production build, capture groups, six evidence uploads and final aggregate gate passed. Subsequent changes in this stream are documentation-only.
+
+## Additional implementation — route regression and API test coverage
+
+- Added `scripts/test-public-route-inventory.mjs` and `npm run test:public-route-inventory`. It checks route-owner files, the exact six primary and seven More navigation destinations, the swipe allow-list, and key canonical mappings.
+- Added the route inventory test to the integrated `npm run build` chain and as a separately named GitHub Actions step so failures are diagnosable.
+- Expanded `test:api-runtime` to include all nine existing backend Node test files, including admin RBAC, exact-origin CORS, contact API, health, worker proxy, PostgreSQL compatibility and SQL adapter suites. No new test cases or admin behavior changes were introduced in this expansion; existing suites are now included in the standard quality command.
+- Latest workflow candidates for the new route/API test scope are queued/running. The earlier candidate run #2311 reported a failure in the aggregate `Run npm run build` step; job logs were unavailable from GitHub at inspection time. The separately named route-inventory step was added afterward to isolate the exact failing assertion on the next run. Do not treat this test change as passed until a run on the latest head completes successfully.
