@@ -47,6 +47,8 @@ jobs:
       - run: npm run test:certificate-pages
       - run: npm run test:project-pages
       - run: npm run test:navigation
+      - name: Verify public route inventory and navigation contract
+        run: npm run test:public-route-inventory
       - run: npm run test:search
       - run: npm --prefix mghal-backend ci --no-audit --no-fund
       - run: npm --prefix mghal-backend audit --omit=dev --audit-level=moderate
