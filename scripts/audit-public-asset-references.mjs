@@ -1,10 +1,9 @@
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = process.cwd();
 const ignored = new Set(['.git', '.next', 'node_modules', 'dist', 'build', 'coverage', '.vercel']);
 const sourceExtensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.css', '.scss', '.html', '.md', '.mdx', '.json']);
-const publicRoot = path.join(root, 'public');
 const sourceRoots = ['app', 'components', 'lib', 'scripts', 'data', 'public', 'docs'];
 const files = [];
 const publicFiles = [];
