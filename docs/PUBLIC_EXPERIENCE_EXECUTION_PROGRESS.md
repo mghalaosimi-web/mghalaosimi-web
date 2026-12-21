@@ -387,3 +387,13 @@ Source review confirmed that these page contracts already exist and are enforced
 - Confirmed long-form content is not hidden behind arbitrary max-height or clamping; the page uses responsive typography, section headings and timeline cards.
 - Added `docs/PUBLIC_ABOUT_READING_FLOW_REVIEW.md` and expanded `test:about-cv-responsive` with hierarchy, track state and no-height-cap assertions.
 - Current-candidate 375/1440 AR/EN dark/light screenshots and manual reading/keyboard review remain pending.
+
+
+## PE-045 — About reading flow and content-density improvements
+
+- Preserved the six-section professional/academic track and five-milestone personal journey as mutually exclusive content tracks; no arbitrary page-height cap or truncation was introduced.
+- Added a compact, horizontally scrollable in-page navigator for all six professional sections in Arabic and English.
+- Added stable section fragment IDs, visible keyboard focus styling and sticky-header scroll offsets.
+- Extended the About/CV regression suite to assert all six navigation targets and responsive overflow behavior.
+- Updated `docs/PUBLIC_ABOUT_READING_FLOW_REVIEW.md` with the navigation and reading-flow decisions.
+- Latest candidate screenshots and manual keyboard/screen-reader review remain pending.
