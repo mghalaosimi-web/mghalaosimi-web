@@ -286,3 +286,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - The test asserts dynamic Diaries/Posts routes, parameterized bounded reads, archived diary exclusion, published-only article queries, locale isolation and API `no-store` defaults.
 - No schema, migration, TTL or production data was changed.
 - Live read-after-write verification, deployed headers, DB query plans and latency measurements remain pending.
+
+
+## PE-033 — canonical sitemap and route parity
+
+- Added shared localized canonical mappings for `/posts` and the independent `/edunivora` route.
+- Added Arabic/English sitemap entries and reciprocal `ar`, `en`, and `x-default` links for Posts, Institutions and EduNivora.
+- Removed `/organizations/edunivora` from the sitemap because that legacy path redirects to the independent `/edunivora` profile.
+- Synchronized `public/sitemap.xml` and root `sitemap.xml`.
+- Added regression assertions in the SEO alternates and sitemap suites. XML parser/deployed crawler checks remain pending.
