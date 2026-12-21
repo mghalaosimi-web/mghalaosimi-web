@@ -173,3 +173,9 @@
 - The test exercises the public media API handler and verifies the documented one-day cache header, nosniff and sandbox CSP headers, public/unlisted visibility filter, active lifecycle filter, and linkage to published project/article/certificate/identity/achievement content.
 - A media record excluded by the eligibility query returns the same 404 response as a missing asset.
 - PE-037 is IMPLEMENTED — handler-level lifecycle/cache contract tests added; CI pending. CDN purge/invalidation, replacement immutability and browser cache behavior remain unverified.
+
+## PE-004 — computed theme-token acceptance
+
+- Extended the bilingual content Playwright matrix to read the browser-computed brand primitives from the document root on every route.
+- The test now asserts the approved dark values (navy #0B1220, blue #315A85, gold #D4AF37) and light values (navy #0F2958, blue #1E3A8A, gold #E5850A) across 9 routes × 2 locales × 2 themes × 3 viewports.
+- PE-004 is **IMPLEMENTED — computed token assertions added; latest CI pending**. This validates primitive resolution, not every component's contrast or all legacy selector overrides.
