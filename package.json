@@ -25,6 +25,7 @@
     "test:public-content-freshness": "node scripts/test-public-content-freshness.mjs",
     "audit:public-assets": "node scripts/audit-public-asset-references.mjs",
     "audit:media-assets": "node scripts/audit-public-media-assets.mjs",
+    "audit:client-bundle": "node scripts/audit-client-bundle.mjs",
     "audit:design": "node scripts/audit-design.mjs",
     "test:search": "node scripts/test-search-palette.mjs",
     "test:security-headers": "node scripts/test-security-headers.mjs",
