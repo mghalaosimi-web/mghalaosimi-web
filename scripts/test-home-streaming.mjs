@@ -9,9 +9,9 @@ const styles = read("../app/home.css");
 
 assert.ok(!arabicPage.includes("getDailyPosts"), "The root page must not await the optional diary database query");
 assert.match(arabicPage, /<Suspense fallback={<HomeDiarySectionsFallback locale="ar" \/>}>[\s\S]*?<HomeDiarySections locale="ar" \/>[\s\S]*?<\/Suspense>/, "Arabic homepage must stream its dynamic diary section behind Suspense");
-assert.ok(!englishPage.includes("posts}:{posts:"), "English homepage must not receive a pre-fetched diary payload");
+assert.match(englishPage, /export default function HomePageEnglish\(\)/, "English homepage must not receive a pre-fetched diary payload");
 assert.match(englishPage, /<Suspense fallback={<HomeDiarySectionsFallback locale="en" \/>}>[\s\S]*?<HomeDiarySections locale="en" \/>[\s\S]*?<\/Suspense>/, "English homepage must stream its dynamic diary section behind Suspense");
 assert.match(dynamicSections, /await getDailyPosts\(50\)/, "The optional data query must remain inside the suspended server component");
+assert.ok(dynamicSections.includes("<DiariesExperience posts={posts}"), "The suspended section must preserve the existing diary component and its empty-data fallback");
 assert.ok(styles.includes(".home-dynamic-loading"), "A bounded loading fallback must be styled");
-assert.ok(dynamicSections.includes("posts.length"), "The component must preserve the existing diary component's empty-data fallback behavior indirectly via posts");
 console.log("Homepage streaming contract passed for Arabic and English shells.");
