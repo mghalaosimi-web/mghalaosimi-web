@@ -64,9 +64,16 @@ jobs:
       - run: npm run test:search
       - run: npm --prefix mghal-backend ci --no-audit --no-fund
       - run: npm --prefix mghal-backend audit --omit=dev --audit-level=moderate
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
+      - name: Run consolidated public experience acceptance
+        run: npm run accept:public-experience
+      - name: Upload consolidated acceptance logs and summary
+        if: always() && hashFiles('artifacts/public-experience-acceptance/summary.json') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-public-experience-acceptance
+          path: artifacts/public-experience-acceptance/
+          if-no-files-found: error
+          retention-days: 14
       - name: Inventory Next.js client bundle sizes
         run: npm run audit:client-bundle
       - name: Upload client bundle inventory
