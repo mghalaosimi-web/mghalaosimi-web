@@ -5,7 +5,7 @@ const docs=readFileSync(new URL('../docs/PUBLIC_PERFORMANCE_BASELINE.md',import.
 for(const route of ['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'])assert.ok(capture.includes("'"+route+"'"),'Missing route '+route);
 assert.ok(capture.includes("width:375,height:812")&&capture.includes("width:1440,height:900"),'Baseline must include 375px and 1440px viewports.');
 assert.ok(capture.includes("await context.clearCookies()")&&capture.includes("name:'portfolio-locale',value:locale"),'Each route must receive an isolated locale cookie.');
-for(const metric of ['domContentLoadedMs','sameOriginTransferBytes','jsTransferBytes','cssTransferBytes','imageTransferBytes','lcpMs','cls','horizontalOverflow'])assert.ok(capture.includes(metric),'Missing metric '+metric);
+for(const metric of ['domContentLoadedMs','sameOriginTransferBytes','jsTransferBytes','cssTransferBytes','imageTransferBytes','firstViewportImageCount','firstViewportImageBytes','lcpMs','cls','horizontalOverflow'])assert.ok(capture.includes(metric),'Missing metric '+metric);
 assert.ok(capture.includes("artifacts/performance-baseline.json"),'Baseline report must be archived as a JSON artifact.');
 assert.ok(docs.includes('not field Core Web Vitals')&&docs.includes('not necessarily the deployed production commit'),'Measurement limits must be explicit.');
 console.log('Performance baseline contract passed: route matrix, locale isolation, responsive viewports, browser metrics and evidence caveats.');
