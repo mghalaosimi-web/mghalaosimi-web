@@ -10,6 +10,9 @@ try{
  for(const viewport of viewports){
   const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},isMobile:viewport.isMobile,hasTouch:viewport.hasTouch});
   for(const route of routes){
+   await context.clearCookies();
+   const locale=route==='/en'||route.startsWith('/en/')?'en':'ar';
+   await context.addCookies([{name:'portfolio-locale',value:locale,url:origin+'/'}]);
    const page=await context.newPage();
    await page.setCacheEnabled(false);
    await page.addInitScript(()=>{
