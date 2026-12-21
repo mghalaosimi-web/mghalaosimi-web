@@ -18,7 +18,7 @@ assert.ok(primaryFilter, "Primary navigation filter must remain explicit");
 const primaryFilterLinks = [...primaryFilter[1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
 assert.deepEqual(primaryFilterLinks, primary, "Primary navigation must contain exactly the six documented routes");
 
-const menuFilters = [...header.matchAll(/links\\.filter\\(\\(item\\) => \\[([^\\]]+)\\]\\.includes\\(item\\.href\\)\\)\\.map\\(\\(item\\) => \\{/g)];
+const menuFilters = [...header.matchAll(/links\.filter\(\(item\) => \[([^\]]+)\]\.includes\(item\.href\)\)\.map\(\(item\) => \{/g)];
 assert.equal(menuFilters.length, 2, "Header must render exactly two explicit navigation groups");
 const secondaryFilterLinks = [...menuFilters[1][1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
 assert.deepEqual(secondaryFilterLinks, secondary, "More navigation must contain exactly the seven documented destinations");
