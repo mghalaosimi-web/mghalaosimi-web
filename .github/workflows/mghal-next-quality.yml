@@ -67,6 +67,15 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Inventory Next.js client bundle sizes
+        run: npm run audit:client-bundle
+      - name: Upload client bundle inventory
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-client-bundle-inventory
+          path: artifacts/client-bundle-report.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Install Chromium for mobile acceptance captures
         id: install_chromium
         if: always()
