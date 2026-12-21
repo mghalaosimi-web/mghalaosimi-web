@@ -14,7 +14,9 @@ try{
    const locale=route==='/en'||route.startsWith('/en/')?'en':'ar';
    await context.addCookies([{name:'portfolio-locale',value:locale,url:origin+'/'}]);
    const page=await context.newPage();
-   await page.setCacheEnabled(false);
+   const cdpSession=await context.newCDPSession(page);
+   await cdpSession.send('Network.enable');
+   await cdpSession.send('Network.setCacheDisabled',{cacheDisabled:true});
    await page.addInitScript(()=>{
     window.__mghalVitals={lcp:null,cls:0};
     window.__mghalThemeAudit={initialTheme:null,firstFrameTheme:null,changes:[]};
@@ -64,6 +66,7 @@ try{
     };
    }).catch(e=>({evaluationError:String(e)}));
    results.push({route,viewport:viewport.name,url:origin+route,status:responseStatus,error,elapsedMs:Date.now()-started,...metrics});
+   await cdpSession.detach();
    await page.close();
   }
   await context.close();
