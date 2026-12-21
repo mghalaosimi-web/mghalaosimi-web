@@ -194,3 +194,19 @@ test('institutions directory exposes reciprocal Arabic and English canonical met
  assert.equal(en.languages?.ar,ar.canonical);
  assert.equal(en.languages?.['x-default'],ar.canonical);
 });
+
+test('credential detail routes canonicalize to the single credentials archive in both locales',()=>{
+ const credentials=readFileSync(new URL('../app/credentials/[slug]/page.tsx',import.meta.url),'utf8');
+ const legacy=readFileSync(new URL('../app/certificates/[slug]/page.tsx',import.meta.url),'utf8');
+ assert.ok(credentials.includes('localizedAlternates(`/credentials/${entry.slug}`, en ? "en" : "ar")'));
+ assert.ok(legacy.includes('const canonicalPath = `/credentials/${entry.slug}`;'));
+ for(const slug of ['cisco-introduction-to-cybersecurity','openjs-nodejs-services-development']){
+  const ar=resolveLocalizedAlternates('/credentials/'+slug,'ar');
+  const en=resolveLocalizedAlternates('/certificates/'+slug,'en');
+  assert.equal(ar.canonical,'/credentials/'+slug);
+  assert.equal(en.canonical,'/en/credentials/'+slug);
+  assert.equal(ar.languages?.en,en.canonical);
+  assert.equal(en.languages?.ar,ar.canonical);
+  assert.equal(ar.languages?.['x-default'],ar.canonical);
+ }
+});
