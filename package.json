@@ -28,6 +28,7 @@
     "audit:client-bundle": "node scripts/audit-client-bundle.mjs",
     "capture:performance-baseline": "node scripts/capture-performance-baseline.mjs",
     "test:performance-baseline-contract": "node scripts/test-performance-baseline-contract.mjs",
+    "accept:public-experience": "node scripts/run-public-experience-acceptance.mjs",
     "audit:design": "node scripts/audit-design.mjs",
     "test:search": "node scripts/test-search-palette.mjs",
     "test:security-headers": "node scripts/test-security-headers.mjs",
