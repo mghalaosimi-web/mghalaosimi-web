@@ -225,3 +225,11 @@
 - Extended `resolveLocalizedAlternates` to recognize both current and legacy credential detail paths and return the same reciprocal Arabic/English pair plus `x-default`.
 - Added regression coverage for current and compatibility credential detail paths.
 - CI and deployed URL inspection remain pending; no certificate records or source documents were changed.
+
+
+## PE-017 — organization and institution entity taxonomy
+
+- Added `docs/PUBLIC_ENTITY_TAXONOMY.md` to distinguish organizations, educational institutions, independent collaborative initiatives, and products/projects.
+- Recorded the existing source-backed boundaries: the two M.GH.AL organizations remain in the organization registry; EduNivora remains an independent collaboration; Al-Manar remains an educational institution; products remain products rather than organizations.
+- Extended `scripts/test-organizations.mjs` to guard against classifying EduNivora as an M.GH.AL organization and to preserve the independent-initiative and institutional wording.
+- CI and content review evidence remain pending.
