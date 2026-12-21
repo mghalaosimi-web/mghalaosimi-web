@@ -131,7 +131,9 @@ try{
     const expectedAboutPath=locale.id==='en'?'/en/about':'/about';
     await page.waitForURL(url=>url.pathname===expectedAboutPath,{timeout:5000});
     assert.equal(new URL(page.url()).pathname,expectedAboutPath,locale.id+' primary page swipe must navigate from Home to About');
-    assert.equal(await page.locator('main#main').count(),1,'About destination must render after the swipe');
+    const aboutMain=page.locator('main#main');
+    await aboutMain.waitFor({state:'visible',timeout:10000});
+    assert.equal(await aboutMain.count(),1,'About destination must render after the swipe');
     console.log('Verified emulated mobile page swipe:',locale.id,'Home → About');
 
     await page.goto(baseURL+'/projects/waynah',{waitUntil:'networkidle'});
