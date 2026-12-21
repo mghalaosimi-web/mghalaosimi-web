@@ -259,3 +259,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - **Credential documents:** confirmed originals remain direct open/download links; the credential detail page does not embed an iframe/object/PDF viewer, and image zoom opens only after user interaction.
 - Added regression assertions to `test:credentials-center` for the direct original-file link, deferred image zoom and absence of an embedded document viewer.
 - Updated the task register. Browser keyboard/focus checks, screenshot review and bundle/network evidence remain pending.
+
+
+## PE-019 / PE-028 — public media inventory and responsive policy
+
+- Added `scripts/audit-public-media-assets.mjs` and `npm run audit:media-assets`; the script reports every public image/vector/icon/PDF, byte size and dimensions for PNG/JPEG/GIF/SVG/common WebP headers, plus the largest assets.
+- Added `docs/PUBLIC_MEDIA_INVENTORY_AND_POLICY.md` documenting Next Image sizing, lazy-loading expectations, source retention, PDF direct-download behavior and derivative review safeguards.
+- Added the media inventory command to the production build chain and CI workflow.
+- Extended the photo gallery regression test to require locale-specific alt text, responsive `sizes`, and non-priority thumbnails.
+- The generated inventory and latest CI are pending; browser transfer sizes, LCP/CLS, external/database media and derivative CDN behavior remain unmeasured.
