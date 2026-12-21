@@ -31,6 +31,8 @@ jobs:
       - run: npm run test:certificates
       - run: npm run audit:profile
       - run: npm run audit:design
+      - name: Verify public CSS cascade inventory
+        run: npm run test:css-cascade-inventory
       - run: npm run audit:pwa
       - run: npm run test:api-runtime
       - run: npm run test:security-headers
