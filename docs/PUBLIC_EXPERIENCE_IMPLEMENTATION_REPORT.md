@@ -176,3 +176,11 @@ Quality run \`50689996488\` (run #2265) completed with **success** on commit \`8
 ## PE-046 normal-path verification — run #2277
 
 The revised quality workflow on commit `546fcb8e20522632c4456031893afc685b7d5d94` completed successfully in run `50690302564` (run #2277). The new prerequisite IDs, independent capture groups, conditional evidence checks, six artifact uploads and final aggregate gate all reported success. This verifies the successful path. A deliberately failing capture fixture was not injected, so the workflow's continue-after-failure behavior remains without fault-injection evidence.
+
+## 12. Source inventories added after quality run #2277
+
+- `docs/PUBLIC_ROUTE_INVENTORY.md` records the observed route owners, dynamic route patterns, primary/More navigation groups, locale mappings and legacy rewrite/redirect behavior. PE-001 is implemented at source-inventory level; deployed route parity remains open.
+- `docs/PUBLIC_CSS_CASCADE_INVENTORY.md` records the exact root CSS import/link order and an initial ownership map. PE-005 is implemented at inventory level; no CSS consolidation or reorder was performed.
+- `docs/PUBLIC_API_ROUTE_DATA_INVENTORY.md` maps the catch-all request flow, public/admin endpoint families, methods, source-level auth/permission gates and data tables. PE-025/PE-030 are implemented at source-inventory level; runtime permission/method/CORS/cache tests remain open.
+- Quality run #2280 (`50690919921`) completed successfully after the prior report update. All 30 pre-capture steps, integrated build, browser capture groups, six artifact uploads and final aggregate gate passed. The run's code candidate was `e98b5f04699e12010a1b6d4d9aa7d2d3cd47ebfe`; subsequent commits in this stream update documentation only.
+- The source inventories do not certify deployment behavior and do not authorize schema, migration, admin, authentication, permission, cache-policy or asset-removal changes.
