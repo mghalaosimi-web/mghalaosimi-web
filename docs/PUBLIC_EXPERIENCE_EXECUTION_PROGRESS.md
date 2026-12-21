@@ -186,3 +186,17 @@
 - The test asserts the exact five root App Router CSS import order, the two linked public stylesheet order, existence of each stylesheet, and resolution of local @import dependencies.
 - Added the test to the integrated build and as a named GitHub Actions step.
 - PE-005 is IMPLEMENTED — root load-order/local-import regression covered; selector-level ownership/conflict graph and any consolidation remain open.
+
+
+## PE-043 — institutions locale metadata and canonical mapping
+
+- Confirmed `app/institutions/page.tsx` already derives English/Arabic title and description from the resolved locale cookie.
+- Added `/institutions` to the shared localized route registry so both locales expose reciprocal canonical and hreflang alternates, including `x-default`.
+- Added a regression test for the English title contract and both canonical/alternate mappings.
+- Implementation is committed; latest-head CI and deployed response inspection remain pending.
+
+## Sitemap query syntax correction
+
+- A GitHub Actions lint run identified malformed escaping in the two SQL string literals added for dynamic sitemap retrieval.
+- Replaced those literals with template strings containing the intended SQL directly, preserving query behavior and parameter-free static sitemap reads.
+- The corrective commit is present; CI on the corrected head is queued and has not yet verified the fix.
