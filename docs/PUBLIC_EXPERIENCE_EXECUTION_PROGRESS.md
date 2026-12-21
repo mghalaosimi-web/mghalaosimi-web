@@ -124,3 +124,11 @@
 - Added the route inventory test to the integrated `npm run build` chain and as a separately named GitHub Actions step so failures are diagnosable.
 - Expanded `test:api-runtime` to include all nine existing backend Node test files, including admin RBAC, exact-origin CORS, contact API, health, worker proxy, PostgreSQL compatibility and SQL adapter suites. No new test cases or admin behavior changes were introduced in this expansion; existing suites are now included in the standard quality command.
 - Latest workflow candidates for the new route/API test scope are queued/running. The earlier candidate run #2311 reported a failure in the aggregate `Run npm run build` step; job logs were unavailable from GitHub at inspection time. The separately named route-inventory step was added afterward to isolate the exact failing assertion on the next run. Do not treat this test change as passed until a run on the latest head completes successfully.
+
+## PE-009 — homepage static/dynamic separation
+
+- Removed the optional `getDailyPosts(50)` database query from the root page's critical render path.
+- Added `app/diaries/HomeDiarySections.tsx` as a suspended server component that owns the query and renders the existing StoryRail/DiariesExperience components.
+- Arabic and English homepages now render the main page shell independently and wrap the dynamic diary section in React Suspense with a localized loading state.
+- Added a focused `scripts/test-home-streaming.mjs` regression and `npm run test:home-streaming`; included in the integrated build and as a separately named CI step.
+- PE-009 is **IMPLEMENTED — static/dynamic boundary changed**. CI confirmation and browser TTFB/LCP/CLS comparison remain pending. No cache policy or data freshness behavior was changed.
