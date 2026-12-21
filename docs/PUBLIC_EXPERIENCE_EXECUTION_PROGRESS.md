@@ -331,3 +331,13 @@ Source review confirmed that these page contracts already exist and are enforced
 - Writes a JSON summary, Markdown summary and full per-command logs under `artifacts/public-experience-acceptance/`.
 - Replaced separate lint/typecheck/build workflow steps with the consolidated runner and configured 14-day artifact upload.
 - Added a source-level contract test. The first full candidate run and uploaded evidence remain pending.
+
+
+## PE-006 / PE-007 — reusable UI primitives and form contracts
+
+- Added `PublicButton` with primary/secondary/quiet/danger variants, three sizes, focus-visible, disabled and loading semantics.
+- Added `PublicCard` with surface/raised/outline/muted variants and semantic element selection.
+- Added `PublicField` and `PublicTextarea` with generated IDs, associated labels, optional hint/error descriptions and `aria-invalid`.
+- Migrated the bilingual ContactForm inputs, textarea and submit button to the shared primitives, and wrapped its secure panel with PublicCard.
+- Added `PUBLIC_COMPONENT_VARIANT_CONTRACT.md` and `test:public-ui-primitives` to the build chain.
+- Other page-specific cards and the existing photo/story and credential dialogs have not been forcibly unified; broader adoption and manual keyboard/focus verification remain pending.
