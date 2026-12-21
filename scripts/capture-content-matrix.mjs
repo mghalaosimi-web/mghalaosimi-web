@@ -46,12 +46,22 @@ try{
             width:document.documentElement.clientWidth,
             scrollWidth:document.documentElement.scrollWidth,
             direction:document.documentElement.dir,
-            language:document.documentElement.lang
+            language:document.documentElement.lang,
+            brandTokens:{
+              navy:getComputedStyle(document.documentElement).getPropertyValue('--mghal-brand-navy').trim().toUpperCase(),
+              blue:getComputedStyle(document.documentElement).getPropertyValue('--mghal-brand-blue').trim().toUpperCase(),
+              gold:getComputedStyle(document.documentElement).getPropertyValue('--mghal-brand-gold').trim().toUpperCase()
+            }
           }));
           assert.ok(metrics.scrollWidth<=metrics.width+1,
             locale+'/'+theme+'/'+viewport.id+' '+path+' horizontal overflow: '+JSON.stringify(metrics));
           assert.equal(metrics.language,locale,'Document language mismatch for '+path);
           assert.equal(metrics.direction,locale==='ar'?'rtl':'ltr','Document direction mismatch for '+path);
+          const expectedBrandTokens=theme==='dark'
+            ?{navy:'#0B1220',blue:'#315A85',gold:'#D4AF37'}
+            :{navy:'#0F2958',blue:'#1E3A8A',gold:'#E5850A'};
+          assert.deepEqual(metrics.brandTokens,expectedBrandTokens,
+            locale+'/'+theme+'/'+viewport.id+' '+path+' computed brand token mismatch: '+JSON.stringify(metrics.brandTokens));
           const brokenImages=await page.evaluate(()=>Array.from(document.images)
             .filter(image=>image.complete&&image.naturalWidth===0)
             .map(image=>({src:image.currentSrc||image.src,alt:image.alt})));
