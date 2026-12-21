@@ -349,3 +349,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - Recorded shared shell owners and the rule that reusable primitives standardize interaction/surface behavior without forcing all routes into one layout.
 - Added `test:public-page-template-map` to verify route owners and shared shell boundaries in the build chain.
 - Broad template migration and before/after visual review remain pending; page-specific compositions are intentionally preserved.
+
+
+## PE-024 — automated WCAG accessibility baseline
+
+- Added `scripts/capture-accessibility-audit.mjs` using Playwright + axe-core.
+- CI audits 14 public route variants across Arabic/English, dark/light themes and 375/1440 viewports (56 combinations), applying WCAG 2.0/2.1/2.2 A/AA rule tags.
+- The report includes each violation's rule ID, impact, help URL and affected node targets; the JSON artifact is retained for 14 days.
+- Added a source-level test for route/theme/viewport coverage and documented manual-review limitations.
+- This is an automated baseline of the currently deployed site, not proof of WCAG conformance. Latest scan, violation remediation, keyboard, screen-reader, modal, zoom and reduced-motion checks remain pending.
