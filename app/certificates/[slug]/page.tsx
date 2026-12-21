@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const title = en ? entry.nameEn : entry.name;
   const description = en ? entry.descriptionEn : entry.description;
-  const canonicalPath = `/certificates/${entry.slug}`;
+  const canonicalPath = `/credentials/${entry.slug}`;
   const canonical = en ? `/en${canonicalPath}` : canonicalPath;
   return { title: `${title} | Certificate`, description, alternates: localizedAlternates(canonicalPath, en ? "en" : "ar"), openGraph: { type: "article", url: `${siteUrl}${canonical}`, title, description, siteName: "M.GH.AL" }, robots: { index: true, follow: true } };
 }
