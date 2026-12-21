@@ -1,3 +1,5 @@
+import {Suspense} from 'react';
+import HomeDiarySections, {HomeDiarySectionsFallback} from './diaries/HomeDiarySections';
 import SiteEditorialDepth from './components/SiteEditorialDepth';
 import EcosystemOrganizations from './components/EcosystemOrganizations';
 import InstitutionsSection from './components/InstitutionsSection';
@@ -7,8 +9,6 @@ import {ArrowUpRight,Code2,GraduationCap,Layers3,Github,Linkedin,Award,MessageCi
 import {projects} from '../data/projects';
 import {credentials} from '../lib/credentials-data';
 import {credlySkillsWallet} from '../lib/credly-skills-wallet';
-import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
-import StoryRail from './diaries/StoryRail';
 
 const disciplines=[
  {number:'01',title:'Software Engineering',text:'Designing and building maintainable applications with clear architecture, reliable APIs, and attention to code quality.'},
@@ -20,7 +20,7 @@ const skillGroups=[
  {title:'Web Development',detail:'JavaScript · TypeScript · React · Next.js · Node.js'},
  {title:'Data & Systems',detail:'PostgreSQL · SQLite · Prisma · Firebase · Supabase · Docker'}
 ];
-export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
+export default function HomePageEnglish(){
  const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>{
   const project=projects.find(item=>item.slug===slug);
   return project?[project]:[];
@@ -93,8 +93,9 @@ export default function HomePageEnglish({posts}:{posts:DailyPost[]}){
    <div><p className="hv-kicker">LEARNING / VALIDATION</p><h2 id="credentials-title">Continuous learning,<em> documented progress.</em></h2><p>Information Technology bachelor’s studies at Al-Manar College for Science and Technology, supported by documented technical credentials.</p><p>The catalog contains {credentials.length} records: {credentials.filter(item=>item.provider==='Cisco').length} Cisco digital badges, {credentials.filter(item=>item.provider==='Edraak').length} Edraak course certificates, {credentials.filter(item=>item.provider==='EMC').length} Shiraa completion certificates, and {credentials.filter(item=>item.provider==='OpenJS').length} OpenJS professional credential. The separate Credly Skills Wallet lists {credlySkillsWallet.length} skills.</p></div>
    <Link href="/credentials" className="hv-button hv-button-ghost">Credentials & Education <ArrowUpRight size={16}/></Link>
   </section>
-  <StoryRail en posts={posts}/>
-  <DiariesExperience posts={posts} compact en hideStories/>
+  <Suspense fallback={<HomeDiarySectionsFallback locale="en" />}>
+   <HomeDiarySections locale="en" />
+  </Suspense>
   <SiteEditorialDepth section="home" locale={'en'}/>
   <section className="hv-contact" aria-labelledby="contact-title">
    <div className="hv-contact-orbit" aria-hidden="true"/>
