@@ -166,3 +166,10 @@
 - The check dispatches a horizontal swipe on the page content and expects Home → About navigation using the locale-appropriate public URL.
 - It also verifies that the same gesture on a nested project detail does not trigger page-level navigation.
 - This is emulated mobile browser coverage, not physical-device confirmation. The capture step and latest CI run are pending.
+
+## PE-037 — public media lifecycle acceptance
+
+- Added mghal-backend/node/tests/public-media-lifecycle.node-test.mjs to the backend API runtime suite.
+- The test exercises the public media API handler and verifies the documented one-day cache header, nosniff and sandbox CSP headers, public/unlisted visibility filter, active lifecycle filter, and linkage to published project/article/certificate/identity/achievement content.
+- A media record excluded by the eligibility query returns the same 404 response as a missing asset.
+- PE-037 is IMPLEMENTED — handler-level lifecycle/cache contract tests added; CI pending. CDN purge/invalidation, replacement immutability and browser cache behavior remain unverified.
