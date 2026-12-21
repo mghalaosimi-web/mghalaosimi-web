@@ -112,6 +112,42 @@ try{
     await context.close();
   }
 
+  for(const locale of locales){
+    const context=await browser.newContext({viewport:{width:375,height:812},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+    await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
+    const page=await context.newPage();
+    await page.goto(baseURL+'/',{waitUntil:'networkidle'});
+    await page.locator('main#main').waitFor({state:'visible'});
+    const startX=locale.id==='ar'?120:220;
+    const endX=locale.id==='ar'?220:120;
+    await page.evaluate(({startX,endX})=>{
+      const target=document.querySelector('main#main');
+      if(!target||typeof Touch==='undefined'||typeof TouchEvent==='undefined')throw new Error('Synthetic touch events are unavailable in this Chromium context.');
+      const start=new Touch({identifier:101,target,clientX:startX,clientY:360});
+      const finish=new Touch({identifier:101,target,clientX:endX,clientY:362});
+      target.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[start],targetTouches:[start],changedTouches:[start]}));
+      target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],targetTouches:[],changedTouches:[finish]}));
+    },{startX,endX});
+    await page.waitForURL(url=>url.pathname==='/about',{timeout:5000});
+    assert.equal(new URL(page.url()).pathname,'/about',locale.id+' primary page swipe must navigate from Home to About');
+    assert.equal(await page.locator('main#main').count(),1,'About destination must render after the swipe');
+    console.log('Verified emulated mobile page swipe:',locale.id,'Home → About');
+
+    await page.goto(baseURL+'/projects/waynah',{waitUntil:'networkidle'});
+    const nestedUrl=page.url();
+    await page.evaluate(({startX,endX})=>{
+      const target=document.querySelector('main#main');
+      if(!target)return;
+      const start=new Touch({identifier:102,target,clientX:startX,clientY:360});
+      const finish=new Touch({identifier:102,target,clientX:endX,clientY:362});
+      target.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[start],targetTouches:[start],changedTouches:[start]}));
+      target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],targetTouches:[],changedTouches:[finish]}));
+    },{startX,endX});
+    await page.waitForTimeout(250);
+    assert.equal(page.url(),nestedUrl,locale.id+' nested project details must not participate in page swipes');
+    await context.close();
+  }
+
   const cvContext=await browser.newContext({viewport:{width:1440,height:1050},deviceScaleFactor:1});
   const cv=await cvContext.newPage();
   await cv.goto(baseURL+'/resume.html',{waitUntil:'networkidle'});
