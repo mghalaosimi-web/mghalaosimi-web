@@ -1,0 +1,89 @@
+# Public Route Inventory — M.GH.AL
+
+**Snapshot:** `feat/public-experience-two-day-plan-2026-12-20`  
+**Purpose:** Source-backed inventory for PE-001. This is a route and canonicalization inventory, not a claim that every localized URL is currently implemented or returns 200 in production.
+
+## 1. Route ownership
+
+| Visitor-facing route | Source owner | Route class | Navigation group | Notes |
+|---|---|---|---|---|
+| `/` | `app/page.tsx` | Static entry / dynamic content composition | Primary | Official homepage; no standalone `/profile` route is intended. |
+| `/about` | `app/about/page.tsx` | Static editorial | Primary | About experience and biography tabs. |
+| `/skills` | `app/skills/page.tsx` | Static interactive explorer | Primary | Evidence-led skill taxonomy. |
+| `/projects` | `app/projects/page.tsx` | Directory | Primary | Project center. |
+| `/projects/:slug` | `app/projects/[slug]/page.tsx` | Dynamic detail | Primary-context | Slug detail route. |
+| `/research` | `app/research/page.tsx` | Editorial / publication states | Primary | Must distinguish proposed vs published work. |
+| `/contact` | `app/contact/page.tsx` | Form / contact | Primary | Contact flow. |
+| `/posts` | `app/posts/page.tsx` | Dynamic listing | Secondary (not in header More today) | Not one of the seven current More destinations. |
+| `/posts/:slug` | `app/posts/[slug]/page.tsx` | Dynamic detail | Secondary | Article content; locale parity needs verification. |
+| `/organizations` | `app/organizations/page.tsx` | Directory | More | Organization directory. |
+| `/organizations/:slug` | `app/organizations/[slug]/page.tsx` | Dynamic detail | More | Canonical alternate helper currently specializes two approved organization slugs. |
+| `/organizations/edunivora` | `app/organizations/edunivora/page.tsx` | Dedicated detail | More | Dedicated route takes precedence for this path. |
+| `/institutions` | `app/institutions/page.tsx` | Directory | More | Separate from organizations; do not imply accreditation/affiliation. |
+| `/labs` | `app/labs/page.tsx` | Interactive experiments | More | Experimental work, not production project status. |
+| `/credentials` | `app/credentials/page.tsx` | Credential archive | More | Current archive owner. |
+| `/credentials/:slug` | `app/credentials/[slug]/page.tsx` | Dynamic detail | More | Credential detail. |
+| `/certificates` | `app/certificates/page.tsx` | Compatibility route | Legacy alias | SEO helper maps to `/credentials`; verify redirect/canonical behavior before removal. |
+| `/certificates/:slug` | `app/certificates/[slug]/page.tsx` | Compatibility detail | Legacy alias | Keep until inbound references are proven migrated. |
+| `/photos` | `app/photos/page.tsx` | Gallery | More | Original assets must be retained. |
+| `/diaries` | `app/diaries/page.tsx` | Dynamic journal | More | Freshness/publication visibility needs API verification. |
+| `/diaries/:slug` | `app/diaries/[slug]/page.tsx` | Dynamic detail | More | Locale-aware detail. |
+
+## 2. Navigation contract (source: `app/components/SiteHeader.tsx`)
+
+### Primary navigation — six destinations
+1. `/`
+2. `/about`
+3. `/skills`
+4. `/projects`
+5. `/research`
+6. `/contact`
+
+Page-swipe navigation is intentionally restricted to this exact sequence. Nested project/detail pages do not participate in page-swipe routing.
+
+### More disclosure — seven destinations
+1. `/posts`
+2. `/organizations`
+3. `/institutions`
+4. `/labs`
+5. `/credentials`
+6. `/photos`
+7. `/diaries`
+
+The header source does not currently include `/certificates` or `/posts` detail paths as top-level menu entries. The footer links include a subset of the main destinations and selected supporting routes.
+
+## 3. Localization and canonicalization (source: `lib/seo-paths.mjs`)
+
+The SEO helper explicitly declares Arabic/English pairs for:
+- Home, About, Projects, Skills, Research, Contact, Labs, Credentials, Photos, Diaries and Organizations.
+- Legacy static slugs: achievements, certificates (mapped to credentials), education, knowledge, resume and showcase.
+- Dynamic project details and diary details.
+- Two approved organization detail slugs: `alaosimi-business-systems` and `alaosimi-education-technology`.
+- Retired `/profile` canonicalizes to the official homepage.
+
+**Important gap:** a canonical/hreflang mapping is not proof of a corresponding route implementation. The observed `app/en` tree contains English project routes and an English Diaries detail directory; the other English paths are served/expected through legacy static HTML and/or locale-aware source components. Their real HTTP status, redirect chain, canonical tags and content language must be checked on a deployed candidate before this inventory is treated as complete.
+
+## 4. Legacy URL behavior (source: `next.config.ts`)
+
+- Rewrites: `/admin` to `/admin/index.html`; `/en` to `/en/index.html`; legacy static slugs `achievements`, `education`, `knowledge`, `profile`, `resume`, `showcase` to corresponding HTML files in Arabic and English.
+- Permanent project redirects consolidate known retired slugs to current project destinations and normalize `.html`/index variants.
+- Do not delete legacy HTML/CSS/JS files based on this map alone; PE-032 and PE-040 require inbound reference and external-consumer evidence first.
+
+## 5. Known route-taxonomy risks requiring follow-up
+
+1. `/posts` and `/posts/:slug` are implemented but not in the current More navigation list.
+2. The SEO helper emits localized paths for a broader route set than the visible `app/en` route tree alone establishes. Confirm static HTML rewrites and locale-cookie behavior for every pair.
+3. `/certificates` remains a route family while canonical mapping points at `/credentials`; preserve compatibility until redirects, backlinks and sitemap parity are verified.
+4. `/organizations/edunivora` has a dedicated route while the generic organization detail route also exists. Confirm route precedence and canonical handling.
+5. Dynamic detail routes (posts, projects, diaries, credentials, certificates, organizations) need separate 200/404, language, canonical and sitemap checks.
+
+## 6. Acceptance checklist for PE-001
+
+- [x] Source route-page inventory captured for all observed top-level app route families and known dynamic detail patterns.
+- [x] Primary vs More navigation destinations documented from the header source.
+- [x] Explicit SEO locale/canonical mappings and legacy rewrite/redirect rules recorded.
+- [ ] Deployed route matrix checked for HTTP status, redirect chain, canonical and reciprocal hreflang.
+- [ ] Every intended secondary route has an intentional discoverability path (header, footer, contextual link or sitemap).
+- [ ] No orphaned route, unexpected duplicate canonical, or localized 404 remains.
+
+**PE-001 state:** source inventory implemented; deployed route/SEO parity and discoverability validation remain open. Do not mark the task fully verified until the unchecked acceptance items have evidence.
