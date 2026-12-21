@@ -29,7 +29,7 @@ export default async function InstitutionsPage() {
         <span className="mghal-ip-index">01 / {t('مؤسسة ومبادرة مشتركة مستقلة','INDEPENDENT JOINT INSTITUTION & INITIATIVE')}</span>
         <h2>Endlover — {t('مؤسسة مشتركة','Joint Institution')}</h2>
         <p>{t('Endlover مؤسسة ومبادرة مشتركة بين محمد غالب العصيمي وعرفات الكاملي. تُعرض هنا في مقدمة دليل المؤسسات بصفتها كيانًا تعاونيًا مستقلاً، مع الحفاظ على هويتها المشتركة وعدم إدراجها ضمن المنظمات التقنية أو فروع منظومة M.GH.AL.','Endlover is a joint institution and initiative between Mohammed Ghaleb Alaosimi and Arfat Alkamali. It is presented first in this institutional directory as an independent collaboration, preserving its shared identity and keeping it separate from the technology organizations directory and M.GH.AL branches.')}</p>
-        <div className="mghal-ip-links"><a href="https://www.facebook.com/share/p/158YT1tDRPW/" target="_blank" rel="noopener noreferrer"><span>{t('الرابط التعريفي المقدم للمؤسسة','Supplied institutional reference')}</span><ExternalLink size={17}/></a><a href="https://www.facebook.com/share/19vRcWj8LD/" target="_blank" rel="noopener noreferrer"><span>{t('رابط النشاط الأكاديمي المقدم','Supplied academic activity reference')}</span><ExternalLink size={17}/></a></div>
+        <div className="mghal-ip-links"><a href="https://www.facebook.com/share/p/158YT1tDRPW/" target="_blank" rel="noopener noreferrer"><span>{t('الرابط التعريفي المقدم للمؤسسة','Supplied institutional reference')}</span><ExternalLink size={17}/></a></div>
       </section>
       <section className="mghal-ip-section" id="edunivora">
         <span className="mghal-ip-index">02 / {t('مبادرة مستقلة','INDEPENDENT INITIATIVE')}</span>
@@ -49,6 +49,7 @@ export default async function InstitutionsPage() {
         <article><span>ROR IDENTIFIER</span><strong>00fnphk74</strong></article>
       </section>
       <section className="mghal-ip-links">
+        <a href="https://www.facebook.com/share/19vRcWj8LD/" target="_blank" rel="noopener noreferrer"><span>{t('توثيق نشاط أكاديمي للكلية','College academic activity post')}</span><ExternalLink size={17}/></a>
         <a href="https://mus.edu.ye/" target="_blank" rel="noopener noreferrer"><span>{t('الموقع الرسمي للكلية','Official college website')}</span><ExternalLink size={17}/></a>
         <a href="https://ror.org/00fnphk74" target="_blank" rel="noopener noreferrer"><span>Research Organization Registry (ROR)</span><ExternalLink size={17}/></a>
       </section>
