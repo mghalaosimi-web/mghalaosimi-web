@@ -139,3 +139,9 @@
 - Corrected the matcher in commit `a134e5b4611e50aca36080e27bc0ae62b5daeab9`; independently evaluated the matcher against the checked-in SiteHeader source and confirmed it extracts exactly the six primary links and seven More links.
 - Added assertions for the `middleware.ts` English-prefix rewrite and locale-cookie contract in commit `3e4e3b5c131f7e2e50eab98990851c508b7ead50`.
 - The prior failure is intentionally retained in the execution history. The corrected test is pending a successful GitHub Actions run on the latest head.
+
+## PE-009 acceptance test reconciliation
+
+- The first integrated run after the homepage streaming refactor exposed a stale assertion in `scripts/test-structured-data.mjs`: it expected StoryRail to be rendered inline by the root page rather than through the new `HomeDiarySections` boundary.
+- Updated the acceptance test to assert the streamed component is present after the credentials summary for both locales. No production behavior was reverted.
+- Correction committed as `fd1bcbd84629942b463131230da39335da22030a`. A successful CI run on the latest head is still required.
