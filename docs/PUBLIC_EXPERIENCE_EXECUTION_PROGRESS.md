@@ -304,3 +304,12 @@ Source review confirmed that these page contracts already exist and are enforced
 - Added a post-build CI step and seven-day artifact upload for the client bundle report.
 - PDF asset byte sizes are included in the public media inventory; credential detail keeps original documents as direct links and avoids an embedded viewer in the initial route.
 - The candidate build report and real compressed browser network waterfall are pending; emitted chunk bytes must not be described as compressed transfer size.
+
+
+## PE-026 — deployed public performance baseline
+
+- Added `scripts/capture-performance-baseline.mjs` and `npm run capture:performance-baseline`.
+- The Playwright capture covers 18 public route variants (Arabic/English) at 375px and 1440px, with browser cache disabled.
+- Captures response status, navigation timings, same-origin resource counts/bytes, JS/CSS/image byte estimates, LCP/CLS observations and horizontal overflow.
+- Added `docs/PUBLIC_PERFORMANCE_BASELINE.md`, a CI capture step and seven-day artifact retention.
+- This is a single-pass deployed lab baseline, not field Core Web Vitals; the first artifact and repeatability review remain pending.
