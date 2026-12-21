@@ -4,6 +4,7 @@ import ContactPageEnglish from './ContactPageEnglish';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 import {ArrowLeft,ArrowUpLeft,ArrowUpRight,BrainCircuit,Code2,Github,GraduationCap,Instagram,Layers3,Linkedin,LockKeyhole,Mail,MessageSquareText,Microscope,ShieldCheck,Video,MessageCircle,Phone} from 'lucide-react';
 import ContactForm from '../../components/ContactForm';
+import PublicCard from '../components/ui/PublicCard';
 import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import EcosystemOrganizations from '../components/EcosystemOrganizations';
 import styles from './contact.module.css';
@@ -79,7 +80,7 @@ function ContactPageArabic(){
     <div className={styles.privacyNote}><LockKeyhole size={17}/><span><b>خصوصية وأمان</b><small>لا نطلب صلاحية الوصول إلى بريدك أو ملفاتك. تُحفظ الرسالة في صندوق تواصل آمن داخل قاعدة البيانات، ولا يطّلع عليها إلا المخولون في لوحة الإدارة.</small></span></div>
     <div className={styles.messageTopics}><span><Code2 size={14}/> Software Engineering</span><span><Layers3 size={14}/> Enterprise Systems</span><span><BrainCircuit size={14}/> Applied AI</span><span><Microscope size={14}/> Research</span></div>
    </div>
-   <div className={styles.formPanel}><div className={styles.formPanelHead}><span>CONTACT FORM</span><span><i/> SECURE INBOX</span></div><ContactForm locale="ar"/></div>
+   <PublicCard as="div" variant="surface" className={styles.formPanel}><div className={styles.formPanelHead}><span>CONTACT FORM</span><span><i/> SECURE INBOX</span></div><ContactForm locale="ar"/></PublicCard>
   </section>
 
   <SiteEditorialDepth section="contact" locale="ar"/>
