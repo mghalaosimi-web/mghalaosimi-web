@@ -196,3 +196,9 @@ The Arabic and English homepage no longer await the optional diary query in the 
 - The route-inventory test's over-escaped navigation-group matcher was corrected; the test now also checks the English locale middleware rewrite and cookie contract.
 - The homepage structured-data acceptance test was updated to validate the new streamed `HomeDiarySections` boundary rather than expecting StoryRail to be inline in the root page source.
 - A prior CI run exposed the stale structured-data assertion; it was corrected in `fd1bcbd84629942b463131230da39335da22030a`. Latest-head CI is pending, so neither the route test nor the homepage streaming refactor is marked verified yet.
+
+## 15. PE-039 dynamic sitemap reliability
+
+The dynamic sitemap now distinguishes valid empty results from an unavailable database/query dependency. The data helper returns an explicit unavailable state when no pool exists or either query fails. The route responds with retryable HTTP 503, `Cache-Control: no-store`, and `Retry-After: 300` instead of returning an empty sitemap as a successful response. Unit tests inject an absent pool and a partial query failure; the static sitemap acceptance suite asserts the route response contract.
+
+**State:** Implemented; CI verification pending. No schema, migrations, production data, published-content filters, or cache TTLs were changed.
