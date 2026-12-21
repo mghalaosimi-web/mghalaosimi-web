@@ -226,3 +226,20 @@ The bilingual route matrix now asserts computed brand primitives for every captu
 A read-only CSS cascade contract test now enforces the five root App Router stylesheet imports in their documented order, the two linked public stylesheet order, stylesheet existence and local @import resolution. It runs in the integrated build and as a separately named CI step.
 
 **State:** Implemented; CI pending. This is not a selector-level duplicate/conflict graph and does not authorize stylesheet consolidation.
+
+
+## Latest implementation ledger — 2026-12-21
+
+The authoritative task register now records 44 IMPLEMENTED, 1 VERIFIED and 1 BLOCKED (46 total; no Planned tasks). These are implementation labels, not a statement that all verification gates have passed.
+
+Additional source changes included in the latest candidate:
+- Public shell ownership contract and automated source regression.
+- Public asset dependency graph scanner and asset-retention policy; no assets were deleted.
+- Shared localized canonical/hreflang behavior for credential detail routes and legacy certificate detail paths.
+- Public entity taxonomy separating organizations, educational institutions, independent collaborations and projects.
+- About professional-track section navigator across six sections, with responsive horizontal scrolling, visible keyboard focus and sticky-header anchor offset.
+- Regression assertions for the About section navigation and existing responsive CV/track behavior.
+
+Latest candidate SHA: `52de3446e7e65bbe9a02b5cb0b2e65962772eaab`.
+
+Latest-head quality workflow is queued. Do not claim a successful build, test suite, deployed crawl, full accessibility conformance, physical-device acceptance, or release readiness until the corresponding evidence is attached and reviewed. PR #206 remains Draft, open, unmerged and undeployed. The single blocked task still requires authoritative source evidence before classifying Endlover more specifically.
