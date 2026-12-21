@@ -107,3 +107,6 @@
 
 /* Clear, evidence-based project lifecycle labels on the homepage. */
 .home-v2 .hv-project-status{display:inline-block;margin:7px 0 9px;color:var(--hv-cyan);font-size:11px;line-height:1.6;font-weight:700}
+
+/* The optional live diary rail streams after the static homepage shell. */
+.home-dynamic-loading{min-height:180px;display:grid;place-items:center;margin:28px auto;padding:28px 20px;border-block:1px solid var(--mghal-dark-border);color:var(--mghal-dark-muted);font-size:13px;text-align:center}
