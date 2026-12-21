@@ -151,3 +151,7 @@ assert.ok(adminJs.includes("/api/admin/diaries?limit=50") && adminJs.includes("r
 assert.ok(storyRail.includes("const localizedPosts=en?posts.filter(post=>!hasArabicScript(post.title+' '+post.body)):posts"), 'English story rail must suppress database posts without reviewed English copy.');
 assert.ok(client.includes("const localizedPosts=en?posts.filter(post=>!hasArabicScript(post.title+' '+post.body)):posts"), 'English diary feed must suppress unsupported Arabic-only post text.');
 assert.ok(client.includes("(en?[]:posts.length?posts:demoPosts)"), 'English diary feed must not fall back to Arabic demo content when no reviewed English posts exist.');
+
+const diaryDetailSource = read('app/diaries/DiaryDetail.tsx');
+assert.ok(diaryDetailSource.includes("if(en&&hasArabicScript(title+' '+post.body))return {title:'Diary not available in English',robots:{index:false,follow:false}}"), 'Arabic-only diary content must not be indexed as English.');
+assert.ok(diaryDetailSource.includes("if(en&&hasArabicScript(post.title+' '+post.body))notFound()"), 'English diary detail must not render untranslated Arabic content.');
