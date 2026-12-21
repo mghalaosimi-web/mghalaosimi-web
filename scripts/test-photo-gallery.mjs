@@ -32,3 +32,6 @@ assert.doesNotMatch(about,/src="\/assets\/images\/mghal-profile-primary\.jpg"/,'
 assert.match(viewer,/e\.key===\"Tab\"/,'Story viewer must keep keyboard focus inside the modal');
 assert.match(viewer,/e\.key===\"Escape\"/,'Story viewer must close with Escape');
 console.log('Photo gallery tests passed: gallery inventory, locale metadata, tabs, reactions, StoryViewer keyboard focus containment and focus restoration.');
+
+assert.ok(client.includes('<Image src={photo.src} alt={en?photo.altEn:photo.altAr} fill sizes="(max-width:640px) 50vw,(max-width:1000px) 33vw,260px"/>'), 'Gallery images must use responsive Next Image sizing and locale-specific alt text.');
+assert.doesNotMatch(client, /priority\s*\/?\s*>/, 'Non-critical gallery thumbnails must remain lazy by default.');
