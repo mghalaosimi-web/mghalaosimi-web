@@ -14,7 +14,10 @@ for (const route of routes) {
 }
 assert.ok(header.includes("aria-current={active ? 'page' : undefined}"), "The active route must be exposed accessibly.");
 assert.ok(header.includes('className="mghal-nav-more"'), "Secondary destinations must be grouped behind the More disclosure.");
-assert.ok(header.includes("['/posts', '/organizations', '/institutions', '/labs', '/credentials', '/photos', '/diaries']"), "Every secondary destination must remain available in the grouped menu.");
+assert.ok(header.includes("const moreRoutes = ['/contact', '/skills', '/labs'];"), "Only Contact, Skills, and Labs belong in More.");
+assert.ok(header.includes("onClick={() => setMoreOpen(false)}"), "Selecting a More destination must close the dropdown.");
+assert.ok(header.includes("document.addEventListener('pointerdown', closeOnOutside)"), "The More dropdown must close on outside pointer interaction.");
+assert.ok(header.includes("event.key === 'Escape'"), "The More dropdown must close with Escape.");
 assert.ok(header.includes("data-active={links.some("), "The grouped menu must indicate when a secondary destination is active.");
 
 assert.ok(header.includes("useRouter"), "Swipe navigation must use Next.js client routing.");
@@ -81,7 +84,7 @@ assert.ok(legacyCss.includes("touch-action:pan-x"), "Legacy navigation must supp
 assert.ok(legacyCss.includes("prefers-reduced-motion:reduce"), "Legacy navigation must respect reduced motion.");
 assert.ok(legacyCss.includes(".site-menu-button") && legacyCss.includes("display:none!important"), "The expanding mobile menu must remain disabled.");
 
-assert.ok(header.includes("const swipeLinks = links.filter((item) => ['/', '/about', '/skills', '/projects', '/research', '/contact'].includes(item.href));"), "Page swipes must be restricted to the six primary destinations, not hidden More-menu routes.");
+assert.ok(header.includes("const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));"), "Page swipes must follow the seven primary destinations only.");
 const routeDeclarations = header.match(/const links = \[([\s\S]*?)\n\];/)?.[1] ?? "";
 const primaryRouteOrder = [...routeDeclarations.matchAll(/\{\s*href:\s*'([^']+)'/g)].map((match) => match[1]).slice(0, 6);
 assert.deepEqual(primaryRouteOrder, ["/", "/about", "/skills", "/projects", "/research", "/contact"], "The route declaration order must match the six visible primary navigation destinations.");
@@ -89,4 +92,10 @@ assert.ok(header.includes("const currentIndex = swipeLinks.findIndex((item) => l
 assert.ok(header.includes("router.push(swipeLinks[nextIndex].href)"), "Swipe navigation must never route through the secondary disclosure destinations.");
 assert.ok(header.includes("pathname === '/en' || pathname === '/en/'") && header.includes("pathname.startsWith('/en/')"), "English rewrite paths must normalize to their canonical route before active navigation renders.");
 assert.ok(header.includes("window.getComputedStyle(ancestor)") && header.includes("ancestor.scrollWidth > ancestor.clientWidth + 1"), "Nested horizontal scrollers must not be intercepted by page-swipe navigation.");
-console.log("Next.js navigation tests passed: 9 routes, sticky horizontal rail, RTL/LTR swipe, control guards, edge gestures, and shared brand tokens.");
+const bottom = readFileSync(new URL("../app/components/MobileBottomNav.tsx", import.meta.url), "utf8");
+assert.ok(bottom.includes("{ href: '/diaries'"), "Daily navigation must expose Diaries.");
+assert.ok(bottom.includes("{ href: '/posts'"), "Daily navigation must expose Posts.");
+assert.ok(bottom.includes("{ href: '/photos'"), "Daily navigation must expose Photos.");
+assert.ok(bottom.includes("is-coming-soon") && bottom.includes("حساب الزائر"), "Visitor account must be clearly marked unavailable until a real account route exists.");
+assert.ok(!bottom.includes("href: '/visitor'"), "The navigation must not link to a non-existent visitor route.");
+console.log("Navigation tests passed: seven primary routes, three More routes, daily destinations, visitor placeholder, RTL/LTR, and responsive shell.");
