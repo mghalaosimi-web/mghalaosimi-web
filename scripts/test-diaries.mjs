@@ -17,6 +17,7 @@ const client = read("app/diaries/DiariesExperience.tsx");
 const home = read("app/page.tsx");
 const homeEn = read("app/HomePageEnglish.tsx");
 const header = read("app/components/SiteHeader.tsx");
+const mobile = read("app/components/MobileBottomNav.tsx");
 const layout = read("app/layout.tsx");
 const admin = read("public/admin/index.html");
 const adminJs = read("public/assets/admin.js");
@@ -69,19 +70,19 @@ assert.match(projectMigration, /ADD COLUMN IF NOT EXISTS project_slug TEXT/);
 assert.match(projectMigration, /CREATE TABLE IF NOT EXISTS public.follower_project_follows/);
 assert.ok(api.includes("follower_project_follows") && api.includes("/api/public/project-follows"));
 const homeDiarySections = read("app/diaries/HomeDiarySections.tsx");
-assert.ok(home.includes("<Suspense fallback={<HomeDiarySectionsFallback locale=\"ar\" />}>") && home.includes("<HomeDiarySections locale=\"ar\" />"), "Arabic homepage must stream diary sections behind a Suspense boundary");
-assert.ok(homeEn.includes("<Suspense fallback={<HomeDiarySectionsFallback locale=\"en\" />}>") && homeEn.includes("<HomeDiarySections locale=\"en\" />"), "English homepage must stream diary sections behind a Suspense boundary");
+assert.ok(home.includes("<Suspense fallback={<HomeDiarySectionsFallback locale=\\"ar\\" />}>") && home.includes("<HomeDiarySections locale=\\"ar\\" />"), "Arabic homepage must stream diary sections behind a Suspense boundary");
+assert.ok(homeEn.includes("<Suspense fallback={<HomeDiarySectionsFallback locale=\\"en\\" />}>") && homeEn.includes("<HomeDiarySections locale=\\"en\\" />"), "English homepage must stream diary sections behind a Suspense boundary");
 assert.ok(homeDiarySections.includes("<StoryRail posts={posts} en={en} />"), "shared streamed homepage sections must render the localized story rail");
 assert.ok(homeDiarySections.includes("<DiariesExperience posts={posts} compact en={en} hideStories />"), "shared streamed homepage sections must render the compact diary experience");
 assert.ok(homeDiarySections.includes("getDailyPosts(50)"), "diary data must load inside the streamed server component");
 assert.ok(social.includes("positionHomeEngagement"), "home follow and like widgets must sit before the diary rail");
-assert.ok(header.includes("href: '/diaries'"));
+assert.ok(mobile.includes("href: '/diaries'"), "diaries must remain reachable from the bottom navigation");
 assert.ok(layout.includes("'/en/diaries':'/diaries'"));
 assert.ok(admin.includes('data-view="diaries"'));
 assert.ok(adminJs.includes("if(name==='diaries')"));
-assert.ok(adminJs.includes("name=\"mediaType\""));
-assert.ok(adminJs.includes("name=\"isReel\""));
-assert.ok(adminJs.includes("name=\"projectUrl\""));
+assert.ok(adminJs.includes('name="mediaType"'));
+assert.ok(adminJs.includes('name="isReel"'));
+assert.ok(adminJs.includes('name="projectUrl"'));
 assert.ok(adminJs.includes("api('/api/diaries',{method:'POST'"));
 assert.ok(adminJs.includes("method:'PATCH'"), "admin diary editor must send PATCH updates");
 assert.ok(adminJs.includes("diary-cancel"), "admin diary editor must allow cancelling an edit");
@@ -114,10 +115,9 @@ assert.match(portfolioStyles, /\.mghal-diaries-page\s+\.mghal-diary-tabs\s*\{[^}
 
 console.log("Daily diaries checks passed: additive migration, parameterized API, protected publishing, SSR SEO, stories, filters, home integration, admin form, and bilingual sitemap.");
 
-
 assert.ok(api.includes('diaryEditMatch&&method==="PATCH"'),"diary editing must require the authenticated admin route");
 assert.ok(api.includes('can("content.write")'),"diary editing must enforce content.write");
-assert.ok(api.includes('UPDATE daily_posts d SET'),"diary editing must update the canonical PostgreSQL row");
+assert.ok(api.includes("UPDATE daily_posts d SET"),"diary editing must update the canonical PostgreSQL row");
 assert.ok(api.includes("FOR UPDATE")&&api.includes("to_jsonb(b)::text")&&api.includes("to_jsonb(u)::text"),"diary update and before/after audit snapshots must be atomic");
 assert.ok(api.includes('diaryRevisionsMatch&&method==="GET"'),"diary revision history must have a dedicated API route");
 assert.ok(api.includes('diaryLifecycleMatch&&method==="POST"'),"diary archive and restore must use a protected lifecycle route");
@@ -130,7 +130,6 @@ assert.ok(api.includes('requestedStatus=url.searchParams.get("status")') && api.
 assert.ok(api.includes('requestedSort==="newest"?"created_at DESC,id DESC":requestedSort==="oldest"'),"admin diary sorting must use an allowlisted order map");
 assert.ok(adminJs.includes('id="diary-filters"') && adminJs.includes('name="status"') && adminJs.includes('name="sort"'),"admin diary UI must expose search, lifecycle, and ordering controls");
 
-
 assert.ok(adminJs.includes("form.dataset.editId"),"diary editing must keep the selected record ID in the form state");
 assert.ok(adminJs.includes("form.elements.slug.disabled=true"),"diary editing must keep the canonical slug immutable");
 assert.ok(adminJs.includes("method:'PATCH'"),"diary editing must submit a PATCH request");
@@ -138,7 +137,6 @@ assert.ok(adminJs.includes("حفظ التعديلات"),"admin diary editor must
 assert.ok(adminJs.includes("سجل التعديلات")&&adminJs.includes("/revisions"),"admin diary editor must expose revision history");
 
 assert.ok(api.includes("INSERT INTO audit_logs")&&api.includes("to_jsonb(created)::text"),"diary publishing must write an atomic audit event");
-
 
 assert.ok(api.includes('diaryLifecycleMatch&&method==="POST"'), "diary archive and restore must use the protected lifecycle route");
 assert.ok(api.includes("action IN ('archive','restore')"), "public diary reads must exclude archived records");
