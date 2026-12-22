@@ -145,7 +145,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
         <div className="mghal-nav-more" ref={moreRef}>
-          <button type="button" className="mghal-nav-more-trigger" aria-expanded={moreOpen} aria-haspopup="true"
+          <button type="button" className="mghal-nav-more-trigger" data-active={moreRoutes.some((route) => localePathname === route || localePathname.startsWith(route + '/'))} aria-expanded={moreOpen} aria-haspopup="true"
             onClick={() => setMoreOpen((open) => !open)}>
             {isEn ? 'More' : 'المزيد'}
           </button>
