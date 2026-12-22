@@ -86,8 +86,8 @@ assert.ok(legacyCss.includes(".site-menu-button") && legacyCss.includes("display
 
 assert.ok(header.includes("const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));"), "Page swipes must follow the seven primary destinations only.");
 const routeDeclarations = header.match(/const links = \[([\s\S]*?)\n\];/)?.[1] ?? "";
-const primaryRouteOrder = [...routeDeclarations.matchAll(/\{\s*href:\s*'([^']+)'/g)].map((match) => match[1]).slice(0, 6);
-assert.deepEqual(primaryRouteOrder, ["/", "/about", "/skills", "/projects", "/research", "/contact"], "The route declaration order must match the six visible primary navigation destinations.");
+const primaryRouteOrder = [...routeDeclarations.matchAll(/\{\s*href:\s*'([^']+)'/g)].map((match) => match[1]).slice(0, 7);
+assert.deepEqual(primaryRouteOrder, ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research"], "The route declaration order must match the seven visible primary navigation destinations.");
 assert.ok(header.includes("const currentIndex = swipeLinks.findIndex((item) => localePathname === item.href)"), "Page swipes must use the normalized route and primary route order so English rewrites retain predictable navigation.");
 assert.ok(header.includes("router.push(swipeLinks[nextIndex].href)"), "Swipe navigation must never route through the secondary disclosure destinations.");
 assert.ok(header.includes("pathname === '/en' || pathname === '/en/'") && header.includes("pathname.startsWith('/en/')"), "English rewrite paths must normalize to their canonical route before active navigation renders.");
