@@ -85,7 +85,7 @@ try{
   await context.close();
  }
 }finally{await browser.close();server?.kill('SIGTERM')}
-const report={generatedAt:new Date().toISOString(),targetOrigin:origin,sourceCommit:process.env.GITHUB_SHA||null,environment:'deployed public site; read-only browser measurement',limitations:['Lab data from one CI runner and one pass; repeat for stable comparison.','Transfer sizes are browser-reported and may be zero for cross-origin resources without timing/size exposure.','LCP/CLS observers capture the page lifecycle available during the 1.2s post-DOMContentLoaded observation window; not field Core Web Vitals.','INP, CrUX, CPU/network throttling and authenticated journeys are not measured.'],routes,viewports:viewports.map(({name,width,height})=>({name,width,height})),results};
+const report={generatedAt:new Date().toISOString(),targetOrigin:origin,sourceCommit:process.env.GITHUB_SHA||null,environment:localServer?'local candidate production build; read-only browser measurement':'explicitly configured external origin; read-only browser measurement',limitations:['Lab data from one CI runner and one pass; repeat for stable comparison.','Transfer sizes are browser-reported and may be zero for cross-origin resources without timing/size exposure.','LCP/CLS observers capture the page lifecycle available during the 2.5s post-load observation window; not field Core Web Vitals.','INP, CrUX, CPU/network throttling and authenticated journeys are not measured.'],routes,viewports:viewports.map(({name,width,height})=>({name,width,height})),results};
 await mkdir('artifacts',{recursive:true});
 await writeFile('artifacts/performance-baseline.json',JSON.stringify(report,null,2)+'\n');
 const failed=results.filter(x=>!x.status||x.status>=400||x.error);
