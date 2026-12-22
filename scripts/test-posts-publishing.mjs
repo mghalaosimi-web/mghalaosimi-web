@@ -10,6 +10,7 @@ const middleware = read('middleware.ts');
 const sitemap = read('public/sitemap.xml');
 const robots = read('public/robots.txt');
 const header = read('app/components/SiteHeader.tsx');
+const mobileNav = read('app/components/MobileBottomNav.tsx');
 const social = read('public/assets/social-engagement.js');
 const socialCss = read('public/assets/social-engagement.css');
 
@@ -27,7 +28,8 @@ assert.match(dynamicSitemap, /getPublicSitemapEntries/);
 assert.ok(middleware.includes("'/public-sitemap.xml'"), 'dynamic sitemap must bypass locale redirects');
 assert.ok(sitemap.includes('/posts') && sitemap.includes('/en/posts'), 'static sitemap must include both archive locales');
 assert.ok(robots.includes('/public-sitemap.xml'), 'robots.txt must advertise the dynamic content sitemap');
-assert.ok(header.includes("href: '/posts'"), 'posts archive must be discoverable from primary navigation');
+assert.ok(mobileNav.includes("href: '/posts'"), 'posts archive must be discoverable from the five-item bottom navigation');
+assert.ok(!header.includes("href: '/posts'"), 'posts archive must not displace one of the nine approved header destinations');
 assert.match(social, /function articleComments\(articleId\)/);
 assert.match(social, /function articleDetail\(\)/);
 assert.ok(social.includes('articleDetail();'), 'article interactions must be mounted on route hydration');
