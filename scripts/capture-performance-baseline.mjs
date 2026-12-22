@@ -40,7 +40,7 @@ try{
      requestAnimationFrame(()=>{window.__mghalThemeAudit.firstFrameTheme=root.getAttribute('data-mghal-theme')});
     },{once:true});
     try{
-     new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput){window.__mghalVitals.cls+=entry.value;window.__mghalVitals.layoutShifts.push({value:entry.value,startTime:entry.startTime,sources:(entry.sources||[]).map(source=>({node:source.node?.id?`#${source.node.id}`:source.node?.className?.baseVal||source.node?.className||source.node?.nodeName||null,previousRect:source.previousRect,currentRect:source.currentRect}))})}}).observe({type:'layout-shift',buffered:true});
+     new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput){window.__mghalVitals.cls+=entry.value;window.__mghalVitals.layoutShifts.push({value:entry.value,startTime:entry.startTime,sources:(entry.sources||[]).map(source=>({node:source.node?.id?`#${source.node.id}`:source.node?.className?.baseVal||source.node?.className||source.node?.nodeName||null,previousRect:source.previousRect,currentRect:source.currentRect,style:source.node?(()=>{const style=getComputedStyle(source.node);return{display:style.display,position:style.position,visibility:style.visibility,opacity:style.opacity,width:style.width,height:style.height,transform:style.transform,overflow:style.overflow,contain:style.contain}})():null,outerHTML:source.node?.outerHTML?.slice(0,500)||null}))})}}).observe({type:'layout-shift',buffered:true});
      new PerformanceObserver(list=>{const entries=list.getEntries();const last=entries[entries.length-1];if(last)window.__mghalVitals.lcp=last.startTime}).observe({type:'largest-contentful-paint',buffered:true});
     }catch{}
    });
