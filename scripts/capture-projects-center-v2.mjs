@@ -33,6 +33,9 @@ try{
     if(!response||!response.ok())throw new Error('Page failed: '+target.url+' ('+(response&&response.status())+')');
     await page.evaluate((mode)=>{document.documentElement.setAttribute('data-mghal-theme',mode);},theme);
     await page.waitForTimeout(350);
+    const bottomNavDisplay=await page.locator('.mghal-mobile-bottom-nav').evaluate((element)=>getComputedStyle(element).display);
+    const expectedBottomNavDisplay=viewport.width>=768?'none':'grid';
+    if(bottomNavDisplay!==expectedBottomNavDisplay)throw new Error('Bottom navigation display mismatch at '+viewport.width+'px: expected '+expectedBottomNavDisplay+', received '+bottomNavDisplay+'.');
     if(target.expectedChapters){
      const count=await page.locator('details.p2-chapter').count();
      if(count!==target.expectedChapters)throw new Error('Expected eight detail chapters on '+target.url+' but found '+count);

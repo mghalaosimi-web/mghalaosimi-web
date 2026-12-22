@@ -28,6 +28,8 @@ for (const href of ['/', '/diaries', '/posts', '/photos', '/contact']) {
 assert.equal(mobileNav.split("\n").filter((line) => line.trimStart().startsWith("{ href: ")).length, 5, 'Mobile navigation must contain exactly five destinations.');
 assert.ok(!mobileNav.includes("href: '/credentials'") && !mobileNav.includes("href: '/projects'"), 'Credentials and projects remain in the header, not the five-item bottom navigation.');
 assert.ok(portfolioStyles.includes('.mghal-mobile-bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:40') && portfolioStyles.includes('height:64px'), 'Mobile navigation must be fixed, high priority, and 64px tall.');
+assert.ok(portfolioStyles.includes('@media(max-width:767px){.mghal-mobile-bottom-nav{display:grid!important}}'), 'Mobile navigation must be explicitly visible only below 768px.');
+assert.ok(portfolioStyles.includes('@media(min-width:768px){.mghal-mobile-bottom-nav{display:none!important}}'), 'Mobile navigation must be forcibly hidden at 768px and above.');
 assert.ok(portfolioStyles.includes('html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{color:#0F2958') && portfolioStyles.includes('.mghal-mobile-bottom-nav-item[aria-current=page]{color:#D4AF37'), 'Active navigation colors must adapt to dark and light themes.');
 assert.ok(!layout.includes('visitor-tracking.js') && !layout.includes('social-engagement.js'),
   'Legacy engagement scripts must not be injected from the server-rendered root layout.');

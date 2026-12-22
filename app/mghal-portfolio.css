@@ -735,8 +735,8 @@ html[data-mghal-theme="light"] .credentials-page .disclaimer{color:#475569}
 html[data-mghal-theme=light] .mghal-mobile-bottom-nav{border-top-color:#dbe2ec;background:rgba(255,255,255,.96)}
 html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item{color:#64748b}
 html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{color:#0F2958;background:rgba(15,41,88,.07)}
-@media(max-width:767px){.mghal-mobile-bottom-nav{display:grid}}
-@media(min-width:768px){.mghal-mobile-bottom-nav{display:none}}
+@media(max-width:767px){.mghal-mobile-bottom-nav{display:grid!important}}
+@media(min-width:768px){.mghal-mobile-bottom-nav{display:none!important}}
 @media(prefers-reduced-motion:reduce){.mghal-mobile-bottom-nav *{scroll-behavior:auto;transition:none!important}}
 
 /* Phase 5 final: story rings, diary tabs, and vertical reels. */
