@@ -1,6 +1,17 @@
 import { mkdir, writeFile } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const origin=process.env.ACCESSIBILITY_AUDIT_ORIGIN||'https://mghalaosimi-web.vercel.app';
+const localServer=!process.env.ACCESSIBILITY_AUDIT_ORIGIN;
+const origin=process.env.ACCESSIBILITY_AUDIT_ORIGIN||'http://127.0.0.1:3000';
+const server=localServer?spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}}):null;
+if(server){
+ let ready=false;
+ for(let attempt=0;attempt<60;attempt++){
+  try{const response=await fetch(origin+'/');if(response.ok){ready=true;break;}}catch{}
+  await new Promise(resolve=>setTimeout(resolve,1000));
+ }
+ if(!ready){server.kill('SIGTERM');throw new Error('Local production server did not become ready for accessibility acceptance.');}
+}
 const axePath=process.env.AXE_CORE_PATH;
 if(!axePath)throw new Error('AXE_CORE_PATH is required; install axe-core alongside Playwright.');
 const routes=['/','/en','/about','/en/about','/projects','/en/projects','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'];
@@ -22,7 +33,10 @@ try{
     try{
      const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
      status=response?.status()??null;
-     await page.waitForTimeout(800);
+     await page.evaluate(async()=>{
+      await document.fonts.ready;
+      await Promise.all([...document.images].map(image=>image.decode().catch(()=>undefined)));
+     });
      await page.addScriptTag({path:axePath});
      const audit=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
      violations=audit.violations.map(item=>({id:item.id,impact:item.impact,help:item.help,helpUrl:item.helpUrl,nodes:item.nodes.map(node=>({target:node.target,summary:node.failureSummary}))}));
@@ -33,7 +47,7 @@ try{
   }
   await context.close();
  }
-}finally{await browser.close()}
+}finally{await browser.close();server?.kill('SIGTERM')}
 const counts={critical:0,serious:0,moderate:0,minor:0};
 for(const result of results)for(const violation of result.violations)counts[violation.impact||'minor']=(counts[violation.impact||'minor']||0)+1;
 const report={generatedAt:new Date().toISOString(),targetOrigin:origin,sourceCommit:process.env.GITHUB_SHA||null,standard:'axe-core WCAG 2.0/2.1/2.2 A/AA tags',environment:'deployed public routes; read-only browser audit',measurements:results.length,violationInstances:counts,results,limitations:['Automated axe results do not replace manual keyboard, screen-reader, zoom, motion or cognitive accessibility review.','This run audits initial route states; open dialogs, menus, search, form validation and dynamic interaction states need dedicated journey checks.','The target is the currently deployed site and may not contain the candidate branch changes.']};
@@ -42,4 +56,7 @@ await writeFile('artifacts/accessibility-audit.json',JSON.stringify(report,null,
 const failed=results.filter(x=>!x.status||x.status>=400||x.error);
 console.log(JSON.stringify({measurements:report.measurements,violationInstances:counts,failedRoutes:failed.map(x=>({route:x.route,theme:x.theme,viewport:x.viewport,status:x.status,error:x.error})),topViolations:results.flatMap(x=>x.violations.map(v=>({route:x.route,theme:x.theme,viewport:x.viewport,id:v.id,impact:v.impact,nodes:v.nodes.length}))).slice(0,100)},null,2));
 if(failed.length)process.exitCode=1;
-if(process.env.ACCESSIBILITY_FAIL_ON_SERIOUS==='true'&&(counts.critical+counts.serious)>0)process.exitCode=1;
+if((counts.critical+counts.serious)>0){
+ console.error(`Accessibility acceptance failed: ${counts.critical} critical and ${counts.serious} serious violations remain.`);
+ process.exitCode=1;
+}
