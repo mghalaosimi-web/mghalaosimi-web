@@ -77,7 +77,7 @@ try{
     const navRect=await nav.boundingBox();
     assert.equal(visibleLinks.length,9,'All nine destinations must be direct primary navigation links; no More disclosure is used');
     assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'الرئيسية':'Home')),'Home link must be present in full');
-    assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'التواصل':'Contact')),'Contact link must be present in full');
+    assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'المعامل':'Labs')),'Labs link must be present in full');
     for(const link of visibleLinks){
       assert.ok(link.width>0&&link.left>=navRect.x-1&&link.right<=navRect.x+navRect.width+1,`${locale.id} visible navigation link is clipped/outside the nav: ${link.text}`);
       assert.ok(link.scrollWidth<=link.clientWidth+1,`${locale.id} visible navigation label is text-clipped: ${link.text}`);
