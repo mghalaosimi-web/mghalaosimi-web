@@ -1029,3 +1029,21 @@ html[data-mghal-theme="dark"] body:has(.ab2){background:#0B1220!important;color:
 html[data-mghal-theme="light"] .mghal-post-detail-body{color:#172033}
 @media(max-width:700px){.mghal-posts-page{padding:20px 14px 44px}.mghal-posts-grid{grid-template-columns:1fr;gap:14px}.mghal-post-card-copy{padding:16px}.mghal-post-detail-body{font-size:15px}.mghal-post-detail-cover{border-radius:10px}}
 
+
+
+/* Navigation architecture refresh: seven institutional destinations + compact More menu. */
+.mghal-primary-nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--mghal-color-border-strong) transparent;touch-action:pan-x;justify-content:flex-start}
+.mghal-primary-nav>a{flex:0 0 auto}
+.mghal-nav-more{position:relative;display:flex;align-items:center;flex:0 0 auto}
+.mghal-nav-more-trigger{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:1px solid var(--mghal-color-border);border-radius:7px;background:var(--mghal-color-surface);color:var(--mghal-color-focus);font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}
+.mghal-nav-more-trigger:hover,.mghal-nav-more-trigger:focus-visible,.mghal-nav-more-trigger[aria-expanded=true]{border-color:var(--mghal-color-border-strong);background:var(--mghal-color-hover)}
+.mghal-nav-more-links{position:absolute;inset-block-start:calc(100% + 9px);inset-inline-end:0;z-index:90;display:grid;min-width:180px;gap:4px;padding:8px;border:1px solid var(--mghal-color-border-strong);border-radius:10px;background:var(--mghal-color-bg);box-shadow:0 16px 38px rgba(0,0,0,.38)}
+.mghal-nav-more-links a{display:flex;align-items:center;min-height:42px;padding:9px 12px;border-radius:7px;color:var(--mghal-color-muted);text-decoration:none;white-space:nowrap}
+.mghal-nav-more-links a:hover,.mghal-nav-more-links a[aria-current=page]{background:var(--mghal-color-hover);color:var(--mghal-color-focus)}
+.mghal-mobile-bottom-nav{padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--mghal-color-border);background:rgba(11,18,32,.97);backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.mghal-mobile-bottom-nav-item{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border-radius:7px;color:var(--mghal-color-muted);text-decoration:none;font-size:10px;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.mghal-mobile-bottom-nav-item[aria-current=page]{background:var(--mghal-color-hover);color:var(--mghal-color-focus)}
+.mghal-mobile-bottom-nav-item.is-coming-soon{opacity:.62;cursor:not-allowed}
+@media(max-width:1050px){.mghal-header{flex-wrap:nowrap;overflow:visible}.mghal-primary-nav{display:flex;flex:1 1 auto;min-width:0;max-width:100%;padding:0;border:0}.mghal-primary-nav>a{flex:0 0 auto;min-width:max-content;white-space:nowrap}.mghal-menu-toggle{display:none}}
+@media(max-width:600px){.mghal-header{gap:6px;padding:9px 10px}.mghal-header .mghal-logo{font-size:9px}.mghal-header .mghal-logo::before{width:32px;height:32px}.mghal-primary-nav{order:initial;flex-basis:auto;width:auto;gap:2px}.mghal-primary-nav>a,.mghal-nav-more-trigger{min-height:36px;padding:7px 8px;font-size:11px}.mghal-nav-more-links{position:fixed;inset-block-start:62px;inset-inline:10px;min-width:0;max-height:calc(100dvh - 150px);overflow:auto}.mghal-header-cta{display:none}.mghal-mobile-bottom-nav-item{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.mghal-primary-nav,.mghal-nav-more-links{scroll-behavior:auto}}
