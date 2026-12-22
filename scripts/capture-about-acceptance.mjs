@@ -67,48 +67,22 @@ try{
     const header=page.locator('[data-site-header]');
     const nav=header.locator('.mghal-primary-nav');
     const allLinks=nav.locator('a');
-    assert.equal(await allLinks.count(),13,'All thirteen navigation destinations, including the More disclosure destinations, must render');
+    assert.equal(await allLinks.count(),9,'The current primary navigation contract must render all nine destinations');
+    const hrefs=await allLinks.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+    assert.equal(new Set(hrefs).size,9,'Primary navigation destinations must be unique');
     const visibleLinks=await nav.locator(':scope > a').evaluateAll(nodes=>nodes.map(node=>{
       const r=node.getBoundingClientRect();
       return {text:node.textContent.trim(),left:r.left,right:r.right,width:r.width,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
     }));
     const navRect=await nav.boundingBox();
-    assert.equal(visibleLinks.length,6,'Six primary destinations must remain directly visible');
+    assert.equal(visibleLinks.length,9,'All nine destinations must be direct primary navigation links; no More disclosure is used');
     assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'الرئيسية':'Home')),'Home link must be present in full');
     assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'التواصل':'Contact')),'Contact link must be present in full');
     for(const link of visibleLinks){
       assert.ok(link.width>0&&link.left>=navRect.x-1&&link.right<=navRect.x+navRect.width+1,`${locale.id} visible navigation link is clipped/outside the nav: ${link.text}`);
       assert.ok(link.scrollWidth<=link.clientWidth+1,`${locale.id} visible navigation label is text-clipped: ${link.text}`);
     }
-    const more=nav.locator('details.mghal-nav-more');
-    const moreSummary=more.locator('summary');
-    assert.equal(await moreSummary.isVisible(),true,'More disclosure trigger must be visible');
-    await moreSummary.click();
-    const moreLinks=more.locator('.mghal-nav-more-links a');
-    assert.equal(await moreLinks.count(),7,'All seven secondary destinations must be available in More');
-    const menuRect=await more.locator('.mghal-nav-more-links').boundingBox();
-    const viewport=page.viewportSize();
-    assert.ok(menuRect&&viewport&&menuRect.x>=0&&menuRect.x+menuRect.width<=viewport.width+1,'More menu must remain within the viewport');
-    for(const link of await moreLinks.all()){
-      await link.waitFor({state:'visible'});
-      const label=await link.evaluate(node=>{
-        const r=node.getBoundingClientRect();
-        return {text:node.textContent.trim(),left:r.left,right:r.right,top:r.top,bottom:r.bottom,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
-      });
-      assert.ok(label.clientWidth>0&&label.scrollWidth<=label.clientWidth+1,`${locale.id} More menu label is clipped: ${label.text}`);
-      assert.ok(label.left>=menuRect.x-1&&label.right<=menuRect.x+menuRect.width+1,`${locale.id} More menu item escapes its disclosure bounds: ${label.text}`);
-    }
-    assert.ok(await moreLinks.filter({hasText:locale.id==='ar'?'المنظمات':'Organizations'}).count()===1,'Organizations link must be present in More');
-    assert.ok(await moreLinks.filter({hasText:locale.id==='ar'?'المؤسسات':'Institutions'}).count()===1,'Institutions link must be present in More');
     await page.screenshot({path:outputDir+`/header-${locale.id}-1440.png`,fullPage:false,animations:'disabled'});
-    await moreSummary.click();
-    assert.equal(await more.evaluate(node=>node.open),false,'More disclosure must close after its trigger is activated');
-    await moreSummary.focus();
-    await moreSummary.press('Enter');
-    assert.equal(await more.evaluate(node=>node.open),true,'More disclosure must open with the keyboard');
-    assert.equal(await moreLinks.first().isVisible(),true,'Secondary navigation links must be keyboard reachable');
-    await moreSummary.press('Enter');
-    assert.equal(await more.evaluate(node=>node.open),false,'More disclosure must close with the keyboard');
     await context.close();
   }
 
