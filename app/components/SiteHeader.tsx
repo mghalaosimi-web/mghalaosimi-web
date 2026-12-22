@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -9,18 +9,21 @@ type SiteHeaderProps = { isEn: boolean };
 const links = [
   { href: '/', ar: 'الرئيسية', en: 'Home' },
   { href: '/about', ar: 'نبذة عني', en: 'About' },
-  { href: '/skills', ar: 'المهارات', en: 'Skills' },
   { href: '/projects', ar: 'المشاريع', en: 'Projects' },
+  { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
+  { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
+  { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
   { href: '/research', ar: 'الأبحاث', en: 'Research' },
   { href: '/contact', ar: 'التواصل', en: 'Contact' },
-  { href: '/posts', ar: 'المنشورات', en: 'Posts' },
-  { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
-  { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
+  { href: '/skills', ar: 'المهارات', en: 'Skills' },
   { href: '/labs', ar: 'المعامل', en: 'Labs' },
-  { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
-  { href: '/photos', ar: 'الصور', en: 'Photos' },
+  { href: '/posts', ar: 'المنشورات', en: 'Posts' },
   { href: '/diaries', ar: 'اليوميات', en: 'Diaries' },
+  { href: '/photos', ar: 'الصور', en: 'Photos' },
 ];
+const primaryRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/research'];
+const moreRoutes = ['/contact', '/skills', '/labs'];
+const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));
 const swipeLinks = links.filter((item) => ['/', '/about', '/skills', '/projects', '/research', '/contact'].includes(item.href));
 
 export default function SiteHeader({ isEn }: SiteHeaderProps) {
@@ -30,6 +33,8 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
   const router = useRouter();
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -50,12 +55,27 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
   }
 
   useEffect(() => {
-    const activeLink = document.querySelector<HTMLElement>('.mghal-nav-more[data-active="true"] > summary')
-      ?? document.querySelector<HTMLElement>('.mghal-primary-nav a[aria-current="page"]');
+    const activeLink = document.querySelector<HTMLElement>('.mghal-primary-nav a[aria-current="page"]');
     if (!activeLink) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     activeLink.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
   }, [localePathname]);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const closeOnOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !moreRef.current?.contains(event.target)) setMoreOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMoreOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOnOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [moreOpen]);
 
   useEffect(() => {
     // Page swipes are limited to top-level routes; nested project/detail pages keep their context.
@@ -121,19 +141,23 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     <header className="mghal-header" data-site-header>
       <Link className="mghal-logo" href="/" aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
       <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
-        {links.filter((item) => ['/', '/about', '/skills', '/projects', '/research', '/contact'].includes(item.href)).map((item) => {
+        {links.filter((item) => primaryRoutes.includes(item.href)).map((item) => {
           const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
-        <details className="mghal-nav-more" data-active={links.some((item) => ['/posts', '/organizations', '/institutions', '/labs', '/credentials', '/photos', '/diaries'].includes(item.href) && (localePathname === item.href || localePathname.startsWith(item.href + '/'))) ? 'true' : 'false'}>
-          <summary>{isEn ? 'More' : 'المزيد'}</summary>
-          <div className="mghal-nav-more-links">
-            {links.filter((item) => ['/posts', '/organizations', '/institutions', '/labs', '/credentials', '/photos', '/diaries'].includes(item.href)).map((item) => {
+        <div className="mghal-nav-more" ref={moreRef}>
+          <button type="button" className="mghal-nav-more-trigger" aria-expanded={moreOpen} aria-haspopup="true"
+            onClick={() => setMoreOpen((open) => !open)}>
+            {isEn ? 'More' : 'المزيد'}
+          </button>
+          {moreOpen && <div className="mghal-nav-more-links" role="menu">
+            {links.filter((item) => moreRoutes.includes(item.href)).map((item) => {
               const active = localePathname === item.href || localePathname.startsWith(item.href + '/');
-              return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
+              return <Link key={item.href} href={item.href} role="menuitem" aria-current={active ? 'page' : undefined}
+                onClick={() => setMoreOpen(false)}>{isEn ? item.en : item.ar}</Link>;
             })}
-          </div>
-        </details>
+          </div>}
+        </div>
       </nav>
       <SiteSearch isEn={isEn}/>
       <button type="button" className="mghal-theme-toggle" onClick={toggleTheme}
