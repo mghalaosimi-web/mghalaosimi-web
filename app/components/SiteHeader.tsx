@@ -16,9 +16,6 @@ const links = [
   { href: '/research', ar: 'الأبحاث', en: 'Research' },
   { href: '/skills', ar: 'المهارات', en: 'Skills' },
   { href: '/labs', ar: 'المعامل', en: 'Labs' },
-  { href: '/posts', ar: 'المنشورات', en: 'Posts' },
-  { href: '/diaries', ar: 'اليوميات', en: 'Diaries' },
-  { href: '/photos', ar: 'الصور', en: 'Photos' },
 ];
 const primaryRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/research', '/skills', '/labs'];
 const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));

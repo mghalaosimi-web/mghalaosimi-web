@@ -4,30 +4,33 @@ import { resolveLocalizedAlternates } from "../lib/seo-paths.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const header = read("../app/components/SiteHeader.tsx");
+const mobile = read("../app/components/MobileBottomNav.tsx");
 const inventory = read("../docs/PUBLIC_ROUTE_INVENTORY.md");
 const middleware = read("../middleware.ts");
 
-const primary = ["/", "/about", "/skills", "/projects", "/research", "/contact"];
-const secondary = ["/posts", "/organizations", "/institutions", "/labs", "/credentials", "/photos", "/diaries"];
+const topRoutes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research", "/skills", "/labs"];
+const bottomRoutes = ["/", "/diaries", "/posts", "/photos", "/contact"];
+
 const linksDeclaration = header.match(/const links = \[([\s\S]*?)\n\];/);
-assert.ok(linksDeclaration, "SiteHeader must declare its canonical navigation links");
-const declaredLinks = [...linksDeclaration[1].matchAll(/href:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
-assert.deepEqual(declaredLinks, [...primary, ...secondary], "Header links must preserve the documented primary and More order");
+assert.ok(linksDeclaration, "SiteHeader must declare its top navigation links");
+const declaredTopLinks = [...linksDeclaration[1].matchAll(/href:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
+assert.deepEqual(declaredTopLinks, topRoutes, "Top navigation must contain exactly the nine requested destinations in order");
 
-const primaryFilter = header.match(/links\.filter\(\(item\) => \[([^\]]+)\]\.includes\(item\.href\)\)/);
-assert.ok(primaryFilter, "Primary navigation filter must remain explicit");
-const primaryFilterLinks = [...primaryFilter[1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
-assert.deepEqual(primaryFilterLinks, primary, "Primary navigation must contain exactly the six documented routes");
+const primaryDeclaration = header.match(/const primaryRoutes = \[([^\]]+)\]/);
+assert.ok(primaryDeclaration, "The top navigation route allow-list must remain explicit");
+const primaryFilterLinks = [...primaryDeclaration[1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
+assert.deepEqual(primaryFilterLinks, topRoutes, "The top navigation allow-list must match the nine requested destinations");
 
-const menuFilters = [...header.matchAll(/links\.filter\(\(item\) => \[([^\]]+)\]\.includes\(item\.href\)\)\.map\(\(item\) => \{/g)];
-assert.equal(menuFilters.length, 2, "Header must render exactly two explicit navigation groups");
-const secondaryFilterLinks = [...menuFilters[1][1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
-assert.deepEqual(secondaryFilterLinks, secondary, "More navigation must contain exactly the seven documented destinations");
+const swipeDeclaration = header.match(/const swipeLinks = links\.filter\(\(item\) => primaryRoutes\.includes\(item\.href\)\)/);
+assert.ok(swipeDeclaration, "Swipe destinations must be derived from the explicit top navigation allow-list");
+assert.ok(header.includes("data-horizontal-scroll"), "The top navigation must expose its horizontal scroll region");
+assert.ok(!header.includes("mghal-nav-more") && !header.includes("moreRoutes") && !header.includes("moreOpen"), "No More dropdown may remain in the header");
 
-const swipeDeclaration = header.match(/const swipeLinks = links\.filter\(\(item\) => \[([^\]]+)\]\.includes\(item\.href\)\)/);
-assert.ok(swipeDeclaration, "Swipe destinations must be explicitly allow-listed");
-const swipeLinks = [...swipeDeclaration[1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
-assert.deepEqual(swipeLinks, primary, "Page swipes must traverse only the six primary destinations");
+const bottomDeclaration = mobile.match(/const items: Item\[\] = \[([\s\S]*?)\n\];/);
+assert.ok(bottomDeclaration, "MobileBottomNav must declare its five destinations");
+const declaredBottomLinks = [...bottomDeclaration[1].matchAll(/href:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
+assert.deepEqual(declaredBottomLinks, bottomRoutes, "Bottom navigation must contain exactly the five requested destinations in order");
+assert.ok(!mobile.includes("حساب الزائر") && !mobile.includes("UserRound"), "The visitor account placeholder must not appear");
 
 const routeFiles = [
   "../app/page.tsx",
@@ -61,6 +64,10 @@ for (const routeFile of routeFiles) {
 }
 
 assert.ok(inventory.includes("## 1. Route ownership"), "The source-backed route inventory must exist");
+assert.ok(inventory.includes("### Top navigation — nine direct destinations"), "The route inventory must document the nine direct top destinations");
+assert.ok(inventory.includes("### Mobile bottom navigation — five destinations"), "The route inventory must document the five bottom destinations");
+assert.ok(!inventory.includes("More dropdown"), "The route inventory must not describe a removed More dropdown");
+
 assert.ok(middleware.includes("pathname.startsWith('/en/')"), "English prefixed routes must be handled by locale middleware");
 assert.ok(middleware.includes("NextResponse.rewrite(destination"), "English prefixed routes must rewrite to their shared locale-aware page owner");
 assert.ok(middleware.includes("setEnglishLocale("), "English rewrites must persist the locale cookie for server-rendered content");
@@ -70,4 +77,4 @@ assert.equal(resolveLocalizedAlternates("/profile", "ar").canonical, "/");
 assert.equal(resolveLocalizedAlternates("/projects/waynah", "en").canonical, "/en/projects/waynah");
 assert.equal(resolveLocalizedAlternates("/diaries/example-entry", "en").canonical, "/en/diaries/example-entry");
 
-console.log(`Public route inventory passed: ${routeFiles.length} route files, ${primary.length} primary destinations, ${secondary.length} More destinations, and ${swipeLinks.length} swipe destinations.`);
+console.log(`Public route inventory passed: ${routeFiles.length} route files, ${topRoutes.length} top destinations, and ${bottomRoutes.length} bottom destinations.`);
