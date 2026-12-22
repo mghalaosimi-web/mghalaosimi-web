@@ -7,7 +7,7 @@ import { localizedAlternates } from '../../lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const en = (await cookies()).get('portfolio-locale')?.value === 'en';
-  const title = en ? 'Institutions | M.GH.AL' : 'المؤسسات | M.GH.AL';
+  const title = en ? 'Institutions' : 'المؤسسات';
   const description = en
     ? 'Institutional directory featuring the independent EduNivora initiative and Al-Manar College for Science and Technology.'
     : 'دليل المؤسسات والمبادرات التعليمية المشتركة، ويعرض Endlover أولاً، ثم EduNivora وكلية المنار ومزودي التعلم والشهادات.';

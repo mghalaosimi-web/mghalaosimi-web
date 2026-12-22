@@ -88,6 +88,10 @@ test('photo gallery serves locale-specific metadata and server-rendered copy',()
 
 test('page titles do not duplicate the shared M.GH.AL suffix',()=>{
  const files=['../app/skills/page.tsx','../app/research/page.tsx','../app/credentials/page.tsx','../app/photos/page.tsx'];
+ const institutions=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
+ const posts=readFileSync(new URL('../app/posts/page.tsx',import.meta.url),'utf8');
+ assert.ok(institutions.includes("const title = en ? 'Institutions' : 'المؤسسات';"),'institutions metadata must rely on the root title template exactly once');
+ assert.ok(posts.includes('return { title, description, alternates: localizedAlternates(path, locale)'), 'posts metadata must rely on the root title template exactly once');
  for(const file of files){
   const source=readFileSync(new URL(file,import.meta.url),'utf8');
   assert.doesNotMatch(source,/title\s*:\s*['"][^'"]*\|\s*M\.GH\.AL['"]/,'page metadata must not repeat the root title suffix: '+file);
