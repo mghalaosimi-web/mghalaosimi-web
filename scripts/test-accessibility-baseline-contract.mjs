@@ -9,4 +9,5 @@ assert.ok(script.includes("wcag22aa")&&script.includes("axe.run"));
 assert.ok(script.includes("artifacts/accessibility-audit.json"));
 assert.ok(docs.includes('manual keyboard, screen-reader'));
 assert.ok(script.includes("http://127.0.0.1:3000")&&script.includes("node_modules/next/dist/bin/next"),'Default accessibility measurement must audit the locally built candidate.');
+for(const path of ['../app/loading.tsx','../app/not-found.tsx']){const source=readFileSync(new URL(path,import.meta.url),'utf8');assert.ok(source.includes('#5B6678')&&!source.includes('#64748b'),'Loading and 404 fallback text must use the AA-safe muted foreground.');}
 console.log('Accessibility baseline contract passed: WCAG tags, locale/theme/viewport coverage and manual-review limits.');
