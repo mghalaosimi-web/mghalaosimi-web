@@ -1062,3 +1062,10 @@ html[data-mghal-theme="light"] .mghal-post-detail-body{color:#172033}
   .mghal-mobile-bottom-nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
 }
 .mghal-nav-more-trigger[data-active=true]{border-color:var(--mghal-color-border-strong);background:var(--mghal-color-hover);color:var(--mghal-color-focus)}
+
+/* Direct navigation: no More dropdown; Contact is the fifth mobile destination. */
+.mghal-nav-more{display:none!important}
+.mghal-primary-nav{display:flex;flex-wrap:nowrap;gap:clamp(3px,.55vw,9px);overflow-x:auto;overflow-y:hidden;justify-content:flex-start;min-width:0;touch-action:pan-x}
+.mghal-primary-nav>a{flex:0 0 auto;white-space:nowrap}
+@media(min-width:1051px){.mghal-primary-nav>a{padding-inline:clamp(3px,.38vw,7px);font-size:clamp(10px,.72vw,12px)}}
+@media(max-width:600px){.mghal-header>.mghal-primary-nav{width:100%;max-width:100%;min-width:0}.mghal-primary-nav{overflow-x:auto;overflow-y:hidden;justify-content:flex-start}.mghal-primary-nav>a{flex:0 0 auto;min-width:max-content;white-space:nowrap}}
