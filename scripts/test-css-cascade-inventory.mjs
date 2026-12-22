@@ -14,6 +14,7 @@ const expectedImports = [
   "./certificates/certificate-ui.css",
   "./site-experience-v1.css",
   "./ecosystem-redesign.css",
+  "./accessibility-contrast-fixes.css",
 ];
 const actualImports = [...layout.matchAll(/^import\s+['"]([^'"]+\.css)['"];?$/gm)].map((match) => match[1]);
 assert.deepEqual(actualImports, expectedImports, "Root stylesheet import order must match the documented cascade contract");
@@ -39,4 +40,4 @@ for (const path of localStyles) {
 
 assert.ok(inventory.includes("## 1. Root App Router load order"), "CSS ownership inventory must remain available");
 assert.ok(inventory.includes("## 5. Required next-stage dependency audit"), "Selector-level audit gates must remain documented");
-console.log("CSS cascade inventory passed: five ordered app stylesheets, two linked public stylesheets, all local imports resolved.");
+console.log("CSS cascade inventory passed: six ordered app stylesheets, two linked public stylesheets, all local imports resolved.");

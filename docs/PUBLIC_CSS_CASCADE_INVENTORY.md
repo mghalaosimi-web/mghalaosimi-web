@@ -11,8 +11,9 @@ Observed in `app/layout.tsx` (import order is significant):
 3. `app/certificates/certificate-ui.css`
 4. `app/site-experience-v1.css`
 5. `app/ecosystem-redesign.css`
-6. In document head: `/assets/design-tokens.css`
-7. In document head: `/assets/social-engagement.css`
+6. `app/accessibility-contrast-fixes.css` — final, narrowly scoped WCAG contrast overrides; loaded after the existing cascade so measured foreground corrections win without reordering legacy styles.
+7. In document head: `/assets/design-tokens.css`
+8. In document head: `/assets/social-engagement.css`
 
 The linked public CSS is not a module import in the same source list; it participates in the rendered document cascade and must be considered separately when evaluating precedence.
 
@@ -24,7 +25,7 @@ The linked public CSS is not a module import in the same source list; it partici
 | `app/mghal-portfolio.css` | Shared M.GH.AL editorial/archive/card/skill and shell styling using semantic aliases | Global shared layer | High: broad selectors reused by several routes |
 | `app/certificates/certificate-ui.css` | Credential/certificate presentation | Imported globally from root layout | Medium-high: may affect both archive/detail and legacy compatibility |
 | `app/site-experience-v1.css` | Later shared experience layer; shell/footer/navigation and editorial surface refinements | Global shared layer | High: intentional cascade override layer |
-| `app/ecosystem-redesign.css` | Ecosystem redesign compatibility and overrides | Global shared layer | High: final imported override layer |
+| `app/ecosystem-redesign.css` | Ecosystem redesign compatibility and overrides | Global shared layer | High: ecosystem compatibility overrides |\n| `app/accessibility-contrast-fixes.css` | Evidence-based WCAG contrast corrections for measured public text states | Global, scoped to affected selectors and themes | Medium: final contrast-only overrides; no layout or content changes |
 | `public/assets/design-tokens.css` | Canonical brand primitives and semantic token aliases | Linked globally in head | High: token contract consumed by app and legacy static pages |
 | `public/assets/social-engagement.css` | Engagement controls and interaction surfaces | Linked globally in head | Medium: shared engagement surfaces |
 

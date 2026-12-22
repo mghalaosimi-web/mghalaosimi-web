@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const localServer=!process.env.ACCESSIBILITY_AUDIT_ORIGIN;
 const origin=process.env.ACCESSIBILITY_AUDIT_ORIGIN||'http://127.0.0.1:3000';
-const server=localServer?spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}}):null;
+const server=localServer?spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}}):null;
 if(server){
  let ready=false;
  for(let attempt=0;attempt<60;attempt++){
