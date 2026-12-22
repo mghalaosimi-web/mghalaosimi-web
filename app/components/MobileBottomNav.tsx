@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, House, Images, Newspaper, UserRound } from 'lucide-react';
+import { BookOpen, House, Images, Mail, Newspaper } from 'lucide-react';
 
 type Item = { href: string; labelAr: string; labelEn: string; icon: typeof House };
 
@@ -11,6 +11,7 @@ const items: Item[] = [
   { href: '/diaries', labelAr: 'اليوميات', labelEn: 'Diaries', icon: BookOpen },
   { href: '/posts', labelAr: 'المنشورات', labelEn: 'Posts', icon: Newspaper },
   { href: '/photos', labelAr: 'الصور', labelEn: 'Photos', icon: Images },
+  { href: '/contact', labelAr: 'التواصل', labelEn: 'Contact', icon: Mail },
 ];
 
 export default function MobileBottomNav({ isEn = false }: { isEn?: boolean }) {
@@ -28,10 +29,6 @@ export default function MobileBottomNav({ isEn = false }: { isEn?: boolean }) {
           </Link>
         );
       })}
-      <span className="mghal-mobile-bottom-nav-item is-coming-soon" aria-disabled="true" title={isEn ? 'Visitor account is not available yet' : 'حساب الزائر غير متاح بعد'}>
-        <UserRound size={20} aria-hidden="true" />
-        <span>{isEn ? 'Visitor' : 'حساب الزائر'}</span>
-      </span>
     </nav>
   );
 }
