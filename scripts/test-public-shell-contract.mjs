@@ -1,3 +1,6 @@
+assert.match(header, /const moreRoutes = \\['\\/contact', '\\/skills', '\\/labs'\\]/);
+assert.match(header, /closeOnOutside/);
+assert.match(header, /setMoreOpen\\(false\\)/);
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -15,7 +18,7 @@ assert.match(layout, /<SiteExperience\/>/);
 assert.match(layout, /<SiteHeader isEn=\{isEn\}\/>/);
 assert.match(layout, /<MobileBottomNav isEn=\{isEn\}\/>/);
 assert.match(header, /const swipeLinks = links\.filter/);
-assert.match(header, /\['\/', '\/about', '\/skills', '\/projects', '\/research', '\/contact'\]/);
+assert.match(header, /\\['\\/', '\\/about', '\\/projects', '\\/credentials', '\\/institutions', '\\/organizations', '\\/research'\\]/);
 assert.match(header, /document\.addEventListener\('touchstart'/);
 assert.match(header, /if \(currentIndex < 0\) return/);
 assert.match(experience, /window\.dispatchEvent\(new Event\('mghal:route-change'\)\)/);
