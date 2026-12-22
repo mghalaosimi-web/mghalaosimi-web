@@ -70,7 +70,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
         <a className="skip-link" href="#main">{isEn?'Skip to content':'تجاوز إلى المحتوى'}</a>
         <SiteExperience/>
         <SiteHeader isEn={isEn}/>
-        <div className="pb-20 md:pb-0">{children}</div>
+        <div className="mghal-page-content pb-20 md:pb-0">{children}</div>
         <div id="mghal-engagement-slot" suppressHydrationWarning />
         <footer className="mghal-footer">
           <a className="mghal-logo" href="/">M.GH.AL<span>.</span></a>

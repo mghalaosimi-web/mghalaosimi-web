@@ -56,10 +56,3 @@ html[data-mghal-theme="light"] [class*="contact_page"] [class*="contact_formPane
 html[data-mghal-theme="light"] [class*="contact_page"] [class*="PublicField_label"] {
   color: #172033 !important;
 }
-
-/* Keep the public site footer in the screen layout; print-only CV rules must not collapse it during hydration. */
-@media screen {
-  .mghal-footer {
-    display: flex !important;
-  }
-}

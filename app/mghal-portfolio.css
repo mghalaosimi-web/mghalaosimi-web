@@ -1069,3 +1069,7 @@ html[data-mghal-theme="light"] .mghal-post-detail-body{color:#172033}
 .mghal-primary-nav>a{flex:0 0 auto;white-space:nowrap}
 @media(min-width:1051px){.mghal-primary-nav>a{padding-inline:clamp(3px,.38vw,7px);font-size:clamp(10px,.72vw,12px)}}
 @media(max-width:600px){.mghal-header>.mghal-primary-nav{width:100%;max-width:100%;min-width:0}.mghal-primary-nav{overflow-x:auto;overflow-y:hidden;justify-content:flex-start}.mghal-primary-nav>a{flex:0 0 auto;min-width:max-content;white-space:nowrap}}
+
+/* Reserve a viewport-height content region so late route content cannot pull the shared footer into the initial viewport. */
+.mghal-page-content{min-height:100svh}
+@supports not (height:100svh){.mghal-page-content{min-height:100vh}}
