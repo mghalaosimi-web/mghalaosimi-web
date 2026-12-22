@@ -45,3 +45,14 @@ html[data-mghal-theme="light"] .mghal-story-rail-item > .mghal-project-follow {
 html[data-mghal-theme="light"] .mghal-mobile-bottom-nav-item {
   color: #596579 !important;
 }
+
+/* Contact page: its CSS-module labels inherit light-theme gold/muted tokens that
+   were measured below AA on white surfaces. Correct only the affected labels. */
+html[data-mghal-theme="light"] [class*="contact_page"] [class*="contact_topline"] > span:last-child,
+html[data-mghal-theme="light"] [class*="contact_page"] [class*="contact_sectionIndex"],
+html[data-mghal-theme="light"] [class*="contact_page"] [class*="contact_formPanelHead"] > span:last-child {
+  color: #854400 !important;
+}
+html[data-mghal-theme="light"] [class*="contact_page"] [class*="PublicField_label"] {
+  color: #172033 !important;
+}
