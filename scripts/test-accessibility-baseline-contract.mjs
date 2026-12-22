@@ -6,6 +6,8 @@ for(const route of ['/','/en','/about','/en/about','/projects','/en/projects','/
 assert.ok(script.includes("const themes=['dark','light']"));
 assert.ok(script.includes("width:375,height:812")&&script.includes("width:1440,height:900"));
 assert.ok(script.includes("wcag22aa")&&script.includes("axe.run"));
+assert.ok(script.includes("waitForFunction(expected=>document.documentElement.getAttribute('data-mghal-theme')===expected,theme"), 'Accessibility audit must wait for the requested theme to be applied before measuring contrast.');
+assert.ok(script.includes('documentTheme'), 'Accessibility evidence must record the computed root theme state.');
 assert.ok(script.includes("artifacts/accessibility-audit.json"));
 assert.ok(docs.includes('manual keyboard, screen-reader'));
 assert.ok(script.includes("http://127.0.0.1:3000")&&script.includes("node_modules/next/dist/bin/next"),'Default accessibility measurement must audit the locally built candidate.');

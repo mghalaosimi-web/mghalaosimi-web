@@ -29,10 +29,12 @@ try{
     await context.addCookies([{name:'portfolio-locale',value:locale,url:origin+'/'}]);
     const page=await context.newPage();
     await page.addInitScript(value=>{try{localStorage.setItem('mghal:theme',value)}catch{}},theme);
-    let status=null,error=null,violations=[];
+    let status=null,error=null,violations=[],documentTheme=null;
     try{
      const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
      status=response?.status()??null;
+     await page.waitForFunction(expected=>document.documentElement.getAttribute('data-mghal-theme')===expected,theme,{timeout:5000});
+     documentTheme=await page.locator('html').getAttribute('data-mghal-theme');
      await page.evaluate(async()=>{
       await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1200))]);
      });
@@ -40,7 +42,7 @@ try{
      const audit=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
      violations=audit.violations.map(item=>({id:item.id,impact:item.impact,help:item.help,helpUrl:item.helpUrl,nodes:item.nodes.map(node=>({target:node.target,summary:node.failureSummary}))}));
     }catch(e){error=String(e).slice(0,500)}
-    results.push({route,locale,theme,viewport:viewport.name,url:origin+route,status,error,violations});
+    results.push({route,locale,theme,documentTheme,viewport:viewport.name,url:origin+route,status,error,violations});
     await page.close();
    }
   }
