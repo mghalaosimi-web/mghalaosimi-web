@@ -188,7 +188,7 @@ test('legacy HTML entry points have explicit permanent redirects to clean canoni
 
 test('institutions directory exposes reciprocal Arabic and English canonical metadata',()=>{
  const source=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
- assert.ok(source.includes("const title = en ? 'Institutions | M.GH.AL' : 'المؤسسات | M.GH.AL'"));
+ assert.ok(source.includes("const title = en ? 'Institutions' : 'المؤسسات'"));
  assert.ok(source.includes("localizedAlternates('/institutions', en ? 'en' : 'ar')"));
  const ar=resolveLocalizedAlternates('/institutions','ar');
  const en=resolveLocalizedAlternates('/institutions','en');
