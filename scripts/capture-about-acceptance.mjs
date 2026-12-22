@@ -90,7 +90,7 @@ try{
     const context=await browser.newContext({viewport:{width:375,height:812},deviceScaleFactor:1,isMobile:true,hasTouch:true});
     await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
     const page=await context.newPage();
-    await page.goto(baseURL+'/',{waitUntil:'networkidle'});
+    await page.goto(baseURL+(locale.id==='en'?'/en':'/'),{waitUntil:'networkidle'});
     await page.locator('main#main').waitFor({state:'visible'});
     assert.equal(await page.locator('html').getAttribute('lang'),locale.id,locale.id+' swipe fixture must load in the requested locale');
     // Wait for SiteHeader hydration to attach the real touch listeners before dispatching a gesture.
