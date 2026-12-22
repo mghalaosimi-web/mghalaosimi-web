@@ -29,28 +29,34 @@
 | `/diaries` | `app/diaries/page.tsx` | Dynamic journal | More | Freshness/publication visibility needs API verification. |
 | `/diaries/:slug` | `app/diaries/[slug]/page.tsx` | Dynamic detail | More | Locale-aware detail. |
 
-## 2. Navigation contract (source: `app/components/SiteHeader.tsx`)
+## 2. Navigation contract (source: `app/components/SiteHeader.tsx`, `app/components/MobileBottomNav.tsx`)
 
-### Primary navigation — six destinations
-1. `/`
-2. `/about`
-3. `/skills`
-4. `/projects`
-5. `/research`
-6. `/contact`
+### Fixed top navigation — seven destinations, RTL order
+1. `/` — Home
+2. `/about` — About
+3. `/projects` — Projects
+4. `/credentials` — Credentials
+5. `/institutions` — Institutions
+6. `/organizations` — Organizations
+7. `/research` — Research
 
-Page-swipe navigation is intentionally restricted to this exact sequence. Nested project/detail pages do not participate in page-swipe routing.
+The top navigation retains the M.GH.AL logo, GitHub link, search, locale switch and theme toggle. Its rail scrolls horizontally on constrained screens.
 
-### More disclosure — seven destinations
-1. `/posts`
-2. `/organizations`
-3. `/institutions`
-4. `/labs`
-5. `/credentials`
-6. `/photos`
-7. `/diaries`
+### More dropdown — three destinations
+1. `/contact` — Contact
+2. `/skills` — Skills
+3. `/labs` — Labs
 
-The header source does not currently include `/certificates` or `/posts` detail paths as top-level menu entries. The footer links include a subset of the main destinations and selected supporting routes.
+The dropdown closes after selection, on outside pointer interaction, and on Escape.
+
+### Fixed mobile bottom navigation — daily content
+1. `/` — Home
+2. `/diaries` — Diaries
+3. `/posts` — Posts
+4. `/photos` — Photos
+5. Visitor account — currently a visibly disabled placeholder, because no visitor registration/login route or account flow exists in this repository. It must not point to a fabricated route. Enable it only after a real authenticated visitor-account feature and route are implemented.
+
+Page-swipe navigation follows only the seven primary destinations. Existing detail routes, aliases and localized paths remain intact; this navigation change does not remove or rename routes.
 
 ## 3. Localization and canonicalization (source: `lib/seo-paths.mjs`)
 
