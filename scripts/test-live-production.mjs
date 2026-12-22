@@ -165,7 +165,7 @@ async function verifySitemapAndRobots() {
 
   record(xml.startsWith('<?xml'), '/sitemap.xml: missing XML declaration');
   record(xml.includes('</urlset>'), '/sitemap.xml: missing closing urlset');
-  record(urls.length === 100, '/sitemap.xml: expected 100 URLs, received ' + urls.length);
+  record(urls.length === 113, '/sitemap.xml: expected 113 URLs, received ' + urls.length);
   record(unique.size === urls.length, '/sitemap.xml: found ' + (urls.length - unique.size) + ' duplicate URLs');
   record(urls.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: one or more URLs do not use the official host');

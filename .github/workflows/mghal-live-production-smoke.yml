@@ -36,14 +36,14 @@ jobs:
           for attempt in $(seq 1 30); do
             status=$(curl -sS -o /tmp/mghal-sitemap.xml -w '%{http_code}' "$SITE_ORIGIN/sitemap.xml" || true)
             count=$(grep -c '<loc>' /tmp/mghal-sitemap.xml 2>/dev/null || true)
-            if [ "$status" = "200" ] && [ "$count" = "100" ]; then
+            if [ "$status" = "200" ] && [ "$count" = "113" ]; then
               echo "Production sitemap is live with $count URL locations."
               exit 0
             fi
             echo "Waiting for Production deployment: HTTP=$status URLs=$count (attempt $attempt/30)"
             sleep 10
           done
-          echo "Production did not publish the expected 100-URL sitemap within five minutes."
+          echo "Production did not publish the expected 113-URL sitemap within five minutes."
           exit 1
 
       - name: Verify official Production deployment
