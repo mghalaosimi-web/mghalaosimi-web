@@ -18,7 +18,7 @@ assert.ok(header.includes("const moreRoutes = ['/contact', '/skills', '/labs'];"
 assert.ok(header.includes("onClick={() => setMoreOpen(false)}"), "Selecting a More destination must close the dropdown.");
 assert.ok(header.includes("document.addEventListener('pointerdown', closeOnOutside)"), "The More dropdown must close on outside pointer interaction.");
 assert.ok(header.includes("event.key === 'Escape'"), "The More dropdown must close with Escape.");
-assert.ok(header.includes("data-active={links.some("), "The grouped menu must indicate when a secondary destination is active.");
+assert.ok(header.includes("data-active={moreRoutes.some("), "The More trigger must indicate when a More destination is active.");
 
 assert.ok(header.includes("useRouter"), "Swipe navigation must use Next.js client routing.");
 assert.ok(header.includes("touchstart") && header.includes("touchend"), "Horizontal swipe listeners are required.");
