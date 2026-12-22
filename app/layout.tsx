@@ -6,6 +6,7 @@ import './mghal-portfolio.css';
 import './certificates/certificate-ui.css';
 import './site-experience-v1.css';
 import './ecosystem-redesign.css';
+import './accessibility-contrast-fixes.css';
 import Script from 'next/script';
 import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
