@@ -1047,3 +1047,18 @@ html[data-mghal-theme="light"] .mghal-post-detail-body{color:#172033}
 @media(max-width:1050px){.mghal-header{flex-wrap:nowrap;overflow:visible}.mghal-primary-nav{display:flex;flex:1 1 auto;min-width:0;max-width:100%;padding:0;border:0}.mghal-primary-nav>a{flex:0 0 auto;min-width:max-content;white-space:nowrap}.mghal-menu-toggle{display:none}}
 @media(max-width:600px){.mghal-header{gap:6px;padding:9px 10px}.mghal-header .mghal-logo{font-size:9px}.mghal-header .mghal-logo::before{width:32px;height:32px}.mghal-primary-nav{order:initial;flex-basis:auto;width:auto;gap:2px}.mghal-primary-nav>a,.mghal-nav-more-trigger{min-height:36px;padding:7px 8px;font-size:11px}.mghal-nav-more-links{position:fixed;inset-block-start:62px;inset-inline:10px;min-width:0;max-height:calc(100dvh - 150px);overflow:auto}.mghal-header-cta{display:none}.mghal-mobile-bottom-nav-item{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.mghal-primary-nav,.mghal-nav-more-links{scroll-behavior:auto}}
+
+@media(max-width:600px){
+  .mghal-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"brand search theme lang" "nav nav nav nav";align-items:center;gap:6px 8px;overflow:visible}
+  .mghal-header>.mghal-logo{grid-area:brand}
+  .mghal-header>.mghal-primary-nav{grid-area:nav;width:100%;max-width:100%;min-width:0}
+  .mghal-header>.mghal-search-trigger{grid-area:search;justify-self:end;min-width:0}
+  .mghal-header>.mghal-theme-toggle{grid-area:theme;min-height:36px;padding:6px 8px}
+  .mghal-header>.mghal-language{grid-area:lang}
+  .mghal-header>.mghal-header-cta{display:none}
+  .mghal-primary-nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding-block:2px 4px}
+  .mghal-primary-nav>a,.mghal-nav-more-trigger{min-height:38px;padding:7px 9px;font-size:11px}
+  .mghal-nav-more-links{position:fixed;inset-block-start:108px;inset-inline:10px;max-height:calc(100dvh - 190px);overflow:auto}
+  .mghal-mobile-bottom-nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+}
+.mghal-nav-more-trigger[data-active=true]{border-color:var(--mghal-color-border-strong);background:var(--mghal-color-hover);color:var(--mghal-color-focus)}
