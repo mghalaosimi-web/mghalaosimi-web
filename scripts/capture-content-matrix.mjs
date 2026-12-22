@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readdir} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
 const playwrightModule=process.env.PLAYWRIGHT_MODULE;
@@ -11,11 +11,18 @@ const outputDir='artifacts/content-acceptance';
 const routes=[
   ['home','/'],['about','/about'],['skills','/skills'],['projects','/projects'],
   ['labs','/labs'],['research','/research'],['credentials','/credentials'],
-  ['diaries','/diaries'],['contact','/contact']
+  ['diaries','/diaries'],['contact','/contact'],['photos','/photos'],
+  ['organizations','/organizations'],['institutions','/institutions']
 ];
 const locales=['ar','en'];
 const themes=['dark','light'];
-const viewports=[{id:'375x812',width:375,height:812},{id:'768',width:768,height:1024},{id:'1440',width:1440,height:1000}];
+const viewports=[
+  {id:'320x740',width:320,height:740},
+  {id:'375x812',width:375,height:812},
+  {id:'768x1024',width:768,height:1024},
+  {id:'1024x900',width:1024,height:900},
+  {id:'1440x1000',width:1440,height:1000}
+];
 await mkdir(outputDir,{recursive:true});
 const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}});
 let browser;
@@ -116,7 +123,9 @@ try{
     }
   }
   assert.deepEqual(pageErrors,[],'Uncaught browser page errors: '+JSON.stringify(pageErrors,null,2));
-  console.log('Bilingual content acceptance passed: 108 route screenshots plus 12 Labs modal screenshots across 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000).');
+  const screenshotCount=(await readdir(outputDir)).filter(file=>file.endsWith('.png')).length;
+  assert.equal(screenshotCount,260,'Responsive acceptance must retain all 240 route screenshots and 20 Labs modal screenshots.');
+  console.log('Bilingual responsive acceptance passed: 240 route screenshots plus 20 Labs modal screenshots across 12 routes × 2 locales × 2 themes × 5 viewports (320×740, 375×812, 768×1024, 1024×900, 1440×1000).');
 }finally{
   if(browser) await browser.close();
   server.kill('SIGTERM');
