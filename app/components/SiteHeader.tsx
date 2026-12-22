@@ -99,7 +99,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
       const logicalNext = isEn ? dx < 0 : dx > 0;
       const nextIndex = currentIndex + (logicalNext ? 1 : -1);
       if (nextIndex < 0 || nextIndex >= swipeLinks.length) return;
-      router.push(swipeLinks[nextIndex].href);
+      router.push(isEn ? (swipeLinks[nextIndex].href === '/' ? '/en' : '/en' + swipeLinks[nextIndex].href) : swipeLinks[nextIndex].href);
     };
 
     const onTouchCancel = () => { startTarget = null; };

@@ -22,6 +22,7 @@ assert.match(page, /searchParams\?:Promise<\{track\?:string\}>/, "About route mu
 assert.match(page, /params\.track==='journey'\?'personal':'professional'/, "track=journey must server-render the personal journey");
 assert.match(about, /initialTrack:Track/, "About component must accept the server-selected track");
 assert.match(about, /<main id="main" className="content-page ab2"/, "About must expose the shared main landmark for skip links and mobile page navigation.");
+assert.ok(header.includes("router.push(isEn ? (swipeLinks[nextIndex].href === '/' ? '/en' : '/en' + swipeLinks[nextIndex].href) : swipeLinks[nextIndex].href);"), "English page swipes must navigate through explicit locale-prefixed routes to avoid middleware redirect races.");
 assert.match(aboutAcceptance, /waitForFunction\(\(\{expectedPath,localeId\}\)=>/, "Mobile swipe acceptance must wait for the actual localized destination state rather than a transient URL representation.");
 assert.match(aboutAcceptance, /document\.documentElement\.lang===localeId/, "Mobile swipe acceptance must verify the destination document locale.");
 assert.match(aboutAcceptance, /aboutMain\.waitFor\(\{state:\x27visible\x27,timeout:10000\}\)/, "Mobile swipe acceptance must wait for the About route content after URL navigation.");

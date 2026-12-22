@@ -31,6 +31,8 @@ try{
    await page.addInitScript(()=>{
     window.__mghalVitals={lcp:null,cls:0,layoutShifts:[]};
     window.__mghalThemeAudit={initialTheme:null,firstFrameTheme:null,changes:[]};
+    window.__mghalFooterAudit=[];
+    new MutationObserver(records=>{for(const record of records){const footer=document.querySelector('.mghal-footer');if(record.type==='attributes'&&(record.target===footer||record.target===document.body||record.target===document.documentElement)){window.__mghalFooterAudit.push({type:'attribute',target:record.target===footer?'.mghal-footer':record.target.tagName,attribute:record.attributeName,value:record.target.getAttribute(record.attributeName)});}for(const node of [...record.addedNodes,...record.removedNodes])if(node.nodeType===1&&(node.matches?.('.mghal-footer')||node.querySelector?.('.mghal-footer'))){window.__mghalFooterAudit.push({type:record.type,action:record.addedNodes.includes(node)?'added':'removed',node:node.className||node.nodeName});}}}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden']});
     document.addEventListener('DOMContentLoaded',()=>{
      const root=document.documentElement;
      window.__mghalThemeAudit.initialTheme=root.getAttribute('data-mghal-theme');
@@ -85,6 +87,12 @@ try{
      cls:window.__mghalVitals?.cls??null,
      layoutShifts:window.__mghalVitals?.layoutShifts??[],
      horizontalOverflow:document.documentElement.scrollWidth>innerWidth,
+     footerDisplay:document.querySelector('.mghal-footer')?getComputedStyle(document.querySelector('.mghal-footer')).display:null,
+     footerRect:(()=>{const r=document.querySelector('.mghal-footer')?.getBoundingClientRect();return r?{x:r.x,y:r.y,width:r.width,height:r.height}:null})(),
+     footerAudit:window.__mghalFooterAudit??[],
+     bodyClass:document.body.className,
+     activeStylesheets:[...document.styleSheets].map(sheet=>sheet.href||'inline'),
+     printMedia:matchMedia('print').matches,
      themeAtDomContentLoaded:window.__mghalThemeAudit?.initialTheme??null,
      themeAtFirstFrame:window.__mghalThemeAudit?.firstFrameTheme??null,
      themeChanges:window.__mghalThemeAudit?.changes??[],
