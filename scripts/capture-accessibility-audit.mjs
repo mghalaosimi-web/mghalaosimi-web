@@ -34,8 +34,7 @@ try{
      const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
      status=response?.status()??null;
      await page.evaluate(async()=>{
-      await document.fonts.ready;
-      await Promise.all([...document.images].map(image=>image.decode().catch(()=>undefined)));
+      await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1200))]);
      });
      await page.addScriptTag({path:axePath});
      const audit=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));

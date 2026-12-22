@@ -47,7 +47,19 @@ try{
    try{
     const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
     responseStatus=response?.status()??null;
-    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(image=>image.decode().catch(()=>undefined)))});
+    await page.evaluate(async()=>{
+     await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1200))]);
+     const visibleImages=[...document.images].filter(image=>{const rect=image.getBoundingClientRect();return rect.top<innerHeight&&rect.bottom>0});
+     await Promise.all(visibleImages.map(image=>{
+      if(image.complete)return image.decode().catch(()=>undefined);
+      return new Promise(resolve=>{
+       const finish=()=>resolve();
+       image.addEventListener('load',finish,{once:true});
+       image.addEventListener('error',finish,{once:true});
+       setTimeout(finish,1500);
+      });
+     }));
+    });
     await page.waitForTimeout(2500);
    }catch(e){error=String(e).slice(0,500)}
    const metrics=await page.evaluate(()=>{
