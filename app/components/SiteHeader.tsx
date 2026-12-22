@@ -24,7 +24,6 @@ const links = [
 const primaryRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/research'];
 const moreRoutes = ['/contact', '/skills', '/labs'];
 const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));
-const swipeLinks = links.filter((item) => ['/', '/about', '/skills', '/projects', '/research', '/contact'].includes(item.href));
 
 export default function SiteHeader({ isEn }: SiteHeaderProps) {
   const pathname = usePathname() || '/';
