@@ -62,7 +62,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
             <div className="org-orbit org-orbit-one"/><div className="org-orbit org-orbit-two"/>
             <div className="org-visual-core"><b>M.GH.AL</b><span>{isEn ? 'TECHNOLOGY ECOSYSTEM' : 'المنظومة التقنية'}</span></div>
             <div className="org-visual-node org-visual-node-business"><Building2 size={17}/><span>BUSINESS SYSTEMS</span></div>
-            <div className="org-visual-node org-visual-node-education"><Layers3 size={17}/><span>EDUCATION & TECH</span></div>
+            <div className="org-visual-node org-visual-node-education"><Layers3 size={17}/><span>M.GH.AL EDUCATION BRANCH</span></div>
             <div className="org-visual-caption">01 — 02 / ORGANIZATION BRANCHES</div>
           </div>
         </section>
@@ -132,17 +132,6 @@ export default function OrganizationsDirectory({ isEn }: Props) {
             })}
           </div>
           <p className="org-results-count">{isEn ? 'Showing' : 'يعرض'} {visibleCount} / {allProjects.length} {isEn ? 'organization project repositories' : 'مستودعات مشاريع المنظمات'}</p>
-        </section>
-
-        <section className="org-section org-joint-institution" aria-labelledby="joint-institution-title">
-          <div className="org-joint-copy">
-            <span>INDEPENDENT CO-FOUNDED INSTITUTION</span>
-            <h2 id="joint-institution-title">EduNivora <em>{isEn ? 'Education & Technology' : 'للتعليم والتقنية'}</em></h2>
-            <p>{isEn ? 'A separate joint initiative co-founded by Mohammed Ghaleb Alaosimi and Arfat Alkamali. It is not a branch of the M.GH.AL ecosystem.' : 'مبادرة مشتركة مستقلة أسسها محمد غالب العصيمي وعرفات الكاملي، وليست فرعاً من منظومة M.GH.AL.'}</p>
-            <div className="org-joint-founders"><span>MOHAMMED GHALEB ALAOSIMI</span><b>×</b><span>ARFAT ALKAMALI</span></div>
-            <Link href={isEn ? '/en/organizations/edunivora' : '/organizations/edunivora'}>{isEn ? 'Open EduNivora institutional profile' : 'فتح الملف المؤسسي لـ EduNivora'} <Arrow size={15}/></Link>
-          </div>
-          <a className="org-joint-github" href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer">EduNivora / GitHub ↗</a>
         </section>
 
         <section className="org-section org-distribution" aria-labelledby="org-distribution-title">
