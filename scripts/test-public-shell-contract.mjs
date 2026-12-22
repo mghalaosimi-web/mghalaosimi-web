@@ -25,4 +25,4 @@ assert.match(experience, /ResizeObserver/);
 assert.match(mobile, /min-h-\[44px\]/);
 assert.match(mobile, /aria-current=\{active \? 'page' : undefined\}/);
 for (const heading of ['## Ownership map', '## Required invariants', '## Verification']) assert.ok(contract.includes(heading));
-console.log('Public shell contract passed: server layout, single shell composition, six-route swipe scope, deferred enhancements and mobile navigation invariants.');
+console.log('Public shell contract passed: server layout, seven-route swipe scope, More dropdown, deferred enhancements and five-slot mobile navigation.');
