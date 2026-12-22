@@ -5,7 +5,7 @@ const header = readFileSync(new URL("../app/components/SiteHeader.tsx", import.m
 const bottom = readFileSync(new URL("../app/components/MobileBottomNav.tsx", import.meta.url), "utf8");
 const shell = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 
-const topRoutes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research", "/skills", "/labs"];
+const topRoutes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/edunivora", "/research", "/skills", "/labs"];
 for (const route of topRoutes) assert.ok(header.includes(`href: '${route}'`), `Top navigation is missing ${route}`);
 assert.ok(!header.includes("mghal-nav-more") && !header.includes("moreRoutes") && !header.includes("moreOpen"), "No More dropdown may remain.");
 const bottomRoutes = ["/", "/diaries", "/posts", "/photos", "/contact"];
@@ -19,4 +19,4 @@ assert.ok(header.includes("isEn ? dx < 0 : dx > 0"), "Swipe direction must respe
 assert.ok(header.includes("data-horizontal-scroll"), "The top rail must be a native horizontal scroll surface.");
 assert.ok(shell.includes("overflow-x:auto") && shell.includes("touch-action:pan-x"), "The top rail must scroll horizontally on constrained screens.");
 assert.ok(header.includes("<SiteSearch isEn={isEn}/>"), "Site search must remain available.");
-console.log("Navigation tests passed: nine top routes, five bottom destinations, no dropdown, RTL/LTR and responsive scrolling.");
+console.log("Navigation tests passed: ten top routes, five bottom destinations, no dropdown, RTL/LTR and responsive scrolling.");
