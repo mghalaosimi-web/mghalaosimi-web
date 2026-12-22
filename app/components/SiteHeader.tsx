@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -14,15 +14,13 @@ const links = [
   { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
   { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
   { href: '/research', ar: 'الأبحاث', en: 'Research' },
-  { href: '/contact', ar: 'التواصل', en: 'Contact' },
   { href: '/skills', ar: 'المهارات', en: 'Skills' },
   { href: '/labs', ar: 'المعامل', en: 'Labs' },
   { href: '/posts', ar: 'المنشورات', en: 'Posts' },
   { href: '/diaries', ar: 'اليوميات', en: 'Diaries' },
   { href: '/photos', ar: 'الصور', en: 'Photos' },
 ];
-const primaryRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/research'];
-const moreRoutes = ['/contact', '/skills', '/labs'];
+const primaryRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/research', '/skills', '/labs'];
 const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));
 
 export default function SiteHeader({ isEn }: SiteHeaderProps) {
@@ -32,8 +30,6 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
   const router = useRouter();
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [moreOpen, setMoreOpen] = useState(false);
-  const moreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -59,22 +55,6 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     activeLink.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
   }, [localePathname]);
-
-  useEffect(() => {
-    if (!moreOpen) return;
-    const closeOnOutside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !moreRef.current?.contains(event.target)) setMoreOpen(false);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMoreOpen(false);
-    };
-    document.addEventListener('pointerdown', closeOnOutside);
-    document.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutside);
-      document.removeEventListener('keydown', closeOnEscape);
-    };
-  }, [moreOpen]);
 
   useEffect(() => {
     // Page swipes are limited to top-level routes; nested project/detail pages keep their context.
@@ -144,19 +124,6 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
           const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
-        <div className="mghal-nav-more" ref={moreRef}>
-          <button type="button" className="mghal-nav-more-trigger" data-active={moreRoutes.some((route) => localePathname === route || localePathname.startsWith(route + '/'))} aria-expanded={moreOpen} aria-haspopup="true"
-            onClick={() => setMoreOpen((open) => !open)}>
-            {isEn ? 'More' : 'المزيد'}
-          </button>
-          {moreOpen && <div className="mghal-nav-more-links" role="menu">
-            {links.filter((item) => moreRoutes.includes(item.href)).map((item) => {
-              const active = localePathname === item.href || localePathname.startsWith(item.href + '/');
-              return <Link key={item.href} href={item.href} role="menuitem" aria-current={active ? 'page' : undefined}
-                onClick={() => setMoreOpen(false)}>{isEn ? item.en : item.ar}</Link>;
-            })}
-          </div>}
-        </div>
       </nav>
       <SiteSearch isEn={isEn}/>
       <button type="button" className="mghal-theme-toggle" onClick={toggleTheme}
