@@ -13,6 +13,8 @@ for (const route of bottomRoutes) assert.ok(bottom.includes(`href: '${route}'`),
 assert.ok(!bottom.includes("حساب الزائر") && !bottom.includes("UserRound"), "The visitor placeholder must be removed.");
 assert.ok(header.includes("aria-current={active ? 'page' : undefined}"), "The active route must be exposed accessibly.");
 assert.ok(header.includes("touchstart") && header.includes("touchend"), "Horizontal swipe navigation must remain available.");
+assert.ok(header.includes("dataset.mghalPageSwipeReady"), "Swipe acceptance must expose and clean up an explicit hydration-readiness signal.");
+assert.ok(readFileSync(new URL("../scripts/capture-about-acceptance.mjs", import.meta.url), "utf8").includes("dataset.mghalPageSwipeReady"), "About acceptance must wait for hydrated swipe listeners before dispatching touch events.");
 assert.ok(header.includes("isEn ? dx < 0 : dx > 0"), "Swipe direction must respect RTL/LTR.");
 assert.ok(header.includes("data-horizontal-scroll"), "The top rail must be a native horizontal scroll surface.");
 assert.ok(shell.includes("overflow-x:auto") && shell.includes("touch-action:pan-x"), "The top rail must scroll horizontally on constrained screens.");

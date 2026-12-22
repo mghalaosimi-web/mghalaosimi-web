@@ -106,7 +106,12 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     document.addEventListener('touchstart', onTouchStart, { passive: true });
     document.addEventListener('touchend', onTouchEnd, { passive: true });
     document.addEventListener('touchcancel', onTouchCancel, { passive: true });
+    // Expose a deterministic hydration/readiness signal for real browser acceptance tests.
+    document.documentElement.dataset.mghalPageSwipeReady = 'true';
     return () => {
+      if (document.documentElement.dataset.mghalPageSwipeReady === 'true') {
+        delete document.documentElement.dataset.mghalPageSwipeReady;
+      }
       document.removeEventListener('touchstart', onTouchStart);
       document.removeEventListener('touchend', onTouchEnd);
       document.removeEventListener('touchcancel', onTouchCancel);

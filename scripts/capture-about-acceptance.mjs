@@ -92,6 +92,9 @@ try{
     const page=await context.newPage();
     await page.goto(baseURL+'/',{waitUntil:'networkidle'});
     await page.locator('main#main').waitFor({state:'visible'});
+    assert.equal(await page.locator('html').getAttribute('lang'),locale.id,locale.id+' swipe fixture must load in the requested locale');
+    // Wait for SiteHeader hydration to attach the real touch listeners before dispatching a gesture.
+    await page.waitForFunction(()=>document.documentElement.dataset.mghalPageSwipeReady==='true',{timeout:10000});
     const startX=locale.id==='ar'?120:220;
     const endX=locale.id==='ar'?220:120;
     await page.evaluate(({startX,endX})=>{
