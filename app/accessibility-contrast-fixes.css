@@ -1,0 +1,47 @@
+/* WCAG 2.2 AA contrast corrections grounded in the 2026-12-22 axe baseline.
+   Keep the gold/orange brand accents in decorative surfaces; use accessible darker
+   foregrounds when those accents are used as small text on light backgrounds. */
+html[data-mghal-theme="light"] .mghal-editorial-copy > span,
+html[data-mghal-theme="light"] .mghal-editorial-index,
+html[data-mghal-theme="light"] .mghal-institutions-kicker,
+html[data-mghal-theme="light"] .p2-account-heading > div > span,
+html[data-mghal-theme="light"] .p2-organization-index-heading > div > span,
+html[data-mghal-theme="light"] .p2-organization-index-heading > a[href$="organizations"],
+html[data-mghal-theme="light"] .p2-organization-index-brand > div > small,
+html[data-mghal-theme="light"] .p2-organization-index-count,
+html[data-mghal-theme="light"] .p2-organization-index-action,
+html[data-mghal-theme="light"] .p2-filters > .active,
+html[data-mghal-theme="light"] [class*="contact_footer"] > span:first-child,
+html[data-mghal-theme="light"] .mghal-ecosystem-directory,
+html[data-mghal-theme="light"] main > a[href="/"],
+html[data-mghal-theme="light"] a[href="/en"] {
+  color: #854400 !important;
+}
+
+/* About uses one accent token for its small editorial labels and selected tab. */
+html[data-mghal-theme="light"] .ab2 {
+  --ab2-accent: #854400;
+}
+
+/* The institution title and supporting copy are light text on the dark canvas. */
+html[data-mghal-theme="dark"] #mghal-institutions-title-en {
+  color: #F8FAFC !important;
+}
+html[data-mghal-theme="dark"] .mghal-institutions-heading > div > p {
+  color: #B7C2D2 !important;
+}
+
+/* Verified-state text is a small label on a dark credential surface. */
+html[data-mghal-theme="dark"] .cc-verification-state.has-link {
+  color: #62C38F !important;
+}
+
+/* The story follow action has a slate background in the light theme. */
+html[data-mghal-theme="light"] .mghal-story-rail-item > .mghal-project-follow {
+  color: #F8FAFC !important;
+}
+
+/* Muted bottom-navigation labels need AA contrast against the near-white bar. */
+html[data-mghal-theme="light"] .mghal-mobile-bottom-nav-item {
+  color: #596579 !important;
+}
