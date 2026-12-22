@@ -103,11 +103,21 @@ try{
       target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],targetTouches:[],changedTouches:[finish]}));
     },{startX,endX});
     const expectedAboutPath=locale.id==='en'?'/en/about':'/about';
-    await page.waitForURL(url=>url.pathname===expectedAboutPath,{timeout:10000,waitUntil:'commit'});
-    assert.equal(new URL(page.url()).pathname,expectedAboutPath,locale.id+' primary page swipe must navigate from Home to About');
+    // Next.js middleware may expose the locale prefix during a redirect or retain the
+    // rewritten shared pathname. Assert the actual destination content and locale,
+    // not one transient URL representation.
+    await page.waitForFunction(({expectedPath,localeId})=>{
+      const path=window.location.pathname;
+      const pathMatches=path===expectedPath||(localeId==='en'&&path==='/about');
+      const main=document.querySelector('main#main');
+      const heading=main?.querySelector('h1')?.textContent||'';
+      const contentMatches=localeId==='en'?heading.includes('Mohammed Ghaleb'):heading.includes('محمد غالب');
+      return pathMatches&&contentMatches&&document.documentElement.lang===localeId;
+    },{expectedPath:expectedAboutPath,localeId:locale.id},{timeout:10000});
     const aboutMain=page.locator('main#main');
     await aboutMain.waitFor({state:'visible',timeout:10000});
     assert.equal(await aboutMain.count(),1,'About destination must render after the swipe');
+    assert.equal(await page.locator('main#main h1').textContent().then(value=>value?.includes(locale.id==='en'?'Mohammed Ghaleb':'محمد غالب')),true,locale.id+' About destination must render the correct localized heading');
     console.log('Verified emulated mobile page swipe:',locale.id,'Home → About');
 
     await page.goto(baseURL+'/projects/waynah',{waitUntil:'networkidle'});
