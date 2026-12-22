@@ -53,7 +53,7 @@ try{
      await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1200))]);
      const visibleImages=[...document.images].filter(image=>{const rect=image.getBoundingClientRect();return rect.top<innerHeight&&rect.bottom>0});
      await Promise.all(visibleImages.map(image=>{
-      if(image.complete)return image.decode().catch(()=>undefined);
+      if(image.complete)return Promise.race([image.decode().catch(()=>undefined),new Promise(resolve=>setTimeout(resolve,1500))]);
       return new Promise(resolve=>{
        const finish=()=>resolve();
        image.addEventListener('load',finish,{once:true});
