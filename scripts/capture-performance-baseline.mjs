@@ -1,7 +1,18 @@
 import { mkdir, writeFile } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
-const origin=process.env.PERFORMANCE_BASELINE_ORIGIN||'https://mghalaosimi-web.vercel.app';
+const localServer=!process.env.PERFORMANCE_BASELINE_ORIGIN;
+const origin=process.env.PERFORMANCE_BASELINE_ORIGIN||'http://127.0.0.1:3000';
+const server=localServer?spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}}):null;
+if(server){
+ let ready=false;
+ for(let attempt=0;attempt<60;attempt++){
+  try{const response=await fetch(origin+'/');if(response.ok){ready=true;break;}}catch{}
+  await new Promise(resolve=>setTimeout(resolve,1000));
+ }
+ if(!ready){server.kill('SIGTERM');throw new Error('Local production server did not become ready for performance acceptance.');}
+}
 const routes=['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'];
 const viewports=[{name:'mobile-375',width:375,height:812,isMobile:true,hasTouch:true},{name:'desktop-1440',width:1440,height:900,isMobile:false,hasTouch:false}];
 const browser=await chromium.launch({headless:true});
@@ -18,7 +29,7 @@ try{
    await cdpSession.send('Network.enable');
    await cdpSession.send('Network.setCacheDisabled',{cacheDisabled:true});
    await page.addInitScript(()=>{
-    window.__mghalVitals={lcp:null,cls:0};
+    window.__mghalVitals={lcp:null,cls:0,layoutShifts:[]};
     window.__mghalThemeAudit={initialTheme:null,firstFrameTheme:null,changes:[]};
     document.addEventListener('DOMContentLoaded',()=>{
      const root=document.documentElement;
@@ -27,7 +38,7 @@ try{
      requestAnimationFrame(()=>{window.__mghalThemeAudit.firstFrameTheme=root.getAttribute('data-mghal-theme')});
     },{once:true});
     try{
-     new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)window.__mghalVitals.cls+=entry.value}).observe({type:'layout-shift',buffered:true});
+     new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput){window.__mghalVitals.cls+=entry.value;window.__mghalVitals.layoutShifts.push({value:entry.value,startTime:entry.startTime,sources:(entry.sources||[]).map(source=>({node:source.node?.id?`#${source.node.id}`:source.node?.className?.baseVal||source.node?.className||source.node?.nodeName||null,previousRect:source.previousRect,currentRect:source.currentRect}))})}}).observe({type:'layout-shift',buffered:true});
      new PerformanceObserver(list=>{const entries=list.getEntries();const last=entries[entries.length-1];if(last)window.__mghalVitals.lcp=last.startTime}).observe({type:'largest-contentful-paint',buffered:true});
     }catch{}
    });
@@ -36,7 +47,8 @@ try{
    try{
     const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
     responseStatus=response?.status()??null;
-    await page.waitForTimeout(1200);
+    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(image=>image.decode().catch(()=>undefined)))});
+    await page.waitForTimeout(2500);
    }catch(e){error=String(e).slice(0,500)}
    const metrics=await page.evaluate(()=>{
     const nav=performance.getEntriesByType('navigation')[0];
@@ -59,6 +71,7 @@ try{
      firstViewportImageBytes:[...document.images].filter(img=>{const rect=img.getBoundingClientRect();return rect.top<innerHeight&&rect.bottom>0&&img.complete&&img.naturalWidth>0}).reduce((sum,img)=>sum+(performance.getEntriesByName(img.currentSrc).at(-1)?.transferSize||0),0),
      lcpMs:window.__mghalVitals?.lcp??null,
      cls:window.__mghalVitals?.cls??null,
+     layoutShifts:window.__mghalVitals?.layoutShifts??[],
      horizontalOverflow:document.documentElement.scrollWidth>innerWidth,
      themeAtDomContentLoaded:window.__mghalThemeAudit?.initialTheme??null,
      themeAtFirstFrame:window.__mghalThemeAudit?.firstFrameTheme??null,
@@ -71,7 +84,7 @@ try{
   }
   await context.close();
  }
-}finally{await browser.close()}
+}finally{await browser.close();server?.kill('SIGTERM')}
 const report={generatedAt:new Date().toISOString(),targetOrigin:origin,sourceCommit:process.env.GITHUB_SHA||null,environment:'deployed public site; read-only browser measurement',limitations:['Lab data from one CI runner and one pass; repeat for stable comparison.','Transfer sizes are browser-reported and may be zero for cross-origin resources without timing/size exposure.','LCP/CLS observers capture the page lifecycle available during the 1.2s post-DOMContentLoaded observation window; not field Core Web Vitals.','INP, CrUX, CPU/network throttling and authenticated journeys are not measured.'],routes,viewports:viewports.map(({name,width,height})=>({name,width,height})),results};
 await mkdir('artifacts',{recursive:true});
 await writeFile('artifacts/performance-baseline.json',JSON.stringify(report,null,2)+'\n');
