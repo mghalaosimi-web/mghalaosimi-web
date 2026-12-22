@@ -5,15 +5,27 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const page = read("../app/about/page.tsx");
 const about = read("../app/about/AboutExperience.tsx");
 const header = read("../app/components/SiteHeader.tsx");
+const mobileNav = read("../app/components/MobileBottomNav.tsx");
 const ar = read("../public/resume.html");
 const en = read("../public/en/resume.html");
 const css = read("../public/assets/brand-resume.css");
 const portfolioCss = read("../app/mghal-portfolio.css");
+const aboutAcceptance = read("./capture-about-acceptance.mjs");
 
-assert.ok(header.includes("الرئيسية") && header.includes("التواصل") && header.includes("Home") && header.includes("Contact"), "SiteHeader must preserve the full Arabic and English primary labels");
+const primaryRoutes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research", "/skills", "/labs"];
+for (const route of primaryRoutes) assert.ok(header.includes("{ href: '" + route + "'"), "SiteHeader must retain approved primary route " + route);
+assert.equal(header.split("{ href: ").length - 1, 9, "SiteHeader must expose exactly nine direct primary destinations without a More menu");
+assert.ok(header.includes("ar: 'الرئيسية'") && header.includes("en: 'Home'"), "SiteHeader must retain localized home labels");
+assert.ok(!header.includes("href: '/contact'"), "Contact belongs in the bottom navigation, not the nine-item header");
+assert.ok(mobileNav.includes("href: '/contact'"), "Contact must remain discoverable in the bottom navigation");
 assert.match(page, /searchParams\?:Promise<\{track\?:string\}>/, "About route must accept the shareable track query");
 assert.match(page, /params\.track==='journey'\?'personal':'professional'/, "track=journey must server-render the personal journey");
 assert.match(about, /initialTrack:Track/, "About component must accept the server-selected track");
+assert.match(about, /<main id="main" className="content-page ab2"/, "About must expose the shared main landmark for skip links and mobile page navigation.");
+assert.ok(header.includes("router.push(isEn ? (swipeLinks[nextIndex].href === '/' ? '/en' : '/en' + swipeLinks[nextIndex].href) : swipeLinks[nextIndex].href);"), "English page swipes must navigate through explicit locale-prefixed routes to avoid middleware redirect races.");
+assert.match(aboutAcceptance, /waitForFunction\(\(\{expectedPath,localeId\}\)=>/, "Mobile swipe acceptance must wait for the actual localized destination state rather than a transient URL representation.");
+assert.match(aboutAcceptance, /document\.documentElement\.lang===localeId/, "Mobile swipe acceptance must verify the destination document locale.");
+assert.match(aboutAcceptance, /aboutMain\.waitFor\(\{state:\x27visible\x27,timeout:10000\}\)/, "Mobile swipe acceptance must wait for the About route content after URL navigation.");
 assert.match(about, /window\.history\.pushState\(\{track:next\}/, "Track selection must update the shareable URL");
 assert.match(about, /searchParams\.set\("track","journey"\)/, "Personal journey selection must create ?track=journey");
 assert.match(about, /track==="professional"\?\(/, "Professional and personal content must be mutually exclusive");
@@ -53,3 +65,20 @@ assert.match(css, /body\.resume-page \.portrait\{display:block!important/, "CV p
 assert.match(portfolioCss, /ab2-cv-link/, "About styles must include the CV action treatment");
 
 console.log("About/CV responsive regression checks passed.");
+
+assert.match(about, /aria-label=\{isEn\?"Choose profile journey":"اختر المسار الذي تريد عرضه"\}/, "About track navigation must have a localized accessible label.");
+assert.match(about, /aria-pressed=\{track==="professional"\}/, "Professional track state must be exposed to assistive technology.");
+assert.match(about, /aria-pressed=\{track==="personal"\}/, "Personal track state must be exposed to assistive technology.");
+assert.match(about, /sections:\["نظرة عامة","المسار الأكاديمي","مجالات الاهتمام","المشاريع والمنظومة","التعلم والتطوير","الرؤية والمنهجية"\]/, "Professional content must retain six ordered scan-friendly sections.");
+assert.equal((about.match(/date:/g)||[]).length,10,"Arabic and English personal timelines must retain five milestones each.");
+assert.doesNotMatch(portfolioCss, /\.ab2-(?:shell|professional|personal|timeline|milestone-card)\{[^}]*max-height/, "About long-form content must not be hidden behind arbitrary height caps.");
+const readingFlow = read("../docs/PUBLIC_ABOUT_READING_FLOW_REVIEW.md");
+assert.ok(readingFlow.includes("Do not shorten verified content or add an arbitrary height cap."));
+
+assert.ok(about.includes('className="ab2-section-nav"'), "Professional profile must provide an in-page section navigator.");
+for (const id of ["overview", "academic", "focus", "work", "learning", "principles"]) {
+  assert.ok(about.includes('href={"#ab2-section-"+id}'), "Section navigator must link to " + id);
+  assert.ok(about.includes('id={"ab2-section-"+id}'), "Professional section must expose a stable anchor for " + id);
+}
+assert.match(portfolioCss, /\.ab2-section-nav\{display:flex;gap:8px;overflow-x:auto/, "Section navigation must remain horizontally scrollable on narrow screens.");
+assert.match(portfolioCss, /\.ab2-professional-timeline>\.ab2-milestone\{scroll-margin-top:100px\}/, "In-page anchors must account for the sticky site header.");

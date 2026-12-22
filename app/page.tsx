@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import {Suspense} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {cookies} from 'next/headers';
@@ -23,9 +24,7 @@ import {projects} from '../data/projects';
 import {credentials} from '../lib/credentials-data';
 import {credlySkillsWallet} from '../lib/credly-skills-wallet';
 import {localizedAlternates,localizedSocialMetadata} from '../lib/seo';
-import DiariesExperience, {type DailyPost} from './diaries/DiariesExperience';
-import StoryRail from './diaries/StoryRail';
-import {getDailyPosts} from '../lib/mghal-api-runtime.mjs';
+import HomeDiarySections, {HomeDiarySectionsFallback} from './diaries/HomeDiarySections';
 import SiteEditorialDepth from './components/SiteEditorialDepth';
 import EcosystemOrganizations from './components/EcosystemOrganizations';
 import InstitutionsSection from './components/InstitutionsSection';
@@ -97,7 +96,7 @@ function ProjectArtwork({slug,name,stack}:{slug:string;name:string;stack:string[
   </div>;
 }
 
-function HomeArabic({posts}:{posts:DailyPost[]}){
+function HomeArabic(){
   const featured=['waynah','mghal-digital-os','alnasr-supermarket-erp'].flatMap(slug=>{
     const project=projects.find(item=>item.slug===slug);
     return project?[project]:[];
@@ -263,8 +262,9 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
         <Link href="/credentials" className="hv-button hv-button-ghost">الشهادات والمؤهلات <ArrowUpLeft size={16}/></Link>
       </section>
 
-      <StoryRail posts={posts}/>
-      <DiariesExperience posts={posts} compact hideStories/>
+      <Suspense fallback={<HomeDiarySectionsFallback locale="ar" />}>
+        <HomeDiarySections locale="ar" />
+      </Suspense>
       <SiteEditorialDepth section="home" locale={'ar'}/>
   <section className="hv-contact" aria-labelledby="contact-title">
         <div className="hv-contact-orbit" aria-hidden="true"/>
@@ -297,13 +297,6 @@ function HomeArabic({posts}:{posts:DailyPost[]}){
 }
 
 export default async function Home(){
-  // Locale lookup and the optional diary query are independent. Resolve them
-  // concurrently so a slow database read does not add its latency after the
-  // request-cookie lookup on the homepage critical path.
-  const [cookieStore,posts]=await Promise.all([
-    cookies(),
-    getDailyPosts(50),
-  ]);
-  const locale=cookieStore.get('portfolio-locale')?.value;
-  return locale==='en' ? <HomePageEnglish posts={posts}/> : <HomeArabic posts={posts}/>;
+  const locale=(await cookies()).get('portfolio-locale')?.value;
+  return locale==='en' ? <HomePageEnglish/> : <HomeArabic/>;
 }

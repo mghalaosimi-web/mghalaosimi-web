@@ -4,6 +4,7 @@ import test from 'node:test';
 const sitemap=readFileSync(new URL('../public/sitemap.xml',import.meta.url),'utf8');
 const robots=readFileSync(new URL('../public/robots.txt',import.meta.url),'utf8');
 const rootSitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
+const dynamicSitemapRoute=readFileSync(new URL('../app/public-sitemap.xml/route.ts',import.meta.url),'utf8');
 const base='https://mghalaosimi-web.vercel.app';
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 const locations=new Set(urls);
@@ -145,9 +146,9 @@ test('daily diaries route is present as a bilingual canonical pair',()=>{
 
 
 test('EduNivora institutional page is included in the bilingual sitemap', () => {
- const ar=base+'/organizations/edunivora', en=base+'/en/organizations/edunivora';
- assert.ok(locations.has(ar),'missing EduNivora Arabic profile');
- assert.ok(locations.has(en),'missing EduNivora English profile');
+ const ar=base+'/edunivora', en=base+'/en/edunivora';
+ assert.ok(locations.has(ar),'missing canonical EduNivora Arabic profile');
+ assert.ok(locations.has(en),'missing canonical EduNivora English profile');
  assert.ok(sitemap.includes('hreflang=\"ar\" href=\"'+ar+'\"'));
  assert.ok(sitemap.includes('hreflang=\"en\" href=\"'+en+'\"'));
  assert.ok(sitemap.includes('hreflang=\"x-default\" href=\"'+ar+'\"'));
@@ -181,11 +182,13 @@ test('organization directory and both organization profiles are included in the 
   }
 });
 
-test('lastmod values are valid calendar dates and never lie in the future', () => {
+test('present lastmod values are valid calendar dates and never lie in the future', () => {
   for (const [url, value] of sitemapLastmodByUrl) {
-    assert.equal(value?.length, 10, 'invalid lastmod length for ' + url);
-    assert.equal(value?.[4], '-', 'invalid lastmod separator for ' + url);
-    assert.equal(value?.[7], '-', 'invalid lastmod separator for ' + url);
+    // Sitemap protocol permits lastmod to be omitted; validate every value that is supplied.
+    if (value == null) continue;
+    assert.equal(value.length, 10, 'invalid lastmod length for ' + url);
+    assert.equal(value[4], '-', 'invalid lastmod separator for ' + url);
+    assert.equal(value[7], '-', 'invalid lastmod separator for ' + url);
     const date = new Date(value + 'T00:00:00.000Z');
     assert.ok(Number.isFinite(date.getTime()), 'unparseable lastmod for ' + url);
     assert.equal(date.toISOString().slice(0, 10), value, 'non-calendar lastmod for ' + url);
@@ -207,4 +210,25 @@ test('redirect-only certificates index is excluded from sitemap', () => {
 
 test('photo gallery lastmod reflects the verified 2026-12-16 gallery update',()=>{
  for(const path of ['/photos','/en/photos']) assert.equal(sitemapLastmodByUrl.get(base+path),'2026-12-16','stale photo gallery lastmod: '+path);
+});
+
+
+test('dynamic sitemap dependency failures return a retryable non-cacheable 503 instead of empty XML',()=>{
+ assert.ok(dynamicSitemapRoute.includes('if (entries.unavailable)'));
+ assert.ok(dynamicSitemapRoute.includes('status: 503'));
+ assert.ok(dynamicSitemapRoute.includes('"Cache-Control": "no-store"'));
+ assert.ok(dynamicSitemapRoute.includes('"Retry-After": "300"'));
+});
+
+test('institutions, independent EduNivora and Posts archives use clean bilingual canonical sitemap entries',()=>{
+ for(const path of ['/institutions','/edunivora','/posts']){
+  const ar=base+path,en=base+'/en'+path;
+  assert.ok(locations.has(ar),'missing '+ar);
+  assert.ok(locations.has(en),'missing '+en);
+  for(const [lang,url] of [['ar',ar],['en',en],['x-default',ar]]){
+   assert.ok(sitemap.includes('hreflang="'+lang+'" href="'+url+'"'),'missing '+lang+' alternate for '+path);
+  }
+ }
+ assert.ok(!locations.has(base+'/organizations/edunivora'),'legacy EduNivora organization URL redirects and must not be in the sitemap.');
+ assert.ok(!locations.has(base+'/en/organizations/edunivora'),'legacy English EduNivora organization URL redirects and must not be in the sitemap.');
 });

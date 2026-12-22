@@ -88,6 +88,10 @@ test('photo gallery serves locale-specific metadata and server-rendered copy',()
 
 test('page titles do not duplicate the shared M.GH.AL suffix',()=>{
  const files=['../app/skills/page.tsx','../app/research/page.tsx','../app/credentials/page.tsx','../app/photos/page.tsx'];
+ const institutions=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
+ const posts=readFileSync(new URL('../app/posts/page.tsx',import.meta.url),'utf8');
+ assert.ok(institutions.includes("const title = en ? 'Institutions' : 'المؤسسات';"),'institutions metadata must rely on the root title template exactly once');
+ assert.ok(posts.includes('return { title, description, alternates: localizedAlternates(path, locale)'), 'posts metadata must rely on the root title template exactly once');
  for(const file of files){
   const source=readFileSync(new URL(file,import.meta.url),'utf8');
   assert.doesNotMatch(source,/title\s*:\s*['"][^'"]*\|\s*M\.GH\.AL['"]/,'page metadata must not repeat the root title suffix: '+file);
@@ -179,5 +183,45 @@ test('legacy HTML entry points have explicit permanent redirects to clean canoni
  ]){
   assert.equal(redirects.get(source)?.destination,destination,'incorrect redirect for '+source);
   assert.equal(redirects.get(source)?.statusCode,301,'redirect must be permanent for '+source);
+ }
+});
+
+test('institutions directory exposes reciprocal Arabic and English canonical metadata',()=>{
+ const source=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
+ assert.ok(source.includes("const title = en ? 'Institutions' : 'المؤسسات'"));
+ assert.ok(source.includes("localizedAlternates('/institutions', en ? 'en' : 'ar')"));
+ const ar=resolveLocalizedAlternates('/institutions','ar');
+ const en=resolveLocalizedAlternates('/institutions','en');
+ assert.equal(ar.canonical,'/institutions');
+ assert.equal(en.canonical,'/en/institutions');
+ assert.equal(ar.languages?.en,en.canonical);
+ assert.equal(en.languages?.ar,ar.canonical);
+ assert.equal(en.languages?.['x-default'],ar.canonical);
+});
+
+test('credential detail routes canonicalize to the single credentials archive in both locales',()=>{
+ const credentials=readFileSync(new URL('../app/credentials/[slug]/page.tsx',import.meta.url),'utf8');
+ const legacy=readFileSync(new URL('../app/certificates/[slug]/page.tsx',import.meta.url),'utf8');
+ assert.ok(credentials.includes('localizedAlternates(`/credentials/${entry.slug}`, en ? "en" : "ar")'));
+ assert.ok(legacy.includes('const canonicalPath = `/credentials/${entry.slug}`;'));
+ for(const slug of ['cisco-introduction-to-cybersecurity','openjs-nodejs-services-development']){
+  const ar=resolveLocalizedAlternates('/credentials/'+slug,'ar');
+  const en=resolveLocalizedAlternates('/certificates/'+slug,'en');
+  assert.equal(ar.canonical,'/credentials/'+slug);
+  assert.equal(en.canonical,'/en/credentials/'+slug);
+  assert.equal(ar.languages?.en,en.canonical);
+  assert.equal(en.languages?.ar,ar.canonical);
+  assert.equal(ar.languages?.['x-default'],ar.canonical);
+ }
+});
+
+test('Posts and independent EduNivora have reciprocal localized canonical routes',()=>{
+ for(const path of ['/posts','/edunivora']){
+  const ar=resolveLocalizedAlternates(path,'ar'),en=resolveLocalizedAlternates(path,'en');
+  assert.equal(ar.canonical,path);
+  assert.equal(en.canonical,'/en'+path);
+  assert.equal(ar.languages?.en,en.canonical);
+  assert.equal(en.languages?.ar,ar.canonical);
+  assert.equal(ar.languages?.['x-default'],ar.canonical);
  }
 });

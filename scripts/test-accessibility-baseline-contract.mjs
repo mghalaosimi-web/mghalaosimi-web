@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const script=readFileSync(new URL('../scripts/capture-accessibility-audit.mjs',import.meta.url),'utf8');
+const docs=readFileSync(new URL('../docs/PUBLIC_ACCESSIBILITY_BASELINE.md',import.meta.url),'utf8');
+for(const route of ['/','/en','/about','/en/about','/projects','/en/projects','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'])assert.ok(script.includes("'"+route+"'"),'Missing route '+route);
+assert.ok(script.includes("const themes=['dark','light']"));
+assert.ok(script.includes("width:375,height:812")&&script.includes("width:1440,height:900"));
+assert.ok(script.includes("wcag22aa")&&script.includes("axe.run"));
+assert.ok(script.includes("waitForFunction(expected=>document.documentElement.getAttribute('data-mghal-theme')===expected,theme"), 'Accessibility audit must wait for the requested theme to be applied before measuring contrast.');
+assert.ok(script.includes('documentTheme'), 'Accessibility evidence must record the computed root theme state.');
+assert.ok(script.includes("artifacts/accessibility-audit.json"));
+assert.ok(docs.includes('manual keyboard, screen-reader'));
+assert.ok(script.includes("http://127.0.0.1:3000")&&script.includes("node_modules/next/dist/bin/next"),'Default accessibility measurement must audit the locally built candidate.');
+for(const path of ['../app/loading.tsx','../app/not-found.tsx']){const source=readFileSync(new URL(path,import.meta.url),'utf8');assert.ok(source.includes('#5B6678')&&!source.includes('#64748b'),'Loading and 404 fallback text must use the AA-safe muted foreground.');}
+console.log('Accessibility baseline contract passed: WCAG tags, locale/theme/viewport coverage and manual-review limits.');

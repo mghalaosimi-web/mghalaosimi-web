@@ -29,3 +29,8 @@ const insertedChecksum=migration.match(/VALUES \('0008_contact_messages', '([^']
 assert.ok(expectedChecksum && insertedChecksum && expectedChecksum[1]===insertedChecksum[1],'contact migration checksum must match on insert and re-run');
 assert.ok(admin.includes('mailtoAddress') && admin.includes("replace(/%40/gi,'@')"),'reply email links must preserve the mailbox separator');
 assert.ok(arPage.includes("String(index+1).padStart(2,'0')") && enPage.includes("String(index+1).padStart(2,'0')"),'channel numbering must stay two digits in both locales');
+
+const contactStyles = readFileSync('app/contact/contact.module.css','utf8');
+assert.ok(contactStyles.includes('background:var(--mghal-color-gold);box-shadow:0 0 10px rgba(229,133,10,.35)'), 'Contact status indicators must use the approved amber palette.');
+assert.ok(contactStyles.includes('border:1px solid rgba(229,133,10,.35);background:rgba(229,133,10,.08)'), 'Contact success feedback must use the approved amber palette rather than green.');
+assert.doesNotMatch(contactStyles, /121,201,164|mghal-color-success/, 'Contact page must not introduce a green success palette.');

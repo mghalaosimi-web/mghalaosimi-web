@@ -1,19 +1,23 @@
 /* M.GH.AL ecosystem redesign — unified cross-route presentation layer.
    Scope: frontend presentation only. Existing route data, API contracts and business logic remain unchanged. */
+/* Compatibility aliases only: shared brand and theme values are owned by
+   public/assets/design-tokens.css + app/mghal-portfolio.css. */
 :root{
-  --ux-bg:#0B1220;--ux-surface:#111B2B;--ux-surface-2:#16243A;--ux-surface-3:#1D3049;
-  --ux-text:#F3F5F8;--ux-muted:#AAB7C8;--ux-line:rgba(212,175,55,.22);
-  --ux-accent:#D4AF37;--ux-blue:#315A85;--ux-radius:18px;
-  --ux-content:min(1220px,calc(100% - 48px));
-  --ux-shadow:0 18px 50px rgba(0,0,0,.18);
+  --ux-bg:var(--mghal-color-bg,#0B1220);
+  --ux-surface:var(--mghal-color-surface,#111B26);
+  --ux-surface-2:var(--mghal-color-surface-raised,#172431);
+  --ux-surface-3:var(--mghal-dark-surface-alt,#1D2D3C);
+  --ux-text:var(--mghal-color-text,#EEE9DF);
+  --ux-muted:var(--mghal-color-muted,#AEB8BB);
+  --ux-line:var(--mghal-color-border,rgba(212,175,55,.24));
+  --ux-accent:var(--mghal-color-gold,#D4AF37);
+  --ux-blue:var(--mghal-color-blue,#315A85);
+  --ux-radius:var(--mghal-radius,14px);
+  --ux-content:min(var(--mghal-content-width,1180px),calc(100% - 48px));
+  --ux-shadow:var(--mghal-shadow-dark,0 14px 34px rgba(0,0,0,.22));
   color-scheme:dark;
 }
-html[data-mghal-theme="light"]{
-  --ux-bg:#FFFFFF;--ux-surface:#FFFFFF;--ux-surface-2:#F3F5F7;--ux-surface-3:#E9EEF4;
-  --ux-text:#172B4D;--ux-muted:#5C6B7E;--ux-line:rgba(15,41,88,.14);
-  --ux-accent:#E5850A;--ux-blue:#1E3A8A;--ux-shadow:0 14px 36px rgba(15,41,88,.08);
-  color-scheme:light;
-}
+html[data-mghal-theme="light"]{color-scheme:light}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{background:var(--ux-bg);color:var(--ux-text);font-family:Inter,"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
 body,main,section,article,header,footer,nav,aside,div{min-width:0}
@@ -175,4 +179,40 @@ html[data-mghal-theme=light] .mghal-ip-section p{color:#52627A}
 @media(min-width:1101px){
  .mghal-primary-nav{flex-wrap:wrap;align-content:center;gap:2px;}
  .mghal-primary-nav a{min-height:34px;padding:5px 6px;font-size:11px;}
+}
+
+
+/* Compact, accessible navigation: keep core destinations visible and group the rest. */
+.mghal-nav-more{position:relative;display:block;flex:0 0 auto;min-width:max-content}
+.mghal-nav-more>summary{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:8px 10px;border:1px solid transparent;border-radius:9px;
+  color:var(--ux-muted);font-size:12px;white-space:nowrap;cursor:pointer;list-style:none;
+}
+.mghal-nav-more>summary::-webkit-details-marker{display:none}
+.mghal-nav-more>summary::after{content:"⌄";margin-inline-start:6px;font-size:12px}
+.mghal-nav-more[open]>summary,.mghal-nav-more[data-active="true"]>summary{
+  border-color:var(--ux-line);background:color-mix(in srgb,var(--ux-accent) 12%,var(--ux-surface));
+  color:var(--ux-accent)
+}
+.mghal-nav-more-links{
+  display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:130;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(360px,calc(100vw - 28px));
+  padding:10px;border:1px solid var(--ux-line);border-radius:13px;background:var(--ux-surface);
+  box-shadow:var(--ux-shadow);white-space:normal
+}
+.mghal-nav-more[open] .mghal-nav-more-links{display:grid}
+.mghal-nav-more-links a{min-width:0;justify-content:flex-start!important;white-space:normal!important}
+.mghal-nav-more>summary:focus-visible{outline:3px solid var(--ux-accent);outline-offset:3px}
+@media(min-width:1051px){
+  .mghal-nav-more>summary{min-height:34px;padding:5px 7px;font-size:11px}
+}
+@media(max-width:1050px){
+  .mghal-nav-more>summary{min-height:38px;padding:7px 11px;border:1px solid var(--ux-line);background:var(--ux-surface)}
+  .mghal-nav-more-links{position:fixed;top:112px;inset-inline:12px;width:auto;max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain}
+}
+html[data-mghal-theme="light"] .mghal-nav-more>summary{color:var(--ux-text)}
+html[data-mghal-theme="light"] .mghal-nav-more[open]>summary,
+html[data-mghal-theme="light"] .mghal-nav-more[data-active="true"]>summary{
+  background:#EFF6FF;border-color:#CBD5E1;color:#0F2958
 }

@@ -6,6 +6,8 @@ import './mghal-portfolio.css';
 import './certificates/certificate-ui.css';
 import './site-experience-v1.css';
 import './ecosystem-redesign.css';
+import './accessibility-contrast-fixes.css';
+import Script from 'next/script';
 import SiteHeader from './components/SiteHeader';
 import SiteExperience from './components/SiteExperience';
 import MobileBottomNav from './components/MobileBottomNav';
@@ -57,7 +59,8 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
   const structuredData=JSON.stringify(siteJsonLd(isEn?'en':'ar')).replace(/</g,'\\u003c');
 
   return (
-    <html lang={locale} dir={isEn?'ltr':'rtl'} data-mghal-theme="dark">
+    <html lang={locale} dir={isEn?'ltr':'rtl'} data-mghal-theme="dark" suppressHydrationWarning>
+      <Script src="/assets/theme-bootstrap.js" strategy="beforeInteractive"/>
       <head>
         <link rel="stylesheet" href="/assets/design-tokens.css"/>
         <link rel="stylesheet" href="/assets/social-engagement.css"/>
@@ -67,7 +70,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
         <a className="skip-link" href="#main">{isEn?'Skip to content':'تجاوز إلى المحتوى'}</a>
         <SiteExperience/>
         <SiteHeader isEn={isEn}/>
-        <div className="pb-20 md:pb-0">{children}</div>
+        <div className="mghal-page-content pb-20 md:pb-0">{children}</div>
         <div id="mghal-engagement-slot" suppressHydrationWarning />
         <footer className="mghal-footer">
           <a className="mghal-logo" href="/">M.GH.AL<span>.</span></a>

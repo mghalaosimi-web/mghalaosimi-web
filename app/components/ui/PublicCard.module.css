@@ -1,0 +1,5 @@
+.card{min-width:0;border:1px solid var(--mghal-color-border);border-radius:14px;padding:18px}
+.surface{background:var(--mghal-color-surface)}
+.raised{background:var(--mghal-color-surface-raised);box-shadow:var(--mghal-shadow-card,0 8px 24px rgba(0,0,0,.12))}
+.outline{background:transparent}
+.muted{background:var(--mghal-color-surface-muted,var(--mghal-color-surface))}

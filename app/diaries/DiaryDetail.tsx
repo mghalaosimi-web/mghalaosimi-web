@@ -8,6 +8,7 @@ import {getDailyPostBySlug} from '../../lib/mghal-api-runtime.mjs';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 
 export type DiaryDetailProps={params:Promise<{slug:string}>};
+const hasArabicScript=(value:string)=>/[\u0600-\u06FF]/.test(value);
 type DailyPost={id:string;slug:string;title:string;body:string;tag:string;location:string|null;imageUrl:string|null;createdAt:string;mediaType?:'image'|'video';projectUrl?:string|null};
 
 export async function generateDiaryMetadata({params}:DiaryDetailProps,forcedLocale?:'ar'|'en'):Promise<Metadata>{
@@ -16,7 +17,9 @@ export async function generateDiaryMetadata({params}:DiaryDetailProps,forcedLoca
  if(!post)return {title:'Diary not found',robots:{index:false,follow:false}};
  const en=forcedLocale?forcedLocale==='en':(await cookies()).get('portfolio-locale')?.value==='en';
  const locale=en?'en':'ar',title=post.title,description=post.body.slice(0,180),path='/diaries/'+post.slug;
- return {title,description,alternates:localizedAlternates(path,locale),...localizedSocialMetadata(path,locale,title,description),robots:{index:true,follow:true}};
+ if(en&&hasArabicScript(title+' '+post.body))return {title:'Diary not available in English',robots:{index:false,follow:false}};
+ const alternates=hasArabicScript(title+' '+post.body)?{canonical:path}:localizedAlternates(path,locale);
+ return {title,description,alternates,...localizedSocialMetadata(path,locale,title,description),robots:{index:true,follow:true}};
 }
 
 export default async function DiaryDetail({params,localeOverride}:{params:Promise<{slug:string}>;localeOverride?:'ar'|'en'}){
@@ -24,6 +27,7 @@ export default async function DiaryDetail({params,localeOverride}:{params:Promis
  const post=await getDailyPostBySlug(slug) as DailyPost|null;
  if(!post)notFound();
  const en=localeOverride?localeOverride==='en':(await cookies()).get('portfolio-locale')?.value==='en';
+ if(en&&hasArabicScript(post.title+' '+post.body))notFound();
  const date=new Intl.DateTimeFormat(en?'en':'ar',{dateStyle:'long',timeZone:'UTC'}).format(new Date(post.createdAt));
  return <main className="mghal-archive mghal-diaries-page">
   <header className="mghal-archive-hero"><span className="mghal-eyebrow">M.GH.AL / PERSONAL JOURNAL</span><h1>{post.title}</h1><p>{post.tag} · {date}{post.location?' · '+post.location:''}</p></header>

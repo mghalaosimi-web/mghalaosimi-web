@@ -1,9 +1,10 @@
 name: M.GH.AL Next.js quality checks
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-4-photo-gallery-stories, feat/about-page-v2]
   push:
-    branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-5-daily-diaries, feat/about-page-v2]
+    branches: [main, feature/mghal-arfat-full-integration, fix/social-admin-mobile-ux-2026-11-07, feat/node-postgres-backend-2026-11-08, feat/phase-5-daily-diaries, feat/about-page-v2, feat/public-experience-two-day-plan-2026-12-20]
 permissions:
   contents: read
 jobs:
@@ -30,6 +31,16 @@ jobs:
       - run: npm run test:certificates
       - run: npm run audit:profile
       - run: npm run audit:design
+      - name: Verify public CSS cascade inventory
+        run: npm run test:css-cascade-inventory
+      - name: Verify public shell ownership contract
+        run: npm run test:public-shell-contract
+      - name: Verify public content freshness and visibility policy
+        run: npm run test:public-content-freshness
+      - name: Audit public asset dependency graph
+        run: npm run audit:public-assets
+      - name: Inventory public media sizes and dimensions
+        run: npm run audit:media-assets
       - run: npm run audit:pwa
       - run: npm run test:api-runtime
       - run: npm run test:security-headers
@@ -46,41 +57,116 @@ jobs:
       - run: npm run test:certificate-pages
       - run: npm run test:project-pages
       - run: npm run test:navigation
+      - name: Verify public route inventory and navigation contract
+        run: npm run test:public-route-inventory
+      - name: Verify homepage streaming boundary
+        run: npm run test:home-streaming
       - run: npm run test:search
       - run: npm --prefix mghal-backend ci --no-audit --no-fund
       - run: npm --prefix mghal-backend audit --omit=dev --audit-level=moderate
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
+      - name: Run consolidated public experience acceptance
+        run: npm run accept:public-experience
+      - name: Upload consolidated acceptance logs and summary
+        if: always() && hashFiles('artifacts/public-experience-acceptance/summary.json') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-public-experience-acceptance
+          path: artifacts/public-experience-acceptance/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Inventory Next.js client bundle sizes
+        run: npm run audit:client-bundle
+      - name: Upload client bundle inventory
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-client-bundle-inventory
+          path: artifacts/client-bundle-report.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Install Chromium for mobile acceptance captures
+        id: install_chromium
+        if: always()
         run: npx --yes playwright@1.57.0 install --with-deps chromium
+      - name: Capture deployed WCAG accessibility baseline (AR/EN × dark/light × 375/1440)
+        if: success()
+        run: |
+          npx --yes --package=playwright@1.57.0 --package=axe-core@4.10.3 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" AXE_CORE_PATH="$(dirname "$(dirname "$(readlink -f "$(command -v playwright)")")")/axe-core/axe.min.js" node scripts/capture-accessibility-audit.mjs'
+      - name: Upload accessibility audit baseline
+        if: always() && hashFiles('artifacts/accessibility-audit.json') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-public-accessibility-baseline
+          path: artifacts/accessibility-audit.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Capture deployed public performance baseline (AR/EN × 375/1440)
+        if: success()
+        run: |
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-performance-baseline.mjs'
+      - name: Upload deployed performance baseline
+        if: always() && hashFiles('artifacts/performance-baseline.json') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: mghal-public-performance-baseline
+          path: artifacts/performance-baseline.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Build independent administration static bundle
+        id: build_admin_static
+        if: always()
         run: npm run build:admin-static
       - name: Capture and verify admin control center at 375px and 1440px
+        if: always()
+        id: capture_admin
+        continue-on-error: true
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-admin-static-acceptance.mjs'
       - name: Capture certificate archive and detail at 375px and 1440px
+        if: always()
+        id: capture_certificates
+        continue-on-error: true
         run: bash scripts/capture-mobile-acceptance.sh
       - name: Capture diaries, reels and homepage at 375px
+        if: always()
+        id: capture_diaries
+        continue-on-error: true
         run: bash scripts/capture-diaries-acceptance.sh
       - name: Capture About V2 acceptance screenshots
+        if: always()
+        id: capture_about
+        continue-on-error: true
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-about-acceptance.mjs'
       - name: Verify About V2 review evidence
+        id: verify_about
+        if: always()
+        continue-on-error: true
         run: |
           test "$(find artifacts/about-v2-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 19
           test -s artifacts/about-v2-acceptance/cv-print-preview.png
           test -s artifacts/about-v2-acceptance/header-ar-1440.png
           test -s artifacts/about-v2-acceptance/header-en-1440.png
       - name: Capture Organizations directory and details (AR/EN × dark/light × 375/1440)
+        if: always()
+        id: capture_organizations
+        continue-on-error: true
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-organizations-acceptance.mjs'
       - name: Verify Organizations review evidence
+        id: verify_organizations
+        if: always() && steps.capture_organizations.outcome == 'success'
+        continue-on-error: true
         run: test "$(find artifacts/organizations-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 24
-      - name: Capture bilingual content acceptance matrix (9 routes × 2 locales × 2 themes × 2 viewports)
+      - name: Capture bilingual responsive acceptance matrix (12 routes × 2 locales × 2 themes × 5 viewports)
+        if: always()
+        id: capture_content_matrix
+        continue-on-error: true
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-content-matrix.mjs'
       - name: Upload administration control center acceptance screenshots
+        id: upload_admin
+        if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-admin-control-center-375-1440
@@ -88,6 +174,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Upload certificate acceptance screenshots
+        id: upload_certificates
+        if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-certificate-acceptance-375-1440
@@ -95,6 +184,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Upload diaries and homepage acceptance screenshots
+        id: upload_diaries
+        if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-diaries-acceptance-375
@@ -102,6 +194,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Upload bilingual content acceptance screenshots
+        id: upload_content_matrix
+        if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-content-acceptance-ar-en-dark-light-375-1440
@@ -109,6 +204,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Upload Organizations acceptance screenshots
+        id: upload_organizations
+        if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: mghal-organizations-acceptance-ar-en-dark-light-375-1440
@@ -116,6 +214,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Upload About V2 review screenshots (flat archive, no nested ZIP)
+        id: upload_about
+        if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: about-v2-acceptance-review
@@ -123,4 +224,31 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-
+      - name: Fail workflow if any independent acceptance group or artifact upload failed
+        if: always()
+        run: |
+          failed=0
+          for result in \
+            "${{ steps.install_chromium.outcome }}" \
+            "${{ steps.build_admin_static.outcome }}" \
+            "${{ steps.capture_admin.outcome }}" \
+            "${{ steps.capture_certificates.outcome }}" \
+            "${{ steps.capture_diaries.outcome }}" \
+            "${{ steps.capture_about.outcome }}" \
+            "${{ steps.verify_about.outcome }}" \
+            "${{ steps.capture_organizations.outcome }}" \
+            "${{ steps.verify_organizations.outcome }}" \
+            "${{ steps.capture_content_matrix.outcome }}" \
+            "${{ steps.upload_admin.outcome }}" \
+            "${{ steps.upload_certificates.outcome }}" \
+            "${{ steps.upload_diaries.outcome }}" \
+            "${{ steps.upload_content_matrix.outcome }}" \
+            "${{ steps.upload_organizations.outcome }}" \
+            "${{ steps.upload_about.outcome }}"
+          do
+            if [ "$result" != "success" ]; then
+              echo "::error::Acceptance evidence step did not succeed: $result"
+              failed=1
+            fi
+          done
+          exit "$failed"

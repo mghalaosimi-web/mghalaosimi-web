@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read=(path)=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const diaries=read('app/diaries/page.tsx');
+const diaryDetail=read('app/diaries/DiaryDetail.tsx');
+const posts=read('app/posts/page.tsx');
+const postDetail=read('app/posts/[slug]/page.tsx');
+const runtime=read('lib/mghal-api-runtime.mjs');
+const api=read('mghal-backend/api-handler.mjs');
+const policy=read('docs/PUBLIC_CONTENT_FRESHNESS_POLICY.md');
+
+assert.ok(diaries.includes('export const dynamic = "force-dynamic"'),'Diary archive must remain request-time dynamic.');
+assert.ok(posts.includes('export const dynamic = "force-dynamic"'),'Posts archive must remain request-time dynamic.');
+assert.ok(runtime.includes('export async function getDailyPosts(limit = 20)'),'Diary feed must use the server database read helper.');
+assert.ok(runtime.includes('Math.max(1, Math.min(50, Math.trunc(Number(limit))))'),'Diary list limit must be clamped to 1..50.');
+assert.ok(runtime.includes("ORDER BY created_at DESC LIMIT $1"),'Diary list must use deterministic newest-first ordering and a bound limit.');
+assert.ok(runtime.includes("action IN ('archive','restore')") && runtime.includes(") <> 'archive'"),'Public diary reads must exclude archived records using lifecycle audit state.');
+assert.ok(runtime.includes('export async function getDailyPostBySlug(slug)') && runtime.includes('WHERE slug = $1 AND COALESCE'),'Diary detail lookup must be parameterized and exclude archived records.');
+assert.ok(runtime.includes('export async function getPublishedArticles(locale = \'ar\', limit = 50)'),'Posts must use a locale-aware published-only query.');
+assert.ok(runtime.includes('a.status = $1 AND a.published_at IS NOT NULL AND a.locale = $2'),'Posts must require Published status, a publication timestamp and exact locale.');
+assert.ok(runtime.includes('export async function getPublishedArticleBySlug(slug, locale = \'ar\')'),'Post details must use a locale-aware published-only lookup.');
+assert.ok(runtime.includes('a.status = $3 AND a.published_at IS NOT NULL'),'Post detail must not expose drafts or scheduled content.');
+assert.ok(api.includes('"Cache-Control":"no-store"'),'Backend API responses must default to no-store.');
+assert.ok(diaryDetail.includes('localizedAlternates'),'Diary detail metadata must remain locale-aware.');
+for(const marker of ['## Freshness guarantees','## Cache policy','## Failure behavior','## Limits'])assert.ok(policy.includes(marker),'Missing freshness policy section '+marker);
+console.log('Public content freshness checks passed: dynamic diary/posts reads, lifecycle/published filters, locale isolation, bounded payloads and API no-store policy.');

@@ -43,7 +43,7 @@ assert.ok(homeAr.includes('محمد غالب ناصر <span>العصيمي</span
 assert.ok(homeEn.includes('Mohammed Ghaleb <span>Alaosimi</span>'),'The English homepage heading must use the canonical English name.');
 for(const [source,label] of [[homeAr,'Arabic'],[homeEn,'English']]){
   assert.ok(source.includes("featured=['waynah','mghal-digital-os','alnasr-supermarket-erp']"),label+' homepage must use the three reviewed featured projects.');
-  for(const marker of ['hv-biography','hv-work','hv-disciplines','hv-capabilities','hv-credentials','StoryRail','SiteEditorialDepth']){
+  for(const marker of ['hv-biography','hv-work','hv-disciplines','hv-capabilities','hv-credentials','HomeDiarySections','SiteEditorialDepth']){
     assert.ok(source.includes(marker),label+' homepage is missing '+marker+'.');
   }
 }
@@ -51,8 +51,8 @@ assert.ok(homeAr.includes('{project.status}'),'Arabic featured project cards mus
 assert.ok(homeEn.includes('{project.statusEn}'),'English featured project cards must show their documented lifecycle status.');
 assert.ok(homeAr.indexOf('className="hv-work"')<homeAr.indexOf('className="hv-disciplines"'),'Selected work must precede areas of focus on the Arabic homepage.');
 assert.ok(homeEn.indexOf('className="hv-work"')<homeEn.indexOf('className="hv-disciplines"'),'Selected work must precede areas of focus on the English homepage.');
-assert.ok(homeAr.indexOf('<StoryRail posts={posts}/>')>homeAr.indexOf('className="hv-credentials"'),'Arabic diaries must follow the profile and credentials summary.');
-assert.ok(homeEn.indexOf('<StoryRail en posts={posts}/>')>homeEn.indexOf('className="hv-credentials"'),'English diaries must follow the profile and credentials summary.');
+assert.ok(homeAr.indexOf('<HomeDiarySections locale="ar" />')>homeAr.indexOf('className="hv-credentials"'),'Arabic diary stream must follow the profile and credentials summary.');
+assert.ok(homeEn.indexOf('<HomeDiarySections locale="en" />')>homeEn.indexOf('className="hv-credentials"'),'English diary stream must follow the profile and credentials summary.');
 assert.ok(designTokens.includes('--mghal-brand-navy: #0B1220;') && designTokens.includes('--mghal-brand-gold: #D4AF37;'),'Dark brand tokens must use the approved navy and gold.');
 for(const color of ['--mghal-brand-navy:#0F2958','--mghal-brand-blue:#1E3A8A','--mghal-brand-gold:#E5850A']){
   assert.ok(sharedStyles.includes(color),'Light theme must preserve approved brand token '+color);

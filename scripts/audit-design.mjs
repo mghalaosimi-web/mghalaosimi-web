@@ -50,6 +50,21 @@ assert.ok(layout.includes('href="/assets/design-tokens.css"'), "The shared token
 assert.ok(css.includes("--mghal-color-navy:var(--mghal-brand-navy"), "Next.js routes must alias the shared navy token.");
 assert.ok(css.includes("--mghal-color-blue:var(--mghal-brand-blue"), "Next.js routes must alias the shared blue token.");
 assert.ok(css.includes("--mghal-color-gold:var(--mghal-brand-gold"), "Next.js routes must alias the shared gold token.");
+const ecosystemCss = readFileSync(new URL("../app/ecosystem-redesign.css", import.meta.url), "utf8");
+for (const [alias, token] of [
+  ["--ux-bg", "--mghal-color-bg"],
+  ["--ux-surface", "--mghal-color-surface"],
+  ["--ux-surface-2", "--mghal-color-surface-raised"],
+  ["--ux-text", "--mghal-color-text"],
+  ["--ux-muted", "--mghal-color-muted"],
+  ["--ux-line", "--mghal-color-border"],
+  ["--ux-accent", "--mghal-color-gold"],
+  ["--ux-blue", "--mghal-color-blue"],
+]) {
+  assert.ok(ecosystemCss.includes(`${alias}:var(${token}`), `Ecosystem alias ${alias} must inherit ${token}.`);
+}
+assert.ok(ecosystemCss.includes('html[data-mghal-theme="light"]{color-scheme:light}'), "Light mode must switch color-scheme without redefining a competing palette.");
+assert.ok(!/--ux-(?:bg|surface|surface-2|surface-3|text|muted|line|accent|blue):#[0-9a-fA-F]{3,8}/.test(ecosystemCss), "The ecosystem layer must not own duplicate hard-coded brand/theme colors.");
 assert.ok(css.includes(".mghal-header{") && css.includes("position:sticky"), "The shared header must remain sticky.");
 assert.ok(css.includes("overflow-x:auto"), "The navigation rail must scroll horizontally.");
 assert.ok(css.includes("touch-action:pan-x"), "Horizontal rail touch behavior must be explicit.");

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readdir} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
 const playwrightModule=process.env.PLAYWRIGHT_MODULE;
@@ -11,11 +11,18 @@ const outputDir='artifacts/content-acceptance';
 const routes=[
   ['home','/'],['about','/about'],['skills','/skills'],['projects','/projects'],
   ['labs','/labs'],['research','/research'],['credentials','/credentials'],
-  ['diaries','/diaries'],['contact','/contact']
+  ['diaries','/diaries'],['contact','/contact'],['photos','/photos'],
+  ['organizations','/organizations'],['institutions','/institutions']
 ];
 const locales=['ar','en'];
 const themes=['dark','light'];
-const viewports=[{id:'375x812',width:375,height:812},{id:'768',width:768,height:1024},{id:'1440',width:1440,height:1000}];
+const viewports=[
+  {id:'320x740',width:320,height:740},
+  {id:'375x812',width:375,height:812},
+  {id:'768x1024',width:768,height:1024},
+  {id:'1024x900',width:1024,height:900},
+  {id:'1440x1000',width:1440,height:1000}
+];
 await mkdir(outputDir,{recursive:true});
 const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}});
 let browser;
@@ -46,12 +53,22 @@ try{
             width:document.documentElement.clientWidth,
             scrollWidth:document.documentElement.scrollWidth,
             direction:document.documentElement.dir,
-            language:document.documentElement.lang
+            language:document.documentElement.lang,
+            brandTokens:{
+              navy:getComputedStyle(document.documentElement).getPropertyValue('--mghal-brand-navy').trim().toUpperCase(),
+              blue:getComputedStyle(document.documentElement).getPropertyValue('--mghal-brand-blue').trim().toUpperCase(),
+              gold:getComputedStyle(document.documentElement).getPropertyValue('--mghal-brand-gold').trim().toUpperCase()
+            }
           }));
           assert.ok(metrics.scrollWidth<=metrics.width+1,
             locale+'/'+theme+'/'+viewport.id+' '+path+' horizontal overflow: '+JSON.stringify(metrics));
           assert.equal(metrics.language,locale,'Document language mismatch for '+path);
           assert.equal(metrics.direction,locale==='ar'?'rtl':'ltr','Document direction mismatch for '+path);
+          const expectedBrandTokens=theme==='dark'
+            ?{navy:'#0B1220',blue:'#315A85',gold:'#D4AF37'}
+            :{navy:'#0F2958',blue:'#1E3A8A',gold:'#E5850A'};
+          assert.deepEqual(metrics.brandTokens,expectedBrandTokens,
+            locale+'/'+theme+'/'+viewport.id+' '+path+' computed brand token mismatch: '+JSON.stringify(metrics.brandTokens));
           const brokenImages=await page.evaluate(()=>Array.from(document.images)
             .filter(image=>image.complete&&image.naturalWidth===0)
             .map(image=>({src:image.currentSrc||image.src,alt:image.alt})));
@@ -106,7 +123,9 @@ try{
     }
   }
   assert.deepEqual(pageErrors,[],'Uncaught browser page errors: '+JSON.stringify(pageErrors,null,2));
-  console.log('Bilingual content acceptance passed: 108 route screenshots plus 12 Labs modal screenshots across 9 routes × 2 locales × 2 themes × 3 viewports (375×812, 768×1024, 1440×1000).');
+  const screenshotCount=(await readdir(outputDir)).filter(file=>file.endsWith('.png')).length;
+  assert.equal(screenshotCount,260,'Responsive acceptance must retain all 240 route screenshots and 20 Labs modal screenshots.');
+  console.log('Bilingual responsive acceptance passed: 240 route screenshots plus 20 Labs modal screenshots across 12 routes × 2 locales × 2 themes × 5 viewports (320×740, 375×812, 768×1024, 1024×900, 1440×1000).');
 }finally{
   if(browser) await browser.close();
   server.kill('SIGTERM');

@@ -66,21 +66,75 @@ try{
     await page.goto(baseURL+'/about',{waitUntil:'networkidle'});
     const header=page.locator('[data-site-header]');
     const nav=header.locator('.mghal-primary-nav');
-    const links=await nav.locator('a').evaluateAll(nodes=>nodes.map(node=>{
+    const allLinks=nav.locator('a');
+    assert.equal(await allLinks.count(),9,'The current primary navigation contract must render all nine destinations');
+    const hrefs=await allLinks.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+    assert.equal(new Set(hrefs).size,9,'Primary navigation destinations must be unique');
+    const visibleLinks=await nav.locator(':scope > a').evaluateAll(nodes=>nodes.map(node=>{
       const r=node.getBoundingClientRect();
       return {text:node.textContent.trim(),left:r.left,right:r.right,width:r.width,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
     }));
     const navRect=await nav.boundingBox();
-    assert.equal(links.length,13,'All thirteen primary navigation links, including the new posts archive, must render');
-    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'المنظمات':'Organizations')),'Organizations link must be present in full');
-    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'المؤسسات':'Institutions')),'Institutions link must be present in full');
-    for(const link of links){
-      assert.ok(link.left>=navRect.x-1&&link.right<=navRect.x+navRect.width+1,`${locale.id} navigation link is clipped/outside the nav: ${link.text}`);
-      assert.ok(link.scrollWidth<=link.clientWidth+1,`${locale.id} navigation label is text-clipped: ${link.text}`);
+    assert.equal(visibleLinks.length,9,'All nine destinations must be direct primary navigation links; no More disclosure is used');
+    assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'الرئيسية':'Home')),'Home link must be present in full');
+    assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'المعامل':'Labs')),'Labs link must be present in full');
+    for(const link of visibleLinks){
+      assert.ok(link.width>0&&link.left>=navRect.x-1&&link.right<=navRect.x+navRect.width+1,`${locale.id} visible navigation link is clipped/outside the nav: ${link.text}`);
+      assert.ok(link.scrollWidth<=link.clientWidth+1,`${locale.id} visible navigation label is text-clipped: ${link.text}`);
     }
-    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'الرئيسية':'Home')),'Home link must be present in full');
-    assert.ok(links.some(x=>x.text===(locale.id==='ar'?'التواصل':'Contact')),'Contact link must be present in full');
     await page.screenshot({path:outputDir+`/header-${locale.id}-1440.png`,fullPage:false,animations:'disabled'});
+    await context.close();
+  }
+
+  for(const locale of locales){
+    const context=await browser.newContext({viewport:{width:375,height:812},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+    await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
+    const page=await context.newPage();
+    await page.goto(baseURL+(locale.id==='en'?'/en':'/'),{waitUntil:'networkidle'});
+    await page.locator('main#main').waitFor({state:'visible'});
+    assert.equal(await page.locator('html').getAttribute('lang'),locale.id,locale.id+' swipe fixture must load in the requested locale');
+    // Wait for SiteHeader hydration to attach the real touch listeners before dispatching a gesture.
+    await page.waitForFunction(()=>document.documentElement.dataset.mghalPageSwipeReady==='true',{timeout:10000});
+    const startX=locale.id==='ar'?120:220;
+    const endX=locale.id==='ar'?220:120;
+    await page.evaluate(({startX,endX})=>{
+      const target=document.querySelector('main#main');
+      if(!target||typeof Touch==='undefined'||typeof TouchEvent==='undefined')throw new Error('Synthetic touch events are unavailable in this Chromium context.');
+      const start=new Touch({identifier:101,target,clientX:startX,clientY:360});
+      const finish=new Touch({identifier:101,target,clientX:endX,clientY:362});
+      target.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[start],targetTouches:[start],changedTouches:[start]}));
+      target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],targetTouches:[],changedTouches:[finish]}));
+    },{startX,endX});
+    const expectedAboutPath=locale.id==='en'?'/en/about':'/about';
+    // Next.js middleware may expose the locale prefix during a redirect or retain the
+    // rewritten shared pathname. Assert the actual destination content and locale,
+    // not one transient URL representation.
+    await page.waitForFunction(({expectedPath,localeId})=>{
+      const path=window.location.pathname;
+      const pathMatches=path===expectedPath||(localeId==='en'&&path==='/about');
+      const main=document.querySelector('main#main');
+      const heading=main?.querySelector('h1')?.textContent||'';
+      const contentMatches=localeId==='en'?heading.includes('Mohammed Ghaleb'):heading.includes('محمد غالب');
+      return pathMatches&&contentMatches&&document.documentElement.lang===localeId;
+    },{expectedPath:expectedAboutPath,localeId:locale.id},{timeout:10000});
+    const aboutMain=page.locator('main#main');
+    await aboutMain.waitFor({state:'visible',timeout:10000});
+    assert.equal(await aboutMain.count(),1,'About destination must render after the swipe');
+    assert.equal(await page.locator('main#main h1').textContent().then(value=>value?.includes(locale.id==='en'?'Mohammed Ghaleb':'محمد غالب')),true,locale.id+' About destination must render the correct localized heading');
+    console.log('Verified emulated mobile page swipe:',locale.id,'Home → About');
+
+    await page.goto(baseURL+'/projects/waynah',{waitUntil:'networkidle'});
+    const nestedUrl=page.url();
+    await page.evaluate(({startX,endX})=>{
+      const target=document.querySelector('main#main');
+      if(!target)return;
+      const start=new Touch({identifier:102,target,clientX:startX,clientY:360});
+      const finish=new Touch({identifier:102,target,clientX:endX,clientY:362});
+      target.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[start],targetTouches:[start],changedTouches:[start]}));
+      target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],targetTouches:[],changedTouches:[finish]}));
+    },{startX,endX});
+    await page.waitForTimeout(250);
+    assert.equal(page.url(),nestedUrl,locale.id+' nested project details must not participate in page swipes');
     await context.close();
   }
 

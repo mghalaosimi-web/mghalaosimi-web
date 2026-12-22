@@ -9,18 +9,16 @@ type SiteHeaderProps = { isEn: boolean };
 const links = [
   { href: '/', ar: 'الرئيسية', en: 'Home' },
   { href: '/about', ar: 'نبذة عني', en: 'About' },
-  { href: '/skills', ar: 'المهارات', en: 'Skills' },
-  { href: '/posts', ar: 'المنشورات', en: 'Posts' },
   { href: '/projects', ar: 'المشاريع', en: 'Projects' },
-  { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
-  { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
-  { href: '/labs', ar: 'المعامل', en: 'Labs' },
-  { href: '/research', ar: 'الأبحاث', en: 'Research' },
   { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
-  { href: '/photos', ar: 'الصور', en: 'Photos' },
-  { href: '/diaries', ar: 'اليوميات', en: 'Diaries' },
-  { href: '/contact', ar: 'التواصل', en: 'Contact' },
+  { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
+  { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
+  { href: '/research', ar: 'الأبحاث', en: 'Research' },
+  { href: '/skills', ar: 'المهارات', en: 'Skills' },
+  { href: '/labs', ar: 'المعامل', en: 'Labs' },
 ];
+const primaryRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/research', '/skills', '/labs'];
+const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));
 
 export default function SiteHeader({ isEn }: SiteHeaderProps) {
   const pathname = usePathname() || '/';
@@ -57,7 +55,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
 
   useEffect(() => {
     // Page swipes are limited to top-level routes; nested project/detail pages keep their context.
-    const currentIndex = links.findIndex((item) => localePathname === item.href);
+    const currentIndex = swipeLinks.findIndex((item) => localePathname === item.href);
     if (currentIndex < 0) return;
 
     let startX = 0;
@@ -100,15 +98,20 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
 
       const logicalNext = isEn ? dx < 0 : dx > 0;
       const nextIndex = currentIndex + (logicalNext ? 1 : -1);
-      if (nextIndex < 0 || nextIndex >= links.length) return;
-      router.push(links[nextIndex].href);
+      if (nextIndex < 0 || nextIndex >= swipeLinks.length) return;
+      router.push(isEn ? (swipeLinks[nextIndex].href === '/' ? '/en' : '/en' + swipeLinks[nextIndex].href) : swipeLinks[nextIndex].href);
     };
 
     const onTouchCancel = () => { startTarget = null; };
     document.addEventListener('touchstart', onTouchStart, { passive: true });
     document.addEventListener('touchend', onTouchEnd, { passive: true });
     document.addEventListener('touchcancel', onTouchCancel, { passive: true });
+    // Expose a deterministic hydration/readiness signal for real browser acceptance tests.
+    document.documentElement.dataset.mghalPageSwipeReady = 'true';
     return () => {
+      if (document.documentElement.dataset.mghalPageSwipeReady === 'true') {
+        delete document.documentElement.dataset.mghalPageSwipeReady;
+      }
       document.removeEventListener('touchstart', onTouchStart);
       document.removeEventListener('touchend', onTouchEnd);
       document.removeEventListener('touchcancel', onTouchCancel);
@@ -119,8 +122,8 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     <header className="mghal-header" data-site-header>
       <Link className="mghal-logo" href="/" aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
       <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
-        {links.map((item) => {
-          const active = item.href !== '/#institutions' && (localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/')));
+        {links.filter((item) => primaryRoutes.includes(item.href)).map((item) => {
+          const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
       </nav>

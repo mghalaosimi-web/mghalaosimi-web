@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = en
     ? "Published posts and articles by Mohammed Ghaleb Alaosimi."
     : "المنشورات والمقالات المنشورة بقلم محمد غالب العصيمي.";
-  return { title: `${title} | M.GH.AL`, description, alternates: localizedAlternates(path, locale), ...localizedSocialMetadata(path, locale, title, description) };
+  return { title, description, alternates: localizedAlternates(path, locale), ...localizedSocialMetadata(path, locale, title, description) };
 }
 
 export default async function PostsArchivePage() {

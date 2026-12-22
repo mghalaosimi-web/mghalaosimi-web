@@ -7,6 +7,7 @@ import StoryViewer,{type StoryViewerItem} from "../components/StoryViewer";
 type RailPost={id:string;slug:string;title:string;body:string;imageUrl:string|null;isStory:boolean;createdAt:string;mediaType?:"image"|"video";projectUrl?:string|null;projectSlug?:string|null};
 type Props={en?:boolean;posts?:RailPost[]};
 const VISITOR_KEY="mghal_visitor_v1";
+const hasArabicScript=(value:string)=>/[\u0600-\u06FF]/.test(value);
 const staticStories:StoryViewerItem[]=[
  {id:"story-credentials",src:"/profile-gallery/mghal-professional-poster-01.png",titleAr:"الشهادات",titleEn:"Credentials",altAr:"أرشيف الشهادات والاعتمادات المهنية وروابط التحقق.",altEn:"Professional credentials and verification links.",detailUrl:"/certificates",shareUrl:"/certificates"},
  {id:"story-photos",src:"/profile-gallery/mghal-cultural-portrait-2026.png",titleAr:"الصور",titleEn:"Photos",altAr:"معرض الصور والهوية البصرية.",altEn:"Photo gallery and visual identity.",detailUrl:"/photos",shareUrl:"/photos"}
@@ -39,12 +40,13 @@ function projectName(slug:string,en:boolean){
 function toStory(post:RailPost):StoryViewerItem{return{id:"post-"+post.id,src:post.imageUrl||"/profile-gallery/mghal-reading-portrait-2026.jpg",titleAr:post.title,titleEn:post.title,altAr:post.body,altEn:post.body,mediaType:post.mediaType||"image",detailUrl:post.projectUrl||"/diaries#"+post.slug,shareUrl:"/diaries#"+post.slug}}
 export default function StoryRail({en=false,posts=[]}:Props){
  const [open,setOpen]=useState(false),[activeItems,setActiveItems]=useState<StoryViewerItem[]>([]),[followed,setFollowed]=useState<Set<string>>(new Set()),[visitorToken,setVisitorToken]=useState(""),[busy,setBusy]=useState<string|null>(null),[notice,setNotice]=useState("");
+ const localizedPosts=en?posts.filter(post=>!hasArabicScript(post.title+' '+post.body)):posts;
  const groups=useMemo(()=>{
-  const sorted=[...posts].filter(p=>p.isStory).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)||a.slug.localeCompare(b.slug));
+  const sorted=[...localizedPosts].filter(p=>p.isStory).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)||a.slug.localeCompare(b.slug));
   const projectMap=new Map<string,RailPost[]>(),personal:RailPost[]=[];
   for(const post of sorted){const slug=projectSlug(post);if(!slug){personal.push(post);continue}projectMap.set(slug,[...(projectMap.get(slug)||[]),post])}
   return {personal,projects:[...projectMap.entries()].map(([slug,items])=>({slug,items,stories:items.map(toStory)})).sort((a,b)=>Date.parse(b.items[0]?.createdAt||"")-Date.parse(a.items[0]?.createdAt||"")||a.slug.localeCompare(b.slug))};
- },[posts]);
+ },[localizedPosts]);
  useEffect(()=>{let cancelled=false;(async()=>{try{let token=localStorage.getItem(VISITOR_KEY)||"";if(token.length<32){const response=await fetch("/api/public/visitors",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({visitorToken:null,path:location.pathname})});const data=await response.json();if(!response.ok||!data.visitorToken)return;token=data.visitorToken;localStorage.setItem(VISITOR_KEY,token)}if(cancelled)return;setVisitorToken(token);const response=await fetch("/api/public/project-follows?visitorToken="+encodeURIComponent(token),{cache:"no-store"});const data=await response.json();if(response.ok&&!cancelled)setFollowed(new Set(Array.isArray(data.data)?data.data:[]))}catch{/* Follow controls remain available and report API errors on action. */}})();return()=>{cancelled=true}},[]);
  const openStories=(items:StoryViewerItem[])=>{if(!items.length)return;setActiveItems(items);setOpen(true)};
  async function toggleFollow(slug:string){if(!visitorToken){setNotice(en?"Preparing visitor session. Try again in a moment.":"يتم تجهيز جلسة المتابعة؛ حاول بعد لحظة.");return}if(busy)return;setBusy(slug);setNotice("");const isFollowing=followed.has(slug);try{const response=await fetch("/api/public/projects/"+encodeURIComponent(slug)+"/follow",{method:isFollowing?"DELETE":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({visitorToken})});const data=await response.json().catch(()=>({}));if(!response.ok||data.success!==true)throw new Error(data.error?.message||(en?"Could not update follow.":"تعذر تحديث المتابعة."));setFollowed(current=>{const next=new Set(current);isFollowing?next.delete(slug):next.add(slug);return next});setNotice(isFollowing?(en?"Project unfollowed.":"تم إلغاء متابعة المشروع."):(en?"Following this project.":"أصبحت تتابع هذا المشروع."))}catch(error){setNotice(error instanceof Error?error.message:(en?"Follow failed.":"فشلت المتابعة."))}finally{setBusy(null)}}

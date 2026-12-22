@@ -18,7 +18,19 @@ export const dynamic = "force-dynamic";
 export const revalidate = 300;
 
 export async function GET() {
-  const { articles, diaries } = await getPublicSitemapEntries();
+  const entries = await getPublicSitemapEntries();
+  if (entries.unavailable) {
+    return new Response("Dynamic sitemap temporarily unavailable", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Retry-After": "300",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+  const { articles, diaries } = entries;
   const urls: string[] = [];
   const bySlug = new Map<string, Map<string, string>>();
 
