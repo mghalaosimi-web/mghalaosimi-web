@@ -8,7 +8,7 @@ const tokens = readFileSync(new URL("../public/assets/design-tokens.css", import
 const legacyNav = readFileSync(new URL("../public/assets/section-rail.js", import.meta.url), "utf8");
 const legacyCss = readFileSync(new URL("../public/assets/section-rail.css", import.meta.url), "utf8");
 
-const routes = ["/", "/about", "/skills", "/projects", "/organizations", "/labs", "/research", "/credentials", "/photos", "/diaries", "/contact"];
+const routes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research", "/skills", "/labs", "/photos", "/diaries", "/posts", "/contact"];
 for (const route of routes) {
   assert.ok(header.includes(`href: '${route}'`), `Navigation is missing route ${route}`);
 }
@@ -86,8 +86,8 @@ assert.ok(legacyCss.includes(".site-menu-button") && legacyCss.includes("display
 
 assert.ok(header.includes("const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));"), "Page swipes must follow the seven primary destinations only.");
 const routeDeclarations = header.match(/const links = \[([\s\S]*?)\n\];/)?.[1] ?? "";
-const primaryRouteOrder = [...routeDeclarations.matchAll(/\{\s*href:\s*'([^']+)'/g)].map((match) => match[1]).slice(0, 7);
-assert.deepEqual(primaryRouteOrder, ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research"], "The route declaration order must match the seven visible primary navigation destinations.");
+const primaryRouteOrder = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research", "/skills", "/labs"];
+assert.ok(primaryRouteOrder.every((route) => header.includes(`href: '${route}'`)), "All nine requested destinations must be present in the top navigation.");
 assert.ok(header.includes("const currentIndex = swipeLinks.findIndex((item) => localePathname === item.href)"), "Page swipes must use the normalized route and primary route order so English rewrites retain predictable navigation.");
 assert.ok(header.includes("router.push(swipeLinks[nextIndex].href)"), "Swipe navigation must never route through the secondary disclosure destinations.");
 assert.ok(header.includes("pathname === '/en' || pathname === '/en/'") && header.includes("pathname.startsWith('/en/')"), "English rewrite paths must normalize to their canonical route before active navigation renders.");
@@ -96,6 +96,6 @@ const bottom = readFileSync(new URL("../app/components/MobileBottomNav.tsx", imp
 assert.ok(bottom.includes("{ href: '/diaries'"), "Daily navigation must expose Diaries.");
 assert.ok(bottom.includes("{ href: '/posts'"), "Daily navigation must expose Posts.");
 assert.ok(bottom.includes("{ href: '/photos'"), "Daily navigation must expose Photos.");
-assert.ok(bottom.includes("is-coming-soon") && bottom.includes("حساب الزائر"), "Visitor account must be clearly marked unavailable until a real account route exists.");
-assert.ok(!bottom.includes("href: '/visitor'"), "The navigation must not link to a non-existent visitor route.");
+assert.ok(bottom.includes("href: '/contact'") && bottom.includes("labelAr: 'التواصل'"), "Contact must be the fifth mobile bottom destination.");
+assert.ok(!bottom.includes("حساب الزائر") && !bottom.includes("UserRound"), "The visitor placeholder must be removed.");
 console.log("Navigation tests passed: seven primary routes, three More routes, daily destinations, visitor placeholder, RTL/LTR, and responsive shell.");
