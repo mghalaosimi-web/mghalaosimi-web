@@ -62,7 +62,8 @@ assert.equal((joint.match(/repo:'https:\/\/github\.com\/EduNivora\//g) || []).le
 assert.match(ecosystem, /CO-FOUNDER/);
 assert.match(ecosystem, /\/edunivora/);
 assert.match(legacyJoint, /redirect\('\/edunivora'\)/);
-assert.doesNotMatch(directory, /EduNivora|org-joint-institution/, 'The M.GH.AL organization directory must contain only its own branches.');
+assert.match(directory, /org-independent-initiative/, 'EduNivora must be discoverable in a separate independent-initiative panel.');
+assert.doesNotMatch(directory, /org-joint-institution/, 'EduNivora must not be rendered as a joint M.GH.AL organization branch.');
 console.log('EduNivora checks passed: independent route, both founders, three official repositories, bilingual discovery links, and legacy redirect.');
 console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
 assert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات التعليمية'/);
