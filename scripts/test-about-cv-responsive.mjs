@@ -12,11 +12,11 @@ const css = read("../public/assets/brand-resume.css");
 const portfolioCss = read("../app/mghal-portfolio.css");
 const aboutAcceptance = read("./capture-about-acceptance.mjs");
 
-const primaryRoutes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research", "/skills", "/labs"];
+const primaryRoutes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/edunivora", "/research", "/skills", "/labs"];
 for (const route of primaryRoutes) assert.ok(header.includes("{ href: '" + route + "'"), "SiteHeader must retain approved primary route " + route);
-assert.equal(header.split("{ href: ").length - 1, 9, "SiteHeader must expose exactly nine direct primary destinations without a More menu");
+assert.equal(header.split("{ href: ").length - 1, 10, "SiteHeader must expose exactly ten direct primary destinations without a More menu");
 assert.ok(header.includes("ar: 'الرئيسية'") && header.includes("en: 'Home'"), "SiteHeader must retain localized home labels");
-assert.ok(!header.includes("href: '/contact'"), "Contact belongs in the bottom navigation, not the nine-item header");
+assert.ok(!header.includes("href: '/contact'"), "Contact belongs in the bottom navigation, not the ten-item header");
 assert.ok(mobileNav.includes("href: '/contact'"), "Contact must remain discoverable in the bottom navigation");
 assert.match(page, /searchParams\?:Promise<\{track\?:string\}>/, "About route must accept the shareable track query");
 assert.match(page, /params\.track==='journey'\?'personal':'professional'/, "track=journey must server-render the personal journey");
