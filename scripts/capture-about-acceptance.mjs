@@ -67,15 +67,15 @@ try{
     const header=page.locator('[data-site-header]');
     const nav=header.locator('.mghal-primary-nav');
     const allLinks=nav.locator('a');
-    assert.equal(await allLinks.count(),9,'The current primary navigation contract must render all nine destinations');
+    assert.equal(await allLinks.count(),10,'The current primary navigation contract must render all ten destinations, including EduNivora.');
     const hrefs=await allLinks.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
-    assert.equal(new Set(hrefs).size,9,'Primary navigation destinations must be unique');
+    assert.equal(new Set(hrefs).size,10,'All ten primary navigation destinations must be unique');
     const visibleLinks=await nav.locator(':scope > a').evaluateAll(nodes=>nodes.map(node=>{
       const r=node.getBoundingClientRect();
       return {text:node.textContent.trim(),left:r.left,right:r.right,width:r.width,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
     }));
     const navRect=await nav.boundingBox();
-    assert.equal(visibleLinks.length,9,'All nine destinations must be direct primary navigation links; no More disclosure is used');
+    assert.equal(visibleLinks.length,10,'All ten destinations must be direct primary navigation links; no More disclosure is used');
     assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'الرئيسية':'Home')),'Home link must be present in full');
     assert.ok(visibleLinks.some(x=>x.text===(locale.id==='ar'?'المعامل':'Labs')),'Labs link must be present in full');
     for(const link of visibleLinks){
