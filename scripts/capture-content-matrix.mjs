@@ -12,7 +12,7 @@ const routes=[
   ['home','/'],['about','/about'],['skills','/skills'],['projects','/projects'],
   ['labs','/labs'],['research','/research'],['credentials','/credentials'],
   ['diaries','/diaries'],['contact','/contact'],['photos','/photos'],
-  ['organizations','/organizations'],['institutions','/institutions']
+  ['organizations','/organizations'],['institutions','/institutions'],['edunivora','/edunivora']
 ];
 const locales=['ar','en'];
 const themes=['dark','light'];
@@ -124,8 +124,8 @@ try{
   }
   assert.deepEqual(pageErrors,[],'Uncaught browser page errors: '+JSON.stringify(pageErrors,null,2));
   const screenshotCount=(await readdir(outputDir)).filter(file=>file.endsWith('.png')).length;
-  assert.equal(screenshotCount,260,'Responsive acceptance must retain all 240 route screenshots and 20 Labs modal screenshots.');
-  console.log('Bilingual responsive acceptance passed: 240 route screenshots plus 20 Labs modal screenshots across 12 routes × 2 locales × 2 themes × 5 viewports (320×740, 375×812, 768×1024, 1024×900, 1440×1000).');
+  assert.equal(screenshotCount,280,'Responsive acceptance must retain all 260 route screenshots and 20 Labs modal screenshots.');
+  console.log('Bilingual responsive acceptance passed: 260 route screenshots plus 20 Labs modal screenshots across 13 routes × 2 locales × 2 themes × 5 viewports (320×740, 375×812, 768×1024, 1024×900, 1440×1000).');
 }finally{
   if(browser) await browser.close();
   server.kill('SIGTERM');
