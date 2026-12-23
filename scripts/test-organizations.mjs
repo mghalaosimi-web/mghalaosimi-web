@@ -65,7 +65,7 @@ assert.match(legacyJoint, /redirect\('\/edunivora'\)/);
 assert.doesNotMatch(directory, /EduNivora|org-joint-institution/, 'The M.GH.AL organization directory must contain only its own branches.');
 console.log('EduNivora checks passed: independent route, both founders, three official repositories, bilingual discovery links, and legacy redirect.');
 console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
-assert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات'/);
+assert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات التعليمية'/);
 assert.match(institutionProfile, /Al-Manar University College for Science and Technology/);
 assert.doesNotMatch(institutionProfile, /EduNivora/i, 'EduNivora must not be duplicated in the institutions directory.');
 assert.match(institutionProfile, /ror\.org\/00fnphk74/);

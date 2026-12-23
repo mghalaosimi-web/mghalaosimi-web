@@ -10,9 +10,9 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
     <section id="institutions" className="mghal-institutions" aria-labelledby={isEn ? 'mghal-institutions-title-en' : 'mghal-institutions-title-ar'} dir={isEn ? 'ltr' : 'rtl'}>
       <div className="mghal-institutions-heading">
         <div>
-          <span className="mghal-institutions-kicker">12 / INSTITUTIONS</span>
+          <span className="mghal-institutions-kicker">12 / EDUCATIONAL INSTITUTIONS</span>
           <h2 id={isEn ? 'mghal-institutions-title-en' : 'mghal-institutions-title-ar'}>
-            {isEn ? <>Institutions <em>&amp; Academic Affiliations</em></> : <>المؤسسات <em>والارتباطات الأكاديمية</em></>}
+            {isEn ? <>Educational Institutions</> : <>المؤسسات التعليمية</>}
           </h2>
           <p>{isEn
             ? 'A focused directory for my academic institution, separate from the independent initiatives and technology organizations.'

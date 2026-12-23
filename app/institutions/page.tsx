@@ -7,7 +7,7 @@ import { localizedAlternates } from '../../lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const en = (await cookies()).get('portfolio-locale')?.value === 'en';
-  const title = en ? 'Institutions' : 'المؤسسات';
+  const title = en ? 'Educational Institutions' : 'المؤسسات التعليمية';
   const description = en
     ? 'Institutional directory featuring Endlover, Al-Manar College for Science and Technology, and professional learning providers.'
     : 'دليل المؤسسات والارتباطات الأكاديمية، ويعرض Endlover وكلية المنار ومزودي التعلم والشهادات، مع إبقاء المبادرات المستقلة في صفحاتها المخصصة.';
@@ -20,10 +20,10 @@ export default async function InstitutionsPage() {
   const BackArrow = en ? ArrowUpLeft : ArrowUpRight;
   return <main className="mghal-institution-profile" dir={en ? 'ltr' : 'rtl'}>
     <div className="mghal-ip-shell">
-      <div className="mghal-ip-breadcrumb"><Link href="/">{t('الرئيسية','Home')}</Link><span>/</span><span>{t('المؤسسات','Institutions')}</span></div>
+      <div className="mghal-ip-breadcrumb"><Link href="/">{t('الرئيسية','Home')}</Link><span>/</span><span>{t('المؤسسات التعليمية','Educational Institutions')}</span></div>
       <header className="mghal-ip-hero">
         <div className="mghal-ip-mark"><GraduationCap size={42}/><span>MCST</span><small>AL-MANAR COLLEGE</small></div>
-        <div className="mghal-ip-hero-copy"><span className="mghal-ip-kicker">M.GH.AL / INSTITUTIONAL DIRECTORY</span><h1>{t('المؤسسات التعليمية والمبادرات','Educational Institutions & Initiatives')}</h1><p>{t('دليل مستقل يوضح الجهات التعليمية والمبادرات وعلاقاتها دون دمج هوياتها','A directory of educational institutions and initiatives, preserving each entity’s independent identity')}</p></div>
+        <div className="mghal-ip-hero-copy"><span className="mghal-ip-kicker">M.GH.AL / INSTITUTIONAL DIRECTORY</span><h1>{t('المؤسسات التعليمية','Educational Institutions')}</h1><p>{t('دليل مستقل يوضح الجهات التعليمية والمبادرات وعلاقاتها دون دمج هوياتها','A directory of educational institutions and initiatives, preserving each entity’s independent identity')}</p></div>
       </header>
       <section className="mghal-ip-section" id="endlover">
         <span className="mghal-ip-index">01 / {t('مؤسسة ومبادرة مشتركة مستقلة','INDEPENDENT JOINT INSTITUTION & INITIATIVE')}</span>

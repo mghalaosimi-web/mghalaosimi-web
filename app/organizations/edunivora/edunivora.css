@@ -64,3 +64,44 @@
  .section-side-mark{display:none}
  .product-art{min-height:118px}
 }
+
+/* Dark theme: keep the identity artwork while adapting every paper surface and text layer. */
+html[data-mghal-theme="dark"] .edunivora-page{--en-ink:#e8edf5;--en-muted:#aebdce;--en-line:rgba(213,183,122,.2);background:radial-gradient(ellipse at 50% 0%,rgba(8,126,181,.12),transparent 38%),#0b1220;color:#e8edf5}
+html[data-mghal-theme="dark"] .edunivora-overline{color:#b8c7d6}
+html[data-mghal-theme="dark"] .edunivora-overline>span:first-child{color:#83c5e4}
+html[data-mghal-theme="dark"] .overline-year{color:#8799aa}
+html[data-mghal-theme="dark"] .founders-frame{background:linear-gradient(145deg,#172638,#111d2c);border-color:rgba(83,169,207,.5);outline-color:rgba(213,183,122,.12);box-shadow:0 18px 44px rgba(0,0,0,.24)}
+html[data-mghal-theme="dark"] .founders-heading{border-color:var(--en-line)}
+html[data-mghal-theme="dark"] .founders-heading>span,html[data-mghal-theme="dark"] .founders-equality{color:#aebdce}
+html[data-mghal-theme="dark"] .founders-heading h2,html[data-mghal-theme="dark"] .founder-copy h3{color:#f2f5f9}
+html[data-mghal-theme="dark"] .founder-copy p{color:#b4c2d0}
+html[data-mghal-theme="dark"] .founder-role{color:#e0c58b}
+html[data-mghal-theme="dark"] .founder-copy a{color:#80c8e8}
+html[data-mghal-theme="dark"] .founder-divider span{background:#172638;color:#e0c58b}
+html[data-mghal-theme="dark"] .section-index{color:#aebdce}
+html[data-mghal-theme="dark"] .section-kicker{color:#80c8e8}
+html[data-mghal-theme="dark"] .section-title-row h2,html[data-mghal-theme="dark"] .official-copy h2{color:#f2f5f9}
+html[data-mghal-theme="dark"] .section-side-mark{color:#aebdce}
+html[data-mghal-theme="dark"] .institution-lead{color:#c3ceda}
+html[data-mghal-theme="dark"] .principle-strip{background:#111d2c;border-color:var(--en-line)}
+html[data-mghal-theme="dark"] .principle-strip>div{border-color:var(--en-line)}
+html[data-mghal-theme="dark"] .principle-strip b{color:#e0c58b}
+html[data-mghal-theme="dark"] .principle-strip strong{color:#eef3f8}
+html[data-mghal-theme="dark"] .principle-strip span{color:#aebdce}
+html[data-mghal-theme="dark"] .section-intro{color:#b4c2d0}
+html[data-mghal-theme="dark"] .product-card,html[data-mghal-theme="dark"] .approach-grid article{background:#142235;border-color:rgba(213,183,122,.2);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+html[data-mghal-theme="dark"] .product-info h3,html[data-mghal-theme="dark"] .approach-grid h3{color:#f0f4f8}
+html[data-mghal-theme="dark"] .product-info p,html[data-mghal-theme="dark"] .approach-grid p{color:#bdc9d6}
+html[data-mghal-theme="dark"] .product-kind,html[data-mghal-theme="dark"] .approach-grid article>span{color:#e0c58b}
+html[data-mghal-theme="dark"] .product-meta{border-color:var(--en-line)}
+html[data-mghal-theme="dark"] .product-meta>span{color:#aebdce}
+html[data-mghal-theme="dark"] .product-meta a{color:#80c8e8}
+html[data-mghal-theme="dark"] .technology-panel{background:linear-gradient(115deg,#17283a,#111d2c);border-color:rgba(83,169,207,.28)}
+html[data-mghal-theme="dark"] .technology-panel h2{color:#f0f4f8}
+html[data-mghal-theme="dark"] .technology-panel p:not(.section-kicker){color:#bdc9d6}
+html[data-mghal-theme="dark"] .github-cta{background:#0d1826;border-color:rgba(83,169,207,.4);color:#f0f4f8}
+html[data-mghal-theme="dark"] .github-cta span{color:#aebdce}
+html[data-mghal-theme="dark"] .github-cta b{color:#80c8e8}
+html[data-mghal-theme="dark"] .edunivora-footer{border-color:var(--en-line);color:#aebdce}
+html[data-mghal-theme="dark"] .edunivora-footer a{color:#80c8e8}
+html[data-mghal-theme="dark"] .bridge-caption{color:#aebdce}

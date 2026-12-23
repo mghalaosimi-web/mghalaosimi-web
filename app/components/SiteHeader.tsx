@@ -11,7 +11,7 @@ const links = [
   { href: '/about', ar: 'نبذة عني', en: 'About' },
   { href: '/projects', ar: 'المشاريع', en: 'Projects' },
   { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
-  { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
+  { href: '/institutions', ar: 'المؤسسات التعليمية', en: 'Educational Institutions' },
   { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
   { href: '/edunivora', ar: 'EduNivora', en: 'EduNivora' },
   { href: '/research', ar: 'الأبحاث', en: 'Research' },
