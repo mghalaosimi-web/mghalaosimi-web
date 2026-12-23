@@ -18,7 +18,8 @@
 | `/posts/:slug` | `app/posts/[slug]/page.tsx` | Dynamic detail | Bottom-context | Article content; locale parity needs verification. |
 | `/organizations` | `app/organizations/page.tsx` | Directory | Top | Organization directory. |
 | `/organizations/:slug` | `app/organizations/[slug]/page.tsx` | Dynamic detail | Top-context | Canonical alternate helper currently specializes two approved organization slugs. |
-| `/organizations/edunivora` | `app/organizations/edunivora/page.tsx` | Permanent compatibility redirect | Legacy alias | Redirects to the canonical `/edunivora` route. |\n| `/edunivora` | `app/edunivora/page.tsx` | Independent institutional profile | Top | Sole official institutional presentation of the EduNivora co-founded initiative. |
+| `/organizations/edunivora` | `app/organizations/edunivora/page.tsx` | Permanent compatibility redirect | Legacy alias | Redirects to the canonical `/edunivora` route. |
+| `/edunivora` | `app/edunivora/page.tsx` | Independent institutional profile | Top | Sole official institutional presentation of the EduNivora co-founded initiative. |
 | `/institutions` | `app/institutions/page.tsx` | Directory | Top | Separate from organizations; do not imply accreditation/affiliation. |
 | `/labs` | `app/labs/page.tsx` | Interactive experiments | Top | Experimental work, not production project status. |
 | `/credentials` | `app/credentials/page.tsx` | Credential archive | Top | Current archive owner. |
@@ -56,7 +57,9 @@ The visitor-account placeholder is not part of the navigation. The bottom bar co
 
 Page-swipe navigation follows only the ten top destinations. Existing detail routes, aliases and localized paths remain intact; this navigation change does not remove or rename routes.
 
-## 3. Localization and canonicalization (source: `lib/seo-paths.mjs`)\n\n- EduNivora: `/edunivora` ↔ `/en/edunivora`; the retired `/organizations/edunivora` route redirects to `/edunivora`.
+## 3. Localization and canonicalization (source: `lib/seo-paths.mjs`)
+
+- EduNivora: `/edunivora` ↔ `/en/edunivora`; the retired `/organizations/edunivora` route redirects to `/edunivora`.
 
 The SEO helper explicitly declares Arabic/English pairs for:
 - Home, About, Projects, Skills, Research, Contact, Labs, Credentials, Photos, Diaries and Organizations.
