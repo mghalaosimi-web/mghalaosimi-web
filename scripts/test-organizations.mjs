@@ -67,9 +67,12 @@ console.log('EduNivora checks passed: independent route, both founders, three of
 console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
 assert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات التعليمية'/);
 assert.match(institutionProfile, /Al-Manar University College for Science and Technology/);
-assert.match(institutionProfile, /EduNivora/);\nassert.match(institutionProfile, /INDEPENDENT EDUCATION & TECHNOLOGY INITIATIVE/);\nassert.match(institutionProfile, /not an M.GH.AL branch/);
+assert.match(institutionProfile, /EduNivora/);
+assert.match(institutionProfile, /INDEPENDENT EDUCATION & TECHNOLOGY INITIATIVE/);
+assert.match(institutionProfile, /not an M.GH.AL branch/);
 assert.match(institutionProfile, /ror\.org\/00fnphk74/);
-assert.match(institutionCard, /EduNivora/);\nassert.match(institutionCard, /INDEPENDENT COLLABORATIVE INITIATIVE/);
+assert.match(institutionCard, /EduNivora/);
+assert.match(institutionCard, /INDEPENDENT COLLABORATIVE INITIATIVE/);
 assert.match(institutionCard, /كلية المنار للعلوم والتكنولوجيا/);
 
 
@@ -77,7 +80,7 @@ const alManarIndex = institutionProfile.indexOf('id="al-manar"');
 const endloverIndex = institutionProfile.indexOf('id="endlover"');
 assert.ok(endloverIndex >= 0 && alManarIndex > endloverIndex, "Endlover must appear before Al-Manar.");
 assert.match(institutionProfile, /mghal-ip-index">01 \/ .*INDEPENDENT JOINT INSTITUTION/);
-assert.match(institutionProfile, /mghal-ip-index">02 \/ .*INSTITUTIONAL OVERVIEW/);
+assert.match(institutionProfile, /mghal-ip-index">03 \/ .*INSTITUTIONAL OVERVIEW/);
 assert.match(institutionProfile, /https:\/\/mus\.edu\.ye\//, "The official Al-Manar website must remain linked.");
 assert.match(institutionProfile, /id="endlover"/);
 assert.match(institutionProfile, /Endlover is a joint institution and initiative between Mohammed Ghaleb Alaosimi and Arfat Alkamali/);
@@ -97,4 +100,7 @@ assert.match(joint, /EQUAL FOUNDING PARTNERSHIP/);
 assert.match(joint, /https:\/\/raw\.githubusercontent\.com\/arfat-alkamly\/arfat-alkamly-portfolio\/portfolio\/public\/images\/arfat-alkamali\.jpg/);
 assert.match(joint, /https:\/\/raw\.githubusercontent\.com\/arfat-alkamly\/arfat-alkamly-portfolio\/portfolio\/public\/images\/mohammad-ghaleb-alaosimi\.png/);
 assert.match(siteHeader, /href: '\/edunivora', ar: 'EduNivora', en: 'EduNivora'/);
+assert.match(directory, /org-independent-initiative/);
+assert.match(layout, /href="\/edunivora"/);
+assert.match(layout, /href="\/institutions"/);
 console.log('Entity taxonomy checks passed: organizations, educational institution, independent collaboration and product/repository distinctions remain separate.');
