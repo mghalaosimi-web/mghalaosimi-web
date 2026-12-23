@@ -67,9 +67,9 @@ console.log('EduNivora checks passed: independent route, both founders, three of
 console.log('Organizations checks passed: two organizations, ten projects, repository/product distinctions, bilingual routes, theme support, responsive rules, and accessibility hooks.');
 assert.match(siteHeader, /href: '\/institutions', ar: 'المؤسسات التعليمية'/);
 assert.match(institutionProfile, /Al-Manar University College for Science and Technology/);
-assert.doesNotMatch(institutionProfile, /EduNivora/i, 'EduNivora must not be duplicated in the institutions directory.');
+assert.match(institutionProfile, /EduNivora/);\nassert.match(institutionProfile, /INDEPENDENT EDUCATION & TECHNOLOGY INITIATIVE/);\nassert.match(institutionProfile, /not an M.GH.AL branch/);
 assert.match(institutionProfile, /ror\.org\/00fnphk74/);
-assert.doesNotMatch(institutionCard, /EduNivora|EduNivoraInstitution/, 'The homepage institutions section must retain only the academic institution.');
+assert.match(institutionCard, /EduNivora/);\nassert.match(institutionCard, /INDEPENDENT COLLABORATIVE INITIATIVE/);
 assert.match(institutionCard, /كلية المنار للعلوم والتكنولوجيا/);
 
 
