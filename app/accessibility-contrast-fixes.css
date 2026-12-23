@@ -56,3 +56,23 @@ html[data-mghal-theme="light"] [class*="contact_page"] [class*="contact_formPane
 html[data-mghal-theme="light"] [class*="contact_page"] [class*="PublicField_label"] {
   color: #172033 !important;
 }
+
+/* Native controls follow the selected site theme rather than remaining dark in light mode. */
+html[data-mghal-theme="light"]{color-scheme:light}
+html[data-mghal-theme="dark"]{color-scheme:dark}
+/* Homepage educational-institutions card: complete dark-theme contrast coverage. */
+html[data-mghal-theme="dark"] .mghal-institutions{color:#e8edf5;border-color:rgba(212,175,55,.2)}
+html[data-mghal-theme="dark"] .mghal-institutions-heading h2{color:#f2f5f9}
+html[data-mghal-theme="dark"] .mghal-institutions-heading h2 em{color:#e0c58b}
+html[data-mghal-theme="dark"] .mghal-institutions-heading p{color:#b8c5d5}
+html[data-mghal-theme="dark"] .mghal-institutions-kicker{color:#e0c58b}
+html[data-mghal-theme="dark"] .mghal-institution-card{background:linear-gradient(145deg,#172638,#111d2c);border-color:rgba(212,175,55,.24);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+html[data-mghal-theme="dark"] .mghal-institution-top{color:#d8c18c;border-color:rgba(212,175,55,.2)}
+html[data-mghal-theme="dark"] .mghal-institution-mark{background:radial-gradient(circle,#1b2b3d 35%,#111d2c 75%);border-color:rgba(212,175,55,.58)}
+html[data-mghal-theme="dark"] .mghal-institution-mark span,html[data-mghal-theme="dark"] .mghal-institution-copy h3{color:#f0f4f8}
+html[data-mghal-theme="dark"] .mghal-institution-mark small,html[data-mghal-theme="dark"] .mghal-institution-meta{color:#aebdce}
+html[data-mghal-theme="dark"] .mghal-institution-kicker{color:#e0c58b}
+html[data-mghal-theme="dark"] .mghal-institution-copy>p{color:#bdc9d6}
+html[data-mghal-theme="dark"] .mghal-institution-actions{border-color:rgba(212,175,55,.2)}
+html[data-mghal-theme="dark"] .mghal-institution-actions a,html[data-mghal-theme="dark"] .mghal-institution-actions a:first-child{color:#a9d7ef}
+html[data-mghal-theme="dark"] .mghal-institution-actions a:hover{color:#f0d69a}

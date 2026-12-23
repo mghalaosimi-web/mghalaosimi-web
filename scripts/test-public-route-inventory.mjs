@@ -8,18 +8,18 @@ const mobile = read("../app/components/MobileBottomNav.tsx");
 const inventory = read("../docs/PUBLIC_ROUTE_INVENTORY.md");
 const middleware = read("../middleware.ts");
 
-const topRoutes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/research", "/skills", "/labs"];
+const topRoutes = ["/", "/about", "/projects", "/credentials", "/institutions", "/organizations", "/edunivora", "/research", "/skills", "/labs"];
 const bottomRoutes = ["/", "/diaries", "/posts", "/photos", "/contact"];
 
 const linksDeclaration = header.match(/const links = \[([\s\S]*?)\n\];/);
 assert.ok(linksDeclaration, "SiteHeader must declare its top navigation links");
 const declaredTopLinks = [...linksDeclaration[1].matchAll(/href:\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
-assert.deepEqual(declaredTopLinks, topRoutes, "Top navigation must contain exactly the nine requested destinations in order");
+assert.deepEqual(declaredTopLinks, topRoutes, "Top navigation must contain exactly the ten requested destinations in order");
 
 const primaryDeclaration = header.match(/const primaryRoutes = \[([^\]]+)\]/);
 assert.ok(primaryDeclaration, "The top navigation route allow-list must remain explicit");
 const primaryFilterLinks = [...primaryDeclaration[1].matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1]);
-assert.deepEqual(primaryFilterLinks, topRoutes, "The top navigation allow-list must match the nine requested destinations");
+assert.deepEqual(primaryFilterLinks, topRoutes, "The top navigation allow-list must match the ten requested destinations");
 
 const swipeDeclaration = header.match(/const swipeLinks = links\.filter\(\(item\) => primaryRoutes\.includes\(item\.href\)\)/);
 assert.ok(swipeDeclaration, "Swipe destinations must be derived from the explicit top navigation allow-list");
@@ -45,6 +45,7 @@ const routeFiles = [
   "../app/organizations/page.tsx",
   "../app/organizations/[slug]/page.tsx",
   "../app/organizations/edunivora/page.tsx",
+  "../app/edunivora/page.tsx",
   "../app/institutions/page.tsx",
   "../app/labs/page.tsx",
   "../app/credentials/page.tsx",
@@ -64,7 +65,7 @@ for (const routeFile of routeFiles) {
 }
 
 assert.ok(inventory.includes("## 1. Route ownership"), "The source-backed route inventory must exist");
-assert.ok(inventory.includes("### Top navigation — nine direct destinations"), "The route inventory must document the nine direct top destinations");
+assert.ok(inventory.includes("### Top navigation — ten direct destinations"), "The route inventory must document the ten direct top destinations");
 assert.ok(inventory.includes("### Mobile bottom navigation — five destinations"), "The route inventory must document the five bottom destinations");
 assert.ok(!inventory.includes("More dropdown"), "The route inventory must not describe a removed More dropdown");
 
@@ -73,6 +74,7 @@ assert.ok(middleware.includes("NextResponse.rewrite(destination"), "English pref
 assert.ok(middleware.includes("setEnglishLocale("), "English rewrites must persist the locale cookie for server-rendered content");
 assert.equal(resolveLocalizedAlternates("/", "en").canonical, "/en");
 assert.equal(resolveLocalizedAlternates("/certificates", "en").canonical, "/en/credentials");
+assert.equal(resolveLocalizedAlternates("/edunivora", "en").canonical, "/en/edunivora");
 assert.equal(resolveLocalizedAlternates("/profile", "ar").canonical, "/");
 assert.equal(resolveLocalizedAlternates("/projects/waynah", "en").canonical, "/en/projects/waynah");
 assert.equal(resolveLocalizedAlternates("/diaries/example-entry", "en").canonical, "/en/diaries/example-entry");

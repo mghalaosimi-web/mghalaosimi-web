@@ -1,5 +1,4 @@
 import { ArrowUpLeft, ArrowUpRight, GraduationCap } from 'lucide-react';
-import EduNivoraInstitution from './EduNivoraInstitution';
 
 type Locale = 'ar' | 'en';
 
@@ -11,13 +10,13 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
     <section id="institutions" className="mghal-institutions" aria-labelledby={isEn ? 'mghal-institutions-title-en' : 'mghal-institutions-title-ar'} dir={isEn ? 'ltr' : 'rtl'}>
       <div className="mghal-institutions-heading">
         <div>
-          <span className="mghal-institutions-kicker">12 / INSTITUTIONS</span>
+          <span className="mghal-institutions-kicker">12 / EDUCATIONAL INSTITUTIONS</span>
           <h2 id={isEn ? 'mghal-institutions-title-en' : 'mghal-institutions-title-ar'}>
-            {isEn ? <>Institutions <em>&amp; Academic Affiliations</em></> : <>المؤسسات <em>والارتباطات الأكاديمية</em></>}
+            {isEn ? <>Educational Institutions</> : <>المؤسسات التعليمية</>}
           </h2>
           <p>{isEn
-            ? 'A dedicated directory bringing the academic institution and the independent EduNivora initiative together, separate from the organizations directory.'
-            : 'قسم مستقل يجمع المؤسسة التعليمية ومبادرة EduNivora في دليل واحد، منفصل تمامًا عن قسم المنظمات.'}</p>
+            ? 'A focused directory for my academic institution, separate from the independent initiatives and technology organizations.'
+            : 'قسم مخصص لمؤسستي التعليمية وارتباطي الأكاديمي، منفصل عن المبادرات المستقلة ودليل المنظمات.'}</p>
         </div>
       </div>
 
@@ -41,9 +40,6 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
             </div>
           </div>
         </article>
-      </div>
-      <div className="mghal-institutions-secondary">
-        <EduNivoraInstitution locale={locale}/>
       </div>
     </section>
   );

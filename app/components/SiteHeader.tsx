@@ -11,13 +11,14 @@ const links = [
   { href: '/about', ar: 'نبذة عني', en: 'About' },
   { href: '/projects', ar: 'المشاريع', en: 'Projects' },
   { href: '/credentials', ar: 'الشهادات', en: 'Credentials' },
-  { href: '/institutions', ar: 'المؤسسات', en: 'Institutions' },
+  { href: '/institutions', ar: 'المؤسسات التعليمية', en: 'Educational Institutions' },
   { href: '/organizations', ar: 'المنظمات', en: 'Organizations' },
+  { href: '/edunivora', ar: 'EduNivora', en: 'EduNivora' },
   { href: '/research', ar: 'الأبحاث', en: 'Research' },
   { href: '/skills', ar: 'المهارات', en: 'Skills' },
   { href: '/labs', ar: 'المعامل', en: 'Labs' },
 ];
-const primaryRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/research', '/skills', '/labs'];
+const primaryRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/edunivora', '/research', '/skills', '/labs'];
 const swipeLinks = links.filter((item) => primaryRoutes.includes(item.href));
 
 export default function SiteHeader({ isEn }: SiteHeaderProps) {

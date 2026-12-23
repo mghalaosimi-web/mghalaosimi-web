@@ -18,7 +18,8 @@
 | `/posts/:slug` | `app/posts/[slug]/page.tsx` | Dynamic detail | Bottom-context | Article content; locale parity needs verification. |
 | `/organizations` | `app/organizations/page.tsx` | Directory | Top | Organization directory. |
 | `/organizations/:slug` | `app/organizations/[slug]/page.tsx` | Dynamic detail | Top-context | Canonical alternate helper currently specializes two approved organization slugs. |
-| `/organizations/edunivora` | `app/organizations/edunivora/page.tsx` | Dedicated detail | Top-context | Dedicated route takes precedence for this path. |
+| `/organizations/edunivora` | `app/organizations/edunivora/page.tsx` | Permanent compatibility redirect | Legacy alias | Redirects to the canonical `/edunivora` route. |
+| `/edunivora` | `app/edunivora/page.tsx` | Independent institutional profile | Top | Sole official institutional presentation of the EduNivora co-founded initiative. |
 | `/institutions` | `app/institutions/page.tsx` | Directory | Top | Separate from organizations; do not imply accreditation/affiliation. |
 | `/labs` | `app/labs/page.tsx` | Interactive experiments | Top | Experimental work, not production project status. |
 | `/credentials` | `app/credentials/page.tsx` | Credential archive | Top | Current archive owner. |
@@ -31,18 +32,19 @@
 
 ## 2. Navigation contract (source: `app/components/SiteHeader.tsx`, `app/components/MobileBottomNav.tsx`)
 
-### Top navigation — nine direct destinations
+### Top navigation — ten direct destinations
 1. `/` — Home
 2. `/about` — About
 3. `/projects` — Projects
 4. `/credentials` — Credentials
 5. `/institutions` — Institutions
 6. `/organizations` — Organizations
-7. `/research` — Research
-8. `/skills` — Skills
-9. `/labs` — Labs
+7. `/edunivora` — EduNivora
+8. `/research` — Research
+9. `/skills` — Skills
+10. `/labs` — Labs
 
-All nine destinations are direct links in the top rail. No More button, dropdown, or hidden navigation group is used. The top navigation retains the M.GH.AL logo, GitHub link, search, locale switch and theme toggle. Its rail scrolls horizontally on constrained screens.
+All ten destinations are direct links in the top rail. No More button, dropdown, or hidden navigation group is used. The top navigation retains the M.GH.AL logo, GitHub link, search, locale switch and theme toggle. Its rail scrolls horizontally on constrained screens.
 
 ### Mobile bottom navigation — five destinations
 1. `/` — Home
@@ -53,9 +55,11 @@ All nine destinations are direct links in the top rail. No More button, dropdown
 
 The visitor-account placeholder is not part of the navigation. The bottom bar contains only these five real destinations.
 
-Page-swipe navigation follows only the nine top destinations. Existing detail routes, aliases and localized paths remain intact; this navigation change does not remove or rename routes.
+Page-swipe navigation follows only the ten top destinations. Existing detail routes, aliases and localized paths remain intact; this navigation change does not remove or rename routes.
 
 ## 3. Localization and canonicalization (source: `lib/seo-paths.mjs`)
+
+- EduNivora: `/edunivora` ↔ `/en/edunivora`; the retired `/organizations/edunivora` route redirects to `/edunivora`.
 
 The SEO helper explicitly declares Arabic/English pairs for:
 - Home, About, Projects, Skills, Research, Contact, Labs, Credentials, Photos, Diaries and Organizations.
