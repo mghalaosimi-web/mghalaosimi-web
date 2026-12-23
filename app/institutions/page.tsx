@@ -9,9 +9,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const en = (await cookies()).get('portfolio-locale')?.value === 'en';
   const title = en ? 'Educational Institutions' : 'المؤسسات التعليمية';
   const description = en
-    ? 'Institutional directory featuring Endlover, Al-Manar College for Science and Technology, and professional learning providers.'
-    : 'دليل المؤسسات والارتباطات الأكاديمية، ويعرض Endlover وكلية المنار ومزودي التعلم والشهادات، مع إبقاء المبادرات المستقلة في صفحاتها المخصصة.';
-  return { title, description, alternates: localizedAlternates('/institutions', en ? 'en' : 'ar') };
+    ? 'Educational directory featuring independent initiatives such as EduNivora, Endlover, Al-Manar College for Science and Technology, and professional learning providers.'
+    : 'دليل تعليمي يعرض المبادرات المستقلة مثل EduNivora وEndlover، وكلية المنار ومزودي التعلم والشهادات، مع توضيح طبيعة كل جهة.';
+  const url = en ? '/en/institutions' : '/institutions';
+  return {
+    title,
+    description,
+    alternates: localizedAlternates('/institutions', en ? 'en' : 'ar'),
+    openGraph: { type: 'website', title, description, url, siteName: 'M.GH.AL', images: [{ url: '/assets/og-image.svg', alt: 'M.GH.AL educational institutions' }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/assets/og-image.svg'] },
+  };
 }
 
 export default async function InstitutionsPage() {
