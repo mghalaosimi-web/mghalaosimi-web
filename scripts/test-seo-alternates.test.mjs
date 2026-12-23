@@ -90,7 +90,7 @@ test('page titles do not duplicate the shared M.GH.AL suffix',()=>{
  const files=['../app/skills/page.tsx','../app/research/page.tsx','../app/credentials/page.tsx','../app/photos/page.tsx'];
  const institutions=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
  const posts=readFileSync(new URL('../app/posts/page.tsx',import.meta.url),'utf8');
- assert.ok(institutions.includes("const title = en ? 'Institutions' : 'المؤسسات';"),'institutions metadata must rely on the root title template exactly once');
+ assert.ok(institutions.includes("const title = en ? 'Educational Institutions' : 'المؤسسات التعليمية';"),'institutions metadata must rely on the root title template exactly once');
  assert.ok(posts.includes('return { title, description, alternates: localizedAlternates(path, locale)'), 'posts metadata must rely on the root title template exactly once');
  for(const file of files){
   const source=readFileSync(new URL(file,import.meta.url),'utf8');
@@ -188,7 +188,7 @@ test('legacy HTML entry points have explicit permanent redirects to clean canoni
 
 test('institutions directory exposes reciprocal Arabic and English canonical metadata',()=>{
  const source=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
- assert.ok(source.includes("const title = en ? 'Institutions' : 'المؤسسات'"));
+ assert.ok(source.includes("const title = en ? 'Educational Institutions' : 'المؤسسات التعليمية'"));
  assert.ok(source.includes("localizedAlternates('/institutions', en ? 'en' : 'ar')"));
  const ar=resolveLocalizedAlternates('/institutions','ar');
  const en=resolveLocalizedAlternates('/institutions','en');
