@@ -15,8 +15,8 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
             {isEn ? <>Educational Institutions</> : <>المؤسسات التعليمية</>}
           </h2>
           <p>{isEn
-            ? 'A focused directory for my academic institution, separate from the independent initiatives and technology organizations.'
-            : 'قسم مخصص لمؤسستي التعليمية وارتباطي الأكاديمي، منفصل عن المبادرات المستقلة ودليل المنظمات.'}</p>
+            ? 'A focused directory for my academic institution and independent education initiatives, with each identity clearly distinguished.'
+            : 'قسم يجمع مؤسستي التعليمية ومبادرات التعليم المستقلة، مع الحفاظ على الهوية المستقلة لكل جهة.'}</p>
         </div>
       </div>
 
