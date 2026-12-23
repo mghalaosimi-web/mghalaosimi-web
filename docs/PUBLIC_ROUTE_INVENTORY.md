@@ -38,8 +38,9 @@
 4. `/credentials` — Credentials
 5. `/institutions` — Institutions
 6. `/organizations` — Organizations
-7. `/research` — Research
-8. `/skills` — Skills
+7. `/edunivora` — EduNivora
+8. `/research` — Research
+9. `/skills` — Skills
 10. `/labs` — Labs
 
 All ten destinations are direct links in the top rail. No More button, dropdown, or hidden navigation group is used. The top navigation retains the M.GH.AL logo, GitHub link, search, locale switch and theme toggle. Its rail scrolls horizontally on constrained screens.
