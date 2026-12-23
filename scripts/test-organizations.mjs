@@ -94,7 +94,7 @@ assert.doesNotMatch(data, /slug: 'edunivora'/, 'EduNivora must not be misclassif
 assert.ok(institutionProfile.includes("keeping it separate from the technology organizations directory and M.GH.AL branches"), "Endlover must remain distinct from the M.GH.AL technology organizations directory.");
 assert.match(joint, /collaborative education and technology initiative/i);
 assert.match(joint, /EQUAL FOUNDING PARTNERSHIP/);
-assert.match(joint, /https:\/\/github\.com\/arfat-alkamly\/arfat-alkamly-portfolio\/portfolio\/public\/images\/arfat-alkamali\.jpg/);
-assert.match(joint, /https:\/\/github\.com\/arfat-alkamly\/arfat-alkamly-portfolio\/portfolio\/public\/images\/mohammad-ghaleb-alaosimi\.png/);
+assert.match(joint, /https:\/\/raw\.githubusercontent\.com\/arfat-alkamly\/arfat-alkamly-portfolio\/portfolio\/public\/images\/arfat-alkamali\.jpg/);
+assert.match(joint, /https:\/\/raw\.githubusercontent\.com\/arfat-alkamly\/arfat-alkamly-portfolio\/portfolio\/public\/images\/mohammad-ghaleb-alaosimi\.png/);
 assert.match(siteHeader, /href: '\/edunivora', ar: 'EduNivora', en: 'EduNivora'/);
 console.log('Entity taxonomy checks passed: organizations, educational institution, independent collaboration and product/repository distinctions remain separate.');
