@@ -37,6 +37,8 @@ jobs:
         run: npm run test:public-shell-contract
       - name: Verify public content freshness and visibility policy
         run: npm run test:public-content-freshness
+      - name: Verify public publish invalidation contract fixtures
+        run: npm run test:public-invalidation-contract
       - name: Audit public asset dependency graph
         run: npm run audit:public-assets
       - name: Inventory public media sizes and dimensions
