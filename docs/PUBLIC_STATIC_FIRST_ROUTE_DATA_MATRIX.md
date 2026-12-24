@@ -101,9 +101,11 @@ The same source search found no use of revalidateTag, revalidatePath, or unstabl
 
 Read-only Vercel deployment inspection confirms production deployment dpl_CHr8MSn91zB11qAGEeFDAshppTxh is READY, alias mghalaosimi-web.vercel.app, with deployed app SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97.
 
-Playwright production capture (GitHub Actions run 51653169374; performance artifact 17795981363) covered 26 localized route paths × 2 viewports = 52 observations. All observations returned HTTP 200, reported no browser errors and no horizontal overflow. A separate axe artifact (17796096550) contains 104 initial-state scans across 26 routes × 2 locales × 2 themes × 2 viewports, with zero reported violation instances. Full metric details and limitations are recorded in PUBLIC_STATIC_FIRST_PERFORMANCE_BASELINE_2026-12-24.md.
+Playwright production capture (GitHub Actions run 51653169374; performance artifact 17795981363) covered 26 localized route paths × 2 viewports = 52 observations. All observations returned HTTP 200, reported no browser errors and no horizontal overflow. A separate axe artifact (17796096550) contains 104 initial-state scans across 26 routes × 2 locales × 2 themes × 2 viewports, with zero reported violation instances.
 
-This evidence verifies only the captured initial states and one-pass browser lab sample. It does not establish full route/import tracing, cache behavior, CDN response headers, server/database query timings, field Core Web Vitals, interactive accessibility, or stable repeated cold/warm distributions.
+A later production capture (run 51655029639; performance artifact 17796294252) retained 253 same-origin response-header samples: 52 HTML documents, 119 API fetches and 81 optimized-image responses. All 52 HTML documents were private/no-store with Vercel MISS; all 119 API responses were no-store; 78 of 81 optimized-image responses were Vercel HIT. Independent Vercel HTTP reads confirmed public max-age=300 / HIT for the dynamic sitemap, and public revalidation/HIT for the search index and a legacy English project HTML page. The first automated sitemap probe used the wrong Playwright APIResponse header method and is being corrected; the independent direct HTTP observation is valid. Full details are in PUBLIC_STATIC_FIRST_PERFORMANCE_BASELINE_2026-12-24.md.
+
+This evidence verifies only the captured initial states and one-pass browser lab sample. Cache-header evidence is partial by resource class, not a complete inventory of all CSS/JS/fonts/media or a cold/warm cache-hit study. Full route/import tracing, server/database query timings, field Core Web Vitals, interactive accessibility and stable repeated cold/warm distributions remain unverified.
 
 ## 6. Unresolved Phase 0 work
 
@@ -111,7 +113,8 @@ This evidence verifies only the captured initial states and one-pass browser lab
 - Complete the per-handler response-cache-header and method/auth matrix, and verify route metadata/canonical/hreflang against actual deployed responses. Middleware, next.config.ts, vercel.json and legacy public/en HTML were source-inspected.
 - Trace all admin publish/hide/delete/reorder/media actions from public-side contracts only; no admin app access or modification is authorized.
 - Repeat the production browser capture for at least five cold and five warm navigations per representative route; current 52 observations are a single pass.
-- Capture DNS/TLS/request waterfalls, response headers (Cache-Control, Vary, Age and provider cache status), and resource response sizes.
+- Capture DNS/TLS/request waterfalls and complete response-header/resource-size inventory for CSS, JavaScript, fonts, static assets and media; current header capture covers documents, API fetches and optimized images.
+- Repeat cold/warm requests and quantify cache-hit behavior; current production data is one pass with cache disabled in the browser.
 - Capture service-worker-disabled and service-worker-enabled scenarios separately.
 - Measure representative interaction INP and check CrUX/field data availability.
 - Obtain server/query timings from an authorized existing telemetry source; no production DB instrumentation or schema change is authorized.
