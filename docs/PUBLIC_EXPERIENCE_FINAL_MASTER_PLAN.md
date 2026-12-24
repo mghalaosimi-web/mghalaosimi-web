@@ -400,3 +400,32 @@ The original planning snapshot above remains historically accurate for its creat
 - Prefer source inventories and non-destructive changes before consolidation; do not remove legacy files until consumer evidence exists.
 - Record implementation separately from verification. A source inventory or static regression does not count as deployed/runtime verification.
 - Keep the release gate closed until the route, security, performance, accessibility, responsive, SEO and final acceptance criteria have evidence on a single candidate SHA.
+
+
+---
+
+## Execution addendum — 2026-12-24 (post-PR #209 production release)
+
+This addendum records the current execution evidence without rewriting the historical planning baseline above.
+
+### Verified release state
+- PR [#209](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/209) was merged to `main` on 2026-12-24.
+- Merge commit: `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- Vercel production deployment `dpl_GMhgHu8DXmG3XFn7syNr7uC5Xevi` is `READY`, target `production`, and aliases include https://mghalaosimi-web.vercel.app. Its source is the merge commit above.
+- EduNivora is represented as an independent joint education/technology initiative, not a college and not an M.GH.AL organization branch.
+
+### Latest acceptance evidence and open gate
+- Candidate `effbe6f48d38261587e13204a10bd1ecebd9e9f6`: lint, typecheck, integrated build, 104 axe-core combinations with zero reported violations, and 52 local production-build performance measurements passed as recorded in PR #210. The performance figures are laboratory measurements, not field Core Web Vitals; INP/CrUX were unavailable.
+- PR [#210](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/210) remains open and unmerged. Its later head `ace82045fac1b570e84695d4177e61e2f5eb7d88` has Projects Center verification passed, but quality workflow [51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749) failed at `scripts/capture-content-matrix.mjs:106`: the contact-form simulated error-state assertion did not match. Do not merge PR #210 until the test expectation or product behavior is resolved and the full required workflow passes on one immutable head SHA.
+- Live production audit evidence in PR #210: 50/50 crawled pages returned HTTP 200; this was capped at 50 and is not a full 111-URL crawl. Lighthouse completed 17/20 samples; some mobile LCP samples exceed 2.5s and INP was not returned. Therefore do not declare all Core Web Vitals targets achieved.
+- The sitemap was processed by Search Console with no reported warnings/errors; checked new institutional routes were not yet known to Google at the inspection time. This is not proof of indexing failure or a reason to alter robots/canonical rules.
+
+### Remaining release tasks (priority order)
+1. **P0 — PR #210 test gate:** resolve the contact error-state assertion, rerun full quality and Projects Center checks, review final diff, then consider merge only if both are green.
+2. **P1 — production performance:** obtain repeatable mobile/desktop field or throttled lab measurements for LCP/INP/CLS, especially About and credential routes; do not infer INP from LCP.
+3. **P1 — accessibility:** retain the zero-violation axe evidence as automated coverage, then complete manual keyboard and screen-reader review for representative routes.
+4. **P2 — SEO editorial:** review 10 long and 5 short meta descriptions and 3 long titles; preserve truthful content and canonical compatibility for `/certificates/*` → `/credentials/*`.
+5. **P2 — indexing observation:** re-check Search Console for the new institutional URLs after crawl opportunity; do not force indexing claims.
+6. **Governance:** keep unrelated, legacy, broad platform, admin, database, and research PRs out of this public-site release unless their scope is separately authorized and independently verified.
+
+No database, migrations, secrets, DNS, admin, WAYNAH, or mghal-research changes are part of this addendum. Production is already deployed; no additional production deployment is requested by this status update.
