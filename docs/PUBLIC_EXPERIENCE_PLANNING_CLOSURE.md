@@ -201,3 +201,18 @@ The plan is consolidated and the next work is actionable, but the formal closure
 - Quality workflow [50687258804](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258804), run #2229: **FAILED** at About V2 step 37 with the same Arabic hidden More-menu anchor assertion at `scripts/capture-about-acceptance.mjs:78`. Steps 1–36 passed; subsequent About verification, Organizations, bilingual route matrix and artifact uploads were skipped.
 - Projects Center v2 verification [50687258806](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50687258806), run #709: **PASSED**.
 - This is the current-HEAD result; no workflow is pending. Overall quality CI is not green, and PE-041/PE-046 remain open.
+
+
+---
+
+## Post-release execution status — 2026-12-24
+
+The earlier closure decision is historical and remains accurate for its original candidate/PR #206. The public experience has since advanced through a separate, explicitly authorized execution path.
+
+- **Production baseline:** PR #209 merged as `74dc1c770db77cccb75c5634773f6a49bd445ed3`; Vercel deployment `dpl_GMhgHu8DXmG3XFn7syNr7uC5Xevi` is verified `READY` on the production alias.
+- **EduNivora:** visible as an independent joint initiative, not an M.GH.AL branch.
+- **Current outstanding candidate:** PR #210, head `ace82045fac1b570e84695d4177e61e2f5eb7d88`, is open/unmerged. Projects Center verification passed; quality workflow [51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749) failed at the contact-form error-state assertion in `scripts/capture-content-matrix.mjs:106`. This blocks merge.
+- **Automated accessibility/performance candidate evidence:** the earlier `effbe6f` candidate has 104 axe combinations with zero reported violations and 52 local production-build performance measurements (LCP P75 244ms; CLS max 0.089). These are not field Core Web Vitals and do not establish INP.
+- **Live audit:** 50/50 pages fetched successfully under a 50-page crawl cap; Lighthouse 17/20 completed and showed mobile LCP above target on some sampled routes. Full sitemap coverage and INP remain unverified.
+
+**Updated closure decision: PARTIALLY RELEASED; FINAL ACCEPTANCE OPEN.** The public production baseline is live and the EduNivora integration is released. The broader public-experience plan is not declared fully closed while PR #210 has a failing required workflow and manual accessibility/performance evidence remains incomplete. No further production deploy is warranted for this documentation update.
