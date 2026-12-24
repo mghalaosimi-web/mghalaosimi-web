@@ -91,6 +91,8 @@ jobs:
         run: npx --yes playwright@1.57.0 install --with-deps chromium
       - name: Capture deployed WCAG accessibility baseline (AR/EN × dark/light × 375/1440)
         if: success()
+        env:
+          ACCESSIBILITY_AUDIT_ORIGIN: https://mghalaosimi-web.vercel.app
         run: |
           npx --yes --package=playwright@1.57.0 --package=axe-core@4.10.3 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" AXE_CORE_PATH="$(dirname "$(dirname "$(readlink -f "$(command -v playwright)")")")/axe-core/axe.min.js" node scripts/capture-accessibility-audit.mjs'
       - name: Upload accessibility audit baseline
@@ -103,6 +105,8 @@ jobs:
           retention-days: 14
       - name: Capture deployed public performance baseline (AR/EN × 375/1440)
         if: success()
+        env:
+          PERFORMANCE_BASELINE_ORIGIN: https://mghalaosimi-web.vercel.app
         run: |
           npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/capture-performance-baseline.mjs'
       - name: Upload deployed performance baseline
