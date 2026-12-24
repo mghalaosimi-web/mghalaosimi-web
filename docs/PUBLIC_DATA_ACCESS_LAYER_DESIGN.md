@@ -34,6 +34,13 @@ The following repository files were inspected on `main`:
 The default branch is `main`. The strategy document contains a historical recorded baseline SHA of `b6998400d189f58c9961172982d598b7290c03bc`. This design PR itself was based on `main` at `aa7798a8453602d7efbfd8345ecd84e9e160fc97`; these provenance points must not be conflated. A read-only Vercel inspection later verified production deployment `dpl_CHr8MSn91zB11qAGEeFDAshppTxh`, state READY, alias `mghalaosimi-web.vercel.app`, deployed application SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97`. The current `main` subsequently advanced to `af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b` when the separate invalidation-contract foundation PR #216 was merged. No production deployment or alias change was performed.
 
 ### 2.1 Runtime and framework facts
+- `package.json` declares `next: 15.5.29`, `react: 19.1.2`, and `pg: ^8.23.1`.
+- `next.config.ts` does not currently enable `cacheComponents`; it contains headers, redirects and rewrites.
+- `lib/mghal-api-runtime.mjs` owns a process-global PostgreSQL pool (max 2) and exports direct read helpers for diaries, published articles and sitemap entries.
+- The catch-all API dispatcher requires a configured pool before dispatching to the shared backend handler.
+- `app/page.tsx` reads `portfolio-locale` through `cookies()` in both metadata generation and page selection. This is a route-level dynamic trigger and a locale/cache-key concern; it is not proof by itself of the full observed latency.
+- The existing `scripts/test-public-content-freshness.mjs` asserts diary and post archive routes remain `force-dynamic`, checks published/archive SQL predicates and API `no-store` behavior. These existing tests are constraints to reconcile, not permission to change the routes now.
+
 ### 2.2 Phase 0 evidence added after this design snapshot
 
 A separate Phase 0 audit workstream (PR #215, branch `audit/static-first-phase-0-2026-12-24`) captured additional production/build evidence. Its latest recorded branch head at this update is `bce2306fd4dd0495ef206487d124a8268057a307`; the audit remains open and Phase 0 has not been exit-approved.
@@ -50,12 +57,6 @@ The detailed route/data matrix, performance baseline, cache evidence, build rend
 
 
 
-- `package.json` declares `next: 15.5.29`, `react: 19.1.2`, and `pg: ^8.23.1`.
-- `next.config.ts` does not currently enable `cacheComponents`; it contains headers, redirects and rewrites.
-- `lib/mghal-api-runtime.mjs` owns a process-global PostgreSQL pool (max 2) and exports direct read helpers for diaries, published articles and sitemap entries.
-- The catch-all API dispatcher requires a configured pool before dispatching to the shared backend handler.
-- `app/page.tsx` reads `portfolio-locale` through `cookies()` in both metadata generation and page selection. This is a route-level dynamic trigger and a locale/cache-key concern; it is not proof by itself of the full observed latency.
-- The existing `scripts/test-public-content-freshness.mjs` asserts diary and post archive routes remain `force-dynamic`, checks published/archive SQL predicates and API `no-store` behavior. These existing tests are constraints to reconcile, not permission to change the routes now.
 
 ## 3. Read-path inventory from inspected source
 
