@@ -137,7 +137,11 @@ The newer run recorded **284 response-header observations** across the same 52 p
 
 This is stronger coverage of the document/API/image classes and a verified sitemap probe, but it still does not inventory every CSS, JavaScript, font, static media, third-party resource or service-worker cache path. It is not a repeated cold/warm experiment.
 
-### 2.7 Production evidence still missing
+### 2.7 Current build rendering classification
+
+The production build from PR #215 preview merge candidate a7e1324e0a2fc628e398a49b339d078cd725ee6c (workflow run 51658180922; acceptance artifact 17798395289) reports 30 App Router entries: 5 SSG dynamic-segment patterns and 25 request-time dynamic patterns. The SSG patterns are certificate details, credential details, English project details, organization details and project details. The remaining 25 include the home page, all major listing pages, diary/post routes, API catch-all, language route and dynamic sitemap. This is candidate-build evidence, not a production deployment or a complete root-cause trace.
+
+### 2.8 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|

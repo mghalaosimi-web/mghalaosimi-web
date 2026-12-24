@@ -34,6 +34,10 @@ See `PUBLIC_STATIC_FIRST_PERFORMANCE_BASELINE_2026-12-24.md`, `PUBLIC_STATIC_FIR
 - Bundle artifact 17797570194: 54 chunks / 1,293,411 bytes across 36 route entries. This is build inventory, not per-route transferred bytes.
 - These artifacts were generated from preview merge commit baa308fbbddc49029c8987dc80afdaa7919de408 (PR #215 head ca11356a3b5412ad13c27313ed81ecb77fe73b4b + main aa7798a8453602d7efbfd8345ecd84e9e160fc97), while browser origin was the public production alias.
 
+## Build rendering evidence
+
+The Next.js 15.5.29 acceptance build (workflow run 51658180922 / artifact 17798395289) reports 30 App Router route patterns: 5 SSG patterns (certificate, credential, English project, organization and project details) and 25 dynamic patterns. This is a candidate build of the current source, not evidence of a new production release. The full route table and caveats are in PUBLIC_STATIC_FIRST_ROUTE_DATA_MATRIX.md.
+
 ## Current PR state
 
 - #214 — open, draft; public data cache design.

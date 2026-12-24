@@ -97,6 +97,22 @@ A source search on main found direct cookies() usage in these 22 App Router modu
 
 The same source search found no use of revalidateTag, revalidatePath, or unstable_cache in the inspected main source. No headers() use was found in an App Router page/layout; search matches were next.config.ts and the standalone backend Node server. These search findings do not replace transitive import or API-handler tracing.
 
+### 4.2 Next.js production-build rendering classification (source baseline)
+
+The consolidated acceptance build on PR #215's preview merge candidate (a7e1324e0a2fc628e398a49b339d078cd725ee6c, workflow run 51658180922, artifact 17798395289) used Next.js 15.5.29 and completed the production build. Its emitted App Router table contained **30 route entries: 5 SSG route patterns and 25 dynamic route patterns**. This is a candidate build of the current application source (the PR changes are audit/docs/workflow only), not a production deployment.
+
+SSG patterns reported by Next.js:
+- /certificates/[slug] (33 generated paths)
+- /credentials/[slug] (33 generated paths)
+- /en/projects/[slug] (19 generated paths)
+- /organizations/[slug] (2 generated paths)
+- /projects/[slug] (19 generated paths)
+
+Dynamic patterns reported:
+ /, /_not-found, /about, /api/[...path], /certificates, /contact, /credentials, /diaries, /diaries/[slug], /edunivora, /en/diaries/[slug], /en/projects, /institutions, /labs, /language/[locale], /opengraph-image, /organizations, /organizations/edunivora, /photos, /posts, /posts/[slug], /projects, /public-sitemap.xml, /research, /skills.
+
+This confirms the current build's static output is concentrated in generated dynamic-segment detail paths, while the majority of top-level public route patterns remain request-time dynamic. The root locale-cookie dependency and middleware rewrite behavior are consistent with this finding, but each route's transitive trigger must still be traced before changing rendering mode. The build reports Dynamic server-rendered on demand and SSG prerendered as static HTML; it also warns that an edge-runtime page disables static generation.
+
 ## 5. Production browser evidence captured
 
 Read-only Vercel deployment inspection confirms production deployment dpl_CHr8MSn91zB11qAGEeFDAshppTxh is READY, alias mghalaosimi-web.vercel.app, with deployed app SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97.
