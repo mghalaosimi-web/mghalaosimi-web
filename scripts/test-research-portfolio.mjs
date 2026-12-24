@@ -47,4 +47,6 @@ assert.equal(packageJson.scripts['test:research-portfolio'],'node scripts/test-r
 
 console.log('Research portfolio checks passed: three bilingual directions, status legend, ORCID, source references, locale navigation, disclosure accuracy, and dark/light themes.');
 
-assert.ok(read('../app/research/PublishedResearch.tsx').includes("posts/${encodeURIComponent(article.slug)}"), 'Published research cards must link to canonical localized post detail routes.');
+const publishedResearch=read('../app/research/PublishedResearch.tsx');
+assert.ok(publishedResearch.includes("posts/${encodeURIComponent(article.slug)}"), 'Published research cards must link to canonical localized post detail routes.');
+assert.ok(publishedResearch.includes('listPublicArticles(locale, 12)'), 'Published research must use the shared public article cache facade.');
