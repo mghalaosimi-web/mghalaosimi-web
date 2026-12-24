@@ -130,6 +130,18 @@ The successful quality workflow run **51656600732** (commit `ca11356a3b5412ad13c
 
 Additional successful public UI acceptance groups in the same run include About V2 (16 isolated-track screenshots plus two header captures and CV print preview; artifact `17798076154`), Organizations (24 screenshots covering two organizations, ten projects, search/filter, dark/light, RTL/LTR, 375/1440, keyboard focus and reduced motion; artifact `17798555283`), Certificates (artifact `17798351223`) and Diaries (artifact `17796909170`). Admin-specific captures were not used as evidence for the public Static-First phase.
 
+### 5.2 Production SEO, sitemap, manifest and service-worker probes
+
+Read-only Vercel HTTP fetches on 2026-12-24 verified:
+- `/robots.txt`: HTTP 200; allows public crawling, disallows `/admin` and `/api`, and advertises both `/sitemap.xml` and `/public-sitemap.xml`.
+- `/sitemap.xml`: HTTP 200; 113 `<loc>` URLs and 240 hreflang links (80 each for `ar`, `en`, and `x-default`); observed `Cache-Control: public, max-age=0, must-revalidate`, Vercel HIT, Age 21.
+- `/public-sitemap.xml`: HTTP 200; 19 `<loc>` entries; observed `Cache-Control: public, max-age=300`, Vercel HIT, Age 21.
+- Homepage HTML links to `/manifest.json`; that manifest returns HTTP 200 and JSON. `/manifest.webmanifest` returned 404 but is not the referenced manifest URL and is not evidence of a broken PWA manifest.
+- `/sw.js`: HTTP 200; `Cache-Control: public, max-age=0, must-revalidate`, Vercel HIT, Age 23. The script identifies cache `mghal-pwa-v7`, pre-caches legacy static assets, uses network-first for navigations, and stale-while-revalidate for static assets/search index. This HTTP probe does not establish whether the browser was controlled by the service worker during the Playwright captures; SW-on/off behavior remains an open gate.
+- Homepage HTML exposed canonical `https://mghalaosimi-web.vercel.app`, hreflang `ar`, `en`, `x-default`, and `<html lang="ar" dir="rtl">`. Sampled English pages returned `lang="en"` and `dir="ltr"`.
+
+These probes establish the observed current SEO/PWA endpoint behavior only. They do not replace full per-route canonical/hreflang checks, sitemap-to-route reconciliation, service-worker-controlled browser tests, or search-engine indexing verification.
+
 ## 6. Unresolved Phase 0 work
 
 - Inspect all 28 route entries and every imported Server/Client Component transitively; identify all `fetch`, DB, API, external provider, cookie, header, search-param and cache call sites.

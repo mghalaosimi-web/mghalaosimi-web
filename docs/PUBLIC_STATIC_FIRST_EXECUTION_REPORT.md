@@ -56,14 +56,18 @@ Audit workflow run 51656600732 produced performance artifact 17796249416, axe ar
 
 Quality workflow run 51656600732 completed the targeted bilingual responsive matrix: 280 route screenshots and 20 Labs modal screenshots across 14 routes × 2 locales × 2 themes × 5 viewports (320, 375, 768, 1024 and 1440 widths). Artifact 17797771901. Additional public UI evidence: About V2 artifact 17798076154; Organizations artifact 17798555283; Certificates artifact 17798351223; Diaries artifact 17796909170. The run's job log reports these capture groups passed. This is visual/responsive evidence, not a complete manual WCAG review.
 
-## 8. Phase status
+## 8. SEO and PWA evidence
+
+Read-only production probes confirmed robots.txt HTTP 200 (disallow /admin and /api; both sitemap URLs), sitemap.xml HTTP 200 (113 loc URLs, 240 hreflang links: 80 each ar/en/x-default), public-sitemap.xml HTTP 200 (19 loc URLs), manifest.json HTTP 200 and linked from homepage, and sw.js HTTP 200 with mghal-pwa-v7, network-first navigation and stale-while-revalidate static assets. Homepage canonical/hreflang and Arabic lang/dir were verified; sampled English pages were LTR. This does not close complete route metadata or service-worker-on/off verification.
+
+## 9. Phase status
 
 Phase 0 remains open. Phases 1–5 have not been accepted as complete. Cache design and invalidation contract PRs remain draft. No shared public data cache or end-to-end invalidation was established. No API/DB optimization claim is made.
 
-## 9. Safety and release
+## 10. Safety and release
 
 No admin Worker changes, production secret changes, Neon schema/migration/data changes, DNS changes, account permission changes, or new paid resources. Production was inspected read-only; no deploy, alias promotion, or rollback was executed.
 
-## 10. CI
+## 11. CI
 
 Audit-branch quality runs were in progress at the snapshot, including run IDs `51656363662`, `51656377228`, `51656491926`, `51656513831`, and `51656600732`. A separate Projects Center verification run `51656600784` completed successfully; this is not a substitute for the Static-First quality workflow. Pending runs are not reported as passing.

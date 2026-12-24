@@ -141,7 +141,11 @@ This is stronger coverage of the document/API/image classes and a verified sitem
 
 The production build from PR #215 preview merge candidate a7e1324e0a2fc628e398a49b339d078cd725ee6c (workflow run 51658180922; acceptance artifact 17798395289) reports 30 App Router entries: 5 SSG dynamic-segment patterns and 25 request-time dynamic patterns. The SSG patterns are certificate details, credential details, English project details, organization details and project details. The remaining 25 include the home page, all major listing pages, diary/post routes, API catch-all, language route and dynamic sitemap. This is candidate-build evidence, not a production deployment or a complete root-cause trace.
 
-### 2.8 Production evidence still missing
+### 2.8 Production SEO and PWA endpoint probes
+
+Read-only Vercel fetches verified `robots.txt` HTTP 200 (disallows /admin and /api; advertises both sitemaps), `sitemap.xml` HTTP 200 with 113 loc entries and 240 hreflang links (80 ar/en/x-default each; public revalidation and Vercel HIT), `public-sitemap.xml` HTTP 200 with 19 loc entries (public max-age=300 and HIT), `manifest.json` HTTP 200 and linked by homepage HTML, and `sw.js` HTTP 200 (public revalidation and HIT). Homepage canonical/hreflang and Arabic lang/dir were verified; sampled English routes reported LTR/English. The service worker script uses network-first navigation and stale-while-revalidate for static assets/search index. These are endpoint probes only; browser SW control state, SW-on/off behavior, and every route's canonical/hreflang remain unverified.
+
+### 2.9 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|
