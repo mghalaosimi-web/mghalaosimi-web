@@ -102,12 +102,18 @@ try{
             assert.ok((await submit.innerText()).includes(locale==='en'?'Sending…':'جارٍ الإرسال…'),'Contact form must expose its loading state.');
             await failedSubmit;
             assert.equal(interceptedRequests,1,'The first valid form attempt must be intercepted before any backend request.');
-            await page.getByRole('alert').waitFor({state:'visible',timeout:5000});
-            assert.ok((await page.getByRole('alert').innerText()).includes(locale==='en'?'E2E simulated failure':'فشل اختباري محاكى'),'Contact form must render its error state.');
+            const contactError=page.locator('.contact-form-wrap > p.form-error[role="alert"]');
+            await contactError.waitFor({state:'visible',timeout:5000});
+            const renderedError=await contactError.innerText();
+            assert.ok(renderedError.includes(locale==='en'?'E2E simulated failure':'فشل اختباري محاكى'),
+              'Contact form must render the API-provided error message in its own alert. Actual alert: '+JSON.stringify(renderedError));
             await submit.click();
             assert.equal(interceptedRequests,2,'The retry must also remain intercepted in the browser.');
-            await page.getByRole('status').waitFor({state:'visible',timeout:5000});
-            assert.ok((await page.getByRole('status').innerText()).includes(locale==='en'?'sent successfully':'وصلت رسالتك بنجاح'),'Contact form must render its success state.');
+            const contactSuccess=page.locator('.contact-form-wrap > p.form-success[role="status"]');
+            await contactSuccess.waitFor({state:'visible',timeout:5000});
+            const renderedSuccess=await contactSuccess.innerText();
+            assert.ok(renderedSuccess.includes(locale==='en'?'sent successfully':'وصلت رسالتك بنجاح'),
+              'Contact form must render its localized success state. Actual status: '+JSON.stringify(renderedSuccess));
             assert.equal(await contactForm.locator('input[name="name"]').inputValue(),'','Successful submission must clear the name field.');
             assert.equal(await contactForm.locator('input[type="checkbox"]').isChecked(),false,'Successful submission must reset consent.');
             assert.equal(await submit.isDisabled(),true,'Successful submission must return to the consent-required state.');
