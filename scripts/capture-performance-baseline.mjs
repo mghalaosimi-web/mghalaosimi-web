@@ -17,6 +17,7 @@ const routes=['/','/en','/about','/en/about','/skills','/en/skills','/projects',
 const viewports=[{name:'mobile-375',width:375,height:812,isMobile:true,hasTouch:true},{name:'desktop-1440',width:1440,height:900,isMobile:false,hasTouch:false}];
 const browser=await chromium.launch({headless:true});
 const results=[];
+const safeResponseHeaderNames=['cache-control','vary','age','x-vercel-cache','cdn-cache-control','vercel-cdn-cache-control','content-type','content-length','etag','last-modified'];
 try{
  for(const viewport of viewports){
   const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},isMobile:viewport.isMobile,hasTouch:viewport.hasTouch});
@@ -25,6 +26,19 @@ try{
    const locale=route==='/en'||route.startsWith('/en/')?'en':'ar';
    await context.addCookies([{name:'portfolio-locale',value:locale,url:origin+'/'}]);
    const page=await context.newPage();
+   const responseHeaderCaptures=[];
+   page.on('response',response=>{
+    const capture=(async()=>{
+     const responseUrl=new URL(response.url());
+     if(responseUrl.origin!==new URL(origin).origin)return null;
+     const resourceType=response.request().resourceType();
+     const path=responseUrl.pathname;
+     if(resourceType!=='document'&&!path.startsWith('/api/')&&path!=='/public-sitemap.xml'&&!path.startsWith('/_next/image'))return null;
+     const headers=await response.allHeaders();
+     return {path,resourceType,status:response.status(),headers:Object.fromEntries(safeResponseHeaderNames.filter(name=>headers[name]!==undefined).map(name=>[name,headers[name]]))};
+    })().catch(()=>null);
+    responseHeaderCaptures.push(capture);
+   });
    const cdpSession=await context.newCDPSession(page);
    await cdpSession.send('Network.enable');
    await cdpSession.send('Network.setCacheDisabled',{cacheDisabled:true});
@@ -64,6 +78,7 @@ try{
     });
     await page.waitForTimeout(2500);
    }catch(e){error=String(e).slice(0,500)}
+   const responseHeaderSamples=(await Promise.all(responseHeaderCaptures)).filter(Boolean);
    const metrics=await page.evaluate(()=>{
     const nav=performance.getEntriesByType('navigation')[0];
     const resources=performance.getEntriesByType('resource');
@@ -98,7 +113,7 @@ try{
      themeChanges:window.__mghalThemeAudit?.changes??[],
     };
    }).catch(e=>({evaluationError:String(e)}));
-   results.push({route,viewport:viewport.name,url:origin+route,status:responseStatus,error,elapsedMs:Date.now()-started,...metrics});
+   results.push({route,viewport:viewport.name,url:origin+route,status:responseStatus,error,elapsedMs:Date.now()-started,responseHeaderSamples,...metrics});
    await cdpSession.detach();
    await page.close();
   }
