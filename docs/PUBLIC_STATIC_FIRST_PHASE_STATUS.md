@@ -15,7 +15,7 @@ Production application SHA: `aa7798a8453602d7efbfd8345ecd84e9e160fc97`
 | 2 — Shared public data cache | DESIGN ONLY / not implemented | PR #214 is a draft design. No production shared-cache implementation or leakage test evidence is established by this audit. |
 | 3 — Publish invalidation | CONTRACT DESIGN / operational integration blocked | PR #216 is a draft contract. No end-to-end publisher-to-public-site invalidation is proven. Admin Worker and its secrets are out of scope; no changes made. |
 | 4 — API/data performance | EVIDENCE GATHERING | Production API observations are no-store. No authorized Neon query telemetry or schema/index changes were performed. Optimization claims are not established. |
-| 5 — Verification and rollout | NOT STARTED | No Static-First release deployed. Existing production deployment was inspected read-only; no deployment or alias change was performed. |
+| 5 — Verification and rollout | NOT STARTED | No Static-First release deployed. PR #216 contract/test-only merge automatically promoted deployment dpl_J6pEMmi6qutnrkfPPLDSGrC6ZmJR; post-deploy smoke passed for /, /en, /public-sitemap.xml and /api/public/articles. Full matrix on the new SHA remains pending. |
 
 ## Current production evidence
 

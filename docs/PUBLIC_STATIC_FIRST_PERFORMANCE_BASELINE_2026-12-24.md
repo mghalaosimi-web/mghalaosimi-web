@@ -1,15 +1,16 @@
 # Static-First Phase 0 — Performance Baseline
 
 **Date:** 2026-12-24  
-**Source commit:** `aa7798a8453602d7efbfd8345ecd84e9e160fc97`  
+**Original application source baseline:** `aa7798a8453602d7efbfd8345ecd84e9e160fc97` (unchanged app runtime source in current production commit)  
 **Production URL:** https://mghalaosimi-web.vercel.app  
 **Status:** SOURCE BASELINE + LOCAL LAB + MULTIPLE PRODUCTION BROWSER / AXE / CACHE SAMPLES CAPTURED; FIELD / QUERY / MANUAL ACCESSIBILITY EVIDENCE INCOMPLETE
 
 ## 1. Production and deployment identity
 
-- GitHub `main` currently resolves to `aa7798a8453602d7efbfd8345ecd84e9e160fc97`.
-- GitHub main and the live production deployment both resolve to aa7798a8453602d7efbfd8345ecd84e9e160fc97.
-- Read-only Vercel inspection confirms deployment dpl_CHr8MSn91zB11qAGEeFDAshppTxh, state READY, target production, alias mghalaosimi-web.vercel.app, project mghalaosimi-web.
+- GitHub `main` currently resolves to `af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b`.
+- Current production deployment: `dpl_J6pEMmi6qutnrkfPPLDSGrC6ZmJR`, state READY, target production, alias `mghalaosimi-web.vercel.app`, application SHA `af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b`.
+- This deployment was automatically promoted by PR #216's contract/test-only merge; the public application runtime source is unchanged from original app baseline `aa7798a8453602d7efbfd8345ecd84e9e160fc97`.
+- The complete Playwright/axe/cache baseline below was captured against the previous production deployment `dpl_CHr8MSn91zB11qAGEeFDAshppTxh` / SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97`. Post-deploy smoke checks on the new deployment returned `/` 200 ar/rtl, `/en` 200 en/ltr, `/public-sitemap.xml` 200 public max-age=300, and `/api/public/articles` 200 no-store. The full matrix against the new deployment SHA is pending.
 - The public production alias was opened successfully by the authenticated Vercel browser-fetch integration (HTTP 200). The read-only Playwright captures below target that public alias, not localhost.
 - The Playwright runner source commit is 7d305a8f0ba5e43c0eeb56ca7c600d7d4ce55c37 (merge candidate of PR #215 head a33402ff6248dfdc20f969ae16138edd04fa07b1 into base aa7798a8453602d7efbfd8345ecd84e9e160fc97). This is the capture-script/workflow revision, not the app version under measurement. The measured app remains production SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97.
 

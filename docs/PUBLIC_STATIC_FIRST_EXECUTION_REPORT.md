@@ -70,11 +70,11 @@ Read-only production fetches of 7 homepage-linked CSS files and 12 JS chunks ret
 
 ## 11. Phase status
 
-Phase 0 remains open. Phases 1–5 have not been accepted as complete. Cache design and invalidation contract PRs remain draft. No shared public data cache or end-to-end invalidation was established. No API/DB optimization claim is made.
+Phase 0 remains open. Phases 1–5 have not been accepted as complete. PR #216 is merged as a contract/test foundation; PR #214 is ready for review as design-only; PR #215 remains draft because Phase 0 exit gates are open; PR #218 is open for validator hardening. No shared public data cache or end-to-end invalidation was established. No API/DB optimization claim is made.
 
 ## 12. Safety and release
 
-No admin Worker changes, production secret changes, Neon schema/migration/data changes, DNS changes, account permission changes, or new paid resources. Production was inspected read-only; no deploy, alias promotion, or rollback was executed.
+No admin Worker changes, production secret changes, Neon schema/migration/data changes, DNS changes, account permission changes, or new paid resources. PR #216 merge triggered an automatic contract/docs-only production deployment; no Static-First application release, alias rollback, or manual promotion was executed.
 
 ## 13. CI
 
