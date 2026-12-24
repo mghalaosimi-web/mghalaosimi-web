@@ -243,3 +243,31 @@ Additional source changes included in the latest candidate:
 Latest candidate SHA: `52de3446e7e65bbe9a02b5cb0b2e65962772eaab`.
 
 Latest-head quality workflow is queued. Do not claim a successful build, test suite, deployed crawl, full accessibility conformance, physical-device acceptance, or release readiness until the corresponding evidence is attached and reviewed. PR #206 remains Draft, open, unmerged and undeployed. The single blocked task still requires authoritative source evidence before classifying Endlover more specifically.
+
+
+---
+
+## Final execution checkpoint — 2026-12-24
+
+### Deployed and confirmed
+- PR #209: [merged](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/209).
+- Merge commit: `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- Production deployment: [Vercel deployment](https://vercel.com/mghalaosimi-webs-projects/mghalaosimi-web/GMhgHu8DXmG3XFn7syNr7uC5Xevi) — ID `dpl_GMhgHu8DXmG3XFn7syNr7uC5Xevi`, state `READY`, target `production`, source `main` at the merge SHA.
+- Production alias: https://mghalaosimi-web.vercel.app.
+- EduNivora is listed independently in institutional discovery and is not counted as an M.GH.AL organization branch.
+
+### Tested (scope and caveats retained)
+- PR #209 quality run [51212724243](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51212724243) and verification run [51212724238](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51212724238) passed.
+- Playwright evidence: 280 screenshots across 13 routes, Arabic/English, dark/light, five viewport widths, plus Labs modal states.
+- On candidate `effbe6f48d38261587e13204a10bd1ecebd9e9f6`, axe-core reported zero violations across 104 combinations; 52 local performance measurements yielded LCP P75 244ms and CLS max 0.089. These are lab data, not field data; INP/CrUX was not available.
+- Live OpenSEO crawl: 50/50 fetched pages returned HTTP 200, limited to 50 of the 111 submitted URLs.
+- Live Lighthouse: 17/20 completed; three timed out. Some sampled mobile LCP values exceeded 2.5s; INP was not returned.
+
+### Not merged / blocked
+- PR #210 remains open and unmerged. [Quality run 51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749) failed in the content acceptance capture at `scripts/capture-content-matrix.mjs:106`, where the contact-form simulated error-state text assertion did not match. [Projects Center run 51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808) passed. This is a real required-check failure; the PR is not safe to merge until corrected and revalidated.
+- Manual screen-reader/keyboard review, field INP, stable throttled performance runs, and the full 111-URL live crawl remain unverified.
+- SEO editorial follow-ups: 10 meta descriptions over 160 characters, 5 under 70, 3 titles over 60; no unverified copy was added.
+- Search Console had processed the sitemap without warnings/errors, but the checked institutional URLs were not yet known to Google at the inspection time.
+
+### Change governance
+This checkpoint is documentation-only and is recorded on branch `docs/public-experience-closure-2026-12-24`. It does not alter application code or trigger a production release. No database, migrations, secrets, DNS, admin, WAYNAH, or mghal-research changes were made. The remaining work is explicitly left open rather than represented as complete.
