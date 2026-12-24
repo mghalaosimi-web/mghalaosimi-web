@@ -31,7 +31,7 @@ The following repository files were inspected on `main`:
 - `docs/PUBLIC_DATABASE_QUERY_PLAN_AUDIT.md`
 - `scripts/test-public-content-freshness.mjs`
 
-The default branch is `main`. The strategy's recorded baseline SHA is `b6998400d189f58c9961172982d598b7290c03bc`; confirm the live branch head and production deployment SHA as part of Phase 0 before implementation. The repository metadata confirms the default branch name but the GitHub connector read used for this design did not return a branch-head SHA.
+The default branch is `main`. The strategy document contains a historical recorded baseline SHA of `b6998400d189f58c9961172982d598b7290c03bc`. This design PR itself is based on `main` at `aa7798a8453602d7efbfd8345ecd84e9e160fc97` (the PR base SHA); these are different provenance points and must not be conflated. The current production deployment SHA remains unverified. Reconfirm the live `main` head and production deployment identity before implementation.
 
 ### 2.1 Runtime and framework facts
 
