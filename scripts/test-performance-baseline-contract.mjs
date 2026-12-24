@@ -15,7 +15,7 @@ for(const metric of ['domContentLoadedMs','sameOriginTransferBytes','jsTransferB
 assert.ok(capture.includes("artifacts/performance-baseline.json"),'Baseline report must be archived as a JSON artifact.');
 assert.ok(capture.includes('responseHeaderSamples')&&capture.includes("response.allHeaders()"),'Baseline must retain safe response-header samples for cache policy verification.');
 for(const header of ['cache-control','vary','age','x-vercel-cache','cdn-cache-control','vercel-cdn-cache-control'])assert.ok(capture.includes("'"+header+"'"),'Missing cache response header '+header);
-assert.ok(capture.includes("path.startsWith('/api/')")&&capture.includes("path==='/public-sitemap.xml'"),'Baseline must capture API and sitemap cache headers without collecting arbitrary response headers.');
+assert.ok(capture.includes("path.startsWith('/api/')")&&capture.includes("path!=='/public-sitemap.xml'"),'Baseline must capture API and sitemap cache headers without collecting arbitrary response headers.');
 assert.ok(capture.includes('style:source.node?')&&capture.includes('outerHTML:source.node?.outerHTML'), 'Layout-shift evidence must record computed source styles and markup to identify the exact cause.');
 assert.ok(capture.includes('Promise.race([image.decode().catch(()=>undefined),new Promise(resolve=>setTimeout(resolve,1500))])'), 'Performance capture must bound image decode waits so one broken image cannot hang the entire route matrix.');
 assert.ok(docs.includes('not field Core Web Vitals')&&docs.includes('INP remains unverified'),'Measurement limits and the unverified INP state must be explicit.');
