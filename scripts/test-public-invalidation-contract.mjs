@@ -12,7 +12,7 @@ const resourceTypes = new Set([
 const localeSet = new Set(['ar', 'en']);
 const localeIndependentResourceTypes = new Set(['media']);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const utcTimestampPattern = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$/;
+const utcTimestampPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
 
 const validEvents = [
   ['article publish', { schemaVersion: 1, eventId: 'evt-article-001', occurredAt: '2026-12-24T18:50:00.000Z', action: 'publish', resource: { type: 'article', id: 'article-1', slug: 'approved-paper', locales: ['ar', 'en'] }, revision: 'rev-2', visibility: 'public', idempotencyKey: 'idem-article-001' }],
