@@ -9,6 +9,7 @@ assert.ok(script.includes("wcag22aa")&&script.includes("axe.run"));
 assert.ok(script.includes("waitForFunction(expected=>document.documentElement.getAttribute('data-mghal-theme')===expected,theme"), 'Accessibility audit must wait for the requested theme to be applied before measuring contrast.');
 assert.ok(script.includes('documentTheme'), 'Accessibility evidence must record the computed root theme state.');
 assert.ok(script.includes("artifacts/accessibility-audit.json"));
+assert.ok(script.includes('local candidate production build; it does not validate the live production deployment.')&&!script.includes('currently deployed site and may not contain the candidate branch changes'),'Accessibility report must describe the local candidate audit target accurately.');
 assert.ok(docs.includes('manual keyboard, screen-reader'));
 assert.ok(script.includes("http://127.0.0.1:3000")&&script.includes("node_modules/next/dist/bin/next"),'Default accessibility measurement must audit the locally built candidate.');
 for(const path of ['../app/loading.tsx','../app/not-found.tsx']){const source=readFileSync(new URL(path,import.meta.url),'utf8');assert.ok(source.includes('#5B6678')&&!source.includes('#64748b'),'Loading and 404 fallback text must use the AA-safe muted foreground.');}
