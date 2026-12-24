@@ -57,7 +57,8 @@ flowchart TD
 - axe artifact 17796096550 captured 104 initial-state scans across locales, themes and viewports with zero reported violation instances. Manual interactive-state accessibility remains outstanding.
 - Production header artifact 17796294252 contains 52 HTML document responses (all private/no-store, Vercel MISS, Age 0), 119 API fetch responses (all no-store), and 81 optimized-image responses (78 HTTP 200 Vercel HIT, 3 HTTP 308 redirects; public max-age=0/must-revalidate).
 - Independent Vercel HTTP reads confirmed /public-sitemap.xml returns public max-age=300 with Vercel HIT and Age 49; /assets/search-index.json and a legacy English project HTML page are also Vercel HITs. Current App Router HTML had 0/52 edge cache hits.
-- The first automated sitemap probe used APIResponse.allHeaders() and recorded a TypeError; the branch now uses APIResponse.headers() with a contract assertion. Rerun validation is pending.
+- The first automated sitemap probe used APIResponse.allHeaders() and recorded a TypeError. The corrected APIResponse.headers() probe succeeded in run 51656600732 / artifact 17796249416: HTTP 200, public max-age=300, Vercel HIT, Age 122.
+- That run recorded 284 header samples: 52/52 HTML private/no-store + MISS, 121/121 API no-store + MISS, 110 optimized images public revalidation (107 HIT; 3 redirects), plus the successful sitemap probe.
 - Full browser waterfalls, INP/CrUX, service-worker-on comparison, server/Neon query telemetry, complete static CSS/JS/font header inventory, repeated cold/warm samples, and manual interactive accessibility remain unmeasured.
 - middleware.ts rewrites most /en/* paths to unprefixed App Router routes and sets portfolio-locale; root layout then reads that cookie. This is the current shared-shell static-rendering blocker.
 

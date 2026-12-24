@@ -122,7 +122,22 @@ The matching axe artifact contains 104 scans (26 route paths × 2 themes × 2 vi
 
 The build bundle inventory reports 54 JavaScript chunk files totaling 1,293,411 bytes across 36 route entries. Largest individual chunks include framework (182,717 bytes), chunk 1255 (174,134 bytes), chunk 4bd1b696 (173,020 bytes), main (137,677 bytes), and Labs page (137,187 bytes). These are emitted chunk file sizes, not the sum transferred for one route; the browser's median JS transfer was 160,139 bytes. The inventory is a candidate build observation, not evidence that all chunks load on every route.
 
-### 2.6 Production evidence still missing
+### 2.6 Corrected automated sitemap probe and expanded header sample
+
+The corrected `APIResponse.headers()` probe was exercised in workflow run **51656600732** / performance artifact **17796249416**. It successfully read `/public-sitemap.xml`: HTTP 200, `Cache-Control: public, max-age=300`, `Age: 122`, `x-vercel-cache: HIT`, XML content type. This supersedes the failed probe noted in the earlier capture.
+
+The newer run recorded **284 response-header observations** across the same 52 production page/viewport visits:
+
+| Resource class | Count | Status distribution | Cache evidence |
+|---|---:|---|---|
+| HTML documents | 52 | 52 × HTTP 200 | 52 × private/no-store; 52 × Vercel MISS |
+| API fetches | 121 | 19 × 200, 54 × 201, 48 × 202 | 121 × no-store; 121 × Vercel MISS |
+| Optimized images | 110 | 107 × 200, 3 × 308 | 110 × public max-age=0/must-revalidate; 107 × Vercel HIT; 3 redirects did not expose x-vercel-cache |
+| Sitemap probe | 1 | 1 × HTTP 200 | public max-age=300; Vercel HIT; Age 122 |
+
+This is stronger coverage of the document/API/image classes and a verified sitemap probe, but it still does not inventory every CSS, JavaScript, font, static media, third-party resource or service-worker cache path. It is not a repeated cold/warm experiment.
+
+### 2.7 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|

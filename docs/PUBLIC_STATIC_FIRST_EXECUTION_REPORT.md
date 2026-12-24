@@ -21,7 +21,7 @@ No PR was merged. No Static-First deployment was created or promoted.
 - Inspected production deployment identity and public alias read-only.
 - Captured production route responses: 26 localized route paths × 2 viewports; 52/52 HTTP 200, no recorded browser errors, no horizontal overflow.
 - Inspected production axe artifact: 104 initial-state scans over route, locale, theme and viewport combinations; zero reported violation instances. This does not replace manual WCAG review.
-- Captured partial production cache headers: 52 HTML document responses, 119 API fetch responses and 81 optimized image responses.
+- Captured partial production cache headers: 52 HTML document responses, 121 API fetch responses and 110 optimized image responses in the newer capture.
 - Corrected the Playwright sitemap probe to use the APIResponse `headers()` API and added a source-contract assertion.
 - Updated the route matrix, architecture evidence and performance baseline with production observations and explicit limitations.
 
