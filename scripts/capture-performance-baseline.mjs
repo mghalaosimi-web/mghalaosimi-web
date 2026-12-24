@@ -33,7 +33,11 @@ try{
      if(responseUrl.origin!==new URL(origin).origin)return null;
      const resourceType=response.request().resourceType();
      const path=responseUrl.pathname;
-     if(resourceType!=='document'&&!path.startsWith('/api/')&&path!=='/public-sitemap.xml'&&!path.startsWith('/_next/image'))return null;
+     const isDocument=resourceType==='document';
+     const isApi=path.startsWith('/api/');
+     const isSitemap=path==='/public-sitemap.xml';
+     const isOptimizedImage=path.startsWith('/_next/image');
+     if(!isDocument&&!isApi&&!isSitemap&&!isOptimizedImage)return null;
      const headers=await response.allHeaders();
      return {path,resourceType,status:response.status(),headers:Object.fromEntries(safeResponseHeaderNames.filter(name=>headers[name]!==undefined).map(name=>[name,headers[name]]))};
     })().catch(()=>null);
@@ -78,6 +82,13 @@ try{
     });
     await page.waitForTimeout(2500);
    }catch(e){error=String(e).slice(0,500)}
+   if(route==='/'&&viewport.name==='mobile-375'){
+    try{
+     const sitemapResponse=await page.request.get(origin+'/public-sitemap.xml',{timeout:15000});
+     const headers=await sitemapResponse.allHeaders();
+     responseHeaderCaptures.push(Promise.resolve({path:'/public-sitemap.xml',resourceType:'probe',status:sitemapResponse.status(),headers:Object.fromEntries(safeResponseHeaderNames.filter(name=>headers[name]!==undefined).map(name=>[name,headers[name]]))}));
+    }catch(error){responseHeaderCaptures.push(Promise.resolve({path:'/public-sitemap.xml',resourceType:'probe',status:null,error:String(error).slice(0,300),headers:{}}))}
+   }
    const responseHeaderSamples=(await Promise.all(responseHeaderCaptures)).filter(Boolean);
    const metrics=await page.evaluate(()=>{
     const nav=performance.getEntriesByType('navigation')[0];
