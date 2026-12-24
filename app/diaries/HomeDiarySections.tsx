@@ -1,11 +1,11 @@
-import { getDailyPosts } from "../../lib/mghal-api-runtime.mjs";
+import { listPublicDiaries } from "../../lib/public-data/articles.server";
 import DiariesExperience, { type DailyPost } from "./DiariesExperience";
 import StoryRail from "./StoryRail";
 
 type Locale = "ar" | "en";
 
 export default async function HomeDiarySections({ locale }: { locale: Locale }) {
-  const posts = (await getDailyPosts(50)) as DailyPost[];
+  const posts = (await listPublicDiaries(50)) as DailyPost[];
   const en = locale === "en";
 
   return (

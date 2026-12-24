@@ -74,7 +74,7 @@ assert.ok(home.includes("<Suspense fallback={<HomeDiarySectionsFallback locale=\
 assert.ok(homeEn.includes("<Suspense fallback={<HomeDiarySectionsFallback locale=\"en\" />}>") && homeEn.includes("<HomeDiarySections locale=\"en\" />"), "English homepage must stream diary sections behind a Suspense boundary");
 assert.ok(homeDiarySections.includes("<StoryRail posts={posts} en={en} />"), "shared streamed homepage sections must render the localized story rail");
 assert.ok(homeDiarySections.includes("<DiariesExperience posts={posts} compact en={en} hideStories />"), "shared streamed homepage sections must render the compact diary experience");
-assert.ok(homeDiarySections.includes("getDailyPosts(50)"), "diary data must load inside the streamed server component");
+assert.ok(homeDiarySections.includes("listPublicDiaries(50)"), "homepage diary data must use the shared public cache facade");
 assert.ok(social.includes("positionHomeEngagement"), "home follow and like widgets must sit before the diary rail");
 assert.ok(mobile.includes("href: '/diaries'"), "diaries must remain reachable from the bottom navigation");
 assert.ok(layout.includes("'/en/diaries':'/diaries'"));

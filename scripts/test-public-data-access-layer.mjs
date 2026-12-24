@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const [layer, runtime, archive, detail, diaryArchive, diaryDetail, packageJson] = await Promise.all([
+const [layer, runtime, archive, detail, diaryArchive, diaryDetail, homeDiarySections, packageJson] = await Promise.all([
   readFile(new URL("../lib/public-data/articles.server.ts", import.meta.url), "utf8"),
   readFile(new URL("../lib/mghal-api-runtime.mjs", import.meta.url), "utf8"),
   readFile(new URL("../app/posts/page.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/posts/[slug]/page.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/diaries/page.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/diaries/DiaryDetail.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/diaries/HomeDiarySections.tsx", import.meta.url), "utf8"),
   readFile(new URL("../package.json", import.meta.url), "utf8"),
 ]);
 
@@ -70,4 +71,6 @@ test("public diary data uses bounded shared cache and lifecycle-filtered strict 
   assert.match(diaryArchive, /public-data\/articles\.server/);
   assert.match(diaryDetail, /getPublicDiaryBySlug/);
   assert.match(diaryDetail, /public-data\/articles\.server/);
+  assert.match(homeDiarySections, /listPublicDiaries\(50\)/);
+  assert.match(homeDiarySections, /public-data\/articles\.server/);
 });
