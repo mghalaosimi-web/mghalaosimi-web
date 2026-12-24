@@ -12,8 +12,8 @@ Production application SHA: `aa7798a8453602d7efbfd8345ecd84e9e160fc97`
 |---|---|---|
 | 0 — Architecture audit | IN PROGRESS; not exit-approved | Route/data matrix, architecture map, Playwright production route sample (26 localized routes × 2 viewports; 52/52 HTTP 200), axe initial-state sample (104 scans, zero reported violations), and partial cache-header sample exist. Remaining: full transitive tracing, complete resource waterfalls/headers, repeated cold/warm cache tests, interactive/manual accessibility, service-worker comparison, query timing evidence. |
 | 1 — Static shell | NOT STARTED / gated | Root layout reads `portfolio-locale` using `cookies()`; middleware rewrites most `/en/*` paths and sets locale cookie. No final architecture change should be merged until Phase 0 establishes safe locale/rendering boundaries. |
-| 2 — Shared public data cache | DESIGN ONLY / not implemented | PR #214 is a draft design. No production shared-cache implementation or leakage test evidence is established by this audit. |
-| 3 — Publish invalidation | CONTRACT DESIGN / operational integration blocked | PR #216 is a draft contract. No end-to-end publisher-to-public-site invalidation is proven. Admin Worker and its secrets are out of scope; no changes made. |
+| 2 — Shared public data cache | PARTIALLY IMPLEMENTED ON MAIN; production verification pending | PR #219 added bounded five-minute article/diary read models; PR #220 added a seven-resource CDN GET allow-list. Production cache HIT/MISS, privacy isolation and lifecycle behavior remain unverified. |
+| 3 — Publish invalidation | CONTRACT ONLY / operational integration blocked | PR #216 merged the event contract and deterministic fixtures only. No authenticated sender/receiver or end-to-end invalidation is proven. Admin Worker and its secrets remain out of scope. |
 | 4 — API/data performance | EVIDENCE GATHERING | Production API observations are no-store. No authorized Neon query telemetry or schema/index changes were performed. Optimization claims are not established. |
 | 5 — Verification and rollout | NOT STARTED | No Static-First release deployed. PR #216 contract/test-only merge automatically promoted deployment dpl_J6pEMmi6qutnrkfPPLDSGrC6ZmJR; post-deploy smoke passed for /, /en, /public-sitemap.xml and /api/public/articles. Full matrix on the new SHA remains pending. |
 
@@ -73,3 +73,16 @@ Workflow run 51660240303 / artifact 17798494323 captured 1,377 same-origin respo
 - #216 — MERGED (2026-12-24), merge commit af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b; contract and deterministic envelope fixtures only. Operational sender/receiver invalidation remains blocked.
 
 At snapshot, GitHub Actions quality checks were still running for several closely spaced audit commits. Do not interpret an in-progress run as a pass. No PR is approved for merge by this status document.
+
+
+## Execution reconciliation — 2026-12-25
+
+The original 2026-12-24 snapshot above is retained as historical evidence. Current repository and release state:
+
+- Current main: `1370aa132fee04ae4dd49ae3b8ab23e1eb9c9d7c`.
+- Latest production deployment in Vercel history: `dpl_2yo8hosUnHarbeFpBFPpcndJFaRq`, READY at `e266e94f876e0dcf488870099f719eff496bba2f`. No production deployment was found for current main SHA `1370aa1`; main and production are not yet aligned.
+- PR #219 merged bounded shared article/diary read models with 300-second revalidation; PR #220 merged an exact seven-resource public catalog GET CDN allow-list with `s-maxage=300`. Phase 2 is therefore **PARTIALLY IMPLEMENTED ON MAIN**, not design-only. Production cache behavior, isolation and lifecycle verification remain pending.
+- PR #216 remains a contract/fixture foundation only: no authenticated operational publisher sender/receiver, replay store or end-to-end invalidation is established. Phase 3 remains **CONTRACT ONLY**.
+- PR #223 merged local organization logo assets. Its exact-head quality run succeeded; main post-merge validation remains in progress.
+- Phase 0 remains **IN PROGRESS / NOT EXIT-APPROVED**. Phase 1 remains gated; Phase 4 is evidence gathering; Phase 5 has not started.
+- Main post-merge workflow runs `51681127469` and `51682145821` were still in progress at the latest inspection. Do not infer a pass from pending runs.

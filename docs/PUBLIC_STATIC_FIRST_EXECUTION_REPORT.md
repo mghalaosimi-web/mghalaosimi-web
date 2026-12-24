@@ -83,3 +83,16 @@ No admin Worker changes, production secret changes, Neon schema/migration/data c
 ## 14. CI
 
 Audit-branch quality runs were in progress at the snapshot, including run IDs `51656363662`, `51656377228`, `51656491926`, `51656513831`, and `51656600732`. A separate Projects Center verification run `51656600784` completed successfully; this is not a substitute for the Static-First quality workflow. Pending runs are not reported as passing.
+
+
+## 15. Reconciliation update — 2026-12-25
+
+The original report is a historical 2026-12-24 snapshot. The following later changes must be included in any current status decision:
+
+- PR #219 merged the bounded five-minute shared public article/diary read models in `lib/public-data/articles.server.ts`; the source enforces published article predicates and filters archived diary entries. This is not evidence of live cache HITs or completed invalidation.
+- PR #220 merged a seven-resource public catalog GET cache allow-list with `s-maxage=300`; no blanket API cache was introduced.
+- PR #223 merged local organization logos after exact-head CI succeeded.
+- PR #217, #218 and #221 also merged SEO/canonical sitemap correction, publish-event locale/UTC validation and Labs hydration correction.
+- Current main SHA is `1370aa132fee04ae4dd49ae3b8ab23e1eb9c9d7c`. Vercel's latest production deployment record is READY at `e266e94f876e0dcf488870099f719eff496bba2f`; no production deployment was found for current main SHA. The merged changes are not confirmed live.
+- Main post-merge workflow runs `51681127469` and `51682145821` remained in progress. Phase 0 is still not exit-approved; Phase 1 is gated; Phase 2 is partially implemented on main; Phase 3 remains contract-only; Phase 4 is evidence gathering; Phase 5 is not started.
+- No manual deploy, production promotion, admin Worker, DNS, secret, or database/schema/data change was made.

@@ -3,7 +3,7 @@
 **Document ID:** MGHAL-PUBLIC-DATA-CACHE-DESIGN-001  
 **Version:** 1.0.0  
 **Date:** 2026-12-24  
-**Status:** DESIGN ONLY — implementation intentionally deferred pending Phase 0 route/data inventory  
+**Status:** PARTIALLY IMPLEMENTED ON MAIN — production verification and operational invalidation remain open  
 **Strategy:** `docs/PUBLIC_STATIC_FIRST_ARCHITECTURE_STRATEGY.md`  
 **Scope:** Public M.GH.AL Next.js application only
 
@@ -276,3 +276,15 @@ The PR's GitHub Actions quality workflow (run `51646656172`) completed successfu
 The safest immediate contribution is an explicit design boundary, not an unverified cache implementation. Published article reads are the strongest initial candidate based on the inspected SQL predicates. Diary reads need a confirmed complete visibility contract before caching. Visitor-dependent state, admin endpoints and mutations remain dynamic/no-store. Sitemap and media require lifecycle-aware invalidation proof.
 
 Proceed to implementation only after Phase 0 establishes complete route/data ownership, current deployment identity, actual cache behavior and the exact Next.js 15-compatible API surface.
+
+
+## Implementation reconciliation — 2026-12-25
+
+This document's original **DESIGN ONLY** header describes its 2026-12-24 planning snapshot. Subsequent mainline work changed the implementation state:
+
+- PR #219 added `lib/public-data/articles.server.ts`, a server-only shared read-model facade using Next.js `unstable_cache` with 300-second revalidation for published article lists/details and diary lists/details. Cache identity includes normalized locale/slug/limit as applicable; strict DB-unavailable errors are not cached as valid empty data.
+- The strict article SQL requires Published status and non-null `published_at`, and constrains locale. Article cover media is joined only when its visibility is public/unlisted and lifecycle is active. Diary reads exclude entries whose latest archive/restore event is archive; no broader diary publication predicate is claimed here.
+- PR #220 adds CDN `s-maxage=300` only to exact GET requests for seven allow-listed public catalog resources. It does not cache visitor state, comments/reactions, follower/auth flows, media lifecycle, admin, health or mutations.
+- PR #216 supplies a deterministic publish-event contract and fixtures only. An operational authenticated sender/receiver, replay protection, durable retry and end-to-end invalidation are not established.
+- Current main SHA is `1370aa132fee04ae4dd49ae3b8ab23e1eb9c9d7c`; latest Vercel production deployment record remains at `e266e94f876e0dcf488870099f719eff496bba2f`. No production deployment for current main was found at inspection time.
+- Accordingly, implementation is **PARTIAL ON MAIN; PRODUCTION VERIFICATION AND OPERATIONAL INVALIDATION OPEN**. Do not use the old design status as a claim that caching is absent, and do not claim the new behavior is live until the deployment and cache tests prove it.
