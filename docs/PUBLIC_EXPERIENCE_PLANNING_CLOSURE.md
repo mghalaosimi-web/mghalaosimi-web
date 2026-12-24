@@ -246,7 +246,7 @@ This checkpoint records a fresh GitHub read of the current PR heads and workflow
 - Decision: do not merge. Reconcile the branch with current main, resolve the actual merge conflicts without dropping either side's changes, then rerun required checks. No conflict resolution is claimed in this checkpoint.
 
 ### Documentation branch and release status
-- Documentation branch `docs/public-experience-closure-2026-12-24` compares cleanly with main: 4 commits ahead, 0 behind; merge base is current main `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- Documentation branch `docs/public-experience-closure-2026-12-24` compares cleanly with main: 0 commits behind main; documentation changes are ahead; merge base is current main `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
 - PR #209 remains merged at `74dc1c770db77cccb75c5634773f6a49bd445ed3`; production deployment previously confirmed READY on that SHA.
 - PR #206 is confirmed merged. Earlier text in the execution ledger that labels it open/Draft is historical and must not be read as current status.
 - Overall decision remains **PARTIALLY RELEASED; FINAL ACCEPTANCE OPEN**. Do not claim the full plan is complete. No merge or production deployment is performed by this documentation checkpoint.
