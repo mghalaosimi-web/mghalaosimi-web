@@ -52,5 +52,7 @@ flowchart TD
 ## 4. Important caveats
 
 - The target flow is a design diagram, not evidence of implemented caching or invalidation.
-- Current production deployment SHA/state and live response cache headers were not available in this run.
-- No browser waterfall or query telemetry was captured.
+- Vercel read-only deployment evidence confirms production deployment dpl_CHr8MSn91zB11qAGEeFDAshppTxh is READY, aliases mghalaosimi-web.vercel.app, and runs app SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97.
+- Playwright production artifact 17795981363 (run 51653169374) captured 52 route/viewport observations across 26 Arabic/English URL paths; all returned HTTP 200, no browser errors, and no horizontal overflow. This is a single-pass browser lab sample, not CrUX/field data.
+- axe artifact 17796096550 captured 104 initial-state scans across locales, themes and viewports with zero reported violation instances. Manual interactive-state accessibility remains outstanding.
+- Cache-Control/Vary/Age/CDN hit headers, full browser waterfalls, INP/CrUX, service-worker-on comparison, server/Neon query telemetry and repeated cold/warm samples remain unmeasured.
