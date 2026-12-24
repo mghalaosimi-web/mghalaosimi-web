@@ -397,3 +397,36 @@ Source review confirmed that these page contracts already exist and are enforced
 - Extended the About/CV regression suite to assert all six navigation targets and responsive overflow behavior.
 - Updated `docs/PUBLIC_ABOUT_READING_FLOW_REVIEW.md` with the navigation and reading-flow decisions.
 - Latest candidate screenshots and manual keyboard/screen-reader review remain pending.
+
+
+---
+
+## Execution checkpoint — 2026-12-24 (current main and live release)
+
+### Released
+- PR #209 merged: `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- Production deployment: `dpl_GMhgHu8DXmG3XFn7syNr7uC5Xevi`, verified `READY` for target `production`; official alias: https://mghalaosimi-web.vercel.app.
+- EduNivora discovery integration is released on production and remains separate from the M.GH.AL organization-branch taxonomy.
+
+### Verification ledger
+| Area | Evidence | State |
+|---|---|---|
+| PR #209 validate | [Run 51212724243](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51212724243) | PASSED |
+| PR #209 Projects Center verify | [Run 51212724238](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51212724238) | PASSED |
+| Bilingual responsive matrix | 13 routes × 2 locales × 2 themes × 5 viewports; 260 route screenshots + 20 Labs states | 280 artifacts uploaded |
+| Candidate axe-core | 104 combinations on candidate `effbe6f` | 0 reported violations |
+| Candidate performance | 52 local production-build measurements | LCP P75 244ms; CLS max 0.089; not field data, INP unavailable |
+| Live crawl | 50 pages | 50/50 HTTP 200; crawl capped at 50 |
+| Live Lighthouse | 17/20 samples | 3 provider timeouts; mobile LCP >2.5s on some sampled routes; INP unavailable |
+| PR #210 Projects Center verify | [Run 51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808) | PASSED |
+| PR #210 quality | [Run 51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749) | FAILED: contact error-state assertion at `scripts/capture-content-matrix.mjs:106` |
+
+### Open work, ordered by dependency
+1. **P0:** resolve the PR #210 contact-form simulated error assertion and obtain green required workflows on the same head SHA; only then review/merge.
+2. **P1:** finish manual keyboard and screen-reader review; automated axe results alone do not certify WCAG 2.2 AA.
+3. **P1:** collect stable INP/field or throttled performance evidence; optimize mobile LCP on routes exceeding 2.5s.
+4. **P2:** editorially review 10 long and 5 short meta descriptions and 3 long titles from the 50-page live audit.
+5. **P2:** re-check Google Search Console discovery/indexing for `/institutions`, `/edunivora`, and English equivalents; no indexing claim is made.
+6. **Governance:** inspect broad/legacy open PRs individually; do not batch-merge unrelated posts, auth, admin, database, roadmap, or research work into this public release.
+
+No new production deployment was attempted: the current production release is already READY. No database/migration, secrets, DNS, admin, WAYNAH, or mghal-research work was performed.
