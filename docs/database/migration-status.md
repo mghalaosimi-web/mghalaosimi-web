@@ -1,5 +1,9 @@
 # Migration Status
 
+> **2026-12-24 RECONCILIATION NOTICE:** The Dec 17 baseline summary (`13` ledger rows / `31` public base tables) and line 87 below are **historical snapshots**. Official Neon Production (`br-morning-cherry-b9l25msz`, `mghal_portfolio`) was reconciled on 2026-12-19 to **26 migration ledger rows (`0001`–`0026`), 49 public base tables, and 6 RBAC roles** (`owner`: 21, `administrator`: 15, `editor`: 12, `analyst`: 6, `reviewer`: 4, `read_only`: 3), matching the Validation branch schema (`empty diff`). See [`docs/admin/PRODUCTION_DATA_RBAC_RECONCILIATION_2026-12-19.md`](../admin/PRODUCTION_DATA_RBAC_RECONCILIATION_2026-12-19.md), [`docs/admin/RELEASE_GATE_STATUS_2026-12-19.md`](../admin/RELEASE_GATE_STATUS_2026-12-19.md), and [`docs/admin/MIGRATION_PROVENANCE_REVIEW_2026-12-20.md`](../admin/MIGRATION_PROVENANCE_REVIEW_2026-12-20.md). Historical provenance gaps (`0002`–`0005` missing PostgreSQL SQL sources, `0001`–`0013` non-cryptographic ledger labels, duplicate `0006` across SQLite/D1 vs PostgreSQL directories, and canonical locking runner) remain tracked in [`docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`](../engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md).
+
+## Historical Snapshot — 2026-12-17 Baseline (Superseded)
+
 - Audit date: 2026-12-17
 - Provider: Neon PostgreSQL 17
 - Project: `billowing-snow-49569906`
@@ -7,10 +11,10 @@
 - Database: `mghal_portfolio`
 - Ledger: `public._mghal_migrations`
 - Current inspection: read-only verification after the approved additive migration 0013.
-- Public base tables: 31
+- Public base tables: 31 *(reconciled to 49 on 2026-12-19)*
 - Certificates: 33 (33 unique slugs and 33 unique non-null credential IDs)
-- General portfolio skills: 21 (unchanged; separate from Credly's 84 Skills Wallet entries)
-- Migration ledger rows: 13
+- General portfolio skills: 21 *(reconciled to 39 general skills + 84 Credly wallet skills on 2026-12-19)*
+- Migration ledger rows: 13 *(reconciled to 26 on 2026-12-19)*
 
 ## Production ledger
 
@@ -84,4 +88,18 @@ The repository still has two SQL directories with overlapping numbering:
 - `0015_public_catalog_seed.sql` contains a duplicate BEGIN marker. It was handled by the isolated statement runner without changing the historical SQL file.
 - The catalog migrations include INSERT/UPSERT and UPDATE statements that reconcile public profile/project/credential data. Review the exact content diff before any Production promotion.
 - Important lineage blocker: migrations `0014`–`0022` originated on the older, diverged `feat/mghal-content-catalog-unification` branch and were copied into this candidate. Although they were executed successfully on the isolated validation branch, their promotion path and canonical migration ownership have not been reconciled with Production. Do not merge or apply this sequence to Production until each migration ID/checksum and data effect has been reviewed against the current main branch.
-- Production remains unchanged at 13 ledger rows, 31 public tables, 21 projects, 33 certificates and 19 diaries. No Production migration or deployment was performed.
+- *(Pre-reconciliation Dec 19 point-in-time note, superseded below):* Production at that checkpoint was 13 ledger rows, 31 public tables, 21 projects, 33 certificates and 19 diaries.
+
+## Reconciled Production State — 2026-12-19 / 2026-12-24
+
+- **Official Neon Production branch:** `br-morning-cherry-b9l25msz` (`mghal_portfolio`), reconciled on 2026-12-19 (per `docs/admin/PRODUCTION_DATA_RBAC_RECONCILIATION_2026-12-19.md` and `docs/admin/RELEASE_GATE_STATUS_2026-12-19.md`).
+- **Migration ledger rows:** **26** (`0001_core_platform` through `0026_administrator_least_privilege`).
+- **Public base tables:** **49** (`empty diff` against Validation branch `br-raspy-band-b9ng2i52`).
+- **RBAC permission matrix:** `owner` (21), `administrator` (15), `editor` (12), `analyst` (6), `reviewer` (4), `read_only` (3).
+- **Reconciled catalog counts:** 26 projects, 33 certificates, 1 education, 2 identity_profiles, 39 general skills, 84 Credly wallet skills, 2 organizations, 10 organization_repositories, 2 institutions, 3 institution_people, 3 institution_repositories, 12 resume_sections, 7 profile_links, 3 learning_progress; 9 new admin/media tables empty.
+- **Open provenance & recovery gates:**
+  1. `0002`–`0005` lack canonical PostgreSQL source files (only legacy SQLite/D1 files exist in `mghal-backend/migrations/`); `0001`–`0013` ledger checksums remain descriptive labels rather than SHA-256 digests (`docs/admin/MIGRATION_PROVENANCE_REVIEW_2026-12-20.md`).
+  2. Duplicate `0006_google_follower_identity.sql` is confirmed as two engine-specific historical artifacts (SQLite/D1 in `mghal-backend/migrations/` vs PostgreSQL in `mghal-backend/postgres/`); preserve both untouched.
+  3. `scripts/check-postgres-migration-manifest.mjs` currently covers `0014`–`0026`; extend provenance checks across `0001` + `0006`–`0026` and implement a canonical locking runner without replaying `0001_initial.sql` on Production.
+  4. Isolated Neon restore drill (`MGHAL-P4-003`) remains `BLOCKED` pending authorized Production Neon rehearsal.
+

@@ -1,5 +1,7 @@
 # M.GH.AL Public Experience — Defect Register
 
+> **HISTORICAL AUDIT SNAPSHOT (2026-12-21):** Retained for audit history. `AUDIT-001` (`More` dropdown test failure) has been superseded on `main` (current `SiteHeader.tsx` renders 10 direct links and `capture-about-acceptance.mjs` validates all 10 directly). Current unified defect/task tracking is maintained in [`docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`](../engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md).
+
 Audit date: 2026-12-21  
 Reviewed source baseline: `96d0ed6abfe1fae60838bdbfa0956b6f31491854`; latest CI candidate: `61c07c93e73e9d0b60db89872fd9bafef63e434a`
 

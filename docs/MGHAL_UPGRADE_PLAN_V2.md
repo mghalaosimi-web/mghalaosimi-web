@@ -1,4 +1,7 @@
 # M.GH.AL — Upgrade Plan V2
+
+> **HISTORICAL PLANNING SNAPSHOT (2026-12-03):** Retained for historical traceability. Implementation of these phases has largely advanced on `main` (App Router `/credentials/[slug]`, `/diaries`, `/photos`, `MobileBottomNav`), and canonical governance is superseded by [`M.GH.AL_MASTER_ENGINEERING_ROADMAP.md`](../M.GH.AL_MASTER_ENGINEERING_ROADMAP.md) (v2.0.0) and [`docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`](engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md).
+
 **Status:** Documentation and read-only reconnaissance only — awaiting owner approval  
 **Prepared:** 2026-12-03  
 **Repository:** `mghalaosimi-web/mghalaosimi-web`  

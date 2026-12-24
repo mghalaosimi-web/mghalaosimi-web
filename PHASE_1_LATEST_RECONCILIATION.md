@@ -1,5 +1,7 @@
 # M.GH.AL — Phase 1 Latest Reconciliation
 
+> **HISTORICAL SNAPSHOT — SUPERSEDED (2026-11-12 / 2026-11-21):** Retained for audit history only. Canonical roadmap authority is [`M.GH.AL_MASTER_ENGINEERING_ROADMAP.md`](M.GH.AL_MASTER_ENGINEERING_ROADMAP.md) (v2.0.0) and current reconciled status across all plans, Neon PostgreSQL (26 migrations / 49 tables), and open PRs is tracked in [`docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`](docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md).
+
 **Inspection date:** 2026-11-12 (Asia/Aden)  
 **Scope:** M.GH.AL only. This document supersedes earlier snapshots where provider state has since changed. Historical reports remain unchanged for auditability.
 
