@@ -58,7 +58,8 @@
     "test:ecosystem-links": "node scripts/test-ecosystem-links.mjs",
     "build:admin-static": "node scripts/build-admin-static.mjs",
     "test:admin-static-build": "node scripts/test-admin-static-build.mjs",
-    "test:admin-panel": "node scripts/test-admin-panel.mjs"
+    "test:admin-panel": "node scripts/test-admin-panel.mjs",
+    "test:public-invalidation-contract": "node --test scripts/test-public-invalidation-contract.mjs"
   },
   "dependencies": {
     "@vercel/speed-insights": "^2.1.1",
