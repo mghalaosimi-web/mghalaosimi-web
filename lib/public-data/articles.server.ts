@@ -9,6 +9,10 @@ import {
 const PUBLIC_ARTICLE_CACHE_SECONDS = 300;
 const PUBLIC_ARTICLE_LIST_TAG = "public:articles";
 
+function isDatabaseUnavailable(error: unknown): boolean {
+  return error instanceof Error && error.message === "PUBLIC_DATA_DATABASE_UNAVAILABLE";
+}
+
 function normalizeLocale(locale: unknown): "ar" | "en" {
   return locale === "en" ? "en" : "ar";
 }
@@ -46,7 +50,14 @@ export async function listPublicArticles(locale: unknown = "ar", limit: unknown 
       tags: [PUBLIC_ARTICLE_LIST_TAG, `${PUBLIC_ARTICLE_LIST_TAG}:${safeLocale}`],
     },
   );
-  return cachedRead();
+  try {
+    return await cachedRead();
+  } catch (error) {
+    // Preview deployments may intentionally have no database URL. Preserve the
+    // legacy empty-state behavior without caching that absence as valid data.
+    if (isDatabaseUnavailable(error)) return [];
+    throw error;
+  }
 }
 
 /**
@@ -69,5 +80,10 @@ export async function getPublicArticleBySlug(slug: unknown, locale: unknown = "a
       ],
     },
   );
-  return cachedRead();
+  try {
+    return await cachedRead();
+  } catch (error) {
+    if (isDatabaseUnavailable(error)) return null;
+    throw error;
+  }
 }
