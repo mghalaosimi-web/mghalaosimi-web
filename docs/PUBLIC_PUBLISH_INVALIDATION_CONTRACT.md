@@ -68,7 +68,7 @@ Rules:
 - `occurredAt` is UTC ISO-8601 and must fall inside a short acceptance window (recommended ±5 minutes).
 - `action` must be one of the exact lifecycle values in the contract fixture.
 - `resource.type` must be allow-listed; IDs and slugs are validated as data, never interpolated into SQL or arbitrary paths.
-- `locales` is a unique subset of `ar` and `en`; empty locale arrays are allowed only for locale-independent families.
+- `locales` is a unique subset of `ar` and `en`; empty locale arrays are allowed only for explicitly locale-independent families. In v1, `media` is the only locale-independent resource type; article, diary, project, credential, research, photo, skill, organization and site-profile events must include at least one affected locale.
 - No content body, private metadata, user data, arbitrary tags, arbitrary route paths, raw SQL, credentials or media bytes are accepted.
 - Payload size limit: 8 KiB. Reject unknown schema versions and unknown fields.
 - Public visibility must be explicit. A hide/unpublish/archive/delete event must invalidate even if the current visibility is private or absent.
@@ -176,3 +176,10 @@ Next integration steps, in separate approved work:
 6. Verify production cache/CDN/SW behavior and update freshness policy from observed evidence.
 
 No production records, admin resources, database schema, migration, secret, DNS, permission, or deployment were changed in this audit.
+
+
+## v1 validator hardening (follow-up to merged PR #216)
+
+- `media` is the only v1 locale-independent resource family and may use `locales: []`. All other resource types require at least one affected locale.
+- `occurredAt` uses canonical UTC ISO-8601 with millisecond precision (`YYYY-MM-DDTHH:mm:ss.sssZ`). The validator round-trips the timestamp to reject impossible calendar dates and non-canonical forms.
+- These checks validate the envelope only. They do not provide sender authentication, replay storage, delivery retries or operational cache invalidation.

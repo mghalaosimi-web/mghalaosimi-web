@@ -10,7 +10,9 @@ const resourceTypes = new Set([
   'photo', 'skill', 'organization', 'site-profile', 'media',
 ]);
 const localeSet = new Set(['ar', 'en']);
+const localeIndependentResourceTypes = new Set(['media']);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const utcTimestampPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 
 const validEvents = [
   ['article publish', { schemaVersion: 1, eventId: 'evt-article-001', occurredAt: '2026-12-24T18:50:00.000Z', action: 'publish', resource: { type: 'article', id: 'article-1', slug: 'approved-paper', locales: ['ar', 'en'] }, revision: 'rev-2', visibility: 'public', idempotencyKey: 'idem-article-001' }],
@@ -29,12 +31,15 @@ function validate(event) {
   if (typeof event.idempotencyKey !== 'string' || !/^[A-Za-z0-9_-]{8,100}$/.test(event.idempotencyKey)) return false;
   if (typeof event.revision !== 'string' || event.revision.length < 1 || event.revision.length > 128) return false;
   if (!['public','private','unknown'].includes(event.visibility)) return false;
-  if (typeof event.occurredAt !== 'string' || Number.isNaN(Date.parse(event.occurredAt)) || !event.occurredAt.endsWith('Z')) return false;
+  if (typeof event.occurredAt !== 'string' || !utcTimestampPattern.test(event.occurredAt)) return false;
+  const occurredAt = new Date(event.occurredAt);
+  if (Number.isNaN(occurredAt.getTime()) || occurredAt.toISOString() !== event.occurredAt) return false;
   const resource = event.resource;
   if (Object.keys(resource).sort().join('|') !== ['id','locales','slug','type'].sort().join('|')) return false;
   if (typeof resource.id !== 'string' || resource.id.length < 1 || resource.id.length > 128) return false;
   if (typeof resource.slug !== 'string' || resource.slug.length < 1 || resource.slug.length > 120 || !slugPattern.test(resource.slug)) return false;
   if (!Array.isArray(resource.locales) || resource.locales.some(locale => !localeSet.has(locale))) return false;
+  if (resource.locales.length === 0 && !localeIndependentResourceTypes.has(resource.type)) return false;
   if (new Set(resource.locales).size !== resource.locales.length) return false;
   if (Buffer.byteLength(JSON.stringify(event), 'utf8') > 8192) return false;
   return true;
@@ -69,12 +74,27 @@ test('invalid slugs, duplicate locales, non-UTC timestamps and oversized payload
     e => { e.resource.slug = '../private'; },
     e => { e.resource.locales = ['ar','ar']; },
     e => { e.occurredAt = '2026-12-24T18:50:00+03:00'; },
+    e => { e.occurredAt = '2026-12-24 18:50:00Z'; },
+    e => { e.occurredAt = '2026-02-30T18:50:00.000Z'; },
     e => { e.resource.id = 'x'.repeat(9000); },
   ];
   for (const mutate of mutations) {
     const event = structuredClone(validEvents[0][1]);
     mutate(event);
     assert.equal(validate(event), false);
+  }
+});
+
+test('empty locale arrays are accepted only for locale-independent media resources', () => {
+  const media = structuredClone(validEvents[2][1]);
+  media.resource.locales = [];
+  assert.equal(validate(media), true, 'media is locale-independent');
+
+  for (const type of ['article', 'diary', 'project', 'credential', 'research', 'photo', 'skill', 'organization', 'site-profile']) {
+    const event = structuredClone(validEvents[0][1]);
+    event.resource.type = type;
+    event.resource.locales = [];
+    assert.equal(validate(event), false, type + ' requires at least one affected locale');
   }
 });
 
