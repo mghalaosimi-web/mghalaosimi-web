@@ -176,3 +176,10 @@ Next integration steps, in separate approved work:
 6. Verify production cache/CDN/SW behavior and update freshness policy from observed evidence.
 
 No production records, admin resources, database schema, migration, secret, DNS, permission, or deployment were changed in this audit.
+
+
+## v1 validator hardening (follow-up to merged PR #216)
+
+- `media` is the only v1 locale-independent resource family and may use `locales: []`. All other resource types require at least one affected locale.
+- `occurredAt` uses canonical UTC ISO-8601 with millisecond precision (`YYYY-MM-DDTHH:mm:ss.sssZ`). The validator round-trips the timestamp to reject impossible calendar dates and non-canonical forms.
+- These checks validate the envelope only. They do not provide sender authentication, replay storage, delivery retries or operational cache invalidation.
