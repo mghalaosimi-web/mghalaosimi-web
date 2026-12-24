@@ -157,7 +157,7 @@ jobs:
         if: always() && steps.capture_organizations.outcome == 'success'
         continue-on-error: true
         run: test "$(find artifacts/organizations-acceptance -maxdepth 1 -name '*.png' | wc -l)" -eq 24
-      - name: Capture bilingual responsive acceptance matrix (12 routes × 2 locales × 2 themes × 5 viewports)
+      - name: Capture bilingual responsive acceptance matrix (14 routes × 2 locales × 2 themes × 5 viewports)
         if: always()
         id: capture_content_matrix
         continue-on-error: true
@@ -199,7 +199,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
-          name: mghal-content-acceptance-ar-en-dark-light-375-1440
+          name: mghal-content-acceptance-ar-en-dark-light-320-375-768-1024-1440
           path: artifacts/content-acceptance/*.png
           if-no-files-found: error
           retention-days: 7

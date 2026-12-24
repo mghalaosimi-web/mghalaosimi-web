@@ -13,6 +13,7 @@ const header = read('app/components/SiteHeader.tsx');
 const mobileNav = read('app/components/MobileBottomNav.tsx');
 const social = read('public/assets/social-engagement.js');
 const socialCss = read('public/assets/social-engagement.css');
+const contentMatrix = read('scripts/capture-content-matrix.mjs');
 
 assert.match(archive, /getPublishedArticles/);
 assert.match(archive, /ArticleSummary\[\]/);
@@ -30,6 +31,11 @@ assert.ok(sitemap.includes('/posts') && sitemap.includes('/en/posts'), 'static s
 assert.ok(robots.includes('/public-sitemap.xml'), 'robots.txt must advertise the dynamic content sitemap');
 assert.ok(mobileNav.includes("href: '/posts'"), 'posts archive must be discoverable from the five-item bottom navigation');
 assert.ok(!header.includes("href: '/posts'"), 'posts archive must not displace one of the nine approved header destinations');
+assert.ok(contentMatrix.includes("['posts','/posts']"), 'content acceptance matrix must include the posts archive');
+assert.ok(social.includes("commentLabel:'Write a comment'") && social.includes("commentLabel:'اكتب تعليقاً'"), 'article comment form labels must be defined in Arabic and English');
+assert.ok(social.includes("commentPlaceholder:'Share a respectful comment…'") && social.includes("commentPlaceholder:'شارك تعليقاً مناسباً…'"), 'article comment placeholders must be defined in Arabic and English');
+assert.ok(social.includes("commentSubmit:'Submit comment'") && social.includes("commentSubmit:'إرسال التعليق'"), 'article comment submit labels must be defined in Arabic and English');
+assert.ok(social.includes("commentPending:'Your comment was received and is awaiting moderation.'") && social.includes("commentPending:'تم استلام تعليقك وهو بانتظار مراجعة المالك قبل النشر.'"), 'article comment moderation feedback must be localized');
 assert.match(social, /function articleComments\(articleId\)/);
 assert.match(social, /function articleDetail\(\)/);
 assert.ok(social.includes('articleDetail();'), 'article interactions must be mounted on route hydration');
