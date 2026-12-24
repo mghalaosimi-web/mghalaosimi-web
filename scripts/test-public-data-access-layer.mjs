@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const [layer, runtime, archive, detail, packageJson] = await Promise.all([
+  readFile(new URL("../lib/public-data/articles.server.ts", import.meta.url), "utf8"),
+  readFile(new URL("../lib/mghal-api-runtime.mjs", import.meta.url), "utf8"),
+  readFile(new URL("../app/posts/page.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/posts/[slug]/page.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../package.json", import.meta.url), "utf8"),
+]);
+
+test("public article data access is server-only and uses bounded Next.js shared cache", () => {
+  assert.match(layer, /import ["']server-only["']/);
+  assert.match(layer, /unstable_cache/);
+  assert.match(layer, /PUBLIC_ARTICLE_CACHE_SECONDS = 300/);
+  assert.match(layer, /revalidate: PUBLIC_ARTICLE_CACHE_SECONDS/);
+  assert.match(layer, /public:v1:articles/);
+  assert.match(layer, /public:v1:article:/);
+});
+
+test("article cache identity separates locale, slug and list limit", () => {
+  assert.match(layer, /"list", safeLocale, String\(safeLimit\)/);
+  assert.match(layer, /"detail", safeLocale, safeSlug/);
+  assert.match(layer, /\[PUBLIC_ARTICLE_LIST_TAG, `\$\{PUBLIC_ARTICLE_LIST_TAG\}:\$\{safeLocale\}`\]/);
+});
+
+test("strict database reads fail closed and only select published records", () => {
+  assert.match(runtime, /getPublishedArticlesStrict/);
+  assert.match(runtime, /getPublishedArticleBySlugStrict/);
+  assert.match(runtime, /PUBLIC_DATA_DATABASE_UNAVAILABLE/);
+  assert.match(runtime, /a\.status = \$1 AND a\.published_at IS NOT NULL AND a\.locale = \$2/);
+  assert.match(runtime, /a\.status = \$3 AND a\.published_at IS NOT NULL LIMIT 1/);
+});
+
+test("posts archive and detail use the shared public data facade", () => {
+  assert.match(archive, /listPublicArticles\(locale, 50\)/);
+  assert.match(archive, /public-data\/articles\.server/);
+  assert.match(detail, /getPublicArticleBySlug/);
+  assert.match(detail, /public-data\/articles\.server/);
+  assert.doesNotMatch(detail, /cache\(\(slug/);
+});
+
+test("the data-layer contract is included in the normal build verification chain", () => {
+  const parsed = JSON.parse(packageJson);
+  assert.equal(parsed.scripts["test:public-data-access-layer"], "node --test scripts/test-public-data-access-layer.mjs");
+  assert.match(parsed.scripts.build, /test:public-data-access-layer/);
+});
+
+console.log("Public article data access contract verified.");
