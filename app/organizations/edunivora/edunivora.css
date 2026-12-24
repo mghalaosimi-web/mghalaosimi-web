@@ -105,3 +105,25 @@ html[data-mghal-theme="dark"] .github-cta b{color:#80c8e8}
 html[data-mghal-theme="dark"] .edunivora-footer{border-color:var(--en-line);color:#aebdce}
 html[data-mghal-theme="dark"] .edunivora-footer a{color:#80c8e8}
 html[data-mghal-theme="dark"] .bridge-caption{color:#aebdce}
+
+
+/* WCAG AA refinements for light-theme text and the dark identity panel. */
+html[data-mghal-theme="light"] .identity-frame{background-color:#0b2035;}
+html[data-mghal-theme="light"] .founders-heading>span,
+html[data-mghal-theme="light"] .founders-equality,
+html[data-mghal-theme="light"] .github-cta span,
+html[data-mghal-theme="light"] .product-meta>span,
+html[data-mghal-theme="light"] .section-index,
+html[data-mghal-theme="light"] .section-side-mark{color:#52627A;}
+html[data-mghal-theme="light"] .founder-role,
+html[data-mghal-theme="light"] .product-kind,
+html[data-mghal-theme="light"] .approach-grid article>span,
+html[data-mghal-theme="light"] .principle-strip b{color:#795D28;}
+html[data-mghal-theme="light"] .founder-copy a,
+html[data-mghal-theme="light"] .product-meta a,
+html[data-mghal-theme="light"] .edunivora-footer a{color:#006D9B;}
+html[data-mghal-theme="light"] .founder-copy p,
+html[data-mghal-theme="light"] .product-info p,
+html[data-mghal-theme="light"] .institution-lead,
+html[data-mghal-theme="light"] .section-intro,
+html[data-mghal-theme="light"] .technology-panel p:not(.section-kicker){color:#52627A;}
