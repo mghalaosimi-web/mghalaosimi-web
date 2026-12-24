@@ -52,7 +52,7 @@ assert.ok(runtime.includes("WHERE slug = $1 AND COALESCE"), "diary detail lookup
 
 assert.ok(page.includes('export const dynamic = "force-dynamic"'));
 assert.ok(page.includes("generateMetadata"));
-assert.ok(diaryDetail.includes("getDailyPostBySlug") && diaryDetail.includes("localizedAlternates"), "diary details must render canonical database records with localized SEO");
+assert.ok(diaryDetail.includes("getPublicDiaryBySlug") && diaryDetail.includes("localizedAlternates"), "diary details must use the shared public cache facade and localized SEO");
 assert.ok(diaryDetailRoute.includes("generateDiaryMetadata"));
 assert.ok(diaryDetailEnglishRoute.includes("generateDiaryMetadata(props,'en')"));
 assert.ok(page.includes('localizedAlternates("/diaries"'));
