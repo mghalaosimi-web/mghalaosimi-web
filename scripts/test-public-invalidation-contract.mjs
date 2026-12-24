@@ -12,6 +12,7 @@ const resourceTypes = new Set([
 const localeSet = new Set(['ar', 'en']);
 const localeIndependentResourceTypes = new Set(['media']);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const utcTimestampPattern = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$/;
 
 const validEvents = [
   ['article publish', { schemaVersion: 1, eventId: 'evt-article-001', occurredAt: '2026-12-24T18:50:00.000Z', action: 'publish', resource: { type: 'article', id: 'article-1', slug: 'approved-paper', locales: ['ar', 'en'] }, revision: 'rev-2', visibility: 'public', idempotencyKey: 'idem-article-001' }],
@@ -30,7 +31,7 @@ function validate(event) {
   if (typeof event.idempotencyKey !== 'string' || !/^[A-Za-z0-9_-]{8,100}$/.test(event.idempotencyKey)) return false;
   if (typeof event.revision !== 'string' || event.revision.length < 1 || event.revision.length > 128) return false;
   if (!['public','private','unknown'].includes(event.visibility)) return false;
-  if (typeof event.occurredAt !== 'string' || Number.isNaN(Date.parse(event.occurredAt)) || !event.occurredAt.endsWith('Z')) return false;
+  if (typeof event.occurredAt !== 'string' || !utcTimestampPattern.test(event.occurredAt) || Number.isNaN(Date.parse(event.occurredAt))) return false;
   const resource = event.resource;
   if (Object.keys(resource).sort().join('|') !== ['id','locales','slug','type'].sort().join('|')) return false;
   if (typeof resource.id !== 'string' || resource.id.length < 1 || resource.id.length > 128) return false;
@@ -71,6 +72,7 @@ test('invalid slugs, duplicate locales, non-UTC timestamps and oversized payload
     e => { e.resource.slug = '../private'; },
     e => { e.resource.locales = ['ar','ar']; },
     e => { e.occurredAt = '2026-12-24T18:50:00+03:00'; },
+    e => { e.occurredAt = '2026-12-24 18:50:00Z'; },
     e => { e.resource.id = 'x'.repeat(9000); },
   ];
   for (const mutate of mutations) {
