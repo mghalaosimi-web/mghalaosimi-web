@@ -23,7 +23,8 @@ function validate(event) {
   const keys = ['schemaVersion','eventId','occurredAt','action','resource','revision','visibility','idempotencyKey'];
   if (Object.keys(event).sort().join('|') !== keys.sort().join('|')) return false;
   if (event.schemaVersion !== 1 || !actions.has(event.action)) return false;
-  if (!resourceTypes.has(event.resource?.type)) return false;
+  if (!event.resource || typeof event.resource !== 'object' || Array.isArray(event.resource)) return false;
+  if (!resourceTypes.has(event.resource.type)) return false;
   if (typeof event.eventId !== 'string' || !/^[A-Za-z0-9_-]{8,80}$/.test(event.eventId)) return false;
   if (typeof event.idempotencyKey !== 'string' || !/^[A-Za-z0-9_-]{8,100}$/.test(event.idempotencyKey)) return false;
   if (typeof event.revision !== 'string' || event.revision.length < 1 || event.revision.length > 128) return false;
@@ -32,7 +33,7 @@ function validate(event) {
   const resource = event.resource;
   if (Object.keys(resource).sort().join('|') !== ['id','locales','slug','type'].sort().join('|')) return false;
   if (typeof resource.id !== 'string' || resource.id.length < 1 || resource.id.length > 128) return false;
-  if (typeof resource.slug !== 'string' || resource.slug.length > 120 || (resource.slug && !slugPattern.test(resource.slug))) return false;
+  if (typeof resource.slug !== 'string' || resource.slug.length < 1 || resource.slug.length > 120 || !slugPattern.test(resource.slug)) return false;
   if (!Array.isArray(resource.locales) || resource.locales.some(locale => !localeSet.has(locale))) return false;
   if (new Set(resource.locales).size !== resource.locales.length) return false;
   if (Buffer.byteLength(JSON.stringify(event), 'utf8') > 8192) return false;
@@ -84,4 +85,19 @@ test('event identity and idempotency keys are mandatory and bounded', () => {
   const second = structuredClone(validEvents[0][1]);
   second.idempotencyKey = 'x'.repeat(101);
   assert.equal(validate(second), false);
+});
+
+test('malformed or incomplete nested resource envelopes are rejected without throwing', () => {
+  const mutations = [
+    e => { e.resource = null; },
+    e => { e.resource = 'article'; },
+    e => { delete e.resource.slug; },
+    e => { delete e.resource.locales; },
+    e => { e.resource.locales = null; },
+  ];
+  for (const mutate of mutations) {
+    const event = structuredClone(validEvents[0][1]);
+    mutate(event);
+    assert.doesNotThrow(() => assert.equal(validate(event), false));
+  }
 });
