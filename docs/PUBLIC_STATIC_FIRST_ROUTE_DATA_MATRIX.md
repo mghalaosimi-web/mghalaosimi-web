@@ -83,13 +83,24 @@ Admin endpoints are documented in the existing API inventory but are not part of
 6. `lib/mghal-api-runtime.mjs` uses a module/global per-instance PostgreSQL pool (max 2, 5s connection timeout). Helpers `getDailyPosts`, `getDailyPostBySlug`, `getPublishedArticles`, `getPublishedArticleBySlug`, and sitemap entries issue direct SQL through that pool. No persistent Next.js cache wrapper was observed in the inspected helper code.
 7. `public/sw.js` uses cache `mghal-pwa-v7`, pre-caches legacy documents, applies network-first to navigation and stale-while-revalidate to static assets/search-index. It explicitly says Next.js pages vary by locale cookie and only caches locale-stable legacy documents. Its `APP_PAGES` list contains legacy HTML paths, not the current App Router route inventory.
 
-## 5. Unresolved Phase 0 work
+## 5. Production browser evidence captured
+
+Read-only Vercel deployment inspection confirms production deployment dpl_CHr8MSn91zB11qAGEeFDAshppTxh is READY, alias mghalaosimi-web.vercel.app, with deployed app SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97.
+
+Playwright production capture (GitHub Actions run 51653169374; performance artifact 17795981363) covered 26 localized route paths × 2 viewports = 52 observations. All observations returned HTTP 200, reported no browser errors and no horizontal overflow. A separate axe artifact (17796096550) contains 104 initial-state scans across 26 routes × 2 locales × 2 themes × 2 viewports, with zero reported violation instances. Full metric details and limitations are recorded in PUBLIC_STATIC_FIRST_PERFORMANCE_BASELINE_2026-12-24.md.
+
+This evidence verifies only the captured initial states and one-pass browser lab sample. It does not establish full route/import tracing, cache behavior, CDN response headers, server/database query timings, field Core Web Vitals, interactive accessibility, or stable repeated cold/warm distributions.
+
+## 6. Unresolved Phase 0 work
 
 - Inspect all 28 route entries and every imported Server/Client Component transitively; identify all `fetch`, DB, API, external provider, cookie, header, search-param and cache call sites.
 - Inspect `next.config.ts`, every API handler's response cache headers, and route metadata/canonical/hreflang.
 - Trace all admin publish/hide/delete/reorder/media actions from public-side contracts only; no admin app access or modification is authorized.
-- Verify production deployment SHA and exact production deployment state.
-- Capture reproducible browser cold/warm metrics and request waterfalls for representative routes/locales/themes/viewports.
+- Repeat the production browser capture for at least five cold and five warm navigations per representative route; current 52 observations are a single pass.
+- Capture DNS/TLS/request waterfalls, response headers (Cache-Control, Vary, Age and provider cache status), and resource response sizes.
+- Capture service-worker-disabled and service-worker-enabled scenarios separately.
+- Measure representative interaction INP and check CrUX/field data availability.
+- Obtain server/query timings from an authorized existing telemetry source; no production DB instrumentation or schema change is authorized.
 - Obtain server/query timings and response payload sizes from a safe existing observability source; do not infer these from code.
 - Verify service-worker control state and cache contents in an actual browser session.
 
