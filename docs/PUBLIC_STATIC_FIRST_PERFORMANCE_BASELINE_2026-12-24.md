@@ -70,7 +70,33 @@ The same run emitted artifact **17796096550** (mghal-public-accessibility-baseli
 
 The ruleset uses axe-core WCAG 2.0/2.1/2.2 A/AA tags. This is an automated audit of initial route states only. It does not prove WCAG 2.2 AA conformance: keyboard-only flows, screen-reader behavior, zoom/reflow, reduced motion, cognitive accessibility, search/dialog/menu states, form errors, and other interactive states still require manual or dedicated journey testing.
 
-### 2.4 Production evidence still missing
+### 2.4 Production cache-header and request-class snapshot
+
+GitHub Actions performance artifact 17796294252 (run 51655029639; runner commit 8adc0f62ca7a1512ed7568f73f9d23e8fb6e9354; deployed app SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97) captured 253 same-origin response-header samples from the 52 production page/viewport visits. The response-header allow-list deliberately excludes Set-Cookie values, authorization data, request bodies and response bodies.
+
+| Response class | Samples | Observed production headers | Interpretation |
+|---|---:|---|---|
+| HTML documents | 52 | Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate; Vercel MISS; Age 0; Vary includes RSC/router state | All 26 localized route paths remain request-time and are not shared HTML cache hits |
+| Same-origin API fetches | 119 | Cache-Control: no-store; Vercel MISS; Vary includes Origin | Visitor, event, follower, reaction and public auth-config reads/writes remain outside shared cache |
+| Optimized image responses | 81 | Cache-Control: public, max-age=0, must-revalidate; 78 responses were HTTP 200/Vercel HIT and 3 were HTTP 308 redirects; Vary: Accept | Images can be served from Vercel's edge cache while requiring revalidation |
+| Sitemap probe in this artifact | 1 attempted | Probe recorded TypeError because APIResponse does not expose allHeaders() | Not counted as successful header evidence; corrected in latest branch commits 4634167bbf451bc16c1acc01eea2bf799db6948b and ee7a7626a6c42862e6e5be8484cb8c7353081d6f; rerun pending |
+
+Independent read-only Vercel HTTP fetches at 2026-12-24T19:48Z verified:
+
+| Resource | Status | Cache-Control | Age | x-vercel-cache |
+|---|---:|---|---:|---|
+| / | 200 | private, no-cache, no-store, max-age=0, must-revalidate | 0 | MISS |
+| /en/about | 200 | private, no-cache, no-store, max-age=0, must-revalidate | 0 | MISS |
+| /public-sitemap.xml | 200 | public, max-age=300 | 49 | HIT |
+| /assets/search-index.json | 200 | public, max-age=0, must-revalidate | 1067 | HIT |
+| /en/projects/waynah (legacy static HTML) | 200 | public, max-age=0, must-revalidate | 24 | HIT |
+| /api/public/articles | 200 | no-store | 0 | MISS |
+
+The sitemap source declares public max-age=300, s-maxage=300 and stale-while-revalidate=600; the observed Vercel response exposed public max-age=300. The search index and legacy English project HTML are separately cached static assets/documents and are not evidence that current App Router pages are shared-cacheable.
+
+This confirms a clean safety boundary in the observed sample: page HTML is private/no-store, visitor and interaction API responses are no-store, while optimized images and selected static assets use public revalidation/edge caching. It also confirms the Static-First gap: **0 of the 52 App Router document observations were Vercel cache hits**.
+
+### 2.5 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|
@@ -80,7 +106,7 @@ The ruleset uses axe-core WCAG 2.0/2.1/2.2 A/AA tags. This is an automated audit
 | Production axe initial-state scan | 104 scans, zero reported violations | Artifact 17796096550 |
 | INP / CrUX field data | Not measured | No representative interaction/field dataset |
 | DNS/TLS/connect/request waterfall | Not measured | Script records responseStart but not phase breakdown |
-| Cache-Control / Vary / Age / CDN cache hit | Not measured | Current artifacts do not record response headers |
+| Cache-Control / Vary / Age / CDN cache hit | Partially measured | 252 successful response samples plus independent sitemap/static probes; see section 2.4 |
 | Service worker on/off comparison | Not measured | Capture does not report SW state |
 | Production HTML/RSC/API payload inventory | Partial | Resource transfer totals only; no response-body capture |
 | Production Neon query count/duration | Not measured | No authorized production query telemetry |
