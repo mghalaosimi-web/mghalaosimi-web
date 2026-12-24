@@ -242,7 +242,7 @@ Existing relevant test scripts include:
 - `npm run test:seo`
 - `npm run test:sitemap`
 
-The full `npm run build` chain is extensive and includes `next build`; it should be run in the repository's normal CI/runtime after source implementation. No test execution is claimed by this documentation-only PR.
+The PR's GitHub Actions quality workflow (run `51646656172`) completed successfully, including the repository's configured validation, public-content freshness, API-runtime, route, SEO, sitemap and browser acceptance steps. These are repository-level checks on the candidate build; they do not exercise the proposed cache facade, cache keys or invalidation contract because this PR intentionally adds no implementation. The full `npm run build` chain is exercised by the separate Projects Center verification workflow, not by a cache-specific test added here.
 
 ## 11. Explicit non-goals and safeguards
 
