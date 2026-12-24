@@ -457,8 +457,6 @@ export default function LabsExplorerEnglish({children}:{children?:import('react'
 
   return <main className="content-page labx-page" dir="ltr">
     <style jsx global>{`
-      .labx-page{width:100%;max-width:1440px;margin:0 auto;padding:clamp(16px,2.4vw,34px) clamp(12px,2vw,28px) 64px;color:#e7e8e2;overflow:hidden}
-      .labx-page *{box-sizing:border-box}
       .lx-mast{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0 15px;border-bottom:1px solid var(--line-cool);color:#92a3a5;font:9px ui-monospace,monospace;letter-spacing:.12em}
       .lx-mast b{color:#cbb17d}.lx-live{display:inline-flex;align-items:center;gap:7px}.lx-live i{width:7px;height:7px;border-radius:50%;background:#E5850A;box-shadow:0 0 10px rgba(229,133,10,.35)}
       .lx-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(18px,3vw,42px);align-items:center;padding:clamp(24px,4vw,48px) 0 28px}

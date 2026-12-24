@@ -6,6 +6,8 @@ const page=read('../app/labs/page.tsx');
 const arabic=read('../app/labs/LabsExplorer.tsx');
 const english=read('../app/labs/LabsExplorerEnglish.tsx');
 const css=read('../app/globals.css');
+const arBaseStyles=arabic.slice(arabic.indexOf('<style jsx global>'),arabic.indexOf('</style>'));
+const enBaseStyles=english.slice(english.indexOf('<style jsx global>'),english.indexOf('</style>'));
 const packageJson=JSON.parse(read('../package.json'));
 const capture=read('../scripts/capture-content-matrix.mjs');
 
@@ -57,6 +59,8 @@ const labsCss=css.slice(labsStart,labsEnd);
 assert.ok(labsCss.includes('html[data-mghal-theme="light"] .labx-page'),'The Labs section must support the light theme.');
 for(const color of ['#FFFFFF','#0F2958','#1E3A8A','#E5850A','#D4AF37'])assert.ok(labsCss.toLowerCase().includes(color.toLowerCase()),'Labs theme is missing approved brand color '+color+'.');
 assert.ok(labsCss.includes('.labx-page .lx-search input:focus-visible')&&labsCss.includes('prefers-reduced-motion:reduce'),'Labs controls must support keyboard focus and reduced motion.');
+assert.ok(css.includes('.labx-page{width:100%;max-width:1440px;margin:0 auto;padding:clamp(16px,2.4vw,34px) clamp(12px,2vw,28px) 64px;color:#e7e8e2;overflow:hidden}'),'Labs container geometry must be available in the initial global stylesheet to prevent hydration layout shift.');
+assert.ok(!arBaseStyles.includes('.labx-page{width:100%;max-width:1440px')&&!enBaseStyles.includes('.labx-page{width:100%;max-width:1440px'),'Labs base geometry must not be injected after hydration by route-local style tags.');
 assert.doesNotMatch(labsCss,/rgba\(89,141,145|rgba\(83,147,151|#(?:008000|00ff00|22c55e|16a34a|10b981)/i,'Labs theme overrides must not introduce green or teal palette colors.');
 assert.ok(packageJson.scripts.build.includes('npm run test:labs-explorer'),'The Labs regression test must run in the production build.');
 assert.equal(packageJson.scripts['test:labs-explorer'],'node scripts/test-labs-explorer.mjs','The Labs regression command must be registered.');
