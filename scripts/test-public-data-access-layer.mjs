@@ -31,6 +31,8 @@ test("strict database reads fail closed and only select published records", () =
   assert.match(runtime, /PUBLIC_DATA_DATABASE_UNAVAILABLE/);
   assert.match(runtime, /a\.status = \$1 AND a\.published_at IS NOT NULL AND a\.locale = \$2/);
   assert.match(runtime, /a\.status = \$3 AND a\.published_at IS NOT NULL LIMIT 1/);
+  assert.ok(runtime.includes("COALESCE((SELECT visibility FROM media_admin_metadata meta WHERE meta.media_id=m.id),'private') IN ('public','unlisted')"));
+  assert.ok(runtime.includes("COALESCE((SELECT lifecycle_state FROM media_admin_metadata meta WHERE meta.media_id=m.id),'active')='active'"));
 });
 
 test("posts archive and detail use the shared public data facade", () => {
