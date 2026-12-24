@@ -13,7 +13,7 @@ assert.ok(arabicPage.includes('<HomeDiarySections locale="ar" />'), "Arabic home
 assert.match(englishPage, /export default function HomePageEnglish\(\)/, "English homepage must not receive a pre-fetched diary payload");
 assert.ok(englishPage.includes('<Suspense fallback={<HomeDiarySectionsFallback locale="en" />}>'), "English homepage must declare a Suspense fallback");
 assert.ok(englishPage.includes('<HomeDiarySections locale="en" />'), "English homepage must render the dynamic section inside Suspense");
-assert.match(dynamicSections, /await getDailyPosts\(50\)/, "The optional data query must remain inside the suspended server component");
+assert.match(dynamicSections, /await listPublicDiaries\(50\)/, "The optional diary read must use the shared cache inside the suspended server component");
 assert.ok(dynamicSections.includes("<DiariesExperience posts={posts}"), "The suspended section must preserve the existing diary component and its empty-data fallback");
 assert.ok(styles.includes(".home-dynamic-loading"), "A bounded loading fallback must be styled");
 console.log("Homepage streaming contract passed for Arabic and English shells.");

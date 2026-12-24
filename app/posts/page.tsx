@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { getPublishedArticles } from "../../lib/mghal-api-runtime.mjs";
+import { listPublicArticles } from "../../lib/public-data/articles.server";
 import { localizedAlternates, localizedSocialMetadata } from "../../lib/seo";
 
 type ArticleSummary = {
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PostsArchivePage() {
   const en = (await cookies()).get("portfolio-locale")?.value === "en";
   const locale = en ? "en" : "ar";
-  const posts = await getPublishedArticles(locale, 50) as ArticleSummary[];
+  const posts = await listPublicArticles(locale, 50) as ArticleSummary[];
 
   return (
     <main className="mghal-archive mghal-posts-page" dir={en ? "ltr" : "rtl"} id="main">

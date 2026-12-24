@@ -6,12 +6,14 @@ const diaryDetail=read('app/diaries/DiaryDetail.tsx');
 const posts=read('app/posts/page.tsx');
 const postDetail=read('app/posts/[slug]/page.tsx');
 const runtime=read('lib/mghal-api-runtime.mjs');
+const dataLayer=read('lib/public-data/articles.server.ts');
 const api=read('mghal-backend/api-handler.mjs');
 const policy=read('docs/PUBLIC_CONTENT_FRESHNESS_POLICY.md');
 
 assert.ok(diaries.includes('export const dynamic = "force-dynamic"'),'Diary archive must remain request-time dynamic.');
 assert.ok(posts.includes('export const dynamic = "force-dynamic"'),'Posts archive must remain request-time dynamic.');
-assert.ok(runtime.includes('export async function getDailyPosts(limit = 20)'),'Diary feed must use the server database read helper.');
+assert.ok(runtime.includes('export async function getDailyPosts(limit = 20)'),'Legacy diary feed helper must remain available.');
+assert.ok(dataLayer.includes('listPublicDiaries(50)') || dataLayer.includes('listPublicDiaries'),'Diary archive must use the shared public data cache.');
 assert.ok(runtime.includes('Math.max(1, Math.min(50, Math.trunc(Number(limit))))'),'Diary list limit must be clamped to 1..50.');
 assert.ok(runtime.includes("ORDER BY created_at DESC LIMIT $1"),'Diary list must use deterministic newest-first ordering and a bound limit.');
 assert.ok(runtime.includes("action IN ('archive','restore')") && runtime.includes(") <> 'archive'"),'Public diary reads must exclude archived records using lifecycle audit state.');

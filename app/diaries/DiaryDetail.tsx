@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {cookies} from 'next/headers';
 import {notFound} from 'next/navigation';
 import '../mghal-portfolio.css';
-import {getDailyPostBySlug} from '../../lib/mghal-api-runtime.mjs';
+import {getPublicDiaryBySlug} from '../../lib/public-data/articles.server';
 import {localizedAlternates,localizedSocialMetadata} from '../../lib/seo';
 
 export type DiaryDetailProps={params:Promise<{slug:string}>};
@@ -13,7 +13,7 @@ type DailyPost={id:string;slug:string;title:string;body:string;tag:string;locati
 
 export async function generateDiaryMetadata({params}:DiaryDetailProps,forcedLocale?:'ar'|'en'):Promise<Metadata>{
  const {slug}=await params;
- const post=await getDailyPostBySlug(slug) as DailyPost|null;
+ const post=await getPublicDiaryBySlug(slug) as DailyPost|null;
  if(!post)return {title:'Diary not found',robots:{index:false,follow:false}};
  const en=forcedLocale?forcedLocale==='en':(await cookies()).get('portfolio-locale')?.value==='en';
  const locale=en?'en':'ar',title=post.title,description=post.body.slice(0,180),path='/diaries/'+post.slug;
@@ -24,7 +24,7 @@ export async function generateDiaryMetadata({params}:DiaryDetailProps,forcedLoca
 
 export default async function DiaryDetail({params,localeOverride}:{params:Promise<{slug:string}>;localeOverride?:'ar'|'en'}){
  const {slug}=await params;
- const post=await getDailyPostBySlug(slug) as DailyPost|null;
+ const post=await getPublicDiaryBySlug(slug) as DailyPost|null;
  if(!post)notFound();
  const en=localeOverride?localeOverride==='en':(await cookies()).get('portfolio-locale')?.value==='en';
  if(en&&hasArabicScript(post.title+' '+post.body))notFound();

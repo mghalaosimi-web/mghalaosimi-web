@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { cache } from "react";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { getPublishedArticleBySlug } from "../../../lib/mghal-api-runtime.mjs";
+import { getPublicArticleBySlug } from "../../../lib/public-data/articles.server";
 import { localizedAlternates, localizedSocialMetadata } from "../../../lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -13,7 +12,7 @@ type ArticleRecord = {
   coverImageUrl: string | null; publishedAt: string; seoTitle: string | null; seoDescription: string | null; availableLocales: string[];
 };
 const siteUrl = "https://mghalaosimi-web.vercel.app";
-const getArticle = cache((slug: string, locale: string) => getPublishedArticleBySlug(slug, locale));
+const getArticle = getPublicArticleBySlug;
 
 function plainExcerpt(value: string) { return value.replace(/\s+/g, " ").trim().slice(0, 170); }
 
