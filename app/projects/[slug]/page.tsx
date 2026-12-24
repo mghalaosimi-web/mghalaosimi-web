@@ -95,9 +95,26 @@ export default async function ProjectDetail({params,localeOverride}:Props & {loc
   p.readme?'يمثل ملف README في المستودع الوثيقة الأساسية للمشروع، ويعرض نطاقه وتقنياته وحدود التنفيذ.':'لا يتوفر رابط README لهذا السجل حالياً.',
   'تحتاج جاهزية الإنتاج والتوفر التشغيلي والوضع الأمني ونطاق المساهمة إلى تحقق مستقل متى لم تتوفر أدلة صريحة عليها.'
  ];
- const jsonLd=JSON.stringify({'@context':'https://schema.org','@type':'CreativeWork','name':p.name,'description':description,'url':'https://mghalaosimi-web.vercel.app/projects/'+p.slug,'inLanguage':en?'en':'ar','author':{'@type':'Person','name':'Mohammed Ghaleb Alaosimi'},'isPartOf':{'@type':'WebSite','name':'M.GH.AL','url':'https://mghalaosimi-web.vercel.app'}}).replace(/</g,'\\u003c');
+ const siteUrl='https://mghalaosimi-web.vercel.app';
+ const projectPath=(en?'/en':'')+'/projects/'+p.slug;
+ const projectUrl=siteUrl+projectPath;
+ const homeUrl=siteUrl+(en?'/en':'/');
+ const projectsUrl=siteUrl+(en?'/en/projects':'/projects');
+ const jsonLd=JSON.stringify({'@context':'https://schema.org','@graph':[
+  {'@type':'CreativeWork','name':p.name,'description':description,'url':projectUrl,'inLanguage':en?'en':'ar','author':{'@type':'Person','name':'Mohammed Ghaleb Alaosimi'},'isPartOf':{'@type':'WebSite','name':'M.GH.AL','url':siteUrl}},
+  {'@type':'BreadcrumbList','itemListElement':[
+   {'@type':'ListItem','position':1,'name':en?'Home':'الرئيسية','item':homeUrl},
+   {'@type':'ListItem','position':2,'name':en?'Projects':'المشاريع','item':projectsUrl},
+   {'@type':'ListItem','position':3,'name':p.name,'item':projectUrl}
+  ]}
+ ]}).replace(/</g,'\\u003c');
  return <main className="mghal-archive p2-detail" dir={en?'ltr':'rtl'}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd}}/>
+  <nav className="p2-breadcrumbs" aria-label={en?'Breadcrumb':'مسار التنقل'}>
+   <Link href={en?'/en':'/'}>{en?'Home':'الرئيسية'}</Link><span aria-hidden="true">/</span>
+   <Link href={en?'/en/projects':'/projects'}>{en?'Projects':'المشاريع'}</Link><span aria-hidden="true">/</span>
+   <span aria-current="page">{p.name}</span>
+  </nav>
   <section className="mghal-archive-hero"><span className="mghal-eyebrow">M.GH.AL / PROJECT DETAIL</span><h1>{p.name}</h1><p>{description}</p><span className="mghal-status">{en?p.status:p.statusAr}</span>{p.liveUrl&&<a className="p2-live-action" href={p.liveUrl} target="_blank" rel="noreferrer">{en?'Open live project':'فتح النسخة المنشورة'} ↗</a>}{p.url&&<a href={p.url} target="_blank" rel="noreferrer">{en?'GitHub repository':'مستودع GitHub'} ↗</a>}{p.readme&&<a href={p.readme} target="_blank" rel="noreferrer">README ↗</a>}</section>
   <section className="p2-project-gallery" aria-label={en?'Project screenshots':'صور واجهات المشروع'}><h2>{en?'Real project interface and evidence':'واجهات المشروع والأدلة المرئية'}</h2>{gallery.length>0?<div className="p2-gallery-grid">{gallery.map(item=><figure key={item.src}><a href={item.src} target="_blank" rel="noreferrer"><img src={item.src} alt={item.alt} loading="lazy"/></a><figcaption>{item.caption}</figcaption></figure>)}</div>:<p>{en?'No verified public interface screenshots are linked for this project yet.':'لا تتوفر حالياً لقطات واجهة عامة موثقة لهذا المشروع؛ لن نستبدلها بصورة مصطنعة.'}</p>}</section>
   <div className="p2-detail-top"><div><span className="mghal-eyebrow">PROJECT DOCUMENTATION / 08 CHAPTERS</span><h2>{en?'Project technical file':'الملف الهندسي للمشروع'}</h2></div><Link href={p.division === "personal" ? "/projects" : "/organizations"}>{p.division === "personal" ? (en ? "Back to personal projects" : "العودة إلى المشاريع الشخصية") : (en ? "Back to organizations" : "العودة إلى المنظمات")} ↗</Link></div>
