@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const script=readFileSync(new URL('../scripts/capture-accessibility-audit.mjs',import.meta.url),'utf8');
 const docs=readFileSync(new URL('../docs/PUBLIC_ACCESSIBILITY_BASELINE.md',import.meta.url),'utf8');
-for(const route of ['/','/en','/about','/en/about','/projects','/en/projects','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'])assert.ok(script.includes("'"+route+"'"),'Missing route '+route);
+for(const route of ['/','/en','/about','/en/about','/skills','/en/skills','/projects','/en/projects','/labs','/en/labs','/research','/en/research','/credentials','/en/credentials','/photos','/en/photos','/contact','/en/contact','/diaries','/en/diaries','/institutions','/en/institutions','/organizations','/en/organizations','/edunivora','/en/edunivora'])assert.ok(script.includes("'"+route+"'"),'Missing route '+route);
 assert.ok(script.includes("const themes=['dark','light']"));
 assert.ok(script.includes("width:375,height:812")&&script.includes("width:1440,height:900"));
 assert.ok(script.includes("wcag22aa")&&script.includes("axe.run"));
