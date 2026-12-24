@@ -85,7 +85,7 @@ try{
    if(route==='/'&&viewport.name==='mobile-375'){
     try{
      const sitemapResponse=await page.request.get(origin+'/public-sitemap.xml',{timeout:15000});
-     const headers=await sitemapResponse.allHeaders();
+     const headers=sitemapResponse.headers();
      responseHeaderCaptures.push(Promise.resolve({path:'/public-sitemap.xml',resourceType:'probe',status:sitemapResponse.status(),headers:Object.fromEntries(safeResponseHeaderNames.filter(name=>headers[name]!==undefined).map(name=>[name,headers[name]]))}));
     }catch(error){responseHeaderCaptures.push(Promise.resolve({path:'/public-sitemap.xml',resourceType:'probe',status:null,error:String(error).slice(0,300),headers:{}}))}
    }
