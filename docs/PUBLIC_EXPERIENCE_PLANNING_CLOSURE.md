@@ -216,3 +216,37 @@ The earlier closure decision is historical and remains accurate for its original
 - **Live audit:** 50/50 pages fetched successfully under a 50-page crawl cap; Lighthouse 17/20 completed and showed mobile LCP above target on some sampled routes. Full sitemap coverage and INP remain unverified.
 
 **Updated closure decision: PARTIALLY RELEASED; FINAL ACCEPTANCE OPEN.** The public production baseline is live and the EduNivora integration is released. The broader public-experience plan is not declared fully closed while PR #210 has a failing required workflow and manual accessibility/performance evidence remains incomplete. No further production deploy is warranted for this documentation update.
+
+
+## Parallel closure checkpoint — 2026-12-24 20:34 Asia/Aden
+
+This checkpoint records a fresh GitHub read of the current PR heads and workflow evidence. It supersedes any earlier statement that PR #210's quality workflow was still running.
+
+### PR #210 — public route acceptance and accessibility coverage
+- PR: https://github.com/mghalaosimi-web/mghalaosimi-web/pull/210
+- Head branch: `test/public-route-audit-coverage-2026-12-24`
+- Head SHA: `ace82045fac1b570e84695d4177e61e2f5eb7d88`
+- Base: `main` at `74dc1c770db77cccb75c5634773f6a49bd445ed3`
+- Current metadata: open, not merged, mergeable according to GitHub metadata; mergeability alone does not override the required failed check.
+- Quality workflow run [51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749): completed FAILURE. The validate job's steps 1–59 passed; the contact/Labs capture step 53 itself completed, but the final aggregate gate step 60 failed because the acceptance evidence group reported failure.
+- Exact Playwright assertion in the job log: `AssertionError: Contact form must render its error state.` at `scripts/capture-content-matrix.mjs:106`.
+- Projects Center verification run [51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808): SUCCESS.
+- Source inspection confirms `components/ContactForm.tsx` renders the server/API-provided `error.message` directly into a `role="alert"` paragraph after a non-2xx response. The browser test injects a simulated 503 response and then expects the injected message to appear. The log does not include the rendered alert text, so the exact runtime discrepancy is not yet established. Do not weaken the assertion or change application behavior without capturing the actual alert text and confirming the intended contract.
+- The run's asset audit totals were 384 source files, 241 public files, 202 references, 127 resolved, 75 unresolved local references, 114 unreferenced public files and 31 external HTTP references. These are scanner findings, not proof that all unresolved paths are broken or all unreferenced files are deletable. Preserve all assets until each finding is classified.
+- Decision: do not merge PR #210 until the contact-error regression is diagnosed, fixed with a meaningful test, and the required workflow passes on one immutable head SHA.
+
+### PR #204 — bilingual article comments
+- PR: https://github.com/mghalaosimi-web/mghalaosimi-web/pull/204
+- Head branch: `fix/article-comments-localization-2026-12-20`
+- Head SHA: `397036f0162aedcaa82e64a94f33e0f7a2210120`
+- PR base SHA is `1bb974faba9bea39d315b4da29ec4df303fe8371`; current main is `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- Compare `main...fix/article-comments-localization-2026-12-20`: status DIVERGED, 7 commits ahead and 21 commits behind; merge base `1bb974faba9bea39d315b4da29ec4df303fe8371`. GitHub currently reports `mergeable=false`.
+- The four changed files are `.github/workflows/mghal-next-quality.yml`, `public/assets/social-engagement.js`, `scripts/capture-content-matrix.mjs`, and `scripts/test-posts-publishing.mjs`.
+- The last recorded quality and Projects Center runs for the PR head were successful (runs [50670874902](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50670874902) and [50670874843](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50670874843)); these are historical head checks and do not establish compatibility with the current main.
+- Decision: do not merge. Reconcile the branch with current main, resolve the actual merge conflicts without dropping either side's changes, then rerun required checks. No conflict resolution is claimed in this checkpoint.
+
+### Documentation branch and release status
+- Documentation branch `docs/public-experience-closure-2026-12-24` compares cleanly with main: 4 commits ahead, 0 behind; merge base is current main `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- PR #209 remains merged at `74dc1c770db77cccb75c5634773f6a49bd445ed3`; production deployment previously confirmed READY on that SHA.
+- PR #206 is confirmed merged. Earlier text in the execution ledger that labels it open/Draft is historical and must not be read as current status.
+- Overall decision remains **PARTIALLY RELEASED; FINAL ACCEPTANCE OPEN**. Do not claim the full plan is complete. No merge or production deployment is performed by this documentation checkpoint.
