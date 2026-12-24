@@ -23,3 +23,10 @@ html[data-mghal-theme="dark"] .mghal-ip-footer{border-color:rgba(212,175,55,.2);
 html[data-mghal-theme="light"] .mghal-ip-independent{background:#F8FAFC;border-color:#DCE2E8}
 html[data-mghal-theme="dark"] .mghal-ip-independent{background:#111c2b;border-color:rgba(212,175,55,.28)}
 html[data-mghal-theme="dark"] .mghal-ip-independent .mghal-ip-links a{color:#e8edf5}
+
+
+/* WCAG AA contrast for compact labels and muted copy in the light theme. */
+html[data-mghal-theme="light"] .mghal-institution-profile .mghal-ip-kicker,
+html[data-mghal-theme="light"] .mghal-institution-profile .mghal-ip-index{color:#795D28;}
+html[data-mghal-theme="light"] .mghal-institution-profile .mghal-ip-section p{color:#475569;opacity:1;}
+html[data-mghal-theme="light"] .mghal-institution-profile .mghal-ip-footer{color:#52627A;opacity:1;}

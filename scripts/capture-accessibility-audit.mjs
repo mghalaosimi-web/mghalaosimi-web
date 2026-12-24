@@ -14,7 +14,7 @@ if(server){
 }
 const axePath=process.env.AXE_CORE_PATH;
 if(!axePath)throw new Error('AXE_CORE_PATH is required; install axe-core alongside Playwright.');
-const routes=['/','/en','/about','/en/about','/projects','/en/projects','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'];
+const routes=['/','/en','/about','/en/about','/skills','/en/skills','/projects','/en/projects','/labs','/en/labs','/research','/en/research','/credentials','/en/credentials','/photos','/en/photos','/contact','/en/contact','/diaries','/en/diaries','/institutions','/en/institutions','/organizations','/en/organizations','/edunivora','/en/edunivora'];
 const viewports=[{name:'mobile-375',width:375,height:812,isMobile:true,hasTouch:true},{name:'desktop-1440',width:1440,height:900,isMobile:false,hasTouch:false}];
 const themes=['dark','light'];
 const browser=await chromium.launch({headless:true});
@@ -51,7 +51,7 @@ try{
 }finally{await browser.close();server?.kill('SIGTERM')}
 const counts={critical:0,serious:0,moderate:0,minor:0};
 for(const result of results)for(const violation of result.violations)counts[violation.impact||'minor']=(counts[violation.impact||'minor']||0)+1;
-const report={generatedAt:new Date().toISOString(),targetOrigin:origin,sourceCommit:process.env.GITHUB_SHA||null,standard:'axe-core WCAG 2.0/2.1/2.2 A/AA tags',environment:localServer?'local candidate production build; read-only browser audit':'explicitly configured external origin; read-only browser audit',measurements:results.length,violationInstances:counts,results,limitations:['Automated axe results do not replace manual keyboard, screen-reader, zoom, motion or cognitive accessibility review.','This run audits initial route states; open dialogs, menus, search, form validation and dynamic interaction states need dedicated journey checks.','The target is the currently deployed site and may not contain the candidate branch changes.']};
+const report={generatedAt:new Date().toISOString(),targetOrigin:origin,sourceCommit:process.env.GITHUB_SHA||null,standard:'axe-core WCAG 2.0/2.1/2.2 A/AA tags',environment:localServer?'local candidate production build; read-only browser audit':'explicitly configured external origin; read-only browser audit',measurements:results.length,violationInstances:counts,results,limitations:['Automated axe results do not replace manual keyboard, screen-reader, zoom, motion or cognitive accessibility review.','This run audits initial route states; open dialogs, menus, search, form validation and dynamic interaction states need dedicated journey checks.','This audit runs against the local candidate production build; it does not validate the live production deployment.']};
 await mkdir('artifacts',{recursive:true});
 await writeFile('artifacts/accessibility-audit.json',JSON.stringify(report,null,2)+'\n');
 const failed=results.filter(x=>!x.status||x.status>=400||x.error);
