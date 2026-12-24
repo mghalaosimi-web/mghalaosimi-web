@@ -10,6 +10,7 @@ const resourceTypes = new Set([
   'photo', 'skill', 'organization', 'site-profile', 'media',
 ]);
 const localeSet = new Set(['ar', 'en']);
+const localeIndependentResourceTypes = new Set(['media']);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const validEvents = [
@@ -35,6 +36,7 @@ function validate(event) {
   if (typeof resource.id !== 'string' || resource.id.length < 1 || resource.id.length > 128) return false;
   if (typeof resource.slug !== 'string' || resource.slug.length < 1 || resource.slug.length > 120 || !slugPattern.test(resource.slug)) return false;
   if (!Array.isArray(resource.locales) || resource.locales.some(locale => !localeSet.has(locale))) return false;
+  if (resource.locales.length === 0 && !localeIndependentResourceTypes.has(resource.type)) return false;
   if (new Set(resource.locales).size !== resource.locales.length) return false;
   if (Buffer.byteLength(JSON.stringify(event), 'utf8') > 8192) return false;
   return true;
@@ -75,6 +77,19 @@ test('invalid slugs, duplicate locales, non-UTC timestamps and oversized payload
     const event = structuredClone(validEvents[0][1]);
     mutate(event);
     assert.equal(validate(event), false);
+  }
+});
+
+test('empty locale arrays are accepted only for locale-independent media resources', () => {
+  const media = structuredClone(validEvents[2][1]);
+  media.resource.locales = [];
+  assert.equal(validate(media), true, 'media is locale-independent');
+
+  for (const type of ['article', 'diary', 'project', 'credential', 'research', 'photo', 'skill', 'organization', 'site-profile']) {
+    const event = structuredClone(validEvents[0][1]);
+    event.resource.type = type;
+    event.resource.locales = [];
+    assert.equal(validate(event), false, type + ' requires at least one affected locale');
   }
 });
 
