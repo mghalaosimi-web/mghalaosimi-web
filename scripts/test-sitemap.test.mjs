@@ -232,3 +232,30 @@ test('institutions, independent EduNivora and Posts archives use clean bilingual
  assert.ok(!locations.has(base+'/organizations/edunivora'),'legacy EduNivora organization URL redirects and must not be in the sitemap.');
  assert.ok(!locations.has(base+'/en/organizations/edunivora'),'legacy English EduNivora organization URL redirects and must not be in the sitemap.');
 });
+
+
+test('credential detail sitemap URLs use their canonical bilingual route pair',()=>{
+ const credentialBlocks=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match=>match[1]);
+ const credentialUrls=urls.filter(url=>/\/(?:en\/)?credentials\/[a-z0-9-]+$/.test(url));
+ const slugs=new Set(credentialUrls.map(url=>url.split('/').pop()));
+ assert.equal(slugs.size,33,'all 33 credential detail records must be represented');
+ assert.equal(credentialUrls.length,66,'each credential must have Arabic and English canonical URLs');
+ assert.ok(!urls.some(url=>/\/(?:en\/)?certificates\//.test(url)),'legacy certificate detail URLs must not be advertised');
+ for(const slug of slugs){
+  const ar=base+'/credentials/'+slug,en=base+'/en/credentials/'+slug;
+  assert.ok(locations.has(ar),'missing Arabic canonical credential '+slug);
+  assert.ok(locations.has(en),'missing English canonical credential '+slug);
+  for(const route of [ar,en]){
+   const block=credentialBlocks.find(entry=>entry.includes('<loc>'+route+'</loc>'))||'';
+   assert.ok(block.includes('hreflang="ar" href="'+ar+'"'),'missing Arabic alternate '+route);
+   assert.ok(block.includes('hreflang="en" href="'+en+'"'),'missing English alternate '+route);
+   assert.ok(block.includes('hreflang="x-default" href="'+ar+'"'),'missing x-default alternate '+route);
+  }
+ }
+});
+test('robots files are synchronized and expose both curated and dynamic public sitemaps',()=>{
+ const rootRobots=readFileSync(new URL('../robots.txt',import.meta.url),'utf8');
+ assert.equal(rootRobots,robots);
+ assert.ok(robots.includes('Sitemap: '+base+'/sitemap.xml'));
+ assert.ok(robots.includes('Sitemap: '+base+'/public-sitemap.xml'));
+});
