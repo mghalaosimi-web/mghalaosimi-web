@@ -14,7 +14,7 @@ if(server){
 }
 const axePath=process.env.AXE_CORE_PATH;
 if(!axePath)throw new Error('AXE_CORE_PATH is required; install axe-core alongside Playwright.');
-const routes=['/','/en','/about','/en/about','/projects','/en/projects','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'];
+const routes=['/','/en','/about','/en/about','/skills','/en/skills','/projects','/en/projects','/labs','/en/labs','/research','/en/research','/credentials','/en/credentials','/photos','/en/photos','/contact','/en/contact','/diaries','/en/diaries','/institutions','/en/institutions','/organizations','/en/organizations','/edunivora','/en/edunivora'];
 const viewports=[{name:'mobile-375',width:375,height:812,isMobile:true,hasTouch:true},{name:'desktop-1440',width:1440,height:900,isMobile:false,hasTouch:false}];
 const themes=['dark','light'];
 const browser=await chromium.launch({headless:true});
