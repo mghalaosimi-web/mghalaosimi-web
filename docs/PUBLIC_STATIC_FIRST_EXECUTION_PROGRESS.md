@@ -34,6 +34,10 @@ Run 51656600732 completed the targeted public responsive matrix: 280 route scree
 
 Production fetches of 7 homepage-linked stylesheets and 12 directly linked JavaScript chunks: 19/19 HTTP 200; 5 Next CSS + 12 JS hashed assets were public one-year immutable (18 Vercel HIT, one polyfills MISS); 2 project CSS files were public revalidation/HIT. No font-file URLs were discovered in the sampled CSS. Lazy route chunks, fonts via other loading paths, media and third-party resources remain unverified.
 
+## Existing query-plan evidence
+
+Prior read-only Neon audit (2026-12-21): diary list 0.624 ms (19 rows; lifecycle subquery 19 loops), detail 0.050 ms (one row), audit_logs 0 rows. No index/schema change recommended from this small snapshot; it is not current production query telemetry.
+
 ## Additional CI evidence
 
 Workflow run 51656600732 emitted performance artifact 17796249416, axe artifact 17797725348 and bundle inventory artifact 17797570194. The browser sample reports 52/52 HTTP 200 and zero horizontal overflow; axe reports 104 initial-state scans with zero violation instances. The bundle inventory reports 54 chunks / 1,293,411 bytes across 36 route entries. This does not close manual accessibility, interaction INP, field CWV, repeated cache or query-telemetry gates.

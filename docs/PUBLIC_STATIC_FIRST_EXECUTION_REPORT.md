@@ -56,22 +56,26 @@ Audit workflow run 51656600732 produced performance artifact 17796249416, axe ar
 
 Quality workflow run 51656600732 completed the targeted bilingual responsive matrix: 280 route screenshots and 20 Labs modal screenshots across 14 routes × 2 locales × 2 themes × 5 viewports (320, 375, 768, 1024 and 1440 widths). Artifact 17797771901. Additional public UI evidence: About V2 artifact 17798076154; Organizations artifact 17798555283; Certificates artifact 17798351223; Diaries artifact 17796909170. The run's job log reports these capture groups passed. This is visual/responsive evidence, not a complete manual WCAG review.
 
-## 8. SEO and PWA evidence
+## 8. Existing Neon query-plan evidence
+
+The prior read-only Neon PostgreSQL 17 audit (2026-12-21) measured diary list 0.624 ms for 19 rows and diary detail 0.050 ms for one row. The correlated lifecycle lookup ran 19 times on the list; audit_logs contained zero rows. This is a growth risk, but the source audit does not justify a schema/index change from the small snapshot. No DB schema, index or data changes were performed.
+
+## 9. SEO and PWA evidence
 
 Read-only production probes confirmed robots.txt HTTP 200 (disallow /admin and /api; both sitemap URLs), sitemap.xml HTTP 200 (113 loc URLs, 240 hreflang links: 80 each ar/en/x-default), public-sitemap.xml HTTP 200 (19 loc URLs), manifest.json HTTP 200 and linked from homepage, and sw.js HTTP 200 with mghal-pwa-v7, network-first navigation and stale-while-revalidate static assets. Homepage canonical/hreflang and Arabic lang/dir were verified; sampled English pages were LTR. This does not close complete route metadata or service-worker-on/off verification.
 
-## 9. Homepage-linked asset header evidence
+## 10. Homepage-linked asset header evidence
 
 Read-only production fetches of 7 homepage-linked CSS files and 12 JS chunks returned 19/19 HTTP 200; hashed Next CSS/JS used public one-year immutable caching (18 HIT, 1 MISS), while two project CSS files used public revalidation and were HIT. No font URLs were discovered in the sampled CSS. This does not close route-specific lazy assets, full font/media or third-party inventory.
 
-## 10. Phase status
+## 11. Phase status
 
 Phase 0 remains open. Phases 1–5 have not been accepted as complete. Cache design and invalidation contract PRs remain draft. No shared public data cache or end-to-end invalidation was established. No API/DB optimization claim is made.
 
-## 11. Safety and release
+## 12. Safety and release
 
 No admin Worker changes, production secret changes, Neon schema/migration/data changes, DNS changes, account permission changes, or new paid resources. Production was inspected read-only; no deploy, alias promotion, or rollback was executed.
 
-## 12. CI
+## 13. CI
 
 Audit-branch quality runs were in progress at the snapshot, including run IDs `51656363662`, `51656377228`, `51656491926`, `51656513831`, and `51656600732`. A separate Projects Center verification run `51656600784` completed successfully; this is not a substitute for the Static-First quality workflow. Pending runs are not reported as passing.

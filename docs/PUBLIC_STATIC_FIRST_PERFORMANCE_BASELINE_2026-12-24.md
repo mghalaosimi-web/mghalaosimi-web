@@ -157,7 +157,18 @@ A read-only asset follow-up fetched the 7 stylesheets linked by the production h
 
 The seven sampled CSS files contained no font-file `url(...woff/ttf/otf...)` references. This is evidence for the homepage-linked stylesheet/chunk set only; route-specific lazy chunks, fonts loaded through other mechanisms, media, third-party assets and all other page-specific resources still need inventory. The 1 MISS was the polyfills chunk during this read; it is not a failure, but confirms cache warmness varies by asset.
 
-### 2.11 Production evidence still missing
+### 2.12 Existing read-only Neon query-plan evidence (not a new production measurement)
+
+The repository's prior audit `docs/PUBLIC_DATABASE_QUERY_PLAN_AUDIT.md` records a read-only Neon PostgreSQL 17 inspection on 2026-12-21:
+
+| Query | Rows | Observed plan | Single-run execution |
+|---|---:|---|---:|
+| Diary archive/story feed (limit 50) | 19 | `idx_daily_posts_created_at`; correlated lifecycle subplan executed 19 times; `audit_logs` sequential scan returned 0 rows each loop | 0.624 ms |
+| Diary detail by slug | 1 | `daily_posts_slug_key`; lifecycle subplan executed once | 0.050 ms |
+
+At that snapshot `daily_posts` had 19 rows and `audit_logs` had 0 rows. The correlated lifecycle scan is a growth risk, but this single small-data observation does not justify a query/schema/index change. The prior audit explicitly recommends re-measurement after meaningful diary/audit growth and no index addition from the 19-row snapshot alone. This is historical source-backed telemetry, not current live query instrumentation or a p95/p99 benchmark. No Neon schema/data/index change was performed.
+
+### 2.13 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|
@@ -171,7 +182,8 @@ The seven sampled CSS files contained no font-file `url(...woff/ttf/otf...)` ref
 | Cache-Control / Vary / Age / CDN cache hit | Partially measured | 253 response samples in the earlier capture plus independent sitemap/static probes; newer browser run also verifies the sitemap probe; see section 2.4 |
 | Service worker on/off comparison | Not measured | Capture does not report SW state |
 | Production HTML/RSC/API payload inventory | Partial | Resource transfer totals only; no response-body capture |
-| Production Neon query count/duration | Not measured | No authorized production query telemetry |
+| Diary query-plan sample | 0.624 ms list / 0.050 ms detail (single 2026-12-21 observation) | Historical read-only Neon audit; not current load telemetry |
+| Production-wide Neon query count/duration | Not measured | No current authorized request-level query telemetry |
 | Repeated cold/warm samples and p75/p95 confidence | Not measured | One CI pass per route/viewport |
 | Interactive-state accessibility and manual WCAG review | Not measured | Initial-state axe only |
 
