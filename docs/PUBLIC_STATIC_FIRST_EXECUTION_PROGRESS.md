@@ -26,6 +26,10 @@ ChatGPT does not expose a delegated multi-agent execution primitive in this sess
 - Audit commits include `8653b925004866f1929a83934f13ffc4b4963111`, `e5e4e37899066cacec12db174171c6bc90a81627`, `c71f9d7ac867fb539af85f71db8540f9cbf80997`, `4634167bbf451bc16c1acc01eea2bf799db6948b`, `ee7a7626a6c42862e6e5be8484cb8c7353081d6f`, `2775a68592f28722f126a0cb6cb9f2a7de2a34eb`, `500a3293a66462f39aff6ceec8f8d3d626478f46`, `ca11356a3b5412ad13c27313ed81ecb77fe73b4b`.
 - The corrected automated sitemap probe uses Playwright `APIResponse.headers()`; its latest workflow validation was still in progress at the snapshot.
 
+## Additional CI evidence
+
+Workflow run 51656600732 emitted performance artifact 17796249416, axe artifact 17797725348 and bundle inventory artifact 17797570194. The browser sample reports 52/52 HTTP 200 and zero horizontal overflow; axe reports 104 initial-state scans with zero violation instances. The bundle inventory reports 54 chunks / 1,293,411 bytes across 36 route entries. This does not close manual accessibility, interaction INP, field CWV, repeated cache or query-telemetry gates.
+
 ## Next actions
 
 1. Wait for the latest audit-branch quality workflow and inspect every job result.

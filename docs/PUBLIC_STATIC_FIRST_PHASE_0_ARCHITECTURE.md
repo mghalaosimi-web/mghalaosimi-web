@@ -60,3 +60,7 @@ flowchart TD
 - The first automated sitemap probe used APIResponse.allHeaders() and recorded a TypeError; the branch now uses APIResponse.headers() with a contract assertion. Rerun validation is pending.
 - Full browser waterfalls, INP/CrUX, service-worker-on comparison, server/Neon query telemetry, complete static CSS/JS/font header inventory, repeated cold/warm samples, and manual interactive accessibility remain unmeasured.
 - middleware.ts rewrites most /en/* paths to unprefixed App Router routes and sets portfolio-locale; root layout then reads that cookie. This is the current shared-shell static-rendering blocker.
+
+## 7. Latest audit workflow evidence
+
+Workflow run 51656600732 produced performance artifact 17796249416, accessibility artifact 17797725348, and bundle inventory artifact 17797570194. The measured origin was the public production alias. The performance sample has 52/52 HTTP 200 route/viewport observations; LCP median 276 ms (max 620 ms), CLS median 0 (max 0.0890). The 104 initial-state axe scans report zero violation instances. The build inventory reports 54 chunks / 1,293,411 bytes across 36 route entries. These remain single-run lab/candidate-build observations, not field Core Web Vitals or manual accessibility certification. Phase 0 remains open.

@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Source commit:** `aa7798a8453602d7efbfd8345ecd84e9e160fc97`  
 **Production URL:** https://mghalaosimi-web.vercel.app  
-**Status:** SOURCE BASELINE + LOCAL LAB + PRODUCTION BROWSER BASELINES CAPTURED; FIELD / CACHE / DB TELEMETRY INCOMPLETE
+**Status:** SOURCE BASELINE + LOCAL LAB + MULTIPLE PRODUCTION BROWSER / AXE / CACHE SAMPLES CAPTURED; FIELD / QUERY / MANUAL ACCESSIBILITY EVIDENCE INCOMPLETE
 
 ## 1. Production and deployment identity
 
@@ -96,7 +96,33 @@ The sitemap source declares public max-age=300, s-maxage=300 and stale-while-rev
 
 This confirms a clean safety boundary in the observed sample: page HTML is private/no-store, visitor and interaction API responses are no-store, while optimized images and selected static assets use public revalidation/edge caching. It also confirms the Static-First gap: **0 of the 52 App Router document observations were Vercel cache hits**.
 
-### 2.5 Production evidence still missing
+### 2.5 Latest audit-branch production browser and build inventory
+
+A subsequent audit workflow (run **51656600732**) produced:
+- Performance artifact **17796249416**, generated 2026-12-24T19:59:57Z. The runner source is preview merge commit `baa308fbbddc49029c8987dc80afdaa7919de408` (PR #215 head `ca11356a3b5412ad13c27313ed81ecb77fe73b4b` merged into main `aa7798a8453602d7efbfd8345ecd84e9e160fc97`). The tested origin remains the explicit public production alias, not localhost.
+- Accessibility artifact **17797725348**, generated 2026-12-24T19:57:28Z, 104 initial-state axe scans.
+- Client bundle inventory artifact **17797570194**, generated 2026-12-24T19:54:58Z, same preview merge source commit.
+
+Production browser results (52 observations; same 26 localized paths × 2 viewports):
+
+| Metric | Median | Minimum | Maximum |
+|---|---:|---:|---:|
+| Browser elapsed to completed capture | 2,767.5 ms | 2,696 ms | 3,359 ms |
+| DOMContentLoaded | 208.8 ms | 114.4 ms | 767.5 ms |
+| Load event | 256.1 ms | 175.8 ms | 767.9 ms |
+| LCP observer | 276 ms | 164 ms | 620 ms |
+| CLS | 0 | 0 | 0.0890 |
+| Same-origin transferred bytes | 275,184.5 | 228,729 | 1,216,974 |
+| JavaScript transferred bytes | 160,139 | 141,467 | 192,045 |
+| CSS transferred bytes | 83,739 | 81,364 | 95,794 |
+
+All 52 route/viewport observations returned HTTP 200 with no recorded navigation errors or horizontal overflow. Browser `responseStart` is not treated as pure server TTFB. This remains a single-run browser lab sample with HTTP cache disabled and bounded LCP observation; INP, CrUX, repeated cold/warm distributions and server/Neon query timings remain unavailable.
+
+The matching axe artifact contains 104 scans (26 route paths × 2 themes × 2 viewports across the localized route set); all returned HTTP 200, no scan errors, and zero critical/serious/moderate/minor violation instances. This is initial-state automated evidence only, not a WCAG 2.2 AA conformance claim.
+
+The build bundle inventory reports 54 JavaScript chunk files totaling 1,293,411 bytes across 36 route entries. Largest individual chunks include framework (182,717 bytes), chunk 1255 (174,134 bytes), chunk 4bd1b696 (173,020 bytes), main (137,677 bytes), and Labs page (137,187 bytes). These are emitted chunk file sizes, not the sum transferred for one route; the browser's median JS transfer was 160,139 bytes. The inventory is a candidate build observation, not evidence that all chunks load on every route.
+
+### 2.6 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|
@@ -106,7 +132,7 @@ This confirms a clean safety boundary in the observed sample: page HTML is priva
 | Production axe initial-state scan | 104 scans, zero reported violations | Artifact 17796096550 |
 | INP / CrUX field data | Not measured | No representative interaction/field dataset |
 | DNS/TLS/connect/request waterfall | Not measured | Script records responseStart but not phase breakdown |
-| Cache-Control / Vary / Age / CDN cache hit | Partially measured | 252 successful response samples plus independent sitemap/static probes; see section 2.4 |
+| Cache-Control / Vary / Age / CDN cache hit | Partially measured | 253 response samples in the earlier capture plus independent sitemap/static probes; newer browser run also verifies the sitemap probe; see section 2.4 |
 | Service worker on/off comparison | Not measured | Capture does not report SW state |
 | Production HTML/RSC/API payload inventory | Partial | Resource transfer totals only; no response-body capture |
 | Production Neon query count/duration | Not measured | No authorized production query telemetry |

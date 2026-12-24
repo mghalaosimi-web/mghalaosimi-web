@@ -27,6 +27,13 @@ Production application SHA: `aa7798a8453602d7efbfd8345ecd84e9e160fc97`
 
 See `PUBLIC_STATIC_FIRST_PERFORMANCE_BASELINE_2026-12-24.md`, `PUBLIC_STATIC_FIRST_ROUTE_DATA_MATRIX.md`, and `PUBLIC_STATIC_FIRST_PHASE_0_ARCHITECTURE.md` for methodology and limitations.
 
+## Additional current evidence (workflow run 51656600732)
+
+- Performance artifact 17796249416: 52/52 HTTP 200, no recorded navigation errors/horizontal overflow; LCP median 276 ms / max 620 ms; CLS median 0 / max 0.0890; median same-origin transfer 275,184.5 bytes, median JS 160,139 bytes, median CSS 83,739 bytes.
+- Accessibility artifact 17797725348: 104 initial-state scans, zero reported violation instances.
+- Bundle artifact 17797570194: 54 chunks / 1,293,411 bytes across 36 route entries. This is build inventory, not per-route transferred bytes.
+- These artifacts were generated from preview merge commit baa308fbbddc49029c8987dc80afdaa7919de408 (PR #215 head ca11356a3b5412ad13c27313ed81ecb77fe73b4b + main aa7798a8453602d7efbfd8345ecd84e9e160fc97), while browser origin was the public production alias.
+
 ## Current PR state
 
 - #214 — open, draft; public data cache design.
