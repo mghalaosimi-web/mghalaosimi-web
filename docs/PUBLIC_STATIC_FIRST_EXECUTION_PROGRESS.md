@@ -1,0 +1,37 @@
+# Public Static-First Execution Progress
+
+Last updated: 2026-12-24 UTC  
+Scope: public website repository only. No admin Worker, production secrets, Neon schema/data, DNS, account permissions, or paid resources touched.
+
+## Team workstreams
+
+ChatGPT does not expose a delegated multi-agent execution primitive in this session. The work was therefore coordinated as independent tool-driven workstreams, not represented as seven autonomous agents. GitHub, Vercel read-only inspection, Playwright CI artifacts and repository file/PR operations were used where available.
+
+| Workstream | Work performed | Current result |
+|---|---|---|
+| Architecture / Phase 0 | Inspected root layout, locale middleware, route/data sources, production route responses, cache headers, existing CI artifacts | Partial evidence captured; Phase 0 remains open |
+| Static rendering / frontend | Traced root locale-cookie dependency and middleware rewrite behavior | No risky static-rendering code change made before Phase 0 gate |
+| Data architecture / cache | Reviewed existing public data access design in PR #214 and current no-store API boundary | Design review only; no shared cache implementation |
+| Publish invalidation | Reviewed contract scope in PR #216 | Contract only; sender/admin integration not attempted |
+| API / performance | Collected production document/API/image header samples and identified missing query telemetry | Partial baseline; no Neon schema/query changes |
+| QA / accessibility | Inspected production Playwright and axe workflow artifacts | 52 route/viewport HTTP observations; 104 initial-state axe scans; manual interactive audit outstanding |
+| Integration / release | Inspected main, PR heads, workflows, production deployment identity | No merge/release/deployment performed |
+
+## Key evidence and commits
+
+- Existing production deployment: `dpl_CHr8MSn91zB11qAGEeFDAshppTxh`, deployed app SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97`.
+- Production Playwright route sample: run `51653169374`, artifact `17795981363`; 26 localized route paths × 2 viewports = 52 observations, all HTTP 200, no recorded browser errors or horizontal overflow.
+- Production axe sample: artifact `17796096550`; 104 initial-state scans across routes/locales/themes/viewports, zero reported violation instances.
+- Production header capture: run `51655029639`, artifact `17796294252`; 52 HTML, 119 API, 81 optimized-image samples.
+- Audit commits include `8653b925004866f1929a83934f13ffc4b4963111`, `e5e4e37899066cacec12db174171c6bc90a81627`, `c71f9d7ac867fb539af85f71db8540f9cbf80997`, `4634167bbf451bc16c1acc01eea2bf799db6948b`, `ee7a7626a6c42862e6e5be8484cb8c7353081d6f`, `2775a68592f28722f126a0cb6cb9f2a7de2a34eb`, `500a3293a66462f39aff6ceec8f8d3d626478f46`, `ca11356a3b5412ad13c27313ed81ecb77fe73b4b`.
+- The corrected automated sitemap probe uses Playwright `APIResponse.headers()`; its latest workflow validation was still in progress at the snapshot.
+
+## Next actions
+
+1. Wait for the latest audit-branch quality workflow and inspect every job result.
+2. Complete resource header/waterfall capture and cold/warm cache tests.
+3. Complete service-worker comparison and manual keyboard/screen-reader/zoom/interaction accessibility checks.
+4. Complete route-to-data transitive tracing and document evidence gaps where production telemetry is unavailable.
+5. Only after Phase 0 exit review, begin the Phase 1 implementation PR.
+6. Keep Phase 2 and Phase 3 implementation separate and enforce public/private data and sender-authentication boundaries.
+7. Do not merge or deploy while CI is pending or while a gate is open.
