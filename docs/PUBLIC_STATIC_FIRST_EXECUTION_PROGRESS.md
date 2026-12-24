@@ -67,3 +67,21 @@ Workflow run 51656600732 emitted performance artifact 17796249416, axe artifact 
 5. Only after Phase 0 exit review, begin the Phase 1 implementation PR.
 6. Keep Phase 2 and Phase 3 implementation separate and enforce public/private data and sender-authentication boundaries.
 7. Do not merge or deploy while CI is pending or while a gate is open.
+
+
+## Execution update — 2026-12-25
+
+### Mainline changes now merged
+- PR #219: bounded server-only shared read models for published articles and diary archive/detail reads, five-minute revalidation, normalized cache keys/tags and strict database-unavailable behavior.
+- PR #220: CDN cache headers for exactly seven public catalog GET resources, with `s-maxage=300`; visitor, auth, comments/reactions, media lifecycle, admin, health and write paths remain outside this allow-list.
+- PR #223: local organization logo assets replace remote raw-GitHub logo URLs.
+- PR #217/#218/#221: bilingual SEO/sitemap reconciliation, publish-event locale/UTC validation and Labs hydration correction.
+
+### Verification and deployment state
+- PR #223 exact-head quality run `51679753633` passed.
+- Main post-merge quality runs `51681127469` (commit `883b7f7`) and `51682145821` (commit `1370aa1`) remain in progress at this update.
+- Vercel production history reports deployment `dpl_2yo8hosUnHarbeFpBFPpcndJFaRq` READY at SHA `e266e94f876e0dcf488870099f719eff496bba2f`. No production deployment was found for current main SHA `1370aa1`; do not claim the new code is live.
+- No manual deployment, promotion, rollback, paid resource, admin Worker, DNS, secret, or production database/schema/data change was made.
+
+### Phase status
+Phase 0 remains open pending complete transitive route/data/resource tracing, repeated cold/warm cache verification, service-worker comparison, manual interactive accessibility, representative INP/field CWV determination and safe current query evidence. Phase 1 remains gated. Phase 2 is partially implemented on main but needs production and isolation verification. Phase 3 is contract-only without an operational sender/receiver. Phase 4 remains evidence gathering; Phase 5 rollout is not started.
