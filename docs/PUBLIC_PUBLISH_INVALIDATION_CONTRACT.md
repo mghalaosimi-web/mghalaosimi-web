@@ -68,7 +68,7 @@ Rules:
 - `occurredAt` is UTC ISO-8601 and must fall inside a short acceptance window (recommended ±5 minutes).
 - `action` must be one of the exact lifecycle values in the contract fixture.
 - `resource.type` must be allow-listed; IDs and slugs are validated as data, never interpolated into SQL or arbitrary paths.
-- `locales` is a unique subset of `ar` and `en`; empty locale arrays are allowed only for locale-independent families.
+- `locales` is a unique subset of `ar` and `en`; empty locale arrays are allowed only for explicitly locale-independent families. In v1, `media` is the only locale-independent resource type; article, diary, project, credential, research, photo, skill, organization and site-profile events must include at least one affected locale.
 - No content body, private metadata, user data, arbitrary tags, arbitrary route paths, raw SQL, credentials or media bytes are accepted.
 - Payload size limit: 8 KiB. Reject unknown schema versions and unknown fields.
 - Public visibility must be explicit. A hide/unpublish/archive/delete event must invalidate even if the current visibility is private or absent.
