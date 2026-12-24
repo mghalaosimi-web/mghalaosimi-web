@@ -145,7 +145,19 @@ The production build from PR #215 preview merge candidate a7e1324e0a2fc628e398a4
 
 Read-only Vercel fetches verified `robots.txt` HTTP 200 (disallows /admin and /api; advertises both sitemaps), `sitemap.xml` HTTP 200 with 113 loc entries and 240 hreflang links (80 ar/en/x-default each; public revalidation and Vercel HIT), `public-sitemap.xml` HTTP 200 with 19 loc entries (public max-age=300 and HIT), `manifest.json` HTTP 200 and linked by homepage HTML, and `sw.js` HTTP 200 (public revalidation and HIT). Homepage canonical/hreflang and Arabic lang/dir were verified; sampled English routes reported LTR/English. The service worker script uses network-first navigation and stale-while-revalidate for static assets/search index. These are endpoint probes only; browser SW control state, SW-on/off behavior, and every route's canonical/hreflang remain unverified.
 
-### 2.9 Production evidence still missing
+### 2.10 Homepage CSS/JavaScript static-asset header sample
+
+A read-only asset follow-up fetched the 7 stylesheets linked by the production homepage and its 12 directly linked JavaScript chunks:
+
+| Asset class | Samples | Status | Cache policy / provider result |
+|---|---:|---:|---|
+| Hashed Next.js CSS | 5 | 5 × HTTP 200 | `public, max-age=31536000, immutable`; 5 × Vercel HIT |
+| Project CSS | 2 | 2 × HTTP 200 | `public, max-age=0, must-revalidate`; 2 × Vercel HIT |
+| Hashed Next.js JavaScript | 12 | 12 × HTTP 200 | `public, max-age=31536000, immutable`; 11 × Vercel HIT, 1 × Vercel MISS |
+
+The seven sampled CSS files contained no font-file `url(...woff/ttf/otf...)` references. This is evidence for the homepage-linked stylesheet/chunk set only; route-specific lazy chunks, fonts loaded through other mechanisms, media, third-party assets and all other page-specific resources still need inventory. The 1 MISS was the polyfills chunk during this read; it is not a failure, but confirms cache warmness varies by asset.
+
+### 2.11 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|
@@ -154,6 +166,7 @@ Read-only Vercel fetches verified `robots.txt` HTTP 200 (disallows /admin and /a
 | Production LCP / CLS browser lab sample | Captured | 52 observations; one pass only |
 | Production axe initial-state scan | 104 scans, zero reported violations | Artifact 17796096550 |
 | INP / CrUX field data | Not measured | No representative interaction/field dataset |
+| Homepage-linked CSS/JS response headers | 19/19 HTTP 200; 18 HIT, 1 MISS | 7 CSS + 12 JS; see section 2.10 |
 | DNS/TLS/connect/request waterfall | Not measured | Script records responseStart but not phase breakdown |
 | Cache-Control / Vary / Age / CDN cache hit | Partially measured | 253 response samples in the earlier capture plus independent sitemap/static probes; newer browser run also verifies the sitemap probe; see section 2.4 |
 | Service worker on/off comparison | Not measured | Capture does not report SW state |

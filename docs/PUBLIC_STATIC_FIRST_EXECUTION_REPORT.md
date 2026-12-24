@@ -60,14 +60,18 @@ Quality workflow run 51656600732 completed the targeted bilingual responsive mat
 
 Read-only production probes confirmed robots.txt HTTP 200 (disallow /admin and /api; both sitemap URLs), sitemap.xml HTTP 200 (113 loc URLs, 240 hreflang links: 80 each ar/en/x-default), public-sitemap.xml HTTP 200 (19 loc URLs), manifest.json HTTP 200 and linked from homepage, and sw.js HTTP 200 with mghal-pwa-v7, network-first navigation and stale-while-revalidate static assets. Homepage canonical/hreflang and Arabic lang/dir were verified; sampled English pages were LTR. This does not close complete route metadata or service-worker-on/off verification.
 
-## 9. Phase status
+## 9. Homepage-linked asset header evidence
+
+Read-only production fetches of 7 homepage-linked CSS files and 12 JS chunks returned 19/19 HTTP 200; hashed Next CSS/JS used public one-year immutable caching (18 HIT, 1 MISS), while two project CSS files used public revalidation and were HIT. No font URLs were discovered in the sampled CSS. This does not close route-specific lazy assets, full font/media or third-party inventory.
+
+## 10. Phase status
 
 Phase 0 remains open. Phases 1–5 have not been accepted as complete. Cache design and invalidation contract PRs remain draft. No shared public data cache or end-to-end invalidation was established. No API/DB optimization claim is made.
 
-## 10. Safety and release
+## 11. Safety and release
 
 No admin Worker changes, production secret changes, Neon schema/migration/data changes, DNS changes, account permission changes, or new paid resources. Production was inspected read-only; no deploy, alias promotion, or rollback was executed.
 
-## 11. CI
+## 12. CI
 
 Audit-branch quality runs were in progress at the snapshot, including run IDs `51656363662`, `51656377228`, `51656491926`, `51656513831`, and `51656600732`. A separate Projects Center verification run `51656600784` completed successfully; this is not a substitute for the Static-First quality workflow. Pending runs are not reported as passing.

@@ -46,6 +46,10 @@ The Next.js 15.5.29 acceptance build (workflow run 51658180922 / artifact 177983
 
 Quality workflow run 51656600732 completed successfully and recorded 280 public route screenshots plus 20 Labs modal screenshots across 14 routes × 2 locales × 2 themes × 5 viewports. Screenshot artifact 17797771901 (299,411,931 bytes). Separate public acceptance artifacts: About V2 17798076154, Organizations 17798555283, Certificates 17798351223 and Diaries 17796909170. These do not close manual screen-reader/keyboard/zoom and full transitive route/data tracing.
 
+## Homepage-linked asset header evidence
+
+Read-only fetches of the homepage's 7 stylesheets and 12 directly linked JavaScript chunks returned 19/19 HTTP 200. Five hashed Next CSS files and twelve hashed JS chunks use public one-year immutable caching; 18 were Vercel HIT and one polyfills chunk was MISS. Two project CSS files use public revalidation and both were HIT. No font-file URLs were found in these seven CSS bodies. This does not cover lazy route chunks, all fonts, media or third-party assets.
+
 ## Current PR state
 
 - #214 — open, draft; public data cache design.

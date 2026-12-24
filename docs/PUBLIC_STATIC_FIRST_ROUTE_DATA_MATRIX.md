@@ -142,6 +142,18 @@ Read-only Vercel HTTP fetches on 2026-12-24 verified:
 
 These probes establish the observed current SEO/PWA endpoint behavior only. They do not replace full per-route canonical/hreflang checks, sitemap-to-route reconciliation, service-worker-controlled browser tests, or search-engine indexing verification.
 
+### 2.10 Homepage CSS/JavaScript static-asset header sample
+
+A read-only asset follow-up fetched the 7 stylesheets linked by the production homepage and its 12 directly linked JavaScript chunks:
+
+| Asset class | Samples | Status | Cache policy / provider result |
+|---|---:|---:|---|
+| Hashed Next.js CSS | 5 | 5 × HTTP 200 | `public, max-age=31536000, immutable`; 5 × Vercel HIT |
+| Project CSS | 2 | 2 × HTTP 200 | `public, max-age=0, must-revalidate`; 2 × Vercel HIT |
+| Hashed Next.js JavaScript | 12 | 12 × HTTP 200 | `public, max-age=31536000, immutable`; 11 × Vercel HIT, 1 × Vercel MISS |
+
+The seven sampled CSS files contained no font-file `url(...woff/ttf/otf...)` references. This is evidence for the homepage-linked stylesheet/chunk set only; route-specific lazy chunks, fonts loaded through other mechanisms, media, third-party assets and all other page-specific resources still need inventory. The 1 MISS was the polyfills chunk during this read; it is not a failure, but confirms cache warmness varies by asset.
+
 ## 6. Unresolved Phase 0 work
 
 - Inspect all 28 route entries and every imported Server/Client Component transitively; identify all `fetch`, DB, API, external provider, cookie, header, search-param and cache call sites.
