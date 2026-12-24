@@ -62,3 +62,11 @@ const preserved=['about/page.tsx','skills/page.tsx','projects/page.tsx','labs/pa
 for(const route of preserved)assert.ok(existsSync(new URL('../app/'+route,import.meta.url)),'Protected route must remain present: '+route);
 
 console.log('Structured-data tests passed: unified Person/ProfilePage/WebSite graph, name variants, verified profiles, academic affiliation, and authentic portrait previews.');
+
+const projectDetail=readFileSync(new URL('../app/projects/[slug]/page.tsx',import.meta.url),'utf8');
+const projectStyles=readFileSync(new URL('../app/projects/projects-v2.css',import.meta.url),'utf8');
+assert.ok(projectDetail.includes("'@type':'BreadcrumbList'"),'Project detail JSON-LD must expose a named BreadcrumbList.');
+assert.ok(projectDetail.includes("'name':en?'Home':'الرئيسية'") || projectDetail.includes("'name':en?'Home':'الرئيسية'") || projectDetail.includes("name':en?'Home':'الرئيسية'"),'Project breadcrumb must name the localized home item.');
+assert.ok(projectDetail.includes('className="p2-breadcrumbs"') && projectDetail.includes('aria-current="page"'),'Project detail must render the breadcrumb represented by structured data.');
+assert.ok(projectDetail.includes("const projectPath=(en?'/en':'')+'/projects/'+p.slug"),'Project structured data must use the localized canonical project URL.');
+assert.ok(projectStyles.includes('.p2-detail .p2-breadcrumbs'),'Project breadcrumbs must have responsive site styling.');

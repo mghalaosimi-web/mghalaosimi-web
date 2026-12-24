@@ -221,3 +221,8 @@ html[data-mghal-theme="light"] .projects-v2 .p2-account-heading h2{color:#0F2958
 html[data-mghal-theme="light"] .projects-v2 .p2-organization-index{background:#F8FAFC;border-color:#DCE2E8}
 html[data-mghal-theme="light"] .projects-v2 .p2-organization-index-card{background:#fff;border-color:#DCE2E8}
 @media(max-width:680px){.projects-v2 .p2-organization-index-heading{align-items:flex-start;flex-direction:column}.projects-v2 .p2-organization-index-grid{grid-template-columns:1fr}.projects-v2 .p2-account-links{gap:7px}.projects-v2 .p2-account-links>a{flex:1 1 100%;justify-content:flex-start}}
+
+.p2-detail .p2-breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 18px;padding:0;color:var(--mghal-color-muted);font-size:12px;line-height:1.8}
+.p2-detail .p2-breadcrumbs a{color:var(--mghal-color-focus);text-decoration:none}
+.p2-detail .p2-breadcrumbs a:hover{text-decoration:underline}
+.p2-detail .p2-breadcrumbs [aria-current="page"]{color:var(--mghal-color-text);font-weight:700}
