@@ -4,6 +4,8 @@ import { unstable_cache } from "next/cache";
 import {
   getPublishedArticlesStrict,
   getPublishedArticleBySlugStrict,
+  getDailyPostsStrict,
+  getDailyPostBySlugStrict,
 } from "../mghal-api-runtime.mjs";
 
 const PUBLIC_ARTICLE_CACHE_SECONDS = 300;
@@ -78,6 +80,51 @@ export async function getPublicArticleBySlug(slug: unknown, locale: unknown = "a
         `${PUBLIC_ARTICLE_LIST_TAG}:${safeLocale}`,
         `public:article:${safeSlug}:${safeLocale}`,
       ],
+    },
+  );
+  try {
+    return await cachedRead();
+  } catch (error) {
+    if (isDatabaseUnavailable(error)) return null;
+    throw error;
+  }
+}
+
+const PUBLIC_DIARY_CACHE_SECONDS = 300;
+const PUBLIC_DIARY_LIST_TAG = "public:diaries";
+
+/**
+ * Shared public diary archive read model. The source query excludes archived
+ * entries using the latest archive/restore audit action before caching.
+ */
+export async function listPublicDiaries(limit: unknown = 50) {
+  const parsed = Number(limit);
+  const safeLimit = Number.isFinite(parsed) ? Math.max(1, Math.min(50, Math.trunc(parsed))) : 50;
+  const cachedRead = unstable_cache(
+    () => getDailyPostsStrict(safeLimit),
+    ["mghal-public-data-v1", "diaries", "list", String(safeLimit)],
+    {
+      revalidate: PUBLIC_DIARY_CACHE_SECONDS,
+      tags: [PUBLIC_DIARY_LIST_TAG],
+    },
+  );
+  try {
+    return await cachedRead();
+  } catch (error) {
+    if (isDatabaseUnavailable(error)) return [];
+    throw error;
+  }
+}
+
+/** Shared public diary detail read model, keyed and invalidated by slug. */
+export async function getPublicDiaryBySlug(slug: unknown) {
+  if (typeof slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 100) return null;
+  const cachedRead = unstable_cache(
+    () => getDailyPostBySlugStrict(slug),
+    ["mghal-public-data-v1", "diaries", "detail", slug],
+    {
+      revalidate: PUBLIC_DIARY_CACHE_SECONDS,
+      tags: [PUBLIC_DIARY_LIST_TAG, `public:diary:${slug}`],
     },
   );
   try {

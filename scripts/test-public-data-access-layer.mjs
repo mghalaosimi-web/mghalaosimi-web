@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const [layer, runtime, archive, detail, packageJson] = await Promise.all([
+const [layer, runtime, archive, detail, diaryArchive, diaryDetail, packageJson] = await Promise.all([
   readFile(new URL("../lib/public-data/articles.server.ts", import.meta.url), "utf8"),
   readFile(new URL("../lib/mghal-api-runtime.mjs", import.meta.url), "utf8"),
   readFile(new URL("../app/posts/page.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/posts/[slug]/page.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/diaries/page.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/diaries/DiaryDetail.tsx", import.meta.url), "utf8"),
   readFile(new URL("../package.json", import.meta.url), "utf8"),
 ]);
 
@@ -53,3 +55,19 @@ test("the data-layer contract is included in the normal build verification chain
 });
 
 console.log("Public article data access contract verified.");
+
+test("public diary data uses bounded shared cache and lifecycle-filtered strict reads", () => {
+  assert.match(layer, /PUBLIC_DIARY_CACHE_SECONDS = 300/);
+  assert.match(layer, /listPublicDiaries/);
+  assert.match(layer, /getPublicDiaryBySlug/);
+  assert.match(layer, /public:diaries/);
+  assert.match(layer, /public:diary:/);
+  assert.match(runtime, /getDailyPostsStrict/);
+  assert.match(runtime, /getDailyPostBySlugStrict/);
+  assert.match(runtime, /PUBLIC_DATA_DATABASE_UNAVAILABLE/);
+  assert.match(runtime, /resource_type='daily_posts'.*action IN \('archive','restore'\).*\) <> 'archive'/s);
+  assert.match(diaryArchive, /listPublicDiaries\(50\)/);
+  assert.match(diaryArchive, /public-data\/articles\.server/);
+  assert.match(diaryDetail, /getPublicDiaryBySlug/);
+  assert.match(diaryDetail, /public-data\/articles\.server/);
+});
