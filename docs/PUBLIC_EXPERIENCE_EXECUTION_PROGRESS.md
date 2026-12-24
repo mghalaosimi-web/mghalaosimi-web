@@ -464,3 +464,15 @@ This checkpoint records a fresh GitHub read of the current PR heads and workflow
 - PR #209 remains merged at `74dc1c770db77cccb75c5634773f6a49bd445ed3`; production deployment previously confirmed READY on that SHA.
 - PR #206 is confirmed merged. Earlier text in the execution ledger that labels it open/Draft is historical and must not be read as current status.
 - Overall decision remains **PARTIALLY RELEASED; FINAL ACCEPTANCE OPEN**. Do not claim the full plan is complete. No merge or production deployment is performed by this documentation checkpoint.
+
+---
+
+Independent verification checkpoint — 2026-12-24 20:36 +03:00
+
+- Production: Vercel `READY`, deployment `dpl_GMhgHu8DXmG3XFn7syNr7uC5Xevi`, main SHA `74dc1c770db77cccb75c5634773f6a49bd445ed3`; no redeploy.
+- PR #209: merged.
+- PR #210: open. Quality run [51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749) failed only at the final aggregate evidence gate; Projects Center run [51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808) passed. Static checks, integrated acceptance, browser capture groups and uploads before the aggregate step completed, but one independently collected acceptance result was `failure`. Exact failing group is not identifiable from the fetched job summary. Investigate artifact summary before changing product/test behavior.
+- PR #204: open, `fix/article-comments-localization-2026-12-20`, head `397036f0162aedcaa82e64a94f33e0f7a2210120`; compare to main: 7 ahead / 21 behind, diverged, mergeable false. Prior successful workflows are historical only. No merge.
+- Docs branch: 8 ahead / 0 behind main, four documentation files only. PR #211 opened Draft; unmerged.
+- Fresh public search indexed `/en`, `/institutions`, `/en/about`, `/resume`, and credential detail routes. EduNivora is described as an independent joint initiative. `/institutions` labels Endlover as a joint institution; verify its classification against primary evidence. Search result coverage is not equivalent to a complete crawl.
+- Not newly verified: full 111-URL sitemap crawl, Search Console current URL inspection, manual screen-reader/keyboard audit, field INP/CrUX, repeatable throttled mobile performance. Keep all as OPEN/UNVERIFIED.
