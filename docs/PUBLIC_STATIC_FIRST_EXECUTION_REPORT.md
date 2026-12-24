@@ -14,7 +14,7 @@ PRs at snapshot:
 - [#215 — Static-First Phase 0 Audit](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/215): open, draft.
 - [#216 — Publish Invalidation Contract](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/216): open, draft.
 
-No PR was merged. No Static-First deployment was created or promoted.
+No PR was merged. No Static-First release was deployed. PR #216's contract/test-only merge triggered an automatic production deployment; see section 10.
 
 ## 2. Actual work completed
 

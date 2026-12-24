@@ -50,6 +50,18 @@ Quality workflow run 51656600732 completed successfully and recorded 280 public 
 
 Read-only fetches of the homepage's 7 stylesheets and 12 directly linked JavaScript chunks returned 19/19 HTTP 200. Five hashed Next CSS files and twelve hashed JS chunks use public one-year immutable caching; 18 were Vercel HIT and one polyfills chunk was MISS. Two project CSS files use public revalidation and both were HIT. No font-file URLs were found in these seven CSS bodies. This does not cover lazy route chunks, all fonts, media or third-party assets.
 
+## Current production deployment after PR #216 merge
+
+Vercel automatically created and promoted a production deployment when PR #216 merged:
+- Deployment ID: `dpl_J6pEMmi6qutnrkfPPLDSGrC6ZmJR`
+- State: READY; target: production
+- Public alias: `https://mghalaosimi-web.vercel.app`
+- Deployment SHA: `af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b`
+- Commit contents: PR #216 contract/test foundation and documentation; no public application runtime code, cache implementation, or rendering behavior changed in that merge.
+- Read-only post-deploy smoke: `/` 200 with `lang=ar/dir=rtl`; `/en` 200 with `lang=en/dir=ltr`; `/public-sitemap.xml` 200 with public max-age=300 (Vercel reported STALE on this sample); `/api/public/articles` 200 with `Cache-Control: no-store`.
+
+This is an automatic documentation/contract-only main deployment, **not** the Static-First release. The full production route/performance/accessibility matrix has not yet been repeated against this new deployment SHA. The earlier full baseline was captured against deployment `dpl_CHr8MSn91zB11qAGEeFDAshppTxh` / SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97`; application source was unchanged by PR #216, but the post-deploy full rerun remains outstanding.
+
 ## Current PR state
 
 - #214 — open, draft; public data cache design.
