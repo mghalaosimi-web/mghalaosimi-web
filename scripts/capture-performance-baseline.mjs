@@ -37,7 +37,9 @@ try{
      const isApi=path.startsWith('/api/');
      const isSitemap=path==='/public-sitemap.xml';
      const isOptimizedImage=path.startsWith('/_next/image');
-     if(!isDocument&&!isApi&&!isSitemap&&!isOptimizedImage)return null;
+     const isStyleScriptFont=['stylesheet','script','font'].includes(resourceType);
+     const isStaticMedia=['image','media'].includes(resourceType);
+     if(!isDocument&&!isApi&&!isSitemap&&!isOptimizedImage&&!isStyleScriptFont&&!isStaticMedia)return null;
      const headers=await response.allHeaders();
      return {path,resourceType,status:response.status(),headers:Object.fromEntries(safeResponseHeaderNames.filter(name=>headers[name]!==undefined).map(name=>[name,headers[name]]))};
     })().catch(()=>null);
