@@ -11,7 +11,7 @@
 - The public URL is known from repository metadata and site configuration.
 - The production site could not be opened by the available web inspection service in this run (request returned an internal access error for the URL). No authenticated Vercel deployment API/CLI was available in this execution context.
 - GitHub Actions run 51646690143 completed successfully for PR #215 and emitted a Playwright browser artifact. The artifact targets http://127.0.0.1:3000, labels its environment local candidate production build, and records source commit 40c99f5d5633acd2c1a383d7e1803fcc75bc9e0c (the PR merge candidate), not the public production host.
-- Consequently, **the current production deployment ID, READY state, alias assignment, production commit SHA, and whether production serves this current main commit are unverified**. Historical deployment observations must not be substituted for a current check.
+- Read-only Vercel deployment inspection subsequently confirmed the current production deployment: ID `dpl_CHr8MSn91zB11qAGEeFDAshppTxh`, state `READY`, ready state `READY`, target `production`, alias `mghalaosimi-web.vercel.app`, and Git commit `aa7798a8453602d7efbfd8345ecd84e9e160fc97` on `main`. The alias list also contains `mghalaosimi-web-git-main-mghalaosimi-webs-projects.vercel.app`. This confirms deployment identity and alias assignment; it does not provide live browser metrics or prove cache behavior.
 
 ## 2. Browser performance metrics
 
@@ -45,7 +45,7 @@ This is an automated axe-core WCAG 2.0/2.1/2.2 A/AA rule scan against the local 
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|
-| Production deployment ID, READY state, alias and deployed SHA | Not verified | No authenticated Vercel deployment evidence |
+| Production deployment ID, READY state, alias and deployed SHA | Verified | Vercel read: `dpl_CHr8MSn91zB11qAGEeFDAshppTxh`, `READY`, `mghalaosimi-web.vercel.app`, SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97` |
 | Production TTFB / responseStart | Not measured | No direct production browser trace |
 | Production FCP / LCP / CLS | Not measured | Local lab values above are not production values |
 | INP / CrUX field data | Not measured | Requires representative interaction and/or sufficient field data |
@@ -103,4 +103,4 @@ When production deployment evidence and production browser access are available:
 
 ## 6. Phase 0 performance conclusion
 
-A local candidate-build Playwright baseline and automated axe baseline now exist, but a credible production performance/accessibility baseline has **not** been established. The source proves request-time data dependencies and dynamic rendering on selected routes, but it does not prove that database queries account for the observed visitor delay. Phase 0 remains open until live browser measurements, deployment identity and route-level dependency tracing are collected.
+Production deployment identity is now verified, and a local candidate-build Playwright baseline plus automated axe baseline exist. A credible production performance/accessibility baseline has **not** been established. The source proves request-time data dependencies and dynamic rendering on selected routes, but it does not prove that database queries account for the observed visitor delay. Phase 0 remains open until live browser measurements, deployment identity and route-level dependency tracing are collected.
