@@ -3,15 +3,15 @@
 **Date:** 2026-12-24  
 **Source commit:** `aa7798a8453602d7efbfd8345ecd84e9e160fc97`  
 **Production URL:** https://mghalaosimi-web.vercel.app  
-**Status:** SOURCE BASELINE + LOCAL LAB BROWSER BASELINE CAPTURED; PRODUCTION BASELINE NOT CAPTURED
+**Status:** SOURCE BASELINE + LOCAL LAB + PRODUCTION BROWSER BASELINES CAPTURED; FIELD / CACHE / DB TELEMETRY INCOMPLETE
 
 ## 1. Production and deployment identity
 
 - GitHub `main` currently resolves to `aa7798a8453602d7efbfd8345ecd84e9e160fc97`.
-- The public URL is known from repository metadata and site configuration.
-- The production site could not be opened by the available web inspection service in this run (request returned an internal access error for the URL). No authenticated Vercel deployment API/CLI was available in this execution context.
-- GitHub Actions run 51646690143 completed successfully for PR #215 and emitted a Playwright browser artifact. The artifact targets http://127.0.0.1:3000, labels its environment local candidate production build, and records source commit 40c99f5d5633acd2c1a383d7e1803fcc75bc9e0c (the PR merge candidate), not the public production host.
-- Read-only Vercel deployment inspection subsequently confirmed the current production deployment: ID `dpl_CHr8MSn91zB11qAGEeFDAshppTxh`, state `READY`, ready state `READY`, target `production`, alias `mghalaosimi-web.vercel.app`, and Git commit `aa7798a8453602d7efbfd8345ecd84e9e160fc97` on `main`. The alias list also contains `mghalaosimi-web-git-main-mghalaosimi-webs-projects.vercel.app`. This confirms deployment identity and alias assignment; it does not provide live browser metrics or prove cache behavior.
+- GitHub main and the live production deployment both resolve to aa7798a8453602d7efbfd8345ecd84e9e160fc97.
+- Read-only Vercel inspection confirms deployment dpl_CHr8MSn91zB11qAGEeFDAshppTxh, state READY, target production, alias mghalaosimi-web.vercel.app, project mghalaosimi-web.
+- The public production alias was opened successfully by the authenticated Vercel browser-fetch integration (HTTP 200). The read-only Playwright captures below target that public alias, not localhost.
+- The Playwright runner source commit is 7d305a8f0ba5e43c0eeb56ca7c600d7d4ce55c37 (merge candidate of PR #215 head a33402ff6248dfdc20f969ae16138edd04fa07b1 into base aa7798a8453602d7efbfd8345ecd84e9e160fc97). This is the capture-script/workflow revision, not the app version under measurement. The measured app remains production SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97.
 
 ## 2. Browser performance metrics
 
@@ -35,26 +35,59 @@ All 52 observations returned HTTP 200, reported no browser errors, and reported 
 
 Limitations: one CI runner and one pass; no CPU/network throttling; no INP interaction measurement; no CrUX/field data; no authenticated journeys; cross-origin transfer sizes may be unavailable; LCP/CLS observers are limited to the page lifecycle and 2.5-second post-load window. These numbers must not be compared directly with production Core Web Vitals or used as an SLA.
 
-### 2.2 Automated accessibility baseline
+### 2.2 Production Playwright browser baseline
 
-The same CI run emitted mghal-public-accessibility-baseline (artifact 17792888436): 104 axe-core scans across localized routes, two themes and two viewports. The artifact reports zero critical, serious, moderate and minor axe violation instances in those initial route states.
+GitHub Actions run [51653169374](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51653169374) captured artifact **17795981363** (mghal-public-performance-baseline) at 2026-12-24T19:35:44.957Z. The capture used PERFORMANCE_BASELINE_ORIGIN=https://mghalaosimi-web.vercel.app and an external, read-only browser context. It recorded the production app at SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97; the artifact's sourceCommit field records the workflow runner revision, not the deployed app SHA.
 
-This is an automated axe-core WCAG 2.0/2.1/2.2 A/AA rule scan against the local candidate build, not proof of WCAG 2.2 AA conformance. Keyboard-only operation, screen-reader output, zoom/reflow, reduced motion, forms, menus, dialogs and other interactive states still require manual or dedicated journey testing. It is not a production accessibility audit.
+The artifact contains **52 measurements**: 26 routes × 2 viewports (375×812 and 1440×900). All 52 returned HTTP 200, had no navigation/evaluation errors, and reported no horizontal overflow.
 
-### 2.3 Production-only metrics still missing
+| Metric | Mobile 375 (n=26) | Desktop 1440 (n=26) |
+|---|---:|---:|
+| Browser navigation responseStart median / p75 | 25.40 / 25.60 ms | 25.40 / 25.50 ms |
+| DOMContentLoaded median / p75 | 261.10 / 276.60 ms | 252.05 / 269.80 ms |
+| Load event median / p75 | 310.45 / 322.80 ms | 303.50 / 328.10 ms |
+| LCP observer median / p75 | 298 / 324 ms | 324 / 400 ms |
+| LCP observer maximum | 640 ms | 696 ms |
+| CLS median / p75 / maximum | 0 / 0 / 0 | 0 / 0 / 0.0891 |
+| Same-origin transfer median / p75 | 275,608 / 341,582 bytes | 274,768 / 347,676 bytes |
+| JavaScript transfer median | 160,139 bytes | 160,139 bytes |
+| CSS transfer median | 83,739 bytes | 83,739 bytes |
+
+Routes covered: /, /en, /about, /en/about, /skills, /en/skills, /projects, /en/projects, /labs, /en/labs, /research, /en/research, /credentials, /en/credentials, /photos, /en/photos, /contact, /en/contact, /diaries, /en/diaries, /institutions, /en/institutions, /organizations, /en/organizations, /edunivora, and /en/edunivora.
+
+These are **single-pass production browser laboratory measurements**, not CrUX/field Core Web Vitals and not an SLA. The script disables the browser HTTP cache, sets the locale cookie explicitly for each route, waits for DOM content, fonts and visible image decode (bounded), then observes LCP/CLS for a 2.5-second post-load window. It does not capture representative interaction-based INP, DNS/TLS breakdown, request/response headers, service-worker-on behavior, repeated cold/warm distributions, or server/Neon query timings. Browser responseStart is not a pure server-only TTFB measurement.
+
+### 2.3 Production accessibility baseline
+
+The same run emitted artifact **17796096550** (mghal-public-accessibility-baseline) at 2026-12-24T19:33:13.427Z. It contains **104 axe-core scans** (26 routes × 2 locales × 2 themes × 2 viewports): 52 Arabic and 52 English scans, equally split between dark/light and mobile-375/desktop-1440. All 104 returned HTTP 200, had no scan errors, and observed the requested theme.
+
+| axe impact | Violation instances |
+|---|---:|
+| Critical | 0 |
+| Serious | 0 |
+| Moderate | 0 |
+| Minor | 0 |
+
+The ruleset uses axe-core WCAG 2.0/2.1/2.2 A/AA tags. This is an automated audit of initial route states only. It does not prove WCAG 2.2 AA conformance: keyboard-only flows, screen-reader behavior, zoom/reflow, reduced motion, cognitive accessibility, search/dialog/menu states, form errors, and other interactive states still require manual or dedicated journey testing.
+
+### 2.4 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|
-| Production deployment ID, READY state, alias and deployed SHA | Verified | Vercel read: `dpl_CHr8MSn91zB11qAGEeFDAshppTxh`, `READY`, `mghalaosimi-web.vercel.app`, SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97` |
-| Production TTFB / responseStart | Not measured | No direct production browser trace |
-| Production FCP / LCP / CLS | Not measured | Local lab values above are not production values |
-| INP / CrUX field data | Not measured | Requires representative interaction and/or sufficient field data |
-| Production DNS/TLS/connect/request waterfall | Not measured | No production network trace |
-| Production HTML/RSC/API payload sizes | Not measured | No production response-body capture |
-| Production Neon query duration/count | Not measured | No authorized production telemetry |
-| Production cold/warm cache hit ratio and CDN headers | Not measured | Live response headers unavailable |
+| Production deployment ID, READY state, alias and deployed SHA | Verified | Vercel deployment read and alias list |
+| Production route status / initial browser state | 52/52 HTTP 200 | Playwright artifact 17795981363 |
+| Production LCP / CLS browser lab sample | Captured | 52 observations; one pass only |
+| Production axe initial-state scan | 104 scans, zero reported violations | Artifact 17796096550 |
+| INP / CrUX field data | Not measured | No representative interaction/field dataset |
+| DNS/TLS/connect/request waterfall | Not measured | Script records responseStart but not phase breakdown |
+| Cache-Control / Vary / Age / CDN cache hit | Not measured | Current artifacts do not record response headers |
+| Service worker on/off comparison | Not measured | Capture does not report SW state |
+| Production HTML/RSC/API payload inventory | Partial | Resource transfer totals only; no response-body capture |
+| Production Neon query count/duration | Not measured | No authorized production query telemetry |
+| Repeated cold/warm samples and p75/p95 confidence | Not measured | One CI pass per route/viewport |
+| Interactive-state accessibility and manual WCAG review | Not measured | Initial-state axe only |
 
-The strategy targets (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 at the 75th percentile) remain acceptance targets, not demonstrated production results.
+The strategy targets (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 at the 75th percentile) remain acceptance targets. The observed single-pass browser LCP/CLS values are below those numerical thresholds in this capture, but they must not be represented as field Core Web Vitals or a stable p75 result.
 
 ## 3. Source-level critical-path observations
 
@@ -89,7 +122,7 @@ The repository contains historical performance/query documents. In particular, `
 
 ## 5. Required repeatable capture protocol
 
-When production deployment evidence and production browser access are available:
+For the next comparable capture, use the same production SHA and browser/device profile, and add:
 
 1. Record deployment URL, Vercel deployment ID, production READY status, alias, and exact source SHA.
 2. Use a clean browser context with service workers disabled for the network baseline; repeat with service worker enabled as a separate scenario.
@@ -103,4 +136,4 @@ When production deployment evidence and production browser access are available:
 
 ## 6. Phase 0 performance conclusion
 
-Production deployment identity is now verified, and a local candidate-build Playwright baseline plus automated axe baseline exist. A credible production performance/accessibility baseline has **not** been established. The source proves request-time data dependencies and dynamic rendering on selected routes, but it does not prove that database queries account for the observed visitor delay. Phase 0 remains open until live browser measurements, deployment identity and route-level dependency tracing are collected.
+Production deployment identity, a 52-case live production browser baseline, and a 104-case live production initial-state axe baseline are now evidenced. The route/data inventory remains partial, and cache headers, browser network waterfalls, INP/CrUX, server/Neon timings, repeated cold/warm samples, service-worker behavior and manual interactive accessibility remain unverified. The source proves request-time data dependencies and dynamic rendering on selected routes, but does not prove that database queries account for observed visitor delay. **Phase 0 remains open.**
