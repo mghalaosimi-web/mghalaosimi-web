@@ -169,7 +169,26 @@ The repository's prior audit `docs/PUBLIC_DATABASE_QUERY_PLAN_AUDIT.md` records 
 
 At that snapshot `daily_posts` had 19 rows and `audit_logs` had 0 rows. The correlated lifecycle scan is a growth risk, but this single small-data observation does not justify a query/schema/index change. The prior audit explicitly recommends re-measurement after meaningful diary/audit growth and no index addition from the 19-row snapshot alone. This is historical source-backed telemetry, not current live query instrumentation or a p95/p99 benchmark. No Neon schema/data/index change was performed.
 
-### 2.13 Production evidence still missing
+### 2.14 Expanded current-deployment response-header inventory
+
+The expanded Playwright capture from workflow run **51660240303**, artifact **17798494323**, was generated at 2026-12-24T20:25:25Z. Runner source merge SHA `706918a93263071f7cd9262f9c4959d75fe0438c` has parents current main `af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b` and audit branch `14eeaa6856712d3a82fba6c1208fe5c6601bf77b`. Its target origin was the public production alias after PR #216's automatic contract-only deployment.
+
+The 52 route/viewport observations retained **1,377 same-origin response-header samples**:
+
+| Resource class | Samples | Status / cache observations |
+|---|---:|---|
+| HTML documents | 52 | 52 × HTTP 200; all private/no-store; all Vercel MISS |
+| API fetches | 114 | 114 × HTTP 200/201/202; all no-store; all Vercel MISS |
+| Stylesheets | 328 | 328 × HTTP 200; all Vercel HIT; 224 immutable one-year, 104 public revalidation |
+| JavaScript | 780 | 780 × HTTP 200; all Vercel HIT; 572 immutable one-year, 156 public revalidation, 52 public max-age=2,678,400 |
+| Images | 102 | 99 × HTTP 200 / Vercel HIT with public revalidation; 3 × HTTP 308 redirects without cache status |
+| Sitemap probe | 1 | HTTP 200; public max-age=300; Vercel HIT |
+
+No same-origin font or media resource was requested in this route sample (zero samples for those resource types). The capture records only an allow-listed set of cache headers and excludes Set-Cookie values, authorization data, request/response bodies and secrets.
+
+The same 52 route/viewport visits returned HTTP 200 with no navigation/evaluation errors and no horizontal overflow. Current-deployment one-run lab medians: DOMContentLoaded 324.7 ms, load event 364.6 ms, observed LCP 368 ms (max 1,012 ms), CLS median 0 (max 0.089), same-origin transfer 275,185 bytes, JS 160,140 bytes, CSS 83,739 bytes. These are not field Core Web Vitals and are not a controlled before/after comparison.
+
+### 2.15 Production evidence still missing
 
 | Metric / evidence | Result | Evidence state |
 |---|---|---|
@@ -178,7 +197,7 @@ At that snapshot `daily_posts` had 19 rows and `audit_logs` had 0 rows. The corr
 | Production LCP / CLS browser lab sample | Captured | 52 observations; one pass only |
 | Production axe initial-state scan | 104 scans, zero reported violations | Artifact 17796096550 |
 | INP / CrUX field data | Not measured | No representative interaction/field dataset |
-| Homepage-linked CSS/JS response headers | 19/19 HTTP 200; 18 HIT, 1 MISS | 7 CSS + 12 JS; see section 2.10 |
+| Current-deployment same-origin response headers | 1,377 samples; 52 HTML + 114 API + 328 CSS + 780 JS + 102 images + 1 sitemap probe | See section 2.14; no font/media resources were requested in sample |
 | DNS/TLS/connect/request waterfall | Not measured | Script records responseStart but not phase breakdown |
 | Cache-Control / Vary / Age / CDN cache hit | Partially measured | 253 response samples in the earlier capture plus independent sitemap/static probes; newer browser run also verifies the sitemap probe; see section 2.4 |
 | Service worker on/off comparison | Not measured | Capture does not report SW state |

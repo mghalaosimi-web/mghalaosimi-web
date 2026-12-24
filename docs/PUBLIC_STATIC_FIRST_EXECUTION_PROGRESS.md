@@ -50,6 +50,10 @@ Vercel automatically created and promoted a production deployment when PR #216 m
 
 This is an automatic documentation/contract-only main deployment, **not** the Static-First release. The full production route/performance/accessibility matrix has not yet been repeated against this new deployment SHA. The earlier full baseline was captured against deployment `dpl_CHr8MSn91zB11qAGEeFDAshppTxh` / SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97`; application source was unchanged by PR #216, but the post-deploy full rerun remains outstanding.
 
+## Current-deployment expanded header capture
+
+Run 51660240303 / artifact 17798494323 captured 1,377 response headers across 52 production route/viewport observations: 52 HTML private/no-store + MISS; 114 API no-store + MISS; 328 CSS + 780 JS all Vercel HIT; 102 images (99 HIT, 3 redirects); sitemap public max-age=300 + HIT. No font/media resources were requested. All routes HTTP 200, no browser errors/overflow. LCP median 368 ms, CLS median 0, same-origin transfer median 275,185 bytes.
+
 ## Additional CI evidence
 
 Workflow run 51656600732 emitted performance artifact 17796249416, axe artifact 17797725348 and bundle inventory artifact 17797570194. The browser sample reports 52/52 HTTP 200 and zero horizontal overflow; axe reports 104 initial-state scans with zero violation instances. The bundle inventory reports 54 chunks / 1,293,411 bytes across 36 route entries. This does not close manual accessibility, interaction INP, field CWV, repeated cache or query-telemetry gates.

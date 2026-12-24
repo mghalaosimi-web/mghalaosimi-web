@@ -119,7 +119,7 @@ Read-only Vercel deployment inspection confirms production deployment dpl_CHr8MS
 
 Playwright production capture (GitHub Actions run 51653169374; performance artifact 17795981363) covered 26 localized route paths × 2 viewports = 52 observations. All observations returned HTTP 200, reported no browser errors and no horizontal overflow. A separate axe artifact (17796096550) contains 104 initial-state scans across 26 routes × 2 locales × 2 themes × 2 viewports, with zero reported violation instances.
 
-A later production capture (run 51655029639; artifact 17796294252) retained 253 response-header samples. The corrected follow-up capture (run 51656600732; artifact 17796249416) retained 284 samples: 52 HTML documents (all private/no-store and Vercel MISS), 121 API fetches (all no-store and Vercel MISS), 110 optimized-image responses (all public max-age=0/must-revalidate; 107 Vercel HIT; 3 redirects), and a successful sitemap probe (HTTP 200, public max-age=300, Vercel HIT, Age 122). This confirms the automated sitemap header reader now works. Full details and limitations are in PUBLIC_STATIC_FIRST_PERFORMANCE_BASELINE_2026-12-24.md.
+A later production capture (run 51655029639; artifact 17796294252) retained 253 response-header samples. The corrected follow-up capture (run 51656600732; artifact 17796249416) retained 284 samples: 52 HTML documents (all private/no-store and Vercel MISS), 121 API fetches (all no-store and Vercel MISS), 110 optimized-image responses (all public max-age=0/must-revalidate; 107 Vercel HIT; 3 redirects), and a successful sitemap probe (HTTP 200, public max-age=300, Vercel HIT, Age 122). This confirms the automated sitemap header reader now works. The expanded sample includes 328 stylesheets and 780 JavaScript resources, all HTTP 200 and Vercel HIT; see the performance baseline for the full cache-policy breakdown.
 
 This evidence verifies only the captured initial states and one-pass browser lab sample. Cache-header evidence is partial by resource class, not a complete inventory of all CSS/JS/fonts/media or a cold/warm cache-hit study. Full route/import tracing, server/database query timings, field Core Web Vitals, interactive accessibility and stable repeated cold/warm distributions remain unverified.
 
@@ -164,6 +164,25 @@ The repository's prior audit `docs/PUBLIC_DATABASE_QUERY_PLAN_AUDIT.md` records 
 | Diary detail by slug | 1 | `daily_posts_slug_key`; lifecycle subplan executed once | 0.050 ms |
 
 At that snapshot `daily_posts` had 19 rows and `audit_logs` had 0 rows. The correlated lifecycle scan is a growth risk, but this single small-data observation does not justify a query/schema/index change. The prior audit explicitly recommends re-measurement after meaningful diary/audit growth and no index addition from the 19-row snapshot alone. This is historical source-backed telemetry, not current live query instrumentation or a p95/p99 benchmark. No Neon schema/data/index change was performed.
+
+### 2.14 Expanded current-deployment response-header inventory
+
+The expanded Playwright capture from workflow run **51660240303**, artifact **17798494323**, was generated at 2026-12-24T20:25:25Z. Runner source merge SHA `706918a93263071f7cd9262f9c4959d75fe0438c` has parents current main `af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b` and audit branch `14eeaa6856712d3a82fba6c1208fe5c6601bf77b`. Its target origin was the public production alias after PR #216's automatic contract-only deployment.
+
+The 52 route/viewport observations retained **1,377 same-origin response-header samples**:
+
+| Resource class | Samples | Status / cache observations |
+|---|---:|---|
+| HTML documents | 52 | 52 × HTTP 200; all private/no-store; all Vercel MISS |
+| API fetches | 114 | 114 × HTTP 200/201/202; all no-store; all Vercel MISS |
+| Stylesheets | 328 | 328 × HTTP 200; all Vercel HIT; 224 immutable one-year, 104 public revalidation |
+| JavaScript | 780 | 780 × HTTP 200; all Vercel HIT; 572 immutable one-year, 156 public revalidation, 52 public max-age=2,678,400 |
+| Images | 102 | 99 × HTTP 200 / Vercel HIT with public revalidation; 3 × HTTP 308 redirects without cache status |
+| Sitemap probe | 1 | HTTP 200; public max-age=300; Vercel HIT |
+
+No same-origin font or media resource was requested in this route sample (zero samples for those resource types). The capture records only an allow-listed set of cache headers and excludes Set-Cookie values, authorization data, request/response bodies and secrets.
+
+The same 52 route/viewport visits returned HTTP 200 with no navigation/evaluation errors and no horizontal overflow. Current-deployment one-run lab medians: DOMContentLoaded 324.7 ms, load event 364.6 ms, observed LCP 368 ms (max 1,012 ms), CLS median 0 (max 0.089), same-origin transfer 275,185 bytes, JS 160,140 bytes, CSS 83,739 bytes. These are not field Core Web Vitals and are not a controlled before/after comparison.
 
 ## 6. Unresolved Phase 0 work
 
