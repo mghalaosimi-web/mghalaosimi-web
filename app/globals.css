@@ -2318,3 +2318,5 @@ html[data-mghal-theme="light"] .labx-page .lx-hero h1 em,
 html[data-mghal-theme="light"] .labx-page .lx-modal-foot b{color:#854400;}
 
 html[data-mghal-theme="light"] .rs-footer a{color:#854400;}
+
+html[data-mghal-theme="light"] .rs-method-steps a[rel="noopener noreferrer"][target="_blank"]>b{color:#854400;}
