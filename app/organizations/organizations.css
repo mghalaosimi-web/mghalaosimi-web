@@ -277,3 +277,12 @@ html[data-mghal-theme="light"] .org-independent-initiative{background:#F8FAFC;bo
 html[data-mghal-theme="light"] .org-independent-initiative h2{color:#0F2958}
 html[data-mghal-theme="light"] .org-independent-initiative p{color:#475569}
 @media(max-width:680px){.org-independent-initiative{align-items:stretch;flex-direction:column}.org-independent-actions a{flex:1}}
+
+
+/* WCAG AA text contrast on pale light-theme surfaces; keep the amber fill accents unchanged. */
+html[data-mghal-theme="light"] .org-page .org-metrics article>span,
+html[data-mghal-theme="light"] .org-page .org-section-heading>div>span,
+html[data-mghal-theme="light"] .org-page .org-branch-status>b,
+html[data-mghal-theme="light"] .org-page .org-independent-initiative>div>span,
+html[data-mghal-theme="light"] .org-page .org-independent-actions a,
+html[data-mghal-theme="light"] .org-page a[href$="EduNivora"]{color:#854400;}
