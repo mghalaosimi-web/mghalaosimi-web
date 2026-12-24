@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Alaosimi Education &amp; Technology</title>
+  <desc id="desc">A geometric letter A mark representing education, technology, and engineering.</desc>
+  <rect width="512" height="512" rx="112" fill="#172B4D"/>
+  <path d="M256 76 420 392h-76L256 222 168 392H92L256 76Z" fill="#FFFFFF"/>
+  <path d="M205 300h102l-25 48h-52l-25-48Z" fill="#B69A62"/>
+  <path d="M256 76 420 392h-76L256 222" fill="none" stroke="#315A85" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="256" cy="405" r="12" fill="#B69A62"/>
+</svg>

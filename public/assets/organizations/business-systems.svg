@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+<title id="title">Alaosimi Business Systems logo</title>
+<desc id="desc">Geometric AB monogram in navy and blue with a gold accent.</desc>
+<rect width="640" height="640" rx="88" fill="#172B4D"/>
+<path d="M112 430 250 150h66L178 430z" fill="#FFFFFF"/>
+<path d="M250 150h66l138 280h-74z" fill="#B69A62"/>
+<path d="M278 310h115l31 62H247z" fill="#315A85"/>
+<path d="M372 150h54c78 0 118 39 118 94 0 37-20 65-54 79 44 13 70 44 70 89 0 70-54 112-139 112H372v-62h65c43 0 67-18 67-51 0-32-24-49-67-49h-65v-59h52c39 0 59-16 59-44 0-30-21-47-61-47h-50z" fill="#FFFFFF" opacity=".96"/>
+<path d="M92 482h456" stroke="#B69A62" stroke-width="8" stroke-linecap="round"/>
+<text x="320" y="548" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700" text-anchor="middle" letter-spacing="4">ALAOSIMI</text>
+<text x="320" y="585" fill="#B69A62" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="5">BUSINESS SYSTEMS</text>
+</svg>
