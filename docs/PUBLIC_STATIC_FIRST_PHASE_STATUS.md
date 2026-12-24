@@ -38,6 +38,10 @@ See `PUBLIC_STATIC_FIRST_PERFORMANCE_BASELINE_2026-12-24.md`, `PUBLIC_STATIC_FIR
 
 The Next.js 15.5.29 acceptance build (workflow run 51658180922 / artifact 17798395289) reports 30 App Router route patterns: 5 SSG patterns (certificate, credential, English project, organization and project details) and 25 dynamic patterns. This is a candidate build of the current source, not evidence of a new production release. The full route table and caveats are in PUBLIC_STATIC_FIRST_ROUTE_DATA_MATRIX.md.
 
+## Responsive acceptance evidence
+
+Quality workflow run 51656600732 completed successfully and recorded 280 public route screenshots plus 20 Labs modal screenshots across 14 routes × 2 locales × 2 themes × 5 viewports. Screenshot artifact 17797771901 (299,411,931 bytes). Separate public acceptance artifacts: About V2 17798076154, Organizations 17798555283, Certificates 17798351223 and Diaries 17796909170. These do not close manual screen-reader/keyboard/zoom and full transitive route/data tracing.
+
 ## Current PR state
 
 - #214 — open, draft; public data cache design.

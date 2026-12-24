@@ -123,6 +123,13 @@ A later production capture (run 51655029639; artifact 17796294252) retained 253 
 
 This evidence verifies only the captured initial states and one-pass browser lab sample. Cache-header evidence is partial by resource class, not a complete inventory of all CSS/JS/fonts/media or a cold/warm cache-hit study. Full route/import tracing, server/database query timings, field Core Web Vitals, interactive accessibility and stable repeated cold/warm distributions remain unverified.
 
+
+### 5.1 Responsive public acceptance matrix
+
+The successful quality workflow run **51656600732** (commit `ca11356a3b5412ad13c27313ed81ecb77fe73b4b`) also completed the public bilingual responsive acceptance capture. Its job log records **280 route screenshots plus 20 Labs modal screenshots** across 14 targeted routes × Arabic/English × dark/light × five viewports (320×740, 375×812, 768×1024, 1024×900, 1440×1000). The screenshot artifact is `17797771901` (`mghal-content-acceptance-ar-en-dark-light-320-375-768-1024-1440`, 299,411,931 bytes). The job log explicitly reports the capture passed. This is responsive/visual acceptance evidence for the targeted matrix, not a substitute for the complete transitive data audit or manual assistive-technology review.
+
+Additional successful public UI acceptance groups in the same run include About V2 (16 isolated-track screenshots plus two header captures and CV print preview; artifact `17798076154`), Organizations (24 screenshots covering two organizations, ten projects, search/filter, dark/light, RTL/LTR, 375/1440, keyboard focus and reduced motion; artifact `17798555283`), Certificates (artifact `17798351223`) and Diaries (artifact `17796909170`). Admin-specific captures were not used as evidence for the public Static-First phase.
+
 ## 6. Unresolved Phase 0 work
 
 - Inspect all 28 route entries and every imported Server/Client Component transitively; identify all `fetch`, DB, API, external provider, cookie, header, search-param and cache call sites.

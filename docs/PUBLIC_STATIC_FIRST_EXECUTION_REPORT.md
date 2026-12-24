@@ -52,14 +52,18 @@ The Next.js 15.5.29 production build in workflow run 51658180922 / artifact 1779
 
 Audit workflow run 51656600732 produced performance artifact 17796249416, axe artifact 17797725348, and client bundle inventory artifact 17797570194. The preview merge source was baa308fbbddc49029c8987dc80afdaa7919de408 (PR #215 head ca11356a3b5412ad13c27313ed81ecb77fe73b4b merged into main aa7798a8453602d7efbfd8345ecd84e9e160fc97); the browser origin was the public production alias. The 52 performance observations all returned HTTP 200; LCP median 276 ms / max 620 ms, CLS median 0 / max 0.0890, median same-origin transfer 275,184.5 bytes, JS 160,139 bytes, CSS 83,739 bytes. The 104 initial-state axe scans reported zero violation instances. Bundle inventory: 54 chunks / 1,293,411 bytes / 36 route entries. These are one-run measurements; they do not establish field CWV, INP, manual accessibility or repeated cache performance.
 
-## 7. Phase status
+## 7. Responsive acceptance evidence
+
+Quality workflow run 51656600732 completed the targeted bilingual responsive matrix: 280 route screenshots and 20 Labs modal screenshots across 14 routes × 2 locales × 2 themes × 5 viewports (320, 375, 768, 1024 and 1440 widths). Artifact 17797771901. Additional public UI evidence: About V2 artifact 17798076154; Organizations artifact 17798555283; Certificates artifact 17798351223; Diaries artifact 17796909170. The run's job log reports these capture groups passed. This is visual/responsive evidence, not a complete manual WCAG review.
+
+## 8. Phase status
 
 Phase 0 remains open. Phases 1–5 have not been accepted as complete. Cache design and invalidation contract PRs remain draft. No shared public data cache or end-to-end invalidation was established. No API/DB optimization claim is made.
 
-## 8. Safety and release
+## 9. Safety and release
 
 No admin Worker changes, production secret changes, Neon schema/migration/data changes, DNS changes, account permission changes, or new paid resources. Production was inspected read-only; no deploy, alias promotion, or rollback was executed.
 
-## 9. CI
+## 10. CI
 
 Audit-branch quality runs were in progress at the snapshot, including run IDs `51656363662`, `51656377228`, `51656491926`, `51656513831`, and `51656600732`. A separate Projects Center verification run `51656600784` completed successfully; this is not a substitute for the Static-First quality workflow. Pending runs are not reported as passing.
