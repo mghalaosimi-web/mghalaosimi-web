@@ -1731,7 +1731,7 @@ html[data-mghal-theme="light"] .labx-page .lx-search input:focus-visible,html[da
 .rs-identity-footer span:last-child{display:flex;align-items:center;gap:8px}.rs-identity-footer i{width:4px;height:4px;border-radius:50%;background:#80bda1}
 .rs-orcid{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:17px 0 45px;padding:17px 20px;border:1px solid rgba(105,174,126,.27);border-radius:9px;background:linear-gradient(105deg,rgba(61,116,79,.12),rgba(255,255,255,.012))}
 .rs-orcid-main{display:flex;align-items:center;gap:13px;min-width:0}
-.rs-orcid-mark{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:50%;background:#a6ce39;color:#fff;font:700 19px Arial,sans-serif}
+.rs-orcid-mark{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:50%;background:#a6ce39;color:#0B1220;font:700 19px Arial,sans-serif}
 .rs-orcid-main small{color:#b6d27a;font:700 7px ui-monospace,monospace;letter-spacing:.1em}
 .rs-orcid h2{margin:4px 0 0;color:#e5e8dc;font-size:14px}
 .rs-orcid p{margin:0;color:#95a69e;font-size:9px}
@@ -1838,7 +1838,7 @@ html[data-mghal-theme="light"] .rs-identity-grid i{border-color:#E5850A;backgrou
 html[data-mghal-theme="light"] .rs-kicker,html[data-mghal-theme="light"] .rs-overline{color:#1E3A8A}
 html[data-mghal-theme="light"] .rs-live-dot,html[data-mghal-theme="light"] .rs-identity-footer i{background:#E5850A}
 html[data-mghal-theme="light"] .rs-identity h1{color:#0F2958}
-html[data-mghal-theme="light"] .rs-identity h1 em{color:#E5850A}
+html[data-mghal-theme="light"] .rs-identity h1 em{color:#854400}
 html[data-mghal-theme="light"] .rs-identity h2{color:#1E3A8A}
 html[data-mghal-theme="light"] .rs-intro{color:#52627A}
 html[data-mghal-theme="light"] .rs-focus-tags span{border-color:#E2E8F0;background:#F8FAFC;color:#1E3A8A}
@@ -1848,15 +1848,15 @@ html[data-mghal-theme="light"] .rs-seal-core{border-color:rgba(30,58,138,.32);ba
 html[data-mghal-theme="light"] .rs-seal-core svg{color:#E5850A}
 html[data-mghal-theme="light"] .rs-seal-core b{color:#0F2958}
 html[data-mghal-theme="light"] .rs-seal-core small,html[data-mghal-theme="light"] .rs-seal>span{color:#52627A}
-html[data-mghal-theme="light"] .rs-seal>strong{color:#E5850A}
+html[data-mghal-theme="light"] .rs-seal>strong{color:#854400}
 html[data-mghal-theme="light"] .rs-identity-footer{border-color:#E2E8F0;color:#64748B}
 html[data-mghal-theme="light"] .rs-orcid{border-color:#E2E8F0;background:#F8FAFC}
 html[data-mghal-theme="light"] .rs-orcid-main small{color:#52627A}
 html[data-mghal-theme="light"] .rs-orcid h2{color:#0F2958}
 html[data-mghal-theme="light"] .rs-orcid p{color:#64748B}
 html[data-mghal-theme="light"] .rs-orcid>a{color:#1E3A8A}
-html[data-mghal-theme="light"] .rs-orcid>a span{color:#E5850A}
-html[data-mghal-theme="light"] .rs-section-kicker{color:#E5850A}
+html[data-mghal-theme="light"] .rs-orcid>a span{color:#854400}
+html[data-mghal-theme="light"] .rs-section-kicker{color:#854400}
 html[data-mghal-theme="light"] .rs-intro-section h2,html[data-mghal-theme="light"] .rs-method h2{color:#0F2958}
 html[data-mghal-theme="light"] .rs-intro-section p,html[data-mghal-theme="light"] .rs-method>div>p{color:#52627A}
 html[data-mghal-theme="light"] .rs-count{border-color:#E2E8F0;background:#F8FAFC}
@@ -1886,7 +1886,7 @@ html[data-mghal-theme="light"] .rs-paper-tags span{border-color:#E2E8F0;backgrou
 html[data-mghal-theme="light"] .rs-paper-foot b{color:#0F2958}
 html[data-mghal-theme="light"] .rs-method{border-color:#E2E8F0;background:radial-gradient(ellipse at 88% 0,rgba(30,58,138,.06),transparent 45%),#FFFFFF}
 html[data-mghal-theme="light"] .rs-method-steps article{border-color:#E2E8F0;background:#F8FAFC}
-html[data-mghal-theme="light"] .rs-method-steps b{color:#E5850A}
+html[data-mghal-theme="light"] .rs-method-steps b{color:#854400}
 html[data-mghal-theme="light"] .rs-method-steps strong{color:#0F2958}
 html[data-mghal-theme="light"] .rs-method-steps small{color:#52627A}
 html[data-mghal-theme="light"] .rs-authorship-note{border-color:#E2E8F0;border-inline-start-color:#D4AF37;background:#F8FAFC}
@@ -2305,3 +2305,18 @@ html[data-mghal-theme="light"] .edunivora-home{background:linear-gradient(120deg
 .mghal-institution-actions a:first-child{color:#0F2958}
 .mghal-institution-actions a:hover{color:#D97706}
 @media(max-width:760px){.mghal-institutions{padding:44px 18px;margin:20px 0 30px}.mghal-institutions-grid{grid-template-columns:1fr}.mghal-institution-body{grid-template-columns:1fr;gap:15px}.mghal-institution-mark{width:86px;height:86px}.mghal-institution-mark span{font-size:19px}.mghal-institution-copy>p{min-height:0}}
+
+
+/* WCAG AA text contrast refinements for the light theme. */
+html[data-mghal-theme="light"] .labx-page .lx-live,
+html[data-mghal-theme="light"] .labx-page .lx-eyebrow,
+html[data-mghal-theme="light"] .labx-page .lx-directory-head small,
+html[data-mghal-theme="light"] .labx-page .lx-branch-head small,
+html[data-mghal-theme="light"] .labx-page .lx-modal-title small,
+html[data-mghal-theme="light"] .labx-page .lx-node b,
+html[data-mghal-theme="light"] .labx-page .lx-hero h1 em,
+html[data-mghal-theme="light"] .labx-page .lx-modal-foot b{color:#854400;}
+
+html[data-mghal-theme="light"] .rs-footer a{color:#854400;}
+
+html[data-mghal-theme="light"] .rs-method-steps a[rel="noopener noreferrer"][target="_blank"]>b{color:#854400;}

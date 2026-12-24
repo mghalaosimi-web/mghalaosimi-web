@@ -397,3 +397,82 @@ Source review confirmed that these page contracts already exist and are enforced
 - Extended the About/CV regression suite to assert all six navigation targets and responsive overflow behavior.
 - Updated `docs/PUBLIC_ABOUT_READING_FLOW_REVIEW.md` with the navigation and reading-flow decisions.
 - Latest candidate screenshots and manual keyboard/screen-reader review remain pending.
+
+
+---
+
+## Execution checkpoint — 2026-12-24 (current main and live release)
+
+### Released
+- PR #209 merged: `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- Production deployment: `dpl_GMhgHu8DXmG3XFn7syNr7uC5Xevi`, verified `READY` for target `production`; official alias: https://mghalaosimi-web.vercel.app.
+- EduNivora discovery integration is released on production and remains separate from the M.GH.AL organization-branch taxonomy.
+
+### Verification ledger
+| Area | Evidence | State |
+|---|---|---|
+| PR #209 validate | [Run 51212724243](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51212724243) | PASSED |
+| PR #209 Projects Center verify | [Run 51212724238](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51212724238) | PASSED |
+| Bilingual responsive matrix | 13 routes × 2 locales × 2 themes × 5 viewports; 260 route screenshots + 20 Labs states | 280 artifacts uploaded |
+| Candidate axe-core | 104 combinations on candidate `effbe6f` | 0 reported violations |
+| Candidate performance | 52 local production-build measurements | LCP P75 244ms; CLS max 0.089; not field data, INP unavailable |
+| Live crawl | 50 pages | 50/50 HTTP 200; crawl capped at 50 |
+| Live Lighthouse | 17/20 samples | 3 provider timeouts; mobile LCP >2.5s on some sampled routes; INP unavailable |
+| PR #210 Projects Center verify | [Run 51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808) | PASSED |
+| PR #210 quality | [Run 51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749) | FAILED: contact error-state assertion at `scripts/capture-content-matrix.mjs:106` |
+
+### Open work, ordered by dependency
+1. **P0:** resolve the PR #210 contact-form simulated error assertion and obtain green required workflows on the same head SHA; only then review/merge.
+2. **P1:** finish manual keyboard and screen-reader review; automated axe results alone do not certify WCAG 2.2 AA.
+3. **P1:** collect stable INP/field or throttled performance evidence; optimize mobile LCP on routes exceeding 2.5s.
+4. **P2:** editorially review 10 long and 5 short meta descriptions and 3 long titles from the 50-page live audit.
+5. **P2:** re-check Google Search Console discovery/indexing for `/institutions`, `/edunivora`, and English equivalents; no indexing claim is made.
+6. **Governance:** inspect broad/legacy open PRs individually; do not batch-merge unrelated posts, auth, admin, database, roadmap, or research work into this public release.
+
+No new production deployment was attempted: the current production release is already READY. No database/migration, secrets, DNS, admin, WAYNAH, or mghal-research work was performed.
+
+
+## Parallel closure checkpoint — 2026-12-24 20:34 Asia/Aden
+
+This checkpoint records a fresh GitHub read of the current PR heads and workflow evidence. It supersedes any earlier statement that PR #210's quality workflow was still running.
+
+### PR #210 — public route acceptance and accessibility coverage
+- PR: https://github.com/mghalaosimi-web/mghalaosimi-web/pull/210
+- Head branch: `test/public-route-audit-coverage-2026-12-24`
+- Head SHA: `ace82045fac1b570e84695d4177e61e2f5eb7d88`
+- Base: `main` at `74dc1c770db77cccb75c5634773f6a49bd445ed3`
+- Current metadata: open, not merged, mergeable according to GitHub metadata; mergeability alone does not override the required failed check.
+- Quality workflow run [51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749): completed FAILURE. The validate job's steps 1–59 passed; the contact/Labs capture step 53 itself completed, but the final aggregate gate step 60 failed because the acceptance evidence group reported failure.
+- Exact Playwright assertion in the job log: `AssertionError: Contact form must render its error state.` at `scripts/capture-content-matrix.mjs:106`.
+- Projects Center verification run [51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808): SUCCESS.
+- Source inspection confirms `components/ContactForm.tsx` renders the server/API-provided `error.message` directly into a `role="alert"` paragraph after a non-2xx response. The browser test injects a simulated 503 response and then expects the injected message to appear. The log does not include the rendered alert text, so the exact runtime discrepancy is not yet established. Do not weaken the assertion or change application behavior without capturing the actual alert text and confirming the intended contract.
+- The run's asset audit totals were 384 source files, 241 public files, 202 references, 127 resolved, 75 unresolved local references, 114 unreferenced public files and 31 external HTTP references. These are scanner findings, not proof that all unresolved paths are broken or all unreferenced files are deletable. Preserve all assets until each finding is classified.
+- Decision: do not merge PR #210 until the contact-error regression is diagnosed, fixed with a meaningful test, and the required workflow passes on one immutable head SHA.
+
+### PR #204 — bilingual article comments
+- PR: https://github.com/mghalaosimi-web/mghalaosimi-web/pull/204
+- Head branch: `fix/article-comments-localization-2026-12-20`
+- Head SHA: `397036f0162aedcaa82e64a94f33e0f7a2210120`
+- PR base SHA is `1bb974faba9bea39d315b4da29ec4df303fe8371`; current main is `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- Compare `main...fix/article-comments-localization-2026-12-20`: status DIVERGED, 7 commits ahead and 21 commits behind; merge base `1bb974faba9bea39d315b4da29ec4df303fe8371`. GitHub currently reports `mergeable=false`.
+- The four changed files are `.github/workflows/mghal-next-quality.yml`, `public/assets/social-engagement.js`, `scripts/capture-content-matrix.mjs`, and `scripts/test-posts-publishing.mjs`.
+- The last recorded quality and Projects Center runs for the PR head were successful (runs [50670874902](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50670874902) and [50670874843](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/50670874843)); these are historical head checks and do not establish compatibility with the current main.
+- Decision: do not merge. Reconcile the branch with current main, resolve the actual merge conflicts without dropping either side's changes, then rerun required checks. No conflict resolution is claimed in this checkpoint.
+
+### Documentation branch and release status
+- Documentation branch `docs/public-experience-closure-2026-12-24` compares cleanly with main: 0 commits behind main; documentation changes are ahead; merge base is current main `74dc1c770db77cccb75c5634773f6a49bd445ed3`.
+- PR #209 remains merged at `74dc1c770db77cccb75c5634773f6a49bd445ed3`; production deployment previously confirmed READY on that SHA.
+- PR #206 is confirmed merged. Earlier text in the execution ledger that labels it open/Draft is historical and must not be read as current status.
+- Overall decision remains **PARTIALLY RELEASED; FINAL ACCEPTANCE OPEN**. Do not claim the full plan is complete. No merge or production deployment is performed by this documentation checkpoint.
+
+---
+
+Independent verification checkpoint — 2026-12-24 20:36 +03:00
+
+- Production: Vercel `READY`, deployment `dpl_GMhgHu8DXmG3XFn7syNr7uC5Xevi`, main SHA `74dc1c770db77cccb75c5634773f6a49bd445ed3`; no redeploy.
+- PR #209: merged.
+- PR #210: open. Quality run [51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749) failed only at the final aggregate evidence gate; Projects Center run [51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808) passed. Static checks, integrated acceptance, browser capture groups and uploads before the aggregate step completed, but one independently collected acceptance result was `failure`. Exact failing group is not identifiable from the fetched job summary. Investigate artifact summary before changing product/test behavior.
+- PR #204: open, `fix/article-comments-localization-2026-12-20`, head `397036f0162aedcaa82e64a94f33e0f7a2210120`; compare to main: 7 ahead / 21 behind, diverged, mergeable false. Prior successful workflows are historical only. No merge.
+- Docs branch: 8 ahead / 0 behind main, four documentation files only. PR #211 opened Draft; unmerged.
+- Fresh public search indexed `/en`, `/institutions`, `/en/about`, `/resume`, and credential detail routes. EduNivora is described as an independent joint initiative. `/institutions` labels Endlover as a joint institution; verify its classification against primary evidence. Search result coverage is not equivalent to a complete crawl.
+- Not newly verified: full 111-URL sitemap crawl, Search Console current URL inspection, manual screen-reader/keyboard audit, field INP/CrUX, repeatable throttled mobile performance. Keep all as OPEN/UNVERIFIED.

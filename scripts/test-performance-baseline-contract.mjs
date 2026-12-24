@@ -4,7 +4,7 @@ const capture=readFileSync(new URL('../scripts/capture-performance-baseline.mjs'
 const docs=readFileSync(new URL('../docs/PUBLIC_PERFORMANCE_BASELINE.md',import.meta.url),'utf8');
 const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
 const themeBootstrap=readFileSync(new URL('../public/assets/theme-bootstrap.js',import.meta.url),'utf8');
-for(const route of ['/','/en','/about','/en/about','/projects','/en/projects','/skills','/en/skills','/research','/en/research','/photos','/en/photos','/credentials','/en/credentials','/diaries','/en/diaries','/contact','/en/contact'])assert.ok(capture.includes("'"+route+"'"),'Missing route '+route);
+for(const route of ['/','/en','/about','/en/about','/skills','/en/skills','/projects','/en/projects','/labs','/en/labs','/research','/en/research','/credentials','/en/credentials','/photos','/en/photos','/contact','/en/contact','/diaries','/en/diaries','/institutions','/en/institutions','/organizations','/en/organizations','/edunivora','/en/edunivora'])assert.ok(capture.includes("'"+route+"'"),'Missing route '+route);
 assert.ok(capture.includes("width:375,height:812")&&capture.includes("width:1440,height:900"),'Baseline must include 375px and 1440px viewports.');
 assert.ok(layout.includes('strategy="beforeInteractive"')&&layout.includes('/assets/theme-bootstrap.js'),'Theme preference must bootstrap before hydration.');
 assert.ok(layout.includes('suppressHydrationWarning'),'The pre-hydration theme attribute difference must not create a React hydration warning.');

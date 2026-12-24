@@ -73,6 +73,51 @@ try{
             .filter(image=>image.complete&&image.naturalWidth===0)
             .map(image=>({src:image.currentSrc||image.src,alt:image.alt})));
           assert.deepEqual(brokenImages,[],locale+'/'+theme+'/'+viewport.id+' '+path+' contains broken images: '+JSON.stringify(brokenImages));
+          if(path==='/contact' && viewport.id==='375x812'){
+            const contactForm=page.locator('form.contact-form');
+            assert.equal(await contactForm.count(),1,locale+' contact form must render exactly once.');
+            const submit=contactForm.locator('button[type="submit"]');
+            assert.equal(await submit.isDisabled(),true,'Contact submission must stay disabled until consent is given.');
+            await contactForm.locator('input[type="checkbox"]').check();
+            assert.equal(await submit.isDisabled(),false,'Contact submission must enable after consent.');
+            let interceptedRequests=0;
+            await page.route('**/api/public/contact-messages',async route=>{
+              interceptedRequests+=1;
+              if(interceptedRequests===1){
+                await new Promise(resolve=>setTimeout(resolve,250));
+                await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({success:false,error:{message:locale==='en'?'E2E simulated failure':'فشل اختباري محاكى'}})});
+              }else{
+                await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true})});
+              }
+            });
+            await submit.click();
+            assert.equal(interceptedRequests,0,'An empty contact form must not send a request.');
+            assert.equal(await contactForm.locator('input:invalid,textarea:invalid').count(),4,'All four required text fields must be validated before sending.');
+            await contactForm.locator('input[name="name"]').fill('M.GH.AL E2E');
+            await contactForm.locator('input[name="email"]').fill('e2e@example.test');
+            await contactForm.locator('input[name="subject"]').fill('Public test inquiry');
+            await contactForm.locator('textarea[name="message"]').fill('This is a simulated Playwright form submission.');
+            const failedSubmit=submit.click();
+            await page.waitForFunction(()=>document.querySelector('.contact-form button[type="submit"]')?.disabled===true,{timeout:5000});
+            assert.ok((await submit.innerText()).includes(locale==='en'?'Sending…':'جارٍ الإرسال…'),'Contact form must expose its loading state.');
+            await failedSubmit;
+            assert.equal(interceptedRequests,1,'The first valid form attempt must be intercepted before any backend request.');
+            const contactError=page.locator('.contact-form-wrap > p.form-error[role="alert"]');
+            await contactError.waitFor({state:'visible',timeout:5000});
+            const renderedError=await contactError.innerText();
+            assert.ok(renderedError.includes(locale==='en'?'E2E simulated failure':'فشل اختباري محاكى'),
+              'Contact form must render the API-provided error message in its own alert. Actual alert: '+JSON.stringify(renderedError));
+            await submit.click();
+            assert.equal(interceptedRequests,2,'The retry must also remain intercepted in the browser.');
+            const contactSuccess=page.locator('.contact-form-wrap > p.form-success[role="status"]');
+            await contactSuccess.waitFor({state:'visible',timeout:5000});
+            const renderedSuccess=await contactSuccess.innerText();
+            assert.ok(renderedSuccess.includes(locale==='en'?'sent successfully':'وصلت رسالتك بنجاح'),
+              'Contact form must render its localized success state. Actual status: '+JSON.stringify(renderedSuccess));
+            assert.equal(await contactForm.locator('input[name="name"]').inputValue(),'','Successful submission must clear the name field.');
+            assert.equal(await contactForm.locator('input[type="checkbox"]').isChecked(),false,'Successful submission must reset consent.');
+            assert.equal(await submit.isDisabled(),true,'Successful submission must return to the consent-required state.');
+          }
           if(path==='/'){
             const portraitAlt=locale==='ar'?'محمد غالب ناصر العصيمي — M.GH.AL':'Mohammed Ghaleb Alaosimi';
             const portraitSelector='img.hv-portrait-image[alt="'+portraitAlt+'"]';
@@ -92,8 +137,9 @@ try{
           await page.screenshot({path:outputDir+'/'+safeKey+'.png',fullPage:true,animations:'disabled',timeout:60000});
           if(path==='/labs'){
             let firstLab=page.locator('.lx-lab-card').first();
+            const labSearch=page.locator('.lx-search input');
             if(locale==='en'){
-              await page.locator('.lx-search input').fill('Purdue Model');
+              await labSearch.fill('Purdue Model');
               firstLab=page.locator('.lx-lab-card').filter({hasText:'ICS / SCADA & OT Security'});
               await firstLab.waitFor({state:'visible',timeout:10000});
               assert.equal(await page.locator('.lx-lab-card').count(),1,'English Labs search must find only the OT lab from its detailed objectives.');
@@ -101,6 +147,11 @@ try{
             }else{
               await firstLab.waitFor({state:'visible',timeout:10000});
             }
+            await labSearch.fill('mghal-e2e-no-match-98765');
+            assert.equal(await page.locator('.lx-empty').count(),1,locale+' Labs must render the empty-search state.');
+            assert.equal(await page.locator('.lx-lab-card').count(),0,locale+' Labs empty-search state must hide all cards.');
+            await labSearch.fill('');
+            await firstLab.waitFor({state:'visible',timeout:10000});
             await firstLab.click();
             const modal=page.locator('.lx-modal[role="dialog"][aria-modal="true"]');
             await modal.waitFor({state:'visible',timeout:10000});
