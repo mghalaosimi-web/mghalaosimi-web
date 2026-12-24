@@ -2320,3 +2320,8 @@ html[data-mghal-theme="light"] .labx-page .lx-modal-foot b{color:#854400;}
 html[data-mghal-theme="light"] .rs-footer a{color:#854400;}
 
 html[data-mghal-theme="light"] .rs-method-steps a[rel="noopener noreferrer"][target="_blank"]>b{color:#854400;}
+
+/* Labs V2 initial geometry: keep the container stable before client style hydration. */
+.labx-page{width:100%;max-width:1440px;margin:0 auto;padding:clamp(16px,2.4vw,34px) clamp(12px,2vw,28px) 64px;color:#e7e8e2;overflow:hidden}
+.labx-page,.labx-page *{box-sizing:border-box}
+@media(max-width:700px){.labx-page{padding:14px 10px 44px}}
