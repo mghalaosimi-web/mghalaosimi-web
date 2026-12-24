@@ -83,6 +83,20 @@ Admin endpoints are documented in the existing API inventory but are not part of
 6. `lib/mghal-api-runtime.mjs` uses a module/global per-instance PostgreSQL pool (max 2, 5s connection timeout). Helpers `getDailyPosts`, `getDailyPostBySlug`, `getPublishedArticles`, `getPublishedArticleBySlug`, and sitemap entries issue direct SQL through that pool. No persistent Next.js cache wrapper was observed in the inspected helper code.
 7. `public/sw.js` uses cache `mghal-pwa-v7`, pre-caches legacy documents, applies network-first to navigation and stale-while-revalidate to static assets/search-index. It explicitly says Next.js pages vary by locale cookie and only caches locale-stable legacy documents. Its `APP_PAGES` list contains legacy HTML paths, not the current App Router route inventory.
 
+### 4.1 Locale routing and static legacy surfaces
+
+Source review of middleware.ts, next.config.ts, vercel.json, and the public/en directory changes the interpretation of the URL matrix:
+
+- For most /en/* requests, middleware sets the portfolio-locale=en cookie and rewrites the request internally to the matching unprefixed path. The App Router page then reads the cookie. For an English cookie on an unprefixed public page, middleware redirects to the /en-prefixed URL.
+- Therefore /en/about, /en/skills, /en/labs, /en/research, /en/credentials, /en/photos, /en/contact, /en/diaries, /en/organizations, /en/institutions, and /en/edunivora are not independent locale-segment App Router pages in the current request flow. They resolve through middleware to the same unprefixed route and retain request-time cookie selection.
+- /en/projects is also rewritten to /projects by the general /en rule; the app/en/projects/page.tsx file exists in source but is not the effective route while this middleware rewrite applies. English project detail paths have an explicit middleware allow-list for legacy static HTML documents.
+- Middleware exceptions preserve selected legacy static English HTML pages/project details. next.config.ts rewrites a small legacy page allow-list to public HTML files. public/en contains a separate legacy HTML collection (achievements, article, certificates, contact, education, index, knowledge, profile, projects, research, resume, showcase, skills, and project-detail files). These are separate artifacts from the current App Router route families and must not be conflated with them.
+- The locale setter at /language/[locale] writes an HttpOnly portfolio-locale cookie and redirects to the requested destination. The language preference is therefore stateful and cookie-driven, not currently encoded solely in a static route segment.
+
+A source search on main found direct cookies() usage in these 22 App Router modules: app/layout.tsx, app/page.tsx, app/about/page.tsx, app/skills/page.tsx, app/projects/page.tsx, app/projects/[slug]/page.tsx, app/labs/page.tsx, app/research/page.tsx, app/credentials/page.tsx, app/credentials/[slug]/page.tsx, app/certificates/page.tsx, app/certificates/[slug]/page.tsx, app/photos/page.tsx, app/diaries/page.tsx, app/diaries/DiaryDetail.tsx, app/posts/page.tsx, app/posts/[slug]/page.tsx, app/contact/page.tsx, app/organizations/page.tsx, app/organizations/[slug]/page.tsx, app/institutions/page.tsx, and app/edunivora/page.tsx.
+
+The same source search found no use of revalidateTag, revalidatePath, or unstable_cache in the inspected main source. No headers() use was found in an App Router page/layout; search matches were next.config.ts and the standalone backend Node server. These search findings do not replace transitive import or API-handler tracing.
+
 ## 5. Production browser evidence captured
 
 Read-only Vercel deployment inspection confirms production deployment dpl_CHr8MSn91zB11qAGEeFDAshppTxh is READY, alias mghalaosimi-web.vercel.app, with deployed app SHA aa7798a8453602d7efbfd8345ecd84e9e160fc97.
@@ -94,7 +108,7 @@ This evidence verifies only the captured initial states and one-pass browser lab
 ## 6. Unresolved Phase 0 work
 
 - Inspect all 28 route entries and every imported Server/Client Component transitively; identify all `fetch`, DB, API, external provider, cookie, header, search-param and cache call sites.
-- Inspect `next.config.ts`, every API handler's response cache headers, and route metadata/canonical/hreflang.
+- Complete the per-handler response-cache-header and method/auth matrix, and verify route metadata/canonical/hreflang against actual deployed responses. Middleware, next.config.ts, vercel.json and legacy public/en HTML were source-inspected.
 - Trace all admin publish/hide/delete/reorder/media actions from public-side contracts only; no admin app access or modification is authorized.
 - Repeat the production browser capture for at least five cold and five warm navigations per representative route; current 52 observations are a single pass.
 - Capture DNS/TLS/request waterfalls, response headers (Cache-Control, Vary, Age and provider cache status), and resource response sizes.
