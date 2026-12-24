@@ -250,3 +250,15 @@ This checkpoint records a fresh GitHub read of the current PR heads and workflow
 - PR #209 remains merged at `74dc1c770db77cccb75c5634773f6a49bd445ed3`; production deployment previously confirmed READY on that SHA.
 - PR #206 is confirmed merged. Earlier text in the execution ledger that labels it open/Draft is historical and must not be read as current status.
 - Overall decision remains **PARTIALLY RELEASED; FINAL ACCEPTANCE OPEN**. Do not claim the full plan is complete. No merge or production deployment is performed by this documentation checkpoint.
+
+---
+
+Independent audit addendum — 2026-12-24 20:36 +03:00
+
+The latest audit reconfirmed production `READY` on main SHA `74dc1c770db77cccb75c5634773f6a49bd445ed3`; no deployment was needed. PR #209 is merged. PR #210 is open and blocked by failed quality workflow [51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749), despite successful Projects Center run [51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808). The job's final aggregate gate failed after all configured artifact uploads; the connector summary does not reveal which independent acceptance group failed. Do not state that the prior contact error assertion is the cause of this later run without examining its artifact details.
+
+PR #204 is open and divergent from current main: 7 ahead / 21 behind, merge base `1bb974f...`, `mergeable=false`. Its old successful checks do not establish compatibility with current main. Recommendation: do not merge; reconcile on a refreshed branch and rerun the required matrix.
+
+The documentation branch is 8 commits ahead and 0 behind main, changing only the four governance documents. Documentation PR #211 is open Draft and remains unmerged. The plan is not fully closed.
+
+Fresh public search results (2026-12-24) surfaced `/en` and `/institutions`; the English homepage describes EduNivora as an independent joint initiative. The indexed `/institutions` page currently labels Endlover as a joint institution. This classification needs primary-source verification before any editorial decision. Search results are not a full route crawl. Manual keyboard/screen-reader review, field INP, full sitemap crawl and fresh Search Console URL inspection remain unavailable/unverified.
