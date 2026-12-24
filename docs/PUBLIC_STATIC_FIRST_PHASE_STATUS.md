@@ -46,6 +46,6 @@ Quality workflow run 51656600732 completed successfully and recorded 280 public 
 
 - #214 — open, draft; public data cache design.
 - #215 — open, draft; Phase 0 audit. Latest known head: `ca11356a3b5412ad13c27313ed81ecb77fe73b4b`.
-- #216 — open, draft; publish invalidation contract.
+- #216 — MERGED (2026-12-24), merge commit af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b; contract and deterministic envelope fixtures only. Operational sender/receiver invalidation remains blocked.
 
 At snapshot, GitHub Actions quality checks were still running for several closely spaced audit commits. Do not interpret an in-progress run as a pass. No PR is approved for merge by this status document.
