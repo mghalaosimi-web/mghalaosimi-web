@@ -15,8 +15,8 @@ test("public article data access is server-only and uses bounded Next.js shared 
   assert.match(layer, /unstable_cache/);
   assert.match(layer, /PUBLIC_ARTICLE_CACHE_SECONDS = 300/);
   assert.match(layer, /revalidate: PUBLIC_ARTICLE_CACHE_SECONDS/);
-  assert.match(layer, /public:v1:articles/);
-  assert.match(layer, /public:v1:article:/);
+  assert.match(layer, /public:articles/);
+  assert.match(layer, /public:article:/);
 });
 
 test("article cache identity separates locale, slug and list limit", () => {

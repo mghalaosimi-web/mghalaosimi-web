@@ -7,7 +7,7 @@ import {
 } from "../mghal-api-runtime.mjs";
 
 const PUBLIC_ARTICLE_CACHE_SECONDS = 300;
-const PUBLIC_ARTICLE_LIST_TAG = "public:v1:articles";
+const PUBLIC_ARTICLE_LIST_TAG = "public:articles";
 
 function normalizeLocale(locale: unknown): "ar" | "en" {
   return locale === "en" ? "en" : "ar";
@@ -65,7 +65,7 @@ export async function getPublicArticleBySlug(slug: unknown, locale: unknown = "a
       tags: [
         PUBLIC_ARTICLE_LIST_TAG,
         `${PUBLIC_ARTICLE_LIST_TAG}:${safeLocale}`,
-        `public:v1:article:${safeLocale}:${safeSlug}`,
+        `public:article:${safeSlug}:${safeLocale}`,
       ],
     },
   );
