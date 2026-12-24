@@ -305,3 +305,30 @@ This checkpoint records a fresh GitHub read of the current PR heads and workflow
 - PR #209 remains merged at `74dc1c770db77cccb75c5634773f6a49bd445ed3`; production deployment previously confirmed READY on that SHA.
 - PR #206 is confirmed merged. Earlier text in the execution ledger that labels it open/Draft is historical and must not be read as current status.
 - Overall decision remains **PARTIALLY RELEASED; FINAL ACCEPTANCE OPEN**. Do not claim the full plan is complete. No merge or production deployment is performed by this documentation checkpoint.
+
+---
+
+Independent audit checkpoint — 2026-12-24 20:36 +03:00
+
+## Current state
+
+- Production remains `READY` at `74dc1c7` via deployment `dpl_GMhgHu8DXmG3XFn7syNr7uC5Xevi`; this checkpoint did not deploy.
+- PR #209 merged successfully.
+- PR #210 remains open. Quality workflow [51496378749](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378749) failed at the aggregate acceptance gate; Projects Center workflow [51496378808](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51496378808) passed. The quality job shows the integrated acceptance, route captures, responsive captures and artifact uploads completing before the final aggregate gate; one collected evidence group was marked failure. The summary returned by the connector does not identify which group. Do not attribute this latest failure to the previously observed contact error assertion without inspecting the artifact's detailed summary.
+- PR #204 remains open and divergent from current main (7 ahead / 21 behind; merge base `1bb974f...`; GitHub reports non-mergeable). Previous passing checks apply to its older head only. Do not merge.
+- Documentation branch is 8 commits ahead, 0 behind main and contains only four docs. PR #211 is open Draft and unmerged.
+
+## Additional live discovery observations
+
+A fresh web search on 2026-12-24 surfaced production-indexed `/en`, `/institutions`, `/en/about`, `/resume`, and credential detail pages. The English homepage presents EduNivora as an independent joint education/technology initiative. The indexed `/institutions` page describes Endlover as a joint institution. This is a content-governance review item: verify the primary evidence and intended taxonomy before changing the label. Search snippets do not prove every live route is healthy or fully indexed.
+
+## Remaining acceptance blockers
+
+1. Identify the exact failed PR #210 acceptance subgroup from the run artifact and resolve it; rerun all required checks on one immutable SHA.
+2. Reconcile PR #204 against current main, resolve conflicts safely, and rerun its complete CI matrix before considering merge.
+3. Complete manual keyboard and screen-reader review.
+4. Obtain repeatable throttled/field performance evidence including INP; optimize routes with mobile LCP over target.
+5. Run the full sitemap crawl and inspect current Search Console URL indexing state.
+6. Verify Endlover's classification against primary evidence.
+
+No database, migration, secret, DNS, admin or production deployment change was made.
