@@ -1,0 +1,98 @@
+# Static-First Phase 0 — Route and Data Matrix
+
+**Date:** 2026-12-24  
+**Repository:** `mghalaosimi-web/mghalaosimi-web`  
+**Inspected source:** `main` at `aa7798a8453602d7efbfd8345ecd84e9e160fc97`  
+**Audit branch:** `audit/static-first-phase-0-2026-12-24`  
+**Status:** PARTIAL SOURCE INVENTORY — Phase 0 exit gate NOT MET
+
+## 1. Evidence and method
+
+The App Router tree was read from GitHub's recursive tree API (913 repository entries; the `app/` subtree was inspected recursively). The strategy document, root layout, home route, loading fallback, diary archive/detail, posts archive/detail, sitemap route, public API inventory, API runtime, PostgreSQL adapter, and service worker were inspected at source level.
+
+This is a source inventory, not a complete dynamic trace. The source tree contains 28 page/route entry files under `app/` (listed below). Each nested component import chain, all database call sites across every route, deployed response headers, and every admin-side publish mutation have not yet been traced. Do not treat an unverified dependency as absent.
+
+## 2. Current route inventory
+
+| Route / route family | Source entry | Locale / dynamic input | Data class (provisional) | Observed source/dependency | Current rendering evidence | Phase 0 status |
+|---|---|---|---|---|---|---|
+| Home `/` | `app/page.tsx` | Locale cookie `portfolio-locale` | A/B/C/D mix | Local `data/projects`, credentials and Credly wallet modules; homepage diary section is a separate Suspense child | `cookies()` in page and metadata; root layout also reads cookie | Partial |
+| About `/about` | `app/about/page.tsx` | Root locale cookie | A, provisional | Not fully traced | Root layout request cookie makes shared shell request-dependent | Pending |
+| Skills `/skills` | `app/skills/page.tsx` | Root locale cookie | A/B, provisional | Not fully traced | Root layout request cookie | Pending |
+| Projects index `/projects` | `app/projects/page.tsx` | Root locale cookie | B, provisional | Not fully traced; local project data exists on home | Root layout request cookie | Pending |
+| Project detail `/projects/[slug]` | `app/projects/[slug]/page.tsx` | Dynamic slug + root locale cookie | B, provisional | Not fully traced | Dynamic segment; root cookie | Pending |
+| English projects index `/en/projects` | `app/en/projects/page.tsx` | URL locale | B, provisional | Not fully traced | Explicit locale route | Pending |
+| English project detail `/en/projects/[slug]` | `app/en/projects/[slug]/page.tsx` | URL locale + slug | B, provisional | Not fully traced | Dynamic segment | Pending |
+| Labs `/labs` | `app/labs/page.tsx` | Root locale cookie | A/B/D, provisional | Explorer client component; full data source not traced | Root cookie; interactive island likely | Pending |
+| Research `/research` | `app/research/page.tsx` | Root locale cookie | A/B, provisional | Published research component; source not fully traced | Root cookie | Pending |
+| Credentials index `/credentials` | `app/credentials/page.tsx` | Root locale cookie | B/F, provisional | Credentials center; source not fully traced | Root cookie | Pending |
+| Credential detail `/credentials/[slug]` | `app/credentials/[slug]/page.tsx` | Slug + root locale cookie | B/F, provisional | Credential detail; source not fully traced | Dynamic segment | Pending |
+| Certificates index `/certificates` | `app/certificates/page.tsx` | Compatibility/legacy surface | B/F, provisional | Source not fully traced; prior architecture inventory describes compatibility with credentials | Verify actual redirect/page behavior | Pending |
+| Certificate detail `/certificates/[slug]` | `app/certificates/[slug]/page.tsx` | Slug | B/F, provisional | Source not fully traced | Dynamic segment | Pending |
+| Photos `/photos` | `app/photos/page.tsx` | Root locale cookie | B/D, provisional | Gallery client component; API/data dependency not traced | Root cookie + client gallery | Pending |
+| Diaries index `/diaries` | `app/diaries/page.tsx` | Cookie locale + search param `view` | C/D | `getDailyPosts(50)` via `lib/mghal-api-runtime.mjs` | Explicit `dynamic = "force-dynamic"`; metadata and page read locale cookie; awaits DB query | Confirmed dynamic |
+| Diary detail `/diaries/[slug]` | `app/diaries/[slug]/page.tsx` → `DiaryDetail` | Slug + inherited locale | C/D | Shared diary detail module; query helper in runtime | Detail component not yet traced in this pass | Partial |
+| English diary detail `/en/diaries/[slug]` | `app/en/diaries/[slug]/page.tsx` | URL locale + slug | C/D | Not fully traced | Dynamic segment | Pending |
+| Posts index `/posts` | `app/posts/page.tsx` | Cookie locale | C | `getPublishedArticles(locale,50)` via PostgreSQL runtime helper | Explicit `force-dynamic`; cookie read; database-backed page data | Confirmed dynamic |
+| Post detail `/posts/[slug]` | `app/posts/[slug]/page.tsx` | Slug + cookie locale | C | `getPublishedArticleBySlug(slug,locale)`; React `cache()` only deduplicates within render/request, not a persistent cross-request cache | Explicit `force-dynamic`; query also used in metadata and page | Confirmed dynamic |
+| Contact `/contact` | `app/contact/page.tsx` | Root locale cookie | D | Form/API dependency not fully traced | Root cookie; form should remain interaction-time | Pending |
+| Organizations `/organizations` | `app/organizations/page.tsx` | Root locale cookie | A/B | Directory component; data source not fully traced | Root cookie | Pending |
+| Organization detail `/organizations/[slug]` | `app/organizations/[slug]/page.tsx` | Slug + root locale cookie | B | Not fully traced | Dynamic segment | Pending |
+| EduNivora organization `/organizations/edunivora` | `app/organizations/edunivora/page.tsx` | Root locale cookie | A/B | Not fully traced | Root cookie | Pending |
+| EduNivora `/edunivora` | `app/edunivora/page.tsx` | Root locale cookie | A/B | Not fully traced | Root cookie | Pending |
+| Institutions `/institutions` | `app/institutions/page.tsx` | Root locale cookie | A/B | Not fully traced | Root cookie | Pending |
+| API catch-all `/api/[...path]` | `app/api/[...path]/route.ts` | Request path, method, auth/session | D/E; selected public reads | `lib/mghal-api-runtime.mjs` → `mghal-backend/api-handler.mjs` → PostgreSQL adapter | Request-time route; all exported methods dispatch to shared handler | Confirmed API boundary |
+| Locale setter `/language/[locale]` | `app/language/[locale]/route.ts` | URL locale + cookie mutation | D | Cookie preference flow | Route handler; exact response/cache behavior not inspected | Pending |
+| Dynamic sitemap `/public-sitemap.xml` | `app/public-sitemap.xml/route.ts` | Published articles/diaries | B/C | `getPublicSitemapEntries()` queries PostgreSQL | `force-dynamic` plus `revalidate=300`; response 503/no-store if DB unavailable, otherwise 300s shared cache headers | Confirmed request-time DB |
+
+### Additional app-router surfaces
+
+- `app/layout.tsx`: shared shell; calls `cookies()` and changes `html lang/dir`, header labels and structured data by locale. This makes every descendant route inherit a request-specific root layout.
+- `app/loading.tsx`: full-page spinner fallback with fixed light background; not a performance cause by itself, but it can visually replace content while a route segment is pending.
+- `app/organizations/layout.tsx`: nested layout; not yet inspected.
+- `app/not-found.tsx`, `app/opengraph-image.tsx`: not page routes but must be included in metadata/error-path verification.
+- Static legacy HTML and redirects are present in `public/` and `next.config.ts`; these are not equivalent to App Router pages and need separate URL/canonical checks.
+
+## 3. Public API and data-source inventory (source-backed)
+
+The existing `docs/PUBLIC_API_ROUTE_DATA_INVENTORY.md` was reviewed. Its key public families are:
+
+| API family | Source tables / upstream | Class | Visit-time behavior / caveat |
+|---|---|---|---|
+| `/api/public/:resource` | `identity_profiles`, `education`, `skills`, `technologies`, `projects`, `certificates`, `achievements` | A/B | SQL query per API request; public allow-list and published project filter in handler |
+| `/api/diaries` | `daily_posts`, archive lifecycle in `audit_logs` | C | Request-time DB read |
+| `/api/public/articles`, `/api/public/articles/:slug` | `articles` | C | Published-only DB reads |
+| `/api/public/comments` | `comments`, `articles`, `followers` | C/D | GET and visitor-authenticated POST; keep interaction isolated |
+| `/api/public/reactions`, `site-reactions` | `reactions`, `analytics_events`, article/project rows | D | Optional visitor context and mutation |
+| `/api/public/followers/*`, project follows | `followers`, `follower_project_follows`, `follower_identities` | D | Visitor-specific; must not enter shared page cache |
+| `/api/public/media/:id` | `media`, `media_admin_metadata`, published entity tables | B/D | Public/unlisted lifecycle guard; existing source inventory notes 24h public Cache-Control but CDN invalidation unverified |
+| `/api/contact` | `contact_messages`, rate-limit settings | D/E | Submit-only interaction; never shared-cache |
+| `/api/public/auth/google/*` | OAuth transactions, followers, identities, sessions, Google provider | D/E/F | Auth flow; no shared caching |
+| `/api/public/events`, visitors | `analytics_events`, followers | D | Request-time visitor/analytics behavior |
+| `/api/health`, `/api/ready` | PostgreSQL connectivity | E/ops | `no-store`; not page content |
+
+Admin endpoints are documented in the existing API inventory but are not part of this public-route cache design and were not invoked or modified in this audit.
+
+## 4. Confirmed dynamic and cache signals
+
+1. `app/layout.tsx` reads `portfolio-locale` using `next/headers` cookies. It chooses `lang`, `dir`, header locale, navigation labels and JSON-LD locale from that request cookie.
+2. `app/page.tsx` reads the same cookie in `generateMetadata()` and in the page route to select Arabic/English content.
+3. `app/diaries/page.tsx` and `app/posts/page.tsx` explicitly export `dynamic = "force-dynamic"`.
+4. `app/posts/[slug]/page.tsx` also exports `force-dynamic`; React `cache()` is request/render memoization and is not evidence of persistent cross-request caching.
+5. `app/public-sitemap.xml/route.ts` exports `force-dynamic` and `revalidate = 300`; its handler performs parallel article and diary SELECTs.
+6. `lib/mghal-api-runtime.mjs` uses a module/global per-instance PostgreSQL pool (max 2, 5s connection timeout). Helpers `getDailyPosts`, `getDailyPostBySlug`, `getPublishedArticles`, `getPublishedArticleBySlug`, and sitemap entries issue direct SQL through that pool. No persistent Next.js cache wrapper was observed in the inspected helper code.
+7. `public/sw.js` uses cache `mghal-pwa-v7`, pre-caches legacy documents, applies network-first to navigation and stale-while-revalidate to static assets/search-index. It explicitly says Next.js pages vary by locale cookie and only caches locale-stable legacy documents. Its `APP_PAGES` list contains legacy HTML paths, not the current App Router route inventory.
+
+## 5. Unresolved Phase 0 work
+
+- Inspect all 28 route entries and every imported Server/Client Component transitively; identify all `fetch`, DB, API, external provider, cookie, header, search-param and cache call sites.
+- Inspect `next.config.ts`, every API handler's response cache headers, and route metadata/canonical/hreflang.
+- Trace all admin publish/hide/delete/reorder/media actions from public-side contracts only; no admin app access or modification is authorized.
+- Verify production deployment SHA and exact production deployment state.
+- Capture reproducible browser cold/warm metrics and request waterfalls for representative routes/locales/themes/viewports.
+- Obtain server/query timings and response payload sizes from a safe existing observability source; do not infer these from code.
+- Verify service-worker control state and cache contents in an actual browser session.
+
+## 6. Classification rule
+
+Classes above are provisional where noted. A route may depend on multiple classes; cache only its public read model and keep personalized/interactive data separate. Root cookie rendering currently crosses all routes, so a route's underlying editorial content being class A/B does not prove that the route can be statically generated today.
