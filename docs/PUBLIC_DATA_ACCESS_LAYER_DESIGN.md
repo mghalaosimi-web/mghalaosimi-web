@@ -31,7 +31,7 @@ The following repository files were inspected on `main`:
 - `docs/PUBLIC_DATABASE_QUERY_PLAN_AUDIT.md`
 - `scripts/test-public-content-freshness.mjs`
 
-The default branch is `main`. The strategy document contains a historical recorded baseline SHA of `b6998400d189f58c9961172982d598b7290c03bc`. This design PR itself was based on `main` at `aa7798a8453602d7efbfd8345ecd84e9e160fc97`; these provenance points must not be conflated. A read-only Vercel inspection later verified production deployment `dpl_CHr8MSn91zB11qAGEeFDAshppTxh`, state READY, alias `mghalaosimi-web.vercel.app`, deployed application SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97`. The current `main` subsequently advanced to `af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b` when the separate invalidation-contract foundation PR #216 was merged. No production deployment or alias change was performed.
+The default branch is `main`. The strategy document contains a historical recorded baseline SHA of `b6998400d189f58c9961172982d598b7290c03bc`. This design PR itself was based on `main` at `aa7798a8453602d7efbfd8345ecd84e9e160fc97`; these provenance points must not be conflated. A read-only Vercel inspection later verified production deployment `dpl_CHr8MSn91zB11qAGEeFDAshppTxh`, state READY, alias `mghalaosimi-web.vercel.app`, deployed application SHA `aa7798a8453602d7efbfd8345ecd84e9e160fc97`. The current `main` subsequently advanced to `af1e7fb2ab047c577ebb9ab181ba2a28639cfb2b` when the separate invalidation-contract foundation PR #216 was merged. Vercel automatically promoted production deployment `dpl_J6pEMmi6qutnrkfPPLDSGrC6ZmJR` at that SHA and assigned the public alias. The merge changed the contract/tests and documentation only; no application runtime code or Static-First behavior changed. Read-only post-deploy smoke checks passed for `/`, `/en`, `/public-sitemap.xml` and `/api/public/articles`; the complete 52-route/performance/axe matrix against this deployment SHA remains pending.
 
 ### 2.1 Runtime and framework facts
 - `package.json` declares `next: 15.5.29`, `react: 19.1.2`, and `pg: ^8.23.1`.
@@ -43,7 +43,7 @@ The default branch is `main`. The strategy document contains a historical record
 
 ### 2.2 Phase 0 evidence added after this design snapshot
 
-A separate Phase 0 audit workstream (PR #215, branch `audit/static-first-phase-0-2026-12-24`) captured additional production/build evidence. Its latest recorded branch head at this update is `bce2306fd4dd0495ef206487d124a8268057a307`; the audit remains open and Phase 0 has not been exit-approved.
+A separate Phase 0 audit workstream (PR #215, branch `audit/static-first-phase-0-2026-12-24`) captured additional production/build evidence. Its latest recorded branch head at this update is `ecad0846159f7b993f6c7070e3d367838abfbe5d`; the audit remains open and Phase 0 has not been exit-approved.
 
 - Production Playwright: 52 route/viewport observations across 26 localized paths × 2 viewports, all HTTP 200; no recorded navigation errors or horizontal overflow.
 - Production axe: 104 initial-state scans across locale/theme/viewport combinations, zero reported violation instances. This is not manual WCAG 2.2 AA certification.
