@@ -165,6 +165,8 @@ Expose aggregate operational signals through existing approved observability onl
 
 No endpoint or event binding is implemented in this PR. The repository evidence does not establish a safe, current admin-to-public sender contract or an approved durable replay store, and the task explicitly excludes modifying the admin application, its secrets, or database schema. Adding a public endpoint now would either create an unusable endpoint or require inventing credentials and sender behavior.
 
+The PR quality workflow (run `51647033009`) completed successfully, but its job did not invoke `scripts/test-public-invalidation-contract.mjs`. The fixture test script is therefore not considered CI-verified until a workflow step or an explicit local Node test run executes it. Passing the repository's general CI is not evidence that HMAC, replay protection, durable idempotency or end-to-end invalidation is implemented.
+
 Next integration steps, in separate approved work:
 1. Confirm actual production admin API contract and post-commit event point through an authorized read-only admin audit.
 2. Select existing durable idempotency/outbox facility or approve a separate admin-side delivery design.
