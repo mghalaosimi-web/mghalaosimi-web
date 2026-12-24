@@ -16,3 +16,10 @@ html[data-mghal-theme="dark"] .mghal-ip-facts article strong{color:#edf2f8}
 html[data-mghal-theme="dark"] .mghal-ip-links a{border-color:rgba(212,175,55,.3);background:rgba(17,28,43,.72);color:#e8edf5}
 html[data-mghal-theme="dark"] .mghal-ip-links a:hover{border-color:#d4af37;color:#f3d99c}
 html[data-mghal-theme="dark"] .mghal-ip-footer{border-color:rgba(212,175,55,.2);color:#aebdce}
+
+/* Independent initiative entry in the educational directory. */
+.mghal-ip-independent{max-width:100%;padding:28px;border:1px solid rgba(212,175,55,.28);border-radius:12px;background:rgba(212,175,55,.035)}
+.mghal-ip-independent .mghal-ip-links{max-width:760px;margin-bottom:0}
+html[data-mghal-theme="light"] .mghal-ip-independent{background:#F8FAFC;border-color:#DCE2E8}
+html[data-mghal-theme="dark"] .mghal-ip-independent{background:#111c2b;border-color:rgba(212,175,55,.28)}
+html[data-mghal-theme="dark"] .mghal-ip-independent .mghal-ip-links a{color:#e8edf5}

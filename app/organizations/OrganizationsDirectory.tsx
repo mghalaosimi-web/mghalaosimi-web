@@ -134,6 +134,12 @@ export default function OrganizationsDirectory({ isEn }: Props) {
           <p className="org-results-count">{isEn ? 'Showing' : 'يعرض'} {visibleCount} / {allProjects.length} {isEn ? 'organization project repositories' : 'مستودعات مشاريع المنظمات'}</p>
         </section>
 
+        <section className="org-independent-initiative" aria-labelledby="org-independent-title">
+          <div><span>{isEn ? 'INDEPENDENT COLLABORATIVE INITIATIVE' : 'مبادرة مشتركة مستقلة'}</span><h2 id="org-independent-title">EduNivora</h2>
+            <p>{isEn ? 'EduNivora is an independent education and technology initiative. It is presented here for discovery only and is not a branch, subsidiary, or organization within the M.GH.AL technology ecosystem.' : 'EduNivora مبادرة مستقلة في التعليم والتقنية. نعرضها هنا للتعريف والوصول فقط، ولا تُعد فرعًا أو كيانًا تابعًا لمنظومة M.GH.AL التقنية.'}</p></div>
+          <div className="org-independent-actions"><Link href="/edunivora">{isEn ? 'View institutional profile' : 'عرض ملف EduNivora'}</Link><a href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </section>
+
         <section className="org-section org-distribution" aria-labelledby="org-distribution-title">
           <div className="org-section-heading"><div><span>02 / PORTFOLIO DISTRIBUTION</span><h2 id="org-distribution-title">{isEn ? 'Project areas across both branches' : 'توزيع المشاريع بين الفرعين'}</h2></div><p>{isEn ? 'Calculated from the ten organization project repositories.' : 'إحصاء محسوب من مستودعات المشاريع العشرة في الفرعين.'}</p></div>
           <div className="org-distribution-list">

@@ -264,3 +264,16 @@ html[data-mghal-theme="light"] .org-branch-trunk:before{background:linear-gradie
 .org-joint-founders{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0;color:#e3ca94;font:700 8px/1.6 Inter,Arial,sans-serif;letter-spacing:.08em}.org-joint-founders b{font:18px Georgia,serif}
 .org-joint-copy>a{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:10px 13px;border:1px solid rgba(213,183,122,.65);color:#e4c98e;font-size:10px;font-weight:750}.org-joint-github{padding:12px 14px;border:1px solid rgba(213,183,122,.55);color:#e4c98e;font:700 9px ui-monospace,monospace;white-space:nowrap}
 @media(max-width:650px){.org-joint-institution{grid-template-columns:1fr;gap:15px}.org-joint-github{justify-self:start}}
+
+/* Independent initiatives are discoverable without being modeled as M.GH.AL branches. */
+.org-independent-initiative{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:46px;padding:clamp(20px,3vw,30px);border:1px solid var(--org-line);border-radius:13px;background:linear-gradient(135deg,var(--org-panel),var(--org-bg))}
+.org-independent-initiative>div:first-child{max-width:760px}
+.org-independent-initiative>div>span{color:var(--org-accent);font:800 9px ui-monospace,monospace;letter-spacing:.12em}
+.org-independent-initiative h2{margin:8px 0;color:var(--org-text);font-size:24px}
+.org-independent-initiative p{margin:0;color:var(--org-muted);font-size:12px;line-height:1.9}
+.org-independent-actions{display:flex;gap:9px;flex-wrap:wrap;flex-shrink:0}
+.org-independent-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid var(--org-line);border-radius:7px;color:var(--org-accent);font-size:11px;font-weight:800}
+html[data-mghal-theme="light"] .org-independent-initiative{background:#F8FAFC;border-color:#CBD5E1}
+html[data-mghal-theme="light"] .org-independent-initiative h2{color:#0F2958}
+html[data-mghal-theme="light"] .org-independent-initiative p{color:#475569}
+@media(max-width:680px){.org-independent-initiative{align-items:stretch;flex-direction:column}.org-independent-actions a{flex:1}}
