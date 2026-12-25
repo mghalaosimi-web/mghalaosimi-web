@@ -6,6 +6,7 @@ import '../projects-v2.css';
 import { localizedAlternates, localizedSocialMetadata } from '../../../lib/seo';
 import { projects as projectRegistry } from '../../../data/projects';
 import { projectResearchBySlug } from '../../../data/project-research';
+import { projectReadmesBySlug } from '../../../data/project-readmes';
 
 const contributionEnBySlug: Record<string, string> = {
   waynah: 'I develop WAYNAH within the M.GH.AL ecosystem, documenting its geographic data model, architecture, and information-verification approach.',
@@ -280,6 +281,53 @@ export default async function ProjectDetailView({
           </details>
         ))}
       </section>
+      {projectReadmesBySlug[slug] && (
+        <section className="p2-readme-doc" id="project-readme-full" dir="auto">
+          <div className="p2-readme-doc-head">
+            <div>
+              <span>README.md</span>
+              <h3>{en ? 'Full Repository README Document' : 'ملف README الكامل للمشروع'}</h3>
+            </div>
+            {p.readme && (
+              <a href={p.readme} target="_blank" rel="noreferrer">
+                {en ? 'View on GitHub' : 'عرض في GitHub'} ↗
+              </a>
+            )}
+          </div>
+          <div className="p2-readme-doc-body">
+            {projectReadmesBySlug[slug].split(/\n```/).map((chunk, idx) => {
+              if (idx % 2 === 1) {
+                const nl = chunk.indexOf('\n');
+                const code = nl >= 0 ? chunk.slice(nl + 1) : chunk;
+                return (
+                  <pre key={idx} className="p2-readme-code" dir="ltr">
+                    <code>{code}</code>
+                  </pre>
+                );
+              }
+              return chunk.split(/\n{2,}/).map((block, bIdx) => {
+                const t = block.trim();
+                if (!t) return null;
+                if (t.startsWith('### ')) return <h4 key={`${idx}-${bIdx}`}>{t.slice(4)}</h4>;
+                if (t.startsWith('## ')) return <h3 key={`${idx}-${bIdx}`}>{t.slice(3)}</h3>;
+                if (t.startsWith('# ')) return <h2 key={`${idx}-${bIdx}`}>{t.slice(2)}</h2>;
+                if (/^[-*_]{3,}$/.test(t)) return <hr key={`${idx}-${bIdx}`} />;
+                const lines = t.split('\n');
+                if (lines.every((l) => /^\s*[-*•]\s+/.test(l) || /^\s*\d+\.\s+/.test(l))) {
+                  return (
+                    <ul key={`${idx}-${bIdx}`}>
+                      {lines.map((l, lIdx) => (
+                        <li key={lIdx}>{l.replace(/^\s*(?:[-*•]|\d+\.)\s+/, '')}</li>
+                      ))}
+                    </ul>
+                  );
+                }
+                return <p key={`${idx}-${bIdx}`}>{t}</p>;
+              });
+            })}
+          </div>
+        </section>
+      )}
       <section className="p2-evidence-note">
         <b>{en ? 'Evidence boundary' : 'حدود التوثيق'}</b>
         <p>
