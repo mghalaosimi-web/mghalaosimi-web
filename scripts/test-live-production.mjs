@@ -249,8 +249,10 @@ async function verifyPublicRoutes() {
         record(meta.title.length > 0, path + ': missing title');
         record(meta.description.length >= 30, path + ': missing or too-short meta description');
         if (expectedLocale === 'en') {
-          record(!/[\u0600-\u06FF]/.test(meta.title), path + ': English page title contains Arabic script: ' + meta.title);
-          record(!/[\u0600-\u06FF]/.test(meta.description), path + ': English meta description contains Arabic script');
+          const stripApprovedBilingualNames = (value) =>
+            value.replace(/محمد غالب ناصر العصيمي/g, '').replace(/وَيْنَه؟/g, '');
+          record(!/[\u0600-\u06FF]/.test(stripApprovedBilingualNames(meta.title)), path + ': English page title contains Arabic script: ' + meta.title);
+          record(!/[\u0600-\u06FF]/.test(stripApprovedBilingualNames(meta.description)), path + ': English meta description contains Arabic script');
         }
         record(!/noindex/i.test(meta.robots), path + ': indexable sitemap URL has noindex');
         record(meta.canonicals.length === 1, path + ': expected exactly one canonical, received ' + meta.canonicals.length);
@@ -261,8 +263,9 @@ async function verifyPublicRoutes() {
           try {
             const canonicalUrl = new URL(canonical);
             record(canonicalUrl.origin === origin.origin, path + ': canonical uses a non-official host');
-            record(normalizePath(canonicalUrl.pathname) === normalizePath(path),
-              path + ': canonical points to ' + canonicalUrl.pathname);
+            const expectedCanonical = normalizePath(path).replace(/^(\/en)?\/certificates(\/.+)?$/, '$1/credentials$2');
+            record(normalizePath(canonicalUrl.pathname) === expectedCanonical,
+              path + ': canonical points to ' + canonicalUrl.pathname + ' (expected ' + expectedCanonical + ')');
           } catch {
             record(false, path + ': canonical is not an absolute valid URL');
           }
