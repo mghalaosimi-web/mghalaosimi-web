@@ -98,8 +98,8 @@ assert.ok(
   "Cisco issuer artwork must expose its accessible image role on the wrapper.",
 );
 assert.ok(
-  credentialData.includes("99144d9ad3c56fc205df69df79af323dbc93519a") && !credentialData.includes("f71427766ef253271121310e5069e7744e9faa52"),
-  "Credential source links must use the current verified asset revision, not a stale commit.",
+  credentialData.includes("/assets/certificates/previews/1785613862401.png") && credentialData.includes("/assets/certificates/previews/emc-05.png") && !credentialData.includes("f71427766ef253271121310e5069e7744e9faa52"),
+  "Credential previews must use verified local assets, not a stale commit.",
 );
 assert.match(
   searchComponent,
