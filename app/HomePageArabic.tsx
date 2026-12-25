@@ -189,19 +189,21 @@ export default function HomePageArabic() {
           {featured.map((project, index) => (
             <div className="home-project-card" data-project-slug={project.slug} key={project.slug}>
               <Link href={'/projects/' + project.slug} className={'hv-project-card hv-project-' + (index + 1)}>
-                <div className="hv-project-top"><span>0{index + 1} / FEATURED</span><ArrowUpLeft size={18} /></div>
                 <div className="hv-project-art">
-                  <ProjectArtwork slug={project.slug} name={project.name} stack={project.stack} />
+                  <img src={`/assets/projects/unified/${project.slug}.svg`} alt={project.name} loading="lazy" />
                 </div>
-                <div className="hv-project-copy">
-                  <span className="hv-project-label">{project.label}</span>
-                  <h3>{project.name}</h3>
-                  <small className="hv-project-status">{project.status}</small>
-                  <p>{project.summary}</p>
-                </div>
-                <div className="hv-project-bottom">
-                  <span>{project.stack.slice(0, 3).join(' / ')}</span>
-                  <b>EXPLORE <ArrowUpLeft size={14} /></b>
+                <div className="hv-project-content">
+                  <div className="hv-project-top"><span>0{index + 1} / FEATURED</span><ArrowUpLeft size={18} /></div>
+                  <div className="hv-project-copy">
+                    <span className="hv-project-label">{project.label}</span>
+                    <h3>{project.name}</h3>
+                    <small className="hv-project-status">{project.status}</small>
+                    <p>{project.summary}</p>
+                  </div>
+                  <div className="hv-project-bottom">
+                    <span>{project.stack.slice(0, 3).join(' / ')}</span>
+                    <b>EXPLORE <ArrowUpLeft size={14} /></b>
+                  </div>
                 </div>
               </Link>
             </div>

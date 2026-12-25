@@ -55,7 +55,7 @@ assert.ok(center.includes("aria-pressed={category===item.id}") && center.include
 assert.ok(center.includes("aria-pressed={libraryTab==="), "Project library tabs must expose their active state.");
 assert.ok(capture.includes("WAYNAH") && capture.includes("matchingCard.first().waitFor") && capture.includes("English personal-project search, organization ownership listing, and locale-preserving navigation passed") && capture.includes("/en/projects/waynah") && capture.includes("organizations-directory.png"), "Responsive acceptance capture must verify personal-project search, organization ownership listing, and locale-preserving detail navigation.");
 assert.ok(center.includes("try{localStorage.setItem("), "Local preference persistence must not break interactions when storage is unavailable.");
-assert.ok(styles.includes("minmax(0,7fr) minmax(0,3fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 70/30 layout and navy/gold contrast tokens.");
+assert.ok(styles.includes("minmax(0,1fr) minmax(0,1fr)") && styles.includes("#0B1220") && styles.includes("#121C2E") && styles.includes("#D4AF37"), "Project cards must retain the 50/50 split layout and navy/gold contrast tokens.");
 assert.ok(existsSync(path.join(publicRoot, "assets/projects/project-placeholder.svg")), "The neutral project artwork fallback must exist.");
 
 assert.equal(catalog.projects.length, 19, "The JSON project catalogue must contain all nineteen GitHub repositories.");
