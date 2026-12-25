@@ -5,7 +5,7 @@
       <stop offset="55%" stop-color="#0E1B33"/>
       <stop offset="100%" stop-color="#14274A"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.82" cy="0.18" r="0.58">
+    <radialGradient id="glow" cx="0.82" cy="0.22" r="0.58">
       <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22"/>
       <stop offset="60%" stop-color="#315A85" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
@@ -22,13 +22,17 @@
   <rect x="76" y="74" width="380" height="36" rx="18" fill="#D4AF37" fill-opacity="0.12" stroke="#D4AF37" stroke-opacity="0.45"/>
   <text x="96" y="97" fill="#F3E6C6" font-family="ui-monospace,SFMono-Regular,monospace" font-size="14" font-weight="700" letter-spacing="1.6">M.GH.AL · EDUCATION &amp; TECHNOLOGY</text>
   <text x="1124" y="97" text-anchor="end" fill="#D4AF37" font-family="ui-monospace,SFMono-Regular,monospace" font-size="16" font-weight="700" letter-spacing="2">PRJ-18</text>
-  <circle cx="1010" cy="300" r="128" fill="#0B1220" fill-opacity="0.55" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="1.5"/>
-  <circle cx="1010" cy="300" r="96" fill="none" stroke="#315A85" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="8 8"/>
-  <text x="1010" y="315" text-anchor="middle" fill="#D4AF37" font-family="Inter,system-ui,sans-serif" font-size="44" font-weight="800" letter-spacing="2">M.GH.AL</text>
+  <circle cx="1005" cy="296" r="128" fill="#0B1220" fill-opacity="0.58" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="1005" cy="296" r="108" fill="none" stroke="#315A85" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="7 7"/>
+  
+      <rect x="958" y="284" width="94" height="72" rx="12" fill="#D4AF37" fill-opacity="0.16" stroke="#D4AF37" stroke-width="3.5"/>
+      <path d="M976 284v-20a29 29 0 0 1 58 0v20" fill="none" stroke="#D4AF37" stroke-width="4"/>
+      <circle cx="1005" cy="316" r="10" fill="#D4AF37"/>
+      <path d="M1005 326v14" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
   <text x="76" y="218" fill="#93C5FD" font-family="ui-monospace,SFMono-Regular,monospace" font-size="15" font-weight="700" letter-spacing="2.4">SECURITY &amp; CRYPTOGRAPHY</text>
   <text x="76" y="305" fill="#F8FAFC" font-family="Inter,system-ui,sans-serif" font-size="56" font-weight="800">CipherSphere</text>
   <line x1="76" y1="342" x2="296" y2="342" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/>
-  <text x="76" y="405" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,monospace" font-size="18" font-weight="500">github.com/mghalaosimi-web · /ciphersphere</text>
+  <text x="76" y="405" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,monospace" font-size="18" font-weight="500">M.GH.AL · /ciphersphere</text>
   <text x="76" y="498" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,monospace" font-size="13" font-weight="700" letter-spacing="1.8">DOCUMENTED STACK &amp; ARCHITECTURE</text>
   <rect x="76" y="538" width="100" height="38" rx="19" fill="#13223D" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2"/><text x="126.0" y="562" text-anchor="middle" fill="#F1E4C0" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="600">Python</text><rect x="190" y="538" width="89" height="38" rx="19" fill="#13223D" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2"/><text x="234.5" y="562" text-anchor="middle" fill="#F1E4C0" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="600">PyQt6</text><rect x="293" y="538" width="166" height="38" rx="19" fill="#13223D" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2"/><text x="376.0" y="562" text-anchor="middle" fill="#F1E4C0" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="600">Cryptography</text><rect x="473" y="538" width="155" height="38" rx="19" fill="#13223D" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2"/><text x="550.5" y="562" text-anchor="middle" fill="#F1E4C0" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="600">PyInstaller</text>
 </svg>
