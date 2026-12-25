@@ -5,6 +5,7 @@ import '../../mghal-portfolio.css';
 import '../projects-v2.css';
 import { localizedAlternates, localizedSocialMetadata } from '../../../lib/seo';
 import { projects as projectRegistry } from '../../../data/projects';
+import { projectResearchBySlug } from '../../../data/project-research';
 
 const contributionEnBySlug: Record<string, string> = {
   waynah: 'I develop WAYNAH within the M.GH.AL ecosystem, documenting its geographic data model, architecture, and information-verification approach.',
@@ -107,33 +108,43 @@ export default async function ProjectDetailView({
   if (!p) notFound();
   const en = locale === 'en';
   const prefix = en ? '/en' : '';
-  const gallery = galleryBySlug[slug] ?? [];
+  const coverSrc = `/assets/projects/unified/${p.slug}.svg`;
+  const research = projectResearchBySlug[slug];
+  const gallery = [
+    {
+      src: coverSrc,
+      alt: en ? `${p.name} unified project cover` : `غلاف مشروع ${p.name}`,
+      caption: en ? `${p.name} — Unified M.GH.AL architectural cover` : `${p.name} — الغلاف الموحد للمشروع`,
+    },
+    ...(galleryBySlug[slug] ?? []),
+  ];
   const siblingItems = items.filter((item) => item.division === p.division);
   const currentIndex = siblingItems.findIndex((x) => x.slug === slug);
   const previous = siblingItems[currentIndex - 1];
   const next = siblingItems[currentIndex + 1];
   const labels = en ? chapterLabels.en : chapterLabels.ar;
-  const description = en ? p.summary : p.summaryAr;
+  const description = en ? (research?.overviewEn || p.summary) : (research?.overviewAr || p.summaryAr);
+  const capabilities = en ? (research?.capabilitiesEn ?? []) : (research?.capabilitiesAr ?? []);
   const chapterBody = en
     ? [
-        p.summary,
-        'This section summarizes the purpose stated in the available project description. It is not an independent market or user-research claim.',
-        'The scope below is limited to capabilities explicitly described in the project record and repository documentation.',
-        'Only the documented technology choices are shown. Unverified service boundaries, deployment topology and internal diagrams are intentionally omitted.',
+        research?.overviewEn || p.summary,
+        research?.problemEn || 'This section summarizes the purpose stated in the available project description.',
+        'Key documented capabilities and modules from the repository README:',
+        research?.architectureEn || 'Only documented technology choices and module boundaries are shown.',
         p.stack.length ? p.stack.join(' · ') : 'No technology stack has been independently documented for this entry.',
-        p.status,
-        p.readme ? 'The repository README is the primary project document and provides the detailed scope, technology notes and implementation boundaries.' : 'No README link is currently available for this entry.',
-        'Production readiness, operational availability, security posture and contribution scope require independent verification where not explicitly evidenced.',
+        research?.statusDetailEn || p.status,
+        p.readme ? 'The repository README is the primary project document and provides the full scope, setup, technology notes and implementation boundaries.' : 'No README link is currently available for this entry.',
+        research?.limitationsEn || 'Production readiness, operational availability and security posture require independent verification where not explicitly evidenced.',
       ]
     : [
-        p.summaryAr,
-        'يعرض هذا الفصل الغرض والسياق كما وردا في وصف المشروع المتاح، ولا يمثل ادعاءً بوجود دراسة سوق أو بحث مستخدمين مستقل.',
-        'يقتصر النطاق على القدرات المذكورة صراحة في سجل المشروع والتوثيق المتاح، دون إضافة وظائف غير مثبتة.',
-        'تُعرض التقنيات الموثقة فقط؛ ولا تُفترض بنية تشغيل أو خدمات داخلية أو مخططات لم تتوفر أدلتها.',
+        research?.overviewAr || p.summaryAr,
+        research?.problemAr || 'يعرض هذا الفصل الغرض والسياق كما وردا في توثيق المستودع المتاح.',
+        'أبرز القدرات والوحدات الموثقة في ملف README للمستودع:',
+        research?.architectureAr || 'تُعرض التقنيات وبنية النظام الموثقة فقط دون افتراضات غير مثبتة.',
         p.stack.length ? p.stack.join(' · ') : 'لم يتم توثيق مجموعة تقنيات عامة لهذا السجل حتى الآن.',
-        p.statusAr,
-        p.readme ? 'يمثل ملف README في المستودع الوثيقة الأساسية للمشروع، ويعرض نطاقه وتقنياته وحدود التنفيذ.' : 'لا يتوفر رابط README لهذا السجل حالياً.',
-        'تحتاج جاهزية الإنتاج والتوفر التشغيلي والوضع الأمني ونطاق المساهمة إلى تحقق مستقل متى لم تتوفر أدلة صريحة عليها.',
+        research?.statusDetailAr || p.statusAr,
+        p.readme ? 'يمثل ملف README في المستودع الوثيقة الأساسية للمشروع، ويعرض نطاقه الكامل وتقنياته وحدود التنفيذ.' : 'لا يتوفر رابط README لهذا السجل حالياً.',
+        research?.limitationsAr || 'تحتاج جاهزية الإنتاج والتوفر التشغيلي والوضع الأمني إلى تحقق مستقل متى لم تتوفر أدلة صريحة عليها.',
       ];
 
   const siteUrl = 'https://mghalaosimi-web.vercel.app';
@@ -148,6 +159,7 @@ export default async function ProjectDetailView({
         '@type': 'CreativeWork',
         name: p.name,
         description,
+        image: siteUrl + coverSrc,
         url: projectUrl,
         inLanguage: locale,
         author: { '@type': 'Person', name: 'Mohammed Ghaleb Alaosimi' },
@@ -176,48 +188,51 @@ export default async function ProjectDetailView({
         <span aria-hidden="true">/</span>
         <span aria-current="page">{p.name}</span>
       </nav>
-      <section className="mghal-archive-hero">
-        <span className="mghal-eyebrow">M.GH.AL / PROJECT DETAIL</span>
-        <h1>{p.name}</h1>
-        <p>{description}</p>
-        <span className="mghal-status">{en ? p.status : p.statusAr}</span>
-        {p.liveUrl && (
-          <a className="p2-live-action" href={p.liveUrl} target="_blank" rel="noreferrer">
-            {en ? 'Open live project' : 'فتح النسخة المنشورة'} ↗
-          </a>
-        )}
-        {p.url && (
-          <a href={p.url} target="_blank" rel="noreferrer">
-            {en ? 'GitHub repository' : 'مستودع GitHub'} ↗
-          </a>
-        )}
-        {p.readme && (
-          <a href={p.readme} target="_blank" rel="noreferrer">
-            README ↗
-          </a>
-        )}
+      <section className="mghal-archive-hero p2-detail-hero-grid">
+        <div className="p2-detail-hero-copy">
+          <span className="mghal-eyebrow">M.GH.AL / PROJECT RESEARCH FILE</span>
+          <h1>{p.name}</h1>
+          <p>{description}</p>
+          <span className="mghal-status">{en ? p.status : p.statusAr}</span>
+          <div className="p2-detail-hero-links">
+            {p.liveUrl && (
+              <a className="p2-live-action" href={p.liveUrl} target="_blank" rel="noreferrer">
+                {en ? 'Open live project' : 'فتح النسخة المنشورة'} ↗
+              </a>
+            )}
+            {p.url && (
+              <a href={p.url} target="_blank" rel="noreferrer">
+                {en ? 'GitHub repository' : 'مستودع GitHub'} ↗
+              </a>
+            )}
+            {p.readme && (
+              <a href={p.readme} target="_blank" rel="noreferrer">
+                README ↗
+              </a>
+            )}
+          </div>
+        </div>
+        <figure className="p2-detail-cover">
+          <img src={coverSrc} alt={en ? `${p.name} project cover` : `غلاف مشروع ${p.name}`} width={1200} height={675} />
+        </figure>
       </section>
       <section className="p2-project-gallery" aria-label={en ? 'Project screenshots' : 'صور واجهات المشروع'}>
-        <h2>{en ? 'Real project interface and evidence' : 'واجهات المشروع والأدلة المرئية'}</h2>
-        {gallery.length > 0 ? (
-          <div className="p2-gallery-grid">
-            {gallery.map((item) => (
-              <figure key={item.src}>
-                <a href={item.src} target="_blank" rel="noreferrer">
-                  <img src={item.src} alt={item.alt} loading="lazy" />
-                </a>
-                <figcaption>{item.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        ) : (
-          <p>{en ? 'No verified public interface screenshots are linked for this project yet.' : 'لا تتوفر حالياً لقطات واجهة عامة موثقة لهذا المشروع؛ لن نستبدلها بصورة مصطنعة.'}</p>
-        )}
+        <h2>{en ? 'Project visual cover & interface evidence' : 'صورة المشروع والأدلة المرئية'}</h2>
+        <div className="p2-gallery-grid">
+          {gallery.map((item) => (
+            <figure key={item.src}>
+              <a href={item.src} target="_blank" rel="noreferrer">
+                <img src={item.src} alt={item.alt} loading="lazy" />
+              </a>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
       <div className="p2-detail-top">
         <div>
           <span className="mghal-eyebrow">PROJECT DOCUMENTATION / 08 CHAPTERS</span>
-          <h2>{en ? 'Project technical file' : 'الملف الهندسي للمشروع'}</h2>
+          <h2>{en ? 'Project research & technical file' : 'البحث والملف الهندسي للمشروع'}</h2>
         </div>
         <Link href={backTarget}>
           {p.division === 'personal'
@@ -228,7 +243,7 @@ export default async function ProjectDetailView({
       <ProjectChapters en={en} />
       <section className="p2-chapters">
         {labels.map((label, i) => (
-          <details className="p2-chapter" id={'project-chapter-' + (i + 1)} key={label} open={i === 0}>
+          <details className="p2-chapter" id={'project-chapter-' + (i + 1)} key={label} open={i < 3}>
             <summary>
               <span>{String(i + 1).padStart(2, '0')}</span>
               <b>{label}</b>
@@ -236,6 +251,13 @@ export default async function ProjectDetailView({
             </summary>
             <div>
               <p>{chapterBody[i]}</p>
+              {i === 2 && capabilities.length > 0 && (
+                <ul className="p2-chapter-list">
+                  {capabilities.map((cap) => (
+                    <li key={cap}>{cap}</li>
+                  ))}
+                </ul>
+              )}
               {i === 4 && p.stack.length > 0 && (
                 <div className="mghal-tags">
                   {p.stack.map((x) => (
