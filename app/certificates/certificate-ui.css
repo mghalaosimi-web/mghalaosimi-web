@@ -514,3 +514,38 @@ html[data-mghal-theme=light] .cd-page{color:#172033}html[data-mghal-theme=light]
 .cd-learning-outcomes ul{margin:0;padding-inline-start:20px;display:grid;gap:7px}
 .cd-learning-outcomes li{color:var(--mghal-muted,#9ca9ba);font-size:12px;line-height:1.8}
 .cd-badge-skills{margin-top:16px}
+
+/* Real certificate previews, digital badge overlay, skills, and QR verification modal */
+.cc-card{display:flex;flex-direction:column}
+.cc-card-open{flex:1;height:auto}
+.cc-art-badge{position:absolute;inset-inline-end:8px;bottom:8px;z-index:2;border-radius:10px;border:1px solid rgba(212,175,55,.45);background:rgba(11,18,32,.9);padding:3px;box-shadow:0 6px 16px rgba(0,0,0,.35);object-fit:contain}
+.cc-featured-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cc-qr-trigger{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 15px;border:1px solid rgba(212,175,55,.45);border-radius:10px;background:rgba(212,175,55,.12);color:#f3e6c6;font-size:12px;font-weight:700;cursor:pointer}
+.cc-qr-trigger:hover{border-color:#d4af37;background:rgba(212,175,55,.22)}
+.cc-card-actions{display:flex;align-items:center;gap:8px;padding:0 11px 11px;margin-top:auto}
+.cc-card-qr-btn,.cc-card-pdf-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;min-height:40px;padding:7px 10px;border-radius:9px;font-size:11px;font-weight:700;text-decoration:none;cursor:pointer;transition:border-color .16s ease,background .16s ease}
+.cc-card-qr-btn{border:1px solid rgba(212,175,55,.4);background:rgba(212,175,55,.1);color:#f3e6c6}
+.cc-card-qr-btn:hover{border-color:#d4af37;background:rgba(212,175,55,.2)}
+.cc-card-pdf-btn{border:1px solid rgba(148,163,184,.32);background:rgba(255,255,255,.04);color:#e2e8f0}
+.cc-card-pdf-btn:hover{border-color:#d4af37;color:#f3e6c6}
+.cc-card-more-skills{font-weight:800;color:#d4af37 !important}
+.cc-qr-modal{max-width:540px}
+.cc-qr-close{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid rgba(148,163,184,.35);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+.cc-qr-modal-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:center;padding:18px}
+.cc-qr-box{display:grid;place-items:center;padding:10px;border-radius:12px;background:#fff;border:1px solid #cbd5e1}
+.cc-qr-box img{display:block;width:200px;height:200px;object-fit:contain}
+.cc-qr-meta{display:grid;gap:10px;min-width:0}
+.cc-qr-meta p{margin:0;font-size:12px;line-height:1.6}
+.cc-qr-meta code{padding:2px 6px;border-radius:6px;background:rgba(148,163,184,.16);font-size:11px}
+.cc-qr-url{word-break:break-all;color:#94a3b8;font-size:11px}
+.cc-qr-modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cc-qr-modal-actions button,.cc-qr-modal-actions a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;border-radius:9px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+.cc-qr-modal-actions button{border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.06);color:inherit}
+.cc-qr-modal-actions a{border:1px solid #d4af37;background:#d4af37;color:#0b1220}
+html[data-mghal-theme="light"] .cc-qr-trigger,
+html[data-mghal-theme="light"] .cc-card-qr-btn{border-color:#0f2958;background:#eff6ff;color:#0f2958}
+html[data-mghal-theme="light"] .cc-card-pdf-btn{border-color:#cbd5e1;background:#f8fafc;color:#1e293b}
+html[data-mghal-theme="light"] .cc-card-more-skills{color:#0f2958 !important}
+html[data-mghal-theme="light"] .cc-qr-url{color:#475569}
+html[data-mghal-theme="light"] .cc-qr-modal-actions a{border-color:#0f2958;background:#0f2958;color:#fff}
+@media(max-width:680px){.cc-qr-modal-body{grid-template-columns:1fr;justify-items:center;text-align:center}.cc-card-actions{padding:0 8px 8px}}
