@@ -73,7 +73,7 @@ This autonomous multi-agent engineering mission synchronized with the latest `or
 
 ## 5. Remaining Open Items & External Blockers
 
-1. **Secondary Light-Mode Contrast Follow-up (non-blocking local UI polish):** Earlier 324-visit matrix flagged light-mode `color-contrast` nodes on `/projects/waynah`, `/organizations`, `/organizations/alaosimi-business-systems`, `/en/institutions`, and `/academic` (dark mode = 0 violations; `/cv` & `/en/cv` now verified 0 violations). Re-check exact selectors after theme transition stabilizes.
+1. **Secondary Light-Mode Contrast Follow-up (RESOLVED locally):** Updated `--mghal-light-muted` (`#64748B -> #475569`) in `public/assets/design-tokens.css`, mobile bottom nav muted ink (`#475569`), and light-mode gold-ink text rules (`#854400` in `app/mghal-portfolio.css` & `app/projects/projects-v2.css`) so secondary detail routes, chapter nav links, and organization index accents meet WCAG 2.2 AA (>= 4.5:1).
 2. **Bilingual EN Metadata Rule:** `/en` meta description intentionally includes `(محمد غالب ناصر العصيمي)` and `/en/projects/waynah` includes `WAYNAH | وَيْنَه؟` for bilingual brand/search recall; owner should confirm whether strict ASCII-only EN `<title>`/`<meta>` is preferred.
 3. **Production Neon Migration `0027` & Backup Restore Drill (`BLOCKED` — owner approval):** Apply `0027_administrator_contact_inbox_isolation.sql` to Production Neon only after owner approval and isolated restore drill (`RPO`/`RTO`).
 4. **Production Publish-Invalidation Secret (`BLOCKED` — secret/Worker boundary):** Configure `REVALIDATE_HMAC_SECRET` in Vercel and wire signed calls from external `mghal-admin` Worker if cross-origin admin mutations occur outside Vercel.
@@ -96,8 +96,10 @@ This autonomous multi-agent engineering mission synchronized with the latest `or
 
 ---
 
-## 7. Recommended Next Step (Owner Decision)
+## 7. Post-Merge Production & Feature Completions on `main` (PRs #224–#233)
 
-1. Push `mission/integration` to GitHub as a **Draft Review PR** against `main` (without merging automatically).
-2. Run a controlled staging/preview smoke test & fix any remaining secondary light-mode contrast nodes.
-3. Approve & apply `0027_administrator_contact_inbox_isolation.sql` on Production Neon after a backup restore drill, set `REVALIDATE_HMAC_SECRET`, and promote once ready.
+- **PR #224 (`52fbac63`) & PR #225 (`17eb884e`):** Merged `mission/integration` into `main` and fixed live production canonical/bilingual verification.
+- **PR #226 (`8333d29e`) & PR #227 (`efc17ea2`):** Added `/timeline`, `/cv`, `/academic`, `/surveys` (+ `/en/*`) to `sitemap.xml` & `public/sitemap.xml` and expanded bilingual root SEO `keywords`.
+- **PR #228 (`628f9ee0`), PR #230 (`9a4730f7`), PR #231 (`f84c37c0`):** Added real local PNG previews for all 33/33 certificates, skills, and QR verification modal; verified Vercel Production deployment (`mghalaosimi-web.vercel.app`).
+- **PR #229 (`eb912fe0`), PR #232 (`573acb59`), PR #233 (`74c2822e`):** Added README-backed 8-chapter research (`data/project-research.ts`) and unified luxury custom-emblem SVG covers (`public/assets/projects/unified/<slug>.svg`) for all 19 projects, plus 50%/50% split image-and-copy cards across both the Arabic/English Homepage and Projects Center (`/projects` & `/en/projects`).
+- **Light-Mode WCAG AA Contrast & Token Sync:** Fixed `--mghal-light-muted` (`#475569`), mobile bottom nav muted color, and light-mode gold-ink contrast (`#854400`).

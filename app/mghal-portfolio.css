@@ -646,6 +646,7 @@ html[data-mghal-theme="light"] .mghal-archive-hero p,html[data-mghal-theme="ligh
 html[data-mghal-theme="light"] .mghal-stat,html[data-mghal-theme="light"] .mghal-card,html[data-mghal-theme="light"] .mghal-diary-card,html[data-mghal-theme="light"] .mghal-photo-card{background:#FFFFFF;border-color:#CBD5E1;color:#172033;box-shadow:0 5px 18px rgba(15,41,88,.06)}
 html[data-mghal-theme="light"] .mghal-stat strong,html[data-mghal-theme="light"] .mghal-card h3,html[data-mghal-theme="light"] .mghal-card p,html[data-mghal-theme="light"] .mghal-card a,html[data-mghal-theme="light"] .mghal-diary-card h3{color:#0F2958}
 html[data-mghal-theme="light"] .mghal-tags span,html[data-mghal-theme="light"] .mghal-status,html[data-mghal-theme="light"] .mghal-skill-list span{background:#EFF6FF;color:#0F2958;border-color:#93C5FD}
+html[data-mghal-theme="light"] .mghal-research-number,html[data-mghal-theme="light"] .mghal-skill-toggle small,html[data-mghal-theme="light"] .mghal-demo-note,html[data-mghal-theme="light"] .mghal-search-eyebrow,html[data-mghal-theme="light"] .mghal-survey-question legend span,html[data-mghal-theme="light"] .mghal-eyebrow{color:#854400}
 html[data-mghal-theme="light"] .mghal-photo-tabs button,html[data-mghal-theme="light"] .mghal-photo-story-launch,html[data-mghal-theme="light"] .mghal-diary-filters button,html[data-mghal-theme="light"] .mghal-diary-card-actions button{background:#F8FAFC;color:#0F2958;border-color:#94A3B8}
 html[data-mghal-theme="light"] .mghal-photo-tabs button.is-active,html[data-mghal-theme="light"] .mghal-photo-story-launch,html[data-mghal-theme="light"] .mghal-diary-filters button.is-active{background:#0F2958;color:#FFFFFF;border-color:#0F2958}
 html[data-mghal-theme="light"] .mghal-diary-story-ring{background:linear-gradient(145deg,#1E3A8A,#0F2958);border-color:#E5850A}
@@ -733,7 +734,7 @@ html[data-mghal-theme="light"] .credentials-page .disclaimer{color:#475569}
 .mghal-mobile-bottom-nav-item svg{flex:0 0 auto}
 .mghal-mobile-bottom-nav-item[aria-current=page]{color:#D4AF37;background:rgba(212,175,55,.09)}
 html[data-mghal-theme=light] .mghal-mobile-bottom-nav{border-top-color:#dbe2ec;background:rgba(255,255,255,.96)}
-html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item{color:#64748b}
+html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item{color:#475569}
 html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{color:#0F2958;background:rgba(15,41,88,.07)}
 @media(max-width:767px){.mghal-mobile-bottom-nav{display:grid!important}}
 @media(min-width:768px){.mghal-mobile-bottom-nav{display:none!important}}

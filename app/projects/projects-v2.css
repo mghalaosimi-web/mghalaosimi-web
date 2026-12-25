@@ -114,6 +114,7 @@ html[data-mghal-theme="dark"] .projects-v2 .p2-featured-card,html[data-mghal-the
 html[data-mghal-theme="dark"] .projects-v2 .p2-featured-copy h3,html[data-mghal-theme="dark"] .projects-v2 .p2-project-card h3,html[data-mghal-theme="dark"] .projects-v2 .p2-stats b{color:#fff}
 html[data-mghal-theme="light"] .projects-v2{background:#fff;color:#0F2958}
 html[data-mghal-theme="light"] .projects-v2 .p2-featured-card,html[data-mghal-theme="light"] .projects-v2 .p2-project-card,html[data-mghal-theme="light"] .projects-v2 .p2-stats>div{background:#fff;border-color:#DCE2E8}
+html[data-mghal-theme="light"] .projects-v2 .p2-chapter-nav a,html[data-mghal-theme="light"] .projects-v2 .p2-detail-top>a,html[data-mghal-theme="light"] .projects-v2 .p2-card-head,html[data-mghal-theme="light"] .projects-v2 .p2-organization-index-heading>a,html[data-mghal-theme="light"] .projects-v2 .p2-organization-index-action,html[data-mghal-theme="light"] .projects-v2 .p2-organization-index-count,html[data-mghal-theme="light"] .projects-v2 .p2-hero-eyebrow{color:#854400}
 @media(max-width:700px){
  .projects-v2 .p2-featured-card{grid-template-columns:1fr;min-height:0}
  .projects-v2 .p2-featured-visual{grid-column:1;grid-row:1;min-height:156px}
