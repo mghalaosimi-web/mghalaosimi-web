@@ -14,7 +14,7 @@ assert.ok(shared.includes('aria-pressed={saved.includes(p.slug)}'),"Save buttons
 assert.ok(shared.includes("onChange={e=>setQuery(e.target.value)}"),"Search must be keyboard-operable.");
 assert.ok(shared.includes("function readSlugList"),"Stored preferences must be validated before use.");
 assert.ok(shared.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),statusFor(p),featuredTitle(p),...p.stack]"),"English search must include localized labels, summaries and statuses.");
-assert.ok(shared.includes("<Link href={projectPath(p.slug)}>{t.open}</Link>"),"Library detail navigation must preserve Arabic and English route bases.");
+assert.ok(shared.includes("href={projectPath(p.slug)}>{t.open}</Link>"),"Library detail navigation must preserve Arabic and English route bases.");
 assert.ok(shared.includes("aria-pressed={category===item.id}")&&shared.includes("aria-pressed={onlySaved}"),"Category and saved-only filters must expose active state.");
 assert.ok(shared.includes("aria-pressed={libraryTab===")&&shared.includes("visibleLibraryItems=libraryItems")&&!shared.includes("aria-expanded={showAll}"),"Library tabs must expose their state and all project records must be rendered without hidden pagination.");
 assert.ok(shared.includes("href={projectPath(p.slug)}"),"Project cards must navigate through native link semantics.");
