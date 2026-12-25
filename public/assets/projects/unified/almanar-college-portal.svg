@@ -32,7 +32,7 @@
   </g>
 
   <text x="76" y="250" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="54" font-weight="800">Al-Manar College Portal</text>
-  <text x="76" y="305" fill="#FEF9C3" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" opacity="0.92">Academic Schedule & RBAC College Portal</text>
+  <text x="76" y="305" fill="#FEF9C3" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" opacity="0.92">Academic Schedule &amp; RBAC College Portal</text>
   <line x1="76" y1="346" x2="640" y2="346" stroke="#EAB308" stroke-opacity="0.45" stroke-width="2"/>
   <text x="76" y="392" fill="#EAB308" font-family="ui-monospace,SFMono-Regular,monospace" font-size="15" font-weight="700" letter-spacing="1.8">M.GH.AL · VERIFIED ENGINEERING RECORD</text>
 

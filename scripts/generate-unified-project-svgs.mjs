@@ -196,6 +196,8 @@ const projects = [
   },
 ];
 
+const escXml = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
 for (const p of projects) {
   const iconSvg = p.icon.replaceAll("ACCENT", p.accent);
   const pills = p.stack
@@ -203,12 +205,12 @@ for (const p of projects) {
       const x = 76 + idx * 172;
       return `<g transform="translate(${x}, 526)">
       <rect width="156" height="40" rx="10" fill="${p.accent}" fill-opacity="0.12" stroke="${p.accent}" stroke-opacity="0.45"/>
-      <text x="78" y="25" text-anchor="middle" fill="${p.textSoft}" font-family="ui-monospace,SFMono-Regular,monospace" font-size="14" font-weight="700">${s}</text>
+      <text x="78" y="25" text-anchor="middle" fill="${p.textSoft}" font-family="ui-monospace,SFMono-Regular,monospace" font-size="14" font-weight="700">${escXml(s)}</text>
     </g>`;
     })
     .join("\n    ");
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="${p.title}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="${escXml(p.title)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${p.bg1}"/>
@@ -231,8 +233,8 @@ for (const p of projects) {
   <path d="M28 68 V46 A18 18 0 0 1 46 28 H68 M1132 28 H1154 A18 18 0 0 1 1172 46 V68 M28 607 V629 A18 18 0 0 0 46 647 H68 M1132 647 H1154 A18 18 0 0 0 1172 629 V607" fill="none" stroke="${p.accent}" stroke-width="3.5" stroke-linecap="round"/>
 
   <rect x="76" y="74" width="330" height="36" rx="18" fill="${p.accent}" fill-opacity="0.14" stroke="${p.accent}" stroke-opacity="0.5"/>
-  <text x="98" y="97" fill="${p.textSoft}" font-family="ui-monospace,SFMono-Regular,monospace" font-size="13" font-weight="700" letter-spacing="1.4">${p.tag}</text>
-  <text x="1124" y="97" text-anchor="end" fill="${p.accent}" font-family="ui-monospace,SFMono-Regular,monospace" font-size="16" font-weight="800" letter-spacing="2">${p.code}</text>
+  <text x="98" y="97" fill="${p.textSoft}" font-family="ui-monospace,SFMono-Regular,monospace" font-size="13" font-weight="700" letter-spacing="1.4">${escXml(p.tag)}</text>
+  <text x="1124" y="97" text-anchor="end" fill="${p.accent}" font-family="ui-monospace,SFMono-Regular,monospace" font-size="16" font-weight="800" letter-spacing="2">${escXml(p.code)}</text>
 
   <g transform="translate(945, 325)">
     <circle r="154" fill="${p.bg1}" fill-opacity="0.55" stroke="${p.accent}" stroke-opacity="0.28" stroke-width="1.5"/>
@@ -241,8 +243,8 @@ for (const p of projects) {
     ${iconSvg}
   </g>
 
-  <text x="76" y="250" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="54" font-weight="800">${p.title}</text>
-  <text x="76" y="305" fill="${p.textSoft}" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" opacity="0.92">${p.sub}</text>
+  <text x="76" y="250" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="54" font-weight="800">${escXml(p.title)}</text>
+  <text x="76" y="305" fill="${p.textSoft}" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" opacity="0.92">${escXml(p.sub)}</text>
   <line x1="76" y1="346" x2="640" y2="346" stroke="${p.accent}" stroke-opacity="0.45" stroke-width="2"/>
   <text x="76" y="392" fill="${p.accent}" font-family="ui-monospace,SFMono-Regular,monospace" font-size="15" font-weight="700" letter-spacing="1.8">M.GH.AL · VERIFIED ENGINEERING RECORD</text>
 
