@@ -238,3 +238,8 @@ html[data-mghal-theme="light"] .projects-v2 .p2-organization-index-card{backgrou
 .p2-visual{aspect-ratio:16/9;background:#070d19;border:1px solid rgba(212,175,55,.28)}
 .p2-visual img{width:100%;height:100%;object-fit:cover}
 @media(max-width:850px){.p2-detail-hero-grid{grid-template-columns:1fr}}
+.p2-card-visual{display:block;overflow:hidden;border-radius:10px;border:1px solid rgba(212,175,55,.32);background:#070d19;aspect-ratio:16/9}
+.p2-card-visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.p2-project-card:hover .p2-card-visual img{transform:scale(1.02)}
+.p2-featured-visual{aspect-ratio:16/9;background:#070d19}
+.p2-featured-visual img{width:100%;height:100%;object-fit:cover}
