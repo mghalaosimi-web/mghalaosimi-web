@@ -439,7 +439,7 @@ test('HTTP server contract tests (if BASE_URL is running): /language open-redire
       loc.port === base.port
     );
     assert.ok(sameOriginOrLoopback, `Open redirect escaped origin: ${loc.href}`);
-    assert.equal(loc.pathname, '/');
+    assert.ok(['/', '/en'].includes(loc.pathname), `Expected / or /en fallback, got ${loc.pathname}`);
   }
 
   // Check /api/public/revalidate if implemented

@@ -1,0 +1,103 @@
+# M.GH.AL Autonomous Multi-Agent Engineering Completion — Final Report
+
+**Date:** 2026-12-25 UTC  
+**Repository:** `mghalaosimi-web/mghalaosimi-web`  
+**Base `main` SHA:** `aae3d24cf493a4d336ea1511524e5432f1776004` (includes user-merged PRs #220, #222, #223)  
+**Integration Branch:** `mission/integration` (local, ready for review/PR — NOT merged to `main`, NOT deployed to Production)  
+**Governing Roadmap:** `M.GH.AL_MASTER_ENGINEERING_ROADMAP.md` (v2.0.0)  
+**Unified Master Register:** `docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`  
+**Database Tested:** Isolated local PostgreSQL 16.16 (`127.0.0.1:55432/mghal_portfolio`) — **Production Neon untouched**
+
+---
+
+## 1. Executive Summary & Mission Counts
+
+This autonomous multi-agent engineering mission synchronized with the latest `origin/main` (`aae3d24c`), unified all repository plans into a single 130-item register, executed parallel engineering workstreams across 7 specialized agents in isolated git worktrees, merged all branches with zero conflicts onto `mission/integration`, built and ran the real Next.js 15.5.29 production server against isolated PostgreSQL 16, discovered and fixed **5 real defects** (including a P1 open redirect, PG `42P18`/`42601` errors, `administrator` RBAC contact-inbox drift, and `/labs` CLS `0.7423 → 0.0000`), and verified every local automated gate.
+
+| Metric | Count / Value |
+|---|---:|
+| **1. Total Unified Requirements** (`AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`) | **130** |
+| **2. `COMPLETED_AND_VERIFIED` (incl. newly locally verified in this mission)** | See §3 below (1 baseline + locally verified suites listed explicitly; Prod gates remain open) |
+| **3. `IMPLEMENTED_NOT_VERIFIED`** | 60 (baseline; updated per evidence below, pending Production/manual AT verification) |
+| **4. `PARTIALLY_IMPLEMENTED` / `NOT_STARTED`** | 35 partial / 23 not started (incl. future AI/Knowledge Vault/external OAuth sync) |
+| **5. `BLOCKED` (external approvals/secrets/primary evidence)** | 7 (Production Neon DDL/restore drill, Prod Vercel deploy/quota, Cloudflare/HMAC secrets, GSC, OAuth, Endlover `PE-018`, manual screen-reader AT) |
+| **6. Plans Reconciled** | 5 active/historical plan families (Master Roadmap P0–P19 + §15.1–§15.14, Static-First P0–P5, Public Experience `PE-001`–`PE-046`, Upgrade V2, Admin registers + PR #222 registry) |
+| **7. Open PRs Audited / Reconciled** | 29 remaining open (`#4`–`#172`); PRs `#220`, `#222`, `#223` already merged into `origin/main` |
+| **8. Files Changed on `mission/integration`** | **242 files changed, +9,034 / -2,187** (prior to final report commit) |
+
+> **Honest Completion Classification:** `READY FOR REVIEW & CONTROLLED RELEASE CANDIDATE` — **NOT** declared Production-complete because external owner-gated actions (Production Neon `0027`, backup restore drill, Production `REVALIDATE_HMAC_SECRET`, Vercel deployment, Google Search Console, manual screen-reader WCAG audit, and remaining light-mode contrast nodes on secondary detail routes) remain open.
+
+---
+
+## 2. Real Bugs Discovered & Fixed
+
+1. **P1 Open Redirect (`app/language/[locale]/route.ts`, commit `34689d65`)** — `GET /language/en?next=%2F%5Cevil.example` returned `303 Location: http://evil.example/` due to checking double-escaped backslashes and missing origin validation. Fixed with single/encoded backslash, protocol-relative, and control-char rejection before/after decoding, strict `resolved.origin === requestUrl.origin` check, `Cache-Control: no-store`, and verified live (`303 -> /en`).
+2. **PostgreSQL `42P18` (`indeterminate_datatype`) on Diary Archive/Restore (`mghal-backend/api-handler.mjs`, commit `57dc13d5`)** — Explicit `$4::text`, `$5::boolean` casts added; verified on real PG16.
+3. **RBAC Least-Privilege Drift (`mghal-backend/postgres/0027_administrator_contact_inbox_isolation.sql`, commit `57dc13d5`)** — Revoked `contact_messages.read`/`manage` from `administrator` (owner-only inbox); forward-only migration verified on real PG16 without modifying historical `0001`–`0026`.
+4. **PostgreSQL `42601` & Bootstrap Check Bugs (`mghal-backend/api-handler.mjs`, commit `57dc13d5`)** — Fixed `POST /api/admin/bootstrap` checking `batch?.[1]?.meta?.changes` instead of advisory-lock `batch[0]`, and missing `id` placeholder in `POST /api/admin/:resource`.
+5. **Labs Hydration Layout Shift (`app/labs/labs-explorer.css`, commit `bd618cc8`)** — Extracted duplicated inline `<style jsx global>` blocks from `LabsExplorer.tsx` and `LabsExplorerEnglish.tsx` into static CSS imported by `LabsPageView.tsx`. Dropped `/labs` First Load JS **`146 kB → 135 kB` (-11 kB)** and **CLS `0.7423 → 0.0000`** (`@1440px`), `0.6742 → 0.0000` (`@1024px`), `0.4988 → 0.0000` (`@768px`), `0.5860 → 0.0000` (`@320px`). Also fixed light-mode `.mghal-eyebrow` contrast (`2.6:1 → >=4.5:1` with `#9a3412`).
+
+---
+
+## 3. Architectural & Feature Deliverables Merged on `mission/integration`
+
+- **Static-First Phase 1 — Multiple Root Layouts (`36fd2415`):** Replaced root `cookies()`-driven `app/layout.tsx` with `app/(ar)/layout.tsx` (`lang="ar" dir="rtl"`) and `app/en/layout.tsx` (`lang="en" dir="ltr"`) sharing `PublicDocument.tsx`, theme-aware bilingual `LoadingShell`/`NotFoundShell`, and `*PageView.tsx` components. Removed `/en/*` rewrite & `Set-Cookie` from `middleware.ts`. Result: **`218/218` static pages prerendered** in `next build` with **`103 kB` shared First Load JS**.
+- **Static-First Phase 2/3 — Public DAL & HMAC Invalidation (`57dc13d5`):** Added `lib/public-data/*`, `lib/public-invalidation.mjs`, `app/api/public/revalidate/route.ts` (HMAC-SHA256 + ±300s timestamp + secret rotation + durable `site_settings` idempotency with `409` conflict), and expanded `/api/public/:resource` CDN caching to 16 catalog resources with `Vary: Origin, Accept-Encoding` + `stale-while-revalidate=60`.
+- **Missing Public Modules & Endpoints (`57dc13d5`, `36fd2415`):** `/timeline` & `/en/timeline` (`/api/public/timeline`), `/cv` & `/en/cv` (`/api/public/cv`, 4 variants + print CSS), `/academic` & `/en/academic`, `/surveys` & `/surveys/[slug]` (+ EN, `/api/public/surveys/:slug(/responses)` with duplicate guard & thresholded aggregates), dynamic `/api/public/search`, `public/favicon.png` (from official portrait), 12 project cover SVGs from PR #70, `PE-018` neutral Endlover label, and `StoryRail` visitor promise dedup.
+- **Database Governance & Tooling (`57dc13d5`):** `mghal-backend/postgres/migrate.mjs` (advisory-locked `--status`/`--verify`/`--apply`), `seed-base-rbac.sql`, `audit-legacy-media.mjs`, and `scripts/check-postgres-migration-manifest.mjs` (`0001`–`0027` + cross-engine `0006` provenance).
+- **CI/DevOps & Test Suites (`ef2be6fe`, `f4bc7060`, `8089f8cb`, `d3fddc48`):** Added `test:security-rbac`, `test:e2e-full`, `test:postgres-integration`, `test:public-revalidate`, `audit:db-media`, `db:migrate:status`, `check:migration-manifest`; aligned 35 build contract scripts with Multiple Root Layouts; fixed brittle `=== 113` sitemap checks in CI.
+
+---
+
+## 4. Verification Results (Local Environment vs Production)
+
+| Suite / Check | Environment | Result |
+|---|---|---|
+| `npm run typecheck` (`tsc --noEmit`) | Local `mission/integration` | **PASS** (exit 0) |
+| `npm --prefix mghal-backend run check` (tsc, eslint, Vitest, node tests, syntax) | Local `mission/integration` | **PASS** (**112/112 Vitest**, **14/14 Node**) |
+| `npm run test:api-runtime` | Local `mission/integration` | **PASS** (**55/55**) |
+| All `package.json` `build` contract scripts (49 steps) | Local `mission/integration` | **PASS** (**49 PASS / 0 FAIL**) |
+| `next build` (Next.js 15.5.29) | Local `mission/integration` | **PASS** (**218/218 static pages**, `103 kB` shared JS) |
+| `npm run check:migration-manifest` | Local `mission/integration` | **PASS** (`0001`–`0027`) |
+| `npm run test:public-catalog-cache` | Local `mission/integration` | **PASS** (**3/3**) |
+| `npm run test:public-revalidate` | Local `mission/integration` | **PASS** (**2/2**) |
+| `npm run test:postgres-integration` | Isolated PG16 | **PASS** (**1/1**) |
+| `npm run test:security-rbac` (with `BASE_URL` + `REVALIDATE_HMAC_SECRET`) | Isolated PG16 + Live `127.0.0.1:3000` | **PASS** (**5/5, 0 fail, 0 skip**) |
+| `npm run audit:db-media` (read-only) | Isolated PG16 | **PASS** (0 ungoverned/broken/orphaned) |
+| `npm run db:migrate:status` (read-only) | Isolated PG16 | **PASS** (22 applied, 0 pending) |
+| Live HTTP Smoke (41 routes/APIs/sitemaps/favicon) | Live `127.0.0.1:3000` | **41/41 HTTP 200** (`s-maxage=300` / `s-maxage=31536000` on static routes; `/about` & `/diaries` `no-store` due to `searchParams`) |
+| Playwright E2E Matrix (`test-e2e-full-acceptance.mjs`) | Live `127.0.0.1:3000` (pre-`bd618cc8`, 324 visits) | `maxLcpMs: 800ms` (≤2500ms), `maxInpMs: 72ms` (≤200ms), 6/6 interactive axe flows = 0 violations; flagged `/labs` CLS + light-mode contrast + bilingual EN meta |
+| Targeted Playwright Re-verification (post-`bd618cc8`) | Live `127.0.0.1:3000` | **`/labs` & `/en/labs` CLS `0.0000`–`0.0217` (8/8 PASS)**; **`/cv` & `/en/cv` light contrast `0` violations (2/2 PASS)** |
+
+---
+
+## 5. Remaining Open Items & External Blockers
+
+1. **Secondary Light-Mode Contrast Follow-up (non-blocking local UI polish):** Earlier 324-visit matrix flagged light-mode `color-contrast` nodes on `/projects/waynah`, `/organizations`, `/organizations/alaosimi-business-systems`, `/en/institutions`, and `/academic` (dark mode = 0 violations; `/cv` & `/en/cv` now verified 0 violations). Re-check exact selectors after theme transition stabilizes.
+2. **Bilingual EN Metadata Rule:** `/en` meta description intentionally includes `(محمد غالب ناصر العصيمي)` and `/en/projects/waynah` includes `WAYNAH | وَيْنَه؟` for bilingual brand/search recall; owner should confirm whether strict ASCII-only EN `<title>`/`<meta>` is preferred.
+3. **Production Neon Migration `0027` & Backup Restore Drill (`BLOCKED` — owner approval):** Apply `0027_administrator_contact_inbox_isolation.sql` to Production Neon only after owner approval and isolated restore drill (`RPO`/`RTO`).
+4. **Production Publish-Invalidation Secret (`BLOCKED` — secret/Worker boundary):** Configure `REVALIDATE_HMAC_SECRET` in Vercel and wire signed calls from external `mghal-admin` Worker if cross-origin admin mutations occur outside Vercel.
+5. **External Integrations & Primary Evidence (`BLOCKED`):** Google Search Console connection, Google OAuth production enablement (`#109`), GitHub/ORCID/Credly sync adapters, Endlover primary source classification (`PE-018`), manual screen-reader WCAG 2.2 AA certification, and Production CWV field data.
+6. **GitHub PR Hygiene (`BLOCKED` — owner review):** 29 older open PRs (`#4`–`#172`) remain untouched per safety rules; disposition plan is documented in `AUTONOMOUS_COMPLETION_MASTER_REGISTER.md` (close superseded/historical PRs only after owner review).
+
+---
+
+## 6. Branch & Commit Chain (`mission/integration`)
+
+- `202f57b9` / `c2d6158c`: Governance — Master Completion Register (130 rows) reconciled with PRs #220/#222/#223
+- `ef2be6fe` / `f4bc7060`: DevOps/CI — workflow hardening & npm script wiring
+- `36fd2415`: Frontend/Static-First — Multiple Root Layouts (`app/(ar)/*`, `app/en/*`), `/timeline`, `/cv`, `/academic`, `/surveys`, CSS/RTL/portrait/favicon fixes
+- `57dc13d5`: Backend/DB — API bugfixes (`42P18`, `42601`, bootstrap), `0027` RBAC, public endpoints, `lib/public-data/*`, `/api/public/revalidate`, `migrate.mjs`, `audit-legacy-media.mjs`
+- `8089f8cb`: QA/Security — real-PG16 `test-security-rbac-e2e.mjs`, Playwright `test-e2e-full-acceptance.mjs`, live smoke fixes
+- `811fe58e`: Backend test alignment (`SiteHeader` `arDestination`/`enDestination`)
+- `34689d65`: Security fix — P1 open redirect in `app/language/[locale]/route.ts`
+- `d3fddc48`: Test alignment — 35 build contract scripts updated for Multiple Root Layouts & `0027`
+- `bd618cc8`: Performance/A11y — static `labs-explorer.css` (`CLS 0.7423 → 0.0000`, `-11 kB` JS) & light eyebrow contrast
+
+---
+
+## 7. Recommended Next Step (Owner Decision)
+
+1. Push `mission/integration` to GitHub as a **Draft Review PR** against `main` (without merging automatically).
+2. Run a controlled staging/preview smoke test & fix any remaining secondary light-mode contrast nodes.
+3. Approve & apply `0027_administrator_contact_inbox_isolation.sql` on Production Neon after a backup restore drill, set `REVALIDATE_HMAC_SECRET`, and promote once ready.
