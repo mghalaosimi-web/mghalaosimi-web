@@ -20,10 +20,10 @@ export default function EduNivoraInstitution({ locale = 'ar' }: { locale?: Local
           <div className="edunivora-home-founders">
             <div><img src="https://raw.githubusercontent.com/arfat-alkamly/arfat-alkamly-portfolio/portfolio/public/images/arfat-alkamali.jpg" alt="Arfat Alkamali" width={48} height={48} loading="lazy"/><span><b>Arfat Alkamali</b><small>CO-FOUNDER</small></span></div>
             <i aria-hidden="true">×</i>
-            <div><img src="https://raw.githubusercontent.com/arfat-alkamly/arfat-alkamly-portfolio/portfolio/public/images/mohammad-ghaleb-alaosimi.png" alt="Mohammed Ghaleb Alaosimi" width={48} height={48} loading="lazy"/><span><b>Mohammed Ghaleb Alaosimi</b><small>CO-FOUNDER</small></span></div>
+            <div><img src="/profile-gallery/mghal-official-portrait-2026.png" alt="Mohammed Ghaleb Alaosimi" width={48} height={48} loading="lazy"/><span><b>Mohammed Ghaleb Alaosimi</b><small>CO-FOUNDER</small></span></div>
           </div>
           <div className="edunivora-home-actions">
-            <Link href="/edunivora">{isEn ? 'Open EduNivora profile' : 'فتح ملف EduNivora'} <Arrow size={16}/></Link>
+            <Link href={isEn ? '/en/edunivora' : '/edunivora'}>{isEn ? 'Open EduNivora profile' : 'فتح ملف EduNivora'} <Arrow size={16}/></Link>
             <a href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>

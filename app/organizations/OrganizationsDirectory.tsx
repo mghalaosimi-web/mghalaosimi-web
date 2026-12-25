@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, Building2, ExternalLink, GitBranch, Layers3, Search, ShieldCheck } from 'lucide-react';
 import { organizations } from '../../data/organizations';
 import '../projects/projects-v2.css';
+import './organizations.css';
 
 type Props = { isEn: boolean };
 
@@ -12,6 +13,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const Arrow = isEn ? ArrowUpRight : ArrowUpLeft;
+  const prefix = isEn ? '/en' : '';
   const allProjects = useMemo(
     () => organizations.flatMap((organization) =>
       organization.projects.map((project) => ({ ...project, organization })),
@@ -55,7 +57,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
               : 'فرعان متخصصان داخل منظومة M.GH.AL التقنية، يرتبط كل فرع بمستودعات مشاريعه العامة وملفات التوثيق الفني الخاصة بها.'}</p>
             <div className="org-hero-actions">
               <a className="org-action org-action-primary" href="#organizations">{isEn ? 'Explore the branches' : 'استكشف الفروع'} <Arrow size={16}/></a>
-              <Link className="org-action org-action-quiet" href="/projects">{isEn ? "Personal projects" : "المشاريع الشخصية"} <Arrow size={14}/></Link><a className="org-action org-action-quiet" href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer">GitHub <ExternalLink size={14}/></a>
+              <Link className="org-action org-action-quiet" href={`${prefix}/projects`}>{isEn ? "Personal projects" : "المشاريع الشخصية"} <Arrow size={14}/></Link><a className="org-action org-action-quiet" href="https://github.com/mghalaosimi-web" target="_blank" rel="noopener noreferrer">GitHub <ExternalLink size={14}/></a>
             </div>
           </div>
           <div className="org-hero-visual" role="img" aria-label={isEn ? 'Two connected branches within the M.GH.AL ecosystem' : 'فرعان متصلان ضمن منظومة M.GH.AL'}>
@@ -104,7 +106,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
                       <span><b>{organization.projects.length}</b> {isEn ? 'project repositories' : 'مستودعات مشاريع'}</span>
                       <a href={organization.github} target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub organization' : 'منظمة GitHub'} <ExternalLink size={13}/></a>
                     </div>
-                    <Link className="org-branch-profile" href={'/organizations/' + organization.slug}>{isEn ? 'Organization profile and mission' : 'ملف المنظمة ورسالتها'} <Arrow size={15}/></Link>
+                    <Link className="org-branch-profile" href={`${prefix}/organizations/${organization.slug}`}>{isEn ? 'Organization profile and mission' : 'ملف المنظمة ورسالتها'} <Arrow size={15}/></Link>
                   </header>
                   <div className="org-branch-trunk" aria-hidden="true"><span/></div>
                   <div className="org-branch-projects">
@@ -118,7 +120,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
                         <div className="org-branch-status"><b>{isEn ? 'DOCUMENTED STATUS' : 'الحالة الموثقة'}</b><p>{isEn ? project.status : project.statusAr}</p></div>
                         {project.note && <p className="org-branch-note">{isEn ? project.note : project.noteAr || project.note}</p>}
                         <div className="p2-actions">
-                          <Link href={'/organizations/' + organization.slug + '#project-' + project.id}>{isEn ? 'Project profile' : 'ملف المشروع'}</Link>
+                          <Link href={`${prefix}/organizations/${organization.slug}#project-${project.id}`}>{isEn ? 'Project profile' : 'ملف المشروع'}</Link>
                           <a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub repository' : 'مستودع GitHub'} ↗</a>
                           <a href={project.readme} target="_blank" rel="noopener noreferrer">README ↗</a>
                         </div>
@@ -137,7 +139,7 @@ export default function OrganizationsDirectory({ isEn }: Props) {
         <section className="org-independent-initiative" aria-labelledby="org-independent-title">
           <div><span>{isEn ? 'INDEPENDENT COLLABORATIVE INITIATIVE' : 'مبادرة مشتركة مستقلة'}</span><h2 id="org-independent-title">EduNivora</h2>
             <p>{isEn ? 'EduNivora is an independent education and technology initiative. It is presented here for discovery only and is not a branch, subsidiary, or organization within the M.GH.AL technology ecosystem.' : 'EduNivora مبادرة مستقلة في التعليم والتقنية. نعرضها هنا للتعريف والوصول فقط، ولا تُعد فرعًا أو كيانًا تابعًا لمنظومة M.GH.AL التقنية.'}</p></div>
-          <div className="org-independent-actions"><Link href="/edunivora">{isEn ? 'View institutional profile' : 'عرض ملف EduNivora'}</Link><a href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+          <div className="org-independent-actions"><Link href={`${prefix}/edunivora`}>{isEn ? 'View institutional profile' : 'عرض ملف EduNivora'}</Link><a href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
         </section>
 
         <section className="org-section org-distribution" aria-labelledby="org-distribution-title">

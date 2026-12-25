@@ -129,6 +129,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
      <p>{t.intro}</p>
      <div className="ab2-facts">{t.facts.map((fact,i)=><span key={i}>{fact}</span>)}</div>
      <div className="ab2-actions">
+      <Link className="ab2-button ab2-button-primary" href={isEn?"/en/cv":"/cv"}><FileText size={16}/>{isEn?"Interactive CV":"السيرة الذاتية التفاعلية"}</Link>
       <a className="ab2-button ab2-button-primary ab2-cv-link" href={isEn?"/en/resume.html":"/resume.html"}><FileText size={16}/>{t.cv}</a>
       <a className="ab2-button ab2-button-primary" href="/mghal-contact.vcf" download><ArrowDownToLine size={16}/>{t.contact}</a>
       <button className="ab2-button" type="button" onClick={shareProfile}><Share2 size={16}/>{t.share}</button>
@@ -149,7 +150,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
     <section id="ab2-professional" className="ab2-professional" aria-label={t.professional}>
      <div className="ab2-section-heading"><div><span>01 / PROFESSIONAL PROFILE</span><h2>{t.professional}</h2></div><p>{t.professionalSub}</p></div>
      <nav className="ab2-section-nav" aria-label={isEn?"Professional profile sections":"أقسام المسيرة المهنية"}>{sections.map(({id,title},i)=><a key={id} href={"#ab2-section-"+id}><span>{String(i+1).padStart(2,"0")}</span>{title}</a>)}</nav>
-     <div className="ab2-timeline ab2-professional-timeline" aria-label={isEn?"Professional development sequence":"تسلسل المسيرة المهنية والأكاديمية"}>{sections.map(({id,title,text,Icon},i)=><article id={"ab2-section-"+id} className="ab2-milestone" key={id}><div className="ab2-marker"><span>{String(i+1).padStart(2,"0")}</span></div><div className="ab2-milestone-card"><span className="ab2-stage-label">{isEn?`STAGE ${String(i+1).padStart(2,"0")}`:`المرحلة ${String(i+1).padStart(2,"0")}`}</span><div className="ab2-stage-title"><span className="ab2-panel-icon"><Icon size={20}/></span><h3>{title}</h3></div><p>{text}</p><div className="ab2-panel-links"><Link href="/credentials">{t.credentials}<Arrow size={14}/></Link><Link href="/projects">{t.projects}<Arrow size={14}/></Link></div></div></article>)}</div>
+     <div className="ab2-timeline ab2-professional-timeline" aria-label={isEn?"Professional development sequence":"تسلسل المسيرة المهنية والأكاديمية"}>{sections.map(({id,title,text,Icon},i)=><article id={"ab2-section-"+id} className="ab2-milestone" key={id}><div className="ab2-marker"><span>{String(i+1).padStart(2,"0")}</span></div><div className="ab2-milestone-card"><span className="ab2-stage-label">{isEn?`STAGE ${String(i+1).padStart(2,"0")}`:`المرحلة ${String(i+1).padStart(2,"0")}`}</span><div className="ab2-stage-title"><span className="ab2-panel-icon"><Icon size={20}/></span><h3>{title}</h3></div><p>{text}</p><div className="ab2-panel-links"><Link href={isEn?"/en/credentials":"/credentials"}>{t.credentials}<Arrow size={14}/></Link><Link href={isEn?"/en/projects":"/projects"}>{t.projects}<Arrow size={14}/></Link></div></div></article>)}</div>
     </section>
    ):(
     <section id="ab2-personal" className="ab2-personal" aria-label={t.personal}>

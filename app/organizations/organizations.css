@@ -64,7 +64,7 @@
 .org-search input{width:100%;border:0;outline:0;background:transparent;color:var(--org-text);font:inherit;font-size:12px}
 .org-search input::placeholder{color:var(--org-muted)}
 .org-filters{display:flex;gap:7px;flex-wrap:wrap}
-.org-filters button{min-height:34px;padding:7px 11px;border:1px solid var(--org-line);border-radius:7px;background:var(--org-panel);color:var(--org-muted);font-size:10px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.org-filters button{min-height:44px;padding:8px 12px;border:1px solid var(--org-line);border-radius:7px;background:var(--org-panel);color:var(--org-muted);font-size:11px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
 .org-filters button:hover,.org-filters button.is-active{border-color:var(--org-accent);background:var(--org-accent);color:#0B1220}
 .org-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .org-project-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:14px;border:1px solid var(--org-line);border-radius:11px;background:var(--org-panel);transition:transform .18s,border-color .18s}
@@ -208,7 +208,7 @@ html[data-mghal-theme="light"] .org-page-footer{border-color:#CBD5E1}
 
 /* Two-branch organization tree; project cards reuse the Projects library visual language. */
 .org-branch-tools{display:grid;gap:12px;margin:18px 0 22px}
-.org-branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;direction:rtl}
+.org-branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .org-branch-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:18px;border:1px solid var(--org-line);border-radius:15px;background:linear-gradient(155deg,var(--org-panel),var(--org-bg));box-shadow:0 16px 38px rgba(0,0,0,.16)}
 .org-branch-card-2{border-color:rgba(49,90,133,.62)}
 .org-branch-root{position:relative;padding:5px 5px 17px}

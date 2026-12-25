@@ -19,7 +19,7 @@ const channels = [
 ];
 
 export default function ContactPageEnglish(){
- return <main className={styles.page} dir="ltr">
+ return <main id="main" className={styles.page} dir="ltr">
   <div className={styles.topline}><span>CONTACT / PROFESSIONAL NETWORK</span><span>M.GH.AL <i/></span></div>
   <section className={styles.hero}>
    <div className={styles.heroGrid} aria-hidden="true"/>
@@ -43,7 +43,7 @@ export default function ContactPageEnglish(){
    <div className={styles.formPanel}><div className={styles.formPanelHead}><span>CONTACT FORM</span><span><i/> SECURE INBOX</span></div><ContactForm locale="en"/></div>
   </section>
 <SiteEditorialDepth section="contact" locale="en"/>
-<footer className={styles.footer}><span>M.GH.AL</span><span>Building Systems. Engineering with Purpose.</span><a href="/">Back to home <ArrowLeft size={14}/></a></footer>
+<footer className={styles.footer}><span>M.GH.AL</span><span>Building Systems. Engineering with Purpose.</span><a href="/en">Back to home <ArrowLeft size={14}/></a></footer>
  
     
 </main>;

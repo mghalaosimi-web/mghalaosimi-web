@@ -33,7 +33,7 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
                 : 'مؤسسة تعليم عالٍ في محافظة حجة، اليمن، أدرس فيها تخصص تقنية المعلومات.'}</p>
               <div className="mghal-institution-meta"><span>{isEn ? 'Hajjah, Yemen' : 'حجة، اليمن'}</span><span>ROR: 00fnphk74</span></div>
               <div className="mghal-institution-actions">
-                <a href="/institutions#al-manar">{isEn ? 'View profile in this directory' : 'عرض ملف الكلية في هذا الدليل'} <Arrow size={15}/></a>
+                <a href={(isEn ? '/en' : '') + '/institutions#al-manar'}>{isEn ? 'View profile in this directory' : 'عرض ملف الكلية في هذا الدليل'} <Arrow size={15}/></a>
                 <a href="https://mus.edu.ye/" target="_blank" rel="noopener noreferrer">{isEn ? 'Official college website' : 'الموقع الرسمي للكلية'} <Arrow size={15}/></a>
                 <a href="https://ror.org/00fnphk74" target="_blank" rel="noopener noreferrer">ROR <Arrow size={14}/></a>
               </div>
@@ -49,7 +49,7 @@ export default function InstitutionsSection({ locale = 'ar' }: { locale?: Locale
               <h3>EduNivora</h3>
               <p>{isEn ? 'A collaborative education and technology initiative, independently founded and maintained outside the M.GH.AL organization branches.' : 'مبادرة مشتركة في التعليم والتقنية، بهوية مستقلة عن فروع منظومة M.GH.AL والمنظمات التقنية التابعة لها.'}</p>
               <div className="mghal-institution-actions">
-                <a href="/edunivora">{isEn ? 'View institutional profile' : 'عرض ملف المؤسسة'} <Arrow size={15}/></a>
+                <a href={(isEn ? '/en' : '') + '/edunivora'}>{isEn ? 'View institutional profile' : 'عرض ملف المؤسسة'} <Arrow size={15}/></a>
                 <a href="https://github.com/EduNivora" target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub organization' : 'منظمة GitHub'} <Arrow size={15}/></a>
               </div>
             </div>
