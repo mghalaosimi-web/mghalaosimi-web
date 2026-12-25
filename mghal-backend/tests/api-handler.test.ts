@@ -398,6 +398,12 @@ describe("Vercel API handler security contract", () => {
                 return { success: true, meta: { changes: 1 } };
               },
               async first() {
+                if (sql.startsWith("INSERT INTO site_settings(key,value_json,updated_at)")) {
+                  const key = String(params[0] ?? "");
+                  const next = (counts.get(key) ?? 0) + 1;
+                  counts.set(key, next);
+                  return { value_json: String(next) };
+                }
                 if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) {
                   return { value_json: String(counts.get(String(params[0] ?? "")) ?? 0) };
                 }
@@ -436,6 +442,12 @@ describe("Vercel API handler security contract", () => {
                 return { success: true, meta: { changes: 1 } };
               },
               async first() {
+                if (sql.startsWith("INSERT INTO site_settings(key,value_json,updated_at)")) {
+                  const key = String(params[0] ?? "");
+                  const next = (counts.get(key) ?? 0) + 1;
+                  counts.set(key, next);
+                  return { value_json: String(next) };
+                }
                 if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) {
                   return { value_json: String(counts.get(String(params[0] ?? "")) ?? 0) };
                 }
@@ -955,5 +967,32 @@ describe("Vercel API handler security contract", () => {
     const response = await apiHandler.fetch(new Request("https://api.example.test/api/public/comments?articleId=article-1"), { DB: engagementDb() } as never);
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ data: [] });
+  });
+
+  it("rejects owner bootstrap when the advisory-locked insert at batch[1] affects zero rows", async () => {
+    const token = "test-bootstrap-token-with-enough-entropy-0001";
+    const base = fakeDb(await digest(token));
+    const raceDb = {
+      ...base,
+      async batch() {
+        return [{ meta: { changes: 1 } }, { meta: { changes: 0 } }, { meta: { changes: 0 } }, { meta: { changes: 0 } }];
+      },
+    };
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/bootstrap", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token, email: "owner@example.test", displayName: "Platform Owner", password: "a-very-long-test-password-12345" }),
+    }), { DB: raceDb, OWNER_BOOTSTRAP_TOKEN: token } as never);
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ error: { code: "BOOTSTRAP_ALREADY_USED" } });
+  });
+
+  it("allows partial PATCH updates on projects without resending status", async () => {
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/projects/project-1", {
+      method: "PATCH",
+      headers: { Authorization: "Bearer test-admin-session", "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "WAYNAH Updated" }),
+    }), { DB: adminCrudDb(["content.write"]) } as never);
+    expect(response.status).toBe(200);
   });
 });

@@ -46,7 +46,7 @@ describe("privacy-aware admin exports", () => {
     expect(response?.headers.get("Access-Control-Allow-Origin")).toBe("https://admin.example.test");
     const csv = await response?.text();
     expect(csv).toContain("'=HYPERLINK(1)");
-    expect(api.calls.some((call) => call.sql.includes("visibility='public' AND status='published'"))).toBe(true);
+    expect(api.calls.some((call) => call.sql.includes("visibility='public'") && call.sql.includes("status='published'"))).toBe(true);
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO admin_export_jobs"))).toBe(true);
     expect(api.calls.some((call) => call.sql.includes("INSERT INTO audit_logs"))).toBe(true);
   });
@@ -81,7 +81,9 @@ describe("privacy-aware admin exports", () => {
     const response = await api.call("?resource=admin_records&format=json");
     expect(response?.status).toBe(200);
     const select = api.calls.find((call) => call.sql.includes("FROM admin_records"));
-    expect(select?.sql).toContain("visibility='public' AND status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)");
+    expect(select?.sql).toContain("visibility='public'");
+    expect(select?.sql).toContain("status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)");
+    expect(select?.sql).toContain("status='scheduled' AND scheduled_at IS NOT NULL AND CAST(scheduled_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)");
     expect(typeof select?.params[0]).toBe("string");
     expect(Number.isFinite(Date.parse(String(select?.params[0])))).toBe(true);
   });

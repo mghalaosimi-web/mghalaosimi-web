@@ -11,7 +11,7 @@ class FakeStatement {
     return {success:true,meta:{changes:1}};
   }
   async first(){
-    if(this.sql.includes('SELECT value_json FROM site_settings')){
+    if(this.sql.includes('INSERT INTO site_settings') || this.sql.includes('SELECT value_json FROM site_settings')){
       const key=String(this.params[0]||'');
       return {value_json:key.startsWith('rl:contact:')?String(this.db.contactAttempts):'1'};
     }

@@ -22,7 +22,7 @@ const sampleRecord = {
   updated_by: "owner-1",
 };
 
-function harness({ permissions = ["records.read", "records.write", "records.archive", "surveys.responses.read", "localization.manage"], rows = [], batchFailure = false }: { permissions?: string[]; rows?: Array<Record<string, unknown>>; batchFailure?: boolean } = {}) {
+function harness({ permissions = ["records.read", "records.write", "records.publish", "records.archive", "surveys.responses.read", "localization.manage"], rows = [], batchFailure = false }: { permissions?: string[]; rows?: Array<Record<string, unknown>>; batchFailure?: boolean } = {}) {
   const calls: Array<{ sql: string; params: unknown[] }> = [];
   let committedBatches = 0;
   const q = (sql: string, ...params: unknown[]) => {
@@ -37,7 +37,7 @@ function harness({ permissions = ["records.read", "records.write", "records.arch
         if (sql.includes("UPDATE admin_localization_entries")) return { id: "translation-1", namespace: "admin", entry_key: "save", locale: "ar", value: "حفظ", status: "missing" };
         if (sql.includes("INSERT INTO admin_records")) return sampleRecord;
         if (sql.includes("FROM admin_records WHERE domain=? AND slug=?")) return sampleRecord;
-        if (sql.includes("SELECT * FROM admin_records WHERE id=? LIMIT 1")) return sampleRecord;
+        if (sql.includes("FROM admin_records WHERE id=? LIMIT 1")) return sampleRecord;
         if (sql.includes("WITH previous AS")) return { ...sampleRecord, version: 2, status: "archived", visibility: "private" };
         if (sql.includes("SELECT id FROM admin_records WHERE id=? AND domain='surveys'")) return { id: "survey-1" };
         if (sql.includes("SELECT id FROM admin_records WHERE id=?")) return { id: params[0] };
@@ -261,5 +261,32 @@ describe("admin structured record service", () => {
     const response = await api.call("/api/admin/surveys/survey-1/responses", "GET");
     expect(response?.status).toBe(200);
     expect(api.calls[0].sql).not.toContain("respondent_hash");
+  });
+
+  it("requires records.publish before publishing or scheduling structured records", async () => {
+    const api = harness({ permissions: ["records.read", "records.write"] });
+    const denied = await api.call("/api/admin/records", "POST", {
+      domain: "academic",
+      recordType: "subject",
+      titleAr: "عنوان",
+      titleEn: "Title",
+      status: "published",
+    });
+    expect(denied?.status).toBe(403);
+
+    const draftAllowed = await api.call("/api/admin/records", "POST", {
+      domain: "academic",
+      recordType: "subject",
+      titleAr: "مسودة",
+      titleEn: "Draft",
+    });
+    expect(draftAllowed?.status).toBe(201);
+  });
+
+  it("returns a single structured record by id for authorized readers", async () => {
+    const api = harness();
+    const response = await api.call("/api/admin/records/record-1", "GET");
+    expect(response?.status).toBe(200);
+    expect(api.calls[0].sql).toContain("FROM admin_records WHERE id=? LIMIT 1");
   });
 });
