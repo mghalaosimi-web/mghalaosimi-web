@@ -119,13 +119,17 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     };
   }, [localePathname, isEn, router]);
 
+  const localizeHref = (href: string) => (isEn ? (href === '/' ? '/en' : '/en' + href) : href);
+  const arDestination = localePathname;
+  const enDestination = localePathname === '/' ? '/en' : '/en' + localePathname;
+
   return (
     <header className="mghal-header" data-site-header>
-      <Link className="mghal-logo" href="/" aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
+      <Link className="mghal-logo" href={localizeHref('/')} aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
       <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
         {links.filter((item) => primaryRoutes.includes(item.href)).map((item) => {
           const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
-          return <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
+          return <Link key={item.href} href={localizeHref(item.href)} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
         })}
       </nav>
       <SiteSearch isEn={isEn}/>
@@ -137,9 +141,9 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
         <span>{theme === 'dark' ? (isEn ? 'Light' : 'فاتح') : (isEn ? 'Dark' : 'داكن')}</span>
       </button>
       <div className="mghal-language" aria-label={isEn ? 'Language' : 'اللغة'}>
-        <a href={`/language/ar?next=${encodeURIComponent(localePathname)}`} aria-current={!isEn ? 'page' : undefined} lang="ar">AR</a>
+        <a href={`/language/ar?next=${encodeURIComponent(arDestination)}`} aria-current={!isEn ? 'page' : undefined} lang="ar">AR</a>
         <span aria-hidden="true">/</span>
-        <a href={`/language/en?next=${encodeURIComponent(localePathname)}`} aria-current={isEn ? 'page' : undefined} lang="en">EN</a>
+        <a href={`/language/en?next=${encodeURIComponent(enDestination)}`} aria-current={isEn ? 'page' : undefined} lang="en">EN</a>
       </div>
       <a className="mghal-header-cta" href="https://github.com/mghalaosimi-web" target="_blank" rel="noreferrer">GitHub ↗</a>
     </header>

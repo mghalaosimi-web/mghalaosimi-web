@@ -17,6 +17,15 @@ type SearchItem = {
   keywords: string[];
 };
 
+type ApiSearchResult = {
+  id: string;
+  type: string;
+  title: string;
+  description: string;
+  href: string;
+  publishedAt?: string;
+};
+
 const routeMap: Record<string, string> = {
   '/': '/',
   '/en/': '/',
@@ -46,14 +55,19 @@ const routeMap: Record<string, string> = {
   '/en/contact.html': '/contact',
 };
 
-const legacyStaticProjectSlugs = new Set(['waynah','yemen-ai','mghal-content-os','manar-schedule-system','ciphersphere','focusflow','mghal-official-website','almanar-schedule-system']);
-
 function projectHref(url: string | undefined, isEn: boolean): string | undefined {
   const match = url?.match(/^\/(?:en\/)?projects\/([a-z0-9-]+)\/?$/);
   if (!match) return undefined;
   const slug = match[1];
   const prefix = isEn ? '/en/projects/' : '/projects/';
   return prefix + slug;
+}
+
+function localizePath(path: string, isEn: boolean): string {
+  if (!path.startsWith('/')) return path;
+  if (!isEn) return path === '/en' ? '/' : path.replace(/^\/en\//, '/');
+  if (path === '/' || path === '/en' || path === '/en/') return '/en';
+  return path.startsWith('/en/') ? path : `/en${path}`;
 }
 
 function normalize(value: string): string {
@@ -74,6 +88,7 @@ export default function SiteSearch({ isEn }: { isEn: boolean }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState<SearchRecord[] | null>(null);
+  const [liveResults, setLiveResults] = useState<SearchItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -85,31 +100,56 @@ export default function SiteSearch({ isEn }: { isEn: boolean }) {
     const extras: SearchItem[] = [
       {
         title: isEn ? 'About and professional profile' : 'نبذة عني والملف المهني',
-        href: '/about',
+        href: localizePath('/about', isEn),
         description: isEn ? 'Professional identity and academic background.' : 'الهوية المهنية والمسار الأكاديمي.',
         keywords: ['about', 'profile', 'identity', 'نبذة', 'الهوية', 'التعليم'],
       },
       {
+        title: isEn ? 'Curriculum Vitae (CV)' : 'السيرة الذاتية التفاعلية (CV)',
+        href: localizePath('/cv', isEn),
+        description: isEn ? 'Dynamic compiled CV with technical, academic, and concise variants.' : 'السيرة الذاتية التفاعلية بنسخها الشاملة والتقنية والأكاديمية.',
+        keywords: ['cv', 'resume', 'سيرة', 'السيرة الذاتية'],
+      },
+      {
+        title: isEn ? 'Unified Timeline' : 'الموجز الزمني الموحد',
+        href: localizePath('/timeline', isEn),
+        description: isEn ? 'Chronological archive across diaries, posts, projects, and credentials.' : 'عرض زمني موحد لليوميات والمنشورات والمشاريع والشهادات.',
+        keywords: ['timeline', 'feed', 'archive', 'موجز', 'الخط الزمني', 'أرشيف'],
+      },
+      {
+        title: isEn ? 'Academic Life & Contributions' : 'الحياة الأكاديمية والمساهمات',
+        href: localizePath('/academic', isEn),
+        description: isEn ? 'Information Technology study records and college contributions.' : 'السجلات الأكاديمية ومساهمات كلية المنار.',
+        keywords: ['academic', 'college', 'university', 'أكاديمي', 'كلية', 'مساهمات'],
+      },
+      {
+        title: isEn ? 'Surveys & Polls' : 'الاستطلاعات والاستبانات',
+        href: localizePath('/surveys', isEn),
+        description: isEn ? 'Public polls and surveys with privacy-safe aggregates.' : 'الاستطلاعات العامة والنتائج الإجمالية.',
+        keywords: ['surveys', 'polls', 'استطلاع', 'استبانة'],
+      },
+      {
         title: isEn ? 'Labs and interactive work' : 'المعامل والتجارب التفاعلية',
-        href: '/labs',
+        href: localizePath('/labs', isEn),
         description: isEn ? 'Interactive engineering and learning experiences.' : 'تجارب هندسية وتعليمية تفاعلية.',
         keywords: ['labs', 'experiments', 'معامل', 'تجارب'],
       },
       {
         title: isEn ? 'Research and technical writing' : 'الأبحاث والكتابة التقنية',
-        href: '/research',
+        href: localizePath('/research', isEn),
         description: isEn ? 'Research topics and technical publications.' : 'موضوعات البحث والكتابة التقنية.',
         keywords: ['research', 'papers', 'أبحاث', 'بحث', 'نشر'],
       },
     ];
     const indexed: SearchItem[] = (index ?? []).flatMap((record) => {
-      const href = projectHref(record.url, isEn) ?? routeMap[record.url];
-      return href ? [{
+      const mapped = projectHref(record.url, isEn) ?? routeMap[record.url];
+      if (!mapped) return [];
+      return [{
         title: record.title,
-        href,
+        href: localizePath(mapped, isEn),
         description: record.description ?? '',
         keywords: record.keywords ?? [],
-      }] : [];
+      }];
     });
     const seen = new Set<string>();
     return [...extras, ...indexed].filter((item) => {
@@ -124,7 +164,7 @@ export default function SiteSearch({ isEn }: { isEn: boolean }) {
     const normalizedQuery = normalize(query);
     if (!normalizedQuery) return items.slice(0, 8);
     const terms = normalizedQuery.split(' ');
-    return items
+    const staticMatches = items
       .map((item) => {
         const title = normalize(item.title);
         const details = normalize([item.description, ...item.keywords].join(' '));
@@ -137,9 +177,19 @@ export default function SiteSearch({ isEn }: { isEn: boolean }) {
       })
       .filter((entry) => entry.score > 0)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 10)
       .map((entry) => entry.item);
-  }, [items, query]);
+
+    const seen = new Set<string>();
+    const combined: SearchItem[] = [];
+    for (const item of [...staticMatches, ...liveResults]) {
+      const key = item.href + '|' + normalize(item.title);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      combined.push(item);
+      if (combined.length >= 12) break;
+    }
+    return combined;
+  }, [items, liveResults, query]);
 
   useEffect(() => {
     const onShortcut = (event: KeyboardEvent) => {
@@ -175,6 +225,46 @@ export default function SiteSearch({ isEn }: { isEn: boolean }) {
       });
     return () => { active = false; };
   }, [open, index]);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!open || trimmed.length < 2) {
+      setLiveResults([]);
+      return;
+    }
+    let active = true;
+    const timer = window.setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({
+          q: trimmed,
+          locale: isEn ? 'en' : 'ar',
+          limit: '10',
+        });
+        const response = await fetch(`/api/public/search?${params.toString()}`, {
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) return;
+        const payload = (await response.json()) as { results?: ApiSearchResult[] };
+        if (!active || !Array.isArray(payload.results)) return;
+        setLiveResults(
+          payload.results
+            .filter((row) => typeof row.href === 'string' && row.href.startsWith('/'))
+            .map((row) => ({
+              title: row.title,
+              href: localizePath(row.href, isEn),
+              description: row.description || '',
+              keywords: [row.type],
+            })),
+        );
+      } catch {
+        // Live search is additive; static index remains available.
+      }
+    }, 220);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [isEn, open, query]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -231,6 +321,7 @@ export default function SiteSearch({ isEn }: { isEn: boolean }) {
         onClose={() => {
           setOpen(false);
           setQuery('');
+          setLiveResults([]);
           requestAnimationFrame(() => triggerRef.current?.focus());
         }}
         onClick={(event) => {

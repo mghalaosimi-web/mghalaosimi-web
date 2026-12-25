@@ -76,3 +76,51 @@ html[data-mghal-theme="dark"] .mghal-institution-copy>p{color:#bdc9d6}
 html[data-mghal-theme="dark"] .mghal-institution-actions{border-color:rgba(212,175,55,.2)}
 html[data-mghal-theme="dark"] .mghal-institution-actions a,html[data-mghal-theme="dark"] .mghal-institution-actions a:first-child{color:#a9d7ef}
 html[data-mghal-theme="dark"] .mghal-institution-actions a:hover{color:#f0d69a}
+
+/* Upgrade light-theme muted text labels from #64748B (4.35:1 on #F3F5F7) to #475569 (6.8:1+) for WCAG 2.2 AA. */
+html[data-mghal-theme="light"] .cc-stats article span,
+html[data-mghal-theme="light"] .cc-section-heading > span,
+html[data-mghal-theme="light"] .cc-card-provider,
+html[data-mghal-theme="light"] .cc-card-copy > p,
+html[data-mghal-theme="light"] .cc-card-tags span,
+html[data-mghal-theme="light"] .cc-verification-state,
+html[data-mghal-theme="light"] .cc-fact > span,
+html[data-mghal-theme="light"] .cc-skill-block > span,
+html[data-mghal-theme="light"] .cc-no-verification,
+html[data-mghal-theme="light"] .credential-reference-header > p,
+html[data-mghal-theme="light"] .credential-reference-panel > p,
+html[data-mghal-theme="light"] .credential-reference-section-heading > span,
+html[data-mghal-theme="light"] .credential-reference-meta small,
+html[data-mghal-theme="light"] .credential-reference-facts dt,
+html[data-mghal-theme="light"] .credential-reference-pagination small,
+html[data-mghal-theme="light"] .credential-document-heading > p,
+html[data-mghal-theme="light"] .credential-document-meta small,
+html[data-mghal-theme="light"] .credential-document-viewer-heading > span,
+html[data-mghal-theme="light"] .credential-document-description,
+html[data-mghal-theme="light"] .credential-document-facts dt,
+html[data-mghal-theme="light"] .credential-detail-section-heading > span,
+html[data-mghal-theme="light"] .credential-detail-unavailable,
+html[data-mghal-theme="light"] .labx-page .lx-metric span,
+html[data-mghal-theme="light"] .labx-page .lx-card-bottom span,
+html[data-mghal-theme="light"] .labx-page .lx-card-number,
+html[data-mghal-theme="light"] .labx-page .lx-modal-foot,
+html[data-mghal-theme="light"] .rs-topline,
+html[data-mghal-theme="light"] .rs-identity-footer,
+html[data-mghal-theme="light"] .rs-orcid p,
+html[data-mghal-theme="light"] .rs-count span,
+html[data-mghal-theme="light"] .rs-paper-number,
+html[data-mghal-theme="light"] .rs-paper-en,
+html[data-mghal-theme="light"] .rs-paper-foot span,
+html[data-mghal-theme="light"] .rs-status.interest,
+html[data-mghal-theme="light"] .rs-footer b,
+html[data-mghal-theme="light"] .mghal-institution-mark small,
+html[data-mghal-theme="light"] .mghal-institution-meta,
+html[data-mghal-theme="light"] .projects-v2 .p2-date-meta,
+html[data-mghal-theme="light"] .sk-search input::placeholder,
+html[data-mghal-theme="light"] .labx-page .lx-search input::placeholder {
+  color: #475569;
+}
+html[data-mghal-theme="light"] .mghal-mobile-bottom-nav-item {
+  color: #475569 !important;
+}
+

@@ -1,4 +1,4 @@
-const CACHE_NAME = "mghal-pwa-v7";
+const CACHE_NAME = "mghal-pwa-v8";
 const CORE_ASSETS = [
   "/index.html",
   "/offline.html",
@@ -13,13 +13,13 @@ const CORE_ASSETS = [
 const APP_PAGES = [
   "/profile.html", "/projects.html", "/showcase.html", "/certificates.html",
   "/skills.html", "/education.html", "/achievements.html", "/knowledge.html",
-  "/contact.html", "/en/", "/en/index.html", "/en/profile.html",
+  "/contact.html", "/en/index.html", "/en/profile.html",
   "/en/projects.html", "/en/showcase.html", "/en/certificates.html",
   "/en/skills.html", "/en/education.html", "/en/achievements.html",
   "/en/knowledge.html", "/en/contact.html"
 ];
 
-// Only cache locale-stable legacy documents; Next.js pages vary by a locale cookie.
+// Only cache locale-stable legacy HTML documents; Next.js App Router pages use HTTP/ISR caching.
 const CACHED_DOCUMENT_PATHS = new Set(["/index.html", ...APP_PAGES]);
 
 self.addEventListener("install", (event) => {

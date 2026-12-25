@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-const legacyStaticPageSlugs = ['achievements','education','knowledge','profile','resume','showcase'];
+const legacyStaticPageSlugs = ['achievements','education','knowledge','resume','showcase'];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -46,7 +46,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: '/admin', destination: '/admin/index.html' },
-      { source: '/en', destination: '/en/index.html' },
       ...legacyStaticPageSlugs.flatMap((slug) => [
         { source: `/${slug}`, destination: `/${slug}.html` },
         { source: `/en/${slug}`, destination: `/en/${slug}.html` },
