@@ -112,7 +112,32 @@ function decodePathValue(value) {
   try { return decodeURIComponent(value); } catch { return ""; }
 }
 
-export async function handleAdminRecords({ path, method, url, request, current, can, q, out, fail }) {
+function decodeCursor(raw) {
+  if (!raw || typeof raw !== "string" || raw.length > 300) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(raw, "base64url").toString("utf8"));
+    if (!parsed || typeof parsed.t !== "string" || typeof parsed.id !== "string") return null;
+    if (!Number.isFinite(Date.parse(parsed.t)) || !parsed.id || parsed.id.length > 128) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function encodeCursor(t, id) {
+  return Buffer.from(JSON.stringify({ t: String(t || ""), id: String(id || "") }), "utf8").toString("base64url");
+}
+
+function mapRecordDomainToInvalidationType(domain) {
+  if (domain === "academic") return "academic";
+  if (domain === "contributions") return "contribution";
+  if (domain === "events") return "event";
+  if (domain === "surveys") return "survey";
+  if (domain === "research") return "research";
+  return "academic";
+}
+
+export async function handleAdminRecords({ path, method, url, request, current, can, q, out, fail, notifyMutation }) {
   const isPublicRecordsPath = path === "/api/public/records" || path.startsWith("/api/public/records/");
   if (!isPublicRecordsPath && !path.startsWith("/api/admin/records") && !path.startsWith("/api/admin/surveys/") && !path.startsWith("/api/admin/localizations")) return null;
 
@@ -120,26 +145,43 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     const domain = url.searchParams.get("domain") || "";
     const type = url.searchParams.get("type") || "";
     const search = String(url.searchParams.get("q") || "").trim().slice(0, 120);
+    const cursorRaw = url.searchParams.get("cursor");
+    const cursor = decodeCursor(cursorRaw);
+    if (cursorRaw && !cursor) return fail(400, "VALIDATION_ERROR", "Invalid cursor");
     if (domain && !PUBLIC_RECORD_DOMAINS.has(domain)) return fail(400, "VALIDATION_ERROR", "Invalid public record domain");
     if (type && !/^[a-z][a-z0-9_]{0,59}$/.test(type)) return fail(400, "VALIDATION_ERROR", "Invalid public record type");
     const rawLimit = Number(url.searchParams.get("limit") || 20);
     const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(50, Math.trunc(rawLimit))) : 20;
+    const now = new Date().toISOString();
     const domains = [...PUBLIC_RECORD_DOMAINS];
-    const filters = ["visibility='public'", "status='published'", "published_at IS NOT NULL", "CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)", "domain IN (" + domains.map(() => "?").join(",") + ")"];
-    const params = [new Date().toISOString(), ...domains];
+    const filters = [
+      "visibility='public'",
+      "((status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)) OR (status='scheduled' AND scheduled_at IS NOT NULL AND CAST(scheduled_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)))",
+      "domain IN (" + domains.map(() => "?").join(",") + ")",
+    ];
+    const params = [now, now, ...domains];
     if (domain) { filters.push("domain=?"); params.push(domain); }
     if (type) { filters.push("record_type=?"); params.push(type); }
     if (search) {
       filters.push("(title_ar ILIKE ? OR title_en ILIKE ? OR COALESCE(summary_ar,'') ILIKE ? OR COALESCE(summary_en,'') ILIKE ? OR COALESCE(slug,'') ILIKE ?)");
       for (let index = 0; index < 5; index += 1) params.push("%" + search + "%");
     }
-    params.push(limit);
+    if (cursor) {
+      filters.push("(COALESCE(starts_at,published_at,scheduled_at) < ? OR (COALESCE(starts_at,published_at,scheduled_at) = ? AND id > ?))");
+      params.push(cursor.t, cursor.t, cursor.id);
+    }
+    params.push(limit + 1);
     const rows = await q(
-      "SELECT " + PUBLIC_RECORD_SELECT + " FROM admin_records WHERE " + filters.join(" AND ") +
-      " ORDER BY COALESCE(starts_at,published_at) DESC,id ASC LIMIT ?",
+      "SELECT " + PUBLIC_RECORD_SELECT + ", COALESCE(starts_at,published_at,scheduled_at) AS effective_at FROM admin_records WHERE " + filters.join(" AND ") +
+      " ORDER BY COALESCE(starts_at,published_at,scheduled_at) DESC,id ASC LIMIT ?",
       ...params,
     ).all();
-    return out({ data: rows.results, total: rows.results.length, limit });
+    const allRows = rows.results || [];
+    const hasMore = allRows.length > limit;
+    const data = (hasMore ? allRows.slice(0, limit) : allRows).map(({ effective_at: _effectiveAt, ...rest }) => rest);
+    const last = hasMore ? allRows[limit - 1] : null;
+    const nextCursor = hasMore && last ? encodeCursor(last.effective_at || last.published_at, last.id) : null;
+    return out({ data, total: data.length, limit, nextCursor });
   }
 
   const publicRecordMatch = path.match(/^\/api\/public\/records\/([^/]+)\/([^/]+)$/);
@@ -149,10 +191,11 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     if (!PUBLIC_RECORD_DOMAINS.has(domain) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
       return fail(404, "NOT_FOUND", "Public record not found");
     }
+    const now = new Date().toISOString();
     const row = await q(
       "SELECT " + PUBLIC_RECORD_SELECT + " FROM admin_records WHERE domain=? AND slug=? " +
-      "AND visibility='public' AND status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ) LIMIT 1",
-      domain, slug, new Date().toISOString(),
+      "AND visibility='public' AND ((status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)) OR (status='scheduled' AND scheduled_at IS NOT NULL AND CAST(scheduled_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ))) LIMIT 1",
+      domain, slug, now, now,
     ).first();
     if (!row) return fail(404, "NOT_FOUND", "Public record not found");
     return out(row);
@@ -163,6 +206,7 @@ export async function handleAdminRecords({ path, method, url, request, current, 
   const restoreMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/restore$/);
   const relationsMatch = path.match(/^\/api\/admin\/records\/([^/]+)\/relations(?:\/([^/]+))?$/);
   const responsesMatch = path.match(/^\/api\/admin\/surveys\/([^/]+)\/responses$/);
+  const responseModerationMatch = path.match(/^\/api\/admin\/surveys\/([^/]+)\/responses\/([^/]+)$/);
   const localizationIdMatch = path.match(/^\/api\/admin\/localizations\/([^/]+)$/);
 
   if (path === "/api/admin/localizations/completeness" && method === "GET") {
@@ -319,13 +363,25 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     return out({ data: rows.results, total: rows.results.length, limit });
   }
 
+  if (recordIdMatch && method === "GET") {
+    if (!(await can("records.read"))) return fail(403, "FORBIDDEN", "Missing records.read permission");
+    const id = decodePathValue(recordIdMatch[1]);
+    const row = await q("SELECT " + RECORD_SELECT + " FROM admin_records WHERE id=? LIMIT 1", id).first();
+    if (!row) return fail(404, "NOT_FOUND", "Record not found");
+    return out(row);
+  }
+
   if (path === "/api/admin/records" && method === "POST") {
     if (!(await can("records.write"))) return fail(403, "FORBIDDEN", "Missing records.write permission");
     const body = await request.json().catch(() => null);
     const invalid = validateRecord(body);
     if (invalid) return fail(400, "VALIDATION_ERROR", invalid);
-    const status = body.status || "published";
-    const visibility = body.visibility || "public";
+    const canPublish = await can("records.publish");
+    if ((body.status === "published" || body.status === "scheduled") && !canPublish) {
+      return fail(403, "FORBIDDEN", "Missing records.publish permission");
+    }
+    const status = body.status || (canPublish ? "published" : "draft");
+    const visibility = body.visibility || (status === "published" ? "public" : "private");
     if (status === "scheduled" && !body.scheduledAt) {
       return fail(400, "VALIDATION_ERROR", "Scheduled records require scheduledAt");
     }
@@ -354,6 +410,15 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     ]);
     const row = batch?.[0]?.results?.[0] ?? null;
     if (!row) return fail(500, "RECORD_CREATE_FAILED", "Record could not be created");
+    if (status === "published" && visibility === "public") {
+      await notifyMutation?.({
+        action: "publish",
+        resourceType: mapRecordDomainToInvalidationType(body.domain),
+        id,
+        slug: body.slug || id,
+        locales: ["ar", "en"],
+      });
+    }
     return out(row, 201);
   }
 
@@ -368,6 +433,11 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     const expectedVersion = Number(body.expectedVersion ?? before.version);
     if (expectedVersion !== Number(before.version)) {
       return fail(409, "VERSION_CONFLICT", "The record changed elsewhere. Reload it before saving.");
+    }
+    if ((body.status === "published" || body.status === "scheduled" ||
+        (body.visibility === "public" && (body.status ?? before.status) === "published")) &&
+        !(await can("records.publish"))) {
+      return fail(403, "FORBIDDEN", "Missing records.publish permission");
     }
     const nextStarts = body.startsAt ?? before.starts_at;
     const nextEnds = body.endsAt ?? before.ends_at;
@@ -386,6 +456,8 @@ export async function handleAdminRecords({ path, method, url, request, current, 
     if (body.status === "published" && !body.publishedAt && !before.published_at) {
       setParts.push("published_at=?");
       values.push(new Date().toISOString());
+    } else if (body.status === "draft" && !Object.prototype.hasOwnProperty.call(body, "publishedAt")) {
+      setParts.push("published_at=NULL");
     }
     if (body.status === "archived") {
       setParts.push("archived_at=?");
@@ -407,6 +479,14 @@ export async function handleAdminRecords({ path, method, url, request, current, 
       crypto.randomUUID(), current.id, body.reason || "update", crypto.randomUUID(), current.id,
     ).first();
     if (!row) return fail(409, "VERSION_CONFLICT", "The record changed while saving. Reload it before retrying.");
+    const action = row.status === "archived" ? "archive" : row.visibility !== "public" || row.status === "draft" ? "hide" : row.status === "published" ? "publish" : "edit";
+    await notifyMutation?.({
+      action,
+      resourceType: mapRecordDomainToInvalidationType(row.domain),
+      id: row.id,
+      slug: row.slug || row.id,
+      locales: ["ar", "en"],
+    });
     return out(row);
   }
 
@@ -426,6 +506,13 @@ export async function handleAdminRecords({ path, method, url, request, current, 
       id, now, now, current.id, id, crypto.randomUUID(), current.id, crypto.randomUUID(), current.id,
     ).first();
     if (!row) return fail(404, "NOT_FOUND", "Record not found or already archived");
+    await notifyMutation?.({
+      action: "archive",
+      resourceType: mapRecordDomainToInvalidationType(row.domain),
+      id: row.id,
+      slug: row.slug || row.id,
+      locales: ["ar", "en"],
+    });
     return out({ success: true, record: row });
   }
 
@@ -445,6 +532,13 @@ export async function handleAdminRecords({ path, method, url, request, current, 
       id, now, current.id, id, crypto.randomUUID(), current.id, crypto.randomUUID(), current.id,
     ).first();
     if (!row) return fail(404, "NOT_FOUND", "Archived record not found");
+    await notifyMutation?.({
+      action: "restore",
+      resourceType: mapRecordDomainToInvalidationType(row.domain),
+      id: row.id,
+      slug: row.slug || row.id,
+      locales: ["ar", "en"],
+    });
     return out(row);
   }
 
@@ -530,6 +624,29 @@ export async function handleAdminRecords({ path, method, url, request, current, 
       surveyId,
     ).all();
     return out({ data: rows.results, total: rows.results.length });
+  }
+
+  if (responseModerationMatch && method === "PATCH") {
+    if (!(await can("surveys.responses.read")) || !(await can("records.write"))) {
+      return fail(403, "FORBIDDEN", "Missing survey moderation permissions");
+    }
+    const surveyId = decodePathValue(responseModerationMatch[1]);
+    const responseId = decodePathValue(responseModerationMatch[2]);
+    const body = await request.json().catch(() => null);
+    if (!isPlainObject(body) || !["pending", "approved", "rejected"].includes(body.moderationStatus) ||
+        Object.keys(body).some((k) => k !== "moderationStatus")) {
+      return fail(400, "VALIDATION_ERROR", "Invalid survey response moderation status");
+    }
+    const updated = await q(
+      "WITH prior AS (SELECT id,survey_record_id,moderation_status FROM admin_survey_responses WHERE id=? AND survey_record_id=? FOR UPDATE), " +
+      "changed AS (UPDATE admin_survey_responses target SET moderation_status=? FROM prior WHERE target.id=prior.id RETURNING target.id,target.survey_record_id,target.moderation_status), " +
+      "audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) " +
+      "SELECT ?,?,'moderate','admin_survey_responses',changed.id,to_jsonb(prior)::text,to_jsonb(changed)::text FROM prior JOIN changed ON changed.id=prior.id RETURNING id) " +
+      "SELECT id,survey_record_id,moderation_status FROM changed",
+      responseId, surveyId, body.moderationStatus, crypto.randomUUID(), current.id,
+    ).first();
+    if (!updated) return fail(404, "NOT_FOUND", "Survey response not found");
+    return out(updated);
   }
 
   return null;

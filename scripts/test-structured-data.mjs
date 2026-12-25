@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
-const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
+const layout=readFileSync(new URL('../app/components/PublicDocument.tsx',import.meta.url),'utf8');
 const schema=readFileSync(new URL('../lib/structured-data.ts',import.meta.url),'utf8');
 const seo=readFileSync(new URL('../lib/seo.ts',import.meta.url),'utf8');
 
-assert.match(layout,/import \{siteJsonLd\} from '\.\.\/lib\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
+assert.match(layout,/import\s+\{\s*siteJsonLd\s*\}\s+from\s+'\.\.\/\.\.\/lib\/structured-data'/,'The shared Next.js shell must import the site JSON-LD graph.');
 assert.match(layout,/type="application\/ld\+json"/,'The shared shell must emit structured data as JSON-LD.');
-assert.match(layout,/JSON\.stringify\(siteJsonLd\(isEn\?'en':'ar'\)\)/,'The JSON-LD graph must be serialized with the active locale.');
+assert.match(layout,/JSON\.stringify\(siteJsonLd\(locale\)\)/,'The JSON-LD graph must be serialized with the active locale.');
 assert.ok(layout.includes('replace(/</g'),'JSON-LD serialization must escape less-than characters.');
 
 for(const marker of [
@@ -25,11 +25,11 @@ assert.ok(schema.includes("image:siteUrl+'/profile-gallery/mghal-official-portra
 assert.ok(schema.includes('https://orcid.org/0009-0000-6007-3170'),'The academic identifier must be linked in sameAs.');
 assert.ok(schema.includes('https://github.com/mghalaosimi-web'),'The official GitHub organization must be linked in sameAs.');
 assert.ok(schema.includes('Al-Manar College for Science and Technology'),'The confirmed academic affiliation must be represented accurately.');
-assert.ok(layout.includes("images: [{url:profilePortrait,alt:"),'Root Open Graph preview must use the authentic portrait.');
+assert.match(layout,/images:\s*\[\{\s*url:\s*profilePortrait,\s*alt:/,'Root Open Graph preview must use the authentic portrait.');
 assert.ok(layout.includes("images: [profilePortrait]"),'Root Twitter preview must use the authentic portrait.');
 assert.ok(seo.includes("image='/profile-gallery/mghal-official-portrait-2026.png'"),'Localized social previews must default to the newly approved official portrait.');
 
-const homeAr=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
+const homeAr=readFileSync(new URL('../app/HomePageArabic.tsx',import.meta.url),'utf8');
 const homeEn=readFileSync(new URL('../app/HomePageEnglish.tsx',import.meta.url),'utf8');
 const designTokens=readFileSync(new URL('../public/assets/design-tokens.css',import.meta.url),'utf8');
 const sharedStyles=readFileSync(new URL('../app/mghal-portfolio.css',import.meta.url),'utf8');
@@ -42,7 +42,7 @@ assert.ok(homeAr.includes('src="/profile-gallery/mghal-official-portrait-2026.pn
 assert.ok(homeAr.includes('محمد غالب ناصر <span>العصيمي</span>'),'The Arabic homepage heading must use the full canonical name.');
 assert.ok(homeEn.includes('Mohammed Ghaleb <span>Alaosimi</span>'),'The English homepage heading must use the canonical English name.');
 for(const [source,label] of [[homeAr,'Arabic'],[homeEn,'English']]){
-  assert.ok(source.includes("featured=['waynah','mghal-digital-os','alnasr-supermarket-erp']"),label+' homepage must use the three reviewed featured projects.');
+  assert.match(source,/featured\s*=\s*\[\s*'waynah',\s*'mghal-digital-os',\s*'alnasr-supermarket-erp'\s*\]/,label+' homepage must use the three reviewed featured projects.');
   for(const marker of ['hv-biography','hv-work','hv-disciplines','hv-capabilities','hv-credentials','HomeDiarySections','SiteEditorialDepth']){
     assert.ok(source.includes(marker),label+' homepage is missing '+marker+'.');
   }
@@ -59,14 +59,17 @@ for(const color of ['--mghal-brand-navy:#0F2958','--mghal-brand-blue:#1E3A8A','-
 }
 assert.ok(homeStyles.includes('hv-project-status') && homeStyles.includes('max-width:640px'),'Homepage must style project status and include a mobile layout breakpoint.');
 const preserved=['about/page.tsx','skills/page.tsx','projects/page.tsx','labs/page.tsx','research/page.tsx','certificates/page.tsx','photos/page.tsx','contact/page.tsx','diaries/page.tsx'];
-for(const route of preserved)assert.ok(existsSync(new URL('../app/'+route,import.meta.url)),'Protected route must remain present: '+route);
+for(const route of preserved){
+  assert.ok(existsSync(new URL('../app/(ar)/'+route,import.meta.url)),'Protected Arabic route must remain present: app/(ar)/'+route);
+  assert.ok(existsSync(new URL('../app/en/'+route,import.meta.url)),'Protected English route must remain present: app/en/'+route);
+}
 
 console.log('Structured-data tests passed: unified Person/ProfilePage/WebSite graph, name variants, verified profiles, academic affiliation, and authentic portrait previews.');
 
-const projectDetail=readFileSync(new URL('../app/projects/[slug]/page.tsx',import.meta.url),'utf8');
+const projectDetail=readFileSync(new URL('../app/projects/[slug]/ProjectDetailView.tsx',import.meta.url),'utf8');
 const projectStyles=readFileSync(new URL('../app/projects/projects-v2.css',import.meta.url),'utf8');
-assert.ok(projectDetail.includes("'@type':'BreadcrumbList'"),'Project detail JSON-LD must expose a named BreadcrumbList.');
-assert.ok(projectDetail.includes("'name':en?'Home':'الرئيسية'") || projectDetail.includes("'name':en?'Home':'الرئيسية'") || projectDetail.includes("name':en?'Home':'الرئيسية'"),'Project breadcrumb must name the localized home item.');
+assert.match(projectDetail,/'@type':\s*'BreadcrumbList'/,'Project detail JSON-LD must expose a named BreadcrumbList.');
+assert.match(projectDetail,/name:\s*en\s*\?\s*'Home'\s*:\s*'الرئيسية'|'name':\s*en\s*\?\s*'Home'\s*:\s*'الرئيسية'/,'Project breadcrumb must name the localized home item.');
 assert.ok(projectDetail.includes('className="p2-breadcrumbs"') && projectDetail.includes('aria-current="page"'),'Project detail must render the breadcrumb represented by structured data.');
-assert.ok(projectDetail.includes("const projectPath=(en?'/en':'')+'/projects/'+p.slug"),'Project structured data must use the localized canonical project URL.');
+assert.match(projectDetail,/const projectPath\s*=\s*(?:prefix|\(en\?'\/en':''\))\s*\+\s*'\/projects\/'\s*\+\s*p\.slug/,'Project structured data must use the localized canonical project URL.');
 assert.ok(projectStyles.includes('.p2-detail .p2-breadcrumbs'),'Project breadcrumbs must have responsive site styling.');

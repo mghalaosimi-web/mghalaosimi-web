@@ -14,7 +14,6 @@ function lastModified(value: string | null | undefined) {
   return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 10);
 }
 
-export const dynamic = "force-dynamic";
 export const revalidate = 300;
 
 export async function GET() {

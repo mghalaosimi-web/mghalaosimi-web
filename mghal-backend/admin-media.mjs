@@ -51,23 +51,32 @@ const MEDIA_COLUMNS = [
   "COALESCE(meta.lifecycle_state,'active') AS lifecycle_state",
   "meta.sha256", "meta.detected_mime_type", "meta.source_url", "meta.creator",
   "meta.rights_holder", "meta.license", "meta.permission_reference",
-  "(SELECT asset_group_id FROM media_asset_revisions r WHERE r.media_id=m.id LIMIT 1) AS asset_group_id",
-  "(SELECT COUNT(*) FROM projects p WHERE p.cover_media_id=m.id) + " +
-    "(SELECT COUNT(*) FROM identity_profiles i WHERE i.avatar_media_id=m.id) + " +
-    "(SELECT COUNT(*) FROM achievements a WHERE a.media_id=m.id) + " +
-    "(SELECT COUNT(*) FROM articles a WHERE a.cover_media_id=m.id) + " +
-    "(SELECT COUNT(*) FROM certificates c WHERE c.image_media_id=m.id OR c.pdf_media_id=m.id) AS reference_count",
+  "rev.asset_group_id AS asset_group_id",
+  "COALESCE(refs.reference_count, 0) AS reference_count",
 ].join(",");
 
-export async function handleAdminMedia({ path, method, request, current, can, q, out, fail, headers, env }) {
+const MEDIA_LIST_SQL =
+  "WITH rev AS (SELECT DISTINCT ON (media_id) media_id, asset_group_id FROM media_asset_revisions ORDER BY media_id, revision_number DESC), " +
+  "refs AS (SELECT media_id, SUM(cnt)::integer AS reference_count FROM (" +
+  "  SELECT cover_media_id AS media_id, COUNT(*) AS cnt FROM projects WHERE cover_media_id IS NOT NULL GROUP BY cover_media_id " +
+  "  UNION ALL SELECT avatar_media_id AS media_id, COUNT(*) AS cnt FROM identity_profiles WHERE avatar_media_id IS NOT NULL GROUP BY avatar_media_id " +
+  "  UNION ALL SELECT media_id, COUNT(*) AS cnt FROM achievements WHERE media_id IS NOT NULL GROUP BY media_id " +
+  "  UNION ALL SELECT cover_media_id AS media_id, COUNT(*) AS cnt FROM articles WHERE cover_media_id IS NOT NULL GROUP BY cover_media_id " +
+  "  UNION ALL SELECT image_media_id AS media_id, COUNT(*) AS cnt FROM certificates WHERE image_media_id IS NOT NULL GROUP BY image_media_id " +
+  "  UNION ALL SELECT pdf_media_id AS media_id, COUNT(*) AS cnt FROM certificates WHERE pdf_media_id IS NOT NULL GROUP BY pdf_media_id" +
+  ") counts GROUP BY media_id) " +
+  "SELECT " + MEDIA_COLUMNS + " FROM media m " +
+  "LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id " +
+  "LEFT JOIN rev ON rev.media_id=m.id " +
+  "LEFT JOIN refs ON refs.media_id=m.id " +
+  "ORDER BY m.created_at DESC LIMIT 200";
+
+export async function handleAdminMedia({ path, method, request, current, can, q, out, fail, headers, env, notifyMutation }) {
   if (!path.startsWith("/api/admin/media")) return null;
 
   if (path === "/api/admin/media" && method === "GET") {
     if (!(await can("content.read"))) return fail(403, "FORBIDDEN", "Missing content.read permission");
-    const rows = await q(
-      "SELECT " + MEDIA_COLUMNS + " FROM media m LEFT JOIN media_admin_metadata meta ON meta.media_id=m.id " +
-      "ORDER BY m.created_at DESC LIMIT 200",
-    ).all();
+    const rows = await q(MEDIA_LIST_SQL).all();
     return out({ data: rows.results, total: rows.results.length });
   }
 
@@ -152,6 +161,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     ]);
     const row = batch?.[0]?.results?.[0] ?? null;
     if (!row) return fail(500, "MEDIA_UPLOAD_FAILED", "The file could not be stored");
+    await notifyMutation?.({ action: "media.replace", resourceType: "media", id, slug: id, locales: [] });
     return out({ ...row, ...metadata, asset_group_id: assetGroupId, revision_number: revisionNumber, replaces_media_id: replacesMediaId, reference_count: 0, lifecycle_state: "active" }, 201);
   }
 
@@ -191,6 +201,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     ]);
     const row = restored?.[0]?.results?.[0] ?? null;
     if (!row) return fail(500, "MEDIA_RESTORE_FAILED", "Media could not be restored");
+    await notifyMutation?.({ action: "restore", resourceType: "media", id, slug: id, locales: [] });
     return out({ success: true, media: row });
   }
 
@@ -259,6 +270,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     const updated = await q.batch(statements);
     const after = updated?.[updated.length - 1]?.results?.[0] ?? null;
     if (!after) return fail(500, "MEDIA_UPDATE_FAILED", "Media metadata could not be updated");
+    await notifyMutation?.({ action: "edit", resourceType: "media", id, slug: id, locales: [] });
     return out(after);
   }
 
@@ -300,6 +312,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
     ]);
     const row = archived?.[0]?.results?.[0] ?? null;
     if (!row) return fail(409, "MEDIA_IN_USE", "This file is still referenced by content and cannot be archived.");
+    await notifyMutation?.({ action: "archive", resourceType: "media", id, slug: id, locales: [] });
     return out({ success: true, media: row });
   }
 

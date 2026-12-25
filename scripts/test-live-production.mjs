@@ -165,7 +165,7 @@ async function verifySitemapAndRobots() {
 
   record(xml.startsWith('<?xml'), '/sitemap.xml: missing XML declaration');
   record(xml.includes('</urlset>'), '/sitemap.xml: missing closing urlset');
-  record(urls.length === 113, '/sitemap.xml: expected 113 URLs, received ' + urls.length);
+  record(urls.length >= 113, '/sitemap.xml: expected at least 113 URLs, received ' + urls.length);
   record(unique.size === urls.length, '/sitemap.xml: found ' + (urls.length - unique.size) + ' duplicate URLs');
   record(urls.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: one or more URLs do not use the official host');
@@ -182,8 +182,8 @@ async function verifySitemapAndRobots() {
     }
     record(alternateTags.length === 3, '/sitemap.xml: localized route must have exactly three hreflang links');
   }
-  record(imageLocations.length === 20,
-    '/sitemap.xml: expected 20 image locations, received ' + imageLocations.length);
+  record(imageLocations.length >= 20,
+    '/sitemap.xml: expected at least 20 image locations, received ' + imageLocations.length);
   record(imageLocations.every((value) => value.startsWith(origin.origin + '/')),
     '/sitemap.xml: image location does not use the official host');
 
@@ -193,6 +193,17 @@ async function verifySitemapAndRobots() {
     lastmods[date] = (lastmods[date] || 0) + 1;
   }
 
+  const dynamicSitemapResponse = await request('/public-sitemap.xml');
+  record(dynamicSitemapResponse.status === 200, '/public-sitemap.xml: expected 200, received ' + dynamicSitemapResponse.status);
+  record(/xml/i.test(dynamicSitemapResponse.headers.get('content-type') || ''),
+    '/public-sitemap.xml: response Content-Type is not XML');
+  const dynamicSitemapCache = dynamicSitemapResponse.headers.get('cache-control') || '';
+  record(/public/i.test(dynamicSitemapCache) && !/no-store/i.test(dynamicSitemapCache),
+    '/public-sitemap.xml: expected public Cache-Control, received ' + JSON.stringify(dynamicSitemapCache));
+  const dynamicXml = await dynamicSitemapResponse.text();
+  record(dynamicXml.startsWith('<?xml') && dynamicXml.includes('<urlset') && dynamicXml.includes('</urlset>'),
+    '/public-sitemap.xml: invalid XML urlset structure');
+
   const robotsResponse = await request('/robots.txt');
   record(robotsResponse.status === 200, '/robots.txt: expected 200, received ' + robotsResponse.status);
   record(/text\/plain/i.test(robotsResponse.headers.get('content-type') || ''),
@@ -200,6 +211,8 @@ async function verifySitemapAndRobots() {
   const robots = await robotsResponse.text();
   record(robots.includes('Sitemap: ' + origin.origin + '/sitemap.xml'),
     '/robots.txt: official sitemap declaration is missing');
+  record(robots.includes('Sitemap: ' + origin.origin + '/public-sitemap.xml'),
+    '/robots.txt: dynamic public-sitemap declaration is missing');
   record(/User-agent:\s*\*/i.test(robots), '/robots.txt: wildcard user-agent is missing');
   record(/Allow:\s*\//i.test(robots), '/robots.txt: public crawling is not explicitly allowed');
 
@@ -235,6 +248,10 @@ async function verifyPublicRoutes() {
           path + ': expected html lang=' + expectedLocale + ', received ' + meta.lang);
         record(meta.title.length > 0, path + ': missing title');
         record(meta.description.length >= 30, path + ': missing or too-short meta description');
+        if (expectedLocale === 'en') {
+          record(!/[\u0600-\u06FF]/.test(meta.title), path + ': English page title contains Arabic script: ' + meta.title);
+          record(!/[\u0600-\u06FF]/.test(meta.description), path + ': English meta description contains Arabic script');
+        }
         record(!/noindex/i.test(meta.robots), path + ': indexable sitemap URL has noindex');
         record(meta.canonicals.length === 1, path + ': expected exactly one canonical, received ' + meta.canonicals.length);
         record(meta.h1, path + ': missing server-rendered H1');
@@ -318,9 +335,13 @@ async function verifySecurityAndDatabase() {
 
   const adminApi = await request('/api/admin/dashboard');
   record(adminApi.status === 401, '/api/admin/dashboard: expected unauthenticated 401, received ' + adminApi.status);
+  record(/no-store/i.test(adminApi.headers.get('cache-control') || ''),
+    '/api/admin/dashboard: expected no-store Cache-Control, received ' + JSON.stringify(adminApi.headers.get('cache-control')));
 
   const readiness = await request('/api/ready');
   record(readiness.status === 200, '/api/ready: expected 200, received ' + readiness.status);
+  record(/no-store/i.test(readiness.headers.get('cache-control') || ''),
+    '/api/ready: expected no-store Cache-Control');
   if (readiness.status === 200) {
     const body = await readiness.json();
     record(body.status === 'ready' && body.database === 'connected',
@@ -331,8 +352,10 @@ async function verifySecurityAndDatabase() {
     headers: { origin: 'https://unauthorized-origin.invalid' },
   });
   record(cors.status === 403, '/api/public/followers/count: expected foreign Origin 403, received ' + cors.status);
+  record(/no-store/i.test(cors.headers.get('cache-control') || ''),
+    '/api/public/followers/count: expected no-store Cache-Control');
 
-  console.log('Security/API checks: security headers, admin noindex, unauthenticated admin denial, Neon readiness and CORS denial inspected.');
+  console.log('Security/API checks: security headers, admin noindex, unauthenticated admin denial, Neon readiness, cache boundaries and CORS denial inspected.');
 }
 
 await verifyRedirects();

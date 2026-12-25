@@ -1,5 +1,7 @@
 # M.GH.AL Public Experience — Planning Closure Record
 
+> **HISTORICAL SNAPSHOT — SUPERSEDED (2026-12-21 / 2026-12-24):** Retained for audit history. PR #206 and PR #209 have since merged into `main`, and PR #210/#204 are no longer open. Current authoritative task status is tracked in [`docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`](engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md).
+
 **Review date:** 2026-12-21  
 **Branch:** `feat/public-experience-two-day-plan-2026-12-20`  
 **Current branch HEAD:** see PR #206 for the live value.  

@@ -5,7 +5,7 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const config = read('../next.config.ts');
 const credentials = read('../app/credentials/CredentialsCenter.tsx');
 const photos = read('../app/photos/PhotosGalleryClient.tsx');
-const home = read('../app/page.tsx');
+const home = read('../app/HomePageArabic.tsx');
 
 assert.doesNotMatch(
   config,

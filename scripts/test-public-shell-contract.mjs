@@ -2,19 +2,23 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const layout = read('app/layout.tsx');
+const layout = read('app/components/PublicDocument.tsx');
 const header = read('app/components/SiteHeader.tsx');
 const experience = read('app/components/SiteExperience.tsx');
 const mobile = read('app/components/MobileBottomNav.tsx');
 const css = read('app/mghal-portfolio.css');
 const contract = read('docs/PUBLIC_SHELL_OWNERSHIP_CONTRACT.md');
 
-assert.match(layout, /export default async function RootLayout/);
-assert.match(layout, /<html lang=\{locale\} dir=\{isEn\?'ltr':'rtl'\}/);
+const arLayout = read('app/(ar)/layout.tsx');
+const enLayout = read('app/en/layout.tsx');
+assert.match(layout, /export default function PublicDocument\(/);
+assert.match(arLayout, /<PublicDocument locale="ar">/);
+assert.match(enLayout, /<PublicDocument locale="en">/);
+assert.match(layout, /<html lang=\{locale\} dir=\{isEn \? 'ltr' : 'rtl'\}/);
 assert.match(layout, /<a className="skip-link" href="#main">/);
-assert.match(layout, /<SiteExperience\/>/);
-assert.match(layout, /<SiteHeader isEn=\{isEn\}\/>/);
-assert.match(layout, /<MobileBottomNav isEn=\{isEn\}\/>/);
+assert.match(layout, /<SiteExperience\s*\/>/);
+assert.match(layout, /<SiteHeader isEn=\{isEn\}\s*\/>/);
+assert.match(layout, /<MobileBottomNav isEn=\{isEn\}\s*\/>/);
 
 const topRoutes = ['/', '/about', '/projects', '/credentials', '/institutions', '/organizations', '/edunivora', '/research', '/skills', '/labs'];
 const bottomRoutes = ['/', '/diaries', '/posts', '/photos', '/contact'];

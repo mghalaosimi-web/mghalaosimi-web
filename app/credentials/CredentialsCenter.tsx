@@ -114,7 +114,7 @@ export default function CredentialsCenter({ en, children }: Props) {
     {featured && <section className="cc-featured" aria-labelledby="cc-featured-title">
       <div className="cc-featured-copy"><span className="cc-featured-label"><BadgeCheck size={15}/> {copy.featured}</span><h2 id="cc-featured-title">{copy.featuredTitle}</h2><p>{copy.featuredCopy}</p>
         <div className="cc-featured-meta"><span><CalendarDays size={14}/> {en ? featured.dateEn : featured.date}</span><span><ShieldCheck size={14}/> {en ? "Archive reference" : "مرجع الأرشيف"}: {featured.referenceId}</span></div>
-        <Link className="cc-primary-action" href={`/credentials/${featured.id}`}>{copy.details} <ChevronRight size={16}/></Link>
+        <Link className="cc-primary-action" href={`${en ? "/en" : ""}/credentials/${featured.id}`}>{copy.details} <ChevronRight size={16}/></Link>
       </div>
       <div className="cc-featured-art"><CredentialArtwork item={featured} en={en}/></div><div className="cc-featured-watermark" aria-hidden="true">JSNAD</div>
     </section>}
@@ -142,7 +142,7 @@ export default function CredentialsCenter({ en, children }: Props) {
       <div className="cc-results-heading"><h2>{en ? "Credentials" : "الشهادات والاعتمادات"}</h2><span>{filtered.length} / {credentials.length}</span></div>
       {featured && <div className="cc-featured-result-note"><BadgeCheck size={14}/> {en ? "The highlighted OpenJS credential is shown above." : "اعتماد OpenJS المميز ظاهر أعلاه ضمن نتائج البحث."}</div>}
       {results.length > 0 ? <div className="cc-grid">{results.map((item) => <article className="cc-card" key={item.id}>
-        <Link href={`/credentials/${item.id}`} className="cc-card-open" aria-label={(en ? "View " : "عرض ") + (en ? item.nameEn : item.name)}>
+        <Link href={`${en ? "/en" : ""}/credentials/${item.id}`} className="cc-card-open" aria-label={(en ? "View " : "عرض ") + (en ? item.nameEn : item.name)}>
           <div className="cc-card-art"><CredentialArtwork item={item} en={en} compact/></div>
           <div className="cc-card-copy"><span className="cc-card-provider"><IssuerMark provider={item.provider}/> {item.provider === "EMC" ? "EMC Shiraa" : item.provider}</span>
             <h3>{en ? item.nameEn : item.name}</h3><p>{kindOf(item,en)} · {en ? item.dateEn : item.date}</p>

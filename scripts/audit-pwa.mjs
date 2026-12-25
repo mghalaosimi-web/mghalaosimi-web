@@ -7,7 +7,7 @@ const worker = readFileSync(new URL("../public/sw.js", import.meta.url), "utf8")
 const site = readFileSync(new URL("../public/assets/site.js", import.meta.url), "utf8");
 const offline = readFileSync(new URL("../public/offline.html", import.meta.url), "utf8");
 const manifest = JSON.parse(readFileSync(new URL("../public/manifest.json", import.meta.url), "utf8"));
-const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+const layout = readFileSync(new URL("../app/components/PublicDocument.tsx", import.meta.url), "utf8");
 const experience = readFileSync(new URL("../app/components/SiteExperience.tsx", import.meta.url), "utf8");
 const shell = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 
@@ -51,7 +51,7 @@ assert.equal(manifest.background_color, "#0B1117", "Installed app background mus
 assert.ok(manifest.start_url && manifest.scope === "/", "PWA start_url and scope are required.");
 
 assert.ok(layout.includes("manifest: '/manifest.json'"), "The Next.js shell must expose the PWA manifest.");
-assert.ok(layout.includes("<SiteExperience/>"), "The Next.js shell must mount shared PWA and reading-progress behavior.");
+assert.ok(layout.includes("<SiteExperience />") || layout.includes("<SiteExperience/>"), "The Next.js shell must mount shared PWA and reading-progress behavior.");
 assert.ok(experience.includes(".register('/sw.js'"), "The Next.js experience must register the existing service worker.");
 assert.ok(experience.includes("window.addEventListener('scroll'"), "Reading progress must respond to scrolling.");
 assert.ok(experience.includes("requestAnimationFrame"), "Reading progress updates must be animation-frame throttled.");

@@ -60,7 +60,7 @@ function makeEnvironment({ actorRole = "owner", targetRole = "editor" } = {}) {
         location: params[5], imageUrl: params[6], isStory: params[7], mediaType: params[8], isReel: params[9], projectUrl: params[10],
       }}] };
       if (sql.includes("UPDATE daily_posts SET likes_count=likes_count+1")) return { rows: [{ likes_count: 1 }] };
-      if (sql.includes("FROM daily_posts WHERE COALESCE")) return { rows: [post] };
+      if (sql.includes("FROM daily_posts LEFT JOIN") || sql.includes("FROM daily_posts WHERE COALESCE")) return { rows: [post] };
       if (sql.includes("FROM daily_posts ORDER BY created_at DESC")) return { rows: [post] };
       if (sql.includes("FROM audit_logs WHERE resource_type='daily_posts'")) return { rows: [{ id: "audit-1", action: "update", before: "{\"title\":\"Old title\"}", after: "{\"title\":\"New title\"}", createdAt: "2026-12-19T00:00:00.000Z" }] };
       return { rows: [] };
@@ -88,7 +88,7 @@ test("public diary GET uses a bound limit and returns diary rows", async () => {
   const { response, data, queries } = await call("/api/diaries?limit=3");
   assert.equal(response.status, 200);
   assert.equal(data.data[0].slug, "engineering-notes");
-  const query = queries.find((item) => item.sql.includes("FROM daily_posts WHERE COALESCE"));
+  const query = queries.find((item) => item.sql.includes("FROM daily_posts LEFT JOIN"));
   assert.ok(query);
   assert.match(query.sql, /LIMIT \$1/);
   assert.match(query.sql, /action IN \('archive','restore'\)/, "public feeds must omit archived diaries");

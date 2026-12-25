@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(path, 'utf8');
-const archive = read('app/posts/page.tsx');
-const detail = read('app/posts/[slug]/page.tsx');
+const archive = read('app/posts/PostsPageView.tsx');
+const detail = read('app/posts/PostDetailView.tsx');
 const runtime = read('lib/mghal-api-runtime.mjs');
 const publicArticles = read('lib/public-data/articles.server.ts');
 const dynamicSitemap = read('app/public-sitemap.xml/route.ts');

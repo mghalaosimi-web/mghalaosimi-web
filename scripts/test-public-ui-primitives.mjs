@@ -8,7 +8,7 @@ const field=read('app/components/ui/PublicField.tsx');
 const fieldCss=read('app/components/ui/PublicField.module.css');
 const textarea=read('app/components/ui/PublicTextarea.tsx');
 const contact=read('components/ContactForm.tsx');
-const contactPage=read('app/contact/page.tsx');
+const contactPage=read('app/contact/ContactPageView.tsx');
 const contract=read('docs/PUBLIC_COMPONENT_VARIANT_CONTRACT.md');
 for(const variant of ['primary','secondary','quiet','danger'])assert.ok(button.includes("'"+variant+"'"),'Missing button variant '+variant);
 for(const variant of ['surface','raised','outline','muted'])assert.ok(card.includes("'"+variant+"'"),'Missing card variant '+variant);

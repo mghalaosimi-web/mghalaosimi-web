@@ -1,5 +1,7 @@
 # Public Static-First Phase Status
 
+> **HISTORICAL SNAPSHOT (2026-12-24):** Retained for baseline audit evidence. PR #215 (Phase 0 audit), PR #216 (invalidation contract), PR #219 (`lib/public-data/articles.server.ts`), and PR #221 (Labs CLS fix) have since merged into `main` (`ffef37e7`), and PR #214 is no longer open. Current authoritative Static-First status is tracked in [`docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`](engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md).
+
 Snapshot: 2026-12-24 UTC  
 Repository: `mghalaosimi-web/mghalaosimi-web`  
 Current audit branch: `audit/static-first-phase-0-2026-12-24`  

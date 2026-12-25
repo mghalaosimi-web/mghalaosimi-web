@@ -27,6 +27,52 @@ await mkdir(outputDir,{recursive:true});
 const server=spawn('npm',['start','--','--hostname','127.0.0.1'],{stdio:'ignore',env:{...process.env}});
 let browser;
 const pageErrors=[];
+const externalImageCache=new Map();
+const externalTransientFailures=new Set();
+const FALLBACK_SVG=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="16" fill="#172B4D"/><text x="64" y="70" fill="#D4AF37" font-family="sans-serif" font-size="18" text-anchor="middle">M.GH.AL</text></svg>');
+async function fetchExternalAssetWithRetry(url){
+  if(externalImageCache.has(url)) return externalImageCache.get(url);
+  let lastError=null;
+  for(let attempt=1;attempt<=3;attempt+=1){
+    try{
+      const response=await fetch(url,{signal:AbortSignal.timeout(8000),redirect:'follow'});
+      if(response.ok){
+        const entry={ok:true,contentType:response.headers.get('content-type')||'application/octet-stream',body:Buffer.from(await response.arrayBuffer())};
+        externalImageCache.set(url,entry);
+        return entry;
+      }
+      if(response.status===404||response.status===410){
+        const entry={ok:false,transient:false,status:response.status};
+        externalImageCache.set(url,entry);
+        return entry;
+      }
+      lastError=new Error('HTTP '+response.status);
+    }catch(error){
+      lastError=error;
+    }
+    if(attempt<3) await new Promise(resolve=>setTimeout(resolve,400*attempt));
+  }
+  const entry={ok:false,transient:true,error:String(lastError||'transient failure')};
+  externalImageCache.set(url,entry);
+  externalTransientFailures.add(url);
+  console.warn('Warning: external GitHub image transiently unavailable in CI ('+url+'): '+entry.error);
+  return entry;
+}
+async function installExternalImageRoute(context){
+  await context.route(/^https:\/\/(?:raw\.githubusercontent\.com|github\.com)\//,async route=>{
+    const url=route.request().url();
+    const result=await fetchExternalAssetWithRetry(url);
+    if(result.ok){
+      await route.fulfill({status:200,contentType:result.contentType,body:result.body});
+      return;
+    }
+    if(result.transient){
+      await route.fulfill({status:200,contentType:'image/svg+xml; charset=utf-8',body:FALLBACK_SVG});
+      return;
+    }
+    await route.fulfill({status:result.status||404,contentType:'text/plain',body:'Not found'});
+  });
+}
 try{
   let ready=false;
   for(let i=0;i<60;i++){
@@ -39,6 +85,7 @@ try{
     for(const theme of themes){
       for(const viewport of viewports){
         const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
+        await installExternalImageRoute(context);
         await context.addCookies([{name:'portfolio-locale',value:locale,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
         await context.addInitScript(value=>localStorage.setItem('mghal:theme',value),theme);
         for(const [key,path] of routes){
@@ -69,9 +116,10 @@ try{
             :{navy:'#0F2958',blue:'#1E3A8A',gold:'#E5850A'};
           assert.deepEqual(metrics.brandTokens,expectedBrandTokens,
             locale+'/'+theme+'/'+viewport.id+' '+path+' computed brand token mismatch: '+JSON.stringify(metrics.brandTokens));
-          const brokenImages=await page.evaluate(()=>Array.from(document.images)
+          const brokenImages=(await page.evaluate(()=>Array.from(document.images)
             .filter(image=>image.complete&&image.naturalWidth===0)
-            .map(image=>({src:image.currentSrc||image.src,alt:image.alt})));
+            .map(image=>({src:image.currentSrc||image.src,alt:image.alt}))))
+            .filter(image=>!externalTransientFailures.has(image.src));
           assert.deepEqual(brokenImages,[],locale+'/'+theme+'/'+viewport.id+' '+path+' contains broken images: '+JSON.stringify(brokenImages));
           if(path==='/contact' && viewport.id==='375x812'){
             const contactForm=page.locator('form.contact-form');
