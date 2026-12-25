@@ -35,15 +35,28 @@ jobs:
         run: |
           for attempt in $(seq 1 30); do
             status=$(curl -sS -o /tmp/mghal-sitemap.xml -w '%{http_code}' "$SITE_ORIGIN/sitemap.xml" || true)
-            count=$(grep -c '<loc>' /tmp/mghal-sitemap.xml 2>/dev/null || true)
-            if [ "$status" = "200" ] && [ "$count" = "113" ]; then
-              echo "Production sitemap is live with $count URL locations."
+            if [ "$status" = "200" ] && node -e '
+              const fs = require("node:fs");
+              const xml = fs.readFileSync("/tmp/mghal-sitemap.xml", "utf8");
+              if (!xml.startsWith("<?xml") || !xml.includes("</urlset>")) process.exit(1);
+              const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+              if (urls.length < 113 || new Set(urls).size !== urls.length) process.exit(1);
+              const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+              for (const block of blocks) {
+                const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1] || "";
+                if (new URL(loc).pathname.startsWith("/certificates/")) continue;
+                const langs = new Set([...block.matchAll(/<xhtml:link\b[^>]*hreflang="([^"]+)"/g)].map((m) => m[1]));
+                if (!langs.has("ar") || !langs.has("en") || !langs.has("x-default")) process.exit(1);
+              }
+              console.log("Production sitemap is live with " + urls.length + " valid unique URLs and hreflang alternates.");
+            '; then
               exit 0
             fi
+            count=$(grep -c '<loc>' /tmp/mghal-sitemap.xml 2>/dev/null || true)
             echo "Waiting for Production deployment: HTTP=$status URLs=$count (attempt $attempt/30)"
             sleep 10
           done
-          echo "Production did not publish the expected 113-URL sitemap within five minutes."
+          echo "Production did not publish a valid >=113-URL sitemap within five minutes."
           exit 1
 
       - name: Verify official Production deployment

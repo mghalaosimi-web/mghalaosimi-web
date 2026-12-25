@@ -7,9 +7,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests --max-warnings=0 && npm run lint:frontend",
     "test": "vitest run && node --test node/tests/contact-api.node-test.mjs node/tests/admin-origin-cors.node-test.mjs node/tests/admin-rbac.node-test.mjs",
-    "build": "node --check api-handler.mjs && node --check admin-records.mjs && node --check admin-media.mjs && node --check admin-reports.mjs && node --check node/server.mjs && node --check node/postgres-adapter.mjs",
+    "build": "node --check api-handler.mjs && node --check public-endpoints.mjs && node --check admin-records.mjs && node --check admin-media.mjs && node --check admin-reports.mjs && node --check node/server.mjs && node --check node/postgres-adapter.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:production",
-    "check:production": "node --check api-handler.mjs && node --check admin-records.mjs && node --check admin-media.mjs && node --check admin-reports.mjs && node --check ../lib/mghal-api-runtime.mjs && node --check ../public/assets/social-engagement.js && node --check ../public/assets/visitor-tracking.js",
+    "check:production": "node --check api-handler.mjs && node --check public-endpoints.mjs && node --check admin-records.mjs && node --check admin-media.mjs && node --check admin-reports.mjs && node --check ../lib/mghal-api-runtime.mjs && node --check ../lib/public-invalidation.mjs && node --check ../public/assets/social-engagement.js && node --check ../public/assets/visitor-tracking.js",
     "lint:frontend": "cd .. && ./mghal-backend/node_modules/.bin/eslint --config ./mghal-backend/eslint.frontend.config.js ./app/components/SiteHeader.tsx './app/api/[...path]/route.ts' ./lib/mghal-api-runtime.mjs ./public/assets/social-engagement.js --max-warnings=0"
   },
   "dependencies": {
