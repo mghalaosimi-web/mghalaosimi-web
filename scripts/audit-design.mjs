@@ -40,7 +40,7 @@ const tokens = {
   "--mghal-light-bg": "#FFFFFF",
   "--mghal-light-surface": "#F3F5F7",
   "--mghal-light-text": "#202B38",
-  "--mghal-light-muted": "#64748B",
+  "--mghal-light-muted": "#475569",
   "--mghal-light-border": "#DCE2E8",
 };
 for (const [name, value] of Object.entries(tokens)) {
