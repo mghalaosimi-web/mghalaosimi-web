@@ -251,18 +251,35 @@ html[data-mghal-theme="light"] .projects-v2 .p2-organization-index-card{backgrou
 .p2-project-card:hover .p2-card-visual img{transform:scale(1.02)}
 .p2-featured-visual{aspect-ratio:16/9;background:#070d19}
 .p2-featured-visual img{width:100%;height:100%;object-fit:cover}
+.projects-v2 .p2-featured-visual b{display:none}
 .p2-readme-doc{margin:28px 0;padding:clamp(18px,3vw,28px);border:1px solid rgba(183,155,104,.28);border-radius:14px;background:var(--mghal-color-surface)}
 .p2-readme-doc-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid rgba(183,155,104,.2)}
 .p2-readme-doc-head span{display:inline-block;padding:3px 9px;border-radius:6px;background:rgba(212,175,55,.14);color:var(--mghal-color-gold);font:700 11px ui-monospace,monospace}
 .p2-readme-doc-head h3{margin:6px 0 0;font-size:19px;color:var(--mghal-color-text)}
 .p2-readme-doc-head a{padding:8px 14px;border:1px solid rgba(212,175,55,.45);border-radius:8px;color:var(--mghal-color-text);font-size:12px;font-weight:700;text-decoration:none}
-.p2-readme-doc-body{display:grid;gap:12px;font-size:13px;line-height:1.85;color:var(--mghal-color-muted)}
-.p2-readme-doc-body h2,.p2-readme-doc-body h3,.p2-readme-doc-body h4{margin:12px 0 2px;color:var(--mghal-color-text);line-height:1.4}
-.p2-readme-doc-body h2{font-size:18px}.p2-readme-doc-body h3{font-size:16px}.p2-readme-doc-body h4{font-size:14px}
+.p2-readme-doc-body{display:grid;gap:14px;font-size:13px;line-height:1.85;color:var(--mghal-color-muted)}
+.p2-readme-doc-body h2,.p2-readme-doc-body h3,.p2-readme-doc-body h4{margin:16px 0 4px;color:var(--mghal-color-text);line-height:1.4;padding-bottom:6px;border-bottom:1px solid rgba(183,155,104,.14)}
+.p2-readme-doc-body h2{font-size:19px}.p2-readme-doc-body h3{font-size:16px}.p2-readme-doc-body h4{font-size:14px;border-bottom:0}
 .p2-readme-doc-body p{margin:0;white-space:pre-line}
-.p2-readme-doc-body ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
-.p2-readme-doc-body hr{border:0;border-top:1px solid rgba(183,155,104,.18);margin:8px 0}
-.p2-readme-code{margin:4px 0;padding:14px;border-radius:10px;border:1px solid rgba(183,155,104,.22);background:#070d19;color:#e2e8f0;font:12px/1.65 ui-monospace,monospace;overflow-x:auto}
+.p2-readme-doc-body a{color:var(--mghal-color-gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.p2-readme-doc-body strong{color:var(--mghal-color-text)}
+.p2-readme-doc-body ul,.p2-readme-ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.p2-readme-doc-body hr{border:0;border-top:1px solid rgba(183,155,104,.22);margin:10px 0}
+.p2-readme-inline-code{padding:2px 6px;border-radius:5px;border:1px solid rgba(183,155,104,.24);background:rgba(15,41,88,.35);color:#f8fafc;font:12px ui-monospace,monospace}
+.p2-readme-inline-img{max-width:100%;height:auto;border-radius:8px;vertical-align:middle;margin:4px 0}
+.p2-readme-quote{margin:4px 0;padding:10px 14px;border-inline-start:3px solid #D4AF37;border-radius:0 8px 8px 0;background:rgba(212,175,55,.07);color:var(--mghal-color-text);white-space:pre-line}
+.p2-readme-code-wrap,.p2-readme-diagram{margin:4px 0;border-radius:10px;border:1px solid rgba(183,155,104,.26);overflow:hidden;background:#070d19}
+.p2-readme-diagram{border-color:rgba(212,175,55,.45)}
+.p2-readme-code-label{padding:6px 12px;background:rgba(212,175,55,.12);color:#D4AF37;font:700 10px ui-monospace,monospace;letter-spacing:.1em;border-bottom:1px solid rgba(183,155,104,.18)}
+.p2-readme-code{margin:0;padding:14px;background:transparent;color:#e2e8f0;font:12px/1.65 ui-monospace,monospace;overflow-x:auto}
+.p2-readme-table-wrap{width:100%;overflow-x:auto;border:1px solid rgba(183,155,104,.26);border-radius:10px}
+.p2-readme-table{width:100%;border-collapse:collapse;font-size:12px;text-align:start}
+.p2-readme-table th{padding:10px 12px;background:rgba(15,41,88,.65);color:#fff;font-weight:700;border-bottom:1px solid rgba(212,175,55,.3);white-space:nowrap}
+.p2-readme-table td{padding:9px 12px;border-bottom:1px solid rgba(183,155,104,.14);color:var(--mghal-color-text);vertical-align:top}
+.p2-readme-table tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
 html[data-mghal-theme="light"] .p2-readme-doc{background:#fff;border-color:#DCE2E8}
-html[data-mghal-theme="light"] .p2-readme-doc-head span{color:#854400}
+html[data-mghal-theme="light"] .p2-readme-doc-head span,html[data-mghal-theme="light"] .p2-readme-doc-body a{color:#854400}
 html[data-mghal-theme="light"] .p2-readme-doc-body{color:#334155}
+html[data-mghal-theme="light"] .p2-readme-inline-code{background:#F1F5F9;color:#0F2958;border-color:#CBD5E1}
+html[data-mghal-theme="light"] .p2-readme-table th{background:#0F2958;color:#fff}
+html[data-mghal-theme="light"] .p2-readme-table tbody tr:nth-child(even){background:#F8FAFC}
