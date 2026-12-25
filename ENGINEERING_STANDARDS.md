@@ -1,5 +1,7 @@
 # M.GH.AL Web Engineering Standards
 
+> **HISTORICAL SNAPSHOT — SUPERSEDED (2026-10-31):** Retained for audit history only. The static-HTML-only and Render-staging assumptions below are superseded by [`M.GH.AL_MASTER_ENGINEERING_ROADMAP.md`](M.GH.AL_MASTER_ENGINEERING_ROADMAP.md) (v2.0.0, Next.js App Router + Vercel + Neon PostgreSQL) and [`docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md`](docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md).
+
 **Status:** Adopted baseline for the modernization program  
 **Date:** 2026-10-31  
 **Scope:** Public bilingual static website and its build/quality tooling
