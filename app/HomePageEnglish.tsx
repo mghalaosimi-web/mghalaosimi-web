@@ -70,10 +70,12 @@ export default function HomePageEnglish(){
    <div className="hv-section-top"><span>02 / SELECTED WORK</span><span>ENGINEERING ARCHIVE</span></div>
    <div className="hv-section-intro"><div><p className="hv-kicker">BUILT WITH INTENT</p><h2 id="work-title">From concept<br/><em>to implementation.</em></h2></div><div className="hv-work-aside"><p>A selection of personal and academic projects. Each project has a defined scope, role, and supporting documentation.</p><Link href="/en/projects">Browse all projects <ArrowUpRight size={16}/></Link></div></div>
    <div className="hv-project-grid">{featured.map((project,index)=><div className="home-project-card" data-project-slug={project.slug} key={project.slug}><Link href={'/en/projects/'+project.slug} className={'hv-project-card hv-project-'+(index+1)}>
-    <div className="hv-project-top"><span>0{index+1} / FEATURED</span><ArrowUpRight size={18}/></div>
-    <div className="hv-project-art"><div className="hv-art-academic"><Layers3 size={48}/><span>{project.name}</span><small>{project.stack.slice(0,3).join(' · ')}</small></div></div>
-    <div className="hv-project-copy"><span className="hv-project-label">{'Project record'}</span><h3>{project.name}</h3><small className="hv-project-status">{project.statusEn}</small><p>{project.summaryEn}</p></div>
-    <div className="hv-project-bottom"><span>{project.stack.slice(0,3).join(' / ')}</span><b>EXPLORE <ArrowUpRight size={14}/></b></div>
+    <div className="hv-project-art"><img src={`/assets/projects/unified/${project.slug}.svg`} alt={project.name} loading="lazy"/></div>
+    <div className="hv-project-content">
+     <div className="hv-project-top"><span>0{index+1} / FEATURED</span><ArrowUpRight size={18}/></div>
+     <div className="hv-project-copy"><span className="hv-project-label">{'Project record'}</span><h3>{project.name}</h3><small className="hv-project-status">{project.statusEn}</small><p>{project.summaryEn}</p></div>
+     <div className="hv-project-bottom"><span>{project.stack.slice(0,3).join(' / ')}</span><b>EXPLORE <ArrowUpRight size={14}/></b></div>
+    </div>
    </Link></div>)}</div>
   </section>
 
