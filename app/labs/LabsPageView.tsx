@@ -1,3 +1,4 @@
+import './labs-explorer.css';
 import type { Metadata } from 'next';
 import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import LabsExplorer from './LabsExplorer';

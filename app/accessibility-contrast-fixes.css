@@ -124,3 +124,10 @@ html[data-mghal-theme="light"] .mghal-mobile-bottom-nav-item {
   color: #475569 !important;
 }
 
+
+/* Ensure eyebrow label achieves WCAG 2.2 AA (>=4.5:1) on light canvas/surfaces */
+html[data-mghal-theme="light"] .mghal-eyebrow,
+html[data-mghal-theme="light"] .mghal-archive .mghal-eyebrow {
+  color: #9a3412;
+}
+
