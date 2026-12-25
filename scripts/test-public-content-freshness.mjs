@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read=(path)=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const diaries=read('app/diaries/page.tsx');
+const diaries=read('app/diaries/DiariesPageView.tsx');
 const diaryDetail=read('app/diaries/DiaryDetail.tsx');
-const posts=read('app/posts/page.tsx');
-const postDetail=read('app/posts/[slug]/page.tsx');
+const posts=read('app/posts/PostsPageView.tsx');
+const postDetail=read('app/posts/PostDetailView.tsx');
 const runtime=read('lib/mghal-api-runtime.mjs');
 const dataLayer=read('lib/public-data/articles.server.ts');
 const api=read('mghal-backend/api-handler.mjs');
 const policy=read('docs/PUBLIC_CONTENT_FRESHNESS_POLICY.md');
 
-assert.ok(diaries.includes('export const dynamic = "force-dynamic"'),'Diary archive must remain request-time dynamic.');
-assert.ok(posts.includes('export const dynamic = "force-dynamic"'),'Posts archive must remain request-time dynamic.');
+const diariesArRoute=read('app/(ar)/diaries/page.tsx');
+const diariesEnRoute=read('app/en/diaries/page.tsx');
+const postsArRoute=read('app/(ar)/posts/page.tsx');
+const postsEnRoute=read('app/en/posts/page.tsx');
+assert.ok(diariesArRoute.includes('export const revalidate = 300')&&diariesEnRoute.includes('export const revalidate = 300'),'Diary archive routes must use Static-First revalidate=300.');
+assert.ok(postsArRoute.includes('export const revalidate = 300')&&postsEnRoute.includes('export const revalidate = 300'),'Posts archive routes must use Static-First revalidate=300.');
+assert.ok(!diariesArRoute.includes('force-dynamic')&&!postsArRoute.includes('force-dynamic'),'Diary/Posts archive routes must not opt back into force-dynamic.');
+assert.ok(diaries.includes('listPublicDiaries')&&posts.includes('listPublicArticles'),'Archive views must use the shared public data facade.');
 assert.ok(runtime.includes('export async function getDailyPosts(limit = 20)'),'Legacy diary feed helper must remain available.');
 assert.ok(dataLayer.includes('listPublicDiaries(50)') || dataLayer.includes('listPublicDiaries'),'Diary archive must use the shared public data cache.');
 assert.ok(runtime.includes('Math.max(1, Math.min(50, Math.trunc(Number(limit))))'),'Diary list limit must be clamped to 1..50.');

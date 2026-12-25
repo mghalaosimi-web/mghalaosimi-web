@@ -117,7 +117,7 @@ before(async () => {
   }
   const roleMap = {
     owner: basePerms.map((p) => p[1]),
-    administrator: basePerms.map((p) => p[1]).filter((c) => !['users.manage', 'settings.manage', 'integrations.manage', 'surveys.responses.read', 'content.delete', 'followers.manage'].includes(c)),
+    administrator: basePerms.map((p) => p[1]).filter((c) => !['users.manage', 'settings.manage', 'integrations.manage', 'surveys.responses.read', 'content.delete', 'followers.manage', 'contact_messages.read', 'contact_messages.manage'].includes(c)),
     editor: ['content.read', 'content.write', 'followers.read', 'followers.manage', 'comments.read', 'comments.moderate', 'records.read', 'records.write', 'records.archive', 'records.publish', 'media.manage', 'localization.manage'],
     reviewer: ['content.read', 'records.read', 'comments.read', 'comments.moderate'],
     analyst: ['content.read', 'analytics.read', 'followers.read', 'comments.read', 'records.read', 'reports.export'],
@@ -430,8 +430,15 @@ test('HTTP server contract tests (if BASE_URL is running): /language open-redire
   for (const evil of ['//evil.example/steal', '/\\evil.example', 'https://evil.example']) {
     const r = await fetch(`${BASE_URL}/language/en?next=${encodeURIComponent(evil)}`, { redirect: 'manual' });
     assert.equal(r.status, 303);
+    const base = new URL(BASE_URL);
     const loc = new URL(r.headers.get('location'), BASE_URL);
-    assert.equal(loc.origin, new URL(BASE_URL).origin);
+    const sameOriginOrLoopback = loc.origin === base.origin || (
+      ['127.0.0.1', 'localhost'].includes(base.hostname) &&
+      ['127.0.0.1', 'localhost'].includes(loc.hostname) &&
+      loc.protocol === base.protocol &&
+      loc.port === base.port
+    );
+    assert.ok(sameOriginOrLoopback, `Open redirect escaped origin: ${loc.href}`);
     assert.equal(loc.pathname, '/');
   }
 

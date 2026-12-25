@@ -5,16 +5,16 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(resolve(root, path), "utf8");
-const layout = read("app/layout.tsx");
+const layout = read("app/components/PublicDocument.tsx");
 const inventory = read("docs/PUBLIC_CSS_CASCADE_INVENTORY.md");
 
 const expectedImports = [
-  "./globals.css",
-  "./mghal-portfolio.css",
-  "./certificates/certificate-ui.css",
-  "./site-experience-v1.css",
-  "./ecosystem-redesign.css",
-  "./accessibility-contrast-fixes.css",
+  "../globals.css",
+  "../mghal-portfolio.css",
+  "../certificates/certificate-ui.css",
+  "../site-experience-v1.css",
+  "../ecosystem-redesign.css",
+  "../accessibility-contrast-fixes.css",
 ];
 const actualImports = [...layout.matchAll(/^import\s+['"]([^'"]+\.css)['"];?$/gm)].map((match) => match[1]);
 assert.deepEqual(actualImports, expectedImports, "Root stylesheet import order must match the documented cascade contract");
@@ -23,7 +23,7 @@ const linkedStyles = [...layout.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]
 assert.deepEqual(linkedStyles, ["/assets/design-tokens.css", "/assets/social-engagement.css"], "Linked public stylesheets must retain the documented order");
 
 const localStyles = [
-  ...expectedImports.map((path) => resolve(root, "app", path.replace(/^\.\//, ""))),
+  ...expectedImports.map((path) => resolve(root, "app/components", path)),
   ...linkedStyles.map((path) => resolve(root, "public", path.replace(/^\//, ""))),
 ];
 for (const path of localStyles) assert.ok(existsSync(path), "Root stylesheet is missing: " + path);

@@ -90,7 +90,7 @@ assertFocusBehavior(enExisting);
 const credentialsPage = readFileSync(new URL("../app/credentials/CredentialsCenter.tsx", import.meta.url), "utf8");
 const credentialData = readFileSync(new URL("../lib/credentials-data.ts", import.meta.url), "utf8");
 const searchComponent = readFileSync(new URL("../app/components/SiteSearch.tsx", import.meta.url), "utf8");
-const galleryPage = readFileSync(new URL("../app/photos/page.tsx", import.meta.url), "utf8");
+const galleryPage = readFileSync(new URL("../app/photos/PhotosPageView.tsx", import.meta.url), "utf8");
 const socialStyles = readFileSync(new URL("../public/assets/social-engagement.css", import.meta.url), "utf8");
 
 assert.ok(
@@ -111,11 +111,11 @@ assert.ok(
   "The visual keyboard shortcut must not be appended to the search button accessible name.",
 );
 assert.ok(
-  galleryPage.includes("color: 'var(--mghal-dark-text, #EEE9DF)'"),
+  galleryPage.includes("color: 'var(--mghal-color-text, #EEE9DF)'"),
   "Gallery headings must inherit a light, readable color on the dark shell.",
 );
 assert.ok(
-  galleryPage.includes("color: '#BCA477'"),
+  galleryPage.includes("color: 'var(--mghal-color-focus, #D4AF37)'"),
   "Gallery home navigation link must use a readable light accent.",
 );
 assert.ok(
@@ -141,7 +141,7 @@ function contrastRatio(foreground, background) {
 assert.ok(contrastRatio("#B69A62", "#111B26") >= 4.5, "Dark social eyebrow accent must meet WCAG AA.");
 assert.ok(contrastRatio("#9BBCE0", "#172431") >= 4.5, "Dark reaction button text must meet WCAG AA.");
 assert.ok(contrastRatio("#EEE9DF", "#0B1117") >= 4.5, "Dark gallery heading text must meet WCAG AA.");
-assert.ok(contrastRatio("#BCA477", "#0B1117") >= 4.5, "Dark gallery link text must meet WCAG AA.");
+assert.ok(contrastRatio("#D4AF37", "#0B1117") >= 4.5, "Dark gallery link text must meet WCAG AA.");
 
 
 const siteHeader = readFileSync(new URL("../app/components/SiteHeader.tsx", import.meta.url), "utf8");
@@ -150,10 +150,9 @@ assert.ok(
   siteHeader.includes("pathname.startsWith('/en/') ? pathname.slice(3) : pathname;"),
   "English route prefixes must be stripped before building the destination for either language switch.",
 );
-assert.equal(
-  (siteHeader.match(/encodeURIComponent\(localePathname\)/g) ?? []).length,
-  2,
-  "Both AR and EN toggles must use the normalized locale destination.",
+assert.ok(
+  siteHeader.includes("encodeURIComponent(arDestination)") && siteHeader.includes("encodeURIComponent(enDestination)"),
+  "Both AR and EN toggles must use their explicit localized destinations.",
 );
 function normalizeLocalePath(pathname) {
   return pathname === "/en" || pathname === "/en/" ? "/" : pathname.startsWith("/en/") ? pathname.slice(3) : pathname;

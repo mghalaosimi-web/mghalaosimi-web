@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const layout = read('../app/layout.tsx');
+const layout = read('../app/components/PublicDocument.tsx');
 const experience = read('../app/components/SiteExperience.tsx');
 const engagement = read('../public/assets/social-engagement.js');
 const tracking = read('../public/assets/visitor-tracking.js');
 const legacyArabicHome = read('../public/index.html');
 const legacyEnglishHome = read('../public/en/index.html');
-const nextHome = read('../app/page.tsx');
+const nextHome = read('../app/HomePageArabic.tsx');
 const nextHomeEn = read('../app/HomePageEnglish.tsx');
 const mobileNav = read('../app/components/MobileBottomNav.tsx');
 const portfolioStyles = read('../app/mghal-portfolio.css');
@@ -17,11 +17,11 @@ const storyRail = read('../app/diaries/StoryRail.tsx');
 
 // React must own a stable, empty mount point; legacy scripts must not be injected
 // by Next Script during the initial server render.
-assert.ok(layout.includes('<SiteExperience/>'), 'The post-hydration experience component must be mounted.');
+assert.ok(/<SiteExperience\s*\/>/.test(layout), 'The post-hydration experience component must be mounted.');
 assert.ok(layout.includes('id="mghal-engagement-slot"'), 'A stable engagement mount point must exist.');
 assert.ok(layout.includes('suppressHydrationWarning'), 'The externally populated mount point must suppress expected hydration noise.');
 assert.ok(layout.includes('pb-20 md:pb-0'), 'Main page content must clear the fixed mobile navigation.');
-assert.ok(layout.includes('<MobileBottomNav isEn={isEn}/>'), 'The fixed mobile navigation must be mounted in the global layout.');
+assert.ok(/<MobileBottomNav isEn=\{isEn\}\s*\/>/.test(layout), 'The fixed mobile navigation must be mounted in the global layout.');
 for (const href of ['/', '/diaries', '/posts', '/photos', '/contact']) {
   assert.ok(mobileNav.includes("href: '" + href + "'"), 'Mobile navigation must include required destination ' + href + '.');
 }
@@ -33,7 +33,7 @@ assert.ok(portfolioStyles.includes('@media(min-width:768px){.mghal-mobile-bottom
 assert.ok(portfolioStyles.includes('html[data-mghal-theme=light] .mghal-mobile-bottom-nav-item[aria-current=page]{color:#0F2958') && portfolioStyles.includes('.mghal-mobile-bottom-nav-item[aria-current=page]{color:#D4AF37'), 'Active navigation colors must adapt to dark and light themes.');
 assert.ok(!layout.includes('visitor-tracking.js') && !layout.includes('social-engagement.js'),
   'Legacy engagement scripts must not be injected from the server-rendered root layout.');
-assert.ok(layout.includes('<Script src="/assets/theme-bootstrap.js" strategy="beforeInteractive"/>'),
+assert.ok(/<Script src="\/assets\/theme-bootstrap\.js" strategy="beforeInteractive"\s*\/>/.test(layout),
   'The lightweight theme bootstrap must remain beforeInteractive.');
 
 // Script loading must happen after hydration, only once, and in dependency order.

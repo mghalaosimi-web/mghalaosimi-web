@@ -2,26 +2,26 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read=(path)=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const contract=read('docs/PUBLIC_PAGE_TEMPLATE_MAP.md');
-const layout=read('app/layout.tsx');
+const layout=read('app/components/PublicDocument.tsx');
 const routes=[
- ['app/page.tsx','homepage'],
- ['app/about/page.tsx','profile'],
- ['app/skills/page.tsx','skills'],
- ['app/projects/page.tsx','projects'],
- ['app/projects/[slug]/page.tsx','project detail'],
- ['app/labs/page.tsx','labs'],
- ['app/research/page.tsx','research'],
- ['app/posts/page.tsx','posts'],
- ['app/posts/[slug]/page.tsx','post detail'],
- ['app/diaries/page.tsx','diaries'],
- ['app/diaries/[slug]/page.tsx','diary detail'],
- ['app/credentials/page.tsx','credentials'],
- ['app/credentials/[slug]/page.tsx','credential detail'],
- ['app/photos/page.tsx','photos'],
- ['app/contact/page.tsx','contact'],
- ['app/organizations/page.tsx','organizations'],
- ['app/institutions/page.tsx','institutions'],
- ['app/edunivora/page.tsx','independent initiative'],
+ ['app/HomePageArabic.tsx','homepage'],
+ ['app/about/AboutPageView.tsx','profile'],
+ ['app/skills/SkillsPageView.tsx','skills'],
+ ['app/projects/ProjectsPageView.tsx','projects'],
+ ['app/projects/[slug]/ProjectDetailView.tsx','project detail'],
+ ['app/labs/LabsPageView.tsx','labs'],
+ ['app/research/ResearchPageView.tsx','research'],
+ ['app/posts/PostsPageView.tsx','posts'],
+ ['app/posts/PostDetailView.tsx','post detail'],
+ ['app/diaries/DiariesPageView.tsx','diaries'],
+ ['app/(ar)/diaries/[slug]/page.tsx','diary detail'],
+ ['app/credentials/CredentialsPageView.tsx','credentials'],
+ ['app/credentials/CredentialDetailView.tsx','credential detail'],
+ ['app/photos/PhotosPageView.tsx','photos'],
+ ['app/contact/ContactPageView.tsx','contact'],
+ ['app/organizations/OrganizationsPageView.tsx','organizations'],
+ ['app/institutions/InstitutionsPageView.tsx','institutions'],
+ ['app/edunivora/EduNivoraPageView.tsx','independent initiative'],
 ];
 for(const [path,label] of routes){const source=read(path);assert.ok(source.includes('export default'),label+' must have a route composition owner');}
 for(const section of ['## Shared shell','## Exceptions and rules','Project detail','Publication archive/detail','Credential archive/detail','Institutions / independent initiative'])assert.ok(contract.includes(section),'Missing template map section '+section);

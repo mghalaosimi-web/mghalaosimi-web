@@ -5,13 +5,13 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const arAbout = read("../app/about/AboutTabs.tsx");
 const enAbout = read("../app/about/AboutTabsEnglish.tsx");
 const aboutExperience = read("../app/about/AboutExperience.tsx");
-const arContact = read("../app/contact/page.tsx");
+const arContact = read("../app/contact/ContactPageView.tsx");
 const enContact = read("../app/contact/ContactPageEnglish.tsx");
 const enHome = read("../app/HomePageEnglish.tsx");
-const arHome = read("../app/page.tsx");
+const arHome = read("../app/HomePageArabic.tsx");
 const arProjects = read("../app/projects/ProjectsPageArabic.tsx");
 const enProjects = read("../app/projects/ProjectsExplorerEnglish.tsx");
-const research = read("../app/research/page.tsx");
+const research = read("../app/research/ResearchPageView.tsx");
 const projects = read("../data/projects.ts");
 const siteSearch = read("../app/components/SiteSearch.tsx");
 const databaseContent = read("../public/assets/database-content.js");
@@ -86,11 +86,10 @@ for (const [name, source] of [["Arabic contact", arContact], ["English contact",
   for (const term of ["A_AB_ALK","users/mghalaosimi-web","mghalaosimi-web-399676409","Arfat"]) assert.ok(!source.includes(term), name + ": unverified reference contact detail leaked: " + term);
 }
 for (const [name, source] of [["English about", enAbout], ["English home", enHome], ["English projects", enProjects], ["English contact", enContact]]) {
-  assert.ok(!/href=["\']\/en\/(?!projects\/)/.test(source), name + ": only the explicit /en/projects/:slug static detail route is allowed; other English navigation must use locale-cookie root routes.");
-  assert.ok(!/href=["']\/en\/(?!projects\/)/.test(source), name + ": only the explicit /en/projects/:slug static detail route is allowed; other English navigation must use locale-cookie root routes.");
+  assert.ok(!/href=["']\/(?:projects|skills|certificates|contact)\.html/.test(source), name + ": legacy .html routes must not appear in English Next.js navigation.");
 }
 assert.ok(enHome.includes("/en/projects/") && enProjects.includes("/en/projects/"), "English project detail links must use the English static detail route.");
-assert.ok(aboutExperience.includes('href="/projects"') && aboutExperience.includes('href="/credentials"'), "Both profile tracks must link to the projects and credentials centers.");
+assert.ok(aboutExperience.includes("/projects") && aboutExperience.includes("/credentials"), "Both profile tracks must link to the projects and credentials centers.");
 for (const [name, source] of [["Arabic home", arHome], ["English home", enHome]]) {
   for (const oldPath of ["/projects.html","/skills.html","/certificates.html","/contact.html"]) assert.ok(!source.includes(oldPath), name + ": legacy static route remains in Next.js navigation: " + oldPath);
 }

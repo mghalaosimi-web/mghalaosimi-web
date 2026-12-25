@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 const legacyPages = ["../public/certificates.html", "../public/en/certificates.html"];
 const source = readFileSync(new URL("../lib/credentials-data.ts", import.meta.url), "utf8");
-const route = readFileSync(new URL("../app/credentials/page.tsx", import.meta.url), "utf8");
+const route = readFileSync(new URL("../app/credentials/CredentialsPageView.tsx", import.meta.url), "utf8");
 const wallet = readFileSync(new URL("../lib/credly-skills-wallet.ts", import.meta.url), "utf8");
 const center = readFileSync(new URL("../app/credentials/CredentialsCenter.tsx", import.meta.url), "utf8");
 const ids = [...source.matchAll(/\{id:'([^']+)'/g)].map((match) => match[1]);

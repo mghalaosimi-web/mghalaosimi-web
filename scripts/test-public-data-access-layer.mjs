@@ -5,9 +5,9 @@ import test from "node:test";
 const [layer, runtime, archive, detail, diaryArchive, diaryDetail, homeDiarySections, publishedResearch, packageJson] = await Promise.all([
   readFile(new URL("../lib/public-data/articles.server.ts", import.meta.url), "utf8"),
   readFile(new URL("../lib/mghal-api-runtime.mjs", import.meta.url), "utf8"),
-  readFile(new URL("../app/posts/page.tsx", import.meta.url), "utf8"),
-  readFile(new URL("../app/posts/[slug]/page.tsx", import.meta.url), "utf8"),
-  readFile(new URL("../app/diaries/page.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/posts/PostsPageView.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/posts/PostDetailView.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../app/diaries/DiariesPageView.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/diaries/DiaryDetail.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/diaries/HomeDiarySections.tsx", import.meta.url), "utf8"),
   readFile(new URL("../app/research/PublishedResearch.tsx", import.meta.url), "utf8"),

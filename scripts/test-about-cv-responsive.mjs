@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const page = read("../app/about/page.tsx");
+const page = read("../app/about/AboutPageView.tsx");
 const about = read("../app/about/AboutExperience.tsx");
 const header = read("../app/components/SiteHeader.tsx");
 const mobileNav = read("../app/components/MobileBottomNav.tsx");
@@ -18,8 +18,8 @@ assert.equal(header.split("{ href: ").length - 1, 10, "SiteHeader must expose ex
 assert.ok(header.includes("ar: 'الرئيسية'") && header.includes("en: 'Home'"), "SiteHeader must retain localized home labels");
 assert.ok(!header.includes("href: '/contact'"), "Contact belongs in the bottom navigation, not the ten-item header");
 assert.ok(mobileNav.includes("href: '/contact'"), "Contact must remain discoverable in the bottom navigation");
-assert.match(page, /searchParams\?:Promise<\{track\?:string\}>/, "About route must accept the shareable track query");
-assert.match(page, /params\.track==='journey'\?'personal':'professional'/, "track=journey must server-render the personal journey");
+assert.match(page, /searchParams\?:\s*Promise<\{\s*track\?:\s*string\s*\}>/, "About route must accept the shareable track query");
+assert.match(page, /params\.track\s*===\s*'journey'\s*\?\s*'personal'\s*:\s*'professional'/, "track=journey must server-render the personal journey");
 assert.match(about, /initialTrack:Track/, "About component must accept the server-selected track");
 assert.match(about, /<main id="main" className="content-page ab2"/, "About must expose the shared main landmark for skip links and mobile page navigation.");
 assert.ok(header.includes("router.push(isEn ? (swipeLinks[nextIndex].href === '/' ? '/en' : '/en' + swipeLinks[nextIndex].href) : swipeLinks[nextIndex].href);"), "English page swipes must navigate through explicit locale-prefixed routes to avoid middleware redirect races.");
@@ -41,7 +41,7 @@ assert.match(portfolioCss, /\.ab2-milestone-card time\{direction:ltr;display:inl
 assert.match(portfolioCss, /\.mghal-primary-nav a\{flex:0 0 auto;min-width:max-content/, "Desktop navigation links must retain their full intrinsic width");
 assert.match(portfolioCss, /\.mghal-search-trigger span,\.mghal-search-trigger kbd\{display:none\}/, "Desktop search trigger must be compact to protect navigation width");
 
-assert.match(about, /href=\{isEn\?"\/en\/resume\.html":"\/resume\.html"\}/, "About hero must link to the localized CV");
+assert.match(about, /href=\{isEn\s*\?\s*"\/en\/cv"\s*:\s*"\/cv"\}|href=\{isEn\?"\/en\/resume\.html":"\/resume\.html"\}/, "About hero must link to the localized CV");
 assert.ok(ar.includes('<img class="portrait" src="/profile-gallery/mghal-cultural-portrait-2026.png"'), "Arabic CV must display the current profile portrait");
 assert.ok(en.includes('<img class="portrait" src="/profile-gallery/mghal-cultural-portrait-2026.png"'), "English CV must display the current profile portrait");
 assert.match(ar, /<body class="resume-page">/, "Arabic CV must activate its dedicated print styles");

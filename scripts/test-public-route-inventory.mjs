@@ -33,28 +33,28 @@ assert.deepEqual(declaredBottomLinks, bottomRoutes, "Bottom navigation must cont
 assert.ok(!mobile.includes("حساب الزائر") && !mobile.includes("UserRound"), "The visitor account placeholder must not appear");
 
 const routeFiles = [
-  "../app/page.tsx",
-  "../app/about/page.tsx",
-  "../app/skills/page.tsx",
-  "../app/projects/page.tsx",
-  "../app/projects/[slug]/page.tsx",
-  "../app/research/page.tsx",
-  "../app/contact/page.tsx",
-  "../app/posts/page.tsx",
-  "../app/posts/[slug]/page.tsx",
-  "../app/organizations/page.tsx",
-  "../app/organizations/[slug]/page.tsx",
-  "../app/organizations/edunivora/page.tsx",
-  "../app/edunivora/page.tsx",
-  "../app/institutions/page.tsx",
-  "../app/labs/page.tsx",
-  "../app/credentials/page.tsx",
-  "../app/credentials/[slug]/page.tsx",
-  "../app/certificates/page.tsx",
-  "../app/certificates/[slug]/page.tsx",
-  "../app/photos/page.tsx",
-  "../app/diaries/page.tsx",
-  "../app/diaries/[slug]/page.tsx",
+  "../app/HomePageArabic.tsx",
+  "../app/about/AboutPageView.tsx",
+  "../app/skills/SkillsPageView.tsx",
+  "../app/projects/ProjectsPageView.tsx",
+  "../app/projects/[slug]/ProjectDetailView.tsx",
+  "../app/research/ResearchPageView.tsx",
+  "../app/contact/ContactPageView.tsx",
+  "../app/posts/PostsPageView.tsx",
+  "../app/posts/PostDetailView.tsx",
+  "../app/organizations/OrganizationsPageView.tsx",
+  "../app/organizations/[slug]/OrganizationDetailView.tsx",
+  "../app/(ar)/organizations/edunivora/page.tsx",
+  "../app/edunivora/EduNivoraPageView.tsx",
+  "../app/institutions/InstitutionsPageView.tsx",
+  "../app/labs/LabsPageView.tsx",
+  "../app/credentials/CredentialsPageView.tsx",
+  "../app/credentials/CredentialDetailView.tsx",
+  "../app/(ar)/certificates/page.tsx",
+  "../app/(ar)/certificates/[slug]/page.tsx",
+  "../app/photos/PhotosPageView.tsx",
+  "../app/diaries/DiariesPageView.tsx",
+  "../app/(ar)/diaries/[slug]/page.tsx",
   "../app/en/projects/page.tsx",
   "../app/en/projects/[slug]/page.tsx",
   "../app/en/diaries/[slug]/page.tsx",
@@ -70,8 +70,8 @@ assert.ok(inventory.includes("### Mobile bottom navigation — five destinations
 assert.ok(!inventory.includes("More dropdown"), "The route inventory must not describe a removed More dropdown");
 
 assert.ok(middleware.includes("pathname.startsWith('/en/')"), "English prefixed routes must be handled by locale middleware");
-assert.ok(middleware.includes("NextResponse.rewrite(destination"), "English prefixed routes must rewrite to their shared locale-aware page owner");
-assert.ok(middleware.includes("setEnglishLocale("), "English rewrites must persist the locale cookie for server-rendered content");
+assert.ok(!middleware.includes("NextResponse.rewrite(destination"), "Static-First /en/* routes must serve explicit app/en/* pages instead of rewriting to Arabic pages");
+assert.ok(!middleware.includes("setEnglishLocale("), "Static-First /en/* HTML responses must not emit Set-Cookie");
 assert.equal(resolveLocalizedAlternates("/", "en").canonical, "/en");
 assert.equal(resolveLocalizedAlternates("/certificates", "en").canonical, "/en/credentials");
 assert.equal(resolveLocalizedAlternates("/edunivora", "en").canonical, "/en/edunivora");

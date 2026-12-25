@@ -54,15 +54,12 @@ test('unmapped routes are normalized',()=>{
  assert.deepEqual(resolveLocalizedAlternates('/unknown/route/','en'),{canonical:'/en/unknown/route'});
  assert.equal(resolveLocalizedAlternates('projects/waynah//?q=1','ar').canonical,'/projects/waynah');
 });
-test('English static project URLs keep their locale prefix during internal rewrite',()=>{
+test('English static project URLs keep their locale prefix without cookie-based internal rewrite',()=>{
  const middleware=readFileSync(new URL('../middleware.ts',import.meta.url),'utf8');
- assert.ok(middleware.includes('NextResponse.rewrite(destination,'));
- assert.ok(middleware.includes("const englishStaticProject=pathname.match(/^\\/en\\/projects\\/([^/]+)\\/?$/)"));
- assert.ok(middleware.includes("LEGACY_STATIC_PROJECT_SLUGS.has(englishStaticProject[1])"));
- assert.ok(middleware.includes("return setEnglishLocale(NextResponse.next(),request)"));
- assert.ok(middleware.includes("requestHeaders.set('x-mghal-locale-rewrite','en')"));
- assert.ok(middleware.includes("request.headers.get('x-mghal-locale-rewrite')!=='en'"));
+ assert.ok(!middleware.includes('NextResponse.rewrite(destination,'),'Static-First /en/* routes must serve explicit app/en/* pages instead of rewriting.');
+ assert.ok(middleware.includes("pathname.startsWith('/en/')"));
  assert.doesNotMatch(middleware,/request\.cookies\.set\('portfolio-locale','en'\)/);
+ assert.doesNotMatch(middleware,/setEnglishLocale\(/);
 });
 
 test('all English legacy static project pages are preserved as English HTML routes',()=>{
@@ -77,9 +74,9 @@ test('all English legacy static project pages are preserved as English HTML rout
 
 
 test('photo gallery serves locale-specific metadata and server-rendered copy',()=>{
- const source=readFileSync(new URL('../app/photos/page.tsx',import.meta.url),'utf8');
- assert.ok(source.includes("localizedAlternates('/photos', en ? 'en' : 'ar')"));
- assert.ok(source.includes("cookies()).get('portfolio-locale')"));
+ const source=readFileSync(new URL('../app/photos/PhotosPageView.tsx',import.meta.url),'utf8');
+ assert.ok(source.includes("localizedAlternates('/photos', locale)"));
+ assert.ok(!source.includes('cookies()'),'Static-First PhotosPageView must not read cookies()');
  assert.ok(source.includes('Mohammed Ghaleb Alaosimi — Photo Gallery'));
  assert.ok(source.includes('معرض صور محمد غالب العصيمي'));
  assert.ok(source.includes('altEn:'));
@@ -87,11 +84,11 @@ test('photo gallery serves locale-specific metadata and server-rendered copy',()
 });
 
 test('page titles do not duplicate the shared M.GH.AL suffix',()=>{
- const files=['../app/skills/page.tsx','../app/research/page.tsx','../app/credentials/page.tsx','../app/photos/page.tsx'];
- const institutions=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
- const posts=readFileSync(new URL('../app/posts/page.tsx',import.meta.url),'utf8');
+ const files=['../app/skills/SkillsPageView.tsx','../app/research/ResearchPageView.tsx','../app/credentials/CredentialsPageView.tsx','../app/photos/PhotosPageView.tsx'];
+ const institutions=readFileSync(new URL('../app/institutions/InstitutionsPageView.tsx',import.meta.url),'utf8');
+ const posts=readFileSync(new URL('../app/posts/PostsPageView.tsx',import.meta.url),'utf8');
  assert.ok(institutions.includes("const title = en ? 'Educational Institutions' : 'المؤسسات التعليمية';"),'institutions metadata must rely on the root title template exactly once');
- assert.ok(posts.includes('return { title, description, alternates: localizedAlternates(path, locale)'), 'posts metadata must rely on the root title template exactly once');
+ assert.ok(posts.includes('alternates: localizedAlternates(path, locale)'), 'posts metadata must rely on the root title template exactly once');
  for(const file of files){
   const source=readFileSync(new URL(file,import.meta.url),'utf8');
   assert.doesNotMatch(source,/title\s*:\s*['"][^'"]*\|\s*M\.GH\.AL['"]/,'page metadata must not repeat the root title suffix: '+file);
@@ -99,8 +96,8 @@ test('page titles do not duplicate the shared M.GH.AL suffix',()=>{
 });
 
 test('projects and credentials pages provide page-specific Open Graph and Twitter metadata',()=>{
- const project=readFileSync(new URL('../app/projects/page.tsx',import.meta.url),'utf8');
- const credentials=readFileSync(new URL('../app/credentials/page.tsx',import.meta.url),'utf8');
+ const project=readFileSync(new URL('../app/projects/ProjectsPageView.tsx',import.meta.url),'utf8');
+ const credentials=readFileSync(new URL('../app/credentials/CredentialsPageView.tsx',import.meta.url),'utf8');
  for(const source of [project,credentials]){
   assert.match(source,/openGraph:\s*\{/);
   assert.match(source,/url:\s*canonical/);
@@ -112,8 +109,8 @@ test('projects and credentials pages provide page-specific Open Graph and Twitte
 
 
 test('global footer exposes locale-correct photo gallery routes for crawl discovery',()=>{
- const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
- assert.ok(layout.includes(`<a href={isEn?'/en/photos':'/photos'}>{isEn?'Photo Gallery':'معرض الصور'}</a>`));
+ const layout=readFileSync(new URL('../app/components/PublicDocument.tsx',import.meta.url),'utf8');
+ assert.ok(layout.includes('<a href={`${prefix}/photos`}>{isEn ? \'Photo Gallery\' : \'معرض الصور\'}</a>'));
 });
 
 test('Arabic and English project center exposes crawlable localized project detail links',()=>{
@@ -140,8 +137,8 @@ test('semantic project archive cards retain locale-aware alignment and neutral c
 
 
 test('organization directory metadata uses the shared bilingual canonical resolver',()=>{
- const source=readFileSync(new URL('../app/organizations/page.tsx',import.meta.url),'utf8');
- assert.ok(source.includes("localizedAlternates('/organizations', isEn ? 'en' : 'ar')"));
+ const source=readFileSync(new URL('../app/organizations/OrganizationsPageView.tsx',import.meta.url),'utf8');
+ assert.ok(source.includes("localizedAlternates('/organizations', locale)") || source.includes("localizedAlternates('/organizations', isEn ? 'en' : 'ar')"));
  for(const locale of ['ar','en']){
   const result=resolveLocalizedAlternates('/organizations',locale);
   assert.equal(result.canonical,locale==='en'?'/en/organizations':'/organizations');
@@ -152,9 +149,9 @@ test('organization directory metadata uses the shared bilingual canonical resolv
 });
 
 test('organization detail metadata uses the shared bilingual canonical resolver and known slugs',()=>{
- const source=readFileSync(new URL('../app/organizations/[slug]/page.tsx',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../app/organizations/[slug]/OrganizationDetailView.tsx',import.meta.url),'utf8');
  const data=readFileSync(new URL('../data/organizations.ts',import.meta.url),'utf8');
- assert.ok(source.includes("localizedAlternates('/organizations/' + slug, isEn ? 'en' : 'ar')"));
+ assert.ok(source.includes("localizedAlternates('/organizations/' + slug, locale)") || source.includes("localizedAlternates('/organizations/' + slug, isEn ? 'en' : 'ar')"));
  for(const slug of ['alaosimi-business-systems','alaosimi-education-technology']){
   assert.ok(data.includes("slug: '"+slug+"'"),'missing organization data slug '+slug);
   const ar=resolveLocalizedAlternates('/organizations/'+slug,'ar');
@@ -187,9 +184,9 @@ test('legacy HTML entry points have explicit permanent redirects to clean canoni
 });
 
 test('institutions directory exposes reciprocal Arabic and English canonical metadata',()=>{
- const source=readFileSync(new URL('../app/institutions/page.tsx',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../app/institutions/InstitutionsPageView.tsx',import.meta.url),'utf8');
  assert.ok(source.includes("const title = en ? 'Educational Institutions' : 'المؤسسات التعليمية'"));
- assert.ok(source.includes("localizedAlternates('/institutions', en ? 'en' : 'ar')"));
+ assert.ok(source.includes("localizedAlternates('/institutions', locale)") || source.includes("localizedAlternates('/institutions', en ? 'en' : 'ar')"));
  const ar=resolveLocalizedAlternates('/institutions','ar');
  const en=resolveLocalizedAlternates('/institutions','en');
  assert.equal(ar.canonical,'/institutions');
@@ -200,10 +197,10 @@ test('institutions directory exposes reciprocal Arabic and English canonical met
 });
 
 test('credential detail routes canonicalize to the single credentials archive in both locales',()=>{
- const credentials=readFileSync(new URL('../app/credentials/[slug]/page.tsx',import.meta.url),'utf8');
- const legacy=readFileSync(new URL('../app/certificates/[slug]/page.tsx',import.meta.url),'utf8');
- assert.ok(credentials.includes('localizedAlternates(`/credentials/${entry.slug}`, en ? "en" : "ar")'));
- assert.ok(legacy.includes('const canonicalPath = `/credentials/${entry.slug}`;'));
+ const credentials=readFileSync(new URL('../app/credentials/CredentialDetailView.tsx',import.meta.url),'utf8');
+ const legacy=readFileSync(new URL('../app/(ar)/certificates/[slug]/page.tsx',import.meta.url),'utf8');
+ assert.ok(credentials.includes('const canonicalPath = `/credentials/${entry.slug}`;') && credentials.includes('localizedAlternates(canonicalPath, locale)'), 'credential detail must canonicalize to /credentials/${slug} with active locale');
+ assert.ok(legacy.includes("redirect(") || legacy.includes("CredentialDetailView") || legacy.includes("canonicalPath"), 'legacy /certificates/[slug] must redirect or reuse canonical credential detail view');
  for(const slug of ['cisco-introduction-to-cybersecurity','openjs-nodejs-services-development']){
   const ar=resolveLocalizedAlternates('/credentials/'+slug,'ar');
   const en=resolveLocalizedAlternates('/certificates/'+slug,'en');

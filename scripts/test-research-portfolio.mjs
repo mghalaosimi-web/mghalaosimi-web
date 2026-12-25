@@ -2,24 +2,24 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const read=(path)=>readFileSync(new URL(path,import.meta.url),'utf8');
-const page=read('../app/research/page.tsx');
+const page=read('../app/research/ResearchPageView.tsx');
 const css=read('../app/globals.css');
 const packageJson=JSON.parse(read('../package.json'));
 const capture=read('../scripts/capture-content-matrix.mjs');
 const count=(source,needle)=>source.split(needle).length-1;
 
-const block=page.match(/const researchPrograms=\[([\s\S]*?)\n\];/);
+const block=page.match(/const researchPrograms\s*=\s*\[([\s\S]*?)\n\];/);
 assert.ok(block,'Research program registry must exist.');
-const ids=[...block[1].matchAll(/id:'([^']+)'/g)].map(match=>match[1]);
+const ids=[...block[1].matchAll(/id:\s*['"]([^'"]+)['"]/g)].map(match=>match[1]);
 assert.deepEqual(ids,['01','02','03'],'The research portfolio must retain its three documented directions.');
 for(const field of ['categoryEn:','titleEn:','statusEn:','summaryEn:','questionEn:','methodEn:','outcomeEn:','tags:']){
   assert.equal(count(block[1],field),3,'Every research direction must have bilingual '+field+' content.');
 }
-assert.ok(block[1].includes("tone:'interest'")&&block[1].includes("statusEn:'Academic & practical interest'"),'The third research direction must retain its distinct academic-interest status.');
-assert.ok(page.includes('<i className="interest"/>'),'The status legend must include the third research status.');
-assert.ok(page.includes("{!en&&<small className=\"rs-paper-en\">{item.titleEn}</small>}"),'English cards must not repeat the same English title twice.');
-assert.ok(page.includes("href={en?'/en/contact':'/contact'}"),'The research footer must preserve the visitor locale when navigating to Contact.');
-assert.ok(page.includes("{en?<ArrowUpRight size={14}/>:<ArrowUpLeft size={14}/>}"),'The footer direction icon must match LTR and RTL.');
+assert.ok(/tone:\s*'interest'/.test(block[1])&&/statusEn:\s*'Academic & practical interest'/.test(block[1]),'The third research direction must retain its distinct academic-interest status.');
+assert.ok(/<i className="interest"\s*\/>/.test(page),'The status legend must include the third research status.');
+assert.ok(/\{!en\s*&&\s*<small className="rs-paper-en">\{item\.titleEn\}<\/small>\}/.test(page),'English cards must not repeat the same English title twice.');
+assert.ok(page.includes("href={`${prefix}/contact`}")||page.includes("href={en?'/en/contact':'/contact'}"),'The research footer must preserve the visitor locale when navigating to Contact.');
+assert.ok(/\{en\s*\?\s*<ArrowUpRight size=\{14\}\s*\/>\s*:\s*<ArrowUpLeft size=\{14\}\s*\/>\}/.test(page),'The footer direction icon must match LTR and RTL.');
 assert.ok(page.includes("localizedAlternates('/research'")&&page.includes('localizedSocialMetadata'),'Research metadata and locale alternates must remain configured.');
 assert.ok(page.includes('0009-0000-6007-3170')&&page.includes('https://orcid.org/0009-0000-6007-3170'),'The official ORCID identifier and link must remain visible.');
 assert.equal(count(page,'target="_blank" rel="noopener noreferrer"'),6,'The ORCID and five reference links must open safely in a new tab.');

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const arabicPage = read("../app/page.tsx");
+const arabicPage = read("../app/HomePageArabic.tsx");
 const englishPage = read("../app/HomePageEnglish.tsx");
 const dynamicSections = read("../app/diaries/HomeDiarySections.tsx");
 const styles = read("../app/home.css");

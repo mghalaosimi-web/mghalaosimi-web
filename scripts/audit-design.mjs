@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 const css = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 const header = readFileSync(new URL("../app/components/SiteHeader.tsx", import.meta.url), "utf8");
 const search = readFileSync(new URL("../app/components/SiteSearch.tsx", import.meta.url), "utf8");
-const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+const layout = readFileSync(new URL("../app/components/PublicDocument.tsx", import.meta.url), "utf8");
 const globals = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
 const tokensCss = readFileSync(new URL("../public/assets/design-tokens.css", import.meta.url), "utf8");
 const routeStyles = ["../app/home.css", "../app/contact/contact.module.css", "../app/projects/projects.css", "../app/language/language.css"].map((path) => readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -96,7 +96,7 @@ assert.ok(engagementCss.includes('html[data-mghal-theme="dark"] .mghal-follow-pa
 assert.ok(adminCss.includes("--success:var(--mghal-state-success)") && adminCss.includes("--danger:var(--mghal-state-danger)"), "The owner portal must use shared semantic states.");
 assert.ok(adminHtml.includes('href="/assets/design-tokens.css"'), "The owner portal must load shared tokens before its stylesheet.");
 assert.ok(legacyExperienceCss.includes("--mx-navy:var(--mghal-brand-navy)"), "Legacy public routes must use the shared brand palette.");
-assert.ok(layout.includes("<SiteHeader isEn={isEn}/>"), "The shared header must be mounted globally.");
+assert.ok(layout.includes("<SiteHeader isEn={isEn} />"), "The shared header must be mounted globally.");
 
 function tokenValue(name){
   const match=tokensCss.match(new RegExp(name+":\\s*([^;]+);"));

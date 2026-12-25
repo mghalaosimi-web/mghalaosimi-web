@@ -3,11 +3,11 @@ import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const component = read('../app/components/EcosystemOrganizations.tsx');
-const homeAr = read('../app/page.tsx');
+const homeAr = read('../app/HomePageArabic.tsx');
 const homeEn = read('../app/HomePageEnglish.tsx');
-const contactAr = read('../app/contact/page.tsx');
+const contactAr = read('../app/contact/ContactPageView.tsx');
 const contactEn = read('../app/contact/ContactPageEnglish.tsx');
-const layout = read('../app/layout.tsx');
+const layout = read('../app/components/PublicDocument.tsx');
 
 const orgUrls = [
   'https://github.com/M-GH-AL-Business-Systems',

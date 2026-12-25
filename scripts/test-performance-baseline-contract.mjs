@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const capture=readFileSync(new URL('../scripts/capture-performance-baseline.mjs',import.meta.url),'utf8');
 const docs=readFileSync(new URL('../docs/PUBLIC_PERFORMANCE_BASELINE.md',import.meta.url),'utf8');
-const layout=readFileSync(new URL('../app/layout.tsx',import.meta.url),'utf8');
+const layout=readFileSync(new URL('../app/components/PublicDocument.tsx',import.meta.url),'utf8');
 const themeBootstrap=readFileSync(new URL('../public/assets/theme-bootstrap.js',import.meta.url),'utf8');
 for(const route of ['/','/en','/about','/en/about','/skills','/en/skills','/projects','/en/projects','/labs','/en/labs','/research','/en/research','/credentials','/en/credentials','/photos','/en/photos','/contact','/en/contact','/diaries','/en/diaries','/institutions','/en/institutions','/organizations','/en/organizations','/edunivora','/en/edunivora'])assert.ok(capture.includes("'"+route+"'"),'Missing route '+route);
 assert.ok(capture.includes("width:375,height:812")&&capture.includes("width:1440,height:900"),'Baseline must include 375px and 1440px viewports.');
