@@ -66,6 +66,10 @@ jobs:
       - run: npm run test:search
       - run: npm --prefix mghal-backend ci --no-audit --no-fund
       - run: npm --prefix mghal-backend audit --omit=dev --audit-level=moderate
+      - name: Run full backend verification suite (typecheck, lint, Vitest, node tests, syntax checks)
+        run: npm --prefix mghal-backend run check
+      - name: Verify PostgreSQL candidate migration manifest
+        run: node scripts/check-postgres-migration-manifest.mjs
       - name: Run consolidated public experience acceptance
         run: npm run accept:public-experience
       - name: Upload consolidated acceptance logs and summary
