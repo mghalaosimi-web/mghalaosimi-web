@@ -89,8 +89,8 @@ export async function handleAdminReports({ path, method, url, current, can, q, h
     const params = [];
     if (domain) { where.push("domain=?"); params.push(domain); filters.domain = domain; }
     if (publicOnly) {
-      where.push("visibility='public' AND status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)");
-      params.push(now);
+      where.push("visibility='public' AND ((status='published' AND published_at IS NOT NULL AND CAST(published_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)) OR (status='scheduled' AND scheduled_at IS NOT NULL AND CAST(scheduled_at AS TIMESTAMPTZ)<=CAST(? AS TIMESTAMPTZ)))");
+      params.push(now, now);
     }
     filters.publicOnly = publicOnly;
     params.push(limit);

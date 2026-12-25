@@ -1,6 +1,7 @@
 import { handleAdminReports } from "./admin-reports.mjs";
 import { handleAdminMedia } from "./admin-media.mjs";
 import { handleAdminRecords } from "./admin-records.mjs";
+import { handlePublicEndpoints } from "./public-endpoints.mjs";
 
 export function safeIdentityReturnPath(siteUrl, returnPath) {
  const base = new URL(siteUrl);
@@ -89,21 +90,35 @@ export default {
    learning_progress:{table:"learning_progress",cols:["id","name_ar","name_en","progress_percent","duration","difficulty","course_url","sort_order","is_published","updated_at"],fields:["name_ar","name_en","progress_percent","duration","difficulty","course_url","sort_order","is_published"],permission:"content"},
    credly_skill_wallet:{table:"credly_skill_wallet",cols:["id","name_en","name_ar","source_url","source_kind","sort_order","is_published"],fields:["name_en","name_ar","source_url","sort_order","is_published"],permission:"content"}
   };
+  const notifyMutation=async(event)=>{if(typeof env.onContentMutated==="function"){try{await env.onContentMutated(event);}catch(err){console.warn("M.GH.AL post-commit invalidation hook failed",err?.message||"UNKNOWN");}}};
+  const mapResourceInvalidationType=(name)=>({articles:"article",projects:"project",certificates:"credential",skills:"skill",organizations:"organization",organization_repositories:"organization",institutions:"organization",institution_people:"organization",institution_repositories:"organization",identity:"site-profile",resume_sections:"cv",profile_links:"cv",education:"cv",learning_progress:"cv",credly_skill_wallet:"skill",achievements:"project",technologies:"skill"}[name]||"project");
+  const knownPublicExact=new Set(["/api/diaries","/api/public/project-follows","/api/public/auth/google/config","/api/public/auth/google/start","/api/public/auth/google/callback","/api/public/auth/google/status","/api/public/visitors","/api/public/followers/count","/api/public/followers/status","/api/public/followers/guest","/api/public/followers","/api/public/events","/api/public/articles","/api/public/comments","/api/public/site-reactions","/api/public/reactions","/api/public/contact-messages","/api/public/records","/api/public/timeline","/api/public/cv","/api/public/search"]);
+  const publicCatalogSet=new Set(["identity","education","skills","technologies","projects","certificates","achievements","organizations","organization_repositories","institutions","institution_people","institution_repositories","resume_sections","profile_links","learning_progress","credly_skill_wallet"]);
+  const isKnownApiRoute=(p)=>{
+   if(p.startsWith("/api/admin/"))return true;
+   if(knownPublicExact.has(p))return true;
+   if(/^\/api\/diaries\/[^/]+(?:\/like)?$/.test(p))return true;
+   if(/^\/api\/public\/projects\/[a-z0-9-]+\/follow$/.test(p))return true;
+   if(/^\/api\/public\/articles\/[^/]+$/.test(p))return true;
+   if(/^\/api\/public\/media\/[^/]+$/.test(p))return true;
+   if(/^\/api\/public\/records\/[^/]+\/[^/]+$/.test(p))return true;
+   if(/^\/api\/public\/surveys\/[^/]+(?:\/responses)?$/.test(p))return true;
+   if(p.startsWith("/api/public/")){const parts=p.split("/");if(parts.length===4&&publicCatalogSet.has(parts[3]))return true;}
+   return false;
+  };
   if(method==="OPTIONS") return new Response(null,{status:204,headers});
   if(origin&&!allowed.includes(origin)&&!previewOrigin) return fail(403,"ORIGIN_DENIED","Origin is not allowed");
   if(path==="/health"&&method==="GET"){const r=await q("SELECT 1 AS ok").first();return out({status:r?.ok===1?"ok":"degraded",database:r?.ok===1?"connected":"unavailable"});}
-  if(!path.startsWith("/api/"))return fail(404,"NOT_FOUND","Route not found");
+  if(!path.startsWith("/api/")||!isKnownApiRoute(path))return fail(404,"NOT_FOUND","Route not found");
   const configuredRateLimit=Number(env.RATE_LIMIT_PER_MINUTE),rateLimit=Number.isSafeInteger(configuredRateLimit)&&configuredRateLimit>0?configuredRateLimit:120;
   const now=Date.now(),minute=Math.floor(now/60000),ip=request.headers.get("X-Client-IP")||"unknown",rateKey="rl:"+await hash(ip+":"+minute);
   try{
-   await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=CAST(CAST(site_settings.value_json AS INTEGER)+1 AS TEXT),updated_at=excluded.updated_at",rateKey,"1",new Date(now).toISOString()).run();
-   const count=await q("SELECT value_json FROM site_settings WHERE key=?",rateKey).first();
+   const count=await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=CAST(CAST(site_settings.value_json AS INTEGER)+1 AS TEXT),updated_at=excluded.updated_at RETURNING value_json",rateKey,"1",new Date(now).toISOString()).first();
    try{await cleanupExpiredRateLimitKeys(env.DB,now);}catch(cleanupError){console.warn("M.GH.AL rate-limit cleanup failed",cleanupError?.code||"UNKNOWN");}
    if(Number(count?.value_json||0)>rateLimit)return fail(429,"RATE_LIMITED","Too many requests");
    if(path==="/api/admin/auth/login"&&method==="POST"){
     const loginWindow=Math.floor(now/(5*60*1000)),loginKey="rl:admin-login:"+await hash(ip+":"+loginWindow);
-    await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=CAST(CAST(site_settings.value_json AS INTEGER)+1 AS TEXT),updated_at=excluded.updated_at",loginKey,"1",new Date(now).toISOString()).run();
-    const attempts=await q("SELECT value_json FROM site_settings WHERE key=?",loginKey).first();
+    const attempts=await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=CAST(CAST(site_settings.value_json AS INTEGER)+1 AS TEXT),updated_at=excluded.updated_at RETURNING value_json",loginKey,"1",new Date(now).toISOString()).first();
     if(Number(attempts?.value_json||0)>10)return fail(429,"LOGIN_RATE_LIMITED","Too many admin login attempts. Try again in five minutes.");
    }
   }catch{return fail(503,"RATE_LIMIT_UNAVAILABLE","Request protection is temporarily unavailable");}
@@ -142,7 +157,7 @@ export default {
     q("INSERT INTO admin_user_roles(user_id,role_id) SELECT ?,id FROM roles WHERE name='owner' AND EXISTS(SELECT 1 FROM admin_users WHERE id=?)",id,id),
     q("DELETE FROM site_settings WHERE key='owner_bootstrap_hash' AND EXISTS(SELECT 1 FROM admin_users WHERE id=?)",id)
    ]);
-   if(Number(batch?.[0]?.meta?.changes||0)!==1)return fail(409,"BOOTSTRAP_ALREADY_USED","Owner setup has already been completed or token expired");
+   if(Number(batch?.[1]?.meta?.changes||0)!==1)return fail(409,"BOOTSTRAP_ALREADY_USED","Owner setup has already been completed or token expired");
    return out({success:true,message:"Owner account created. Sign in now."},201);
   }
   if(path==="/api/admin/auth/login"&&method==="POST"){
@@ -156,12 +171,14 @@ export default {
   }
   let current=null;if(admin&&!setupRoute){current=await actor();if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");}
   const can=async code=>!!(await q("SELECT 1 FROM admin_user_roles ur JOIN role_permissions rp ON rp.role_id=ur.role_id JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=? AND p.code=? LIMIT 1",current?.id||"",code).first());
-  const adminRecordsResponse=await handleAdminRecords({path,method,url,request,current,can,q,out,fail});
+  const adminRecordsResponse=await handleAdminRecords({path,method,url,request,current,can,q,out,fail,notifyMutation});
   if(adminRecordsResponse)return adminRecordsResponse;
-  const adminMediaResponse=await handleAdminMedia({path,method,request,current,can,q,out,fail,headers,env});
+  const adminMediaResponse=await handleAdminMedia({path,method,request,current,can,q,out,fail,headers,env,notifyMutation});
   if(adminMediaResponse)return adminMediaResponse;
   const adminReportsResponse=await handleAdminReports({path,method,url,current,can,q,headers,fail});
   if(adminReportsResponse)return adminReportsResponse;
+  const publicEndpointResponse=await handlePublicEndpoints({path,method,url,request,q,out,fail,hash});
+  if(publicEndpointResponse)return publicEndpointResponse;
 
    const projectFollowMatch=path.match(/^\/api\/public\/projects\/([a-z0-9-]+)\/follow$/);
    if(projectFollowMatch&&(method==="POST"||method==="DELETE")){
@@ -210,11 +227,12 @@ export default {
    if(requestedTag&&!allowedTags.includes(requestedTag))return fail(400,"VALIDATION_ERROR","Invalid diary tag");
    const rawLimit=Number(url.searchParams.get("limit")||20),limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(50,Math.trunc(rawLimit))):20;
    const params=requestedTag?[requestedTag,limit]:[limit];
-   const columns='id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug"';
-   const activeFilter="COALESCE((SELECT action FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=daily_posts.id AND action IN ('archive','restore') ORDER BY created_at DESC,id DESC LIMIT 1),'restore') <> 'archive'";
+   const columns='daily_posts.id,daily_posts.slug,daily_posts.title,daily_posts.body,daily_posts.tag,daily_posts.location,daily_posts.image_url AS "imageUrl",daily_posts.is_story AS "isStory",daily_posts.likes_count AS "likesCount",daily_posts.created_at AS "createdAt",daily_posts.media_type AS "mediaType",daily_posts.is_reel AS "isReel",daily_posts.project_url AS "projectUrl",daily_posts.project_slug AS "projectSlug"';
+   const latestAuditJoin="LEFT JOIN (SELECT DISTINCT ON (resource_id) resource_id, action FROM audit_logs WHERE resource_type='daily_posts' AND action IN ('archive','restore') ORDER BY resource_id, created_at DESC, id DESC) latest_audit ON latest_audit.resource_id=daily_posts.id";
+   const activeFilter="COALESCE(latest_audit.action,'restore') <> 'archive'";
    const sql=requestedTag
-    ?`SELECT ${columns} FROM daily_posts WHERE tag=$1 AND ${activeFilter} ORDER BY created_at DESC LIMIT $2`
-    :`SELECT ${columns} FROM daily_posts WHERE ${activeFilter} ORDER BY created_at DESC LIMIT $1`;
+    ?`SELECT ${columns} FROM daily_posts ${latestAuditJoin} WHERE daily_posts.tag=$1 AND ${activeFilter} ORDER BY daily_posts.created_at DESC LIMIT $2`
+    :`SELECT ${columns} FROM daily_posts ${latestAuditJoin} WHERE ${activeFilter} ORDER BY daily_posts.created_at DESC LIMIT $1`;
    const result=await env.DB.query(sql,params);
    return out({data:result.rows,total:result.rows.length});
   }
@@ -245,6 +263,7 @@ if(path==="/api/diaries"&&method==="POST"){
     'WITH created AS (INSERT INTO daily_posts(id,slug,title,body,tag,location,image_url,is_story,media_type,is_reel,project_url,project_slug) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id,slug,title,body,tag,location,image_url,is_story,likes_count,created_at,media_type,is_reel,project_url,project_slug), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json,created_at) SELECT $13,$14,\'create\',\'daily_posts\',created.id,to_jsonb(created)::text,to_char(clock_timestamp() AT TIME ZONE \'UTC\',\'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"\') FROM created RETURNING id) SELECT id,slug,title,body,tag,location,image_url AS "imageUrl",is_story AS "isStory",likes_count AS "likesCount",created_at AS "createdAt",media_type AS "mediaType",is_reel AS "isReel",project_url AS "projectUrl",project_slug AS "projectSlug" FROM created',
     [id,slug,title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null,projectSlug||null,crypto.randomUUID(),current.id]
    );
+   await notifyMutation({action:"create",resourceType:"diary",id,slug,locales:["ar"]});
    return out(result.rows[0],201);
   }
   if(diaryEditMatch&&method==="PATCH"){
@@ -264,6 +283,7 @@ if(path==="/api/diaries"&&method==="POST"){
     [title,body,tag,location||null,imageUrl||null,isStory,mediaType,isReel,projectUrl||null,projectSlug||null,diaryEditMatch[1],crypto.randomUUID(),current.id]
    );
    if(!result.rows.length)return fail(404,"DIARY_NOT_FOUND","Diary not found");
+   await notifyMutation({action:"edit",resourceType:"diary",id:result.rows[0].id,slug:result.rows[0].slug,locales:["ar"]});
    return out(result.rows[0]);
   }
   if(diaryLifecycleMatch&&method==="POST"){
@@ -271,12 +291,13 @@ if(path==="/api/diaries"&&method==="POST"){
    if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");
    const action=diaryLifecycleMatch[2].toLowerCase(),id=diaryLifecycleMatch[1];
    const result=await env.DB.query(
-    `WITH target AS (SELECT id,slug,title,body,tag FROM daily_posts WHERE id=$1 FOR UPDATE), latest_event AS (SELECT action FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=$1 AND action IN ('archive','restore') ORDER BY created_at DESC,id DESC LIMIT 1), recorded AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json,created_at) SELECT $2,$3,$4,'daily_posts',target.id,to_jsonb(target)::text,jsonb_build_object('archived',$5)::text,to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') FROM target WHERE ($4='archive' AND COALESCE((SELECT action FROM latest_event),'restore')<>'archive') OR ($4='restore' AND (SELECT action FROM latest_event)='archive') RETURNING resource_id,action,created_at) SELECT EXISTS(SELECT 1 FROM target) AS "exists",EXISTS(SELECT 1 FROM recorded) AS "changed",(SELECT action FROM recorded LIMIT 1) AS action,(SELECT created_at FROM recorded LIMIT 1) AS "createdAt"`,
+    `WITH target AS (SELECT id,slug,title,body,tag FROM daily_posts WHERE id=$1 FOR UPDATE), latest_event AS (SELECT action FROM audit_logs WHERE resource_type='daily_posts' AND resource_id=$1 AND action IN ('archive','restore') ORDER BY created_at DESC,id DESC LIMIT 1), recorded AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json,created_at) SELECT $2,$3,$4::text,'daily_posts',target.id,to_jsonb(target)::text,jsonb_build_object('archived',$5::boolean)::text,to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') FROM target WHERE ($4::text='archive' AND COALESCE((SELECT action FROM latest_event),'restore')<>'archive') OR ($4::text='restore' AND (SELECT action FROM latest_event)='archive') RETURNING resource_id,action,created_at) SELECT EXISTS(SELECT 1 FROM target) AS "exists",EXISTS(SELECT 1 FROM recorded) AS "changed",(SELECT slug FROM target LIMIT 1) AS slug,(SELECT action FROM recorded LIMIT 1) AS action,(SELECT created_at FROM recorded LIMIT 1) AS "createdAt"`,
     [id,crypto.randomUUID(),current.id,action,action==="archive"]
    );
    const state=result.rows[0];
    if(!state?.exists)return fail(404,"DIARY_NOT_FOUND","Diary not found");
    if(!state.changed)return fail(409,action==="archive"?"ALREADY_ARCHIVED":"NOT_ARCHIVED",action==="archive"?"Diary is already archived":"Diary is not archived");
+   await notifyMutation({action,resourceType:"diary",id,slug:state.slug||id,locales:["ar"]});
    return out({success:true,id,action,archived:action==="archive",createdAt:state.createdAt});
   }
   if(diaryRevisionsMatch&&method==="GET"){
@@ -413,8 +434,25 @@ if(path==="/api/diaries"&&method==="POST"){
    let ref=null;try{ref=b.referrer?new URL(b.referrer).hostname:null}catch{}
    await q("INSERT INTO analytics_events(id,event_type,path,target_type,target_id,referrer_host,session_hash) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),b.eventType,b.path.slice(0,500),b.targetType||null,b.targetId||null,ref,await hash(b.visitorToken)).run();return out({success:true},202);
   }
-  if(path==="/api/public/articles"&&method==="GET"){const locale=url.searchParams.get("locale");const rows=locale?q("SELECT id,slug,locale,title,excerpt,category_id,cover_media_id,published_at FROM articles WHERE status='Published' AND published_at IS NOT NULL AND locale=? ORDER BY published_at DESC LIMIT 50",locale):q("SELECT id,slug,locale,title,excerpt,category_id,cover_media_id,published_at FROM articles WHERE status='Published' AND published_at IS NOT NULL ORDER BY published_at DESC LIMIT 50");return out({data:(await rows.all()).results});}
-  if(path.startsWith("/api/public/articles/")&&method==="GET"){const slug=decodeURIComponent(path.split("/").pop());const row=await q("SELECT id,slug,locale,title,excerpt,body,category_id,cover_media_id,seo_title,seo_description,published_at FROM articles WHERE slug=? AND status='Published' AND published_at IS NOT NULL LIMIT 1",slug).first();return row?out(row):fail(404,"NOT_FOUND","Article not found");}
+  if(path==="/api/public/articles"&&method==="GET"){
+   const locale=url.searchParams.get("locale");
+   if(locale&&!["ar","en"].includes(locale))return fail(400,"VALIDATION_ERROR","Invalid article locale");
+   const mediaJoin="LEFT JOIN media m ON m.id=a.cover_media_id AND COALESCE((SELECT visibility FROM media_admin_metadata meta WHERE meta.media_id=m.id),'private') IN ('public','unlisted') AND COALESCE((SELECT lifecycle_state FROM media_admin_metadata meta WHERE meta.media_id=m.id),'active')='active'";
+   const rows=locale
+    ?q("SELECT a.id,a.slug,a.locale,a.title,a.excerpt,a.category_id,a.cover_media_id,m.public_url AS cover_image_url,a.published_at FROM articles a "+mediaJoin+" WHERE a.status='Published' AND a.published_at IS NOT NULL AND a.locale=? ORDER BY a.published_at DESC LIMIT 50",locale)
+    :q("SELECT a.id,a.slug,a.locale,a.title,a.excerpt,a.category_id,a.cover_media_id,m.public_url AS cover_image_url,a.published_at FROM articles a "+mediaJoin+" WHERE a.status='Published' AND a.published_at IS NOT NULL ORDER BY a.published_at DESC LIMIT 50");
+   return out({data:(await rows.all()).results});
+  }
+  if(path.startsWith("/api/public/articles/")&&method==="GET"){
+   const slug=decodeURIComponent(path.split("/").pop());
+   const locale=url.searchParams.get("locale");
+   if(locale&&!["ar","en"].includes(locale))return fail(400,"VALIDATION_ERROR","Invalid article locale");
+   const mediaJoin="LEFT JOIN media m ON m.id=a.cover_media_id AND COALESCE((SELECT visibility FROM media_admin_metadata meta WHERE meta.media_id=m.id),'private') IN ('public','unlisted') AND COALESCE((SELECT lifecycle_state FROM media_admin_metadata meta WHERE meta.media_id=m.id),'active')='active'";
+   const row=locale
+    ?await q("SELECT a.id,a.slug,a.locale,a.title,a.excerpt,a.body,a.category_id,a.cover_media_id,m.public_url AS cover_image_url,a.seo_title,a.seo_description,a.published_at FROM articles a "+mediaJoin+" WHERE a.slug=? AND a.locale=? AND a.status='Published' AND a.published_at IS NOT NULL LIMIT 1",slug,locale).first()
+    :await q("SELECT a.id,a.slug,a.locale,a.title,a.excerpt,a.body,a.category_id,a.cover_media_id,m.public_url AS cover_image_url,a.seo_title,a.seo_description,a.published_at FROM articles a "+mediaJoin+" WHERE a.slug=? AND a.status='Published' AND a.published_at IS NOT NULL LIMIT 1",slug).first();
+   return row?out(row):fail(404,"NOT_FOUND","Article not found");
+  }
   if(path==="/api/public/comments"&&method==="POST"){
    const b=await json();if(!b||!validVisitorToken(b.visitorToken)||typeof b.articleId!=="string"||typeof b.body!=="string"||b.body.trim().length<2||b.body.length>2000)return fail(400,"VALIDATION_ERROR","Invalid comment");
    const f=await followerForVisitor(b.visitorToken);if(!f||!["active","unverified"].includes(f.status))return fail(401,"VISITOR_SESSION_REQUIRED","Register visitor session first");
@@ -508,7 +546,7 @@ if(path==="/api/diaries"&&method==="POST"){
    const rows=await q("SELECT u.id,u.email,u.display_name,u.status,u.created_at,u.last_login_at,STRING_AGG(r.name, ', ') roles FROM admin_users u LEFT JOIN admin_user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id GROUP BY u.id ORDER BY u.created_at DESC").all();return out({data:rows.results});
   }
   if(admin&&path==="/api/admin/users"&&method==="POST"){
-   if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");const b=await json();if(!b||Object.keys(b).some(key=>!["email","password","displayName","role"].includes(key))||typeof b.email!=="string"||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)||typeof b.password!=="string"||b.password.length<12||b.password.length>200||typeof b.displayName!=="string"||b.displayName.trim().length<2||b.displayName.length>120||! ["editor","analyst"].includes(b.role))return fail(400,"VALIDATION_ERROR","Invalid user payload");
+   if(!(await can("users.manage")))return fail(403,"FORBIDDEN","Missing users.manage permission");const b=await json();if(!b||Object.keys(b).some(key=>!["email","password","displayName","role"].includes(key))||typeof b.email!=="string"||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)||typeof b.password!=="string"||b.password.length<12||b.password.length>200||typeof b.displayName!=="string"||b.displayName.trim().length<2||b.displayName.length>120||! ["editor","analyst","administrator","reviewer","read_only"].includes(b.role))return fail(400,"VALIDATION_ERROR","Invalid user payload");
    const salt=crypto.getRandomValues(new Uint8Array(16)),key=await crypto.subtle.importKey("raw",new TextEncoder().encode(b.password),"PBKDF2",false,["deriveBits"]),bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:210000},key,256),b64=x=>btoa(String.fromCharCode(...x)),passwordHash="pbkdf2-sha256$210000$"+b64(salt)+"$"+b64(new Uint8Array(bits)),id=crypto.randomUUID();
    const created=await q("WITH chosen_role AS (SELECT id FROM roles WHERE name=?), created_user AS (INSERT INTO admin_users(id,email,password_hash,display_name,status) SELECT ?,?,?,?,'active' FROM chosen_role RETURNING id), assigned_role AS (INSERT INTO admin_user_roles(user_id,role_id) SELECT created_user.id,chosen_role.id FROM created_user CROSS JOIN chosen_role RETURNING user_id), audit_event AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) SELECT ?,?,'create','admin_user',?,? FROM assigned_role RETURNING id) SELECT user_id FROM assigned_role",b.role,id,b.email.trim().toLowerCase(),passwordHash,b.displayName.trim(),crypto.randomUUID(),current.id,id,JSON.stringify({role:b.role,status:"active"})).first();if(!created?.user_id)return fail(409,"USER_CREATE_FAILED","Could not create the account, assign its requested role and record the audit event");return out({id,email:b.email.trim().toLowerCase(),displayName:b.displayName.trim(),role:b.role},201);
   }
@@ -555,6 +593,7 @@ if(path==="/api/diaries"&&method==="POST"){
     ]);
     if(Number(batch?.[0]?.meta?.changes||0)!==1)return fail(404,"NOT_FOUND","Archived record no longer exists");
     const row=batch?.[0]?.results?.[0]||{...snapshot,id,updated_at:restoredAt};
+    await notifyMutation({action:"restore",resourceType:mapResourceInvalidationType(name),id,slug:row.slug||id,locales:row.locale?[row.locale]:["ar","en"]});
     return out({success:true,record:row});
    }
 if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(method)&&resources[path.split("/")[3]]){
@@ -579,17 +618,28 @@ if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(met
       q("INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) VALUES(?,?,?,?,?,?,?)",crypto.randomUUID(),current.id,"archive",c.table,id,JSON.stringify(before),JSON.stringify(after))
      ]);
      if(Number(batch?.[1]?.meta?.changes||0)!==1)return fail(409,"ARCHIVE_FAILED","The record could not be archived safely");
+     await notifyMutation({action:"archive",resourceType:mapResourceInvalidationType(name),id,slug:before.slug||id,locales:before.locale?[before.locale]:["ar","en"]});
      return out({success:true,id,archived:true});
     }
     if(!(await can("content.write")))return fail(403,"FORBIDDEN","Missing content.write permission");const b=await json();if(!b||typeof b!=="object"||Array.isArray(b))return fail(400,"VALIDATION_ERROR","Invalid content payload");const keys=Object.keys(b);if(!keys.length||keys.some(k=>!c.fields.includes(k)))return fail(400,"VALIDATION_ERROR","Unsupported or empty content fields");const jsonFieldTypes={organizations:{focus_en:"array",focus_ar:"array"},organization_repositories:{stack_json:"array"},institution_repositories:{stack_json:"array"},resume_sections:{content_json:"object"}};for(const [field,kind] of Object.entries(jsonFieldTypes[name]||{})){if(Object.prototype.hasOwnProperty.call(b,field)){let value=b[field];if(typeof value==="string"){try{value=JSON.parse(value)}catch{return fail(400,"INVALID_JSON_FIELD","Invalid JSON in "+field)}}if(kind==="array"&&(!Array.isArray(value)||value.some(item=>typeof item!=="string"&&(!item||typeof item!=="object"))))return fail(400,"INVALID_JSON_FIELD",field+" must be a JSON array");if(kind==="object"&&(!value||typeof value!=="object"||Array.isArray(value)))return fail(400,"INVALID_JSON_FIELD",field+" must be a JSON object");b[field]=value}}if(name==="learning_progress"&&b.progress_percent!==undefined&&(!Number.isFinite(Number(b.progress_percent))||Number(b.progress_percent)<0||Number(b.progress_percent)>100))return fail(400,"VALIDATION_ERROR","Progress must be between 0 and 100");
-   if(name==="projects"&&!(["Completed","In Progress","Experimental","Incomplete","Paused","Planned","Archived"].includes(b.status)))return fail(400,"VALIDATION_ERROR","Invalid project status");if(name==="articles"&&((b.locale!==undefined&& !["ar","en"].includes(b.locale))||(b.status!==undefined&& !["Draft","Scheduled","Published","Archived"].includes(b.status))||(b.body!==undefined&&(typeof b.body!=="string"||b.body.length>50000))||(method==="POST"&&(!["ar","en"].includes(b.locale)||typeof b.body!=="string"))))return fail(400,"VALIDATION_ERROR","Invalid article fields");
-   if(method==="POST"){const newId=crypto.randomUUID(),now=new Date().toISOString(),data={...b};if(name==="articles"&&!data.status)data.status="Published";if(c.cols.includes("created_at"))data.created_at=now;if(c.cols.includes("updated_at"))data.updated_at=now;if(c.cols.includes("author_id")&&!data.author_id)data.author_id=current.id;if(name==="articles"&&data.status==="Published"&&!data.published_at)data.published_at=now;const insertKeys=Object.keys(data),row=await q("WITH created AS (INSERT INTO "+c.table+" (id,"+insertKeys.join(",")+") VALUES ("+insertKeys.map(()=>"?").join(",")+") RETURNING "+c.cols.join(",") + "), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) SELECT ?,?,'create',?,?,to_jsonb(created)::text FROM created RETURNING id) SELECT "+c.cols.join(",")+" FROM created",newId,...insertKeys.map(k=>data[k]),crypto.randomUUID(),current.id,c.table,newId).first();if(!row)return fail(409,"CREATE_CONFLICT","The record could not be created with its audit event");return out(row,201);}
-   if(method==="PATCH"){if(!id)return fail(400,"INVALID_ID","Record id required");const data={...b};if(name==="articles"&&data.status==="Published"&&!data.published_at)data.published_at=new Date().toISOString();if(c.cols.includes("updated_at"))data.updated_at=new Date().toISOString();const updateKeys=Object.keys(data),row=await q("WITH prior AS (SELECT "+c.cols.join(",")+" FROM "+c.table+" WHERE id=? FOR UPDATE), updated AS (UPDATE "+c.table+" AS target SET "+updateKeys.map(k=>k+"=?").join(",")+" FROM prior WHERE target.id=prior.id RETURNING "+c.cols.map(k=>"target."+k).join(",") + "), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) SELECT ?,?,'update',?,?,to_jsonb(prior)::text,to_jsonb(updated)::text FROM prior JOIN updated ON updated.id=prior.id RETURNING id) SELECT "+c.cols.join(",")+" FROM updated",id,...updateKeys.map(k=>data[k]),crypto.randomUUID(),current.id,c.table,id).first();if(!row)return fail(404,"NOT_FOUND","Record not found");return out(row);}
+   if(name==="projects"&&((method==="POST"||b.status!==undefined)&&!(["Completed","In Progress","Experimental","Incomplete","Paused","Planned","Archived"].includes(b.status))))return fail(400,"VALIDATION_ERROR","Invalid project status");if(name==="articles"&&((b.locale!==undefined&& !["ar","en"].includes(b.locale))||(b.status!==undefined&& !["Draft","Scheduled","Published","Archived"].includes(b.status))||(b.body!==undefined&&(typeof b.body!=="string"||b.body.length>50000))||(method==="POST"&&(!["ar","en"].includes(b.locale)||typeof b.body!=="string"))))return fail(400,"VALIDATION_ERROR","Invalid article fields");
+   if(method==="POST"){const newId=crypto.randomUUID(),now=new Date().toISOString(),data={...b};if(name==="articles"&&!data.status)data.status="Published";if(c.cols.includes("created_at"))data.created_at=now;if(c.cols.includes("updated_at"))data.updated_at=now;if(c.cols.includes("author_id")&&!data.author_id)data.author_id=current.id;if(name==="articles"&&data.status==="Published"&&!data.published_at)data.published_at=now;const insertKeys=Object.keys(data),row=await q("WITH created AS (INSERT INTO "+c.table+" (id,"+insertKeys.join(",")+") VALUES (?,"+insertKeys.map(()=>"?").join(",")+") RETURNING "+c.cols.join(",") + "), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,after_json) SELECT ?,?,'create',?,?,to_jsonb(created)::text FROM created RETURNING id) SELECT "+c.cols.join(",")+" FROM created",newId,...insertKeys.map(k=>data[k]),crypto.randomUUID(),current.id,c.table,newId).first();if(!row)return fail(409,"CREATE_CONFLICT","The record could not be created with its audit event");await notifyMutation({action:"create",resourceType:mapResourceInvalidationType(name),id:newId,slug:row.slug||newId,locales:row.locale?[row.locale]:["ar","en"]});return out(row,201);}
+   if(method==="PATCH"){if(!id)return fail(400,"INVALID_ID","Record id required");const data={...b};if(name==="articles"&&data.status==="Published"&&!data.published_at)data.published_at=new Date().toISOString();if(c.cols.includes("updated_at"))data.updated_at=new Date().toISOString();const updateKeys=Object.keys(data),row=await q("WITH prior AS (SELECT "+c.cols.join(",")+" FROM "+c.table+" WHERE id=? FOR UPDATE), updated AS (UPDATE "+c.table+" AS target SET "+updateKeys.map(k=>k+"=?").join(",")+" FROM prior WHERE target.id=prior.id RETURNING "+c.cols.map(k=>"target."+k).join(",") + "), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) SELECT ?,?,'update',?,?,to_jsonb(prior)::text,to_jsonb(updated)::text FROM prior JOIN updated ON updated.id=prior.id RETURNING id) SELECT "+c.cols.join(",")+" FROM updated",id,...updateKeys.map(k=>data[k]),crypto.randomUUID(),current.id,c.table,id).first();if(!row)return fail(404,"NOT_FOUND","Record not found");await notifyMutation({action:row.is_published===0||row.status==="Archived"||row.status==="Draft"?"hide":"edit",resourceType:mapResourceInvalidationType(name),id,slug:row.slug||id,locales:row.locale?[row.locale]:["ar","en"]});return out(row);}
   }
   if(path.startsWith("/api/public/media/")&&method==="GET"){const id=path.split("/").pop(),row=await q("SELECT m.blob_data,m.mime_type FROM media m WHERE m.id=? AND COALESCE((SELECT visibility FROM media_admin_metadata meta WHERE meta.media_id=m.id),'private') IN ('public','unlisted') AND COALESCE((SELECT lifecycle_state FROM media_admin_metadata meta WHERE meta.media_id=m.id),'active')='active' AND ((m.mime_type LIKE 'image/%' AND (EXISTS (SELECT 1 FROM projects p WHERE p.cover_media_id=m.id AND p.is_published=1 AND p.status<>'Archived') OR EXISTS (SELECT 1 FROM identity_profiles i WHERE i.avatar_media_id=m.id AND i.is_published=1) OR EXISTS (SELECT 1 FROM achievements a WHERE a.media_id=m.id AND a.is_published=1) OR EXISTS (SELECT 1 FROM articles a WHERE a.cover_media_id=m.id AND a.status='Published' AND a.published_at IS NOT NULL) OR EXISTS (SELECT 1 FROM certificates c WHERE c.image_media_id=m.id AND c.is_published=1))) OR (m.mime_type='application/pdf' AND EXISTS (SELECT 1 FROM certificates c WHERE c.pdf_media_id=m.id AND c.is_published=1))) LIMIT 1",id).first();if(!row||!row.blob_data)return fail(404,"MEDIA_NOT_FOUND","Public media not found");const isPdf=row.mime_type==="application/pdf";if(!isPdf&&!row.mime_type.startsWith("image/"))return fail(404,"MEDIA_NOT_FOUND","Public media not found");const headers={"Content-Type":row.mime_type,"Content-Length":String(row.blob_data.byteLength),"Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; sandbox"};if(isPdf)headers["Content-Disposition"]="inline";return new Response(row.blob_data,{headers:new Headers(headers)});}
   if(admin&&path==="/api/admin/dashboard"&&method==="GET"){if(!(await can("analytics.read"))&&!(await can("content.read")))return fail(403,"FORBIDDEN","Missing dashboard permission");
-   const names=["projects","certificates","followers","guest_followers","comments","articles","analytics_events"],sql=["SELECT COUNT(*) n FROM projects WHERE is_published=1","SELECT COUNT(*) n FROM certificates WHERE is_published=1","SELECT COUNT(*) n FROM followers WHERE status='active' AND consent_at IS NOT NULL","SELECT COUNT(*) n FROM followers WHERE status='active' AND consent_at IS NULL AND display_name IS NULL","SELECT COUNT(*) n FROM comments WHERE status='pending'","SELECT COUNT(*) n FROM articles WHERE status='Published'","SELECT COUNT(*) n FROM analytics_events WHERE created_at>=?"];
-   const vals=await Promise.all(sql.map((s,i)=>i===6?q(s,new Date(Date.now()-30*86400000).toISOString()).first():q(s).first()));return out(Object.fromEntries(names.map((n,i)=>[n,vals[i]?.n||0])));
+   const cutoff=new Date(Date.now()-30*86400000).toISOString();
+   const row=await q(
+    "SELECT (SELECT COUNT(*) FROM projects WHERE is_published=1) AS projects,"+
+    "(SELECT COUNT(*) FROM certificates WHERE is_published=1) AS certificates,"+
+    "(SELECT COUNT(*) FROM followers WHERE status='active' AND consent_at IS NOT NULL) AS followers,"+
+    "(SELECT COUNT(*) FROM followers WHERE status='active' AND consent_at IS NULL AND display_name IS NULL) AS guest_followers,"+
+    "(SELECT COUNT(*) FROM comments WHERE status='pending') AS comments,"+
+    "(SELECT COUNT(*) FROM articles WHERE status='Published') AS articles,"+
+    "(SELECT COUNT(*) FROM analytics_events WHERE created_at>=?) AS analytics_events",
+    cutoff
+   ).first();
+   return out({projects:Number(row?.projects||0),certificates:Number(row?.certificates||0),followers:Number(row?.followers||0),guest_followers:Number(row?.guest_followers||0),comments:Number(row?.comments||0),articles:Number(row?.articles||0),analytics_events:Number(row?.analytics_events||0)});
   }
   if(admin&&path==="/api/admin/followers"&&method==="GET"){if(!(await can("followers.read"))&&!(await can("analytics.read")))return fail(403,"FORBIDDEN","Missing followers.read permission");const rows=await q("SELECT id,COALESCE(display_name,'زائر مجهول') display_name,status,verified_at,consent_at,created_at,unsubscribed_at,CASE WHEN consent_at IS NULL THEN 1 ELSE 0 END is_guest FROM followers WHERE consent_at IS NOT NULL OR (status='active' AND consent_at IS NULL AND display_name IS NULL) ORDER BY created_at DESC LIMIT 200").all();return out({data:rows.results});}
   if(admin&&path.startsWith("/api/admin/followers/")&&method==="PATCH"){
@@ -602,8 +652,7 @@ if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(met
    if(typeof b.website==="string"&&b.website.trim())return out({success:true},201);
    if(name.length<2||name.length>80||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160||subject.length<3||subject.length>120||message.length<10||message.length>4000||b.consent!==true||!["ar","en"].includes(b.locale))return fail(400,"VALIDATION_ERROR","Please provide valid contact details and consent");
    const now=Date.now(),window=Math.floor(now/600000),ip=request.headers.get("X-Client-IP")||"unknown",rateKey="rl:contact:"+await hash(ip)+":"+window;
-   await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=CAST(CAST(site_settings.value_json AS INTEGER)+1 AS TEXT),updated_at=excluded.updated_at",rateKey,"1",new Date(now).toISOString()).run();
-   const attempts=await q("SELECT value_json FROM site_settings WHERE key=?",rateKey).first();
+   const attempts=await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=CAST(CAST(site_settings.value_json AS INTEGER)+1 AS TEXT),updated_at=excluded.updated_at RETURNING value_json",rateKey,"1",new Date(now).toISOString()).first();
    if(Number(attempts?.value_json||0)>3)return fail(429,"CONTACT_RATE_LIMITED","Too many messages. Please try again later.");
    const id=crypto.randomUUID(),createdAt=new Date().toISOString();
    await q("INSERT INTO contact_messages(id,sender_name,sender_email,subject,message,locale,status,consent_at,created_at,updated_at) VALUES(?,?,?,?,?,?, 'new',?,?,?)",id,name,email,subject,message,locale,createdAt,createdAt,createdAt).run();
@@ -632,12 +681,68 @@ if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(met
   if(admin&&path.startsWith("/api/admin/comments/")&&method==="PATCH"){if(!(await can("comments.moderate")))return fail(403,"FORBIDDEN","Missing comments.moderate permission");const id=path.split("/").pop(),b=await json();if(!["approved","rejected","spam"].includes(b?.status))return fail(400,"VALIDATION_ERROR","Invalid moderation status");const r=await q("WITH prior AS (SELECT id,status FROM comments WHERE id=? AND status='pending' FOR UPDATE), updated AS (UPDATE comments AS target SET status=? FROM prior WHERE target.id=prior.id AND target.status='pending' RETURNING target.id,target.status), audited AS (INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,before_json,after_json) SELECT ?,?,'moderate','comments',updated.id,to_jsonb(prior)::text,to_jsonb(updated)::text FROM prior JOIN updated ON updated.id=prior.id RETURNING id) SELECT id,status FROM updated",id,b.status,crypto.randomUUID(),current.id).first();if(!r)return fail(404,"NOT_FOUND","Pending comment not found");return out(r);}
   if(admin&&path==="/api/admin/analytics"&&method==="GET"){if(!(await can("analytics.read")))return fail(403,"FORBIDDEN","Missing analytics.read permission");const days=Math.max(1,Math.min(90,Number(url.searchParams.get("days")||30)));const rows=await q("SELECT CAST(CAST(created_at AS TIMESTAMPTZ) AS DATE) AS event_day,event_type,COUNT(*) count,COUNT(DISTINCT session_hash) visitors FROM analytics_events WHERE created_at>=? GROUP BY CAST(CAST(created_at AS TIMESTAMPTZ) AS DATE),event_type ORDER BY event_day DESC",new Date(Date.now()-days*86400000).toISOString()).all();return out({days,data:rows.results});}
   if(path.startsWith("/api/public/")&&method==="GET"){
-   const name=path.split("/")[3],tables={identity:["identity_profiles","is_published=1"],education:["education","is_published=1"],skills:["skills","is_published=1"],projects:["projects","is_published=1 AND status!='Archived'"],certificates:["certificates","is_published=1"],achievements:["achievements","is_published=1"],technologies:["technologies","is_published=1 AND archived=0"]};
-   const cfg=tables[name];if(!cfg)return fail(404,"RESOURCE_NOT_FOUND","Unknown resource");const cols={identity:"id,locale,full_name,professional_title,headline,biography,location,avatar_media_id,updated_at",education:"id,institution,degree,field_of_study,location,start_date,end_date,status,description,sort_order",skills:"id,name,locale,category,proficiency,sort_order",technologies:"id,name,category,logo_url,website_url",projects:"id,slug,name,locale,short_description,description,status,repository_url,live_url,cover_media_id,started_at,completed_at,sort_order,created_at,updated_at",certificates:"id,slug,title,issuer,category,credential_id,issued_at,expires_at,verification_url,image_media_id,pdf_media_id,qr_url,description,sort_order,created_at,updated_at",achievements:"id,slug,title,description,achieved_at,related_project_id,media_id,sort_order"};
+   const name=path.split("/")[3],tables={
+    identity:["identity_profiles","is_published=1"],
+    education:["education","is_published=1"],
+    skills:["skills","is_published=1"],
+    projects:["projects","is_published=1 AND status!='Archived'"],
+    certificates:["certificates","is_published=1"],
+    achievements:["achievements","is_published=1"],
+    technologies:["technologies","is_published=1 AND archived=0"],
+    organizations:["organizations","is_published=1"],
+    organization_repositories:["organization_repositories","is_published=1 AND archived=0"],
+    institutions:["institutions","is_published=1"],
+    institution_people:["institution_people","is_published=1"],
+    institution_repositories:["institution_repositories","is_published=1"],
+    resume_sections:["resume_sections","is_published=1"],
+    profile_links:["profile_links","is_published=1"],
+    learning_progress:["learning_progress","is_published=1"],
+    credly_skill_wallet:["credly_skill_wallet","is_published=1"]
+   };
+   const cfg=tables[name];if(!cfg)return fail(404,"RESOURCE_NOT_FOUND","Unknown resource");
    const locale=url.searchParams.get("locale")==="ar"?"ar":"en";
-   const publicOrder={identity:"updated_at DESC",education:"sort_order ASC",skills:"sort_order ASC",projects:"sort_order ASC",certificates:"sort_order ASC",achievements:"sort_order ASC",technologies:"name ASC"};
-   const sql=name==="projects"?"SELECT id,slug,CASE WHEN ?='ar' THEN COALESCE(NULLIF(name_ar,''),name) ELSE name END AS name,locale,CASE WHEN ?='ar' THEN COALESCE(NULLIF(short_description_ar,''),short_description) ELSE short_description END AS short_description,CASE WHEN ?='ar' THEN COALESCE(NULLIF(description_ar,''),description) ELSE description END AS description,status,repository_url,live_url,cover_media_id,started_at,completed_at,sort_order,created_at,updated_at FROM projects WHERE is_published=1 AND status!='Archived' ORDER BY sort_order ASC LIMIT 100":"SELECT "+cols[name]+" FROM "+cfg[0]+" WHERE "+cfg[1]+" ORDER BY "+publicOrder[name]+" LIMIT 100";
-   const rows=name==="projects"?await q(sql,locale,locale,locale).all():await q(sql).all();return out({data:rows.results,total:rows.results.length,locale:name==="projects"?locale:undefined});
+   const hasLocaleParam=url.searchParams.has("locale");
+   const cols={
+    identity:"id,locale,full_name,professional_title,headline,biography,location,avatar_media_id,avatar_url,alternate_names,updated_at",
+    education:"id,institution,institution_ar,degree,degree_ar,field_of_study,field_of_study_ar,location,start_date,end_date,status,description,description_ar,institution_id,sort_order",
+    skills:"id,name,locale,category,proficiency,sort_order",
+    technologies:"id,name,category,logo_url,website_url",
+    projects:"id,slug,name,locale,short_description,description,status,repository_url,live_url,readme_url,repository_owner,repository_name,category,category_ar,stack_json,division,evidence_level,ownership_type,cover_media_id,started_at,completed_at,sort_order,created_at,updated_at",
+    certificates:"id,slug,title,title_ar,title_en,issuer,issuer_ar,issuer_en,category,credential_id,issued_at,expires_at,verification_url,image_media_id,pdf_media_id,qr_url,description,description_ar,description_en,badge_image_url,source_file_url,preview_image_url,tags_ar,tags_en,badge_skills_ar,badge_skills_en,trainer,program,credential_kind,platform_date,team_name,project_name,source_key,provider_key,display_date_ar,display_date_en,sort_order,created_at,updated_at",
+    achievements:"id,slug,title,title_ar,title_en,description,description_ar,description_en,achieved_at,related_project_id,media_id,sort_order",
+    organizations:"id,slug,name_en,name_ar,tagline_en,tagline_ar,description_en,description_ar,mission_en,mission_ar,github_url,website_url,logo_url,focus_en,focus_ar,public_repository_count,project_count,sort_order,updated_at",
+    organization_repositories:"id,organization_id,repository_owner,repository_name,product_name_en,product_name_ar,repository_url,readme_url,category_en,category_ar,description_en,description_ar,status_en,status_ar,note_en,note_ar,default_branch,visibility,stack_json,image_url,image_alt_en,linked_project_id,source_url,sort_order,updated_at",
+    institutions:"id,slug,kind,name_en,name_ar,description_en,description_ar,location_en,location_ar,website_url,github_url,ror_identifier,logo_url,sort_order,updated_at",
+    institution_people:"id,institution_id,person_name_en,person_name_ar,role_en,role_ar,relation_type,sort_order",
+    institution_repositories:"id,institution_id,repository_owner,repository_name,product_name_en,product_name_ar,repository_url,readme_url,description_en,description_ar,stack_json,sort_order",
+    resume_sections:"id,section_key,locale,title,subtitle,body,content_json,source_url,sort_order,updated_at",
+    profile_links:"id,platform,label_en,label_ar,url,sort_order",
+    learning_progress:"id,name_ar,name_en,progress_percent,duration,difficulty,course_url,sort_order,updated_at",
+    credly_skill_wallet:"id,name_en,name_ar,source_url,source_kind,sort_order"
+   };
+   const publicOrder={identity:"updated_at DESC",education:"sort_order ASC",skills:"sort_order ASC",projects:"sort_order ASC",certificates:"sort_order ASC",achievements:"sort_order ASC",technologies:"name ASC",organizations:"sort_order ASC",organization_repositories:"sort_order ASC",institutions:"sort_order ASC",institution_people:"sort_order ASC",institution_repositories:"sort_order ASC",resume_sections:"sort_order ASC",profile_links:"sort_order ASC",learning_progress:"sort_order ASC",credly_skill_wallet:"sort_order ASC"};
+   if(name==="projects"){
+    const sql="SELECT id,slug,CASE WHEN ?='ar' THEN COALESCE(NULLIF(name_ar,''),name) ELSE name END AS name,locale,CASE WHEN ?='ar' THEN COALESCE(NULLIF(short_description_ar,''),short_description) ELSE short_description END AS short_description,CASE WHEN ?='ar' THEN COALESCE(NULLIF(description_ar,''),description) ELSE description END AS description,status,repository_url,live_url,readme_url,repository_owner,repository_name,category,category_ar,stack_json,division,evidence_level,ownership_type,cover_media_id,started_at,completed_at,sort_order,created_at,updated_at FROM projects WHERE is_published=1 AND status!='Archived' ORDER BY sort_order ASC LIMIT 100";
+    const rows=await q(sql,locale,locale,locale).all();
+    return out({data:rows.results,total:rows.results.length,locale});
+   }
+   if(name==="certificates"&&hasLocaleParam){
+    const sql="SELECT id,slug,CASE WHEN ?='ar' THEN COALESCE(NULLIF(title_ar,''),title) ELSE COALESCE(NULLIF(title_en,''),title) END AS title,CASE WHEN ?='ar' THEN COALESCE(NULLIF(issuer_ar,''),issuer) ELSE COALESCE(NULLIF(issuer_en,''),issuer) END AS issuer,category,credential_id,issued_at,expires_at,verification_url,image_media_id,pdf_media_id,qr_url,CASE WHEN ?='ar' THEN COALESCE(NULLIF(description_ar,''),description) ELSE COALESCE(NULLIF(description_en,''),description) END AS description,badge_image_url,source_file_url,preview_image_url,tags_ar,tags_en,badge_skills_ar,badge_skills_en,trainer,program,credential_kind,platform_date,team_name,project_name,source_key,provider_key,display_date_ar,display_date_en,sort_order,created_at,updated_at FROM certificates WHERE is_published=1 ORDER BY sort_order ASC LIMIT 100";
+    const rows=await q(sql,locale,locale,locale).all();
+    return out({data:rows.results,total:rows.results.length,locale});
+   }
+   if(name==="education"&&hasLocaleParam){
+    const sql="SELECT id,CASE WHEN ?='ar' THEN COALESCE(NULLIF(institution_ar,''),institution) ELSE institution END AS institution,CASE WHEN ?='ar' THEN COALESCE(NULLIF(degree_ar,''),degree) ELSE degree END AS degree,CASE WHEN ?='ar' THEN COALESCE(NULLIF(field_of_study_ar,''),field_of_study) ELSE field_of_study END AS field_of_study,location,start_date,end_date,status,CASE WHEN ?='ar' THEN COALESCE(NULLIF(description_ar,''),description) ELSE description END AS description,institution_id,sort_order FROM education WHERE is_published=1 ORDER BY sort_order ASC LIMIT 100";
+    const rows=await q(sql,locale,locale,locale,locale).all();
+    return out({data:rows.results,total:rows.results.length,locale});
+   }
+   if(name==="achievements"&&hasLocaleParam){
+    const sql="SELECT id,slug,CASE WHEN ?='ar' THEN COALESCE(NULLIF(title_ar,''),title) ELSE COALESCE(NULLIF(title_en,''),title) END AS title,CASE WHEN ?='ar' THEN COALESCE(NULLIF(description_ar,''),description) ELSE COALESCE(NULLIF(description_en,''),description) END AS description,achieved_at,related_project_id,media_id,sort_order FROM achievements WHERE is_published=1 ORDER BY sort_order ASC LIMIT 100";
+    const rows=await q(sql,locale,locale).all();
+    return out({data:rows.results,total:rows.results.length,locale});
+   }
+   const sql="SELECT "+cols[name]+" FROM "+cfg[0]+" WHERE "+cfg[1]+" ORDER BY "+publicOrder[name]+" LIMIT 100";
+   const rows=await q(sql).all();return out({data:rows.results,total:rows.results.length,locale:hasLocaleParam?locale:undefined});
   }
   return fail(404,"NOT_FOUND","Route not found");
  }

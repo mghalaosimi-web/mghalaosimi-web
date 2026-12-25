@@ -14,9 +14,18 @@ const PUBLIC_CACHEABLE_CATALOG_RESOURCES = new Set([
   "projects",
   "certificates",
   "achievements",
+  "organizations",
+  "organization_repositories",
+  "institutions",
+  "institution_people",
+  "institution_repositories",
+  "resume_sections",
+  "profile_links",
+  "learning_progress",
+  "credly_skill_wallet",
 ]);
 const PUBLIC_CATALOG_CACHE_CONTROL =
-  "public, max-age=0, s-maxage=300";
+  "public, max-age=0, s-maxage=300, stale-while-revalidate=60";
 
 async function dispatch(request: Request, context: RouteContext): Promise<Response> {
   const { path } = await context.params;
@@ -35,10 +44,19 @@ async function dispatch(request: Request, context: RouteContext): Promise<Respon
   ) {
     const headers = new Headers(response.headers);
     headers.set("Cache-Control", PUBLIC_CATALOG_CACHE_CONTROL);
+    headers.set("Vary", "Origin, Accept-Encoding");
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
       headers,
+    });
+  }
+
+  if (request.method === "HEAD") {
+    return new Response(null, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers,
     });
   }
 
