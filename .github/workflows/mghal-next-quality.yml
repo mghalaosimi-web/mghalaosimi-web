@@ -69,7 +69,9 @@ jobs:
       - name: Run full backend verification suite (typecheck, lint, Vitest, node tests, syntax checks)
         run: npm --prefix mghal-backend run check
       - name: Verify PostgreSQL candidate migration manifest
-        run: node scripts/check-postgres-migration-manifest.mjs
+        run: npm run check:migration-manifest
+      - name: Verify public publish invalidation endpoint and HMAC logic
+        run: npm run test:public-revalidate
       - name: Run consolidated public experience acceptance
         run: npm run accept:public-experience
       - name: Upload consolidated acceptance logs and summary

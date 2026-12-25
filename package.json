@@ -61,7 +61,14 @@
     "test:admin-panel": "node scripts/test-admin-panel.mjs",
     "test:public-invalidation-contract": "node --test scripts/test-public-invalidation-contract.mjs",
     "test:public-data-access-layer": "node --test scripts/test-public-data-access-layer.mjs",
-    "test:public-catalog-cache": "node --test scripts/test-public-catalog-cache.mjs"
+    "test:public-catalog-cache": "node --test scripts/test-public-catalog-cache.mjs",
+    "test:public-revalidate": "node --test mghal-backend/node/tests/public-revalidate.node-test.mjs",
+    "test:postgres-integration": "node --test mghal-backend/node/tests/postgres-integration.node-test.mjs",
+    "test:security-rbac": "node --test scripts/test-security-rbac-e2e.mjs",
+    "test:e2e-full": "node scripts/test-e2e-full-acceptance.mjs",
+    "audit:db-media": "node mghal-backend/node/audit-legacy-media.mjs",
+    "db:migrate:status": "node mghal-backend/postgres/migrate.mjs --status",
+    "check:migration-manifest": "node scripts/check-postgres-migration-manifest.mjs"
   },
   "dependencies": {
     "@vercel/speed-insights": "^2.1.1",
