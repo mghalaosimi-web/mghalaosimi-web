@@ -32,7 +32,7 @@
   </g>
 
   <text x="76" y="250" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="54" font-weight="800">ABDULMALIK ERP</text>
-  <text x="76" y="305" fill="#FEF3C7" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" opacity="0.92">Retail POS, Inventory & Accounting Suite</text>
+  <text x="76" y="305" fill="#FEF3C7" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" opacity="0.92">Retail POS, Inventory &amp; Accounting Suite</text>
   <line x1="76" y1="346" x2="640" y2="346" stroke="#FCD34D" stroke-opacity="0.45" stroke-width="2"/>
   <text x="76" y="392" fill="#FCD34D" font-family="ui-monospace,SFMono-Regular,monospace" font-size="15" font-weight="700" letter-spacing="1.8">M.GH.AL · VERIFIED ENGINEERING RECORD</text>
 

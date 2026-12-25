@@ -32,7 +32,7 @@
   </g>
 
   <text x="76" y="250" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="54" font-weight="800">Yemen AI</text>
-  <text x="76" y="305" fill="#E0F2FE" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" opacity="0.92">Bilingual Knowledge & RAG Intelligence</text>
+  <text x="76" y="305" fill="#E0F2FE" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" opacity="0.92">Bilingual Knowledge &amp; RAG Intelligence</text>
   <line x1="76" y1="346" x2="640" y2="346" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
   <text x="76" y="392" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,monospace" font-size="15" font-weight="700" letter-spacing="1.8">M.GH.AL · VERIFIED ENGINEERING RECORD</text>
 
