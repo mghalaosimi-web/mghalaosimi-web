@@ -21,3 +21,14 @@ No new deployment, rollback, alias mutation or environment change was initiated.
 
 ## Current disposition
 **DEPLOYMENT METADATA VERIFIED; RELEASE QUALITY GATE OPEN.**
+
+
+## Public route and SEO endpoint smoke — 2026-12-26
+A read-only HTTP fetch of the deployed production origin returned **200 OK for all 34 checked public routes**: `/`, `/en`, and the Arabic/English pairs for About, Skills, Projects, Labs, Research, Credentials, Photos, Contact, Diaries, Timeline, CV, Academic, Surveys, Institutions, Organizations and EduNivora. This verifies HTTP availability only; it is not a responsive/browser interaction test.
+
+Additional endpoint checks:
+- `/robots.txt`: 200; allows public crawling and disallows `/admin` and `/api`; advertises `sitemap.xml` and `public-sitemap.xml`.
+- `/sitemap.xml`: 200; 154 `<loc>` entries, all unique; 462 hreflang links across `ar`, `en`, `x-default`; no /profile, /admin or /api entries. Latest `lastmod` found: 2026-12-25.
+- A deliberately nonexistent path returned 404 with `noindex, follow` metadata.
+
+These endpoint results do not prove Google indexing, canonical correctness on every page, structured-data validity, visual correctness or user-interaction success.
