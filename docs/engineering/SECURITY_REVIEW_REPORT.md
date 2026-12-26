@@ -1,0 +1,30 @@
+# Security Review Report — 2026-12-26
+
+## Scope
+Read-only review of current repository evidence and the latest CI run. No Production data, database schema, migrations, secrets, provider configuration or admin service were modified.
+
+## Checks evidenced by current CI
+Run [#2979](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51861656323) passed:
+- Root production dependency audit (`npm audit --omit=dev --audit-level=moderate`).
+- Backend production dependency audit.
+- Backend typecheck, lint, Vitest and Node test suite.
+- API runtime tests and security-header checks.
+- Publish invalidation endpoint/HMAC logic tests.
+- PostgreSQL candidate migration manifest validation (validation only; no migration applied).
+
+## Source-review finding: project README renderer
+`app/projects/[slug]/ReadmeRenderer.tsx` is a bespoke partial Markdown parser. It does not explicitly allow-list URL schemes before placing parsed destinations into `href`/image `src`; relative GitHub assets are hard-coded to `main`. This is a hardening and correctness gap requiring targeted tests for `javascript:`, protocol-relative URLs, data URLs, external HTTPS, relative paths and malformed Markdown. No successful exploit is asserted by this source observation.
+
+## Not independently verified
+- Full authenticated RBAC and owner-only inbox flows against current Production.
+- CSRF behavior for every state-changing endpoint.
+- Rate-limit behavior under load and all abuse paths.
+- Production secret rotation and Worker-to-Vercel HMAC integration.
+- Full dynamic XSS/open-redirect review across every API and route.
+- External dependency review beyond the CI audit scope; penetration testing.
+
+## Safety
+No secret values were fetched or printed. No database write/migration, D1 use, Prisma push, provider setting change or destructive operation was performed.
+
+## Current disposition
+**PARTIALLY REVIEWED — NOT A SECURITY CERTIFICATION.**
