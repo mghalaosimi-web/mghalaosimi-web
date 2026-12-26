@@ -39,7 +39,7 @@ function resolveRepositoryUrl(rawUrl: string, context: RepositoryContext | null,
   const path = rawUrl.trim().replace(/^(?:\.\/)+/, '').replace(/^\.\//, '');
   if (!path || path.startsWith('/')) return null;
   const decodedParts = path.split('/').map(decodeURIComponentSafe);
-  if (decodedParts.some((part) => part === '..' || part === '.' || part.includes('/') || part.includes('\\\\'))) return null;
+  if (decodedParts.some((part) => part === '..' || part === '.' || part.includes('/') || part.includes('\\'))) return null;
   const encodedPath = decodedParts.map((part) => encodeURIComponent(part)).join('/');
   const base = image
     ? `https://raw.githubusercontent.com/${context.owner}/${context.repository}/${context.branch}`
