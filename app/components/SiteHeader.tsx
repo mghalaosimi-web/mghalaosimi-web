@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import styles from './SiteHeader.module.css';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import SiteSearch from './SiteSearch';
@@ -28,6 +29,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     : pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
   const router = useRouter();
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -46,6 +48,10 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
     setTheme(next);
     try { window.localStorage.setItem('mghal:theme', next); } catch { /* Storage may be disabled. */ }
   }
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const activeLink = document.querySelector<HTMLElement>('.mghal-primary-nav a[aria-current="page"]');
@@ -124,28 +130,29 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
   const enDestination = localePathname === '/' ? '/en' : '/en' + localePathname;
 
   return (
-    <header className="mghal-header" data-site-header>
+    <header className="mghal-header" data-site-header data-menu-open={isMenuOpen}>
       <Link className="mghal-logo" href={localizeHref('/')} aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
-      <nav className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
+      <button type="button" className={"mghal-menu-toggle " + styles.menuToggle} aria-controls="mghal-primary-navigation" aria-expanded={isMenuOpen} aria-label={isMenuOpen ? (isEn ? "Close navigation" : "إغلاق القائمة") : (isEn ? "Open navigation" : "فتح القائمة")} onClick={() => setIsMenuOpen((open) => !open)}>{isMenuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}</button>
+      <nav id="mghal-primary-navigation" className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
         {links.filter((item) => primaryRoutes.includes(item.href)).map((item) => {
           const active = localePathname === item.href || (item.href !== '/' && localePathname.startsWith(item.href + '/'));
-          return <Link key={item.href} href={localizeHref(item.href)} aria-current={active ? 'page' : undefined}>{isEn ? item.en : item.ar}</Link>;
+          return <Link key={item.href} href={localizeHref(item.href)} aria-current={active ? 'page' : undefined} onClick={() => setIsMenuOpen(false)}>{isEn ? item.en : item.ar}</Link>;
         })}
       </nav>
-      <SiteSearch isEn={isEn}/>
-      <button type="button" className="mghal-theme-toggle" onClick={toggleTheme}
+      <div className={styles.search}><SiteSearch isEn={isEn}/></div>
+      <button type="button" className={"mghal-theme-toggle " + styles.themeToggle} onClick={toggleTheme}
         aria-label={theme === 'dark' ? (isEn ? 'Switch to light mode' : 'التبديل إلى الوضع الفاتح') : (isEn ? 'Switch to dark mode' : 'التبديل إلى الوضع الداكن')}
         aria-pressed={theme === 'light'}
         title={theme === 'dark' ? (isEn ? 'Light mode' : 'الوضع الفاتح') : (isEn ? 'Dark mode' : 'الوضع الداكن')}>
         {theme === 'dark' ? <Sun size={17} aria-hidden="true"/> : <Moon size={17} aria-hidden="true"/>}
         <span>{theme === 'dark' ? (isEn ? 'Light' : 'فاتح') : (isEn ? 'Dark' : 'داكن')}</span>
       </button>
-      <div className="mghal-language" aria-label={isEn ? 'Language' : 'اللغة'}>
+      <div className={"mghal-language " + styles.language} aria-label={isEn ? 'Language' : 'اللغة'}>
         <a href={`/language/ar?next=${encodeURIComponent(arDestination)}`} aria-current={!isEn ? 'page' : undefined} lang="ar">AR</a>
         <span aria-hidden="true">/</span>
         <a href={`/language/en?next=${encodeURIComponent(enDestination)}`} aria-current={isEn ? 'page' : undefined} lang="en">EN</a>
       </div>
-      <a className="mghal-header-cta" href="https://github.com/mghalaosimi-web" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a className={"mghal-header-cta " + styles.headerCta} href="https://github.com/mghalaosimi-web" target="_blank" rel="noreferrer">GitHub ↗</a>
     </header>
   );
 }
