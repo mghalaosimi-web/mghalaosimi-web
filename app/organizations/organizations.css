@@ -286,3 +286,6 @@ html[data-mghal-theme="light"] .org-page .org-branch-status>b,
 html[data-mghal-theme="light"] .org-page .org-independent-initiative>div>span,
 html[data-mghal-theme="light"] .org-page .org-independent-actions a,
 html[data-mghal-theme="light"] .org-page a[href$="EduNivora"]{color:#854400;}
+
+/* WCAG 2.2 AA: use a readable light-mode foreground for small category labels. */
+html[data-mghal-theme="light"] .org-branch-project>small{color:#854400}
