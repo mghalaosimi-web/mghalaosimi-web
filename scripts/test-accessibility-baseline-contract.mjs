@@ -4,7 +4,7 @@ const script=readFileSync(new URL('../scripts/capture-accessibility-audit.mjs',i
 const docs=readFileSync(new URL('../docs/PUBLIC_ACCESSIBILITY_BASELINE.md',import.meta.url),'utf8');
 for(const route of ['/','/en','/about','/en/about','/skills','/en/skills','/projects','/en/projects','/labs','/en/labs','/research','/en/research','/credentials','/en/credentials','/photos','/en/photos','/contact','/en/contact','/diaries','/en/diaries','/institutions','/en/institutions','/organizations','/en/organizations','/edunivora','/en/edunivora'])assert.ok(script.includes("'"+route+"'"),'Missing route '+route);
 assert.ok(script.includes("const themes=['dark','light']"));
-assert.ok(script.includes("width:375,height:812")&&script.includes("width:1440,height:900"));
+for(const width of [320,375,430,768,1024,1440])assert.ok(script.includes(`width:${width}`),`Accessibility axe matrix is missing ${width}px coverage.`);
 assert.ok(script.includes("wcag22aa")&&script.includes("axe.run"));
 assert.ok(script.includes("waitForFunction(expected=>document.documentElement.getAttribute('data-mghal-theme')===expected,theme"), 'Accessibility audit must wait for the requested theme to be applied before measuring contrast.');
 assert.ok(script.includes('documentTheme'), 'Accessibility evidence must record the computed root theme state.');
