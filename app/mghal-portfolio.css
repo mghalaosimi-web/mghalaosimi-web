@@ -1152,3 +1152,43 @@ html[data-mghal-theme="light"] .mghal-cv-variants button.is-active,html[data-mgh
 .mghal-survey-error{color:var(--mghal-color-danger);margin:0;font-weight:600}
 .mghal-survey-agg-row{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--mghal-color-border-soft)}
 
+
+
+/* 2026-12-26: reserve independent header grid tracks for logo and search. */
+@media(max-width:1050px){
+  .mghal-header{
+    grid-template-columns:max-content minmax(0,1fr) 40px max-content;
+    grid-template-areas:"brand language search cta" "nav nav nav nav";
+    column-gap:clamp(5px,1.5vw,12px);
+  }
+  .mghal-header>.mghal-logo{
+    grid-area:brand;
+    position:relative;
+    z-index:2;
+    min-width:max-content;
+    flex-shrink:0;
+  }
+  .mghal-header>.mghal-language{
+    grid-area:language;
+    justify-self:end;
+    min-width:0;
+    white-space:nowrap;
+  }
+  .mghal-header>.mghal-search-trigger{
+    grid-area:search;
+    position:relative;
+    z-index:3;
+    display:inline-flex;
+    width:40px;
+    min-width:40px;
+    max-width:40px;
+    justify-self:center;
+    flex:0 0 40px;
+    margin:0;
+  }
+  .mghal-header>.mghal-header-cta{
+    grid-area:cta;
+    justify-self:end;
+    white-space:nowrap;
+  }
+}
