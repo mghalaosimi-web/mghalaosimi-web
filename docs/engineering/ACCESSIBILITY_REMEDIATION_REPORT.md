@@ -31,3 +31,15 @@ The log reports violation IDs and node counts, but does not print the individual
 
 ## Current disposition
 **OPEN — NOT WCAG 2.2 AA VERIFIED.**
+
+
+
+## Exact node-level remediation — 2026-12-26
+
+The uploaded axe JSON artifact was downloaded and inspected. Exact nodes and computed colors:
+
+- `/projects`: nine action targets per theme. Targets include the Humanity System plan action, FocusFlow plan action, and live/repository/README links in featured cards 5, 8 and 9. axe reports the effective unoccluded region as 14.5px high and safe clickable diameter 14.6px.
+- `/en/institutions`: `.mghal-ip-breadcrumb > a[href="/en"]`; foreground #aa7c4d on white (3.68:1 mobile) and #aa7e4f on white (3.61:1 desktop).
+- `/en/organizations`: ten `#project-<slug> > small` category labels; #E5850A on white (2.73:1).
+
+Remediation added to the closure branch: mobile project actions now have explicit 44px dimensions and 10px row/column gaps; the light-mode institution breadcrumb uses #475569 without opacity reduction; organization category labels use #854400. Static regression assertions and contrast calculations were added. These are **implemented, not yet runtime verified**; rerun axe and the full quality workflow before changing status to verified.
