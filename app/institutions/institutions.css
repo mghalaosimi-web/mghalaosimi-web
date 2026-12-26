@@ -30,3 +30,7 @@ html[data-mghal-theme="light"] .mghal-institution-profile .mghal-ip-kicker,
 html[data-mghal-theme="light"] .mghal-institution-profile .mghal-ip-index{color:#795D28;}
 html[data-mghal-theme="light"] .mghal-institution-profile .mghal-ip-section p{color:#475569;opacity:1;}
 html[data-mghal-theme="light"] .mghal-institution-profile .mghal-ip-footer{color:#52627A;opacity:1;}
+
+/* WCAG 2.2 AA: avoid opacity-reducing the breadcrumb's inherited foreground. */
+html[data-mghal-theme="light"] .mghal-ip-breadcrumb{color:#475569;opacity:1}
+html[data-mghal-theme="light"] .mghal-ip-breadcrumb>a{color:#475569}
