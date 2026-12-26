@@ -422,3 +422,72 @@ html[data-mghal-theme="light"] .p2-readme-table tbody tr:nth-child(even){backgro
   min-height:210px;
  }
 }
+
+
+/* 2026-12-26: deterministic featured-card layout and bounded actions. */
+.projects-v2 .p2-featured-card{
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(220px,3fr);
+  grid-template-rows:minmax(240px,auto);
+  grid-template-areas:"copy artwork";
+  direction:ltr;
+  align-items:stretch;
+  min-width:0;
+}
+.projects-v2 .p2-featured-copy{
+  grid-area:copy;
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+.projects-v2 .p2-featured-visual{
+  grid-area:artwork;
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.projects-v2 .p2-featured-copy .p2-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  min-width:0;
+  max-width:100%;
+}
+.projects-v2 .p2-featured-copy .p2-actions>*{
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.projects-v2 .p2-featured-copy .p2-plan-action{
+  flex:0 1 auto;
+}
+.projects-v2 .p2-project-artwork small{display:block}
+@media(max-width:700px){
+  .projects-v2 .p2-featured-card{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto;
+    grid-template-areas:"artwork" "copy";
+  }
+  .projects-v2 .p2-featured-visual{
+    grid-column:1;
+    grid-row:1;
+    min-height:0;
+    aspect-ratio:16/9;
+  }
+  .projects-v2 .p2-featured-copy{
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    padding:16px;
+  }
+  .projects-v2 .p2-featured-copy .p2-actions>*{flex:0 1 auto}
+}
