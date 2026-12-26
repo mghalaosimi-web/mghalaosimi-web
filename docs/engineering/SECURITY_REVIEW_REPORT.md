@@ -28,3 +28,7 @@ No secret values were fetched or printed. No database write/migration, D1 use, P
 
 ## Current disposition
 **PARTIALLY REVIEWED — NOT A SECURITY CERTIFICATION.**
+
+
+## Markdown renderer dependency note
+The root `package.json` has no direct `react-markdown`, `remark`, `rehype`, `marked` or equivalent Markdown parser dependency. `ReadmeRenderer.tsx` therefore remains a hand-written partial parser. The code does not call `dangerouslySetInnerHTML`, but parsed link/image destinations are not explicitly scheme-allow-listed, and relative repository assets are hard-coded to `main`. Do not classify this renderer as hardened until parser/URL tests and a correct repository-default-branch strategy are in place.
