@@ -303,3 +303,25 @@ html[data-mghal-theme="light"] .p2-readme-table tbody tr:nth-child(even){backgro
   z-index:1;
  }
 }
+
+/* Compact repository directory: a distinct, link-first view of the same personal projects. */
+.projects-v2 .p2-repository-list{display:grid;gap:8px}
+.projects-v2 .p2-repository-list .p2-project-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;direction:ltr}
+.projects-v2 .p2-repository-list .p2-card-visual{display:none}
+.projects-v2 .p2-repository-list .p2-card-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 16px;padding:13px 18px}
+.projects-v2 .p2-repository-list .p2-card-head,
+.projects-v2 .p2-repository-list .p2-card-body>small,
+.projects-v2 .p2-repository-list .p2-card-body>.p2-date-meta,
+.projects-v2 .p2-repository-list .p2-card-body>h3{grid-column:1;min-width:0}
+.projects-v2 .p2-repository-list .p2-card-head{margin:0}
+.projects-v2 .p2-repository-list .p2-card-body>p:not(.p2-date-meta),
+.projects-v2 .p2-repository-list .p2-card-body>.p2-tags{display:none}
+.projects-v2 .p2-repository-list .p2-card-body>h3{margin:2px 0;font-size:15px}
+.projects-v2 .p2-repository-list .p2-actions{grid-column:2;grid-row:1/5;justify-content:flex-end;align-self:center;margin:0;padding:0;border:0}
+.projects-v2 .p2-repository-list .p2-actions>button{display:none}
+.projects-v2 .p2-repository-list .p2-actions>a{min-height:40px}
+@media(max-width:700px){
+ .projects-v2 .p2-repository-list .p2-card-body{grid-template-columns:minmax(0,1fr);gap:5px;padding:12px}
+ .projects-v2 .p2-repository-list .p2-actions{grid-column:1;grid-row:auto;justify-content:flex-start;flex-wrap:wrap;margin-top:5px}
+ .projects-v2 .p2-repository-list .p2-actions>a{min-height:44px}
+}
