@@ -28,3 +28,7 @@ Fix the reported accessibility nodes, verify About capture and all 19 screenshot
 
 ## Release decision
 **NOT PASSED.** No merge or production deployment is authorized by this report.
+
+
+## Candidate run #2988 and corrected verification strategy
+Run [#2988](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51986186314) executed on PR head `fa39c8348ded3248152230104bf6bfafd998d682`. Backend, typecheck/lint, build, content/SEO checks, Organizations 24-screenshot acceptance and bilingual responsive capture (280 route + 20 Labs screenshots) passed. Accessibility reported the same six serious issues because its origin was hard-coded to Production; About capture failed in English because the test used Arabic route `/about` while expecting English text. The follow-up patch now uses `/en/about` and audits/measures the local candidate build instead of Production. Run #2990 is the first CI run for this corrected candidate SHA and remains in progress at report time.
