@@ -295,7 +295,7 @@ export default async function ProjectDetailView({
               </a>
             )}
           </div>
-          <ReadmeRenderer markdown={projectReadmesBySlug[slug]} repoUrl={p.url} />
+          <ReadmeRenderer markdown={projectReadmesBySlug[slug]} repoUrl={p.readme} />
         </section>
       )}
       <section className="p2-evidence-note">

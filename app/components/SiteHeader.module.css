@@ -1,5 +1,5 @@
 .menuToggle{display:none}
-.search{display:flex;align-items:center;min-width:0}
+.search{display:flex;align-items:center;justify-content:center;min-width:44px;flex:0 0 44px}
 .themeToggle{flex:0 0 auto}
 .language{flex:0 0 auto}
 .headerCta{flex:0 0 auto}
@@ -32,11 +32,11 @@
     border-color:var(--mghal-color-focus);
   }
   .header:global(.mghal-header) :global(.mghal-theme-toggle span){display:none}
-  .header:global(.mghal-header) :global(.mghal-search-trigger){display:inline-flex;align-items:center;justify-content:center;width:42px;min-width:42px;height:42px;padding:8px}
+  .header:global(.mghal-header) :global(.mghal-search-trigger){display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:8px;position:relative;z-index:1}
   .header:global(.mghal-header) :global(.mghal-search-trigger span),.header:global(.mghal-header) :global(.mghal-search-trigger kbd){display:none}
 }
 @media(max-width:700px){
-  .header:global(.mghal-header){grid-template-columns:minmax(0,1fr) 42px 42px auto;grid-template-areas:"brand search theme language" "nav nav nav nav";padding:9px 12px!important;gap:7px}
+  .header:global(.mghal-header){grid-template-columns:minmax(0,1fr) 44px 44px auto;grid-template-areas:"brand search theme language" "nav nav nav nav";padding:9px 12px!important;gap:7px}
   .language{grid-area:language;justify-self:end}
   .headerCta{display:none!important}
   .header:global(.mghal-header) :global(.mghal-logo::before){width:36px;height:36px}
