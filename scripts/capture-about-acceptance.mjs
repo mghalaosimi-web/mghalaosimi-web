@@ -30,10 +30,13 @@ try{
         const page=await context.newPage();
         if(locale.id==='en')await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
         console.log('Capturing isolated About track:',locale.id,theme,viewport.id);
-        await page.goto(baseURL+'/about',{waitUntil:'networkidle'});
+        await page.goto(baseURL+'/about',{waitUntil:'domcontentloaded'});
+        await page.locator('.ab2').waitFor({state:'visible',timeout:15000});
+        await page.waitForFunction(expected=>document.querySelector('.ab2-copy h1')?.textContent?.trim()===expected,locale.heading,{timeout:10000});
         await page.evaluate(value=>localStorage.setItem('mghal:theme',value),theme);
-        await page.reload({waitUntil:'networkidle'});
-        await page.waitForSelector('.ab2',{state:'visible'});
+        await page.reload({waitUntil:'domcontentloaded'});
+        await page.locator('.ab2').waitFor({state:'visible',timeout:15000});
+        await page.waitForFunction(expected=>document.querySelector('.ab2-copy h1')?.textContent?.trim()===expected,locale.heading,{timeout:10000});
         assert.equal((await page.locator('.ab2-copy h1').textContent())?.trim(),locale.heading,locale.id+' locale content did not render');
         assert.equal(await page.locator('#ab2-professional').count(),1,'Professional track must be the default track');
         assert.equal(await page.locator('#ab2-personal').count(),0,'Personal track must not be stacked into professional view');
@@ -50,7 +53,7 @@ try{
         assert.notEqual(personalContent,professionalContent,'Personal and professional tracks must render distinct content');
         console.log(`Verified distinct tracks at ${viewport.id}px (${theme}): professional=${professionalHeight}px, personal=${personalHeight}px`);
         await page.screenshot({path:outputDir+`/about-${locale.id}-personal-${viewport.id}-${theme}.png`,fullPage:true,animations:'disabled'});
-        await page.reload({waitUntil:'networkidle'});
+        await page.reload({waitUntil:'domcontentloaded'});
         assert.equal(await page.locator('#ab2-personal').count(),1,'Direct ?track=journey link must render the personal journey after reload');
         assert.equal(await page.locator('#ab2-professional').count(),0,'Direct ?track=journey link must keep the professional section hidden');
         await context.close();
@@ -63,7 +66,8 @@ try{
     await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
     const page=await context.newPage();
     if(locale.id==='en')await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
-    await page.goto(baseURL+'/about',{waitUntil:'networkidle'});
+    await page.goto(baseURL+'/about',{waitUntil:'domcontentloaded'});
+    await page.locator('[data-site-header]').waitFor({state:'visible',timeout:15000});
     const header=page.locator('[data-site-header]');
     const nav=header.locator('.mghal-primary-nav');
     const allLinks=nav.locator('a');
@@ -90,8 +94,8 @@ try{
     const context=await browser.newContext({viewport:{width:375,height:812},deviceScaleFactor:1,isMobile:true,hasTouch:true});
     await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
     const page=await context.newPage();
-    await page.goto(baseURL+(locale.id==='en'?'/en':'/'),{waitUntil:'networkidle'});
-    await page.locator('main#main').waitFor({state:'visible'});
+    await page.goto(baseURL+(locale.id==='en'?'/en':'/'),{waitUntil:'domcontentloaded'});
+    await page.locator('main#main').waitFor({state:'visible',timeout:15000});
     assert.equal(await page.locator('html').getAttribute('lang'),locale.id,locale.id+' swipe fixture must load in the requested locale');
     // Wait for SiteHeader hydration to attach the real touch listeners before dispatching a gesture.
     await page.waitForFunction(()=>document.documentElement.dataset.mghalPageSwipeReady==='true',{timeout:10000});
@@ -123,7 +127,8 @@ try{
     assert.equal(await page.locator('main#main h1').textContent().then(value=>value?.includes(locale.id==='en'?'Mohammed Ghaleb':'محمد غالب')),true,locale.id+' About destination must render the correct localized heading');
     console.log('Verified emulated mobile page swipe:',locale.id,'Home → About');
 
-    await page.goto(baseURL+'/projects/waynah',{waitUntil:'networkidle'});
+    await page.goto(baseURL+'/projects/waynah',{waitUntil:'domcontentloaded'});
+    await page.locator('main#main').waitFor({state:'visible',timeout:15000});
     const nestedUrl=page.url();
     await page.evaluate(({startX,endX})=>{
       const target=document.querySelector('main#main');
@@ -140,7 +145,8 @@ try{
 
   const cvContext=await browser.newContext({viewport:{width:1440,height:1050},deviceScaleFactor:1});
   const cv=await cvContext.newPage();
-  await cv.goto(baseURL+'/resume.html',{waitUntil:'networkidle'});
+  await cv.goto(baseURL+'/resume.html',{waitUntil:'domcontentloaded'});
+  await cv.locator('.sheet').waitFor({state:'visible',timeout:15000});
   await cv.emulateMedia({media:'print'});
   assert.equal(await cv.locator('body').getAttribute('class'),'resume-page','CV must activate the dedicated print stylesheet');
   assert.equal(await cv.locator('.top').evaluate(el=>getComputedStyle(el).display),'none','Site header must be hidden in print output');
