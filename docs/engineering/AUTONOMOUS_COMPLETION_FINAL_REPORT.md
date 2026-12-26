@@ -103,3 +103,37 @@ This autonomous multi-agent engineering mission synchronized with the latest `or
 - **PR #228 (`628f9ee0`), PR #230 (`9a4730f7`), PR #231 (`f84c37c0`):** Added real local PNG previews for all 33/33 certificates, skills, and QR verification modal; verified Vercel Production deployment (`mghalaosimi-web.vercel.app`).
 - **PR #229 (`eb912fe0`), PR #232 (`573acb59`), PR #233 (`74c2822e`):** Added README-backed 8-chapter research (`data/project-research.ts`) and unified luxury custom-emblem SVG covers (`public/assets/projects/unified/<slug>.svg`) for all 19 projects, plus 50%/50% split image-and-copy cards across both the Arabic/English Homepage and Projects Center (`/projects` & `/en/projects`).
 - **Light-Mode WCAG AA Contrast & Token Sync:** Fixed `--mghal-light-muted` (`#475569`), mobile bottom nav muted color, and light-mode gold-ink contrast (`#854400`).
+
+
+---
+
+## Live execution update — 2026-12-26 (Asia/Aden)
+
+This update supersedes the report's earlier baseline SHA for current repository/deployment facts; all earlier local `mission/integration` test results remain historical evidence and are not silently promoted to the current main SHA.
+
+### Current repository and production
+- Current `main` HEAD inspected: `f0f1eb0c950ff08d62185fb98e8a9933e9655a73` (PR #239 merge).
+- PR #239 is merged; current production Vercel deployment `dpl_8aw8Qnnv5EtyVtuw3eJK5adNxXTN` is `READY` on the exact same SHA and aliases `https://mghalaosimi-web.vercel.app`.
+- No Production deployment, merge to main, database write, migration, secret change, or external service configuration change was performed in this update.
+
+### Current quality run #2979
+GitHub Actions run `51861656323` completed **FAILURE** on the current main SHA. The following pre-capture checks passed: npm CI, production dependency audit, credential/profile/design checks, public CSS/shell/freshness/invalidation/asset/media/PWA checks, API runtime and security headers, structured data, SEO/sitemap/clean URLs, Diaries/admin/certificate/project/navigation/route/home/search checks, backend install/audit/typecheck/lint/Vitest/Node tests, migration-manifest validation, HMAC invalidation checks, consolidated public acceptance, and client-bundle inventory.
+
+The accessibility capture measured 104 combinations and found 0 critical plus 6 serious violation instances:
+- `target-size`: `/projects`, mobile 375, dark and light; 9 nodes per theme.
+- `color-contrast`: `/en/institutions`, light, mobile 375 and desktop 1440; 1 node per viewport.
+- `color-contrast`: `/en/organizations`, light, mobile 375 and desktop 1440; 10 nodes per viewport.
+
+The About V2 capture failed with a Playwright `TimeoutError` at `scripts/capture-about-acceptance.mjs:35:20`. The script was waiting for `networkidle` on page navigation/reload. The 19-file evidence check and About artifact upload consequently failed. Other independent captures and uploads continued; the performance capture was skipped after the failed accessibility stage.
+
+### Remediation started on an isolated branch
+- Branch: `mission/autonomous-completion-2026-12-26`.
+- Commit: `75f289062002223e50e72ac17eeeae7333f9ec5d`.
+- Changed `scripts/capture-about-acceptance.mjs`: replaced network-idle waits with DOM-content readiness and explicit visible page/content readiness checks, including the About track, navigation, main content and CV sheet.
+- This change is **implemented, not yet verified**. It requires the PR workflow to run; do not treat the harness as fixed until the About screenshots and upload succeed on the candidate SHA.
+
+### Additional source review
+`app/projects/[slug]/ReadmeRenderer.tsx` remains a custom partial Markdown renderer. It hard-codes `main` for relative GitHub assets, does not fully support escaped table pipes/nested lists/reference links, and does not explicitly allow-list URL schemes. No untested parser replacement was committed. This remains an implementation task with regression/security tests required.
+
+### Closure decision
+The project is **NOT READY FOR FINAL CLOSURE**. Current Production is deployed and READY, but current-main CI fails; serious automated accessibility findings remain; performance measurement is skipped; About acceptance is not yet proven; ReadmeRenderer needs hardening; and full branch/PR unique-work reconciliation remains incomplete. The full evidence and task dispositions are recorded in the companion engineering reports.
