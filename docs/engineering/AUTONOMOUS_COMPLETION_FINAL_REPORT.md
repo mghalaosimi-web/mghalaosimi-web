@@ -141,3 +141,9 @@ The project is **NOT READY FOR FINAL CLOSURE**. Current Production is deployed a
 
 ### Post-branch inventory correction — 2026-12-26
 The pre-mission inventory contained 243 branches and 27 open PRs. This mission added exactly one isolated branch (`mission/autonomous-completion-2026-12-26`) and one draft PR (#240); the current inventory is therefore **244 branches and 28 open PRs**. These are counts, not proof that every old branch/PR's unique work has been diff-reconciled. PR #240 is open, draft, unmerged; current branch HEAD is `c270b6e4d6f4e535f0ebc708f19d69029bdff2ec`.
+
+
+## Live production route smoke — 2026-12-26
+A read-only production HTTP check returned 200 for all **34 bilingual public routes** in the scope list (root plus 16 AR/EN route pairs). `/robots.txt` returned 200 and disallows `/admin` and `/api`. `/sitemap.xml` returned 200 with 154 unique URLs, 462 hreflang alternates (`ar`, `en`, `x-default`), no /profile, /admin or /api URLs, and a latest `lastmod` of 2026-12-25. A nonexistent route returned 404 with `noindex, follow`. This is HTTP/SEO endpoint smoke only, not full Playwright responsive or interactive acceptance.
+
+PR #240 remains draft and unmerged. Its first CI run #2980 (`51985260841`) is still in progress and was created against earlier event SHA `0e18f1495f596bfe63939f0bde66a93704241ea6`, while the current PR head has advanced to `0b78c60d26884c82922fd39888079aa3c95fb1cd`. It is not valid evidence for the final PR head. No fresh CI run on the final head was observed at the time of this update.
