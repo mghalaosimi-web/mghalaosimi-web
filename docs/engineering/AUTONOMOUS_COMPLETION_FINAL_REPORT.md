@@ -137,3 +137,7 @@ The About V2 capture failed with a Playwright `TimeoutError` at `scripts/capture
 
 ### Closure decision
 The project is **NOT READY FOR FINAL CLOSURE**. Current Production is deployed and READY, but current-main CI fails; serious automated accessibility findings remain; performance measurement is skipped; About acceptance is not yet proven; ReadmeRenderer needs hardening; and full branch/PR unique-work reconciliation remains incomplete. The full evidence and task dispositions are recorded in the companion engineering reports.
+
+
+### Post-branch inventory correction — 2026-12-26
+The pre-mission inventory contained 243 branches and 27 open PRs. This mission added exactly one isolated branch (`mission/autonomous-completion-2026-12-26`) and one draft PR (#240); the current inventory is therefore **244 branches and 28 open PRs**. These are counts, not proof that every old branch/PR's unique work has been diff-reconciled. PR #240 is open, draft, unmerged; current branch HEAD is `c270b6e4d6f4e535f0ebc708f19d69029bdff2ec`.
