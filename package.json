@@ -68,7 +68,8 @@
     "test:e2e-full": "node scripts/test-e2e-full-acceptance.mjs",
     "audit:db-media": "node mghal-backend/node/audit-legacy-media.mjs",
     "db:migrate:status": "node mghal-backend/postgres/migrate.mjs --status",
-    "check:migration-manifest": "node scripts/check-postgres-migration-manifest.mjs"
+    "check:migration-manifest": "node scripts/check-postgres-migration-manifest.mjs",
+    "test:readme-renderer": "node scripts/test-readme-renderer.mjs"
   },
   "dependencies": {
     "@vercel/speed-insights": "^2.1.1",
