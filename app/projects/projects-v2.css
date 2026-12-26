@@ -283,3 +283,23 @@ html[data-mghal-theme="light"] .p2-readme-doc-body{color:#334155}
 html[data-mghal-theme="light"] .p2-readme-inline-code{background:#F1F5F9;color:#0F2958;border-color:#CBD5E1}
 html[data-mghal-theme="light"] .p2-readme-table th{background:#0F2958;color:#fff}
 html[data-mghal-theme="light"] .p2-readme-table tbody tr:nth-child(even){background:#F8FAFC}
+
+/* WCAG 2.2 AA: preserve full, separated touch targets for featured project actions. */
+@media(max-width:700px){
+ .projects-v2 .p2-actions{column-gap:10px;row-gap:10px}
+ .projects-v2 .p2-actions>a,.projects-v2 .p2-actions>button{
+  box-sizing:border-box;
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  min-height:44px;
+  height:44px;
+  padding:10px 12px;
+  line-height:1.4;
+  white-space:nowrap;
+  position:relative;
+  z-index:1;
+ }
+}
