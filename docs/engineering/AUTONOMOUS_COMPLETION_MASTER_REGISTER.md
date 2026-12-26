@@ -281,7 +281,7 @@ This section supersedes the historical baseline values above for current GitHub/
 - About V2 capture step failed with a Playwright `TimeoutError` at `scripts/capture-about-acceptance.mjs:35:20`. The script used `waitUntil: 'networkidle'` on route navigation/reload. The expected About artifact set was not created and its upload failed. Independent later capture groups continued; several uploads succeeded.
 - The performance capture step was skipped after the accessibility capture failed. No new LCP/INP/CLS measurements exist for this SHA.
 - Source inspection of `app/projects/[slug]/ReadmeRenderer.tsx` confirms a bespoke partial Markdown parser, a hard-coded `/main/` relative asset base, incomplete Markdown constructs, and no explicit URL-scheme allow-list. This is a source-review finding; no runtime exploit is claimed. Remediation and regression verification remain open.
-- The repository contains 243 remote branches across three inventory pages and 27 open PRs returned by the current open-PR search. A full unique-commit/patch reconciliation of every branch and PR has not been completed in this mission. No branch or PR was deleted or closed.
+- The repository contains 244 remote branches after adding this mission branch (243 pre-mission) and 28 open PRs after opening PR #240 (27 pre-mission). A full unique-commit/patch reconciliation of every branch and PR has not been completed in this mission. No branch or PR was deleted or closed.
 - The existing 130-item register's summary baseline `main@aae3d24c` is historical and must not be presented as current. Reconcile task/PR rows against the live state before using its aggregate counts.
 
 ### Status updates
@@ -300,3 +300,7 @@ This section supersedes the historical baseline values above for current GitHub/
 - No Production database/schema/migration, secrets, external provider configuration, admin service, or production deployment was changed.
 - No merge to `main`, branch deletion, PR closure, or production release action was performed.
 - Closure remains **OPEN**. Owner approvals remain required for any protected external action and final release decision.
+
+
+### Post-branch inventory correction — 2026-12-26
+The pre-mission inventory contained 243 branches and 27 open PRs. This mission added exactly one isolated branch (`mission/autonomous-completion-2026-12-26`) and one draft PR (#240); the current inventory is therefore **244 branches and 28 open PRs**. These are counts, not proof that every old branch/PR's unique work has been diff-reconciled. PR #240 is open, draft, unmerged; current branch HEAD is `c270b6e4d6f4e535f0ebc708f19d69029bdff2ec`.
