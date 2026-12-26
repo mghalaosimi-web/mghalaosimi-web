@@ -1192,3 +1192,77 @@ html[data-mghal-theme="light"] .mghal-cv-variants button.is-active,html[data-mgh
     white-space:nowrap;
   }
 }
+
+
+/* 2026-12-26: explicit five-track mobile header layout; keep theme control in-row. */
+@media(max-width:1050px){
+  .mghal-header{
+    display:grid;
+    grid-template-columns:max-content max-content 40px 40px max-content;
+    grid-template-areas:"brand language theme search cta" "nav nav nav nav nav";
+    align-items:center;
+    justify-content:stretch;
+    column-gap:clamp(5px,1.5vw,9px);
+    row-gap:7px;
+  }
+  .mghal-header>.mghal-logo{
+    grid-area:brand;
+    justify-self:start;
+    min-width:max-content;
+    flex-shrink:0;
+    white-space:nowrap;
+    position:relative;
+    z-index:2;
+  }
+  .mghal-header>.mghal-primary-nav{
+    grid-area:nav;
+    min-width:0;
+  }
+  .mghal-header>.mghal-language{
+    grid-area:language;
+    justify-self:center;
+    min-width:max-content;
+    white-space:nowrap;
+    margin:0;
+  }
+  .mghal-header>.mghal-theme-toggle{
+    grid-area:theme;
+    display:inline-flex;
+    justify-self:center;
+    align-self:center;
+    width:40px;
+    min-width:40px;
+    max-width:40px;
+    min-height:40px;
+    padding:0;
+    justify-content:center;
+    flex:0 0 40px;
+  }
+  .mghal-header>.mghal-theme-toggle span{display:none}
+  .mghal-header>.mghal-search-trigger{
+    grid-area:search;
+    justify-self:center;
+    width:40px;
+    min-width:40px;
+    max-width:40px;
+    min-height:40px;
+    padding:0;
+    justify-content:center;
+    flex:0 0 40px;
+    margin:0;
+    position:relative;
+    z-index:3;
+  }
+  .mghal-header>.mghal-search-trigger span,
+  .mghal-header>.mghal-search-trigger kbd{display:none}
+  .mghal-header>.mghal-header-cta{
+    grid-area:cta;
+    justify-self:end;
+    min-width:max-content;
+    white-space:nowrap;
+  }
+}
+@media(max-width:600px){
+  .mghal-header{grid-template-columns:max-content max-content 36px 36px max-content;column-gap:5px;padding-inline:10px}
+  .mghal-header>.mghal-theme-toggle,.mghal-header>.mghal-search-trigger{width:36px;min-width:36px;max-width:36px;min-height:36px;flex-basis:36px}
+}
