@@ -19,7 +19,7 @@ try{
   }
   if(!ready)throw new Error('Next.js production server did not become ready for About acceptance screenshots.');
   browser=await chromium.launch({headless:true});
-  const locales=[{id:'ar',path:'/about',heading:'محمد غالب ناصر العصيمي',personalName:'مسيرتي الشخصية'},{id:'en',path:'/about',heading:'Mohammed Ghaleb Alaosimi',personalName:'My Journey'}];
+  const locales=[{id:'ar',path:'/about',homePath:'/',heading:'محمد غالب ناصر العصيمي',personalName:'مسيرتي الشخصية'},{id:'en',path:'/en/about',homePath:'/en',heading:'Mohammed Ghaleb Alaosimi',personalName:'My Journey'}];
   const themes=['dark','light'];
   const viewports=[{id:'375',width:375,height:900},{id:'1440',width:1440,height:1000}];
   for(const locale of locales){
@@ -28,9 +28,9 @@ try{
         const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
         await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
         const page=await context.newPage();
-        if(locale.id==='en')await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
+        
         console.log('Capturing isolated About track:',locale.id,theme,viewport.id);
-        await page.goto(baseURL+'/about',{waitUntil:'domcontentloaded'});
+        await page.goto(baseURL+locale.path,{waitUntil:'domcontentloaded'});
         await page.locator('.ab2').waitFor({state:'visible',timeout:15000});
         await page.waitForFunction(expected=>document.querySelector('.ab2-copy h1')?.textContent?.trim()===expected,locale.heading,{timeout:10000});
         await page.evaluate(value=>localStorage.setItem('mghal:theme',value),theme);
@@ -66,7 +66,7 @@ try{
     await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
     const page=await context.newPage();
     if(locale.id==='en')await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
-    await page.goto(baseURL+'/about',{waitUntil:'domcontentloaded'});
+    await page.goto(baseURL+locale.path,{waitUntil:'domcontentloaded'});
     await page.locator('[data-site-header]').waitFor({state:'visible',timeout:15000});
     const header=page.locator('[data-site-header]');
     const nav=header.locator('.mghal-primary-nav');
@@ -94,7 +94,7 @@ try{
     const context=await browser.newContext({viewport:{width:375,height:812},deviceScaleFactor:1,isMobile:true,hasTouch:true});
     await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
     const page=await context.newPage();
-    await page.goto(baseURL+(locale.id==='en'?'/en':'/'),{waitUntil:'domcontentloaded'});
+    await page.goto(baseURL+locale.homePath,{waitUntil:'domcontentloaded'});
     await page.locator('main#main').waitFor({state:'visible',timeout:15000});
     assert.equal(await page.locator('html').getAttribute('lang'),locale.id,locale.id+' swipe fixture must load in the requested locale');
     // Wait for SiteHeader hydration to attach the real touch listeners before dispatching a gesture.
@@ -109,13 +109,13 @@ try{
       target.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[start],targetTouches:[start],changedTouches:[start]}));
       target.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],targetTouches:[],changedTouches:[finish]}));
     },{startX,endX});
-    const expectedAboutPath=locale.id==='en'?'/en/about':'/about';
+    const expectedAboutPath=locale.path;
     // Next.js middleware may expose the locale prefix during a redirect or retain the
     // rewritten shared pathname. Assert the actual destination content and locale,
     // not one transient URL representation.
     await page.waitForFunction(({expectedPath,localeId})=>{
       const path=window.location.pathname;
-      const pathMatches=path===expectedPath||(localeId==='en'&&path==='/about');
+      const pathMatches=path===expectedPath;
       const main=document.querySelector('main#main');
       const heading=main?.querySelector('h1')?.textContent||'';
       const contentMatches=localeId==='en'?heading.includes('Mohammed Ghaleb'):heading.includes('محمد غالب');
