@@ -1,5 +1,5 @@
 .menuToggle{display:none}
-.search{display:flex;align-items:center;min-width:0}
+.search{display:flex;align-items:center;justify-content:center;min-width:44px;flex:0 0 44px}
 .themeToggle{flex:0 0 auto}
 .language{flex:0 0 auto}
 .headerCta{flex:0 0 auto}
@@ -18,7 +18,7 @@
   .header:global(.mghal-header)[data-menu-open="true"] :global(.mghal-primary-nav a[aria-current="page"]){background:var(--mghal-color-hover);color:var(--mghal-color-focus)}
   .header:global(.mghal-header)[data-menu-open="true"]{isolation:isolate}
   .header:global(.mghal-header) :global(.mghal-theme-toggle span){display:none}
-  .header:global(.mghal-header) :global(.mghal-search-trigger){display:inline-flex;align-items:center;justify-content:center;width:42px;min-width:42px;height:42px;padding:8px}
+  .header:global(.mghal-header) :global(.mghal-search-trigger){display:inline-flex;flex:0 0 44px;align-items:center;justify-content:center;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:8px;position:relative;z-index:1}
   .header:global(.mghal-header) :global(.mghal-search-trigger span),.header:global(.mghal-header) :global(.mghal-search-trigger kbd){display:none}
 }
 @media(max-width:700px){
