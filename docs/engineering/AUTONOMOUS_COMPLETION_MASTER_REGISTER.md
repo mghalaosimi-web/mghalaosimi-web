@@ -260,3 +260,43 @@ No task may claim verification from file existence, PR status, or mocked/static-
 | `MGHAL-P15-004` | Manual Assistive Tech | Screen-reader & human visual/keyboard verification cannot be fully replaced by `axe-core` | Automated axe alone does not certify WCAG 2.2 AA | Complete manual AT verification on RC |
 | `PR-DISP-109` | OAuth Config / Browser | `GOOGLE_AUTH_ENABLED=false`; Production OAuth client & browser consent unverified | Keep disabled until real-browser OAuth acceptance passes | Configure OAuth client & approve rollout |
 | `PR-DISP-LEGACY`, `PR-DISP-115`, `PR-DISP-164` | Approval E (GitHub) | 24 superseded/historical open PRs remain open on GitHub | No bulk merge/close or branch deletion without approval | Review Section 9 table and authorize PR closures |
+
+
+---
+
+## Live reconciliation addendum — 2026-12-26 (Asia/Aden)
+
+This section supersedes the historical baseline values above for current GitHub/Vercel state. It does not rewrite historical execution records.
+
+### Immutable inspection baseline
+- Repository: `mghalaosimi-web/mghalaosimi-web`; default branch: `main`.
+- Current `main` HEAD at inspection: `f0f1eb0c950ff08d62185fb98e8a9933e9655a73` (merge PR #239; 2026-12-25T23:05:07Z).
+- PR #239 is merged. Recent merged PRs #235–#239 are present in the commit history; #239 contains the rich README formatter and project-cover polish.
+- Current Production Vercel deployment: `dpl_8aw8Qnnv5EtyVtuw3eJK5adNxXTN`, state `READY`, target `production`, source SHA exactly `f0f1eb0c950ff08d62185fb98e8a9933e9655a73`, URL alias `https://mghalaosimi-web.vercel.app`. No deployment was initiated by this reconciliation.
+- GitHub Actions quality run #2979 (`51861656323`) on the current main SHA completed `FAILURE`; details are in `QUALITY_GATE_FINAL_REPORT.md`.
+
+### Current evidence status
+- The CI run completed dependency installation and production dependency audits, credentials/profile/design checks, API runtime/security-header/structured-data checks, SEO/sitemap/clean-URL checks, backend typecheck/lint/Vitest/Node suites, migration-manifest validation, HMAC invalidation checks, and consolidated acceptance successfully.
+- Automated accessibility audit: 104 route/theme/viewport measurements; 0 critical and 6 serious violation instances. Current reported serious findings: `target-size` on `/projects` at mobile 375 in dark and light (9 nodes each); `color-contrast` on `/en/institutions` (1 node at mobile and 1 at desktop); `color-contrast` on `/en/organizations` (10 nodes at mobile and 10 at desktop). This is a failed acceptance gate, not an accessibility pass.
+- About V2 capture step failed with a Playwright `TimeoutError` at `scripts/capture-about-acceptance.mjs:35:20`. The script used `waitUntil: 'networkidle'` on route navigation/reload. The expected About artifact set was not created and its upload failed. Independent later capture groups continued; several uploads succeeded.
+- The performance capture step was skipped after the accessibility capture failed. No new LCP/INP/CLS measurements exist for this SHA.
+- Source inspection of `app/projects/[slug]/ReadmeRenderer.tsx` confirms a bespoke partial Markdown parser, a hard-coded `/main/` relative asset base, incomplete Markdown constructs, and no explicit URL-scheme allow-list. This is a source-review finding; no runtime exploit is claimed. Remediation and regression verification remain open.
+- The repository contains 243 remote branches across three inventory pages and 27 open PRs returned by the current open-PR search. A full unique-commit/patch reconciliation of every branch and PR has not been completed in this mission. No branch or PR was deleted or closed.
+- The existing 130-item register's summary baseline `main@aae3d24c` is historical and must not be presented as current. Reconcile task/PR rows against the live state before using its aggregate counts.
+
+### Status updates
+| Work item | Current classification | Evidence / remaining action |
+|---|---|---|
+| Current-main CI gate | `IMPLEMENTED_NOT_VERIFIED` | Run #2979 failed at accessibility and About V2 evidence; fix and rerun all required checks on one SHA. |
+| `/projects` mobile target sizes | `PARTIALLY_IMPLEMENTED` | 18 reported nodes across dark/light measurements; identify selectors and fix actual hit areas/spacing. |
+| English institutions/organizations contrast | `PARTIALLY_IMPLEMENTED` | 22 reported nodes across the two routes/viewports; obtain node-level artifact details, fix tokens/selectors, rerun axe. |
+| About V2 acceptance harness | `PARTIALLY_IMPLEMENTED` | Replace network-idle waits with DOM/content readiness and verify screenshot set + artifact upload. |
+| ReadmeRenderer hardening | `PARTIALLY_IMPLEMENTED` | Replace partial parser with a maintained safe Markdown parser or prove a complete safe implementation; resolve repository default branch for relative assets; add URL scheme and XSS tests. |
+| Performance baseline on current SHA | `NOT_STARTED` for this run | Capture was skipped; rerun after accessibility gate and report lab vs field data separately. |
+| Vercel production deployment | `COMPLETED_AND_VERIFIED` | Current READY deployment is on exact current main SHA; no new deployment was made. |
+| Complete branch/PR unique-work reconciliation | `PARTIALLY_IMPLEMENTED` | Inventory count captured; ancestry/diff classification and owner-approved PR disposition remain open. |
+
+### Safety and release decision
+- No Production database/schema/migration, secrets, external provider configuration, admin service, or production deployment was changed.
+- No merge to `main`, branch deletion, PR closure, or production release action was performed.
+- Closure remains **OPEN**. Owner approvals remain required for any protected external action and final release decision.
