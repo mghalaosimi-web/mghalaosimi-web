@@ -65,7 +65,6 @@ try{
     const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1});
     await context.addCookies([{name:'portfolio-locale',value:locale.id,domain:'127.0.0.1',path:'/',httpOnly:true,sameSite:'Lax'}]);
     const page=await context.newPage();
-    if(locale.id==='en')await page.setExtraHTTPHeaders({'x-mghal-about-acceptance':'mghal-about-v2-ci-only'});
     await page.goto(baseURL+locale.path,{waitUntil:'domcontentloaded'});
     await page.locator('[data-site-header]').waitFor({state:'visible',timeout:15000});
     const header=page.locator('[data-site-header]');
