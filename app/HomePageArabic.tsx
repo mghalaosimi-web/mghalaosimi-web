@@ -18,6 +18,7 @@ import {
   Phone,
 } from 'lucide-react';
 import './home.css';
+import HomeHeroActions from './components/HomeHeroActions';
 import { projects } from '../data/projects';
 import { credentials } from '../lib/credentials-data';
 import { credlySkillsWallet } from '../lib/credly-skills-wallet';
@@ -106,53 +107,80 @@ export default function HomePageArabic() {
 
   return (
     <main id="main" className="home-v2">
-      <section className="hv-hero" aria-labelledby="home-title">
+            <section className="hv-hero" aria-labelledby="home-title">
         <div className="hv-hero-grid" aria-hidden="true" />
+
         <div className="hv-hero-copy">
-          <div className="hv-overline">
-            <span className="hv-live-dot" />
-            OFFICIAL DIGITAL IDENTITY
-            <span className="hv-overline-line" />
-          </div>
-          <p className="hv-role">FULL-STACK DEVELOPER <i>×</i> SOFTWARE ENGINEER <i>×</i> IT STUDENT</p>
-          <h1 id="home-title">محمد غالب ناصر <span>العصيمي</span></h1>
-          <a className="hv-hero-orcid" href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer">
-            <span className="hv-orcid-mark">iD</span>
-            <span>معرّف ORCID</span>
-            <strong>0009-0000-6007-3170</strong>
-            <ArrowUpRight size={14} />
-          </a>
-          <h2>Building Systems.<br /><em>Engineering with Purpose.</em></h2>
-          <p className="hv-intro">
-            أنا محمد غالب ناصر العصيمي، مطوّر Full-Stack ومهندس برمجيات وطالب تقنية معلومات في كلية المنار للعلوم والتكنولوجيا باليمن. أعمل على تحليل المتطلبات وتصميم معمارية الأنظمة وبناء تطبيقات الويب والحلول المؤسسية والمنتجات الرقمية ضمن الهوية التقنية M.GH.AL.
+          <p className="hv-role" dir="ltr">
+            SOFTWARE ENGINEERING • FULL-STACK • ENTERPRISE SYSTEMS
           </p>
-          <div className="hv-actions">
-            <Link href="/projects" className="hv-button hv-button-primary">استكشف المشاريع <ArrowUpLeft size={17} /></Link>
-            <Link href="/about" className="hv-button hv-button-ghost">اكتشف مساري <ArrowUpRight size={16} /></Link>
-            <Link href="/cv" className="hv-button hv-button-ghost">السيرة الذاتية <ArrowUpLeft size={16} /></Link>
+
+          <h1 id="home-title">محمد غالب ناصر العصيمي</h1>
+
+          <p className="hv-hero-title">
+            مهندس برمجيات • مطوّر Full-Stack • مهندس أنظمة مؤسسية • مؤسس M.GH.AL
+          </p>
+
+          <p className="hv-intro">
+            أعمل على تحليل المتطلبات وتصميم معمارية الأنظمة وبناء تطبيقات الويب
+            والحلول المؤسسية ومنتجات رقمية متكاملة. أركز على هندسة البرمجيات
+            وجودة التنفيذ وقابلية الصيانة والتوسع، ضمن الهوية التقنية M.GH.AL.
+          </p>
+
+          <div className="hv-facts" aria-label="الملف الأكاديمي والمهني">
+            <div className="hv-fact-card">
+              <GraduationCap size={22} aria-hidden="true" />
+              <strong>طالب تقنية معلومات</strong>
+              <span>كلية المنار للعلوم والتكنولوجيا</span>
+            </div>
+            <div className="hv-fact-card">
+              <Layers3 size={22} aria-hidden="true" />
+              <strong>مؤسس منظومة M.GH.AL</strong>
+              <span>Technology &amp; Innovation</span>
+            </div>
+            <div className="hv-fact-card">
+              <Code2 size={22} aria-hidden="true" />
+              <strong>هندسة البرمجيات وERP</strong>
+              <span>Software &amp; Enterprise Systems</span>
+            </div>
+            <a
+              className="hv-fact-card hv-fact-link"
+              href="https://orcid.org/0009-0000-6007-3170"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="hv-orcid-mark">iD</span>
+              <strong>ORCID</strong>
+              <span dir="ltr">0009-0000-6007-3170</span>
+            </a>
           </div>
-          <div className="hv-hero-meta">
-            <span>YEMEN</span><b />
-            <span>INFORMATION TECHNOLOGY</span><b />
-            <span>SOFTWARE ENGINEERING</span>
+
+          <HomeHeroActions locale="ar" />
+        </div>
+
+        <div className="hv-portrait-shell">
+          <div className="hv-hero-visual hv-portrait-visual" aria-label="الصورة الشخصية لمحمد غالب العصيمي">
+            <Image
+              src="/profile-gallery/mghal-official-portrait-2026.png"
+              alt="محمد غالب ناصر العصيمي — M.GH.AL"
+              fill
+              priority
+              sizes="(max-width: 640px) 100vw, 42vw"
+              className="hv-portrait-image"
+            />
+            <div className="hv-portrait-shade" aria-hidden="true" />
+            <div className="hv-identity-glass" dir="ltr">
+              <GraduationCap size={25} aria-hidden="true" />
+              <div>
+                <strong>Mohammed Ghaleb Alaosimi</strong>
+                <b>M.GH.AL</b>
+                <span>Technology | Innovation | Excellence</span>
+              </div>
+              <Code2 size={25} aria-hidden="true" />
+            </div>
           </div>
         </div>
 
-        <div className="hv-hero-visual hv-portrait-visual" aria-label="الصورة الشخصية لمحمد غالب العصيمي">
-          <div className="hv-portrait-grid" aria-hidden="true" />
-          <Image
-            src="/profile-gallery/mghal-official-portrait-2026.png"
-            alt="محمد غالب ناصر العصيمي — M.GH.AL"
-            fill
-            priority
-            sizes="(max-width: 640px) 90vw, 42vw"
-            className="hv-portrait-image"
-          />
-          <div className="hv-portrait-shade" />
-          <div className="hv-visual-top"><span>M.GH.AL / 01</span><span>ENGINEERING PROFILE</span></div>
-          <div className="hv-portrait-stamp"><Code2 size={18} /><span>DESIGN<br />BUILD<br />DELIVER</span></div>
-          <div className="hv-visual-foot"><span>MOHAMMED GHALEB ALAOSIMI</span><span>YEMEN · 2026</span></div>
-        </div>
         <div id="mghal-home-follow-slot" className="hv-home-follow-slot" />
         <div className="hv-scroll-cue"><span /> SCROLL TO EXPLORE</div>
       </section>
