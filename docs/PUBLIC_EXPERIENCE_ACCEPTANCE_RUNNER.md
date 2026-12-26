@@ -14,4 +14,4 @@ It continues to the next independent gate after a failure, records each exit cod
 - artifacts/public-experience-acceptance/summary.md
 - one full log per command
 
-CI must upload the acceptance folder and fail if any command fails. Browser capture, deployed performance baseline and manual review remain separate gates; this runner does not claim to replace them.
+CI must upload the acceptance folder and fail if any command fails. Candidate-build browser accessibility/performance captures and manual review remain separate gates; the CI workflow runs automated browser captures against the same candidate production build. This runner does not claim to replace manual review.
