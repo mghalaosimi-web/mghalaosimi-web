@@ -40,7 +40,7 @@ const projectVisuals:Record<string,ProjectVisualConfig>={
  ciphersphere:{mark:'CS',accent:'#72C4B6',Icon:ShieldCheck},
  academicos:{mark:'AO',accent:'#9AB8E5',Icon:CalendarDays}
 };
-function ProjectArtwork({project,locale}:{project:(typeof projects)[number];locale:Locale}){
+export function ProjectArtwork({project,locale}:{project:{slug:string;name:string};locale:'ar'|'en'}){
  const visual=projectVisuals[project.slug]||{mark:'MG',accent:'#D4AF37',Icon:Code2};
  const Icon=visual.Icon;
  const en=locale==='en';

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, Building2, ExternalLink, GitBranch, Layers3, Search, ShieldCheck } from 'lucide-react';
 import { organizations } from '../../data/organizations';
+import { ProjectArtwork } from '../projects/ProjectsCenterV2';
 import '../projects/projects-v2.css';
 import './organizations.css';
 
@@ -112,17 +113,20 @@ export default function OrganizationsDirectory({ isEn }: Props) {
                   <div className="org-branch-projects">
                     {branchProjects.map((project, projectIndex) => (
                       <article className="p2-project-card org-branch-project" id={'project-' + project.id} key={project.id}>
-                        <div className="p2-card-head"><GitBranch size={17}/><small>{String(projectIndex + 1).padStart(2, '0')} / {project.repository}</small><span><ShieldCheck size={14}/>{isEn ? 'PUBLIC' : 'عام'}</span></div>
-                        <small>{isEn ? project.category : project.categoryAr}</small>
-                        <h3>{isEn ? project.productName : project.productNameAr}</h3>
-                        <p>{isEn ? project.description : project.descriptionAr}</p>
-                        <div className="p2-tags">{project.stack.map((technology) => <span key={technology}>{technology}</span>)}</div>
-                        <div className="org-branch-status"><b>{isEn ? 'DOCUMENTED STATUS' : 'الحالة الموثقة'}</b><p>{isEn ? project.status : project.statusAr}</p></div>
-                        {project.note && <p className="org-branch-note">{isEn ? project.note : project.noteAr || project.note}</p>}
-                        <div className="p2-actions">
-                          <Link href={`${prefix}/organizations/${organization.slug}#project-${project.id}`}>{isEn ? 'Project profile' : 'ملف المشروع'}</Link>
-                          <a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub repository' : 'مستودع GitHub'} ↗</a>
-                          <a href={project.readme} target="_blank" rel="noopener noreferrer">README ↗</a>
+                        <div className="org-project-visual"><ProjectArtwork project={{slug:project.id,name:isEn?project.productName:project.productNameAr}} locale={isEn?'en':'ar'}/></div>
+                        <div className="org-project-content">
+                          <div className="p2-card-head"><GitBranch size={17}/><small>{String(projectIndex + 1).padStart(2, '0')} / {project.repository}</small><span><ShieldCheck size={14}/>{isEn ? 'PUBLIC' : 'عام'}</span></div>
+                          <small>{isEn ? project.category : project.categoryAr}</small>
+                          <h3>{isEn ? project.productName : project.productNameAr}</h3>
+                          <p>{isEn ? project.description : project.descriptionAr}</p>
+                          <div className="p2-tags">{project.stack.map((technology) => <span key={technology}>{technology}</span>)}</div>
+                          <div className="org-branch-status"><b>{isEn ? 'DOCUMENTED STATUS' : 'الحالة الموثقة'}</b><p>{isEn ? project.status : project.statusAr}</p></div>
+                          {project.note && <p className="org-branch-note">{isEn ? project.note : project.noteAr || project.note}</p>}
+                          <div className="p2-actions">
+                            <Link href={`${prefix}/organizations/${organization.slug}#project-${project.id}`}>{isEn ? 'Project profile' : 'ملف المشروع'}</Link>
+                            <a href={project.url} target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub repository' : 'مستودع GitHub'} ↗</a>
+                            <a href={project.readme} target="_blank" rel="noopener noreferrer">README ↗</a>
+                          </div>
                         </div>
                       </article>
                     ))}
