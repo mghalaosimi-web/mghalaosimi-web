@@ -92,6 +92,9 @@ const credentialData = readFileSync(new URL("../lib/credentials-data.ts", import
 const searchComponent = readFileSync(new URL("../app/components/SiteSearch.tsx", import.meta.url), "utf8");
 const galleryPage = readFileSync(new URL("../app/photos/PhotosPageView.tsx", import.meta.url), "utf8");
 const socialStyles = readFileSync(new URL("../public/assets/social-engagement.css", import.meta.url), "utf8");
+const projectStyles = readFileSync(new URL("../app/projects/projects-v2.css", import.meta.url), "utf8");
+const institutionStyles = readFileSync(new URL("../app/institutions/institutions.css", import.meta.url), "utf8");
+const organizationStyles = readFileSync(new URL("../app/organizations/organizations.css", import.meta.url), "utf8");
 
 assert.ok(
   credentialsPage.includes('role="img" aria-label={provider === "Cisco" ? "Cisco Networking Academy"'),
@@ -172,5 +175,26 @@ assert.match(storyViewer, /e\.key==="Escape".*onClose\(\)/s, "Escape must close 
 assert.match(storyViewer, /returnFocusRef\.current\?\.focus\(\)/, "Closing the story viewer must restore focus.");
 assert.match(storyViewer, /e\.shiftKey&&document\.activeElement===first/, "Shift+Tab must wrap from the first control.");
 assert.match(storyViewer, /!dialogRef\.current\?\.contains\(document\.activeElement\)/, "Tab must recover if focus has escaped the dialog.");
+
+
+assert.ok(
+  projectStyles.includes(".projects-v2 .p2-actions>a,.projects-v2 .p2-actions>button") &&
+  projectStyles.includes("min-width:44px") &&
+  projectStyles.includes("min-height:44px") &&
+  projectStyles.includes("height:44px") &&
+  projectStyles.includes("row-gap:10px"),
+  "Featured project actions must retain >=44px mobile hit areas and separation.",
+);
+assert.ok(
+  institutionStyles.includes('html[data-mghal-theme="light"] .mghal-ip-breadcrumb{color:#475569;opacity:1}') &&
+  institutionStyles.includes('html[data-mghal-theme="light"] .mghal-ip-breadcrumb>a{color:#475569}'),
+  "Institution breadcrumbs must retain WCAG AA contrast in light mode without opacity reduction.",
+);
+assert.ok(
+  organizationStyles.includes('html[data-mghal-theme="light"] .org-branch-project>small{color:#854400}'),
+  "Organization project category labels must use a WCAG AA foreground in light mode.",
+);
+assert.ok(contrastRatio("#475569", "#FFFFFF") >= 4.5, "Institution breadcrumb text must meet WCAG AA.");
+assert.ok(contrastRatio("#854400", "#FFFFFF") >= 4.5, "Organization category labels must meet WCAG AA.");
 
 console.log("Accessibility tests passed (new and pre-existing localized skip links, keyboard focus, scroll, and tabindex cleanup).");
