@@ -149,6 +149,7 @@
 .home-v2 .hv-action-glass{background:rgba(11,17,30,.78);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.88);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 .home-v2 .hv-action-glass svg{color:var(--mghal-color-gold)}
 .home-v2 .hv-share-status{grid-column:1/-1;min-height:16px;text-align:center;color:var(--mghal-color-muted);font-size:11px}
+.home-v2 .hv-share-status:empty{display:none}
 @media(max-width:640px){
  .home-v2 .hv-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;max-width:none;min-height:0;margin:0;padding:0 0 44px}
  .home-v2 .hv-portrait-shell{order:0;width:100%;max-width:none;height:clamp(360px,112vw,500px);margin:0}
