@@ -28,6 +28,6 @@ assert.ok(doc.includes('Browser capture, deployed performance baseline and manua
 for (const width of [320,375,768,1024,1440]) assert.ok(matrix.includes(`width:${width}`), `Responsive acceptance is missing ${width}px coverage.`);
 for (const route of ["['photos','/photos']", "['posts','/posts']", "['organizations','/organizations']", "['institutions','/institutions']", "['edunivora','/edunivora']"]) assert.ok(matrix.includes(route), `Responsive acceptance is missing route ${route}.`);
 assert.ok(matrix.includes('screenshotCount,300'), 'Responsive acceptance must enforce all 280 route screenshots and 20 Labs modal screenshots.');
-assert.ok(aboutCapture.includes("baseURL+(locale.id==='en'?'/en':'/')"), 'English About swipe acceptance must enter through the locale-aware /en route before the test-only /about middleware bypass.');
+assert.ok(aboutCapture.includes("path:'/en/about'") && aboutCapture.includes("homePath:'/en'") && aboutCapture.includes("page.goto(baseURL+locale.path"), 'English About acceptance must use the explicit /en/about route and /en home route; Arabic must use /about and /.');
 
 console.log('Consolidated acceptance contract passed: lint, typecheck, build, per-command logs and fail-closed summary.');
