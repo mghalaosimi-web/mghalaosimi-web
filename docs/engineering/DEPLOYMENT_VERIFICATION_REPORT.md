@@ -32,3 +32,7 @@ Additional endpoint checks:
 - A deliberately nonexistent path returned 404 with `noindex, follow` metadata.
 
 These endpoint results do not prove Google indexing, canonical correctness on every page, structured-data validity, visual correctness or user-interaction success.
+
+
+## PR #240 preview status
+A Vercel commit status was observed as **pending** for PR #240 at `https://vercel.com/mghalaosimi-webs-projects/mghalaosimi-web/BJjWEKYv5B9jQ4Up9efrEbRNv23b`. This is an automatically associated preview status from the PR; no production deployment was requested or initiated. Do not treat the preview as ready until Vercel reports a terminal state and its source SHA is checked.
