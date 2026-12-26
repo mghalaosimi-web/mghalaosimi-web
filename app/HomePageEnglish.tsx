@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {ArrowUpRight,Code2,GraduationCap,Layers3,Github,Linkedin,Award,MessageCircle,Phone} from 'lucide-react';
 import './home.css';
+import HomeHeroActions from './components/HomeHeroActions';
 import {projects} from '../data/projects';
 import {credentials} from '../lib/credentials-data';
 import {credlySkillsWallet} from '../lib/credly-skills-wallet';
@@ -27,30 +28,81 @@ export default function HomePageEnglish(){
   return project?[project]:[];
  });
  return <main id="main" className="home-v2" dir="ltr">
-  <section className="hv-hero" aria-labelledby="home-title">
+    <section className="hv-hero" aria-labelledby="home-title">
    <div className="hv-hero-grid" aria-hidden="true"/>
+
    <div className="hv-hero-copy">
-    <div className="hv-overline"><span className="hv-live-dot"/> INDEPENDENT TECHNOLOGY PORTFOLIO <span className="hv-overline-line"/></div>
-    <p className="hv-role">FULL-STACK DEVELOPER <i>×</i> SOFTWARE ENGINEER <i>×</i> IT STUDENT</p>
-    <h1 id="home-title">Mohammed Ghaleb <span>Alaosimi</span></h1>
-    <a className="hv-hero-orcid" href="https://orcid.org/0009-0000-6007-3170" target="_blank" rel="noopener noreferrer"><span className="hv-orcid-mark">iD</span><span>ORCID researcher identifier</span><strong>0009-0000-6007-3170</strong><ArrowUpRight size={14}/></a>
-    <h2>Building Systems.<br/><em>Engineering with Purpose.</em></h2>
-    <p className="hv-intro">I am Mohammed Ghaleb Alaosimi (محمد غالب ناصر العصيمي), an undergraduate Information Technology student at Al-Manar College for Science and Technology in Yemen and a Full-Stack Developer focused on software engineering and enterprise systems. Through M.GH.AL, I work across requirements analysis, system architecture, web applications, APIs, and digital products.</p>
-    <div className="hv-actions">
-     <Link href="/en/projects" className="hv-button hv-button-primary">Explore Projects <ArrowUpRight size={17}/></Link>
-     <Link href="/en/about" className="hv-button hv-button-ghost">About My Journey <ArrowUpRight size={16}/></Link>
-     <Link href="/en/cv" className="hv-button hv-button-ghost">Interactive CV <ArrowUpRight size={16}/></Link>
+    <p className="hv-role" dir="ltr">
+     SOFTWARE ENGINEERING • FULL-STACK • ENTERPRISE SYSTEMS
+    </p>
+
+    <h1 id="home-title">Mohammed Ghaleb Alaosimi</h1>
+
+    <p className="hv-hero-title">
+     Software Engineer • Full-Stack Developer • Enterprise Systems Engineer • Founder of M.GH.AL
+    </p>
+
+    <p className="hv-intro">
+     I am an Information Technology student and software engineer focused on
+     designing maintainable applications, enterprise systems, ERP solutions,
+     APIs, and digital products. Through M.GH.AL, I bring requirements,
+     architecture, implementation, and software quality together.
+    </p>
+
+    <div className="hv-facts" aria-label="Professional and academic profile">
+     <div className="hv-fact-card">
+      <GraduationCap size={22} aria-hidden="true"/>
+      <strong>Information Technology Student</strong>
+      <span>Al-Manar College</span>
+     </div>
+     <div className="hv-fact-card">
+      <Layers3 size={22} aria-hidden="true"/>
+      <strong>Founder of M.GH.AL</strong>
+      <span>Technology &amp; Innovation</span>
+     </div>
+     <div className="hv-fact-card">
+      <Code2 size={22} aria-hidden="true"/>
+      <strong>Software Engineering &amp; ERP</strong>
+      <span>Enterprise Systems</span>
+     </div>
+     <a
+      className="hv-fact-card hv-fact-link"
+      href="https://orcid.org/0009-0000-6007-3170"
+      target="_blank"
+      rel="noopener noreferrer"
+     >
+      <span className="hv-orcid-mark">iD</span>
+      <strong>ORCID</strong>
+      <span dir="ltr">0009-0000-6007-3170</span>
+     </a>
     </div>
-    <div className="hv-hero-meta"><span>YEMEN</span><b/><span>INFORMATION TECHNOLOGY</span><b/><span>SOFTWARE ENGINEERING</span></div>
+
+    <HomeHeroActions locale="en"/>
    </div>
-   <div className="hv-hero-visual hv-portrait-visual" aria-label="Portrait of Mohammed Ghaleb Alaosimi">
-    <div className="hv-portrait-grid" aria-hidden="true"/>
-    <Image src="/profile-gallery/mghal-official-portrait-2026.png" alt="Mohammed Ghaleb Alaosimi" fill priority sizes="(max-width: 640px) 90vw, 42vw" className="hv-portrait-image"/>
-    <div className="hv-portrait-shade"/>
-    <div className="hv-visual-top"><span>M.GH.AL / 01</span><span>ENGINEERING PROFILE</span></div>
-    <div className="hv-portrait-stamp"><Code2 size={18}/><span>DESIGN<br/>BUILD<br/>DELIVER</span></div>
-    <div className="hv-visual-foot"><span>M.GH.AL</span><span>YEMEN · 2026</span></div>
+
+   <div className="hv-portrait-shell">
+    <div className="hv-hero-visual hv-portrait-visual" aria-label="Portrait of Mohammed Ghaleb Alaosimi">
+     <Image
+      src="/profile-gallery/mghal-official-portrait-2026.png"
+      alt="Mohammed Ghaleb Alaosimi — M.GH.AL"
+      fill
+      priority
+      sizes="(max-width: 640px) 100vw, 42vw"
+      className="hv-portrait-image"
+     />
+     <div className="hv-portrait-shade" aria-hidden="true"/>
+     <div className="hv-identity-glass" dir="ltr">
+      <GraduationCap size={25} aria-hidden="true"/>
+      <div>
+       <strong>Mohammed Ghaleb Alaosimi</strong>
+       <b>M.GH.AL</b>
+       <span>Technology | Innovation | Excellence</span>
+      </div>
+      <Code2 size={25} aria-hidden="true"/>
+     </div>
+    </div>
    </div>
+
    <div id="mghal-home-follow-slot" className="hv-home-follow-slot"/>
    <div className="hv-scroll-cue"><span/> SCROLL TO EXPLORE</div>
   </section>
