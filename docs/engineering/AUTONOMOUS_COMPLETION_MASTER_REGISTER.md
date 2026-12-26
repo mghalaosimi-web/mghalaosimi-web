@@ -260,3 +260,96 @@ No task may claim verification from file existence, PR status, or mocked/static-
 | `MGHAL-P15-004` | Manual Assistive Tech | Screen-reader & human visual/keyboard verification cannot be fully replaced by `axe-core` | Automated axe alone does not certify WCAG 2.2 AA | Complete manual AT verification on RC |
 | `PR-DISP-109` | OAuth Config / Browser | `GOOGLE_AUTH_ENABLED=false`; Production OAuth client & browser consent unverified | Keep disabled until real-browser OAuth acceptance passes | Configure OAuth client & approve rollout |
 | `PR-DISP-LEGACY`, `PR-DISP-115`, `PR-DISP-164` | Approval E (GitHub) | 24 superseded/historical open PRs remain open on GitHub | No bulk merge/close or branch deletion without approval | Review Section 9 table and authorize PR closures |
+
+
+---
+
+## Live reconciliation addendum — 2026-12-26 (Asia/Aden)
+
+This section supersedes the historical baseline values above for current GitHub/Vercel state. It does not rewrite historical execution records.
+
+### Immutable inspection baseline
+- Repository: `mghalaosimi-web/mghalaosimi-web`; default branch: `main`.
+- Current `main` HEAD at inspection: `f0f1eb0c950ff08d62185fb98e8a9933e9655a73` (merge PR #239; 2026-12-25T23:05:07Z).
+- PR #239 is merged. Recent merged PRs #235–#239 are present in the commit history; #239 contains the rich README formatter and project-cover polish.
+- Current Production Vercel deployment: `dpl_8aw8Qnnv5EtyVtuw3eJK5adNxXTN`, state `READY`, target `production`, source SHA exactly `f0f1eb0c950ff08d62185fb98e8a9933e9655a73`, URL alias `https://mghalaosimi-web.vercel.app`. No deployment was initiated by this reconciliation.
+- GitHub Actions quality run #2979 (`51861656323`) on the current main SHA completed `FAILURE`; details are in `QUALITY_GATE_FINAL_REPORT.md`.
+
+### Current evidence status
+- The CI run completed dependency installation and production dependency audits, credentials/profile/design checks, API runtime/security-header/structured-data checks, SEO/sitemap/clean-URL checks, backend typecheck/lint/Vitest/Node suites, migration-manifest validation, HMAC invalidation checks, and consolidated acceptance successfully.
+- Automated accessibility audit: 104 route/theme/viewport measurements; 0 critical and 6 serious violation instances. Current reported serious findings: `target-size` on `/projects` at mobile 375 in dark and light (9 nodes each); `color-contrast` on `/en/institutions` (1 node at mobile and 1 at desktop); `color-contrast` on `/en/organizations` (10 nodes at mobile and 10 at desktop). This is a failed acceptance gate, not an accessibility pass.
+- About V2 capture step failed with a Playwright `TimeoutError` at `scripts/capture-about-acceptance.mjs:35:20`. The script used `waitUntil: 'networkidle'` on route navigation/reload. The expected About artifact set was not created and its upload failed. Independent later capture groups continued; several uploads succeeded.
+- The performance capture step was skipped after the accessibility capture failed. No new LCP/INP/CLS measurements exist for this SHA.
+- Source inspection of `app/projects/[slug]/ReadmeRenderer.tsx` confirms a bespoke partial Markdown parser, a hard-coded `/main/` relative asset base, incomplete Markdown constructs, and no explicit URL-scheme allow-list. This is a source-review finding; no runtime exploit is claimed. Remediation and regression verification remain open.
+- The repository contains 244 remote branches after adding this mission branch (243 pre-mission) and 28 open PRs after opening PR #240 (27 pre-mission). A full unique-commit/patch reconciliation of every branch and PR has not been completed in this mission. No branch or PR was deleted or closed.
+- The existing 130-item register's summary baseline `main@aae3d24c` is historical and must not be presented as current. Reconcile task/PR rows against the live state before using its aggregate counts.
+
+### Status updates
+| Work item | Current classification | Evidence / remaining action |
+|---|---|---|
+| Current-main CI gate | `IMPLEMENTED_NOT_VERIFIED` | Run #2979 failed at accessibility and About V2 evidence; fix and rerun all required checks on one SHA. |
+| `/projects` mobile target sizes | `PARTIALLY_IMPLEMENTED` | 18 reported nodes across dark/light measurements; identify selectors and fix actual hit areas/spacing. |
+| English institutions/organizations contrast | `PARTIALLY_IMPLEMENTED` | 22 reported nodes across the two routes/viewports; obtain node-level artifact details, fix tokens/selectors, rerun axe. |
+| About V2 acceptance harness | `PARTIALLY_IMPLEMENTED` | Replace network-idle waits with DOM/content readiness and verify screenshot set + artifact upload. |
+| ReadmeRenderer hardening | `PARTIALLY_IMPLEMENTED` | Replace partial parser with a maintained safe Markdown parser or prove a complete safe implementation; resolve repository default branch for relative assets; add URL scheme and XSS tests. |
+| Performance baseline on current SHA | `NOT_STARTED` for this run | Capture was skipped; rerun after accessibility gate and report lab vs field data separately. |
+| Vercel production deployment | `COMPLETED_AND_VERIFIED` | Current READY deployment is on exact current main SHA; no new deployment was made. |
+| Complete branch/PR unique-work reconciliation | `PARTIALLY_IMPLEMENTED` | Inventory count captured; ancestry/diff classification and owner-approved PR disposition remain open. |
+
+### Safety and release decision
+- No Production database/schema/migration, secrets, external provider configuration, admin service, or production deployment was changed.
+- No merge to `main`, branch deletion, PR closure, or production release action was performed.
+- Closure remains **OPEN**. Owner approvals remain required for any protected external action and final release decision.
+
+
+### Post-branch inventory correction — 2026-12-26
+The pre-mission inventory contained 243 branches and 27 open PRs. This mission added exactly one isolated branch (`mission/autonomous-completion-2026-12-26`) and one draft PR (#240); the current inventory is therefore **244 branches and 28 open PRs**. These are counts, not proof that every old branch/PR's unique work has been diff-reconciled. PR #240 is open, draft and unmerged. The branch was at `c270b6e4d6f4e535f0ebc708f19d69029bdff2ec` at the first post-branch inventory snapshot and advanced with subsequent report corrections; use the live PR head SHA as the authoritative current value.
+
+
+### Production HTTP/SEO smoke evidence — 2026-12-26
+The current deployed production origin returned HTTP 200 for 34 checked public AR/EN routes. `robots.txt` returned 200 and disallows `/admin` and `/api`. `sitemap.xml` returned 200 with 154 unique URLs and 462 hreflang links for `ar`, `en`, and `x-default`; no `/profile`, `/admin`, or `/api` URLs were present. Latest sitemap `lastmod`: 2026-12-25. A nonexistent path returned 404 with `noindex, follow`. These are endpoint checks only, not browser/viewport acceptance or Google indexing evidence.
+
+PR #240's first workflow run #2980 is still in progress and is tied to event SHA `0e18f1495f596bfe63939f0bde66a93704241ea6`; the current PR head is `0b78c60d26884c82922fd39888079aa3c95fb1cd`. No completed workflow on the final PR head has been observed. The PR remains draft and unmerged.
+
+
+## Current candidate CI evidence — 2026-12-26
+Run #2988 on prior head `fa39c8348ded3248152230104bf6bfafd998d682` passed backend checks, typecheck/lint, organizations acceptance and 300 responsive screenshots; it failed axe because the workflow audited Production instead of the candidate and failed About's English route fixture. The candidate now explicitly uses `/en/about` and the workflow audits/measures the local candidate production build. Current branch head is `bdd728a0afb98dbb391b50ba61e22b821b6782bd`; CI runs #2990 and #1089 are in progress. No final pass is claimed.
+
+
+## Verified candidate closure update — 2026-12-26 21:48 Asia/Aden
+
+### Immutable source and CI evidence
+- PR: [#240](https://github.com/mghalaosimi-web/mghalaosimi-web/pull/240), still **DRAFT / OPEN / UNMERGED**.
+- PR head: `d37c6cc5e19a9f023cc7f9733ebc2b9cb84be1d5`.
+- Base `main`: `f0f1eb0c950ff08d62185fb98e8a9933e9655a73`.
+- Consolidated quality workflow [#2996](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51989822464): **SUCCESS**; GitHub ran the PR merge ref `cd1f385f4c3b18c3a1743e69ea6592123b275dc2` (combined candidate + base) and every job step completed successfully.
+- Projects Center V2 workflow [#1095](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/51989822404): **SUCCESS** on the same PR merge ref.
+- Candidate Vercel preview [deployment](https://vercel.com/mghalaosimi-webs-projects/mghalaosimi-web/GVeUSunfanG9AeEpmH6gzM4GcvLm): **READY**, source SHA exactly equals PR head `d37c6cc5e19a9f023cc7f9733ebc2b9cb84be1d5`.
+- Production deployment remains **READY** on main SHA `f0f1eb0c950ff08d62185fb98e8a9933e9655a73`; no production deployment, merge or alias change was performed.
+
+### Verified gates
+- Install / root and backend production dependency audit: passed.
+- TypeScript, lint, integrated build/test chain, Next.js build: passed.
+- Backend typecheck, lint, Vitest/Node suite, API runtime, HMAC invalidation and PostgreSQL migration-manifest validation: passed; manifest validation only, no migration applied.
+- SEO, sitemap, clean URLs, structured data, security headers, credentials, admin static build and page-specific acceptance: passed.
+- About V2: all 19 screenshot/evidence checks and upload passed.
+- Organizations: 24 screenshots and checks passed.
+- Responsive acceptance: 360 screenshots (336 route screenshots + 24 Labs modal screenshots) across 14 route pairs, Arabic/English, dark/light, and 320/375/430/768/1024/1440 widths.
+- axe artifact: 312 measurements, 0 Critical, 0 Serious, 0 Moderate, 0 Minor; no measurement errors. It audited the local candidate production build, not live Production. Initial states only; dynamic states and manual assistive-technology review remain open.
+- Performance artifact: 52 lab measurements (26 route variants × 375/1440). Overall LCP median 156ms, p75 180ms, max 540ms; CLS 0 throughout; horizontal overflow 0. Unthrottled localhost CI lab only; INP/CrUX not measured. Do not interpret as production field CWV.
+
+### Current work classification
+| Work item | Current status | Evidence / limitation |
+|---|---|---|
+| Prior six serious axe instances | `COMPLETED_AND_VERIFIED` for candidate initial states | 312-measurement candidate axe artifact has zero violations; live Production has not yet received the candidate. |
+| About V2 capture | `COMPLETED_AND_VERIFIED` | 19 screenshots and review evidence passed/uploaded in #2996. |
+| Bilingual responsive matrix | `COMPLETED_AND_VERIFIED` | 360 screenshots across six widths in #2996. |
+| Typecheck/lint/build/backend/security/SEO gates in PR CI | `COMPLETED_AND_VERIFIED` | All steps in #2996 completed successfully; see limitations below. |
+| ReadmeRenderer safe full Markdown/GFM | `PARTIALLY_IMPLEMENTED` | Current bespoke renderer remains incomplete and does not scheme-allow-list destinations. No parser dependency is installed; do not claim hardened. |
+| Repository default branch for relative README assets | `PARTIALLY_IMPLEMENTED` | Live GitHub metadata shows 18/19 project repositories default to `main`; `mghalaosimi-web/mghal-digital-automation` defaults to `dependabot/npm_and_yarn/npm_and_yarn-0b6ad11b3f`. Existing README URL for that repository still names `main`; fix/verify separately. |
+| Manual keyboard/screen-reader/zoom/motion review | `NOT_STARTED` / owner-assisted review required | Automated axe is not a substitute. |
+| Performance field INP/CrUX | `BLOCKED_EXTERNAL` | CI lab run is unthrottled local loopback; no field dataset available in this run. |
+| Full unique-work reconciliation of 244 branches / 239 PRs | `PARTIALLY_IMPLEMENTED` | Inventory captured: 244 branches, 30 open PRs, 209 closed PRs. Only this mission PR has been fully reconciled here; remaining branch/PR patch ancestry is not all diff-reviewed. No old work was deleted or closed. |
+
+### Release decision
+The automated candidate CI gate is **PASSED**, but the project is **NOT READY FOR FINAL CLOSURE**. Keep PR #240 draft/open until ReadmeRenderer hardening, manual accessibility review, full branch/PR reconciliation and owner review are complete. No merge to `main` or Production deployment is authorized without the owner's explicit approval.

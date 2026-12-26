@@ -9,6 +9,7 @@ const catalog = JSON.parse(readFileSync(path.join(publicRoot, "assets/projects/c
 const registry = readFileSync(path.join(root, "data/projects.ts"), "utf8");
 const detail = readFileSync(path.join(root, "app/projects/[slug]/ProjectDetailView.tsx"), "utf8");
 const center = readFileSync(path.join(root, "app/projects/ProjectsCenterV2.tsx"), "utf8");
+const organizationCenter = readFileSync(path.join(root, "app/organizations/OrganizationsDirectory.tsx"), "utf8");
 const styles = readFileSync(path.join(root, "app/projects/projects-v2.css"), "utf8");
 const nextConfig = readFileSync(path.join(root, "next.config.ts"), "utf8");
 const capture = readFileSync(path.join(root, "scripts/capture-projects-center-v2.mjs"), "utf8");
@@ -23,6 +24,8 @@ const registrySlugs = [...registry.matchAll(/slug:'([^']+)'/g)].map(match => mat
 const personalSlugs = ["waynah", "debwan-live", "yemen-ai", "mghal-content-os", "humanity-system", "mghal-digital-os", "nasr-market-pro", "focusflow", "mghal-digital-automation"];
 const detailUsesCentralRegistry = detail.includes('projects as projectRegistry') && detail.includes('projectRegistry.map');
 assert.equal(registrySlugs.length, 19, "The public project registry must contain nineteen approved records.");
+assert.equal([...registry.matchAll(/createdAt:'\d{4}-\d{2}-\d{2}T[^']+'/g)].length, 19, "Every project must include a verified GitHub repository creation timestamp.");
+assert.equal([...registry.matchAll(/updatedAt:'\d{4}-\d{2}-\d{2}T[^']+'/g)].length, 19, "Every project must include a verified GitHub repository update timestamp.");
 assert.ok(detailUsesCentralRegistry, "Every project detail page must be generated from the central GitHub project registry.");
 assert.deepEqual(catalog.projects.map(project => project.slug), registrySlugs, "Public JSON catalogue and TypeScript project registry must contain the same repository slugs.");
 const detailRoute = readFileSync(path.join(root, "app/(ar)/projects/[slug]/page.tsx"), "utf8");
@@ -47,8 +50,14 @@ assert.ok(center.includes("personalProjects=projects.filter(project=>project.div
 assert.ok(center.includes("p2-organization-index") && center.includes("organizations.map") && center.includes("p2-account-links"), "The Projects page must show account icons and a separate organization directory preview.");
 assert.ok(!center.includes("p2-org-pair"), "The Projects page must not duplicate the organization logo pair showcase.");
 assert.ok(registry.includes("name:'WAYNAH | وَيْنَه؟'") && registry.includes("name:'DEBWAN LIVE'") && registry.includes("name:'Yemen AI'") && registry.includes("name:'M.GH.AL Content Studio'"), "Featured projects must use the approved names.");
-assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
-assert.ok(center.includes("libraryTab") && center.includes("libraryItems=libraryTab==='projects'?filtered:filtered.filter(p=>p.repository)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs, include featured repositories in the repository view, and support sharing.");
+assert.ok(center.includes("p2-project-number") && center.includes("p2-plan-action") && center.includes("PROJECT IDENTITY") && center.includes("هوية المشروع"), "Featured cards must show their rank, one project identity label, and prominent project-plan action.");
+assert.ok(center.includes("ProjectArtwork") && center.includes("projectVisuals") && center.includes("PROJECT IDENTITY") && center.includes("هوية المشروع"), "Every project card must use its own branded vector identity artwork.");
+assert.ok(center.includes("not an application screenshot") && center.includes("ليست لقطة من واجهة التطبيق"), "Project artwork must not be misrepresented as a product screenshot.");
+assert.ok(center.includes("waynah:{mark:") && center.includes("ciphersphere:{mark:") && center.includes("academicos:{mark:"), "Project artwork must include distinct identity marks across the full project registry.");
+assert.ok(organizationCenter.includes("ProjectArtwork") && organizationCenter.includes("org-project-visual"), "Organization-owned projects must use the same branded artwork component as personal projects.");
+assert.ok(styles.includes("org-project-visual") && styles.includes("grid-template-columns:minmax(104px,1fr) minmax(0,2fr)"), "Personal and organization project cards must share the one-third image / two-thirds content layout.");
+assert.ok(styles.includes("@media(max-width:700px)") && styles.includes("grid-template-columns:minmax(88px,.9fr) minmax(0,2fr)") && styles.includes("grid-template-rows:minmax(210px,auto)"), "Tablet and mobile project cards must keep explicit artwork/content columns without creating an implicit blank grid column.");
+assert.ok(center.includes("libraryTab") && center.includes("libraryTab==='projects'?\"p2-project-grid\":\"p2-repository-list\"") && center.includes("visibleLibraryItems=libraryItems") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide distinct project-card and compact repository-link views, while retaining sharing.");
 assert.ok(center.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),statusFor(p),featuredTitle(p),...p.stack]"), "Project search must include localized English copy as well as the source registry.");
 assert.ok(center.includes("href={projectPath(p.slug)}>{t.open}</Link>") && center.includes("p.readme"), "Library detail and README links must preserve the active locale route and open project documentation.");
 assert.ok(center.includes("aria-pressed={category===item.id}") && center.includes("aria-pressed={onlySaved}"), "Project filters must expose their active state.");

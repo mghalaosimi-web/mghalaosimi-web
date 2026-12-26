@@ -283,3 +283,212 @@ html[data-mghal-theme="light"] .p2-readme-doc-body{color:#334155}
 html[data-mghal-theme="light"] .p2-readme-inline-code{background:#F1F5F9;color:#0F2958;border-color:#CBD5E1}
 html[data-mghal-theme="light"] .p2-readme-table th{background:#0F2958;color:#fff}
 html[data-mghal-theme="light"] .p2-readme-table tbody tr:nth-child(even){background:#F8FAFC}
+
+/* WCAG 2.2 AA: preserve full, separated touch targets for featured project actions. */
+@media(max-width:700px){
+ .projects-v2 .p2-actions{column-gap:10px;row-gap:10px}
+ .projects-v2 .p2-actions>a,.projects-v2 .p2-actions>button{
+  box-sizing:border-box;
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  min-height:44px;
+  height:44px;
+  padding:10px 12px;
+  line-height:1.4;
+  white-space:nowrap;
+  position:relative;
+  z-index:1;
+ }
+}
+
+/* Compact repository directory: a distinct, link-first view of the same personal projects. */
+.projects-v2 .p2-repository-list{display:grid;gap:8px}
+.projects-v2 .p2-repository-list .p2-project-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;direction:ltr}
+.projects-v2 .p2-repository-list .p2-card-visual{display:none}
+.projects-v2 .p2-repository-list .p2-card-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 16px;padding:13px 18px}
+.projects-v2 .p2-repository-list .p2-card-head,
+.projects-v2 .p2-repository-list .p2-card-body>small,
+.projects-v2 .p2-repository-list .p2-card-body>.p2-date-meta,
+.projects-v2 .p2-repository-list .p2-card-body>h3{grid-column:1;min-width:0}
+.projects-v2 .p2-repository-list .p2-card-head{margin:0}
+.projects-v2 .p2-repository-list .p2-card-body>p:not(.p2-date-meta),
+.projects-v2 .p2-repository-list .p2-card-body>.p2-tags{display:none}
+.projects-v2 .p2-repository-list .p2-card-body>h3{margin:2px 0;font-size:15px}
+.projects-v2 .p2-repository-list .p2-actions{grid-column:2;grid-row:1/5;justify-content:flex-end;align-self:center;margin:0;padding:0;border:0}
+.projects-v2 .p2-repository-list .p2-actions>button{display:none}
+.projects-v2 .p2-repository-list .p2-actions>a{min-height:40px}
+@media(max-width:700px){
+ .projects-v2 .p2-repository-list .p2-card-body{grid-template-columns:minmax(0,1fr);gap:5px;padding:12px}
+ .projects-v2 .p2-repository-list .p2-actions{grid-column:1;grid-row:auto;justify-content:flex-start;flex-wrap:wrap;margin-top:5px}
+ .projects-v2 .p2-repository-list .p2-actions>a{min-height:44px}
+}
+
+
+/* Unified project identity cards: one-third branded artwork on the right, two-thirds project details on the left. */
+.projects-v2 .p2-featured-card{display:grid;grid-template-columns:minmax(104px,1fr) minmax(0,2fr);direction:rtl;align-items:stretch;gap:0;overflow:hidden}
+.projects-v2 .p2-featured-visual{position:relative;display:block;grid-column:1;min-width:0;min-height:100%;aspect-ratio:auto;overflow:hidden;border:0;border-inline-start:1px solid rgba(212,175,55,.3);border-radius:0;background:#0B1220}
+.projects-v2 .p2-featured-visual .p2-project-artwork{min-height:100%;height:100%}
+.projects-v2 .p2-featured-copy{grid-column:2;min-width:0;padding:clamp(14px,2vw,22px);direction:inherit}
+.projects-v2 .p2-project-grid,.projects-v2 .p2-repository-list{display:grid;grid-template-columns:1fr;gap:12px}
+.projects-v2 .p2-project-card,.projects-v2 .p2-repository-list .p2-project-card{display:grid;grid-template-columns:minmax(104px,1fr) minmax(0,2fr);grid-template-rows:1fr;direction:rtl;align-items:stretch;gap:0;overflow:hidden;min-height:210px}
+.projects-v2 .p2-card-visual,.projects-v2 .p2-repository-list .p2-card-visual{position:relative;display:block;grid-column:1;grid-row:1;min-width:0;min-height:100%;aspect-ratio:auto;overflow:hidden;border:0;border-inline-start:1px solid rgba(212,175,55,.3);border-radius:0;background:#0B1220}
+.projects-v2 .p2-card-visual .p2-project-artwork{min-height:100%;height:100%}
+.projects-v2 .p2-card-body,.projects-v2 .p2-repository-list .p2-card-body{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;padding:clamp(13px,2vw,20px);direction:inherit}
+.projects-v2 .p2-card-body>h3{overflow-wrap:anywhere}
+.projects-v2 .p2-repository-list .p2-card-body>p:not(.p2-date-meta),.projects-v2 .p2-repository-list .p2-card-body>.p2-tags{display:block}
+.projects-v2 .p2-repository-list .p2-actions{grid-column:auto;grid-row:auto;justify-content:flex-start;flex-wrap:wrap;align-self:auto;margin:4px 0 0;padding:0;border:0}
+.projects-v2 .p2-repository-list .p2-actions>button{display:inline-flex}
+.projects-v2 .p2-project-artwork{position:relative;isolation:isolate;display:flex;width:100%;height:100%;min-height:210px;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;padding:16px 8px;background:radial-gradient(circle at 50% 43%,color-mix(in srgb,var(--p2-art-accent) 24%,transparent),transparent 48%),linear-gradient(145deg,#142C4C,#0B172B 58%,#050B15);color:#F8FAFC;text-align:center}
+.projects-v2 .p2-project-artwork:before,.projects-v2 .p2-project-artwork:after{position:absolute;z-index:-1;content:"";border:1px solid color-mix(in srgb,var(--p2-art-accent) 25%,transparent);border-radius:50%;aspect-ratio:1}
+.projects-v2 .p2-project-artwork:before{width:150%;top:4%;left:-25%}
+.projects-v2 .p2-project-artwork:after{width:115%;bottom:-20%;right:-25%}
+.projects-v2 .p2-art-orbit{position:absolute;z-index:-1;width:85%;height:1px;background:linear-gradient(90deg,transparent,var(--p2-art-accent),transparent);opacity:.65;transform:rotate(-35deg)}
+.projects-v2 .p2-art-orbit-one{top:27%}.projects-v2 .p2-art-orbit-two{bottom:24%;transform:rotate(35deg)}
+.projects-v2 .p2-art-logo{display:grid;place-items:center;width:clamp(58px,8vw,94px);height:clamp(58px,8vw,94px);border:1px solid color-mix(in srgb,var(--p2-art-accent) 78%,white);border-radius:24px;background:rgba(5,12,25,.72);color:var(--p2-art-accent);box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 0 25px color-mix(in srgb,var(--p2-art-accent) 13%,transparent)}
+.projects-v2 .p2-art-monogram{color:var(--p2-art-accent);font:800 9px ui-monospace,monospace;letter-spacing:.18em}
+.projects-v2 .p2-project-artwork strong{max-width:100%;overflow-wrap:anywhere;color:#fff;font:800 clamp(10px,1.25vw,15px)/1.35 Arial,sans-serif;letter-spacing:.035em}
+.projects-v2 .p2-project-artwork small{color:var(--p2-art-accent);font:700 7px ui-monospace,monospace;letter-spacing:.16em}
+.projects-v2 .p2-featured-visual .p2-visual-status,.projects-v2 .p2-card-visual .p2-visual-status{inset-inline-start:5px;inset-inline-end:5px;bottom:6px;text-align:center;font-size:7px}
+.projects-v2 .p2-featured-visual .p2-project-number,.projects-v2 .p2-card-visual .p2-project-number{inset-inline-start:7px;inset-inline-end:auto;top:7px}
+@media(max-width:560px){
+ .projects-v2 .p2-featured-card,.projects-v2 .p2-project-card,.projects-v2 .p2-repository-list .p2-project-card{grid-template-columns:minmax(88px,.9fr) minmax(0,2fr);min-height:0}
+ .projects-v2 .p2-featured-copy{padding:12px}
+ .projects-v2 .p2-featured-copy h3{font-size:clamp(14px,4vw,18px);overflow-wrap:anywhere}
+ .projects-v2 .p2-featured-copy>p:not(.p2-date-meta){font-size:10px;line-height:1.7}
+ .projects-v2 .p2-card-body,.projects-v2 .p2-repository-list .p2-card-body{padding:11px;gap:5px}
+ .projects-v2 .p2-card-body>h3{font-size:13px}
+ .projects-v2 .p2-card-body>p:not(.p2-date-meta){font-size:10px;line-height:1.65}
+ .projects-v2 .p2-project-artwork{min-height:190px;padding:10px 5px;gap:8px}
+ .projects-v2 .p2-art-logo{width:56px;height:56px;border-radius:17px}
+ .projects-v2 .p2-art-logo svg{width:40px;height:40px}
+ .projects-v2 .p2-project-artwork strong{font-size:9px}
+ .projects-v2 .p2-actions{gap:6px}
+ .projects-v2 .p2-actions>a,.projects-v2 .p2-actions>button{min-height:40px;padding:7px 9px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.projects-v2 .p2-project-artwork{transition:none}}
+
+
+/* Organization-owned project cards use the same branded 1/3 + 2/3 composition as personal projects. */
+.projects-v2 .org-branch-project{display:grid;grid-template-columns:minmax(104px,1fr) minmax(0,2fr);direction:rtl;align-items:stretch;gap:0;overflow:hidden;padding:0}
+.projects-v2 .org-project-visual{grid-column:1;min-width:0;min-height:100%;border-inline-start:1px solid rgba(212,175,55,.3)}
+.projects-v2 .org-project-visual .p2-project-artwork{height:100%;min-height:230px}
+.projects-v2 .org-project-content{grid-column:2;min-width:0;padding:clamp(13px,2vw,20px);direction:inherit}
+.projects-v2 .org-project-content>h3,.projects-v2 .org-project-content>p{overflow-wrap:anywhere}
+@media(max-width:560px){.projects-v2 .org-branch-project{grid-template-columns:minmax(88px,.9fr) minmax(0,2fr)}.projects-v2 .org-project-visual .p2-project-artwork{min-height:205px}.projects-v2 .org-project-content{padding:11px}.projects-v2 .org-project-content>h3{font-size:13px}.projects-v2 .org-project-content>p{font-size:10px;line-height:1.65}.projects-v2 .org-project-content .p2-actions{gap:6px}.projects-v2 .org-project-content .p2-actions>a{min-height:40px;padding:7px 9px;font-size:9px}}
+
+
+/* Responsive layout regression fix:
+   Keep the artwork and copy in their intended 1/3 + 2/3 columns at every
+   viewport width. The previous <=700px single-column override left the
+   explicitly positioned second grid column implicit, creating a large blank
+   area beside the artwork on 561–700px screens. */
+@media(max-width:700px){
+ .projects-v2 .p2-featured-card,
+ .projects-v2 .p2-project-card,
+ .projects-v2 .p2-repository-list .p2-project-card,
+ .projects-v2 .org-branch-project{
+  grid-template-columns:minmax(88px,.9fr) minmax(0,2fr);
+  grid-template-rows:minmax(210px,auto);
+  direction:rtl;
+  min-height:210px;
+ }
+ .projects-v2 .p2-featured-card{grid-template-rows:minmax(240px,auto)}
+ .projects-v2 .p2-featured-visual,
+ .projects-v2 .p2-card-visual,
+ .projects-v2 .p2-repository-list .p2-card-visual,
+ .projects-v2 .org-project-visual{
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  min-height:100%;
+  height:auto;
+  aspect-ratio:auto;
+ }
+ .projects-v2 .p2-featured-copy,
+ .projects-v2 .p2-card-body,
+ .projects-v2 .p2-repository-list .p2-card-body,
+ .projects-v2 .org-project-content{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+ }
+ .projects-v2 .p2-project-artwork,
+ .projects-v2 .org-project-visual .p2-project-artwork{
+  width:100%;
+  height:100%;
+  min-height:210px;
+ }
+}
+
+
+/* 2026-12-26: deterministic featured-card layout and bounded actions. */
+.projects-v2 .p2-featured-card{
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(220px,3fr);
+  grid-template-rows:minmax(240px,auto);
+  grid-template-areas:"copy artwork";
+  direction:ltr;
+  align-items:stretch;
+  min-width:0;
+}
+.projects-v2 .p2-featured-copy{
+  grid-area:copy;
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+.projects-v2 .p2-featured-visual{
+  grid-area:artwork;
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.projects-v2 .p2-featured-copy .p2-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  min-width:0;
+  max-width:100%;
+}
+.projects-v2 .p2-featured-copy .p2-actions>*{
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.projects-v2 .p2-featured-copy .p2-plan-action{
+  flex:0 1 auto;
+}
+.projects-v2 .p2-project-artwork small{display:block}
+@media(max-width:700px){
+  .projects-v2 .p2-featured-card{
+    grid-template-columns:minmax(0,7fr) minmax(0,3fr);
+    grid-template-rows:minmax(210px,auto);
+    grid-template-areas:"copy artwork";
+    min-height:210px;
+  }
+  .projects-v2 .p2-featured-visual{
+    grid-column:2;
+    grid-row:1;
+    min-height:210px;
+    aspect-ratio:auto;
+  }
+  .projects-v2 .p2-featured-copy{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    padding:12px;
+  }
+  .projects-v2 .p2-featured-copy .p2-actions>*{flex:0 1 auto}
+}
