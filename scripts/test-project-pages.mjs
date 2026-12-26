@@ -23,6 +23,8 @@ const registrySlugs = [...registry.matchAll(/slug:'([^']+)'/g)].map(match => mat
 const personalSlugs = ["waynah", "debwan-live", "yemen-ai", "mghal-content-os", "humanity-system", "mghal-digital-os", "nasr-market-pro", "focusflow", "mghal-digital-automation"];
 const detailUsesCentralRegistry = detail.includes('projects as projectRegistry') && detail.includes('projectRegistry.map');
 assert.equal(registrySlugs.length, 19, "The public project registry must contain nineteen approved records.");
+assert.equal([...registry.matchAll(/createdAt:'\d{4}-\d{2}-\d{2}T[^']+'/g)].length, 19, "Every project must include a verified GitHub repository creation timestamp.");
+assert.equal([...registry.matchAll(/updatedAt:'\d{4}-\d{2}-\d{2}T[^']+'/g)].length, 19, "Every project must include a verified GitHub repository update timestamp.");
 assert.ok(detailUsesCentralRegistry, "Every project detail page must be generated from the central GitHub project registry.");
 assert.deepEqual(catalog.projects.map(project => project.slug), registrySlugs, "Public JSON catalogue and TypeScript project registry must contain the same repository slugs.");
 const detailRoute = readFileSync(path.join(root, "app/(ar)/projects/[slug]/page.tsx"), "utf8");
@@ -48,7 +50,7 @@ assert.ok(center.includes("p2-organization-index") && center.includes("organizat
 assert.ok(!center.includes("p2-org-pair"), "The Projects page must not duplicate the organization logo pair showcase.");
 assert.ok(registry.includes("name:'WAYNAH | وَيْنَه؟'") && registry.includes("name:'DEBWAN LIVE'") && registry.includes("name:'Yemen AI'") && registry.includes("name:'M.GH.AL Content Studio'"), "Featured projects must use the approved names.");
 assert.ok(center.includes("p2-project-number") && center.includes("p2-visual-status") && center.includes("p2-plan-action"), "Featured cards must show their rank, evidence status and prominent project-plan action.");
-assert.ok(center.includes("libraryTab") && center.includes("libraryItems=libraryTab==='projects'?filtered:filtered.filter(p=>p.repository)") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide tabs, include featured repositories in the repository view, and support sharing.");
+assert.ok(center.includes("libraryTab") && center.includes("libraryTab==='projects'?\"p2-project-grid\":\"p2-repository-list\"") && center.includes("visibleLibraryItems=libraryItems") && center.includes("Share2") && center.includes("navigator.share"), "Project center must provide distinct project-card and compact repository-link views, while retaining sharing.");
 assert.ok(center.includes("[p.name,p.label,p.summary,labelFor(p),summaryFor(p),statusFor(p),featuredTitle(p),...p.stack]"), "Project search must include localized English copy as well as the source registry.");
 assert.ok(center.includes("href={projectPath(p.slug)}>{t.open}</Link>") && center.includes("p.readme"), "Library detail and README links must preserve the active locale route and open project documentation.");
 assert.ok(center.includes("aria-pressed={category===item.id}") && center.includes("aria-pressed={onlySaved}"), "Project filters must expose their active state.");
