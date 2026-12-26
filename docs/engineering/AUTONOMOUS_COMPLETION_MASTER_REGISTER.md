@@ -304,3 +304,9 @@ This section supersedes the historical baseline values above for current GitHub/
 
 ### Post-branch inventory correction — 2026-12-26
 The pre-mission inventory contained 243 branches and 27 open PRs. This mission added exactly one isolated branch (`mission/autonomous-completion-2026-12-26`) and one draft PR (#240); the current inventory is therefore **244 branches and 28 open PRs**. These are counts, not proof that every old branch/PR's unique work has been diff-reconciled. PR #240 is open, draft, unmerged; current branch HEAD is `c270b6e4d6f4e535f0ebc708f19d69029bdff2ec`.
+
+
+### Production HTTP/SEO smoke evidence — 2026-12-26
+The current deployed production origin returned HTTP 200 for 34 checked public AR/EN routes. `robots.txt` returned 200 and disallows `/admin` and `/api`. `sitemap.xml` returned 200 with 154 unique URLs and 462 hreflang links for `ar`, `en`, and `x-default`; no `/profile`, `/admin`, or `/api` URLs were present. Latest sitemap `lastmod`: 2026-12-25. A nonexistent path returned 404 with `noindex, follow`. These are endpoint checks only, not browser/viewport acceptance or Google indexing evidence.
+
+PR #240's first workflow run #2980 is still in progress and is tied to event SHA `0e18f1495f596bfe63939f0bde66a93704241ea6`; the current PR head is `0b78c60d26884c82922fd39888079aa3c95fb1cd`. No completed workflow on the final PR head has been observed. The PR remains draft and unmerged.
