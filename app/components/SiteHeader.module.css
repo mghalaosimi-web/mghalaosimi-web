@@ -4,9 +4,9 @@
 .language{flex:0 0 auto}
 .headerCta{flex:0 0 auto}
 @media(max-width:1050px){
-  :global(.mghal-header){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto auto;grid-template-areas:"brand search theme language menu" "nav nav nav nav nav";align-items:center;justify-content:stretch;gap:8px;padding:10px 16px!important}
+  :global(.mghal-header){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto auto auto;grid-template-areas:"brand search theme language cta menu" "nav nav nav nav nav nav";align-items:center;justify-content:stretch;gap:8px;padding:10px 16px!important}
   :global(.mghal-header .mghal-logo){grid-area:brand;min-width:0}
-  .search{grid-area:search}
+  :global(.mghal-header .mghal-primary-nav){grid-area:nav}\n  .search{grid-area:search}
   .themeToggle{grid-area:theme;min-width:42px;min-height:42px;padding:8px}
   .language{grid-area:language;justify-self:end;margin:0!important}
   .headerCta{grid-area:cta}
