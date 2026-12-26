@@ -130,7 +130,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
   const enDestination = localePathname === '/' ? '/en' : '/en' + localePathname;
 
   return (
-    <header className="mghal-header" data-site-header data-menu-open={isMenuOpen}>
+    <header className={"mghal-header " + styles.header} data-site-header data-menu-open={isMenuOpen}>
       <Link className="mghal-logo" href={localizeHref('/')} aria-label="M.GH.AL home">M.GH.AL<span>.</span></Link>
       <button type="button" className={"mghal-menu-toggle " + styles.menuToggle} aria-controls="mghal-primary-navigation" aria-expanded={isMenuOpen} aria-label={isMenuOpen ? (isEn ? "Close navigation" : "إغلاق القائمة") : (isEn ? "Open navigation" : "فتح القائمة")} onClick={() => setIsMenuOpen((open) => !open)}>{isMenuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}</button>
       <nav id="mghal-primary-navigation" className="mghal-primary-nav" aria-label={isEn ? 'Main navigation' : 'التنقل الرئيسي'} data-horizontal-scroll>
