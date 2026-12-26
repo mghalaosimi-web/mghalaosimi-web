@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 const header = readFileSync(new URL("../app/components/SiteHeader.tsx", import.meta.url), "utf8");
+const headerStyles = readFileSync(new URL("../app/components/SiteHeader.module.css", import.meta.url), "utf8");
 const search = readFileSync(new URL("../app/components/SiteSearch.tsx", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../app/components/PublicDocument.tsx", import.meta.url), "utf8");
 const globals = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
@@ -73,6 +74,9 @@ assert.ok(css.includes("min-width:max-content!important"), "Navigation labels mu
 assert.ok(css.includes("prefers-reduced-motion:reduce"), "Reduced-motion support is required.");
 assert.ok(css.includes(":focus-visible"), "Visible keyboard focus styling is required.");
 assert.ok(header.includes("aria-current={active ? 'page' : undefined}"), "The current route must be exposed accessibly.");
+assert.ok(headerStyles.includes("min-width:44px;flex:0 0 44px"), "The search grid cell must reserve the full mobile touch target.");
+assert.ok(headerStyles.includes("grid-template-columns:minmax(0,1fr) 44px 44px 44px"), "Mobile header controls must use non-overlapping 44px grid tracks.");
+assert.ok(headerStyles.includes("min-width:44px;max-width:44px") && headerStyles.includes("min-height:44px"), "The search control must retain a 44px touch target on narrow screens.");
 assert.ok(header.includes("touchcancel"), "Cancelled swipe gestures must reset.");
 assert.ok(header.includes("scrollIntoView"), "The active navigation link must remain in view.");
 assert.ok(header.includes("<SiteSearch isEn={isEn}/>"), "The shared header must expose the bilingual search palette.");
