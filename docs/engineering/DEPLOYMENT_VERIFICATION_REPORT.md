@@ -36,3 +36,7 @@ These endpoint results do not prove Google indexing, canonical correctness on ev
 
 ## PR #240 preview status
 A Vercel commit status was observed as **pending** for PR #240 at `https://vercel.com/mghalaosimi-webs-projects/mghalaosimi-web/BJjWEKYv5B9jQ4Up9efrEbRNv23b`. This is an automatically associated preview status from the PR; no production deployment was requested or initiated. Do not treat the preview as ready until Vercel reports a terminal state and its source SHA is checked.
+
+
+## Current preview / production boundary — 2026-12-26
+The latest PR #240 head `bdd728a0afb98dbb391b50ba61e22b821b6782bd` has an automatically generated Vercel preview deployment pending (status target: [preview deployment](https://vercel.com/mghalaosimi-webs-projects/mghalaosimi-web/3DDu7QNnhNzNcbYfkkTGuj8p7Djj)). Production remains on the previously verified main SHA. No production deployment or merge was initiated. Candidate-build accessibility and performance checks now run locally in GitHub Actions against the same commit; wait for run #2990 before accepting the fixes.
