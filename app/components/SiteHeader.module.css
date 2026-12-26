@@ -22,7 +22,7 @@
   .header:global(.mghal-header) :global(.mghal-search-trigger span),.header:global(.mghal-header) :global(.mghal-search-trigger kbd){display:none}
 }
 @media(max-width:700px){
-  :global(.mghal-header){grid-template-columns:minmax(0,1fr) 42px 42px 42px;grid-template-areas:"brand search theme menu" "language language language language";padding:9px 12px!important;gap:7px}
+  .header:global(.mghal-header){grid-template-columns:minmax(0,1fr) 42px 42px 42px;grid-template-areas:"brand search theme menu" "language language language language";padding:9px 12px!important;gap:7px}
   .language{grid-area:2 / 1 / 3 / -1;justify-self:end}
   .headerCta{display:none!important}
   .header:global(.mghal-header) :global(.mghal-logo::before){width:36px;height:36px}
