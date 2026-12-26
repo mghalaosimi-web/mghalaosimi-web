@@ -310,3 +310,7 @@ The pre-mission inventory contained 243 branches and 27 open PRs. This mission a
 The current deployed production origin returned HTTP 200 for 34 checked public AR/EN routes. `robots.txt` returned 200 and disallows `/admin` and `/api`. `sitemap.xml` returned 200 with 154 unique URLs and 462 hreflang links for `ar`, `en`, and `x-default`; no `/profile`, `/admin`, or `/api` URLs were present. Latest sitemap `lastmod`: 2026-12-25. A nonexistent path returned 404 with `noindex, follow`. These are endpoint checks only, not browser/viewport acceptance or Google indexing evidence.
 
 PR #240's first workflow run #2980 is still in progress and is tied to event SHA `0e18f1495f596bfe63939f0bde66a93704241ea6`; the current PR head is `0b78c60d26884c82922fd39888079aa3c95fb1cd`. No completed workflow on the final PR head has been observed. The PR remains draft and unmerged.
+
+
+## Current candidate CI evidence — 2026-12-26
+Run #2988 on prior head `fa39c8348ded3248152230104bf6bfafd998d682` passed backend checks, typecheck/lint, organizations acceptance and 300 responsive screenshots; it failed axe because the workflow audited Production instead of the candidate and failed About's English route fixture. The candidate now explicitly uses `/en/about` and the workflow audits/measures the local candidate production build. Current branch head is `bdd728a0afb98dbb391b50ba61e22b821b6782bd`; CI runs #2990 and #1089 are in progress. No final pass is claimed.
