@@ -303,7 +303,7 @@ This section supersedes the historical baseline values above for current GitHub/
 
 
 ### Post-branch inventory correction — 2026-12-26
-The pre-mission inventory contained 243 branches and 27 open PRs. This mission added exactly one isolated branch (`mission/autonomous-completion-2026-12-26`) and one draft PR (#240); the current inventory is therefore **244 branches and 28 open PRs**. These are counts, not proof that every old branch/PR's unique work has been diff-reconciled. PR #240 is open, draft, unmerged; current branch HEAD is `c270b6e4d6f4e535f0ebc708f19d69029bdff2ec`.
+The pre-mission inventory contained 243 branches and 27 open PRs. This mission added exactly one isolated branch (`mission/autonomous-completion-2026-12-26`) and one draft PR (#240); the current inventory is therefore **244 branches and 28 open PRs**. These are counts, not proof that every old branch/PR's unique work has been diff-reconciled. PR #240 is open, draft and unmerged. The branch was at `c270b6e4d6f4e535f0ebc708f19d69029bdff2ec` at the first post-branch inventory snapshot and advanced with subsequent report corrections; use the live PR head SHA as the authoritative current value.
 
 
 ### Production HTTP/SEO smoke evidence — 2026-12-26
