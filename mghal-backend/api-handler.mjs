@@ -70,7 +70,7 @@ export default {
   const diaryRevisionsMatch=path.match(/^\/api\/admin\/diaries\/([0-9a-f-]{36})\/revisions$/i);
   const diaryLifecycleMatch=path.match(/^\/api\/admin\/diaries\/([0-9a-f-]{36})\/(archive|restore)$/i);
   const admin=path.startsWith("/api/admin/")||(path==="/api/diaries"&&method==="POST")||(!!diaryEditMatch&&method==="PATCH");
-  const setupRoute=path==="/api/admin/bootstrap/status"||path==="/api/admin/bootstrap"||path==="/api/admin/bootstrap/rotate"||path==="/api/admin/auth/login";
+  const setupRoute=path==="/api/admin/bootstrap/status"||path==="/api/admin/bootstrap"||path==="/api/admin/bootstrap/rotate"||path==="/api/admin/auth/challenge"||path==="/api/admin/auth/login";
   const resources={
    projects:{table:"projects",cols:["id","slug","name","name_ar","locale","short_description","short_description_ar","description","description_ar","status","repository_url","live_url","cover_media_id","started_at","completed_at","sort_order","is_published","created_at","updated_at"],fields:["slug","name","name_ar","locale","short_description","short_description_ar","description","description_ar","status","repository_url","live_url","cover_media_id","started_at","completed_at","sort_order","is_published"],permission:"content"},
    certificates:{table:"certificates",cols:["id","slug","title","issuer","category","credential_id","issued_at","expires_at","verification_url","image_media_id","pdf_media_id","qr_url","description","is_published","sort_order","created_at","updated_at"],fields:["slug","title","issuer","category","credential_id","issued_at","expires_at","verification_url","image_media_id","pdf_media_id","qr_url","description","is_published","sort_order"],permission:"content"},
@@ -116,13 +116,29 @@ export default {
    const count=await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=CAST(CAST(site_settings.value_json AS INTEGER)+1 AS TEXT),updated_at=excluded.updated_at RETURNING value_json",rateKey,"1",new Date(now).toISOString()).first();
    try{await cleanupExpiredRateLimitKeys(env.DB,now);}catch(cleanupError){console.warn("M.GH.AL rate-limit cleanup failed",cleanupError?.code||"UNKNOWN");}
    if(Number(count?.value_json||0)>rateLimit)return fail(429,"RATE_LIMITED","Too many requests");
-   if(path==="/api/admin/auth/login"&&method==="POST"){
+   if((path==="/api/admin/auth/challenge"&&method==="POST")||(path==="/api/admin/auth/login"&&method==="POST"&&env.LOGIN_CHALLENGE_REQUIRED!=="true")){
     const loginWindow=Math.floor(now/(5*60*1000)),loginKey="rl:admin-login:"+await hash(ip+":"+loginWindow);
     const attempts=await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=CAST(CAST(site_settings.value_json AS INTEGER)+1 AS TEXT),updated_at=excluded.updated_at RETURNING value_json",loginKey,"1",new Date(now).toISOString()).first();
     if(Number(attempts?.value_json||0)>10)return fail(429,"LOGIN_RATE_LIMITED","Too many admin login attempts. Try again in five minutes.");
    }
   }catch{return fail(503,"RATE_LIMIT_UNAVAILABLE","Request protection is temporarily unavailable");}
-  if(path==="/api/admin/bootstrap/status"&&method==="GET"){
+if(path==="/api/admin/auth/challenge"&&method==="POST"){
+   const b=await json();if(!b||Object.keys(b).some(key=>key!=="email")||typeof b.email!=="string"||b.email.length>254||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email.trim()))return fail(400,"VALIDATION_ERROR","Provide a valid email address");
+   const email=b.email.trim().toLowerCase(),user=await q("SELECT id,password_hash,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",email).first();
+   let iterations=210000,saltBytes=crypto.getRandomValues(new Uint8Array(16)),userId=null;
+   if(user&&user.status==="active"){
+    const [kind,count,salt,expected]=(user.password_hash||"").split("$"),workFactor=Number(count);
+    if(kind==="pbkdf2-sha256"&&Number.isSafeInteger(workFactor)&&workFactor>=100000&&workFactor<=500000&&salt&&expected){
+     try{const candidate=Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),verifier=Uint8Array.from(atob(expected),c=>c.charCodeAt(0));if(candidate.length===16&&verifier.length===32){iterations=workFactor;saltBytes=candidate;userId=user.id;}}catch{}
+    }
+   }
+   const encode=bytes=>btoa(String.fromCharCode(...bytes)),nonce=crypto.getRandomValues(new Uint8Array(32)),fakeVerifier=crypto.getRandomValues(new Uint8Array(32)),challengeId=crypto.randomUUID(),issuedAt=Date.now();
+   const challenge={email,userId,nonce:encode(nonce),salt:encode(saltBytes),fakeVerifier:encode(fakeVerifier),iterations};
+   await q("DELETE FROM site_settings WHERE key LIKE 'admin-login-challenge:%' AND updated_at<?",new Date(issuedAt-60000).toISOString()).run();
+   await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?)","admin-login-challenge:"+challengeId,JSON.stringify(challenge),new Date(issuedAt).toISOString()).run();
+   return out({challengeId,nonce:challenge.nonce,salt:challenge.salt,iterations});
+  }
+    if(path==="/api/admin/bootstrap/status"&&method==="GET"){
    const [users,setup]=await Promise.all([q("SELECT COUNT(*) n FROM admin_users").first(),q("SELECT value_json FROM site_settings WHERE key='owner_bootstrap_hash'").first()]);
    const ownerExists=Number(users?.n||0)>0,secret=typeof env.OWNER_BOOTSTRAP_TOKEN==="string"?env.OWNER_BOOTSTRAP_TOKEN:"",secretHash=secret.length>=32?await hash(secret):null;
    const hashMatches=!!secretHash&&!!setup?.value_json&&constantTimeEqual(setup.value_json,secretHash);
@@ -161,12 +177,39 @@ export default {
    return out({success:true,message:"Owner account created. Sign in now."},201);
   }
   if(path==="/api/admin/auth/login"&&method==="POST"){
-   const b=await json();if(!b||Object.keys(b).some(key=>!["email","password"].includes(key))||typeof b.email!=="string"||typeof b.password!=="string"||b.password.length<12)return fail(400,"VALIDATION_ERROR","Invalid login payload");
-   const u=await q("SELECT id,email,password_hash,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",b.email.trim()).first();if(!u||u.status!=="active")return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
-   const [kind,n,salt,expected]=(u.password_hash||"").split("$");if(kind!=="pbkdf2-sha256"||!salt||!expected)return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
-   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(b.password),"PBKDF2",false,["deriveBits"]);
-   const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:Number(n)},key,256);
-   const actual=btoa(String.fromCharCode(...new Uint8Array(bits)));if(!constantTimeEqual(actual,expected))return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
+   const b=await json();if(!b||typeof b.email!=="string")return fail(400,"VALIDATION_ERROR","Invalid login payload");
+   const email=b.email.trim().toLowerCase();if(email.length>254||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail(400,"VALIDATION_ERROR","Invalid login payload");
+   let u=null;
+   if(typeof b.challengeId==="string"&&typeof b.proof==="string"){
+    if(Object.keys(b).some(key=>!["email","challengeId","proof"].includes(key))||!/^[0-9a-f-]{36}$/i.test(b.challengeId)||b.proof.length>128)return fail(400,"VALIDATION_ERROR","Invalid login proof");
+    const challengeRow=await q("DELETE FROM site_settings WHERE key=? AND updated_at>=? RETURNING value_json","admin-login-challenge:"+b.challengeId,new Date(Date.now()-60000).toISOString()).first();
+    if(!challengeRow?.value_json)return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
+    let challenge;try{challenge=JSON.parse(challengeRow.value_json);}catch{return fail(401,"INVALID_CREDENTIALS","Invalid credentials");}
+    if(challenge.email!==email||typeof challenge.nonce!=="string"||typeof challenge.salt!=="string"||typeof challenge.fakeVerifier!=="string"||!Number.isSafeInteger(challenge.iterations)||challenge.iterations<100000||challenge.iterations>500000)return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
+    const found=await q("SELECT id,email,password_hash,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",email).first();
+    try{
+     let verifierBytes=Uint8Array.from(atob(challenge.fakeVerifier),c=>c.charCodeAt(0)),userValid=false;
+     if(found&&found.status==="active"&&found.id===challenge.userId){
+      const [kind,count,salt,expected]=(found.password_hash||"").split("$");
+      if(kind==="pbkdf2-sha256"&&Number(count)===challenge.iterations&&salt===challenge.salt&&expected){const candidate=Uint8Array.from(atob(expected),c=>c.charCodeAt(0));if(candidate.length===32){verifierBytes=candidate;userValid=true;}}
+     }
+     const nonceBytes=Uint8Array.from(atob(challenge.nonce),c=>c.charCodeAt(0)),proofBytes=Uint8Array.from(atob(b.proof),c=>c.charCodeAt(0));
+     if(verifierBytes.length!==32||nonceBytes.length!==32||proofBytes.length!==32)return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
+     const proofKey=await crypto.subtle.importKey("raw",verifierBytes,{name:"HMAC",hash:"SHA-256"},false,["verify"]);
+     const validProof=await crypto.subtle.verify("HMAC",proofKey,proofBytes,nonceBytes);
+     if(!userValid||!validProof)return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
+     u=found;
+    }catch{return fail(401,"INVALID_CREDENTIALS","Invalid credentials");}
+   }else{
+    if(env.LOGIN_CHALLENGE_REQUIRED==="true")return fail(400,"LOGIN_CHALLENGE_REQUIRED","Request a login challenge and submit a proof.");
+    if(Object.keys(b).some(key=>!["email","password"].includes(key))||typeof b.password!=="string"||b.password.length<12||b.password.length>200)return fail(400,"VALIDATION_ERROR","Invalid login payload");
+    u=await q("SELECT id,email,password_hash,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",email).first();if(!u||u.status!=="active")return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
+    const [kind,n,salt,expected]=(u.password_hash||"").split("$");if(kind!=="pbkdf2-sha256"||!salt||!expected)return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
+    const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(b.password),"PBKDF2",false,["deriveBits"]);
+    const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:Number(n)},key,256);
+    const actual=btoa(String.fromCharCode(...new Uint8Array(bits)));if(!constantTimeEqual(actual,expected))return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
+   }
+   if(!u||u.status!=="active")return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
    const t=token(),expires=new Date(Date.now()+28800000).toISOString(),ip=request.headers.get("X-Client-IP")||"unknown",ipHash=await hash(ip),userAgent=(request.headers.get("User-Agent")||"").slice(0,300)||null;await q("INSERT INTO admin_sessions(id,user_id,token_hash,expires_at,ip_hash,user_agent) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),u.id,await hash(t),expires,ipHash,userAgent).run();await q("UPDATE admin_users SET last_login_at=?,updated_at=? WHERE id=?",new Date().toISOString(),new Date().toISOString(),u.id).run();return out({token:t,expiresAt:expires,user:{id:u.id,email:u.email}});
   }
   let current=null;if(admin&&!setupRoute){current=await actor();if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");}
