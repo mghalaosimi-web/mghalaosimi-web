@@ -747,7 +747,7 @@ describe("Vercel API handler security contract", () => {
     expect(response.status).toBe(200);
     const challenge = await response.json() as Record<string, unknown>;
     expect(Object.keys(challenge).sort()).toEqual(["challengeId", "iterations", "nonce", "salt"]);
-    expect(challenge.iterations).toBe(210000);
+    expect(challenge["iterations"]).toBe(210000);
   });
 
   it("rejects legacy password submission when challenge login is required", async () => {
