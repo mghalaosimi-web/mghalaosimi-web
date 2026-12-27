@@ -124,15 +124,29 @@ export default {
   }catch{return fail(503,"RATE_LIMIT_UNAVAILABLE","Request protection is temporarily unavailable");}
 if(path==="/api/admin/auth/challenge"&&method==="POST"){
    const b=await json();if(!b||Object.keys(b).some(key=>key!=="email")||typeof b.email!=="string"||b.email.length>254||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email.trim()))return fail(400,"VALIDATION_ERROR","Provide a valid email address");
-   const email=b.email.trim().toLowerCase(),user=await q("SELECT id,password_hash,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",email).first();
-   let iterations=210000,saltBytes=crypto.getRandomValues(new Uint8Array(16)),userId=null;
+   const email=b.email.trim().toLowerCase(),user=await q("SELECT id,password_hash,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",email).first(),issuedAt=Date.now();
+   const encode=bytes=>btoa(String.fromCharCode(...bytes)),decode=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+   let fakeSecretRow=await q("SELECT value_json FROM site_settings WHERE key=?","admin_login_fake_salt_secret").first(),fakeSecretBytes;
+   if(fakeSecretRow?.value_json){try{fakeSecretBytes=decode(fakeSecretRow.value_json);}catch{return fail(503,"LOGIN_CHALLENGE_UNAVAILABLE","Login challenge protection is unavailable");}}
+   else{
+    const generated=encode(crypto.getRandomValues(new Uint8Array(32)));
+    await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO NOTHING","admin_login_fake_salt_secret",generated,new Date(issuedAt).toISOString()).run();
+    fakeSecretRow=await q("SELECT value_json FROM site_settings WHERE key=?","admin_login_fake_salt_secret").first();
+    if(!fakeSecretRow?.value_json)return fail(503,"LOGIN_CHALLENGE_UNAVAILABLE","Login challenge protection is unavailable");
+    try{fakeSecretBytes=decode(fakeSecretRow.value_json);}catch{return fail(503,"LOGIN_CHALLENGE_UNAVAILABLE","Login challenge protection is unavailable");}
+   }
+   if(fakeSecretBytes.length!==32)return fail(503,"LOGIN_CHALLENGE_UNAVAILABLE","Login challenge protection is unavailable");
+   const fakeKey=await crypto.subtle.importKey("raw",fakeSecretBytes,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+   const fakeSalt=new Uint8Array(await crypto.subtle.sign("HMAC",fakeKey,new TextEncoder().encode("salt:"+email))).slice(0,16);
+   const fakeVerifier=new Uint8Array(await crypto.subtle.sign("HMAC",fakeKey,new TextEncoder().encode("verifier:"+email)));
+   const iterations=210000;let saltBytes=fakeSalt,userId=null;
    if(user&&user.status==="active"){
-    const [kind,count,salt,expected]=(user.password_hash||"").split("$"),workFactor=Number(count);
-    if(kind==="pbkdf2-sha256"&&Number.isSafeInteger(workFactor)&&workFactor>=100000&&workFactor<=500000&&salt&&expected){
-     try{const candidate=Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),verifier=Uint8Array.from(atob(expected),c=>c.charCodeAt(0));if(candidate.length===16&&verifier.length===32){iterations=workFactor;saltBytes=candidate;userId=user.id;}}catch{}
+    const [kind,count,salt,expected]=(user.password_hash||"").split("$");
+    if(kind==="pbkdf2-sha256"&&Number(count)===iterations&&salt&&expected){
+     try{const candidate=decode(salt),verifier=decode(expected);if(candidate.length===16&&verifier.length===32){saltBytes=candidate;userId=user.id;}}catch{}
     }
    }
-   const encode=bytes=>btoa(String.fromCharCode(...bytes)),nonce=crypto.getRandomValues(new Uint8Array(32)),fakeVerifier=crypto.getRandomValues(new Uint8Array(32)),challengeId=crypto.randomUUID(),issuedAt=Date.now();
+   const nonce=crypto.getRandomValues(new Uint8Array(32)),challengeId=crypto.randomUUID();
    const challenge={email,userId,nonce:encode(nonce),salt:encode(saltBytes),fakeVerifier:encode(fakeVerifier),iterations};
    await q("DELETE FROM site_settings WHERE key LIKE 'admin-login-challenge:%' AND updated_at<?",new Date(issuedAt-60000).toISOString()).run();
    await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?)","admin-login-challenge:"+challengeId,JSON.stringify(challenge),new Date(issuedAt).toISOString()).run();

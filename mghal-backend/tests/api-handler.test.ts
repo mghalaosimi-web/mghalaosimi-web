@@ -203,8 +203,11 @@ function challengeDb(user: { id: string; email: string; password_hash: string; s
         bind(...params: unknown[]) {
           return {
             async run() {
-              if (sql.includes("INSERT INTO site_settings(key,value_json,updated_at)") && String(params[0] || "").startsWith("admin-login-challenge:")) {
-                settings.set(String(params[0]), { value_json: String(params[1]), updated_at: String(params[2]) });
+              if (sql.includes("INSERT INTO site_settings(key,value_json,updated_at)") &&
+                  (String(params[0] || "").startsWith("admin-login-challenge:") || String(params[0] || "") === "admin_login_fake_salt_secret")) {
+                if (!sql.includes("ON CONFLICT") || !settings.has(String(params[0]))) {
+                  settings.set(String(params[0]), { value_json: String(params[1]), updated_at: String(params[2]) });
+                }
               }
               if (sql.includes("INSERT INTO admin_sessions")) sessionCount += 1;
               return { success: true, meta: { changes: 1 } };
@@ -221,7 +224,13 @@ function challengeDb(user: { id: string; email: string; password_hash: string; s
               }
               if (sql.includes("SELECT id,password_hash,status FROM admin_users") ||
                   sql.includes("SELECT id,email,password_hash,status FROM admin_users")) return user;
-              if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) return { value_json: "1" };
+              if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) {
+                if (String(params[0]) === "admin_login_fake_salt_secret") {
+                  const row = settings.get("admin_login_fake_salt_secret");
+                  return row ? { value_json: row.value_json } : null;
+                }
+                return { value_json: "1" };
+              }
               return null;
             },
             async all() { return { results: [] }; },
