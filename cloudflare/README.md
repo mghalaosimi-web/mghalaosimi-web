@@ -22,12 +22,37 @@ Create a dedicated PostgreSQL login role named **mghal_admin_runtime** for the H
 
 Do not grant CREATE, TRUNCATE, ownership, superuser, CREATEDB, CREATEROLE, or replication privileges. The API continues to enforce session authentication, RBAC, validation, audit logging, and public/private projections.
 
+
+Create the role while connected as the Neon role that owns or creates the application tables. Generate the password in a password manager; do not paste it into chat or commit it.
+
+~~~sql
+SELECT current_user;
+
+CREATE ROLE mghal_admin_runtime
+  LOGIN PASSWORD '<SET_A_LONG_RANDOM_PASSWORD_HERE>'
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;
+
+GRANT CONNECT ON DATABASE mghal_portfolio TO mghal_admin_runtime;
+GRANT USAGE ON SCHEMA public TO mghal_admin_runtime;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO mghal_admin_runtime;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO mghal_admin_runtime;
+
+-- Run these as the role that creates future application tables.
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO mghal_admin_runtime;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO mghal_admin_runtime;
+~~~
+
+If migrations are executed by a different database role, apply the two ALTER DEFAULT PRIVILEGES statements with FOR ROLE set to that exact table-creating role. Do not grant DDL privileges to mghal_admin_runtime.
+
 Configure Hyperdrive with:
 - Neon Production branch main (br-morning-cherry-b9l25msz).
 - Database mghal_portfolio.
 - The dedicated mghal_admin_runtime role.
 - Query caching disabled.
 - Origin connection limit 5.
+- Cloudflare Workers Free includes 100,000 Hyperdrive database statements per day; exceeding the daily limit causes further Hyperdrive operations to fail rather than silently switching to paid usage.
 - TLS required.
 
 Never put the PostgreSQL password or full connection string in Git, a Worker variable, a browser bundle, or ChatGPT messages. Enter it only in the secure Cloudflare Hyperdrive configuration UI.
