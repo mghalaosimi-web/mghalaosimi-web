@@ -13,6 +13,9 @@ coverage/
 dist/
 build/
 *.tsbuildinfo
+cloudflare/public/
+cloudflare/.cloudflare/
+.cloudflare/
 
 # Local environment and secrets
 .env

@@ -1,73 +1,101 @@
-# M.GH.AL independent admin host
+# M.GH.AL independent administration Worker
 
-## Approved deployment boundary
+## Target architecture
 
-- Public website: existing Vercel Next.js application.
-- API: existing Vercel Node.js API runtime.
-- Database: existing Neon PostgreSQL database; no copy, migration, or replacement.
-- Admin interface: static-only Cloudflare Worker Static Assets deployment.
-- Worker responsibility: serve the admin HTML/CSS/JS and security headers only. It must not connect to Neon, host API routes, or introduce D1/KV/R2.
-- No paid domain, paid plan, payment card, or custom DNS zone is required. The account's existing Workers subdomain is used.
+- Public website: remains on its existing host; no public-site files or routes are changed by this Worker migration.
+- Administration UI and API: one Cloudflare Worker, **mghal-admin**.
+- Database: the existing Neon PostgreSQL Production database, accessed only through Cloudflare Hyperdrive.
+- PostgreSQL driver: the repository's existing **pg** dependency (version 8.23.1, above Cloudflare's 8.16.3 minimum).
+- No D1, KV, R2, Render, replacement database, schema migration, or database copy.
 
-## Build
+The Worker serves the static administration assets and executes the existing shared API handler directly. It does not forward API requests to Vercel. Hyperdrive owns connection pooling; the Worker creates and closes one pg.Client per API request.
 
-Run:
+## Database access policy
 
-```sh
-npm run build:admin-static
-```
+Create a dedicated PostgreSQL login role named **mghal_admin_runtime** for the Hyperdrive origin. It must not be a database owner, superuser, or role administrator. Grant only:
 
-The output is written to `.cloudflare/admin-dist`. The API origin defaults to `https://mghalaosimi-web.vercel.app` and can be overridden with `MGHAL_ADMIN_API_BASE`, which must be an HTTPS origin without a path.
+- CONNECT on mghal_portfolio.
+- USAGE on schema public.
+- SELECT, INSERT, UPDATE and DELETE on existing public tables.
+- USAGE and SELECT on existing sequences.
+- Matching default table/sequence privileges for objects later created by mghal_owner.
 
-The build copies only the admin HTML, admin CSS/JS, and shared design tokens. It does not copy the rest of the public website or any environment file. It rewrites the contact-inbox route to the independent host's `/messages/` path and configures both admin clients to call the existing Vercel API.
+Do not grant CREATE, TRUNCATE, ownership, superuser, CREATEDB, CREATEROLE, or replication privileges. The API continues to enforce session authentication, RBAC, validation, audit logging, and public/private projections.
 
-## Worker deployment contract
+Configure Hyperdrive with:
+- Neon Production branch main (br-morning-cherry-b9l25msz).
+- Database mghal_portfolio.
+- The dedicated mghal_admin_runtime role.
+- Query caching disabled.
+- Origin connection limit 5.
+- TLS required.
 
-Deploy `cloudflare/admin-worker.mjs` with an `ASSETS` binding configured for the generated output directory. Use asset-first routing (do not set `run_worker_first`): Cloudflare serves matched static assets directly, while the Worker handles only unmatched paths and returns 404 for API paths. Pass the generated `_headers` file contents as `assets.config._headers` in the Worker upload metadata and exclude `_headers` itself from the asset manifest (it is deployment configuration, not a public file). This applies noindex and browser security headers without invoking Worker code for every asset request. The static asset upload must use the Cloudflare Workers Static Assets upload-session flow; the completion JWT belongs only in upload metadata and must never be committed.
+Never put the PostgreSQL password or full connection string in Git, a Worker variable, a browser bundle, or ChatGPT messages. Enter it only in the secure Cloudflare Hyperdrive configuration UI.
 
-## Confirmed deployment — 2026-12-18
+## Local/CI build
 
-- Worker: `mghal-admin`.
-- Live workers.dev hostname configured and enabled: `https://mghal-admin.m-gh-alaosimi.workers.dev`.
-- Static assets deployed: 7 files (`index.html`, inbox page, two admin JavaScript files, two stylesheets, and `robots.txt`).
-- `ASSETS` binding is attached; `_headers` is supplied through asset configuration, not uploaded as a public asset.
-- Worker preview URLs are disabled.
-- The Worker returns 404 for `/api` and `/api/*`; API and database operations remain on Vercel and Neon.
+The Cloudflare project is rooted in this directory. The static build output is generated into cloudflare/public/, which is ignored by Git.
 
+From the repository root:
 
+~~~sh
+npm ci
+npm install --no-save --package-lock=false cf@1.0.0
+MGHAL_ADMIN_OUTPUT_DIR=cloudflare/public MGHAL_ADMIN_API_BASE= npm run build:admin-static
+node --test mghal-backend/node/tests/admin-worker-proxy.node-test.mjs
+~~~
 
-## API-origin configuration
+Then from this directory:
 
-The exact Worker origin has been added to the Vercel Production `ALLOWED_ORIGINS` variable while preserving `https://mghalaosimi-web.vercel.app`. The allow-list contains only those two HTTPS origins; no wildcard is used. A successful Vercel Production redeployment (`dpl_HvtZSV3rwaSTVSWPxQNGXSjhuU9c`) built from the last known-good main commit and is READY with the updated environment configuration.
+~~~sh
+npx cf build
+npx cf deploy --prebuilt --dry-run
+~~~
 
-The browser keeps the admin bearer session in sessionStorage on the independent admin origin. Authentication, role checks, input validation, audit writes, and all database operations remain server-side in the existing Vercel API.
+The committed Cloudflare config reads the non-secret Hyperdrive configuration ID from MGHAL_ADMIN_HYPERDRIVE_ID. A placeholder is used only for pull-request build validation. Production deployment must use the real ID.
 
-## Release gates and remaining acceptance
+## Required Cloudflare/GitHub settings
 
-1. Static admin build and the full repository build passed in GitHub Actions.
-2. Worker deployment and its 7-file asset manifest are confirmed by Cloudflare API metadata.
-3. The Worker hostname is enabled and previews are disabled; browser-level response/header verification remains to be completed.
-4. Production CORS is configured for the exact Worker origin and the Vercel redeployment is READY.
-5. Browser login, bootstrap, read-only dashboard, CRUD, RBAC, session expiry/logout, contact inbox, and media upload still require authenticated acceptance.
-6. Verify all write paths against an isolated database branch before Production write-path acceptance.
-7. The old Vercel-hosted `/admin` path remains available; do not remove or redirect it until the independent host passes the remaining acceptance gates.
-8. Render is not an active runtime or API dependency. The legacy Development-only `MGHAL_API_BASE` value now points to the official Vercel origin and the active runtime does not read it. Render services themselves were not modified; the user will remove them separately.
+Cloudflare Worker bindings:
+- ASSETS: generated static asset bundle.
+- HYPERDRIVE: the Neon Production Hyperdrive configuration.
 
+Optional Worker secrets/variables:
+- REVALIDATE_HMAC_SECRET: same signing secret used by the public site's /api/public/revalidate route. If configured, content invalidation is sent asynchronously and best-effort.
+- REVALIDATE_URL: optional HTTPS URL on the same public-site origin; defaults to /api/public/revalidate.
+- REVALIDATE_KEY_ID: optional key label; defaults to mghal-admin-worker.
+- OWNER_BOOTSTRAP_TOKEN: only needed if a deliberate owner-bootstrap operation is required.
+- GOOGLE_AUTH_ENABLED, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI: configure only if Google authentication is intentionally enabled.
+- PUBLIC_SITE_URL: canonical public website origin.
+- RATE_LIMIT_PER_MINUTE: API rate-limit override; defaults to 120.
 
-## Current deployment — 2026-12-18 22:37 UTC (version 8)
+GitHub repository settings required by the deploy workflow:
+- Secret CLOUDFLARE_API_TOKEN, scoped to the target account with Workers deployment permissions.
+- Repository variable MGHAL_ADMIN_HYPERDRIVE_ID, containing the Hyperdrive configuration ID.
+- The account ID is already fixed in the workflow and is not a secret.
 
-- Worker: `mghal-admin`
-- Public host: `https://mghal-admin.m-gh-alaosimi.workers.dev`
-- Version ID: `d82e5fed-b342-44c7-9a6c-27eaa3bf6fb7` (version 8)
-- Deployment ID: `655067f1-62f9-43f7-9acf-98f329a71a24`
-- Traffic: 100% to version 8.
-- Static assets: 7 files, rebuilt from the mainline admin HTML, messages page, JS, CSS, and design tokens.
-- Source: merged PR #180, commit `6623a821fc1fd9812925206e00671d5edee34eb9`.
-- The Worker still serves static assets only. The admin clients call the existing Vercel API origin; Neon remains the only active application database.
-- Read-only API checks returned health `ok` with the database connected. Owner bootstrap status reported an existing owner and no rotation requirement. No credentials or bootstrap secrets were entered or changed.
-- Authenticated browser acceptance (login, CRUD, RBAC, session expiry/logout, inbox and media upload) remains pending; do not treat public health checks as proof of authenticated acceptance.
-- Cloudflare Worker logs and traces remain disabled; preview URLs remain disabled.
+Do not merge/deploy the production Worker until Hyperdrive is configured and both GitHub settings are present.
 
-## Legacy D1 binding observation
+## Runtime security and behavior
 
-A separate legacy Worker named `mghal-api` still reports a D1 binding, but the account's D1 database listing is empty. The current `mghal-admin` Worker does not use that Worker; its admin API calls go to Vercel. Do not recreate D1. Do not remove or disable the legacy Worker/binding until its possible external consumers have been checked and the owner explicitly approves cleanup.
+- Same-origin API requests are accepted only from https://mghal-admin.m-gh-alaosimi.workers.dev.
+- Browser cookies are stripped; bearer Authorization is preserved.
+- Client IP comes from Cloudflare's CF-Connecting-IP header.
+- Methods are allow-listed and request bodies are limited to 2.5 MB.
+- API responses use no-store, nosniff, frame denial, strict referrer policy and noindex.
+- Database connection failures return sanitized 503 responses; handler failures return sanitized 500 responses.
+- CORS preflight does not open a database connection.
+- /api/health checks the shared API handler; /api/ready performs a direct PostgreSQL readiness query.
+- Public-site cache invalidation is asynchronous and optional. Without REVALIDATE_HMAC_SECRET, the public site's existing bounded cache lifetime applies; admin writes do not depend on Vercel being available.
+
+## Release and rollback
+
+The existing deployed Worker version remains the rollback target until the new build passes:
+1. Cloudflare build and dry-run.
+2. Hyperdrive connection/readiness.
+3. Unauthenticated API requests return 401 where authentication is required.
+4. Real owner login and session lifecycle.
+5. Read-only dashboard, RBAC denials, CRUD, audit, inbox and media upload acceptance.
+6. Static assets, noindex/security headers and 375px/1440px checks.
+
+Do not run database migrations as part of this Worker release. Do not delete the legacy mghal-api Worker or its stale D1 binding as part of this change.

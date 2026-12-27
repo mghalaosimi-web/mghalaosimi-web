@@ -1,0 +1,85 @@
+name: M.GH.AL Admin Cloudflare Worker
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "cloudflare/**"
+      - "mghal-backend/api-handler.mjs"
+      - "mghal-backend/node/postgres-adapter.mjs"
+      - "scripts/build-admin-static.mjs"
+      - "scripts/test-admin-static-build.mjs"
+      - "public/admin/**"
+      - "public/assets/admin*.js"
+      - "public/assets/admin.css"
+      - "public/assets/design-tokens.css"
+      - ".github/workflows/admin-cloudflare.yml"
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/**"
+      - "mghal-backend/api-handler.mjs"
+      - "mghal-backend/node/postgres-adapter.mjs"
+      - "scripts/build-admin-static.mjs"
+      - "scripts/test-admin-static-build.mjs"
+      - "public/admin/**"
+      - "public/assets/admin*.js"
+      - "public/assets/admin.css"
+      - "public/assets/design-tokens.css"
+      - ".github/workflows/admin-cloudflare.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    env:
+      CF_SEND_TELEMETRY: "false"
+      CLOUDFLARE_ACCOUNT_ID: "d9979a917e9175a9128bd146ff88bc9d"
+      MGHAL_ADMIN_HYPERDRIVE_ID: ${{ vars.MGHAL_ADMIN_HYPERDRIVE_ID || '00000000000000000000000000000000' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Cloudflare CLI without changing the project lockfile
+        run: npm install --no-save --package-lock=false cf@1.0.0
+      - name: Build isolated administration assets
+        run: npm run build:admin-static
+        env:
+          MGHAL_ADMIN_OUTPUT_DIR: cloudflare/public
+          MGHAL_ADMIN_API_BASE: ""
+      - name: Verify static administration bundle
+        run: npm run test:admin-static-build
+      - name: Verify direct Worker API runtime
+        run: node --test mghal-backend/node/tests/admin-worker-proxy.node-test.mjs
+      - name: Build Cloudflare Worker and assets
+        run: npx cf build
+        working-directory: cloudflare
+      - name: Validate prebuilt Cloudflare release
+        run: npx cf deploy --prebuilt --dry-run
+        working-directory: cloudflare
+      - name: Verify production deployment credentials
+        if: github.event_name == 'push'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MGHAL_ADMIN_HYPERDRIVE_ID: ${{ vars.MGHAL_ADMIN_HYPERDRIVE_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret before deploying."
+            exit 1
+          fi
+          if [ -z "$MGHAL_ADMIN_HYPERDRIVE_ID" ]; then
+            echo "::error::Add the MGHAL_ADMIN_HYPERDRIVE_ID repository variable after creating the Neon Hyperdrive configuration."
+            exit 1
+          fi
+      - name: Deploy the verified Cloudflare Worker
+        if: github.event_name == 'push'
+        run: npx cf deploy --prebuilt
+        working-directory: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "d9979a917e9175a9128bd146ff88bc9d"
