@@ -101,6 +101,13 @@ GitHub repository settings required by the deploy workflow:
 
 Do not merge/deploy the production Worker until Hyperdrive is configured and both GitHub settings are present.
 
+
+## Important free-tier CPU gate — no production deployment
+
+The existing owner authentication path uses PBKDF2-SHA256 with 210,000 iterations. Cloudflare Workers Free has a 10 ms CPU-time limit per invocation. A direct Worker API migration is therefore **not approved for production** until the password-verification path is measured under the actual Worker runtime and proven to fit the free CPU limit without reducing the password work factor. Do not lower the PBKDF2 iteration count to force a fit.
+
+This branch is a build/test prototype only. The currently deployed Worker remains unchanged and continues to proxy API requests to the existing Node.js API origin. Do not merge this direct-API runtime or deploy it on the Free plan. A future production migration requires either a reviewed challenge-response authentication redesign that keeps the PBKDF2 work in the browser, or an explicitly approved compute plan with a sufficient CPU budget.
+
 ## Runtime security and behavior
 
 - Same-origin API requests are accepted only from https://mghal-admin.m-gh-alaosimi.workers.dev.
