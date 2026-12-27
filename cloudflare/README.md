@@ -102,11 +102,18 @@ GitHub repository settings required by the deploy workflow:
 Do not merge/deploy the production Worker until Hyperdrive is configured and both GitHub settings are present.
 
 
-## Important free-tier CPU gate — no production deployment
+## Free-tier CPU-safe authentication
 
-The existing owner authentication path uses PBKDF2-SHA256 with 210,000 iterations. Cloudflare Workers Free has a 10 ms CPU-time limit per invocation. A direct Worker API migration is therefore **not approved for production** until the password-verification path is measured under the actual Worker runtime and proven to fit the free CPU limit without reducing the password work factor. Do not lower the PBKDF2 iteration count to force a fit.
+The owner password verifier remains PBKDF2-SHA256 with its existing 210,000-iteration work factor. The administration browser now performs PBKDF2 locally using WebCrypto, then submits a one-time HMAC proof. The Worker verifies that proof against the stored PBKDF2 verifier; it never receives the raw password and does not run the expensive PBKDF2 derivation.
 
-This branch is a build/test prototype only. The currently deployed Worker remains unchanged and continues to proxy API requests to the existing Node.js API origin. Do not merge this direct-API runtime or deploy it on the Free plan. A future production migration requires either a reviewed challenge-response authentication redesign that keeps the PBKDF2 work in the browser, or an explicitly approved compute plan with a sufficient CPU budget.
+- Challenge responses use the existing site_settings table; no schema migration is required.
+- Challenges expire after 60 seconds and are consumed atomically on the first login attempt.
+- Unknown and inactive accounts receive the same challenge response shape, using a random salt and fake verifier.
+- The Worker sets LOGIN_CHALLENGE_REQUIRED=true, rejecting legacy password submissions so the Worker cannot accidentally execute server-side PBKDF2.
+- The existing Vercel API remains backward compatible with password login, while the updated admin browser uses challenge-response against either API runtime.
+- Do not reduce the PBKDF2 work factor. The remaining Worker-side HMAC, validation and database path must still pass live CPU and authenticated acceptance checks before production release.
+
+Admin API requests execute directly on Cloudflare Workers through Neon Hyperdrive. Vercel is not an API dependency. Signed public-site cache invalidation is optional and best-effort; leave REVALIDATE_HMAC_SECRET unset while the public Vercel deployment is paused.
 
 ## Runtime security and behavior
 

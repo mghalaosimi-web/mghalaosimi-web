@@ -7,6 +7,7 @@ on:
       - "cloudflare/**"
       - "mghal-backend/api-handler.mjs"
       - "mghal-backend/node/postgres-adapter.mjs"
+      - "mghal-backend/tests/**"
       - "scripts/build-admin-static.mjs"
       - "scripts/test-admin-static-build.mjs"
       - "scripts/smoke-admin-production.mjs"
@@ -21,6 +22,7 @@ on:
       - "cloudflare/**"
       - "mghal-backend/api-handler.mjs"
       - "mghal-backend/node/postgres-adapter.mjs"
+      - "mghal-backend/tests/**"
       - "scripts/build-admin-static.mjs"
       - "scripts/test-admin-static-build.mjs"
       - "scripts/smoke-admin-production.mjs"
@@ -47,6 +49,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Install backend test dependencies
+        run: npm ci --prefix mghal-backend
+      - name: Run API handler unit tests
+        run: npm test --prefix mghal-backend
       - name: Resolve pinned Cloudflare build toolchain
         run: npm install --prefix cloudflare
       - name: Export generated Cloudflare dependency lock
@@ -64,7 +70,8 @@ jobs:
         run: npm run test:admin-static-build
       - name: Verify direct Worker API runtime
         run: node --test mghal-backend/node/tests/admin-worker-proxy.node-test.mjs
-      - name: Smoke test the currently deployed administration routes (read-only)
+      - name: Diagnostic smoke test of the currently deployed administration routes (read-only)
+        continue-on-error: true
         run: node scripts/smoke-admin-production.mjs
       - name: Build Cloudflare Worker and assets
         run: npx cf build

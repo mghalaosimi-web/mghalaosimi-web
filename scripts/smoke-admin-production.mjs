@@ -1,11 +1,9 @@
 import assert from "node:assert/strict";
 
 const adminOrigin = "https://mghal-admin.m-gh-alaosimi.workers.dev";
-const publicOrigin = "https://mghalaosimi-web.vercel.app";
 const checks = [
   { name: "Admin static home", url: adminOrigin + "/", status: 200, html: true },
   { name: "Admin contact inbox page", url: adminOrigin + "/messages/", status: 200, html: true },
-  { name: "Public Vercel API health", url: publicOrigin + "/api/health", status: 200, json: true },
   { name: "Admin Worker API health", url: adminOrigin + "/api/health", status: 200, json: true, origin: adminOrigin },
   { name: "Admin Worker API readiness", url: adminOrigin + "/api/ready", status: 200, json: true, origin: adminOrigin },
   { name: "Unauthenticated dashboard protection", url: adminOrigin + "/api/admin/dashboard", status: 401, json: true, origin: adminOrigin },
