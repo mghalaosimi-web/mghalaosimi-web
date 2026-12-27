@@ -40,7 +40,7 @@ From the repository root:
 
 ~~~sh
 npm ci
-npm install --no-save --package-lock=false cf@1.0.0
+npm install --prefix cloudflare --package-lock=false
 MGHAL_ADMIN_OUTPUT_DIR=cloudflare/public MGHAL_ADMIN_API_BASE= npm run build:admin-static
 node --test mghal-backend/node/tests/admin-worker-proxy.node-test.mjs
 ~~~

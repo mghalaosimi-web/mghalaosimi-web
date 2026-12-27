@@ -1,0 +1,13 @@
+{
+  "name": "mghal-admin-cloudflare-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "cf": "1.4.0",
+    "wrangler": "4.177.0"
+  }
+}

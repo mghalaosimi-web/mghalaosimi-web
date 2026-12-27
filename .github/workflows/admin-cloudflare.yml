@@ -45,8 +45,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Install Cloudflare CLI without changing the project lockfile
-        run: npm install --no-save --package-lock=false cf@1.0.0
+      - name: Install pinned Cloudflare build toolchain
+        run: npm install --prefix cloudflare --package-lock=false
       - name: Build isolated administration assets
         run: npm run build:admin-static
         env:
