@@ -9,6 +9,7 @@ on:
       - "mghal-backend/node/postgres-adapter.mjs"
       - "scripts/build-admin-static.mjs"
       - "scripts/test-admin-static-build.mjs"
+      - "scripts/smoke-admin-production.mjs"
       - "public/admin/**"
       - "public/assets/admin*.js"
       - "public/assets/admin.css"
@@ -22,6 +23,7 @@ on:
       - "mghal-backend/node/postgres-adapter.mjs"
       - "scripts/build-admin-static.mjs"
       - "scripts/test-admin-static-build.mjs"
+      - "scripts/smoke-admin-production.mjs"
       - "public/admin/**"
       - "public/assets/admin*.js"
       - "public/assets/admin.css"
@@ -62,6 +64,8 @@ jobs:
         run: npm run test:admin-static-build
       - name: Verify direct Worker API runtime
         run: node --test mghal-backend/node/tests/admin-worker-proxy.node-test.mjs
+      - name: Smoke test the currently deployed administration routes (read-only)
+        run: node scripts/smoke-admin-production.mjs
       - name: Build Cloudflare Worker and assets
         run: npx cf build
         working-directory: cloudflare
