@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import test from "node:test";
 import { createAdminWorker } from "../../../cloudflare/admin-worker-runtime.mjs";
 
@@ -7,6 +8,7 @@ const ADMIN_ORIGIN = "https://mghal-admin.m-gh-alaosimi.workers.dev";
 function createHarness(options = {}) {
   const clients = [];
   const apiCalls = [];
+  const invalidationRequests = [];
   class FakeClient {
     constructor(config) { this.config = config; this.queries = []; this.ended = false; clients.push(this); }
     async connect() { if (options.connectError) throw options.connectError; this.connected = true; }
@@ -37,12 +39,13 @@ function createHarness(options = {}) {
     Client: FakeClient,
     apiHandler,
     PgPreparedDatabase: FakePreparedDatabase,
-    fetchImpl: async () => new Response(null, { status: 200 }),
+    fetchImpl: async (url, init) => { invalidationRequests.push({ url, init }); return new Response(null, { status: 200 }); },
   });
   return {
     worker,
     clients,
     apiCalls,
+    invalidationRequests,
     env: {
       ASSETS: { fetch: async () => new Response("static-admin-asset", { status: 200 }) },
       HYPERDRIVE: { connectionString: "postgresql://runtime:opaque@hyperdrive.local:5432/mghal_portfolio" },
@@ -171,6 +174,39 @@ test("API handler failures return a sanitized 500 response and close the connect
   assert.ok(body.includes("INTERNAL_ERROR"));
   assert.equal(body.includes("private SQL statement"), false);
   assert.equal(harness.clients[0].ended, true);
+});
+
+
+test("public cache invalidation maps resource aliases and signs the webhook payload", async () => {
+  const harness = createHarness();
+  const secret = "test-secret-value-that-is-long-enough";
+  const env = {
+    ...harness.env,
+    REVALIDATE_HMAC_SECRET: secret,
+    PUBLIC_SITE_URL: "https://mghalaosimi-web.vercel.app",
+  };
+  await harness.worker.fetch(new Request(ADMIN_ORIGIN + "/api/admin/projects"), env);
+  await harness.apiCalls[0].env.onContentMutated({
+    action: "edit",
+    resourceType: "projects",
+    id: "project-123",
+    slug: "project-123",
+    locales: ["ar", "en"],
+    visibility: "public",
+  });
+
+  assert.equal(harness.invalidationRequests.length, 1);
+  const { url, init } = harness.invalidationRequests[0];
+  assert.equal(url, "https://mghalaosimi-web.vercel.app/api/public/revalidate");
+  const event = JSON.parse(init.body);
+  assert.equal(event.resource.type, "project");
+  assert.equal(event.resource.id, "project-123");
+  assert.deepEqual(event.resource.locales, ["ar", "en"]);
+  const headers = new Headers(init.headers);
+  const timestamp = headers.get("X-Mghal-Timestamp");
+  const expected = createHmac("sha256", secret).update(timestamp + "." + init.body, "utf8").digest("hex");
+  assert.equal(headers.get("X-Mghal-Signature"), "sha256=" + expected);
+  assert.equal(headers.get("X-Mghal-Key-Id"), "mghal-admin-worker");
 });
 
 test("static assets remain isolated from the database runtime", async () => {

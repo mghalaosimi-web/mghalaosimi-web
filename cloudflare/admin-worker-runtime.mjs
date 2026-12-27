@@ -4,6 +4,30 @@ const MAX_BODY_BYTES = 2_500_000;
 const ALLOWED_METHODS = new Set(["GET", "HEAD", "POST", "PATCH", "DELETE", "OPTIONS"]);
 const INVALIDATION_ACTIONS = new Set(["create", "edit", "publish", "hide", "unpublish", "restore", "archive", "delete", "reorder", "media.replace"]);
 const INVALIDATION_TYPES = new Set(["article", "diary", "project", "credential", "research", "photo", "skill", "organization", "site-profile", "media", "academic", "contribution", "event", "survey", "cv"]);
+const INVALIDATION_TYPE_ALIASES = Object.freeze({
+  articles: "article",
+  projects: "project",
+  certificates: "credential",
+  skills: "skill",
+  organizations: "organization",
+  organization_repositories: "organization",
+  institutions: "organization",
+  institution_people: "organization",
+  institution_repositories: "organization",
+  identity: "site-profile",
+  resume_sections: "cv",
+  profile_links: "cv",
+  education: "cv",
+  learning_progress: "cv",
+  credly_skill_wallet: "skill",
+  achievements: "project",
+  technologies: "skill",
+  daily_posts: "diary",
+});
+function mapResourceInvalidationType(name) {
+  const value = String(name || "");
+  return INVALIDATION_TYPE_ALIASES[value] || (INVALIDATION_TYPES.has(value) ? value : "project");
+}
 const SECURITY_HEADERS = Object.freeze({
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
@@ -116,7 +140,7 @@ async function signHmac(secret, message) {
 
 function buildInvalidationEvent(mutation) {
   const action = String(mutation?.action || "");
-  const type = String(mutation?.resourceType || "");
+  const type = mapResourceInvalidationType(mutation?.resourceType);
   const id = String(mutation?.id || "").trim();
   const slug = String(mutation?.slug || "").trim().toLowerCase();
   if (!INVALIDATION_ACTIONS.has(action) || !INVALIDATION_TYPES.has(type)) return null;
