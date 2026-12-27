@@ -39,6 +39,9 @@ try {
   assert.ok(adminJs.includes("const API='',PROXY='',TOKEN_KEY="), 'admin client must use same-origin API requests');
   assert.ok(adminJs.includes("fetch(API+'/api/health'"), 'admin health probe must use the same-origin Worker API');
   assert.ok(adminJs.includes("fetch(API+'/api/admin/bootstrap/status'"), 'admin bootstrap status must use the same-origin Worker API');
+  assert.ok(adminJs.includes("/api/admin/auth/challenge"), 'admin login must request a one-time challenge');
+  assert.ok(adminJs.includes("crypto.subtle.deriveBits"), 'PBKDF2 password work must stay in the browser');
+  assert.ok(adminJs.includes("challengeId:challenge.challengeId,proof"), 'admin login must send only the one-time proof, never the password');
   assert.ok(messagesJs.includes("const API='';"), 'messages client must use the same-origin Worker API');
   assert.ok(messagesJs.includes('fetch(API+path'), 'messages requests must use the same-origin Worker API');
   assert.ok(messagesJs.includes("location.replace('/')"), 'expired sessions must return to the independent admin root');
@@ -52,6 +55,7 @@ try {
   assert.ok(runtime.includes('env.HYPERDRIVE.connectionString'), 'admin API must connect through the Hyperdrive binding');
   assert.ok(runtime.includes('new PgPreparedDatabase'), 'admin API must reuse the canonical PostgreSQL adapter');
   assert.ok(runtime.includes('ALLOWED_ORIGINS: ADMIN_ORIGIN'), 'admin API must enforce the exact administration origin');
+  assert.ok(runtime.includes('LOGIN_CHALLENGE_REQUIRED: "true"'), 'Worker API must reject legacy server-side PBKDF2 login');
 
   const robots = await readFile(join(output, 'robots.txt'), 'utf8');
   assert.ok(robots.includes('Disallow: /'), 'the admin host must disallow crawler indexing');

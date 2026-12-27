@@ -73,6 +73,7 @@ test("admin API executes locally through the Hyperdrive PostgreSQL binding", asy
   assert.equal(body.clientIp, "203.0.113.10");
   assert.equal(body.hasCookie, false);
   assert.equal(body.authorization, "Bearer owner-session-token");
+  assert.equal(harness.apiCalls[0].env.LOGIN_CHALLENGE_REQUIRED, "true");
   assert.equal(harness.clients.length, 1);
   assert.equal(harness.clients[0].connected, true);
   assert.equal(harness.clients[0].ended, true);
