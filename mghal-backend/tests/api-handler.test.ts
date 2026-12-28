@@ -180,6 +180,68 @@ function loginDb(user: { id: string; email: string; password_hash: string; statu
   };
 }
 
+
+async function testLoginProof(password: string, challenge: { salt: string; nonce: string; iterations: number }) {
+  const decode = (value: string) => Uint8Array.from(atob(value), (character) => character.charCodeAt(0));
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: decode(challenge.salt), iterations: challenge.iterations },
+    material,
+    256,
+  );
+  const hmacKey = await crypto.subtle.importKey("raw", bits, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", hmacKey, decode(challenge.nonce));
+  return btoa(String.fromCharCode(...new Uint8Array(signature)));
+}
+
+function challengeDb(user: { id: string; email: string; password_hash: string; status: string } | null) {
+  const settings = new Map<string, { value_json: string; updated_at: string }>();
+  let sessionCount = 0;
+  return {
+    prepare(sql: string) {
+      return {
+        bind(...params: unknown[]) {
+          return {
+            async run() {
+              if (sql.includes("INSERT INTO site_settings(key,value_json,updated_at)") &&
+                  (String(params[0] || "").startsWith("admin-login-challenge:") || String(params[0] || "") === "admin_login_fake_salt_secret")) {
+                if (!sql.includes("ON CONFLICT") || !settings.has(String(params[0]))) {
+                  settings.set(String(params[0]), { value_json: String(params[1]), updated_at: String(params[2]) });
+                }
+              }
+              if (sql.includes("INSERT INTO admin_sessions")) sessionCount += 1;
+              return { success: true, meta: { changes: 1 } };
+            },
+            async first() {
+              if (sql.includes("DELETE FROM site_settings WHERE key=? AND updated_at>=? RETURNING value_json")) {
+                const key = String(params[0]);
+                const row = settings.get(key);
+                if (row && row.updated_at >= String(params[1])) {
+                  settings.delete(key);
+                  return { value_json: row.value_json };
+                }
+                return null;
+              }
+              if (sql.includes("SELECT id,password_hash,status FROM admin_users") ||
+                  sql.includes("SELECT id,email,password_hash,status FROM admin_users")) return user;
+              if (sql.includes("SELECT value_json FROM site_settings WHERE key=?")) {
+                if (String(params[0]) === "admin_login_fake_salt_secret") {
+                  const row = settings.get("admin_login_fake_salt_secret");
+                  return row ? { value_json: row.value_json } : null;
+                }
+                return { value_json: "1" };
+              }
+              return null;
+            },
+            async all() { return { results: [] }; },
+          };
+        },
+      };
+    },
+    get sessionCount() { return sessionCount; },
+  };
+}
+
 function adminCrudDb(permissions: string[] = []) {
   return {
     async batch(statements: Array<{ sql?: string; run: () => Promise<{ success: boolean; meta: { changes: number } }> }>) {
@@ -627,6 +689,75 @@ describe("Vercel API handler security contract", () => {
     }), { DB: db } as never);
     expect(response.status).toBe(401);
     expect(db.sessionInserted).toBe(false);
+  });
+
+
+  it("issues a non-enumerating one-time challenge and creates a session from a valid browser proof", async () => {
+    const password = "a-very-long-test-password-12345";
+    const db = challengeDb({ id: "owner-1", email: "owner@example.test", password_hash: await testPasswordHash(password), status: "active" });
+    const challengeResponse = await apiHandler.fetch(new Request("https://api.example.test/api/admin/auth/challenge", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "owner@example.test" }),
+    }), { DB: db } as never);
+    expect(challengeResponse.status).toBe(200);
+    const challenge = await challengeResponse.json() as { challengeId: string; salt: string; nonce: string; iterations: number };
+    expect(challenge.iterations).toBe(210000);
+    expect(challenge.challengeId).toMatch(/^[0-9a-f-]{36}$/i);
+    const proof = await testLoginProof(password, challenge);
+    const loginResponse = await apiHandler.fetch(new Request("https://api.example.test/api/admin/auth/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "owner@example.test", challengeId: challenge.challengeId, proof }),
+    }), { DB: db } as never);
+    expect(loginResponse.status).toBe(200);
+    const data = await loginResponse.json() as { token: string; user: { id: string; email: string } };
+    expect(data.token.length).toBeGreaterThan(32);
+    expect(data.user).toEqual({ id: "owner-1", email: "owner@example.test" });
+    expect(db.sessionCount).toBe(1);
+    const replay = await apiHandler.fetch(new Request("https://api.example.test/api/admin/auth/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "owner@example.test", challengeId: challenge.challengeId, proof }),
+    }), { DB: db } as never);
+    expect(replay.status).toBe(401);
+    expect(db.sessionCount).toBe(1);
+  });
+
+  it("rejects an incorrect proof and never creates a session", async () => {
+    const password = "a-very-long-test-password-12345";
+    const db = challengeDb({ id: "owner-1", email: "owner@example.test", password_hash: await testPasswordHash(password), status: "active" });
+    const challengeResponse = await apiHandler.fetch(new Request("https://api.example.test/api/admin/auth/challenge", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "owner@example.test" }),
+    }), { DB: db } as never);
+    const challenge = await challengeResponse.json() as { challengeId: string; salt: string; nonce: string; iterations: number };
+    const proof = await testLoginProof("a-different-long-password-67890", challenge);
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/auth/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "owner@example.test", challengeId: challenge.challengeId, proof }),
+    }), { DB: db } as never);
+    expect(response.status).toBe(401);
+    expect(db.sessionCount).toBe(0);
+  });
+
+  it("returns the same challenge shape for an unknown account without enabling password verification", async () => {
+    const db = challengeDb(null);
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/auth/challenge", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "nobody@example.test" }),
+    }), { DB: db } as never);
+    expect(response.status).toBe(200);
+    const challenge = await response.json() as Record<string, unknown>;
+    expect(Object.keys(challenge).sort()).toEqual(["challengeId", "iterations", "nonce", "salt"]);
+    expect(challenge["iterations"]).toBe(210000);
+  });
+
+  it("rejects legacy password submission when challenge login is required", async () => {
+    const db = loginDb({ id: "owner-1", email: "owner@example.test", password_hash: await testPasswordHash("a-very-long-test-password-12345"), status: "active" });
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/auth/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "owner@example.test", password: "a-very-long-test-password-12345" }),
+    }), { DB: db, LOGIN_CHALLENGE_REQUIRED: "true" } as never);
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ error: { code: "LOGIN_CHALLENGE_REQUIRED" } });
   });
 
   it("serves a PDF only when it is referenced by a published certificate", async () => {

@@ -1,0 +1,106 @@
+name: M.GH.AL Admin Cloudflare Worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_production:
+        description: "Deploy the verified administration Worker to production"
+        required: true
+        default: false
+        type: boolean
+  pull_request:
+    branches: [main]
+    paths:
+      - "cloudflare/**"
+      - "mghal-backend/api-handler.mjs"
+      - "mghal-backend/node/postgres-adapter.mjs"
+      - "mghal-backend/tests/**"
+      - "scripts/build-admin-static.mjs"
+      - "scripts/test-admin-static-build.mjs"
+      - "scripts/smoke-admin-production.mjs"
+      - "public/admin/**"
+      - "public/assets/admin*.js"
+      - "public/assets/admin.css"
+      - "public/assets/design-tokens.css"
+      - ".github/workflows/admin-cloudflare.yml"
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/**"
+      - "mghal-backend/api-handler.mjs"
+      - "mghal-backend/node/postgres-adapter.mjs"
+      - "mghal-backend/tests/**"
+      - "scripts/build-admin-static.mjs"
+      - "scripts/test-admin-static-build.mjs"
+      - "scripts/smoke-admin-production.mjs"
+      - "public/admin/**"
+      - "public/assets/admin*.js"
+      - "public/assets/admin.css"
+      - "public/assets/design-tokens.css"
+      - ".github/workflows/admin-cloudflare.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    env:
+      CF_SEND_TELEMETRY: "false"
+      CLOUDFLARE_ACCOUNT_ID: "d9979a917e9175a9128bd146ff88bc9d"
+      MGHAL_ADMIN_HYPERDRIVE_ID: ${{ vars.MGHAL_ADMIN_HYPERDRIVE_ID || '00000000000000000000000000000000' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install backend test dependencies
+        run: npm ci --prefix mghal-backend
+      - name: Run API handler unit tests
+        run: npm test --prefix mghal-backend
+      - name: Resolve pinned Cloudflare build toolchain
+        run: npm install --prefix cloudflare
+      - name: Export generated Cloudflare dependency lock
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-package-lock
+          path: cloudflare/package-lock.json
+          if-no-files-found: error
+      - name: Build isolated administration assets
+        run: npm run build:admin-static
+        env:
+          MGHAL_ADMIN_OUTPUT_DIR: cloudflare/public
+          MGHAL_ADMIN_API_BASE: ""
+      - name: Verify static administration bundle
+        run: npm run test:admin-static-build
+      - name: Verify direct Worker API runtime
+        run: node --test mghal-backend/node/tests/admin-worker-proxy.node-test.mjs
+      - name: Diagnostic smoke test of the currently deployed administration routes (read-only)
+        continue-on-error: true
+        run: node scripts/smoke-admin-production.mjs
+      - name: Build Cloudflare Worker and assets
+        run: npx cf build
+        working-directory: cloudflare
+      - name: Validate prebuilt Cloudflare release
+        run: npx cf deploy --prebuilt --dry-run
+        working-directory: cloudflare
+      - name: Validate production credentials and Hyperdrive binding
+        if: ${{ inputs.deploy_production }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MGHAL_ADMIN_HYPERDRIVE_ID: ${{ vars.MGHAL_ADMIN_HYPERDRIVE_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing repository secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          [[ "$MGHAL_ADMIN_HYPERDRIVE_ID" =~ ^[a-f0-9]{32}$ ]] || { echo "::error::Missing or invalid repository variable MGHAL_ADMIN_HYPERDRIVE_ID"; exit 1; }
+          [[ "$MGHAL_ADMIN_HYPERDRIVE_ID" != "00000000000000000000000000000000" ]] || { echo "::error::Production Hyperdrive ID cannot be the build placeholder"; exit 1; }
+      - name: Deploy verified Worker to Cloudflare production
+        if: ${{ inputs.deploy_production }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx cf deploy --prebuilt
+        working-directory: cloudflare
+      - name: Verify live administration Worker after deployment
+        if: ${{ inputs.deploy_production }}
+        run: node scripts/smoke-admin-production.mjs

@@ -6,11 +6,10 @@ const output = resolve(root, process.env.MGHAL_ADMIN_OUTPUT_DIR || '.cloudflare/
 const configuredApiBase = process.env.MGHAL_ADMIN_API_BASE || '';
 
 function validateApiBase(value) {
-  if (value === '') return ''; // Empty means same-origin; Cloudflare Worker proxies /api/* to Vercel.
+  if (value === '') return ''; // Empty means same-origin; the Cloudflare Worker handles /api/* directly.
   let parsed;
   try { parsed = new URL(value); }
   catch { throw new Error('MGHAL_ADMIN_API_BASE must be a valid absolute HTTPS origin when explicitly configured.'); }
-
   if (parsed.protocol !== 'https:' || parsed.username || parsed.password ||
       parsed.pathname !== '/' || parsed.search || parsed.hash) {
     throw new Error('MGHAL_ADMIN_API_BASE must be an HTTPS origin without credentials, path, query, or fragment.');
@@ -67,6 +66,5 @@ await cp(resolve(root, 'public/assets/admin.css'), resolve(output, 'assets/admin
 await cp(resolve(root, 'public/assets/design-tokens.css'), resolve(output, 'assets/design-tokens.css'));
 await writeFile(resolve(output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 await writeFile(resolve(output, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: no-store\n');
-
 console.log('Built independent M.GH.AL admin assets at ' + output);
 console.log('Admin API origin: ' + apiBase);

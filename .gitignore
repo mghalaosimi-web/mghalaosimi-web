@@ -13,6 +13,10 @@ coverage/
 dist/
 build/
 *.tsbuildinfo
+cloudflare/public/
+cloudflare/.cloudflare/
+cloudflare/wrangler.config.ts
+.cloudflare/
 
 # Local environment and secrets
 .env
