@@ -1,0 +1,73 @@
+# M.GH.AL — Cloudflare Preview Implementation Status
+
+**Updated:** 2026-12-28  
+**Repository:** `mghalaosimi-web/mghalaosimi-web`  
+**Branch:** `feat/cloudflare-workers-free-preview-2026-12-28`  
+**Base:** `main@76f0719f4281e4ebc97dcc442376d1d6dd7b35be`
+
+## Implemented in this isolated branch
+
+- Added `wrangler.jsonc` for a dedicated local preview worker named `mghal-public-site-preview`.
+- Set `workers_dev: false` and declared no routes, custom domains, production environment, secrets, or Cloudflare resource bindings.
+- Configured only the generated OpenNext worker and its static assets, with Worker-first routing so Next.js middleware and rewrites remain in control.
+- Added the `WORKER_SELF_REFERENCE` service binding required by the OpenNext Worker architecture. It references only the preview worker name; it does not create a Cloudflare resource by itself.
+- Added `.open-next/` to `.gitignore`.
+- Added a branch-scoped GitHub Actions workflow that installs the existing lockfile, builds the Next.js application through OpenNext, starts Wrangler in local mode, and checks a static asset plus a Next.js not-found response. It has read-only repository permissions and contains no deploy/upload command or Cloudflare authentication.
+- The CI uses ephemeral, exact-version CLI packages through `npx`; it deliberately does not modify `package.json` or `package-lock.json` before the first compatibility build is proven.
+
+## Version compatibility decision
+
+The repository currently pins Next.js `15.5.29`.
+
+- OpenNext Cloudflare `1.20.16` raised its supported Next.js floor to `15.5.29`.
+- OpenNext Cloudflare `1.20.20` includes subsequent fixes, including a middleware cookie handling fix relevant to this repository.
+- OpenNext Cloudflare `1.21.1` raised the Next.js floor to `15.5.31`; therefore it must not be selected for the current `15.5.29` lockfile.
+- The preview workflow pins `@opennextjs/cloudflare@1.20.20` and `wrangler@4.177.0` without upgrading Next.js or React.
+
+This is a compatibility-based preview pin, not a claim that the adapter is the newest release.
+
+## Validation scope
+
+The workflow is designed to prove:
+
+1. The existing repository build completes under the OpenNext adapter.
+2. The generated Worker starts under Wrangler's local `workerd` runtime.
+3. A static public asset is served.
+4. An unknown route returns the expected Next.js 404 response.
+
+It does **not** claim that this build or local runtime has passed until the GitHub Actions run reports success. It does not test Neon connectivity, production API proxying, writes, cache isolation, image optimization, or the complete Playwright acceptance matrix.
+
+## Release blockers that remain
+
+### API ownership is not yet separated
+
+`app/api/[...path]/route.ts` still imports and executes `handleMghalApiRequest` from `lib/mghal-api-runtime.mjs`. Deploying the Next.js worker unchanged would execute the API handler inside the new public-site Worker. The local proof intentionally does not send API requests and does not resolve this architecture boundary.
+
+Before any remotely reachable preview or production release, implement and test a fixed-origin `/api/*` proxy to the existing API origin, with safe preview behavior that cannot send mutation requests to production. Do not proxy to the public Cloudflare hostname and do not weaken CORS, CSRF, authentication, RBAC, or no-store rules. Do not alter the separate `mghal-api` or `mghal-admin` Workers.
+
+### Neon / pg is not yet proven in workerd
+
+The public read models call `pg` through `lib/mghal-api-runtime.mjs`. The Worker build and local route smoke do not prove TLS, socket reuse, concurrency, cleanup, or read-only Neon query behavior. No `DATABASE_URL` or production secret is embedded in CI. A dedicated safe test environment and explicit authorization are required before testing database access.
+
+### Static-First remains independently open
+
+The master registry confirms Phase 0 is still in progress, Phase 1 is gated/not started, Phase 2 is partially implemented with production verification open, Phase 3 is contract-only, Phase 4 is evidence gathering, and Phase 5 has not started. The Cloudflare work does not close or replace those gates.
+
+## Explicitly unchanged
+
+- `main` and all production branches.
+- Vercel projects, deployments, environment variables, aliases, and build settings.
+- The `mghal-admin` and `mghal-api` Workers.
+- Neon schema, data, credentials, and migrations.
+- DNS, custom domains, canonical URLs, sitemap submissions, and GSC.
+- Cloudflare account resources, bindings, billing, and plan.
+- Google Drive; it remains deferred to the final phase.
+
+## Current disposition
+
+**Local preview configuration and CI proof: prepared.**  
+**Build/runtime result: pending the branch workflow.**  
+**Remote preview: not deployed.**  
+**Production migration: not authorized or performed.**
+
+The next technical gate is the OpenNext CI result. If it passes, continue with API isolation and a separately approved, safe Neon compatibility test. If it fails, fix the exact build/runtime incompatibility in this branch before proceeding.
