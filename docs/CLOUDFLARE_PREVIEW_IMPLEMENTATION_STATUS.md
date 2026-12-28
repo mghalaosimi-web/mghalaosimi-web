@@ -13,7 +13,8 @@
 - Added the `WORKER_SELF_REFERENCE` service binding required by the OpenNext Worker architecture. It references only the preview worker name; it does not create a Cloudflare resource by itself.
 - Added `.open-next/` to `.gitignore`.
 - Added a branch-scoped GitHub Actions workflow that installs the existing lockfile, builds the Next.js application through OpenNext, starts Wrangler in local mode, and checks a static asset plus a Next.js not-found response. It has read-only repository permissions and contains no deploy/upload command or Cloudflare authentication.
-- The CI uses ephemeral, exact-version CLI packages through `npx`; it deliberately does not modify `package.json` or `package-lock.json` before the first compatibility build is proven.
+- Added `open-next.config.ts` using `defineCloudflareConfig()` with no R2/KV/D1/Hyperdrive override.
+- The CI installs exact-version preview tooling into the ephemeral runner with `npm install --no-save --package-lock=false`; it does not change `package.json` or `package-lock.json`.
 
 ## Version compatibility decision
 
@@ -66,11 +67,11 @@ The master registry confirms Phase 0 is still in progress, Phase 1 is gated/not 
 ## Current disposition
 
 **Local preview configuration and CI proof: prepared.**  
-**Build/runtime result: pending the branch workflow.**  
+**First build attempt:** failed before Next.js compilation because `open-next.config.ts` was missing. That required file has now been added, and the workflow was corrected to install the pinned adapter into the runner so the config import resolves. The corrected run is pending.  
 **Remote preview: not deployed.**  
 **Production migration: not authorized or performed.**
 
-The next technical gate is the OpenNext CI result. If it passes, continue with API isolation and a separately approved, safe Neon compatibility test. If it fails, fix the exact build/runtime incompatibility in this branch before proceeding.
+The next technical gate is the corrected OpenNext CI result. The initial failure is recorded and is not represented as a compatibility failure. If it passes, continue with API isolation and a separately approved, safe Neon compatibility test. If it fails, fix the exact build/runtime incompatibility in this branch before proceeding.
 
 
 ## Workers Free capacity gate
