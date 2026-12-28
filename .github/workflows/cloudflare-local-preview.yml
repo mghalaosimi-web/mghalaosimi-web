@@ -46,6 +46,9 @@ jobs:
       - name: Install pinned preview tooling without changing project manifests
         run: npm install --no-save --package-lock=false --no-audit --no-fund @opennextjs/cloudflare@1.20.20 wrangler@4.177.0
 
+      - name: Install Chromium for Playwright browser smoke
+        run: npx --yes playwright@1.57.0 install --with-deps chromium
+
       - name: Build Next.js for Cloudflare Workers
         run: npx opennextjs-cloudflare build
 
@@ -107,7 +110,11 @@ jobs:
             exit 1
           fi
 
-          echo "Cloudflare workerd local runtime served robots.txt, applied immutable static-asset caching, rendered the Open Graph PNG, and returned the expected Next.js not-found response."
+          export CLOUDFLARE_PREVIEW_ORIGIN="http://127.0.0.1:8787"
+          export CLOUDFLARE_PREVIEW_STATIC_PATH="$static_path"
+          npx --yes --package=playwright@1.57.0 -c 'PLAYWRIGHT_MODULE="$(dirname "$(readlink -f "$(command -v playwright)")")/index.mjs" node scripts/test-cloudflare-worker-smoke.mjs'
+
+          echo "Cloudflare workerd local runtime passed HTTP and Playwright browser smoke checks."
 
       - name: Upload local runtime logs on failure
         if: failure()
