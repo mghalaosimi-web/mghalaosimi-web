@@ -77,6 +77,7 @@ assert.ok(header.includes("aria-current={active ? 'page' : undefined}"), "The cu
 assert.ok(headerStyles.includes("min-width:44px;flex:0 0 44px"), "The search grid cell must reserve the full mobile touch target.");
 assert.ok(headerStyles.includes("grid-template-columns:minmax(0,1fr) 44px 44px auto"), "Mobile header controls must use non-overlapping 44px grid tracks.");
 assert.ok(headerStyles.includes("min-width:44px;max-width:44px") && headerStyles.includes("min-height:44px"), "The search control must retain a 44px touch target on narrow screens.");
+assert.ok(headerStyles.includes(":global(.mghal-menu-toggle){display:none!important}"), "The legacy menu toggle must stay hidden while the horizontal navigation rail is active, preventing overlap with the search target.");
 assert.ok(header.includes("touchcancel"), "Cancelled swipe gestures must reset.");
 assert.ok(header.includes("scrollIntoView"), "The active navigation link must remain in view.");
 assert.ok(header.includes("<SiteSearch isEn={isEn}/>"), "The shared header must expose the bilingual search palette.");
