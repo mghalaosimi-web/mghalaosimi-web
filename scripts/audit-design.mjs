@@ -65,6 +65,7 @@ for (const [alias, token] of [
   assert.ok(ecosystemCss.includes(`${alias}:var(${token}`), `Ecosystem alias ${alias} must inherit ${token}.`);
 }
 assert.ok(ecosystemCss.includes('html[data-mghal-theme="light"]{color-scheme:light}'), "Light mode must switch color-scheme without redefining a competing palette.");
+assert.ok(ecosystemCss.includes('html[data-mghal-theme="light"] .mghal-header .mghal-logo') && ecosystemCss.includes('html[data-mghal-theme="light"] .mghal-header .mghal-language a'), "Light header logo, navigation and language labels must use a high-contrast navy foreground.");
 assert.ok(!/--ux-(?:bg|surface|surface-2|surface-3|text|muted|line|accent|blue):#[0-9a-fA-F]{3,8}/.test(ecosystemCss), "The ecosystem layer must not own duplicate hard-coded brand/theme colors.");
 assert.ok(css.includes(".mghal-header{") && css.includes("position:sticky"), "The shared header must remain sticky.");
 assert.ok(css.includes("overflow-x:auto"), "The navigation rail must scroll horizontally.");
