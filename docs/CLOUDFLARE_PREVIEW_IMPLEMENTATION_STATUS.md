@@ -8,13 +8,13 @@
 ## Implemented in this isolated branch
 
 - Added `wrangler.jsonc` for a dedicated local preview worker named `mghal-public-site-preview`.
-- Set `workers_dev: false` and declared no routes, custom domains, production environment, secrets, or Cloudflare resource bindings.
+- Set `workers_dev: false` and declared no routes, custom domains, production environment, secrets, or external Cloudflare resources; the only service binding is the Worker self-reference required by OpenNext.
 - Configured only the generated OpenNext worker and its static assets, with Worker-first routing so Next.js middleware and rewrites remain in control.
 - Added the `WORKER_SELF_REFERENCE` service binding required by the OpenNext Worker architecture. It references only the preview worker name; it does not create a Cloudflare resource by itself.
 - Added `.open-next/` to `.gitignore`.
-- Added a branch-scoped GitHub Actions workflow that installs the existing lockfile, builds the Next.js application through OpenNext, starts Wrangler in local mode, and checks a static asset plus a Next.js not-found response. It has read-only repository permissions and contains no deploy/upload command or Cloudflare authentication.
+- Added a branch-scoped GitHub Actions workflow that installs the existing lockfile, builds the Next.js application through OpenNext, starts Wrangler in local mode, and checks a static asset, the Open Graph PNG route, and a Next.js not-found response. It has read-only repository permissions and contains no deploy/upload command or Cloudflare authentication.
 - Added `open-next.config.ts` using `defineCloudflareConfig()` with no R2/KV/D1/Hyperdrive override.
-- Removed the explicit `runtime = 'edge'` declaration from `app/opengraph-image.tsx`, as required by the OpenNext Cloudflare guide. The image implementation and its content were otherwise preserved; the next build must confirm the Node-compatible route still renders.
+- Removed the explicit `runtime = 'edge'` declaration from `app/opengraph-image.tsx`, as required by the OpenNext Cloudflare guide. The image implementation and its content were otherwise preserved; the local `workerd` smoke test confirmed that the route still renders a valid PNG.
 - The CI installs exact-version preview tooling into the ephemeral runner with `npm install --no-save --package-lock=false`; it does not change `package.json` or `package-lock.json`.
 
 ## Version compatibility decision
@@ -37,7 +37,7 @@ The workflow is designed to prove:
 3. A static public asset is served.
 4. An unknown route returns the expected Next.js 404 response.
 
-It does **not** claim that this build or local runtime has passed until the GitHub Actions run reports success. It does not test Neon connectivity, production API proxying, writes, cache isolation, image optimization, or the complete Playwright acceptance matrix.
+The OpenNext build and the listed local runtime smoke checks passed in GitHub Actions run [52365300489](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/52365300489). This is not a full production acceptance result: it does not test Neon connectivity, production API proxying, writes, cache isolation, Next.js image optimization, Free-plan CPU limits, or the complete Playwright acceptance matrix.
 
 ## Release blockers that remain
 
@@ -67,7 +67,7 @@ The master registry confirms Phase 0 is still in progress, Phase 1 is gated/not 
 
 ## Current disposition
 
-**Local preview configuration and CI proof: prepared.**  
+**OpenNext build and local Worker smoke checks: passed.**  
 **First build attempt (run 52364609811):** failed before Next.js compilation because `open-next.config.ts` was missing. The config was added and the runner install was corrected.
 
 **Second build attempt (run 52364850304):** application tests and the Next.js 15.5.29 production build passed, including generation of 218 static pages. OpenNext stopped while bundling because `app/opengraph-image.tsx` explicitly selected the unsupported Edge runtime.
@@ -82,7 +82,7 @@ The GitHub Actions job and workflow run both completed successfully. This is a l
 **Remote preview: not deployed.**  
 **Production migration: not authorized or performed.**
 
-The next technical gate is the third OpenNext CI result, which must prove the Open Graph image still works under the supported Node runtime and that bundling proceeds. Neither of the first two failures is being represented as a successful Cloudflare build. If it passes, continue with API isolation and a separately approved, safe Neon compatibility test. If it fails, fix the exact build/runtime incompatibility in this branch before proceeding.
+The next technical gates are API ownership separation, safe Neon/`pg` compatibility, cache persistence and invalidation, full Playwright acceptance, and Free-plan CPU/bundle-size measurements. Do not expose or deploy this Worker until those gates are resolved and a separate deployment approval is given.
 
 
 ## Workers Free capacity gate
