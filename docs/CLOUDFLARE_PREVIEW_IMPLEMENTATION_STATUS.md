@@ -42,6 +42,19 @@ The workflow is designed to prove:
 
 The OpenNext build and all listed local runtime smoke checks, including immutable static-asset cache headers, passed in GitHub Actions run [52365836842](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/52365836842). This is not a full production acceptance result: it does not test Neon connectivity, production API proxying, writes, cache isolation, Next.js image optimization, Free-plan CPU limits, or the complete Playwright acceptance matrix.
 
+### Reproduce the local proof
+
+From the repository root on this branch:
+
+```bash
+npm ci
+npm install --no-save --package-lock=false --no-audit --no-fund @opennextjs/cloudflare@1.20.20 wrangler@4.177.0
+npx opennextjs-cloudflare build
+npx wrangler dev --local --ip 127.0.0.1 --port 8787
+```
+
+The local preview uses no Cloudflare login, remote resource, production secret, or deployment command.
+
 ## Release blockers that remain
 
 ### API ownership is not yet separated
