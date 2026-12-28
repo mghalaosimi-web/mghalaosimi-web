@@ -126,3 +126,23 @@ Cloudflare's official limits page, updated 2026-12-22, lists the Workers Free pl
 The 10 ms CPU budget is the most important runtime risk for this Next.js application. Database network wait time is not counted as CPU time, but rendering, middleware, serialization, compression and application code are. SSR routes may exceed 10 ms and must be measured in the local/remote preview evidence before choosing Free for production. Do not assume that the request allowance alone guarantees a suitable free deployment.
 
 Official source: https://developers.cloudflare.com/workers/platform/limits/ (checked 2026-12-28).
+
+
+## Canonical hostname constraint — confirmed 2026-12-28
+
+The previously selected canonical public hostname is `mghalaosimi-web.vercel.app`. Preserve it; do not replace it with `workers.dev`, `mghal.vercel.app`, or another hostname without a new explicit decision.
+
+Cloudflare Workers Custom Domains require an active Cloudflare zone and a hostname in a zone the account owns. Cloudflare explicitly states that a Custom Domain cannot be created on a zone the user does not own. The `vercel.app` hostname belongs to Vercel's domain zone, not a zone controlled by this project. A Worker cannot therefore take over `mghalaosimi-web.vercel.app` as its production origin through Cloudflare Custom Domains or DNS routes.
+
+Official Cloudflare documentation:
+- Custom Domains requirements: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+- Vercel-to-Workers migration: https://developers.cloudflare.com/workers/static-assets/migration-guides/vercel-to-workers/
+
+Implications:
+- The existing canonical URL can remain on Vercel, but that does not constitute moving its origin to Cloudflare Workers.
+- A Worker deployed to `workers.dev` would have a different hostname and would not preserve the established canonical URL; it is suitable only as a separately approved preview endpoint.
+- Moving the production origin to Cloudflare while retaining a single canonical hostname requires a domain/zone controlled by the user and attached to Cloudflare. No such domain change or DNS action is authorized in this task.
+- Do not try to proxy the Vercel hostname through a Worker by changing Vercel configuration; Vercel changes are explicitly out of scope.
+- Keep the current Vercel canonical hostname and production service untouched. Continue only branch-local work that does not assume a new public hostname.
+
+**Decision:** the current canonical hostname is known; the blocker is platform ownership of the hostname, not missing user information. Production hostname cutover is technically unavailable under the current constraints.
