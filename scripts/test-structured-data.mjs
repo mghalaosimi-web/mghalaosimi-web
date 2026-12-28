@@ -39,8 +39,8 @@ const isPng=profileImage[0]===0x89 && profileImage[1]===0x50 && profileImage[2]=
 const isJpeg=profileImage[0]===0xff && profileImage[1]===0xd8 && profileImage[2]===0xff;
 assert.ok(profileImage.length>10000 && (isPng || isJpeg),'The legacy profile image must exist and contain valid PNG or JPEG bytes.');
 assert.ok(homeAr.includes('src="/profile-gallery/mghal-official-portrait-2026.png"') && homeEn.includes('/profile-gallery/mghal-official-portrait-2026.png'),'Both homepages must use the newly approved official portrait.');
-assert.ok(homeAr.includes('محمد غالب ناصر <span>العصيمي</span>'),'The Arabic homepage heading must use the full canonical name.');
-assert.ok(homeEn.includes('Mohammed Ghaleb <span>Alaosimi</span>'),'The English homepage heading must use the canonical English name.');
+assert.ok(homeAr.includes('<h1 id="home-title">محمد غالب ناصر العصيمي</h1>'),'The Arabic homepage heading must use the full canonical name.');
+assert.ok(homeEn.includes('<h1 id="home-title">Mohammed Ghaleb Alaosimi</h1>'),'The English homepage heading must use the canonical English name.');
 for(const [source,label] of [[homeAr,'Arabic'],[homeEn,'English']]){
   assert.match(source,/featured\s*=\s*\[\s*'waynah',\s*'mghal-digital-os',\s*'alnasr-supermarket-erp'\s*\]/,label+' homepage must use the three reviewed featured projects.');
   for(const marker of ['hv-biography','hv-work','hv-disciplines','hv-capabilities','hv-credentials','HomeDiarySections','SiteEditorialDepth']){
