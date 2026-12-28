@@ -70,7 +70,7 @@ The backend source confirms this is not a transparent hostname swap:
 - The API contains write endpoints for content, contact messages, comments, follows, reactions, and admin operations. A preview proxy must fail closed for mutations rather than forwarding them to production.
 - Rewriting `Origin` to the Vercel origin without first validating the browser's original same-origin request would weaken the origin boundary. Any proxy must validate the original host/origin, preserve authorization and rate limiting, and return `Cache-Control: no-store` where required.
 
-These settings cannot be changed safely until the final public hostname and preview/production API policy are decided. No Vercel environment variables or Google OAuth settings were changed.
+The canonical hostname decision is known (`mghalaosimi-web.vercel.app`), but that Vercel-owned hostname cannot be attached to Cloudflare Workers as a Custom Domain. API allowlists and OAuth redirect settings must therefore remain unchanged unless a separate, explicitly approved hostname architecture is selected. No Vercel environment variables or Google OAuth settings were changed.
 
 ### Neon / pg is not yet proven in workerd
 
@@ -78,7 +78,7 @@ The public read models call `pg` through `lib/mghal-api-runtime.mjs`. The Worker
 
 ### Static-First remains independently open
 
-The master registry confirms Phase 0 is still in progress, Phase 1 is gated/not started, Phase 2 is partially implemented with production verification open, Phase 3 is contract-only, Phase 4 is evidence gathering, and Phase 5 has not started. The Cloudflare work does not close or replace those gates.
+The authoritative `docs/engineering/AUTONOMOUS_COMPLETION_MASTER_REGISTER.md` on `main@aae3d24c` records Static-First `SF-P0..P4` as `PARTIALLY_IMPLEMENTED`, `SF-P1-002` and `SF-P5-001` as `NOT_STARTED`. Specifically, `SF-P0-001` still needs full transitive tracing, repeated cold/warm cache tests, service-worker comparison, INP/CrUX and query telemetry; `SF-P1-001` still has 22 modules calling `cookies()` and 25/30 route patterns dynamic; `SF-P2-001` lacks several DAL modules and runtime cache/isolation tests; `SF-P3-001` has no runtime HMAC receiver, idempotency store or post-commit hook; `SF-P4-001` has outstanding query refactors and audit tooling. The Cloudflare work does not close or replace those gates.
 
 ## Explicitly unchanged
 
