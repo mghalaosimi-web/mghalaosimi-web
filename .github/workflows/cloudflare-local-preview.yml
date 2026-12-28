@@ -77,6 +77,19 @@ jobs:
 
           grep -qi "User-agent" /tmp/mghal-robots.txt
 
+          og_status=$(curl --silent --output /tmp/mghal-opengraph.png --write-out '%{http_code}' http://127.0.0.1:8787/opengraph-image)
+          if [ "$og_status" != "200" ]; then
+            cat /tmp/mghal-wrangler.log
+            echo "::error::Expected the Open Graph image route to return 200; received $og_status."
+            exit 1
+          fi
+          og_signature=$(od -An -tx1 -N8 /tmp/mghal-opengraph.png | tr -d ' \n')
+          if [ "$og_signature" != "89504e470d0a1a0a" ]; then
+            cat /tmp/mghal-wrangler.log
+            echo "::error::The Open Graph image route did not return a PNG payload."
+            exit 1
+          fi
+
           status=$(curl --silent --output /tmp/mghal-not-found.txt --write-out '%{http_code}' http://127.0.0.1:8787/__mghal_cloudflare_worker_probe__)
           if [ "$status" != "404" ]; then
             cat /tmp/mghal-wrangler.log
@@ -84,7 +97,7 @@ jobs:
             exit 1
           fi
 
-          echo "Cloudflare workerd local runtime served robots.txt and the Next.js not-found route successfully."
+          echo "Cloudflare workerd local runtime served robots.txt, rendered the Open Graph PNG, and returned the expected Next.js not-found response."
 
       - name: Upload local runtime logs on failure
         if: failure()
