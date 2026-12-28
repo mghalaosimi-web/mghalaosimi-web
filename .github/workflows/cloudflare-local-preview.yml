@@ -77,6 +77,16 @@ jobs:
 
           grep -qi "User-agent" /tmp/mghal-robots.txt
 
+          static_asset=$(find .open-next/assets/_next/static -type f -print -quit)
+          if [ -z "$static_asset" ]; then
+            cat /tmp/mghal-wrangler.log
+            echo "::error::No generated Next.js immutable static asset was found."
+            exit 1
+          fi
+          static_path="/${static_asset#.open-next/assets/}"
+          curl --silent --show-error --fail --head "http://127.0.0.1:8787$static_path" -o /tmp/mghal-static-headers.txt
+          grep -Eiq '^cache-control: public, *max-age=31536000, *immutable' /tmp/mghal-static-headers.txt
+
           og_status=$(curl --silent --output /tmp/mghal-opengraph.png --write-out '%{http_code}' http://127.0.0.1:8787/opengraph-image)
           if [ "$og_status" != "200" ]; then
             cat /tmp/mghal-wrangler.log
@@ -97,7 +107,7 @@ jobs:
             exit 1
           fi
 
-          echo "Cloudflare workerd local runtime served robots.txt, rendered the Open Graph PNG, and returned the expected Next.js not-found response."
+          echo "Cloudflare workerd local runtime served robots.txt, applied immutable static-asset caching, rendered the Open Graph PNG, and returned the expected Next.js not-found response."
 
       - name: Upload local runtime logs on failure
         if: failure()
