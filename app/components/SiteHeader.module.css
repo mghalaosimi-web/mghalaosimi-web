@@ -38,11 +38,14 @@
   .header:global(.mghal-header) :global(.mghal-search-trigger span),.header:global(.mghal-header) :global(.mghal-search-trigger kbd){display:none}
 }
 @media(max-width:700px){
-  .header:global(.mghal-header){grid-template-columns:minmax(0,1fr) 44px 44px auto;grid-template-areas:"brand search theme language" "nav nav nav nav";padding:9px 12px!important;gap:7px}
-  .language{grid-area:language;justify-self:end}
+  /* Match the tablet selector specificity so the four-column mobile grid actually wins. */
+  .header.header:global(.mghal-header){grid-template-columns:minmax(0,1fr) 44px 44px auto;grid-template-areas:"brand search theme language" "nav nav nav nav";padding:9px 12px!important;gap:7px}
+  .language{grid-area:language;justify-self:end;min-width:0}
   .headerCta{display:none!important}
-  .header:global(.mghal-header) :global(.mghal-logo::before){width:36px;height:36px}
-  .header:global(.mghal-header) :global(.mghal-language a){min-width:38px;min-height:34px;display:inline-flex;align-items:center;justify-content:center}
+  .header.header:global(.mghal-header) :global(.mghal-logo){min-width:0;max-width:100%;gap:6px;font-size:9px;white-space:nowrap}
+  .header.header:global(.mghal-header) :global(.mghal-logo::before){width:32px;height:32px}
+  .header.header:global(.mghal-header) :global(.mghal-language){gap:4px;padding:3px}
+  .header.header:global(.mghal-header) :global(.mghal-language a){min-width:30px;min-height:34px;padding:4px;display:inline-flex;align-items:center;justify-content:center;font-size:9px}
   .header:global(.mghal-header) :global(.mghal-primary-nav){margin-inline:-2px;width:calc(100% + 4px);gap:5px;padding-top:7px}
   .header:global(.mghal-header) :global(.mghal-primary-nav a){min-height:38px;padding:7px 11px;font-size:13px}
 }
