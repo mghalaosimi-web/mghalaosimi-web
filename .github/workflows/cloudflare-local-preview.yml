@@ -1,0 +1,92 @@
+name: M.GH.AL Cloudflare local preview proof
+
+on:
+  push:
+    branches:
+      - feat/cloudflare-workers-free-preview-2026-12-28
+    paths:
+      - 'wrangler.jsonc'
+      - '.gitignore'
+      - '.github/workflows/cloudflare-local-preview.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'middleware.ts'
+      - 'app/**'
+      - 'lib/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'mghal-backend/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-local-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-local-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout isolated preview branch
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Install locked application dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build Next.js for Cloudflare Workers
+        run: npx --yes --package=@opennextjs/cloudflare@1.20.20 --package=wrangler@4.177.0 opennextjs-cloudflare build
+
+      - name: Start Wrangler local runtime (no Cloudflare account or deployment)
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes --package=wrangler@4.177.0 wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/mghal-wrangler.log 2>&1 &
+          WRANGLER_PID=$!
+          cleanup() {
+            kill "$WRANGLER_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          ready=0
+          for attempt in $(seq 1 40); do
+            if curl --silent --fail http://127.0.0.1:8787/robots.txt -o /tmp/mghal-robots.txt; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/mghal-wrangler.log
+            echo "::error::Wrangler local runtime did not become ready."
+            exit 1
+          fi
+
+          grep -qi "User-agent" /tmp/mghal-robots.txt
+
+          status=$(curl --silent --output /tmp/mghal-not-found.txt --write-out '%{http_code}' http://127.0.0.1:8787/__mghal_cloudflare_worker_probe__)
+          if [ "$status" != "404" ]; then
+            cat /tmp/mghal-wrangler.log
+            echo "::error::Expected the Next.js not-found route to return 404; received $status."
+            exit 1
+          fi
+
+          echo "Cloudflare workerd local runtime served robots.txt and the Next.js not-found route successfully."
+
+      - name: Upload local runtime logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloudflare-local-preview-runtime-logs
+          path: /tmp/mghal-wrangler.log
+          if-no-files-found: ignore
+          retention-days: 7
