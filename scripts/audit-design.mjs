@@ -77,6 +77,8 @@ assert.ok(css.includes(":focus-visible"), "Visible keyboard focus styling is req
 assert.ok(header.includes("aria-current={active ? 'page' : undefined}"), "The current route must be exposed accessibly.");
 assert.ok(headerStyles.includes("min-width:44px;flex:0 0 44px"), "The search grid cell must reserve the full mobile touch target.");
 assert.ok(headerStyles.includes("grid-template-columns:minmax(0,1fr) 44px 44px auto"), "Mobile header controls must use non-overlapping 44px grid tracks.");
+assert.ok(headerStyles.includes('.header.header:global(.mghal-header){grid-template-columns:minmax(0,1fr) 44px 44px auto'), "The compact four-column mobile grid must override the more-specific tablet grid.");
+assert.ok(headerStyles.includes("min-width:30px;min-height:34px") && headerStyles.includes("width:32px;height:32px"), "Mobile language controls and brand mark must compact enough to prevent logo overflow over search.");
 assert.ok(headerStyles.includes("min-width:44px;max-width:44px") && headerStyles.includes("min-height:44px"), "The search control must retain a 44px touch target on narrow screens.");
 assert.ok(headerStyles.includes(":global(.mghal-menu-toggle){display:none!important}"), "The legacy menu toggle must stay hidden while the horizontal navigation rail is active, preventing overlap with the search target.");
 assert.ok(header.includes("touchcancel"), "Cancelled swipe gestures must reset.");
