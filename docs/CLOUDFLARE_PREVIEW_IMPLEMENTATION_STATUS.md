@@ -71,3 +71,18 @@ The master registry confirms Phase 0 is still in progress, Phase 1 is gated/not 
 **Production migration: not authorized or performed.**
 
 The next technical gate is the OpenNext CI result. If it passes, continue with API isolation and a separately approved, safe Neon compatibility test. If it fails, fix the exact build/runtime incompatibility in this branch before proceeding.
+
+
+## Workers Free capacity gate
+
+Cloudflare's official limits page, updated 2026-12-22, lists the Workers Free plan with:
+
+- 100,000 Worker requests per day across the account.
+- 10 ms CPU time per HTTP request.
+- 128 MB memory per Worker isolate.
+- 50 subrequests per invocation.
+- 64 MiB maximum Worker upload size.
+
+The 10 ms CPU budget is the most important runtime risk for this Next.js application. Database network wait time is not counted as CPU time, but rendering, middleware, serialization, compression and application code are. SSR routes may exceed 10 ms and must be measured in the local/remote preview evidence before choosing Free for production. Do not assume that the request allowance alone guarantees a suitable free deployment.
+
+Official source: https://developers.cloudflare.com/workers/platform/limits/ (checked 2026-12-28).
