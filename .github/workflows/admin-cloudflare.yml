@@ -101,3 +101,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx cf deploy --prebuilt
         working-directory: cloudflare
+      - name: Verify live administration Worker after deployment
+        if: ${{ inputs.deploy_production }}
+        run: node scripts/smoke-admin-production.mjs

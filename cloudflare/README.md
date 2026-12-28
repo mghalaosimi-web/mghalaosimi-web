@@ -113,5 +113,6 @@ The existing deployed Worker version remains the rollback target until the new b
 4. Real owner login and session lifecycle.
 5. Read-only dashboard, RBAC denials, CRUD, audit, inbox and media upload acceptance.
 6. Static assets, noindex/security headers and 375px/1440px checks.
+7. The manual production workflow runs scripts/smoke-admin-production.mjs after deployment; it must verify health, readiness, unauthenticated API protection, robots exclusion and static pages.
 
 Do not run database migrations as part of this Worker release. Do not delete the legacy mghal-api Worker or its stale D1 binding as part of this change.
