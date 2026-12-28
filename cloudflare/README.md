@@ -12,39 +12,11 @@ The Worker serves the static administration assets and executes the existing sha
 
 ## Database access policy
 
-Create a dedicated PostgreSQL login role named **mghal_admin_runtime** for the Hyperdrive origin. It must not be a database owner, superuser, or role administrator. Grant only:
+Reuse the existing PostgreSQL application runtime role **mghal_app_runtime** for the Hyperdrive origin; do not create a duplicate role or use the database owner. The live Neon catalog was checked on 2026-12-28: the role is present, can connect to mghal_portfolio, and has SELECT/INSERT/UPDATE/DELETE on all 49 current public tables. It is not the database owner. Verify sequence privileges and default privileges before adding future tables; do not broaden this role to DDL or ownership.
 
-- CONNECT on mghal_portfolio.
-- USAGE on schema public.
-- SELECT, INSERT, UPDATE and DELETE on existing public tables.
-- USAGE and SELECT on existing sequences.
-- Matching default table/sequence privileges for objects later created by mghal_owner.
+The role password is managed in Neon. Retrieve it only through Neon’s secure connection-string workflow and enter it directly into Cloudflare Hyperdrive. Never paste the PostgreSQL password or full connection string into chat or commit it.
 
-Do not grant CREATE, TRUNCATE, ownership, superuser, CREATEDB, CREATEROLE, or replication privileges. The API continues to enforce session authentication, RBAC, validation, audit logging, and public/private projections.
-
-
-Create the role while connected as the Neon role that owns or creates the application tables. Generate the password in a password manager; do not paste it into chat or commit it.
-
-~~~sql
-SELECT current_user;
-
-CREATE ROLE mghal_admin_runtime
-  LOGIN PASSWORD '<SET_A_LONG_RANDOM_PASSWORD_HERE>'
-  NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION;
-
-GRANT CONNECT ON DATABASE mghal_portfolio TO mghal_admin_runtime;
-GRANT USAGE ON SCHEMA public TO mghal_admin_runtime;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO mghal_admin_runtime;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO mghal_admin_runtime;
-
--- Run these as the role that creates future application tables.
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO mghal_admin_runtime;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-  GRANT USAGE, SELECT ON SEQUENCES TO mghal_admin_runtime;
-~~~
-
-If migrations are executed by a different database role, apply the two ALTER DEFAULT PRIVILEGES statements with FOR ROLE set to that exact table-creating role. Do not grant DDL privileges to mghal_admin_runtime.
+The application role must remain least-privilege: no CREATE, TRUNCATE, ownership, superuser, CREATEDB, CREATEROLE, or replication privileges. The API continues to enforce session authentication, RBAC, validation, audit logging, and public/private projections.
 
 Configure Hyperdrive with:
 - Neon Production branch main (br-morning-cherry-b9l25msz).
@@ -98,6 +70,7 @@ GitHub repository settings required by the deploy workflow:
 - Secret CLOUDFLARE_API_TOKEN, scoped to the target account with Workers deployment permissions.
 - Repository variable MGHAL_ADMIN_HYPERDRIVE_ID, containing the Hyperdrive configuration ID.
 - The account ID is already fixed in the workflow and is not a secret.
+- The workflow_dispatch input deploy_production defaults to false. Only an explicit manual run with deploy_production=true performs production deployment; pull-request and push checks remain dry-run only.
 
 Do not merge/deploy the production Worker until Hyperdrive is configured and both GitHub settings are present.
 

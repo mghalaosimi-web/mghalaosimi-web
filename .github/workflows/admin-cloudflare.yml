@@ -1,6 +1,13 @@
 name: M.GH.AL Admin Cloudflare Worker
 
 on:
+  workflow_dispatch:
+    inputs:
+      deploy_production:
+        description: "Deploy the verified administration Worker to production"
+        required: true
+        default: false
+        type: boolean
   pull_request:
     branches: [main]
     paths:
@@ -78,4 +85,19 @@ jobs:
         working-directory: cloudflare
       - name: Validate prebuilt Cloudflare release
         run: npx cf deploy --prebuilt --dry-run
+        working-directory: cloudflare
+      - name: Validate production credentials and Hyperdrive binding
+        if: ${{ inputs.deploy_production }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MGHAL_ADMIN_HYPERDRIVE_ID: ${{ vars.MGHAL_ADMIN_HYPERDRIVE_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing repository secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          [[ "$MGHAL_ADMIN_HYPERDRIVE_ID" =~ ^[a-f0-9]{32}$ ]] || { echo "::error::Missing or invalid repository variable MGHAL_ADMIN_HYPERDRIVE_ID"; exit 1; }
+          [[ "$MGHAL_ADMIN_HYPERDRIVE_ID" != "00000000000000000000000000000000" ]] || { echo "::error::Production Hyperdrive ID cannot be the build placeholder"; exit 1; }
+      - name: Deploy verified Worker to Cloudflare production
+        if: ${{ inputs.deploy_production }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx cf deploy --prebuilt
         working-directory: cloudflare
