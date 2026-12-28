@@ -25,13 +25,13 @@ try {
   assert.equal(staticAsset.status(), 200, "A generated Next.js static asset should return HTTP 200.");
   assert.match(
     staticAsset.headers()["cache-control"] ?? "",
-    /public,\\s*max-age=31536000,\\s*immutable/i,
+    /public,\s*max-age=31536000,\s*immutable/i,
     "Fingerprint-addressed Next.js assets should use immutable one-year caching.",
   );
 
   const openGraph = await context.request.get(new URL("/opengraph-image", origin).href);
   assert.equal(openGraph.status(), 200, "The Open Graph image route should return HTTP 200.");
-  assert.match(openGraph.headers()["content-type"] ?? "", /image\\/png/i, "The Open Graph route should return PNG content.");
+  assert.match(openGraph.headers()["content-type"] ?? "", /image\/png/i, "The Open Graph route should return PNG content.");
   const signature = (await openGraph.body()).subarray(0, 8).toString("hex");
   assert.equal(signature, "89504e470d0a1a0a", "The Open Graph route should return a valid PNG signature.");
 
@@ -39,7 +39,7 @@ try {
   assert.equal(notFound?.status(), 404, "An unknown route should return the Next.js HTTP 404 page.");
 
   assert.deepEqual(pageErrors, [], "The browser should not report uncaught page errors.");
-  process.stdout.write("PASS Cloudflare workerd browser smoke: robots.txt, immutable static asset, Open Graph PNG, 404 route, and zero page errors.\\n");
+  process.stdout.write("PASS Cloudflare workerd browser smoke: robots.txt, immutable static asset, Open Graph PNG, 404 route, and zero page errors.\n");
 } finally {
   await context.close();
   await browser.close();
