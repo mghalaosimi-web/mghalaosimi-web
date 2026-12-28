@@ -6,6 +6,7 @@ on:
       - feat/cloudflare-workers-free-preview-2026-12-28
     paths:
       - 'wrangler.jsonc'
+      - 'open-next.config.ts'
       - '.gitignore'
       - '.github/workflows/cloudflare-local-preview.yml'
       - 'package.json'
@@ -42,14 +43,17 @@ jobs:
       - name: Install locked application dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Install pinned preview tooling without changing project manifests
+        run: npm install --no-save --package-lock=false --no-audit --no-fund @opennextjs/cloudflare@1.20.20 wrangler@4.177.0
+
       - name: Build Next.js for Cloudflare Workers
-        run: npx --yes --package=@opennextjs/cloudflare@1.20.20 --package=wrangler@4.177.0 opennextjs-cloudflare build
+        run: npx opennextjs-cloudflare build
 
       - name: Start Wrangler local runtime (no Cloudflare account or deployment)
         shell: bash
         run: |
           set -euo pipefail
-          npx --yes --package=wrangler@4.177.0 wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/mghal-wrangler.log 2>&1 &
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/mghal-wrangler.log 2>&1 &
           WRANGLER_PID=$!
           cleanup() {
             kill "$WRANGLER_PID" 2>/dev/null || true
