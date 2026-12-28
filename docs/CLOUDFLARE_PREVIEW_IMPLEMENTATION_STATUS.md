@@ -12,6 +12,7 @@
 - Configured only the generated OpenNext worker and its static assets, with Worker-first routing so Next.js middleware and rewrites remain in control.
 - Added the `WORKER_SELF_REFERENCE` service binding required by the OpenNext Worker architecture. It references only the preview worker name; it does not create a Cloudflare resource by itself.
 - Added `.open-next/` to `.gitignore`.
+- Added `public/_headers` to cache fingerprinted `/_next/static/*` files for one year with `immutable`; the local Worker test verifies this response header.
 - Added a branch-scoped GitHub Actions workflow that installs the existing lockfile, builds the Next.js application through OpenNext, starts Wrangler in local mode, and checks a static asset, the Open Graph PNG route, and a Next.js not-found response. It has read-only repository permissions and contains no deploy/upload command or Cloudflare authentication.
 - Added `open-next.config.ts` using `defineCloudflareConfig()` with no R2/KV/D1/Hyperdrive override.
 - Removed the explicit `runtime = 'edge'` declaration from `app/opengraph-image.tsx`, as required by the OpenNext Cloudflare guide. The image implementation and its content were otherwise preserved; the local `workerd` smoke test confirmed that the route still renders a valid PNG.
@@ -35,9 +36,11 @@ The workflow is designed to prove:
 1. The existing repository build completes under the OpenNext adapter.
 2. The generated Worker starts under Wrangler's local `workerd` runtime.
 3. A static public asset is served.
-4. An unknown route returns the expected Next.js 404 response.
+4. Immutable Next.js static assets return the expected one-year cache header.
+5. The Open Graph route returns a valid PNG.
+6. An unknown route returns the expected Next.js 404 response.
 
-The OpenNext build and the listed local runtime smoke checks passed in GitHub Actions run [52365300489](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/52365300489). This is not a full production acceptance result: it does not test Neon connectivity, production API proxying, writes, cache isolation, Next.js image optimization, Free-plan CPU limits, or the complete Playwright acceptance matrix.
+The OpenNext build and all listed local runtime smoke checks, including immutable static-asset cache headers, passed in GitHub Actions run [52365836842](https://github.com/mghalaosimi-web/mghalaosimi-web/actions/runs/52365836842). This is not a full production acceptance result: it does not test Neon connectivity, production API proxying, writes, cache isolation, Next.js image optimization, Free-plan CPU limits, or the complete Playwright acceptance matrix.
 
 ## Release blockers that remain
 
@@ -72,9 +75,12 @@ The master registry confirms Phase 0 is still in progress, Phase 1 is gated/not 
 
 **Second build attempt (run 52364850304):** application tests and the Next.js 15.5.29 production build passed, including generation of 218 static pages. OpenNext stopped while bundling because `app/opengraph-image.tsx` explicitly selected the unsupported Edge runtime.
 
-**Third build attempt (run 52365300489): succeeded.** Next.js generated 218 static pages; OpenNext generated `.open-next/worker.js`; Wrangler started the local `workerd` runtime; and the smoke checks passed for:
+**Third build attempt (run 52365300489): succeeded.** Next.js generated 218 static pages; OpenNext generated `.open-next/worker.js`; Wrangler started the local `workerd` runtime; and the robots, Open Graph PNG, and not-found smoke checks passed.
+
+**Fourth verification run (run 52365836842): succeeded.** It repeated the build/runtime checks and additionally verified the immutable static-asset cache header from `public/_headers`.
 
 - `/robots.txt`: HTTP 200 and expected `User-agent` content.
+- `/_next/static/*`: immutable `Cache-Control: public, max-age=31536000, immutable` response header.
 - `/opengraph-image`: HTTP 200 with a valid PNG signature after removing the explicit Edge runtime declaration.
 - An unknown route: expected Next.js HTTP 404.
 
