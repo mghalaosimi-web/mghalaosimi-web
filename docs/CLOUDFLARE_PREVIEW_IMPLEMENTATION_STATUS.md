@@ -50,6 +50,15 @@ The OpenNext build and all listed local runtime smoke checks, including immutabl
 
 Before any remotely reachable preview or production release, implement and test a fixed-origin `/api/*` proxy to the existing API origin, with safe preview behavior that cannot send mutation requests to production. Do not proxy to the public Cloudflare hostname and do not weaken CORS, CSRF, authentication, RBAC, or no-store rules. Do not alter the separate `mghal-api` or `mghal-admin` Workers.
 
+The backend source confirms this is not a transparent hostname swap:
+
+- `mghal-backend/api-handler.mjs` defaults `ALLOWED_ORIGINS` to `https://mghalaosimi-web.vercel.app` and rejects a request whose `Origin` is not in the allowlist with `ORIGIN_DENIED` (403).
+- Google sign-in uses `PUBLIC_SITE_URL` and `GOOGLE_REDIRECT_URI`; the callback redirects back to `PUBLIC_SITE_URL`. These values and the Google OAuth authorized redirect URI must be aligned with the final public hostname before authentication can work from Cloudflare.
+- The API contains write endpoints for content, contact messages, comments, follows, reactions, and admin operations. A preview proxy must fail closed for mutations rather than forwarding them to production.
+- Rewriting `Origin` to the Vercel origin without first validating the browser's original same-origin request would weaken the origin boundary. Any proxy must validate the original host/origin, preserve authorization and rate limiting, and return `Cache-Control: no-store` where required.
+
+These settings cannot be changed safely until the final public hostname and preview/production API policy are decided. No Vercel environment variables or Google OAuth settings were changed.
+
 ### Neon / pg is not yet proven in workerd
 
 The public read models call `pg` through `lib/mghal-api-runtime.mjs`. The Worker build and local route smoke do not prove TLS, socket reuse, concurrency, cleanup, or read-only Neon query behavior. No `DATABASE_URL` or production secret is embedded in CI. A dedicated safe test environment and explicit authorization are required before testing database access.
