@@ -146,3 +146,7 @@ Implications:
 - Keep the current Vercel canonical hostname and production service untouched. Continue only branch-local work that does not assume a new public hostname.
 
 **Decision:** the current canonical hostname is known; the blocker is platform ownership of the hostname, not missing user information. Production hostname cutover is technically unavailable under the current constraints.
+
+### Cloudflare zone inventory check — read-only
+
+On 2026-12-28, the connected Cloudflare account's Zones API was queried twice: once for active zones and once without a status filter. Both returned zero zones. No domain zone is currently available in this account to attach a Worker Custom Domain or route. This check was read-only; no zone, DNS record, subscription, or account setting was created or changed.
