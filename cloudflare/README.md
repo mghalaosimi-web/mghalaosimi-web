@@ -18,14 +18,18 @@ The role password is managed in Neon. Retrieve it only through Neon’s secure c
 
 The application role must remain least-privilege: no CREATE, TRUNCATE, ownership, superuser, CREATEDB, CREATEROLE, or replication privileges. The API continues to enforce session authentication, RBAC, validation, audit logging, and public/private projections.
 
-Configure Hyperdrive with:
+Configure Hyperdrive in the Cloudflare dashboard with:
+- Name: mghal-admin-neon-main.
 - Neon Production branch main (br-morning-cherry-b9l25msz).
-- Database mghal_portfolio.
-- The dedicated mghal_admin_runtime role.
+- Direct Neon host: ep-hidden-voice-b9612h6f.c-7.eu-central-1.aws.neon.tech (do not use the -pooler hostname; Hyperdrive provides pooling).
+- Port: 5432.
+- Database: mghal_portfolio.
+- Username: mghal_app_runtime.
+- Password: retrieve securely from Neon; enter only in the Cloudflare Hyperdrive form.
 - Query caching disabled.
 - Origin connection limit 5.
-- Cloudflare Workers Free includes 100,000 Hyperdrive database statements per day; exceeding the daily limit causes further Hyperdrive operations to fail rather than silently switching to paid usage.
 - TLS required.
+- Cloudflare Workers Free includes 100,000 Hyperdrive database statements per day; exceeding the daily limit causes further Hyperdrive operations to fail rather than silently switching to paid usage.
 
 Never put the PostgreSQL password or full connection string in Git, a Worker variable, a browser bundle, or ChatGPT messages. Enter it only in the secure Cloudflare Hyperdrive configuration UI.
 
