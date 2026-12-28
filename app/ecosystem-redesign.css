@@ -43,6 +43,12 @@ a{transition:color .18s ease,border-color .18s ease,background-color .18s ease,t
 .mghal-primary-nav a[aria-current=page]{background:color-mix(in srgb,var(--ux-accent) 12%,var(--ux-surface));border-color:var(--ux-line);color:var(--ux-accent);box-shadow:inset 0 -2px var(--ux-accent)}
 .mghal-language{padding:4px;border:1px solid var(--ux-line);border-radius:9px;background:var(--ux-surface)}
 .mghal-language a{min-width:30px;text-align:center}
+/* Light theme navigation text must remain readable over the white shell. */
+html[data-mghal-theme="light"] .mghal-header .mghal-logo,
+html[data-mghal-theme="light"] .mghal-header .mghal-primary-nav a,
+html[data-mghal-theme="light"] .mghal-header .mghal-language a,
+html[data-mghal-theme="light"] .mghal-header .mghal-theme-toggle{color:#0F2958!important}
+html[data-mghal-theme="light"] .mghal-header .mghal-primary-nav a[aria-current="page"]{color:#0F2958!important}
 .mghal-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 11px;border:1px solid var(--ux-line);border-radius:10px;background:var(--ux-surface);color:var(--ux-text);cursor:pointer}
 .mghal-theme-toggle:hover{border-color:var(--ux-accent);color:var(--ux-accent)}
 .mghal-header-cta{min-height:40px;border:1px solid var(--ux-accent);border-radius:10px;background:var(--ux-accent);color:#101827;box-shadow:none}

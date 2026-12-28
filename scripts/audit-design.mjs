@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../app/mghal-portfolio.css", import.meta.url), "utf8");
 const header = readFileSync(new URL("../app/components/SiteHeader.tsx", import.meta.url), "utf8");
+const headerStyles = readFileSync(new URL("../app/components/SiteHeader.module.css", import.meta.url), "utf8");
 const search = readFileSync(new URL("../app/components/SiteSearch.tsx", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../app/components/PublicDocument.tsx", import.meta.url), "utf8");
 const globals = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
@@ -64,6 +65,7 @@ for (const [alias, token] of [
   assert.ok(ecosystemCss.includes(`${alias}:var(${token}`), `Ecosystem alias ${alias} must inherit ${token}.`);
 }
 assert.ok(ecosystemCss.includes('html[data-mghal-theme="light"]{color-scheme:light}'), "Light mode must switch color-scheme without redefining a competing palette.");
+assert.ok(ecosystemCss.includes('html[data-mghal-theme="light"] .mghal-header .mghal-logo') && ecosystemCss.includes('html[data-mghal-theme="light"] .mghal-header .mghal-language a'), "Light header logo, navigation and language labels must use a high-contrast navy foreground.");
 assert.ok(!/--ux-(?:bg|surface|surface-2|surface-3|text|muted|line|accent|blue):#[0-9a-fA-F]{3,8}/.test(ecosystemCss), "The ecosystem layer must not own duplicate hard-coded brand/theme colors.");
 assert.ok(css.includes(".mghal-header{") && css.includes("position:sticky"), "The shared header must remain sticky.");
 assert.ok(css.includes("overflow-x:auto"), "The navigation rail must scroll horizontally.");
@@ -73,6 +75,12 @@ assert.ok(css.includes("min-width:max-content!important"), "Navigation labels mu
 assert.ok(css.includes("prefers-reduced-motion:reduce"), "Reduced-motion support is required.");
 assert.ok(css.includes(":focus-visible"), "Visible keyboard focus styling is required.");
 assert.ok(header.includes("aria-current={active ? 'page' : undefined}"), "The current route must be exposed accessibly.");
+assert.ok(headerStyles.includes("min-width:44px;flex:0 0 44px"), "The search grid cell must reserve the full mobile touch target.");
+assert.ok(headerStyles.includes("grid-template-columns:minmax(0,1fr) 44px 44px auto"), "Mobile header controls must use non-overlapping 44px grid tracks.");
+assert.ok(headerStyles.includes('.header.header:global(.mghal-header){grid-template-columns:minmax(0,1fr) 44px 44px auto'), "The compact four-column mobile grid must override the more-specific tablet grid.");
+assert.ok(headerStyles.includes("min-width:30px;min-height:34px") && headerStyles.includes("width:32px;height:32px"), "Mobile language controls and brand mark must compact enough to prevent logo overflow over search.");
+assert.ok(headerStyles.includes("min-width:44px;max-width:44px") && headerStyles.includes("min-height:44px"), "The search control must retain a 44px touch target on narrow screens.");
+assert.ok(headerStyles.includes(":global(.mghal-menu-toggle){display:none!important}"), "The legacy menu toggle must stay hidden while the horizontal navigation rail is active, preventing overlap with the search target.");
 assert.ok(header.includes("touchcancel"), "Cancelled swipe gestures must reset.");
 assert.ok(header.includes("scrollIntoView"), "The active navigation link must remain in view.");
 assert.ok(header.includes("<SiteSearch isEn={isEn}/>"), "The shared header must expose the bilingual search palette.");

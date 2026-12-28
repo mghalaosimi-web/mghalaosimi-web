@@ -29,7 +29,7 @@ try{
     await context.addCookies([{name:'portfolio-locale',value:locale,url:origin+'/'}]);
     const page=await context.newPage();
     await page.addInitScript(value=>{try{localStorage.setItem('mghal:theme',value)}catch{}},theme);
-    let status=null,error=null,violations=[],documentTheme=null;
+    let status=null,error=null,violations=[],documentTheme=null,layoutDiagnostics=null;
     try{
      const response=await page.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
      status=response?.status()??null;
@@ -41,8 +41,27 @@ try{
      await page.addScriptTag({path:axePath});
      const audit=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
      violations=audit.violations.map(item=>({id:item.id,impact:item.impact,help:item.help,helpUrl:item.helpUrl,nodes:item.nodes.map(node=>({target:node.target,summary:node.failureSummary}))}));
+     if(route==='/'&&theme==='dark'&&viewport.name==='mobile-320'){
+      layoutDiagnostics=await page.evaluate(()=>{
+       const selectors=['header[data-site-header]','.mghal-logo','.mghal-menu-toggle','.mghal-primary-nav','.search','.mghal-search-trigger','.mghal-theme-toggle','.mghal-language','.mghal-header-cta'];
+       const inspect=selector=>{
+        const element=document.querySelector(selector);
+        if(!element)return {selector,found:false};
+        const rect=element.getBoundingClientRect();
+        const style=getComputedStyle(element);
+        const points=[0.1,0.25,0.5,0.75,0.9].map(ratio=>{
+         const x=rect.left+rect.width*ratio,y=rect.top+rect.height/2;
+         return {x:Math.round(x*100)/100,stack:document.elementsFromPoint(x,y).slice(0,5).map(node=>({tag:node.tagName,className:typeof node.className==='string'?node.className:'',ariaLabel:node.getAttribute('aria-label'),position:getComputedStyle(node).position,zIndex:getComputedStyle(node).zIndex,pointerEvents:getComputedStyle(node).pointerEvents}))};
+        });
+        return {selector,found:true,rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height,right:rect.right,bottom:rect.bottom},display:style.display,position:style.position,zIndex:style.zIndex,gridArea:style.gridArea,overflow:style.overflow,transform:style.transform,points};
+       };
+       return {viewport:{width:innerWidth,height:innerHeight},direction:getComputedStyle(document.documentElement).direction,headerChildren:Array.from(document.querySelector('header[data-site-header]')?.children||[]).map(element=>({tag:element.tagName,className:typeof element.className==='string'?element.className:'',rect:(()=>{const r=element.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}})(),display:getComputedStyle(element).display,gridArea:getComputedStyle(element).gridArea,position:getComputedStyle(element).position,zIndex:getComputedStyle(element).zIndex})),elements:selectors.map(inspect)};
+      });
+      await mkdir('artifacts',{recursive:true});
+      await page.screenshot({path:'artifacts/mobile-header-diagnostic.png',fullPage:false,animations:'disabled'});
+     }
     }catch(e){error=String(e).slice(0,500)}
-    results.push({route,locale,theme,documentTheme,viewport:viewport.name,url:origin+route,status,error,violations});
+    results.push({route,locale,theme,documentTheme,viewport:viewport.name,url:origin+route,status,error,violations,...(layoutDiagnostics?{layoutDiagnostics}:{})});
     await page.close();
    }
   }

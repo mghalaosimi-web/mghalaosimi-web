@@ -168,7 +168,7 @@ try{
             assert.equal(await submit.isDisabled(),true,'Successful submission must return to the consent-required state.');
           }
           if(path==='/'){
-            const portraitAlt=locale==='ar'?'محمد غالب ناصر العصيمي — M.GH.AL':'Mohammed Ghaleb Alaosimi';
+            const portraitAlt=locale==='ar'?'محمد غالب ناصر العصيمي — M.GH.AL':'Mohammed Ghaleb Alaosimi — M.GH.AL';
             const portraitSelector='img.hv-portrait-image[alt="'+portraitAlt+'"]';
             await page.locator(portraitSelector).first().waitFor({state:'attached',timeout:15000});
             await page.waitForFunction(alt=>{
