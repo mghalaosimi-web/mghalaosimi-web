@@ -12,11 +12,13 @@ The Worker serves the static administration assets and executes the existing sha
 
 ## Database access policy
 
-Reuse the existing PostgreSQL application runtime role **mghal_app_runtime** for the Hyperdrive origin; do not create a duplicate role or use the database owner. The live Neon catalog was checked on 2026-12-28: the role is present, can connect to mghal_portfolio, and has SELECT/INSERT/UPDATE/DELETE on all 49 current public tables. It is not the database owner. Verify sequence privileges and default privileges before adding future tables; do not broaden this role to DDL or ownership.
+A dedicated PostgreSQL login role **mghal_admin_runtime** has been created on the Neon Production main branch for the Cloudflare administration Worker. The live Neon catalog was checked on 2026-12-28: it can CONNECT to mghal_portfolio, has SELECT/INSERT/UPDATE/DELETE on all 49 current public tables, has matching default privileges granted by mghal_owner for future tables and sequences, and is not the database owner.
 
-The role password is managed in Neon. Retrieve it only through Neon’s secure connection-string workflow and enter it directly into Cloudflare Hyperdrive. Never paste the PostgreSQL password or full connection string into chat or commit it.
+The role has no superuser, CREATEDB, CREATEROLE, schema CREATE, or table TRUNCATE privileges. It is separate from the public application's mghal_app_runtime credential, so the admin Worker does not reuse the public API login.
 
-The application role must remain least-privilege: no CREATE, TRUNCATE, ownership, superuser, CREATEDB, CREATEROLE, or replication privileges. The API continues to enforce session authentication, RBAC, validation, audit logging, and public/private projections.
+The role password is generated and stored in Neon. Retrieve it only through Neon’s secure connection-string workflow and enter it directly into Cloudflare Hyperdrive. Never paste the PostgreSQL password or full connection string into chat or commit it.
+
+The API continues to enforce session authentication, RBAC, validation, audit logging, and public/private projections.
 
 Configure Hyperdrive in the Cloudflare dashboard with:
 - Name: mghal-admin-neon-main.
@@ -24,7 +26,7 @@ Configure Hyperdrive in the Cloudflare dashboard with:
 - Direct Neon host: ep-hidden-voice-b9612h6f.c-7.eu-central-1.aws.neon.tech (do not use the -pooler hostname; Hyperdrive provides pooling).
 - Port: 5432.
 - Database: mghal_portfolio.
-- Username: mghal_app_runtime.
+- Username: mghal_admin_runtime.
 - Password: retrieve securely from Neon; enter only in the Cloudflare Hyperdrive form.
 - Query caching disabled.
 - Origin connection limit 5.
