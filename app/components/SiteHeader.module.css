@@ -8,6 +8,8 @@
   .header.header:global(.mghal-header){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto auto;grid-template-areas:"brand search theme language cta" "nav nav nav nav nav";align-items:center;justify-content:stretch;gap:8px;padding:10px 16px!important}
   .header:global(.mghal-header) :global(.mghal-logo){grid-area:brand;min-width:0}
   .header:global(.mghal-header) :global(.mghal-primary-nav){grid-area:nav}
+  /* The horizontal navigation rail replaces the legacy menu toggle on tablet/mobile. */
+  .header:global(.mghal-header) :global(.mghal-menu-toggle){display:none!important}
   .search{grid-area:search}
   .themeToggle{grid-area:theme;min-width:42px;min-height:42px;padding:8px}
   .language{grid-area:language;justify-self:end;margin:0!important}
