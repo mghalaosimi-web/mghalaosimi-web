@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mghal-public-site-preview",
+  "name": "mgh",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-28",
   "compatibility_flags": [
@@ -18,7 +18,7 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "mghal-public-site-preview"
+      "service": "mgh"
     }
   ]
 }
