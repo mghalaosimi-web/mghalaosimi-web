@@ -105,7 +105,9 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: mghal-public-accessibility-baseline
-          path: artifacts/accessibility-audit.json
+          path: |
+            artifacts/accessibility-audit.json
+            artifacts/mobile-header-diagnostic.png
           if-no-files-found: error
           retention-days: 14
       - name: Capture candidate-build public performance baseline (AR/EN × 375/1440)
