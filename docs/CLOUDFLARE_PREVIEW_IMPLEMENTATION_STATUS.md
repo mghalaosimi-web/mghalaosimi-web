@@ -70,7 +70,15 @@ The master registry confirms Phase 0 is still in progress, Phase 1 is gated/not 
 **Local preview configuration and CI proof: prepared.**  
 **First build attempt (run 52364609811):** failed before Next.js compilation because `open-next.config.ts` was missing. The config was added and the runner install was corrected.
 
-**Second build attempt (run 52364850304):** application tests and the Next.js 15.5.29 production build passed, including generation of 218 static pages. OpenNext then stopped while bundling because `app/opengraph-image.tsx` explicitly selected the unsupported Edge runtime. The OpenNext Cloudflare guide requires removing `runtime = 'edge'`; that declaration has now been removed without changing the image component. A third branch-only run is pending.  
+**Second build attempt (run 52364850304):** application tests and the Next.js 15.5.29 production build passed, including generation of 218 static pages. OpenNext stopped while bundling because `app/opengraph-image.tsx` explicitly selected the unsupported Edge runtime.
+
+**Third build attempt (run 52365300489): succeeded.** Next.js generated 218 static pages; OpenNext generated `.open-next/worker.js`; Wrangler started the local `workerd` runtime; and the smoke checks passed for:
+
+- `/robots.txt`: HTTP 200 and expected `User-agent` content.
+- `/opengraph-image`: HTTP 200 with a valid PNG signature after removing the explicit Edge runtime declaration.
+- An unknown route: expected Next.js HTTP 404.
+
+The GitHub Actions job and workflow run both completed successfully. This is a local Worker build/runtime proof only; it is not a remote Cloudflare deployment.  
 **Remote preview: not deployed.**  
 **Production migration: not authorized or performed.**
 
