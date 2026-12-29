@@ -3,5 +3,5 @@ Allow: /
 Disallow: /admin
 Disallow: /api
 
-Sitemap: https://mghalaosimi-web.vercel.app/sitemap.xml
-Sitemap: https://mghalaosimi-web.vercel.app/public-sitemap.xml
+Sitemap: https://mghalaosimi.pages.dev/sitemap.xml
+Sitemap: https://mghalaosimi.pages.dev/public-sitemap.xml
