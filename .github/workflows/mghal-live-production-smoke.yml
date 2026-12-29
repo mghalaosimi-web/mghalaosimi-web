@@ -31,7 +31,7 @@ jobs:
 
       - name: Wait for the merged sitemap to reach Production
         env:
-          SITE_ORIGIN: https://mghalaosimi-web.vercel.app
+          SITE_ORIGIN: https://mghalaosimi.pages.dev
         run: |
           for attempt in $(seq 1 30); do
             status=$(curl -sS -o /tmp/mghal-sitemap.xml -w '%{http_code}' "$SITE_ORIGIN/sitemap.xml" || true)
@@ -61,5 +61,5 @@ jobs:
 
       - name: Verify official Production deployment
         env:
-          SITE_ORIGIN: https://mghalaosimi-web.vercel.app
+          SITE_ORIGIN: https://mghalaosimi.pages.dev
         run: node scripts/test-live-production.mjs
