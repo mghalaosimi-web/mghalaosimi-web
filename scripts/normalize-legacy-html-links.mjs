@@ -94,6 +94,7 @@ for(const file of htmlFiles){
     if(cleaned!==value){cleanedLinks++;return attribute+'='+quote+cleaned+quote;}
     return full;
   });
+  after=after.replaceAll(legacyOrigin,origin);
   after=after.replace(/("url"\s*:\s*")(https:\/\/mghalaosimi-web\.vercel\.app\/[^" ]+)(")/g,(full,start,value,end)=>start+cleanUrl(value)+end);
   after=ensureSeoHead(after,routeForFile(file));
   if(after!==before){writeFileSync(file,after);changedHtml++;}
