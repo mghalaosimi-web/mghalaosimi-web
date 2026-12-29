@@ -1,3 +1,4 @@
+import { OFFICIAL_PORTRAIT_SRC } from '../../lib/profile-portrait';
 import type { Metadata } from 'next';
 import SiteEditorialDepth from '../components/SiteEditorialDepth';
 import AboutTabs from './AboutTabs';
@@ -19,7 +20,7 @@ export function generateAboutMetadata(locale: 'ar' | 'en'): Metadata {
       locale,
       title,
       description,
-      '/profile-gallery/mghal-cultural-portrait-2026.png',
+      OFFICIAL_PORTRAIT_SRC,
       en ? 'Mohammed Ghaleb Alaosimi' : 'محمد غالب ناصر العصيمي',
     ),
   };

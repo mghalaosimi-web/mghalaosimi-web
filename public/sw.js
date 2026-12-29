@@ -1,4 +1,4 @@
-const CACHE_NAME = "mghal-pwa-v8";
+const CACHE_NAME = "mghal-pwa-v9";
 const CORE_ASSETS = [
   "/index.html",
   "/offline.html",
@@ -76,6 +76,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin/")) return;
 
   if (request.mode === "navigate" || request.destination === "document") {
     event.respondWith(networkFirst(request));

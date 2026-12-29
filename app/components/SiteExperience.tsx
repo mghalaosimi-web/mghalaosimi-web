@@ -64,6 +64,26 @@ export default function SiteExperience() {
     void navigator.serviceWorker
       .register('/sw.js', { scope: '/', updateViaCache: 'none' })
       .catch(() => undefined);
+
+    const onBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      const promptEvent = event as Event & { prompt?: () => Promise<void>; userChoice?: Promise<{ outcome: string }> };
+      if (document.getElementById('mghal-pwa-install-btn')) return;
+      const btn = document.createElement('button');
+      btn.id = 'mghal-pwa-install-btn';
+      btn.type = 'button';
+      const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
+      btn.textContent = isEn ? 'Install App 📲' : 'تثبيت التطبيق 📲';
+      btn.style.cssText = 'position:fixed;bottom:74px;inset-inline-end:16px;z-index:60;padding:10px 16px;border-radius:999px;border:1px solid rgba(234,179,8,.55);background:#0c1f3f;color:#facc15;font-weight:700;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer';
+      btn.onclick = async () => {
+        btn.disabled = true;
+        try { await promptEvent.prompt?.(); await promptEvent.userChoice; } catch {}
+        btn.remove();
+      };
+      document.body.appendChild(btn);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    return () => window.removeEventListener('beforeinstallprompt', onBeforeInstall);
   }, []);
 
   useEffect(() => {

@@ -1,3 +1,4 @@
+import { OFFICIAL_PORTRAIT_SRC } from '../../lib/profile-portrait';
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -109,7 +110,7 @@ export default function EduNivoraPageView({ locale }: { locale: 'ar' | 'en' }) {
               <div className="founder-divider" aria-hidden="true"><span>×</span></div>
               <article className="founder-profile">
                 <div className="founder-photo-wrap">
-                  <img src="/profile-gallery/mghal-official-portrait-2026.png" alt={t('الصورة الشخصية لمحمد غالب العصيمي', 'Portrait of Mohammed Ghaleb Alaosimi')} width={240} height={240} loading="lazy" />
+                  <img src={OFFICIAL_PORTRAIT_SRC} alt={t('الصورة الشخصية لمحمد غالب العصيمي', 'Portrait of Mohammed Ghaleb Alaosimi')} width={240} height={240} loading="lazy" />
                   <span className="photo-index">02</span>
                 </div>
                 <div className="founder-copy">

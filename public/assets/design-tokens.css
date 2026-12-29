@@ -47,10 +47,4 @@
   --mghal-shadow-light: 0 8px 24px rgba(23, 43, 77, .07);
   --mghal-shadow-raised: 0 5px 0 rgba(3, 8, 12, .62), 0 12px 24px rgba(0, 0, 0, .22), inset 0 1px rgba(255, 255, 255, .07);
   --mghal-shadow-pressed: 0 1px 0 rgba(3, 8, 12, .7), 0 3px 8px rgba(0, 0, 0, .2), inset 0 2px 5px rgba(0, 0, 0, .24);
-
-  /* Homepage hero palette — scoped to the identity hero only */
-  --mghal-home-hero-navy: #0B111E;
-  --mghal-home-hero-white: #FFFFFF;
-  --mghal-home-hero-gold: #EAB308;
-  --mghal-home-hero-gold-hover: #F4C430;
 }

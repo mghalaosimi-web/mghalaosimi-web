@@ -65,12 +65,12 @@ export default {
    target.searchParams.set("identity",status);
    return Response.redirect(target.toString(),302);
   };
-  const actor=async()=>{const raw=request.headers.get("Authorization")||"",t=raw.startsWith("Bearer ")?raw.slice(7):"";if(!t||t.length>200)return null;return q("SELECT u.id,u.email FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1",await hash(t),new Date().toISOString()).first()};
+  const actor=async()=>{const raw=request.headers.get("Authorization")||"",cookie=request.headers.get("Cookie")||"",cm=cookie.match(/(?:^|;\s*)mghal_admin_session=([^;]+)/);const t=raw.startsWith("Bearer ")?raw.slice(7):(cm?decodeURIComponent(cm[1]):"");if(!t||t.length>200)return null;return q("SELECT u.id,u.email FROM admin_sessions s JOIN admin_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.status='active' LIMIT 1",await hash(t),new Date().toISOString()).first()};
   const diaryEditMatch=path.match(/^\/api\/diaries\/([0-9a-f-]{36})$/i);
   const diaryRevisionsMatch=path.match(/^\/api\/admin\/diaries\/([0-9a-f-]{36})\/revisions$/i);
   const diaryLifecycleMatch=path.match(/^\/api\/admin\/diaries\/([0-9a-f-]{36})\/(archive|restore)$/i);
   const admin=path.startsWith("/api/admin/")||(path==="/api/diaries"&&method==="POST")||(!!diaryEditMatch&&method==="PATCH");
-  const setupRoute=path==="/api/admin/bootstrap/status"||path==="/api/admin/bootstrap"||path==="/api/admin/bootstrap/rotate"||path==="/api/admin/auth/login";
+  const setupRoute=path==="/api/admin/bootstrap/status"||path==="/api/admin/bootstrap"||path==="/api/admin/bootstrap/rotate"||path==="/api/admin/auth/login"||path==="/api/admin/auth/forgot-password"||path==="/api/admin/auth/reset-password";
   const resources={
    projects:{table:"projects",cols:["id","slug","name","name_ar","locale","short_description","short_description_ar","description","description_ar","status","repository_url","live_url","cover_media_id","started_at","completed_at","sort_order","is_published","created_at","updated_at"],fields:["slug","name","name_ar","locale","short_description","short_description_ar","description","description_ar","status","repository_url","live_url","cover_media_id","started_at","completed_at","sort_order","is_published"],permission:"content"},
    certificates:{table:"certificates",cols:["id","slug","title","issuer","category","credential_id","issued_at","expires_at","verification_url","image_media_id","pdf_media_id","qr_url","description","is_published","sort_order","created_at","updated_at"],fields:["slug","title","issuer","category","credential_id","issued_at","expires_at","verification_url","image_media_id","pdf_media_id","qr_url","description","is_published","sort_order"],permission:"content"},
@@ -168,6 +168,32 @@ export default {
    const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:Number(n)},key,256);
    const actual=btoa(String.fromCharCode(...new Uint8Array(bits)));if(!constantTimeEqual(actual,expected))return fail(401,"INVALID_CREDENTIALS","Invalid credentials");
    const t=token(),expires=new Date(Date.now()+28800000).toISOString(),ip=request.headers.get("X-Client-IP")||"unknown",ipHash=await hash(ip),userAgent=(request.headers.get("User-Agent")||"").slice(0,300)||null;await q("INSERT INTO admin_sessions(id,user_id,token_hash,expires_at,ip_hash,user_agent) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),u.id,await hash(t),expires,ipHash,userAgent).run();await q("UPDATE admin_users SET last_login_at=?,updated_at=? WHERE id=?",new Date().toISOString(),new Date().toISOString(),u.id).run();return out({token:t,expiresAt:expires,user:{id:u.id,email:u.email}});
+  }
+  if(path==="/api/admin/auth/forgot-password"&&method==="POST"){
+   const b=await json(),email=typeof b?.email==="string"?b.email.trim().toLowerCase():"";
+   if(!email)return fail(400,"VALIDATION_ERROR","Provide your admin email address");
+   const u=await q("SELECT id,email,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",email).first();
+   if(!u||u.status!=="active")return out({success:true,sent:false,message:"إذا كان البريد مسجلاً، استخدم الدخول عبر Google أو تحقق من إعداد البريد."});
+   const resetToken=base64url(randomBytes(18)),expires=new Date(Date.now()+900000).toISOString();
+   await q("INSERT INTO site_settings(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at","admin_reset:"+u.id,JSON.stringify({hash:await hash(resetToken),expiresAt:expires}),new Date().toISOString()).run();
+   if(env.RESEND_API_KEY){
+    await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:env.RESEND_FROM||"M.GH.AL Admin <onboarding@resend.dev>",to:[u.email],subject:"رمز استعادة بوابة الإدارة — M.GH.AL",text:"رمز إعادة تعيين كلمة المرور (صالح 15 دقيقة):\n"+resetToken})});
+    return out({success:true,sent:true,message:"تم إرسال رمز التحقق إلى بريدك الإلكتروني."});
+   }
+   return out({success:true,sent:false,message:"خدمة البريد التلقائي غير مربوطة بعد؛ يمكنك الدخول فوراً بضغطة واحدة عبر زر (المتابعة باستخدام Google)."});
+  }
+  if(path==="/api/admin/auth/reset-password"&&method==="POST"){
+   const b=await json();if(!b||typeof b.email!=="string"||typeof b.token!=="string"||typeof b.password!=="string"||b.password.length<12)return fail(400,"VALIDATION_ERROR","Invalid reset payload");
+   const u=await q("SELECT id,email,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",b.email.trim()).first();
+   if(!u||u.status!=="active")return fail(401,"INVALID_CREDENTIALS","Invalid reset request");
+   const row=await q("SELECT value_json FROM site_settings WHERE key=? LIMIT 1","admin_reset:"+u.id).first();
+   let saved=null;try{saved=row?JSON.parse(row.value_json):null}catch{}
+   if(!saved||!saved.hash||!saved.expiresAt||saved.expiresAt<=new Date().toISOString()||(await hash(b.token.trim()))!==saved.hash)return fail(401,"INVALID_TOKEN","رمز التحقق غير صحيح أو منتهي الصلاحية");
+   const salt=randomBytes(16),saltB64=btoa(String.fromCharCode(...salt)),key=await crypto.subtle.importKey("raw",new TextEncoder().encode(b.password),"PBKDF2",false,["deriveBits"]);
+   const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:100000},key,256),hashB64=btoa(String.fromCharCode(...new Uint8Array(bits)));
+   await q("UPDATE admin_users SET password_hash=?,updated_at=? WHERE id=?",`pbkdf2-sha256$100000$${saltB64}$${hashB64}`,new Date().toISOString(),u.id).run();
+   await q("DELETE FROM site_settings WHERE key=?","admin_reset:"+u.id).run();
+   return out({success:true,message:"تم تحديث كلمة المرور بنجاح. يمكنك تسجيل الدخول الآن."});
   }
   let current=null;if(admin&&!setupRoute){current=await actor();if(!current)return fail(401,"UNAUTHENTICATED","Authentication required");}
   const can=async code=>!!(await q("SELECT 1 FROM admin_user_roles ur JOIN role_permissions rp ON rp.role_id=ur.role_id JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=? AND p.code=? LIMIT 1",current?.id||"",code).first());
@@ -312,7 +338,7 @@ if(path==="/api/diaries"&&method==="POST"){
    if(!result.rows.length)return fail(404,"DIARY_NOT_FOUND","Diary not found");
    return out({success:true,likesCount:Number(result.rows[0].likes_count)});
   }
-  if(path==="/api/admin/auth/logout"&&method==="POST"){const t=(request.headers.get("Authorization")||"").slice(7);await q("UPDATE admin_sessions SET revoked_at=? WHERE user_id=? AND token_hash=? AND revoked_at IS NULL",new Date().toISOString(),current.id,await hash(t)).run();return out({success:true});}
+  if(path==="/api/admin/auth/logout"&&method==="POST"){const raw=request.headers.get("Authorization")||"",cookie=request.headers.get("Cookie")||"",cm=cookie.match(/(?:^|;\s*)mghal_admin_session=([^;]+)/);const t=raw.startsWith("Bearer ")?raw.slice(7):(cm?decodeURIComponent(cm[1]):"");if(t)await q("UPDATE admin_sessions SET revoked_at=? WHERE user_id=? AND token_hash=? AND revoked_at IS NULL",new Date().toISOString(),current.id,await hash(t)).run();return new Response(JSON.stringify({success:true}),{status:200,headers:{"Content-Type":"application/json","Set-Cookie":"mghal_admin_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax","Cache-Control":"no-store"}});}
   if(path==="/api/public/auth/google/config"&&method==="GET"){
    const enabled=env.GOOGLE_AUTH_ENABLED==="true"&&!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET&&env.GOOGLE_REDIRECT_URI&&env.PUBLIC_SITE_URL);
    return out({enabled,provider:"google"});
@@ -374,6 +400,16 @@ if(path==="/api/diaries"&&method==="POST"){
     }
     await q("UPDATE follower_identities SET email=?,email_verified=1,display_name=?,updated_at=? WHERE provider='google' AND provider_subject=?",email,displayName,now,profile.sub).run();
     await q("INSERT INTO follower_identity_sessions(visitor_hash,follower_id,created_at) VALUES(?,?,?) ON CONFLICT(visitor_hash) DO UPDATE SET follower_id=excluded.follower_id,created_at=excluded.created_at",tx.visitor_hash,targetFollowerId,now).run();
+    if(tx.return_path==="/admin"||tx.return_path.startsWith("/admin/")){
+     const adminUser=await q("SELECT id,email,status FROM admin_users WHERE email=? COLLATE NOCASE LIMIT 1",email).first();
+     if(!adminUser||adminUser.status!=="active")return identityRedirect(siteUrl,"/admin/","unauthorized");
+     const adminToken=token(),expires=new Date(Date.now()+86400000).toISOString(),ip=request.headers.get("X-Client-IP")||"unknown",ipHash=await hash(ip),userAgent=(request.headers.get("User-Agent")||"").slice(0,300)||null;
+     await q("INSERT INTO admin_sessions(id,user_id,token_hash,expires_at,ip_hash,user_agent) VALUES(?,?,?,?,?,?)",crypto.randomUUID(),adminUser.id,await hash(adminToken),expires,ipHash,userAgent).run();
+     await q("UPDATE admin_users SET last_login_at=?,updated_at=? WHERE id=?",now,now,adminUser.id).run();
+     const target=new URL("/admin/",siteUrl);
+     target.hash="admin_token="+encodeURIComponent(adminToken);
+     return new Response(null,{status:302,headers:{Location:target.toString(),"Set-Cookie":`mghal_admin_session=${encodeURIComponent(adminToken)}; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax`,"Cache-Control":"no-store"}});
+    }
     return identityRedirect(siteUrl,tx.return_path,"connected");
    }catch(error){
     console.error("Google identity callback failed",error instanceof Error?error.message:"unknown");
@@ -395,11 +431,13 @@ if(path==="/api/diaries"&&method==="POST"){
    return out({visitorToken,status:f.status,displayName:f.display_name||null,guestFollowing:f.status==="active"&&f.display_name===null},201);
   }
   if(path==="/api/public/followers/count"&&method==="GET"){
-   const [row,guests]=await Promise.all([
+   const [row,guests,visitors,views]=await Promise.all([
     q("SELECT COUNT(*) count FROM followers WHERE status='active' AND consent_at IS NOT NULL").first(),
-    q("SELECT COUNT(*) count FROM followers WHERE status='active' AND consent_at IS NULL AND display_name IS NULL").first()
+    q("SELECT COUNT(*) count FROM followers WHERE status='active' AND consent_at IS NULL AND display_name IS NULL").first(),
+    q("SELECT COUNT(*) count FROM followers").first(),
+    q("SELECT COUNT(*) count FROM analytics_events").first()
    ]);
-   return out({count:Number(row?.count||0),guestCount:Number(guests?.count||0)});
+   return out({count:Number(row?.count||0),guestCount:Number(guests?.count||0),visitorsCount:Number(visitors?.count||0),pageViewsCount:Number(views?.count||0)});
   }
   if(path==="/api/public/followers/status"&&method==="POST"){
    const b=await json();if(!validVisitorToken(b?.visitorToken)||Object.keys(b||{}).some(key=>key!=="visitorToken"))return fail(400,"VALIDATION_ERROR","Invalid visitor session");
@@ -629,17 +667,100 @@ if(admin&&path.startsWith("/api/admin/")&&["POST","PATCH","DELETE"].includes(met
   if(path.startsWith("/api/public/media/")&&method==="GET"){const id=path.split("/").pop(),row=await q("SELECT m.blob_data,m.mime_type FROM media m WHERE m.id=? AND COALESCE((SELECT visibility FROM media_admin_metadata meta WHERE meta.media_id=m.id),'private') IN ('public','unlisted') AND COALESCE((SELECT lifecycle_state FROM media_admin_metadata meta WHERE meta.media_id=m.id),'active')='active' AND ((m.mime_type LIKE 'image/%' AND (EXISTS (SELECT 1 FROM projects p WHERE p.cover_media_id=m.id AND p.is_published=1 AND p.status<>'Archived') OR EXISTS (SELECT 1 FROM identity_profiles i WHERE i.avatar_media_id=m.id AND i.is_published=1) OR EXISTS (SELECT 1 FROM achievements a WHERE a.media_id=m.id AND a.is_published=1) OR EXISTS (SELECT 1 FROM articles a WHERE a.cover_media_id=m.id AND a.status='Published' AND a.published_at IS NOT NULL) OR EXISTS (SELECT 1 FROM certificates c WHERE c.image_media_id=m.id AND c.is_published=1))) OR (m.mime_type='application/pdf' AND EXISTS (SELECT 1 FROM certificates c WHERE c.pdf_media_id=m.id AND c.is_published=1))) LIMIT 1",id).first();if(!row||!row.blob_data)return fail(404,"MEDIA_NOT_FOUND","Public media not found");const isPdf=row.mime_type==="application/pdf";if(!isPdf&&!row.mime_type.startsWith("image/"))return fail(404,"MEDIA_NOT_FOUND","Public media not found");const headers={"Content-Type":row.mime_type,"Content-Length":String(row.blob_data.byteLength),"Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; sandbox"};if(isPdf)headers["Content-Disposition"]="inline";return new Response(row.blob_data,{headers:new Headers(headers)});}
   if(admin&&path==="/api/admin/dashboard"&&method==="GET"){if(!(await can("analytics.read"))&&!(await can("content.read")))return fail(403,"FORBIDDEN","Missing dashboard permission");
    const cutoff=new Date(Date.now()-30*86400000).toISOString();
-   const row=await q(
-    "SELECT (SELECT COUNT(*) FROM projects WHERE is_published=1) AS projects,"+
-    "(SELECT COUNT(*) FROM certificates WHERE is_published=1) AS certificates,"+
-    "(SELECT COUNT(*) FROM followers WHERE status='active' AND consent_at IS NOT NULL) AS followers,"+
-    "(SELECT COUNT(*) FROM followers WHERE status='active' AND consent_at IS NULL AND display_name IS NULL) AS guest_followers,"+
-    "(SELECT COUNT(*) FROM comments WHERE status='pending') AS comments,"+
-    "(SELECT COUNT(*) FROM articles WHERE status='Published') AS articles,"+
-    "(SELECT COUNT(*) FROM analytics_events WHERE created_at>=?) AS analytics_events",
-    cutoff
-   ).first();
-   return out({projects:Number(row?.projects||0),certificates:Number(row?.certificates||0),followers:Number(row?.followers||0),guest_followers:Number(row?.guest_followers||0),comments:Number(row?.comments||0),articles:Number(row?.articles||0),analytics_events:Number(row?.analytics_events||0)});
+   const todayStart=new Date(new Date().setUTCHours(0,0,0,0)).toISOString();
+   const [row,recentSessions]=await Promise.all([
+    q(
+     "SELECT (SELECT COUNT(*) FROM projects WHERE is_published=1) AS projects,"+
+     "(SELECT COUNT(*) FROM certificates WHERE is_published=1) AS certificates,"+
+     "(SELECT COUNT(*) FROM followers WHERE status='active' AND consent_at IS NOT NULL) AS followers,"+
+     "(SELECT COUNT(*) FROM followers WHERE status='active' AND consent_at IS NULL AND display_name IS NULL) AS guest_followers,"+
+     "(SELECT COUNT(*) FROM comments WHERE status='pending') AS comments,"+
+     "(SELECT COUNT(*) FROM articles WHERE status='Published') AS articles,"+
+     "(SELECT COUNT(*) FROM followers) AS total_visitors,"+
+     "(SELECT COUNT(*) FROM analytics_events) AS total_views,"+
+     "(SELECT COUNT(DISTINCT session_hash) FROM analytics_events WHERE created_at>=?) AS today_visitors,"+
+     "(SELECT COUNT(*) FROM analytics_events WHERE created_at>=?) AS analytics_events",
+     todayStart,cutoff
+    ).first(),
+    q("SELECT event_type,path,country_code,LEFT(session_hash,10) AS session_short,created_at FROM analytics_events ORDER BY created_at DESC LIMIT 15").all()
+   ]);
+   return out({projects:Number(row?.projects||0),certificates:Number(row?.certificates||0),followers:Number(row?.followers||0),guest_followers:Number(row?.guest_followers||0),comments:Number(row?.comments||0),articles:Number(row?.articles||0),total_visitors:Number(row?.total_visitors||0),total_views:Number(row?.total_views||0),today_visitors:Number(row?.today_visitors||0),analytics_events:Number(row?.analytics_events||0),recent_sessions:recentSessions?.results||[]});
+  }
+  const runAiCommand=async(prompt,execute=true)=>{
+   const stats=await q("SELECT (SELECT COUNT(*) FROM projects WHERE is_published=1) AS projects,(SELECT COUNT(*) FROM certificates WHERE is_published=1) AS certificates,(SELECT COUNT(*) FROM followers) AS visitors,(SELECT COUNT(*) FROM analytics_events) AS views,(SELECT COUNT(*) FROM daily_posts) AS diaries,(SELECT COUNT(*) FROM articles WHERE status='Published') AS articles").first();
+   let aiReply=null,actionResult=null;
+   if(env.GEMINI_API_KEY){
+    try{
+     const sys="أنت المساعد التنفيذي الذكي لمنظومة M.GH.AL. أجب بالعربية باحترافية واختصار. إذا طلب المستخدم إنشاء أو نشر محتوى (يومية، مقال، مشروع، مهارة)، أرجع JSON فقط بصيغة: {\"action\":\"create_diary|create_article|create_project|create_skill|reply\",\"title\":\"...\",\"body\":\"...\",\"slug\":\"...\",\"reply\":\"...\"}. الإحصائيات الحالية: "+JSON.stringify(stats);
+     const gr=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(env.GEMINI_API_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:sys+"\n\nطلب المالك: "+prompt}]}],generationConfig:{temperature:0.6}})});
+     if(gr.ok){const gd=await gr.json();const raw=gd?.candidates?.[0]?.content?.parts?.[0]?.text||"";try{aiReply=JSON.parse(raw.replace(/```json|```/g,"").trim())}catch{aiReply={action:"reply",reply:raw}}}
+    }catch{}
+   }
+   const lower=prompt.toLowerCase();
+   const act=aiReply?.action||(lower.includes("مقال")||lower.includes("منشور")||lower.includes("article")?"create_article":lower.includes("يومية")||lower.includes("نشر")||lower.includes("diary")?"create_diary":lower.includes("مشروع")||lower.includes("project")?"create_project":lower.includes("مهارة")||lower.includes("skill")?"create_skill":"reply");
+   const safeSlug=(s,p)=>(String(s||"").toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"")||(p+"-"+Date.now())).slice(0,95);
+   if(execute&&act==="create_diary"){
+    const title=(aiReply?.title||prompt.split(":").slice(1).join(":").trim()||prompt.slice(0,80)||"تحديث جديد من المساعد الذكي").slice(0,160);
+    const body=(aiReply?.body||prompt).slice(0,4000);
+    const slug=safeSlug(aiReply?.slug,"ai-diary"),id=crypto.randomUUID(),now=new Date().toISOString();
+    await q("INSERT INTO daily_posts(id,slug,title,body,tag,is_story,is_reel,media_type,likes_count,created_at) VALUES(?,?,?,?,'تطوير',false,false,'image',0,?)",id,slug,title,body,now).run();
+    actionResult={executed:"create_diary",id,slug,title};
+   }else if(execute&&act==="create_article"){
+    const title=(aiReply?.title||prompt.split(":").slice(1).join(":").trim()||prompt.slice(0,80)||"مقال تقني جديد").slice(0,160);
+    const body=(aiReply?.body||prompt).slice(0,20000),excerpt=body.slice(0,220);
+    const slug=safeSlug(aiReply?.slug,"ai-post"),id=crypto.randomUUID(),now=new Date().toISOString();
+    await q("INSERT INTO articles(id,slug,locale,title,excerpt,body,status,published_at,author_id,created_at,updated_at) VALUES(?,?,'ar',?,?,?,'Published',?,?,?,?)",id,slug,title,excerpt,body,now,current.id,now,now).run();
+    actionResult={executed:"create_article",id,slug,title};
+   }else if(execute&&act==="create_project"){
+    const title=(aiReply?.title||prompt.slice(0,80)).slice(0,140),slug=safeSlug(aiReply?.slug,"ai-proj"),id=crypto.randomUUID(),now=new Date().toISOString();
+    await q("INSERT INTO projects(id,slug,name,name_ar,locale,short_description,short_description_ar,status,is_published,created_at,updated_at) VALUES(?,?,?,?,'ar',?,?,'In Progress',1,?,?)",id,slug,title,title,(aiReply?.body||title).slice(0,300),(aiReply?.body||title).slice(0,300),now,now).run();
+    actionResult={executed:"create_project",id,slug,title};
+   }else if(execute&&act==="create_skill"&&aiReply?.title){
+    const title=aiReply.title.slice(0,80),id=crypto.randomUUID();
+    await q("INSERT INTO skills(id,name,name_ar,locale,category,proficiency,sort_order,is_published) VALUES(?,?,?,'ar','AI & Engineering','advanced',99,1)",id,title,title).run();
+    actionResult={executed:"create_skill",id,title};
+   }
+   const reply=aiReply?.reply||`تمت معالجة طلبك.\n• الزوار: ${stats?.visitors||0} (${stats?.views||0} مشاهدة)\n• المشاريع: ${stats?.projects||0} · المقالات: ${stats?.articles||0} · اليوميات: ${stats?.diaries||0}`;
+   return {success:true,reply,actionResult,stats,geminiEnabled:!!env.GEMINI_API_KEY};
+  };
+  if(admin&&path==="/api/admin/ai-assistant"&&method==="POST"){
+   try{
+    const b=await json(),prompt=typeof b?.prompt==="string"?b.prompt.trim():"",execute=b?.execute!==false;
+    if(!prompt||prompt.length>4000)return fail(400,"VALIDATION_ERROR","اكتب أمراً واضحاً للمساعد (حتى 4000 حرف).");
+    return out(await runAiCommand(prompt,execute));
+   }catch(err){
+    return out({success:false,reply:"تعذر تنفيذ الإجراء بالكامل: "+(err?.message||"خطأ غير متوقع"),actionResult:null,geminiEnabled:!!env.GEMINI_API_KEY});
+   }
+  }
+  if(admin&&path==="/api/admin/ai-schedules"){
+   const loadTasks=async()=>{const r=await q("SELECT value_json FROM site_settings WHERE key='ai_scheduled_tasks' LIMIT 1").first();try{const arr=r?JSON.parse(r.value_json):[];return Array.isArray(arr)?arr:[]}catch{return[]}};
+   const saveTasks=async(tasks)=>q("INSERT INTO site_settings(key,value_json,updated_at) VALUES('ai_scheduled_tasks',?,?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at",JSON.stringify(tasks),new Date().toISOString()).run();
+   if(method==="GET")return out({data:await loadTasks()});
+   if(method==="POST"){
+    const b=await json(),tasks=await loadTasks();
+    if(b?.action==="run_all"){
+     const results=[];
+     for(const t of tasks){
+      if(!t.enabled)continue;
+      try{const res=await runAiCommand(t.prompt,true);t.lastRunAt=new Date().toISOString();t.lastResult=res.actionResult?.title||res.reply.slice(0,120);results.push({id:t.id,title:t.title,ok:true,result:t.lastResult})}catch(e){t.lastRunAt=new Date().toISOString();t.lastResult="خطأ: "+(e?.message||"");results.push({id:t.id,title:t.title,ok:false,result:t.lastResult})}
+     }
+     await saveTasks(tasks);
+     return out({success:true,ran:results.length,results,data:tasks});
+    }
+    if(b?.action==="toggle"&&b?.id){
+     const item=tasks.find(x=>x.id===b.id);if(item)item.enabled=!item.enabled;
+     await saveTasks(tasks);return out({success:true,data:tasks});
+    }
+    const title=typeof b?.title==="string"?b.title.trim().slice(0,120):"",prompt=typeof b?.prompt==="string"?b.prompt.trim().slice(0,1000):"";
+    if(!title||!prompt)return fail(400,"VALIDATION_ERROR","أدخل عنوان المهمة والأمر المطلوب.");
+    tasks.unshift({id:crypto.randomUUID(),title,prompt,cadence:"daily",enabled:true,lastRunAt:null,lastResult:null});
+    await saveTasks(tasks);return out({success:true,data:tasks},201);
+   }
+   if(method==="DELETE"){
+    const id=url.searchParams.get("id")||"";
+    const tasks=(await loadTasks()).filter(x=>x.id!==id);
+    await saveTasks(tasks);return out({success:true,data:tasks});
+   }
   }
   if(admin&&path==="/api/admin/followers"&&method==="GET"){if(!(await can("followers.read"))&&!(await can("analytics.read")))return fail(403,"FORBIDDEN","Missing followers.read permission");const rows=await q("SELECT id,COALESCE(display_name,'زائر مجهول') display_name,status,verified_at,consent_at,created_at,unsubscribed_at,CASE WHEN consent_at IS NULL THEN 1 ELSE 0 END is_guest FROM followers WHERE consent_at IS NOT NULL OR (status='active' AND consent_at IS NULL AND display_name IS NULL) ORDER BY created_at DESC LIMIT 200").all();return out({data:rows.results});}
   if(admin&&path.startsWith("/api/admin/followers/")&&method==="PATCH"){
