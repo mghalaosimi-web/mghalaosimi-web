@@ -3,7 +3,7 @@ import Link from 'next/link';
 import PhotosGalleryClient from './PhotosGalleryClient';
 import { localizedAlternates, localizedSocialMetadata } from '../../lib/seo';
 
-const site = 'https://mghalaosimi-web.vercel.app';
+const site = 'https://mghalaosimi.pages.dev';
 const photos = [
   {
     id: 'eid-portrait',
