@@ -28,7 +28,7 @@ test('indexable static HTML pages ship language, title, description, canonical, 
   assert.match(html,/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']https:\/\/mghalaosimi-web\.vercel\.app\/[^"']*["']/i,'missing official canonical: '+path);
   const links=[...html.matchAll(/<link\b[^>]*>/gi)].map(match=>match[0]);
   for(const lang of ['ar','en','x-default']){
-   assert.ok(links.some(tag=>/rel=["']alternate["']/i.test(tag)&&(tag.includes('hreflang="'+lang+'"')||tag.includes("hreflang='"+lang+"'"))&&tag.includes('https://mghalaosimi-web.vercel.app/')),'missing '+lang+' alternate: '+path);
+   assert.ok(links.some(tag=>/rel=["']alternate["']/i.test(tag)&&(tag.includes('hreflang="'+lang+'"')||tag.includes("hreflang='"+lang+"'"))&&tag.includes('https://mghalaosimi.pages.dev/')),'missing '+lang+' alternate: '+path);
   }
   assert.match(html,/<h1\b[^>]*>\s*[^<\s][\s\S]*?<\/h1>/i,'initial HTML has no readable H1: '+path);
   assert.doesNotMatch(html,/<link\b[^>]*rel=["']canonical["'][^>]*href=["'][^"']*\.html/i,'canonical contains .html: '+path);
@@ -86,7 +86,7 @@ test('internal HTML links use one clean route form and credentials replaces cert
  for(const page of siteHtml){
   const hrefs=[...page.html.matchAll(/\bhref=["']([^"']+)["']/gi)].map(match=>match[1]);
   for(const href of hrefs){
-   const local=href.startsWith('https://mghalaosimi-web.vercel.app/')?href.slice('https://mghalaosimi-web.vercel.app'.length):href;
+   const local=href.startsWith('https://mghalaosimi.pages.dev/')?href.slice('https://mghalaosimi.pages.dev'.length):href;
    if(!local.startsWith('/')||local.startsWith('//')) continue;
    const pathname=local.split(/[?#]/)[0];
    assert.ok(pathname==='/'||!pathname.endsWith('/'),'trailing slash in internal link: '+page.path+' -> '+href);
@@ -95,10 +95,10 @@ test('internal HTML links use one clean route form and credentials replaces cert
   }
  }
  const sitemap=readFileSync(join(publicRoot,'sitemap.xml'),'utf8');
- assert.ok(!sitemap.includes('https://mghalaosimi-web.vercel.app/certificates</loc>'),'redirect-only certificates landing URL must be excluded from the sitemap');
- assert.ok(sitemap.includes('https://mghalaosimi-web.vercel.app/credentials</loc>'),'credentials canonical landing URL must remain discoverable');
- assert.ok(sitemap.includes('https://mghalaosimi-web.vercel.app/credentials/cisco-01</loc>'),'canonical credential detail URLs must be present in the sitemap');
- assert.ok(!sitemap.includes('https://mghalaosimi-web.vercel.app/certificates/cisco-01</loc>'),'legacy certificate detail URLs must not be advertised when credentials is canonical');
+ assert.ok(!sitemap.includes('https://mghalaosimi.pages.dev/certificates</loc>'),'redirect-only certificates landing URL must be excluded from the sitemap');
+ assert.ok(sitemap.includes('https://mghalaosimi.pages.dev/credentials</loc>'),'credentials canonical landing URL must remain discoverable');
+ assert.ok(sitemap.includes('https://mghalaosimi.pages.dev/credentials/cisco-01</loc>'),'canonical credential detail URLs must be present in the sitemap');
+ assert.ok(!sitemap.includes('https://mghalaosimi.pages.dev/certificates/cisco-01</loc>'),'legacy certificate detail URLs must not be advertised when credentials is canonical');
 });
 test('sitemap and source HTML navigation expose no .html internal URLs',()=>{
  const sitemap=readFileSync(join(publicRoot,'sitemap.xml'),'utf8');
