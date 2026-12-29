@@ -1,4 +1,5 @@
 "use client";
+import { OFFICIAL_PORTRAIT_SRC } from '../../lib/profile-portrait';
 
 import {useEffect,useState} from "react";
 import Image from "next/image";
@@ -138,7 +139,7 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
      {shareMessage?<p className="ab2-feedback" role="status">{shareMessage}</p>:null}
     </div>
     <figure className="ab2-portrait">
-     <Image src="/profile-gallery/mghal-cultural-portrait-2026.png" alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
+     <Image src={OFFICIAL_PORTRAIT_SRC} alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
      <figcaption><b>M.GH.AL</b><span>{isEn?"SOFTWARE × SYSTEMS":"هندسة البرمجيات × الأنظمة"}</span></figcaption>
     </figure>
    </section>

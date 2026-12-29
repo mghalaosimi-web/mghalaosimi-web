@@ -18,7 +18,45 @@ const words=en?{
  count:'المتابعون بأسماء معلنة',guests:'متابعات الضيوف المجهولة',like:'إعجاب',clap:'أعجبني جداً',reactionHelp:'يسجل الزر تفاعلك على هذا المحتوى، ويمكنك إلغاء التفاعل بالضغط عليه مجدداً. الأعداد المعروضة تأتي من الخادم.',followActionHint:'هذا الزر ينشر الاسم المكتوب أعلاه فقط بعد تحديد مربع الموافقة. متابعة الضيف المجهولة لا تنشر اسمك.',unfollowHint:'إيقاف المتابعة يزيل هذا المتصفح من عدد المتابعين النشطين، ولن يظهر اسمك ضمن القائمة العامة.',saving:'جارٍ الحفظ…',savingShort:'…',saved:'تم حفظ التفاعل.',removed:'تم إلغاء التفاعل.',savedCountPending:'تم حفظ التفاعل، لكن تعذر تحديث العداد حالياً.',countUnavailable:'العدادات غير متاحة مؤقتاً.',previewDisabled:'التفاعلات معطّلة في المعاينة حتى إعداد API وقاعدة بيانات منفصلين.',followSaved:'تم حفظ متابعتك بالاسم المعلن.',unfollowSaved:'تم إيقاف متابعة M.GH.AL.',googleConnecting:'جارٍ الاتصال…',share:'مشاركة',shared:'تم نسخ الرابط أو تجهيزه للمشاركة',
  google:'المتابعة باستخدام Google',googleConnected:'تم توثيق حساب Google. بريدك الإلكتروني خاص ولن يُنشر.',googleDisabled:'تسجيل Google غير مفعّل حالياً.',error:'تعذر تنفيذ العملية. حاول مرة أخرى.',liked:'تم تحديث التفاعل.',comments:'التعليقات',noComments:'لا توجد تعليقات منشورة بعد.',commentLabel:'اكتب تعليقاً',commentPlaceholder:'شارك تعليقاً مناسباً…',commentSubmit:'إرسال التعليق',commentPending:'تم استلام تعليقك وهو بانتظار مراجعة المالك قبل النشر.',commentLoadError:'التعليقات غير متاحة مؤقتاً.',commentVisitor:'زائر'
 };
-let visitorPromise=window.__mghalVisitorPromise||null,googleEnabled=false;
+let visitorPromise=window.__mghalVisitorPromise||null,googleEnabled=false,googleConnected=false,googleName=null;
+function updateHeaderGoogleButtons(){
+ document.querySelectorAll('[data-mghal-header-google-follow]').forEach(btn=>{
+  btn.hidden=!googleEnabled;
+  if(googleConnected){
+   btn.textContent=en?(googleName?`Following (${googleName}) ✓`:'Following ✓'):(googleName?`متابع (${googleName}) ✓`:'متابع عبر Google ✓');
+   btn.dataset.connected='true';
+  }else{
+   btn.textContent=en?'Follow with Google':'تابعني عبر Google';
+   btn.dataset.connected='false';
+  }
+ });
+}
+async function syncGoogleState(){
+ try{
+  const cfg=await json('/api/public/auth/google/config');
+  googleEnabled=!!cfg.enabled;
+  if(googleEnabled&&navigator.doNotTrack!=='1'){
+   try{
+    const token=await visitor(),identity=await json('/api/public/auth/google/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorToken:token})});
+    googleConnected=!!identity.connected;
+    googleName=identity.suggestedName||null;
+   }catch{}
+  }
+ }catch{googleEnabled=false}
+ updateHeaderGoogleButtons();
+ return {googleEnabled,googleConnected};
+}
+async function startGoogleSignIn(btn,statusEl){
+ if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent=words.googleConnecting}
+ if(statusEl){statusEl.textContent=words.googleConnecting;statusEl.dataset.state='pending'}
+ try{
+  const token=await visitor(),data=await json('/api/public/auth/google/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorToken:token,returnPath:location.pathname+location.search})});
+  location.assign(data.authorizationUrl);
+ }catch(error){
+  if(statusEl){statusEl.textContent=error.message||words.error;statusEl.dataset.state='error'}
+  if(btn){btn.disabled=false;btn.setAttribute('aria-busy','false');updateHeaderGoogleButtons()}
+ }
+}
 function storedToken(){try{const value=localStorage.getItem(VISITOR_KEY);return typeof value==='string'&&value.length>=32&&value.length<=128?value:null}catch{return null}}
 async function visitor(){
  if(!visitorPromise&&window.__mghalVisitorPromise)visitorPromise=window.__mghalVisitorPromise;
@@ -65,7 +103,21 @@ function reactionWidget(type,id){
  const make=(reaction,label)=>{
   const button=document.createElement('button');button.type='button';button.className='mghal-social-btn mghal-reaction-btn mghal-reaction-'+reaction;button.dataset.reaction=reaction;button.dataset.state='idle';button.setAttribute('aria-describedby',help.id);button.setAttribute('aria-pressed','false');button.setAttribute('aria-busy','false');button.textContent=label+' · …';
   button.addEventListener('click',async()=>{
-   if(inFlight)return;inFlight=true;const wasActive=!!state[reaction];Object.values(buttons).forEach(item=>{item.disabled=true});
+   if(inFlight)return;
+   if(!googleConnected){await syncGoogleState()}
+   if(googleEnabled&&!googleConnected){
+    feedback.replaceChildren();
+    const msg=document.createElement("span");
+    msg.textContent=en?"Please follow with Google first to like and react. ":"يرجى المتابعة عبر Google أولاً لتفعيل الإعجاب والتفاعل. ";
+    const goBtn=document.createElement("button");
+    goBtn.type="button";goBtn.className="mghal-social-btn mghal-google-login";
+    goBtn.textContent=words.google;
+    goBtn.addEventListener("click",()=>startGoogleSignIn(goBtn,feedback));
+    feedback.append(msg,goBtn);
+    feedback.dataset.state="error";
+    return;
+   }
+   inFlight=true;const wasActive=!!state[reaction];Object.values(buttons).forEach(item=>{item.disabled=true});
    button.setAttribute('aria-busy','true');button.dataset.state='loading';button.textContent=label+' · '+words.savingShort;feedback.textContent=words.saving;feedback.dataset.state='pending';
    try{
     const token=await visitor(),endpoint=type==='page'?'/api/public/site-reactions':'/api/public/reactions',payload=type==='page'?{visitorToken:token,targetId:id,reaction}:{visitorToken:token,targetType:type,targetId:id,reaction},result=await json(endpoint,{method:wasActive?'DELETE':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
@@ -204,6 +256,8 @@ function HomeCompactFollowBar(){
   try{const data=await json('/api/public/followers/count'),publicTotal=Number(data.count);if(!Number.isFinite(publicTotal))return false;const target=$('.mghal-follower-counts',section);target.replaceChildren();
    const publicCount=document.createElement('span');publicCount.textContent=words.count+': '+publicTotal.toLocaleString(en?'en':'ar');target.append(publicCount);
    const guestTotal=Number(data.guestCount);if(Number.isFinite(guestTotal)){const guestCount=document.createElement('span');guestCount.textContent=words.guests+': '+guestTotal.toLocaleString(en?'en':'ar');target.append(guestCount);}
+    const visitorsTotal=Number(data.visitorsCount);if(Number.isFinite(visitorsTotal)){const vCount=document.createElement("span");vCount.textContent=(en?"Total visitors: ":"إجمالي الزوار: ")+visitorsTotal.toLocaleString(en?"en":"ar");target.append(vCount);}
+    const viewsTotal=Number(data.pageViewsCount);if(Number.isFinite(viewsTotal)){const pvCount=document.createElement("span");pvCount.textContent=(en?"Page views: ":"مشاهدات الموقع: ")+viewsTotal.toLocaleString(en?"en":"ar");target.append(pvCount);}
   }catch{return false}
   return true;
  }
@@ -232,7 +286,44 @@ async function projectDetail(){
  }catch{}
 }
 function positionHomeEngagement(){const main=$('main.home-v2'),hero=main?.querySelector('.hv-hero'),like=$('#mghal-home-like');if(!hero)return;if(like)hero.after(like)}
-function setup(){HomeCompactFollowBar();positionHomeEngagement();projectCards();projectDetail();articleDetail();const grid=$('main .grid');if(grid&&'MutationObserver'in window)new MutationObserver(()=>projectCards()).observe(grid,{childList:true,subtree:true})}
+function setupHeaderGoogleFollow(){
+ document.querySelectorAll('[data-mghal-header-google-follow]').forEach(btn=>{
+  if(btn.dataset.bound==='1')return;
+  btn.dataset.bound='1';
+  btn.addEventListener('click',()=>{
+   if(googleConnected){
+    const slot=$('#mghal-home-compact-follow-bar')||$('#mghal-contact-follow-slot');
+    if(slot)slot.scrollIntoView({behavior:'smooth'});
+    return;
+   }
+   startGoogleSignIn(btn,null);
+  });
+ });
+}
+function setupContactFollow(){
+ const slot=$('#mghal-contact-follow-slot');
+ if(!slot||slot.dataset.socialReady==='1')return;
+ slot.dataset.socialReady='1';
+ const box=document.createElement('div');box.className='mghal-follow-panel';
+ const copy=document.createElement('div');copy.className='mghal-follow-copy';
+ const eyebrow=document.createElement('p');eyebrow.className='mghal-social-eyebrow';eyebrow.textContent='M.GH.AL · GOOGLE FOLLOW';
+ const h2=document.createElement('h2');h2.textContent=en?'Follow M.GH.AL with Google':'تابعني عبر Google';
+ const p=document.createElement('p');p.className='mghal-follow-intro';p.textContent=en?'Follow with your Google account to unlock likes, reactions, and stay connected.':'تابعني بحسابك في Google لتفعيل الإعجاب والتفاعل مع المشاريع والمنشورات.';
+ const counts=document.createElement('div');counts.className='mghal-follower-counts';
+ const status=document.createElement('p');status.className='mghal-follow-status';status.setAttribute('role','status');
+ const btn=document.createElement('button');btn.type='button';btn.className='mghal-social-btn mghal-google-login';btn.textContent=words.google;
+ btn.addEventListener('click',()=>startGoogleSignIn(btn,status));
+ copy.append(eyebrow,h2,p,counts);box.append(copy,btn,status);slot.append(box);
+ syncGoogleState().then(({googleConnected:connected})=>{
+  if(connected){btn.hidden=true;status.textContent=words.googleConnected;status.dataset.state='success'}
+ });
+ json('/api/public/followers/count').then(data=>{
+  const c=Number(data.count),v=Number(data.visitorsCount);
+  if(Number.isFinite(c)){const s=document.createElement('span');s.textContent=words.count+': '+c.toLocaleString(en?'en':'ar');counts.append(s)}
+  if(Number.isFinite(v)){const s=document.createElement('span');s.textContent=(en?'Total visitors: ':'إجمالي الزوار: ')+v.toLocaleString(en?'en':'ar');counts.append(s)}
+ }).catch(()=>{});
+}
+function setup(){setupHeaderGoogleFollow();syncGoogleState();HomeCompactFollowBar();setupContactFollow();positionHomeEngagement();projectCards();projectDetail();articleDetail();const grid=$('main .grid');if(grid&&'MutationObserver'in window)new MutationObserver(()=>projectCards()).observe(grid,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 // Rebuild idempotent engagement widgets after browser back/forward cache restores or history navigation.
 window.addEventListener('pageshow',setup);

@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import CredentialDetailView, { generateCredentialDetailMetadata, getCredentialStaticParams } from '../../../credentials/CredentialDetailView';
 
-export const dynamicParams = false;
-export const revalidate = 86400;
 export function generateStaticParams() {
   return getCredentialStaticParams();
 }

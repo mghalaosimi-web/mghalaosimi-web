@@ -80,6 +80,7 @@ function ContactPageArabic() {
         </div>
       </section>
 
+      <section id="mghal-contact-follow-slot" className={styles.channelsSection} aria-label="المتابعة عبر Google" />
       <EcosystemOrganizations locale="ar" />
       <section className={styles.messageSection} id="send-message">
         <div className={styles.messageIntro}>

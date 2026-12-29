@@ -1,3 +1,4 @@
+import { OFFICIAL_PORTRAIT_SRC } from '../../lib/profile-portrait';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -13,7 +14,7 @@ import MobileBottomNav from './MobileBottomNav';
 import { siteJsonLd } from '../../lib/structured-data';
 
 const faviconIcon = '/favicon.png';
-const profilePortrait = '/profile-gallery/mghal-official-portrait-2026.png';
+const profilePortrait = OFFICIAL_PORTRAIT_SRC;
 
 export function buildRootMetadata(locale: 'ar' | 'en'): Metadata {
   const isEn = locale === 'en';
@@ -157,7 +158,7 @@ export default function PublicDocument({
           </div>
         </footer>
         <MobileBottomNav isEn={isEn} />
-        <SpeedInsights />
+        {process.env.VERCEL === '1' ? <SpeedInsights /> : null}
       </body>
     </html>
   );

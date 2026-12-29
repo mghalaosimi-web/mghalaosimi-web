@@ -108,7 +108,8 @@ html[data-mghal-theme="dark"] .mghal-reaction-like{
 .mghal-home-compact-follow .mghal-follower-counts{display:flex;flex-wrap:wrap;gap:5px}
 .mghal-home-compact-follow .mghal-follower-counts span{padding:3px 7px;border:1px solid rgba(212,175,55,.2);border-radius:999px;font-size:10px;white-space:nowrap}
 .mghal-home-compact-follow>.mghal-reactions{display:flex;flex:0 1 auto;align-items:center;gap:6px}
-.mghal-home-compact-follow>.mghal-reactions .mghal-social-help,.mghal-home-compact-follow>.mghal-reactions .mghal-reaction-feedback{display:none}
+.mghal-home-compact-follow>.mghal-reactions .mghal-social-help,.mghal-home-compact-follow>.mghal-reactions .mghal-reaction-feedback:not([data-state=error]){display:none}
+.mghal-home-compact-follow>.mghal-reactions .mghal-reaction-feedback[data-state=error]{display:flex;flex-basis:100%;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:13px}
 .mghal-home-compact-follow>.mghal-reactions .mghal-social-btn{min-height:40px;padding:7px 10px;font-size:11px}
 .mghal-home-compact-follow .mghal-follow-form{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
 .mghal-home-compact-follow .mghal-follow-form .mghal-guest-follow{min-height:40px;padding:7px 12px;border-color:#D4AF37;background:#D4AF37;color:#172B4D;font-size:11px}

@@ -3,77 +3,119 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="مركز التحكم الإداري الموحد لمنظومة M.GH.AL."><meta name="theme-color" content="#0B1220">
-<title>مركز إدارة M.GH.AL</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/design-tokens.css"><link rel="stylesheet" href="/assets/admin.css">
+<title>مركز إدارة M.GH.AL</title><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/pwa-icon-192.png"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="/assets/design-tokens.css"><link rel="stylesheet" href="/assets/admin.css">
 </head>
 <body>
 <div class="admin-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="/" aria-label="M.GH.AL">M.GH.AL <small>UNIFIED CONTROL CENTER</small></a>
-    <button id="sidebar-close" class="sidebar-close" type="button" aria-label="إغلاق القائمة">×</button>
-    <div class="sidebar-intro"><span class="side-label">مركز إدارة المنظومة</span><p>إدارة المحتوى والبيانات والتفاعل والصلاحيات من مكان واحد.</p><label class="admin-search sidebar-search"><span>بحث في الأقسام</span><input id="admin-search" type="search" placeholder="ابحث في أقسام الإدارة…" autocomplete="off"></label></div>
-    <nav id="nav" aria-label="التنقل الإداري">
-      <div class="nav-group"><span class="nav-group-title">الرئيسية</span><button class="nav-item active" data-view="dashboard"><span class="nav-icon">01</span>لوحة المعلومات</button></div>
-      <div class="nav-group"><span class="nav-group-title">الهوية والمحتوى</span>
-        <button class="nav-item" data-view="identity"><span class="nav-icon">02</span>الهوية الشخصية</button>
-        <button class="nav-item" data-view="projects"><span class="nav-icon">03</span>المشاريع</button>
-        <button class="nav-item" data-view="certificates"><span class="nav-icon">04</span>الشهادات والاعتمادات</button>
-        <button class="nav-item" data-view="articles"><span class="nav-icon">05</span>المقالات والنشر</button>
-        <button class="nav-item" data-view="diaries"><span class="nav-icon">06</span>اليوميات</button>
-        <button class="nav-item" data-view="education"><span class="nav-icon">07</span>التعليم</button>
-        <button class="nav-item" data-view="skills"><span class="nav-icon">08</span>المهارات</button>
-        <button class="nav-item" data-view="technologies"><span class="nav-icon">09</span>التقنيات</button>
-        <button class="nav-item" data-view="achievements"><span class="nav-icon">10</span>الإنجازات</button>
+  <header class="exec-header">
+    <div class="exec-header-inner">
+      <a class="brand" href="/" aria-label="M.GH.AL">
+        <span class="brand-mark">M</span>
+        <span>M.GH.AL<small>UNIFIED CONTROL CENTER</small></span>
+      </a>
+
+      <nav class="exec-workspaces" id="workspace-tabs" aria-label="مساحات الإدارة الرئيسية">
+        <button class="ws-tab active" data-ws="overview" type="button">لوحة الإدارة</button>
+        <button class="ws-tab" data-ws="profile" type="button">الملف والسيرة</button>
+        <button class="ws-tab" data-ws="engineering" type="button">المشاريع</button>
+        <button class="ws-tab" data-ws="research" type="button">الشهادات والأبحاث</button>
+        <button class="ws-tab" data-ws="pages" type="button">المحتوى والوسائط</button>
+        <button class="ws-tab" data-ws="publishing" type="button">النشر والتواصل</button>
+        <button class="ws-tab ws-tab-sys" data-ws="system" type="button">النظام والتحليلات</button>
+        <button class="ws-tab" data-ws="ai" type="button">المساعد الذكي ✦</button>
+      </nav>
+
+      <div class="exec-tools">
+        <label class="admin-search"><span class="sr-only">بحث في الأقسام</span><input id="admin-search" type="search" placeholder="ابحث في لوحة التحكم…" autocomplete="off"></label>
+        <button id="admin-theme-toggle" class="icon-pill" type="button" aria-label="تبديل المظهر">☀ / ☾</button>
+        <button id="admin-lang-toggle" class="icon-pill" type="button" aria-label="تبديل اللغة">EN</button>
+        <div class="user-chip">
+          <img src="/profile-gallery/mghal-official-portrait-2026.png" alt="محمد غالب العصيمي" width="34" height="34">
+          <div><strong>محمد غالب العصيمي</strong><small id="api-status">متصل</small></div>
+        </div>
+        <button id="logout" class="btn btn-gold-outline hidden" type="button">خروج</button>
       </div>
-      <div class="nav-group"><span class="nav-group-title">المساحات المتخصصة</span><button class="nav-item" data-view="workspace"><span class="nav-icon">20</span>مساحات الإدارة المتخصصة</button></div>
-      <div class="nav-group"><span class="nav-group-title">المنظمات والمؤسسات</span>
-        <button class="nav-item" data-view="organizations"><span class="nav-icon">21</span>المنظمات</button>
-        <button class="nav-item" data-view="organization_repositories"><span class="nav-icon">22</span>مستودعات المنظمات</button>
-        <button class="nav-item" data-view="institutions"><span class="nav-icon">23</span>المؤسسات التعليمية</button>
-        <button class="nav-item" data-view="institution_people"><span class="nav-icon">24</span>الأشخاص المرتبطون بالمؤسسات</button>
-        <button class="nav-item" data-view="institution_repositories"><span class="nav-icon">25</span>مستودعات المؤسسات</button>
+    </div>
+
+    <div class="exec-subbar">
+      <nav id="nav" class="exec-subnav" aria-label="أقسام المساحة">
+        <button class="nav-item active" data-ws="overview" data-view="dashboard" data-group="نظرة عامة">نظرة عامة</button>
+        <button class="nav-item" data-ws="profile" data-view="identity" data-group="الملف والسيرة">الهوية الشخصية</button>
+        <button class="nav-item" data-ws="profile" data-view="education" data-group="الملف والسيرة">التعليم</button>
+        <button class="nav-item" data-ws="profile" data-view="skills" data-group="الملف والسيرة">المهارات</button>
+        <button class="nav-item" data-ws="profile" data-view="resume_sections" data-group="الملف والسيرة">السيرة الذاتية</button>
+        <button class="nav-item" data-ws="profile" data-view="profile_links" data-group="الملف والسيرة">الروابط المهنية</button>
+        <button class="nav-item" data-ws="profile" data-view="learning_progress" data-group="الملف والسيرة">التقدم التعليمي</button>
+
+        <button class="nav-item" data-ws="engineering" data-view="projects" data-group="المشاريع">المشاريع</button>
+        <button class="nav-item" data-ws="engineering" data-view="technologies" data-group="المشاريع">التقنيات</button>
+        <button class="nav-item" data-ws="engineering" data-view="organizations" data-group="المشاريع">المنظمات</button>
+        <button class="nav-item" data-ws="engineering" data-view="organization_repositories" data-group="المشاريع">مستودعات المنظمات</button>
+
+        <button class="nav-item" data-ws="research" data-view="certificates" data-group="الشهادات والأبحاث">الشهادات والاعتمادات</button>
+        <button class="nav-item" data-ws="research" data-view="achievements" data-group="الشهادات والأبحاث">الإنجازات</button>
+        <button class="nav-item" data-ws="research" data-view="institutions" data-group="الشهادات والأبحاث">المؤسسات التعليمية</button>
+        <button class="nav-item" data-ws="research" data-view="institution_people" data-group="الشهادات والأبحاث">أشخاص المؤسسات</button>
+        <button class="nav-item" data-ws="research" data-view="institution_repositories" data-group="الشهادات والأبحاث">مستودعات المؤسسات</button>
+        <button class="nav-item" data-ws="research" data-view="credly_skill_wallet" data-group="الشهادات والأبحاث">مهارات Credly</button>
+
+        <button class="nav-item" data-ws="pages" data-view="articles" data-group="المحتوى والوسائط">المقالات</button>
+        <button class="nav-item" data-ws="pages" data-view="diaries" data-group="المحتوى والوسائط">اليوميات</button>
+        <button class="nav-item" data-ws="pages" data-view="media" data-group="المحتوى والوسائط">مكتبة الوسائط</button>
+        <button class="nav-item" data-ws="pages" data-view="workspace" data-group="المحتوى والوسائط">مساحات متخصصة</button>
+
+        <button class="nav-item" data-ws="publishing" data-view="seo" data-group="النشر والتواصل">الفهرسة وSEO</button>
+        <button class="nav-item" data-ws="publishing" data-view="followers" data-group="النشر والتواصل">المتابعون</button>
+        <button class="nav-item" data-ws="publishing" data-view="comments" data-group="النشر والتواصل">التعليقات</button>
+        <a class="nav-item" data-ws="publishing" href="/messages/">رسائل التواصل</a>
+
+        <button class="nav-item" data-ws="system" data-view="analytics" data-group="النظام">التحليلات والزوار</button>
+        <button class="nav-item" data-ws="system" data-view="audit" data-group="النظام">سجل التدقيق</button>
+        <button class="nav-item" data-ws="system" data-view="users" data-group="النظام">حسابات الإدارة</button>
+        <button class="nav-item" data-ws="system" data-view="access" data-group="النظام">الأدوار والصلاحيات</button>
+        <button class="nav-item" data-ws="ai" data-view="ai_assistant" data-group="المساعد الذكي">المساعد التنفيذي</button>
+      </nav>
+      <div class="subbar-meta">
+        <span id="admin-breadcrumb" class="eyebrow">M.GH.AL / نظرة عامة / لوحة المعلومات</span>
+        <h1 id="page-title" class="sr-only">لوحة المعلومات</h1>
+        <button id="refresh-view" class="btn btn-light btn-sm" type="button">تحديث</button>
       </div>
-      <div class="nav-group"><span class="nav-group-title">السيرة والمسارات التعليمية</span>
-        <button class="nav-item" data-view="resume_sections"><span class="nav-icon">26</span>أقسام السيرة الذاتية</button>
-        <button class="nav-item" data-view="profile_links"><span class="nav-icon">27</span>روابط الملف الشخصي</button>
-        <button class="nav-item" data-view="learning_progress"><span class="nav-icon">28</span>التقدم التعليمي</button>
-        <button class="nav-item" data-view="credly_skill_wallet"><span class="nav-icon">29</span>مهارات Credly</button>
-      </div>
-      <div class="nav-group"><span class="nav-group-title">المجتمع والتواصل</span>
-        <button class="nav-item" data-view="followers"><span class="nav-icon">11</span>المتابعون</button>
-        <button class="nav-item" data-view="comments"><span class="nav-icon">12</span>إدارة التعليقات</button>
-        <a class="nav-item" href="/messages/"><span class="nav-icon">13</span>رسائل التواصل</a>
-      </div>
-      <div class="nav-group"><span class="nav-group-title">الملفات والحوكمة</span>
-        <button class="nav-item" data-view="media"><span class="nav-icon">14</span>مكتبة الوسائط</button>
-        <button class="nav-item" data-view="users"><span class="nav-icon">15</span>حسابات الإدارة</button>
-        <button class="nav-item" data-view="access"><span class="nav-icon">16</span>الأدوار والصلاحيات</button>
-        <button class="nav-item" data-view="audit"><span class="nav-icon">17</span>سجل التدقيق</button>
-        <button class="nav-item" data-view="analytics"><span class="nav-icon">18</span>التحليلات</button><button class="nav-item" data-view="seo"><span class="nav-icon">19</span>الفهرسة وSEO</button>
-      </div>
-    </nav>
-    <div class="sidebar-foot"><span class="status-dot"></span><span>حالة اتصال API</span><strong id="api-status">جارٍ الفحص</strong><a href="/" target="_blank" rel="noopener">عرض الموقع ↗</a><button id="logout" class="btn btn-light hidden" type="button">تسجيل الخروج</button></div>
-  </aside>
+    </div>
+  </header>
+
   <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
   <main id="main-content" class="main">
-    <header class="topbar">
-      <div class="page-heading"><span class="eyebrow">M.GH.AL / CENTRAL ADMINISTRATION</span><h1 id="page-title">لوحة المعلومات</h1></div>
-      <div class="top-actions">
-        <button id="refresh-view" class="btn btn-light refresh-btn" type="button" aria-label="تحديث القسم الحالي">تحديث البيانات</button>
-      </div>
-    </header>
-    <button id="menu" class="icon-btn menu-toggle" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
     <section id="auth-panel" class="auth-wrap">
       <div class="auth-card">
         <div class="auth-mark">M.GH.AL</div><span class="eyebrow">SECURE OWNER ACCESS</span><h2 id="auth-title">تسجيل دخول الإدارة</h2><p id="auth-copy">استخدم حساب الإدارة المعتمد للوصول إلى مركز التحكم الموحد.</p>
-        <form id="login-form"><label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required minlength="12"></label><button class="btn btn-primary" type="submit">دخول آمن</button></form>
-        <form id="bootstrap-rotate-form" class="hidden"><label>رمز التهيئة الجديد الذي أعددته في إعدادات Vercel<input name="token" type="password" autocomplete="off" required minlength="32"></label><p class="api-state">أدخل الرمز الذي حفظته كسر Worker باسم OWNER_BOOTSTRAP_TOKEN. لا ترسله في المحادثة أو عبر رابط.</p><button class="btn btn-primary" type="submit">تدوير الرمز وتجهيز التهيئة</button></form>
-        <form id="bootstrap-form" class="hidden"><label>رمز التهيئة لمرة واحدة<input name="token" type="password" autocomplete="off" required></label><label>اسم مالك المنصة<input name="displayName" required maxlength="120"></label><label>البريد الإلكتروني<input name="email" type="email" required maxlength="254"></label><label>كلمة مرور (12 حرفاً على الأقل)<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button class="btn btn-primary" type="submit">إنشاء حساب المالك</button></form>
+        <form id="login-form">
+          <button id="google-admin-login" class="btn btn-google-hero" type="button">المتابعة باستخدام Google (للمالك)</button>
+          <div class="auth-divider"><span>أو عبر البريد الإلكتروني</span></div>
+          <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+          <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required minlength="12"></label>
+          <button class="btn btn-primary" type="submit">دخول آمن</button>
+          <button id="forgot-password-btn" class="auth-link-btn" type="button">نسيت كلمة المرور؟</button>
+        </form>
+        <form id="reset-password-form" class="hidden"><label>البريد الإلكتروني<input name="email" type="email" required maxlength="254"></label><label>رمز التحقق المرسل للبريد<input name="token" type="text" autocomplete="off" required minlength="16"></label><label>كلمة المرور الجديدة (12 حرفاً على الأقل)<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button class="btn btn-primary" type="submit">تعيين كلمة المرور</button><button id="back-to-login-btn" class="btn btn-light" type="button">العودة لتسجيل الدخول</button></form>
+        <form id="bootstrap-rotate-form" class="hidden"><label>رمز التهيئة<input name="token" type="password" autocomplete="off" required minlength="32"></label><button class="btn btn-primary" type="submit">تدوير الرمز</button></form>
+        <form id="bootstrap-form" class="hidden"><label>رمز التهيئة<input name="token" type="password" autocomplete="off" required></label><label>اسم مالك المنصة<input name="displayName" required maxlength="120"></label><label>البريد الإلكتروني<input name="email" type="email" required maxlength="254"></label><label>كلمة مرور<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button class="btn btn-primary" type="submit">إنشاء حساب المالك</button></form>
         <div id="auth-message" class="message" role="status"></div>
       </div>
     </section>
-    <section id="app-panel" class="content hidden"><div id="notice" class="notice hidden" role="status"></div><div id="view"></div></section>
+
+    <section id="app-panel" class="content hidden">
+      <div id="notice" class="notice hidden" role="status"></div>
+      <div id="view"></div>
+    </section>
   </main>
+
+  <footer class="exec-footer">
+    <span>M.GH.AL © 2026</span>
+    <span>مركز التحكم الموحد — محمد غالب العصيمي</span>
+    <a href="/" target="_blank" rel="noopener">عرض الموقع العام ↗</a>
+  </footer>
 </div>
+
 <dialog id="editor"><form method="dialog" class="editor-card" id="editor-form"><div class="editor-head"><div><span class="eyebrow">CONTENT WORKSPACE</span><h2 id="editor-title">تحرير سجل</h2></div><button class="icon-btn" value="cancel" aria-label="إغلاق">×</button></div><div id="editor-fields" class="form-grid"></div><div class="editor-actions"><button class="btn btn-light" value="cancel">إلغاء</button><button class="btn btn-primary" id="save-record" value="default">حفظ التغييرات</button></div><p id="editor-message" class="message" role="status"></p></form></dialog>
 <script src="/assets/admin-media.js" defer></script>
 <script src="/assets/admin-workspace.js" defer></script>
