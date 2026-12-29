@@ -31,7 +31,7 @@ export function buildRootMetadata(locale: 'ar' | 'en'): Metadata {
     : 'الملف الشخصي الرسمي لمحمد غالب ناصر العصيمي — Full-Stack Developer | Software Engineer | IT Student';
 
   return {
-    metadataBase: new URL('https://mghalaosimi-web.vercel.app'),
+    metadataBase: new URL('https://mghalaosimi.pages.dev'),
     title: { default: titleDefault, template: '%s | M.GH.AL' },
     description,
     applicationName: 'M.GH.AL',
@@ -78,12 +78,12 @@ export function buildRootMetadata(locale: 'ar' | 'en'): Metadata {
       'Yemen',
       'اليمن',
     ],
-    authors: [{ name: 'Mohammed Ghaleb Alaosimi', url: 'https://mghalaosimi-web.vercel.app' }],
+    authors: [{ name: 'Mohammed Ghaleb Alaosimi', url: 'https://mghalaosimi.pages.dev' }],
     alternates: { canonical: isEn ? '/en' : '/' },
     openGraph: {
       type: 'profile',
       locale: isEn ? 'en_US' : 'ar_YE',
-      url: isEn ? 'https://mghalaosimi-web.vercel.app/en' : 'https://mghalaosimi-web.vercel.app',
+      url: isEn ? 'https://mghalaosimi.pages.dev/en' : 'https://mghalaosimi.pages.dev',
       siteName: 'M.GH.AL',
       title: ogTitle,
       description: ogDescription,
