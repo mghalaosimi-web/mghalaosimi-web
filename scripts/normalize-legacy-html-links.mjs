@@ -23,7 +23,8 @@ function cleanUrl(value){
   if(typeof value!=='string') return value;
   let url;
   try{
-    if(value.startsWith(origin)||value.startsWith(legacyOrigin)) url=new URL(value);
+    if(value.startsWith(origin)) url=new URL(value);
+  else if(value.startsWith(legacyOrigin)) url=new URL(origin+value.slice(legacyOrigin.length));
     else if(value.startsWith('/')) url=new URL(value,origin);
     else return value;
   }catch{return value;}
@@ -37,7 +38,7 @@ function cleanUrl(value){
   if(pathname==='/certificates') pathname='/credentials';
   if(pathname==='/en/certificates') pathname='/en/credentials';
   url.pathname=pathname;
-  return value.startsWith(origin)?url.toString():url.pathname+url.search+url.hash;
+  return value.startsWith(origin)||value.startsWith(legacyOrigin)?url.toString():url.pathname+url.search+url.hash;
 }
 
 function routeForFile(file){
