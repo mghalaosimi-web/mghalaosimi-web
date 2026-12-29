@@ -1,4 +1,4 @@
-const siteUrl='https://mghalaosimi-web.vercel.app';
+const siteUrl='https://mghalaosimi.pages.dev';
 const personId=siteUrl+'/#person';
 
 const person={
