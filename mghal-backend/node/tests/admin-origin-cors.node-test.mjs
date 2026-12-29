@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import apiHandler from '../../api-handler.mjs';
 
-const publicOrigin = 'https://mghalaosimi-web.vercel.app';
+const publicOrigin = 'https://mghalaosimi.pages.dev';
 const adminOrigin = 'https://mghal-admin.m-gh-alaosimi.workers.dev';
 
 function request(method, origin) {
-  return new Request('https://mghalaosimi-web.vercel.app/api/admin/dashboard', {
+  return new Request('https://mghalaosimi.pages.dev/api/admin/dashboard', {
     method,
     headers: {
       Origin: origin,

@@ -20,8 +20,8 @@ test("same-origin API requests proxy to the fixed HTTPS origin and strip browser
 
   assert.equal(response.status, 200);
   assert.equal(await response.text(), "upstream-ok");
-  assert.equal(upstreamRequest.url, "https://mghalaosimi-web.vercel.app/api/admin/projects?limit=10");
-  assert.equal(upstreamRequest.headers.get("origin"), "https://mghalaosimi-web.vercel.app");
+  assert.equal(upstreamRequest.url, "https://mghalaosimi.pages.dev/api/admin/projects?limit=10");
+  assert.equal(upstreamRequest.headers.get("origin"), "https://mghalaosimi.pages.dev");
   assert.equal(upstreamRequest.headers.has("cookie"), false);
   assert.equal(upstreamRequest.headers.has("cookie2"), false);
   assert.equal(upstreamRequest.redirect, "manual");

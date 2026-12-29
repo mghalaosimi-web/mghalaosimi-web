@@ -35,7 +35,7 @@ test("Google identity merge avoids SQLite-only UPDATE OR IGNORE syntax", () => {
 
 
 test("OAuth return paths reject backslash and cross-origin redirect forms", () => {
-  const origin = "https://mghalaosimi-web.vercel.app";
+  const origin = "https://mghalaosimi.pages.dev";
   assert.equal(safeIdentityReturnPath(origin, "/projects?lang=ar#top"), "/projects?lang=ar#top");
   assert.equal(safeIdentityReturnPath(origin, "//attacker.example/path"), "/");
   assert.equal(safeIdentityReturnPath(origin, "/\\attacker.example/path"), "/");

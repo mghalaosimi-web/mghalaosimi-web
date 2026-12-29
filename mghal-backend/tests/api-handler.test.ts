@@ -345,9 +345,9 @@ function idempotentReactionDb() {
 
 describe("Vercel API handler security contract", () => {
   it("allows the official Vercel origin on preflight", async () => {
-    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/dashboard", { method: "OPTIONS", headers: { Origin: "https://mghalaosimi-web.vercel.app" } }), {} as never);
+    const response = await apiHandler.fetch(new Request("https://api.example.test/api/admin/dashboard", { method: "OPTIONS", headers: { Origin: "https://mghalaosimi.pages.dev" } }), {} as never);
     expect(response.status).toBe(204);
-    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://mghalaosimi-web.vercel.app");
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://mghalaosimi.pages.dev");
     expect(response.headers.get("Access-Control-Allow-Headers")).toContain("X-Visitor-Token");
   });
 
