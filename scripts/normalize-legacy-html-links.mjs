@@ -2,7 +2,8 @@ import {readdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join,relative,sep} from 'node:path';
 
 const root=process.cwd();
-const origin='https://mghalaosimi-web.vercel.app';
+const origin='https://mghalaosimi.pages.dev';
+const legacyOrigin='https://mghalaosimi-web.vercel.app';
 const legacyPages=['achievements','education','knowledge','resume','showcase','posts'];
 const legacyProjects=['waynah','yemen-ai','mghal-content-os','manar-schedule-system','ciphersphere','focusflow','mghal-official-website','almanar-schedule-system'];
 const ignored=new Set(['.git','node_modules','.next','.vercel','coverage','artifacts','mghal-backend']);
@@ -22,7 +23,7 @@ function cleanUrl(value){
   if(typeof value!=='string') return value;
   let url;
   try{
-    if(value.startsWith(origin)) url=new URL(value);
+    if(value.startsWith(origin)||value.startsWith(legacyOrigin)) url=new URL(value);
     else if(value.startsWith('/')) url=new URL(value,origin);
     else return value;
   }catch{return value;}
