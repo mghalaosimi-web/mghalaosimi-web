@@ -18,7 +18,7 @@ for(const marker of [
   "mainEntity:{'@id':personId}","sameAs:[","knowsAbout:[","'@id':personId","publisher:{'@id':personId}"
 ]) assert.ok(schema.includes(marker),'Missing or incorrect structured-data field: '+marker);
 
-assert.ok(schema.includes("const siteUrl='https://mghalaosimi-web.vercel.app'")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
+assert.ok(schema.includes("const siteUrl='https://mghalaosimi.pages.dev'")&&schema.includes("const personId=siteUrl+'/#person'"),'Person @id must be built from the canonical site origin.');
 assert.ok(schema.includes("locale==='en'?'/en/about':'/about'"),'Localized ProfilePage JSON-LD must point to the About route for each language.');
 assert.ok(schema.includes("name:'محمد غالب ناصر العصيمي'"),'The canonical Person name must be the complete Arabic identity.');
 assert.ok(schema.includes("image:siteUrl+'/profile-gallery/mghal-official-portrait-2026.png'"),'Person schema must point to the newly approved official profile portrait.');

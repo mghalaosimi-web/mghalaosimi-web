@@ -25,32 +25,32 @@ test('indexable static HTML pages ship language, title, description, canonical, 
   assert.match(html,/<html\b[^>]*\blang=["'](?:ar|en)["']/i,'missing document language: '+path);
   assert.match(html,/<title>\s*[^<]+\s*<\/title>/i,'missing unique title: '+path);
   assert.match(html,/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']{30,}["']/i,'missing useful meta description: '+path);
-  assert.match(html,/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']https:\/\/mghalaosimi-web\.vercel\.app\/[^"']*["']/i,'missing official canonical: '+path);
+  assert.match(html,/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']https:\/\/mghalaosimi\.pages\.dev\/[^"']*["']/i,'missing official canonical: '+path);
   const links=[...html.matchAll(/<link\b[^>]*>/gi)].map(match=>match[0]);
   for(const lang of ['ar','en','x-default']){
    assert.ok(links.some(tag=>/rel=["']alternate["']/i.test(tag)&&(tag.includes('hreflang="'+lang+'"')||tag.includes("hreflang='"+lang+"'"))&&tag.includes('https://mghalaosimi.pages.dev/')),'missing '+lang+' alternate: '+path);
   }
   assert.match(html,/<h1\b[^>]*>\s*[^<\s][\s\S]*?<\/h1>/i,'initial HTML has no readable H1: '+path);
   assert.doesNotMatch(html,/<link\b[^>]*rel=["']canonical["'][^>]*href=["'][^"']*\.html/i,'canonical contains .html: '+path);
-  assert.doesNotMatch(html,/\bhref=["'](?:https:\/\/mghalaosimi-web\.vercel\.app)?\/[^"']*\.html(?:[?#][^"']*)?["']/i,'internal link contains .html: '+path);
+  assert.doesNotMatch(html,/\bhref=["'](?:https:\/\/mghalaosimi\.pages\.dev)?\/[^"']*\.html(?:[?#][^"']*)?["']/i,'internal link contains .html: '+path);
  }
 });
 test('Next.js permanently redirects HTML file URLs and rewrites clean legacy page routes',()=>{
  const config=readFileSync(join(root,'next.config.ts'),'utf8');
  const vercel=JSON.parse(readFileSync(join(root,'vercel.json'),'utf8'));
  for(const source of ['/index.html','/en/index.html','/:path*/index.html','/certificates.html','/en/certificates.html']){
-  const redirect=vercel.redirects.find(item=>item.source===source);
+  const redirect=vercel.redirects.find(item=>!item.has&&item.source===source);
   assert.ok(redirect,'missing redirect: '+source);
   assert.equal(redirect.statusCode,301,'redirect must be HTTP 301: '+source);
  }
- const htmlRedirect=vercel.redirects.find(item=>item.source.includes('google677712d2f2c9457a')&&item.source.endsWith('.html'));
+ const htmlRedirect=vercel.redirects.find(item=>!item.has&&item.source.includes('google677712d2f2c9457a')&&item.source.endsWith('.html'));
  assert.ok(htmlRedirect,'missing generic .html redirect with Google verification exception');
  assert.equal(htmlRedirect.destination,'/:path');
  assert.equal(htmlRedirect.statusCode,301);
  assert.match(htmlRedirect.source,/google677712d2f2c9457a.*html/,'Google verification filename must be excluded from the generic redirect');
  assert.ok(!('cleanUrls' in vercel),'do not use Vercel cleanUrls because it emits 308');
  for(const [source,destination] of [['/profile','/'],['/profile.html','/'],['/en/profile','/en'],['/en/profile.html','/en']]){
-  const redirect=vercel.redirects.find(item=>item.source===source);
+  const redirect=vercel.redirects.find(item=>!item.has&&item.source===source);
   assert.ok(redirect,'missing legacy profile redirect: '+source);
   assert.equal(redirect.destination,destination,'wrong destination for '+source);
   assert.equal(redirect.statusCode,301,'profile retirement must use HTTP 301: '+source);
@@ -77,7 +77,7 @@ test('all internal canonical URLs are slashless except the Arabic root homepage'
  for(const page of siteHtml){
   const tag=page.html.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*>/i)?.[0]??'';
   const href=tag.match(/href=["']([^"']+)["']/i)?.[1]??'';
-  const pathname=href.replace(/^https:\/\/mghalaosimi-web\.vercel\.app/,'');
+  const pathname=href.replace(/^https:\/\/mghalaosimi\.pages\.dev/,'');
   assert.ok(pathname==='/'||!pathname.endsWith('/'),'trailing slash in canonical: '+page.path+' -> '+href);
   assert.ok(!pathname.endsWith('.html'),'legacy extension in canonical: '+page.path);
  }

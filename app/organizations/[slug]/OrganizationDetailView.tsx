@@ -74,7 +74,7 @@ export default async function OrganizationDetailView({
             <a className="org-action org-action-primary" href={organization.github} target="_blank" rel="noopener noreferrer">
               GitHub Organization <ExternalLink size={14} />
             </a>
-            <a className="org-action org-action-quiet" href="https://mghalaosimi-web.vercel.app" target="_blank" rel="noopener noreferrer">
+            <a className="org-action org-action-quiet" href="https://mghalaosimi.pages.dev" target="_blank" rel="noopener noreferrer">
               <Globe2 size={14} />{isEn ? 'Official website' : 'الموقع الرسمي'} <ExternalLink size={12} />
             </a>
             <a className="org-action org-action-quiet" href={'mailto:' + organization.email}>

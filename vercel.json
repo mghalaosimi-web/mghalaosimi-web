@@ -2,6 +2,192 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/profile",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile.html",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/profile",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/profile.html",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/certificates",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/credentials",
+      "statusCode": 301
+    },
+    {
+      "source": "/certificates.html",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/credentials",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/certificates",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/credentials",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/certificates.html",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/credentials",
+      "statusCode": 301
+    },
+    {
+      "source": "/certificates/:slug",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/credentials/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/certificates/:slug",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/credentials/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/al-manar-university-schedule-system",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/projects/academicos",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/al-manar-university-schedule-system",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/projects/academicos",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/almanar-schedule-system",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/projects/academicos",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/almanar-schedule-system",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/projects/academicos",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/manar-schedule-system",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/projects/academicos",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/manar-schedule-system",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/projects/academicos",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/abdulmalik-erp",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/projects/fixtrack",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/abdulmalik-erp",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/projects/fixtrack",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/academic-os2",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/projects/campusos",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/academic-os2",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/projects/campusos",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/ramzei-erp",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/projects",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/ramzei-erp",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/projects",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/cryptolab-x",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/projects",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/cryptolab-x",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en/projects",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/mghal-official-website",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/mghal-official-website",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/index.html",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*/index.html",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!google677712d2f2c9457a\\.html$).*)\\.html",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "mghalaosimi-web.vercel.app" }],
+      "destination": "https://mghalaosimi.pages.dev/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/skills.html",
       "destination": "/skills",
       "statusCode": 301

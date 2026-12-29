@@ -24,7 +24,7 @@
 
 ## 🌐 Official Website | الموقع الرسمي
 
-[https://mghalaosimi-web.vercel.app](https://mghalaosimi-web.vercel.app) — the Arabic and English portfolio, project catalog, and credential record.
+[https://mghalaosimi.pages.dev](https://mghalaosimi.pages.dev) — the Arabic and English portfolio, project catalog, and credential record (backup: [mghalaosimi-web.vercel.app](https://mghalaosimi-web.vercel.app)).
 
 ---
 

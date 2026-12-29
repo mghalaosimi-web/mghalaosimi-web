@@ -149,7 +149,7 @@ export default async function ProjectDetailView({
         research?.limitationsAr || 'تحتاج جاهزية الإنتاج والتوفر التشغيلي والوضع الأمني إلى تحقق مستقل متى لم تتوفر أدلة صريحة عليها.',
       ];
 
-  const siteUrl = 'https://mghalaosimi-web.vercel.app';
+  const siteUrl = 'https://mghalaosimi.pages.dev';
   const projectPath = prefix + '/projects/' + p.slug;
   const projectUrl = siteUrl + projectPath;
   const homeUrl = siteUrl + (en ? '/en' : '/');

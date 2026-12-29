@@ -157,7 +157,7 @@ export default function PublicDocument({
           </div>
         </footer>
         <MobileBottomNav isEn={isEn} />
-        <SpeedInsights />
+        {process.env.VERCEL === '1' ? <SpeedInsights /> : null}
       </body>
     </html>
   );

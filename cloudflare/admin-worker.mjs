@@ -18,7 +18,7 @@ function responseWithSecurityHeaders(response) {
   });
 }
 
-const DEFAULT_API_ORIGIN = "https://mghalaosimi-web.vercel.app";
+const DEFAULT_API_ORIGIN = "https://mghalaosimi.pages.dev";
 
 function resolveApiOrigin(value) {
   if (typeof value !== "string" || !value.trim()) return null;

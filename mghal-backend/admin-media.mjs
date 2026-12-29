@@ -127,7 +127,7 @@ export async function handleAdminMedia({ path, method, request, current, can, q,
       replacesMediaId = latest.media_id;
     }
     const checksum = await sha256(bytes);
-    const siteUrl = (env.PUBLIC_SITE_URL || (env.VERCEL_ENV === "preview" && env.VERCEL_URL ? "https://" + env.VERCEL_URL : "https://mghalaosimi-web.vercel.app")).replace(/\/+$/, "");
+    const siteUrl = (env.PUBLIC_SITE_URL || (env.VERCEL_ENV === "preview" && env.VERCEL_URL ? "https://" + env.VERCEL_URL : "https://mghalaosimi.pages.dev")).replace(/\/+$/, "");
     const publicUrl = detectedType.startsWith("image/") ? siteUrl + "/api/public/media/" + id : null;
     const metadata = {
       sha256: checksum, detected_mime_type: detectedType, source_url: sourceUrl,
