@@ -3,7 +3,7 @@ import CredentialDetail from './CredentialDetail';
 import { certificatePageEntries, getCertificatePageEntry } from '../../lib/certificate-pages-data';
 import { localizedAlternates } from '../../lib/seo';
 
-const siteUrl = 'https://mghalaosimi-web.vercel.app';
+const siteUrl = 'https://mghalaosimi.pages.dev';
 
 export function getCredentialStaticParams() {
   return certificatePageEntries.map(({ slug }) => ({ slug }));
