@@ -362,12 +362,48 @@ Every project entry links to its public repository; the README in each repositor
   <sub>Building software with purpose, precision, and continuous learning.</sub>
 </p>
 
+---
+
+## 🚀 Engineering & Platform Upgrade Report | تقرير التطوير والترحيل السحابي الشامل
+
+توثيق تفصيلي لما تم إنجازه في منظومة **M.GH.AL** خلال مرحلة الترحيل السحابي، وإعادة تصميم لوحة الإدارة، وتكامل الذكاء الاصطناعي، وترقية تجربة المستخدم:
+
+### 1. البنية التحتية والنشر السحابي (Cloudflare Pages & Neon PostgreSQL)
+- **النشر على Cloudflare Pages:** ترحيل وتشغيل التطبيق الكامل على النطاق المختصر [`https://mghalaosimi.pages.dev`](https://mghalaosimi.pages.dev) عبر `@opennextjs/cloudflare` و`wrangler` مع تفعيل `nodejs_compat` و`global_fetch_strictly_public` وتكوين `_routes.json` لتقديم الأصول الثابتة مباشرة من CDN.
+- **النسخة الاحتياطية:** الإبقاء على فرع `main` كمرجع متوافق مع Vercel، وربط قاعدة بيانات **Neon PostgreSQL** عبر [`lib/mghal-api-runtime.mjs`](lib/mghal-api-runtime.mjs) مع التحقق من صحة الاتصال (`/api/health` -> `HTTP 200`).
+- **مسارات الشهادات:** معالجة الصفحات التفصيلية للشهادات والاعتمادات (`/credentials/[slug]` و`/certificates/[slug]`) لإزالة أخطاء `404`.
+
+### 2. الواجهة العامة وتجربة المستخدم (Public UI & 17-Route Verification)
+- **واجهة البداية والهوية البصرية:** استعادة تصميم قسم `Hero` في الصفحة الرئيسية باللغتين العربية والإنجليزية، وتوحيد الصورة الرسمية المعتمدة (`mghal-official-portrait-2026.png`) عبر [`lib/profile-portrait.ts`](lib/profile-portrait.ts)، وتحسين عرض صفحة نبذة عني (`/about`).
+- **السيرة الذاتية الديناميكية (`/cv` و`/en/cv`):** إصلاح [`app/cv/CvExperience.tsx`](app/cv/CvExperience.tsx) لتطبيع استجابة `/api/public/cv` من قاعدة البيانات (الملف الشخصي، التعليم، المهارات، المشاريع، الشهادات، والأقسام) وضمان عملها بسلاسة على الكمبيوتر والجوال (`HTTP 200`).
+- **التحقق الشامل:** فحص **17 مساراً** عبر المتصفح والتأكد من استقرارها وخلوها من أخطاء العرض والتمرير الأفقي.
+
+### 3. المتابعة عبر Google وإحصائيات الزوار (Google Follow & Analytics)
+- **بوابة المتابعة:** إضافة زر المتابعة عبر **Google OAuth 2.0** في رأس الموقع (`SiteHeader`) وصفحة التواصل (`contact`).
+- **ربط التفاعل:** ربط الإعجابات والتصفيق في [`public/assets/social-engagement.js`](public/assets/social-engagement.js) بالتحقق من المتابعة عبر Google، وعرض إحصائيات الزوار والمشاهدات الحية عبر `/api/public/followers/count`.
+
+### 4. لوحة الإدارة التنفيذية الموحدة (`https://mghalaosimi.pages.dev/admin/`)
+- **تصميم Topbar-Only فاخر:** إعادة تصميم [`public/admin/index.html`](public/admin/index.html) و[`public/assets/admin.css`](public/assets/admin.css) و[`public/assets/admin.js`](public/assets/admin.js) بدون شريط جانبي، مع شريط علوي منظم للتنقل بين المساحات الإدارية الست، ودعم كامل للغتين (`AR RTL` / `EN LTR`) والوضعين الفاتح والداكن.
+- **جلسات مستقرة لمدة 24 ساعة:** تفعيل دخول المالك عبر Google OAuth مع جلسة كوكيز `HttpOnly` (`mghal_admin_session`) صالحة لمدة 24 ساعة لمنع تسجيل الخروج عند تحديث الصفحة، بالإضافة إلى دعم استعادة كلمة المرور.
+- **تحليلات الزوار والجلسات:** عرض إجمالي الزوار، زوار اليوم، المشاهدات، وسجل الجلسات الحديثة مباشرة في لوحة الإدارة.
+
+### 5. المساعد الذكي التنفيذي والمهام المجدولة (M.GH.AL AI & Daily Schedules)
+- **التكامل مع Gemini 2.5 Flash:** بناء نقطتي النهاية `/api/admin/ai-assistant` و`/api/admin/ai-schedules` في [`mghal-backend/api-handler.mjs`](mghal-backend/api-handler.mjs) لتنفيذ الأوامر الإدارية مباشرة في قاعدة البيانات (نشر يوميات، مقالات، مشاريع، مهارات، وتلخيص الإحصائيات).
+- **المهام اليومية المجدولة:** دعم جدولة المهام اليومية التلقائية وإصلاح توافق استعلامات PostgreSQL (مثل تحويل `is_story` و`is_reel` إلى قيم `boolean` صحيحة).
+
+### 6. تطبيق الويب التقدمي (PWA)
+- ترقية الموقع العام ولوحة الإدارة إلى تطبيق ويب تقدمي (**PWA**) قابل للتثبيت عبر [`public/manifest.json`](public/manifest.json) و[`public/sw.js`](public/sw.js) وأيقونات `192x192` و`512x512` مع دعم التثبيت المباشر.
+
+---
+
 ## M.GH.AL Official Links | الروابط الرسمية الموحدة
 
+- **Live Website (Cloudflare Pages):** https://mghalaosimi.pages.dev
+- **Admin Control Center (PWA):** https://mghalaosimi.pages.dev/admin/
 - **M.GH.AL Technology Ecosystem:** https://github.com/mghalaosimi-web
 - **M.GH.AL Business Systems:** https://github.com/M-GH-AL-Business-Systems
 - **M.GH.AL Education & Technology:** https://github.com/Alosimi-Education-Technology
-- **Official Website:** https://mghalaosimi-web.vercel.app
+- **Backup Website (Vercel):** https://mghalaosimi-web.vercel.app
 - **LinkedIn:** https://www.linkedin.com/in/mohammed-alaosimi-038155443/
 - **ORCID:** https://orcid.org/0009-0000-6007-3170
 - **Credly:** https://www.credly.com/users/mohammed-ghaleb-al-aosimi

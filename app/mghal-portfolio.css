@@ -1266,3 +1266,7 @@ html[data-mghal-theme="light"] .mghal-cv-variants button.is-active,html[data-mgh
   .mghal-header{grid-template-columns:max-content max-content 36px 36px max-content;column-gap:5px;padding-inline:10px}
   .mghal-header>.mghal-theme-toggle,.mghal-header>.mghal-search-trigger{width:36px;min-width:36px;max-width:36px;min-height:36px;flex-basis:36px}
 }
+
+/* Full-width responsive framing for /about */
+.ab2-shell{width:min(1320px,calc(100% - 32px))}
+@media(max-width:760px){.ab2-shell{width:100%!important;padding-inline:10px}.ab2-hero{padding:18px 14px;border-radius:16px}.ab2-portrait{width:100%!important;max-width:400px!important}}

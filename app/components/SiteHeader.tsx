@@ -152,6 +152,7 @@ export default function SiteHeader({ isEn }: SiteHeaderProps) {
         <span aria-hidden="true">/</span>
         <a href={`/language/en?next=${encodeURIComponent(enDestination)}`} aria-current={isEn ? 'page' : undefined} lang="en">EN</a>
       </div>
+      <button type="button" className={"mghal-header-cta mghal-header-google-follow " + styles.headerCta} data-mghal-header-google-follow>{isEn ? 'Follow with Google' : 'تابعني عبر Google'}</button>
       <a className={"mghal-header-cta " + styles.headerCta} href="https://github.com/mghalaosimi-web" target="_blank" rel="noreferrer">GitHub ↗</a>
     </header>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { OFFICIAL_PORTRAIT_SRC } from '../../lib/profile-portrait';
 import Image from "next/image";
 import {useEffect,useMemo,useState} from "react";
 import {Bookmark,ExternalLink,Heart,Play,Share2} from "lucide-react";
@@ -13,7 +14,7 @@ type Props={posts:DailyPost[];en?:boolean;compact?:boolean;hideStories?:boolean;
 const fallbackDiaryImage="/profile-gallery/mghal-reading-portrait-2026.jpg";
 const savedKey="mghal:diary-saves:v2",likedKey="mghal:diary-likes:v2";
 const demoPosts:DailyPost[]=[
- {id:"demo-mghal-identity",slug:"mghal-digital-identity",title:"M.GH.AL — هوية رقمية توثّق العمل الهندسي",body:"مساحة رقمية تجمع التعريف المهني والمشاريع والمهارات والشهادات، وتعرض العمل البرمجي ضمن بنية ثنائية اللغة وتجربة عربية واضحة.",tag:"تطوير",location:"M.GH.AL · اليمن",imageUrl:"/profile-gallery/mghal-official-portrait-2026.png",isStory:true,likesCount:0,createdAt:"2026-12-04T08:00:00.000Z",mediaType:"image",isReel:false,isDemo:true},
+ {id:"demo-mghal-identity",slug:"mghal-digital-identity",title:"M.GH.AL — هوية رقمية توثّق العمل الهندسي",body:"مساحة رقمية تجمع التعريف المهني والمشاريع والمهارات والشهادات، وتعرض العمل البرمجي ضمن بنية ثنائية اللغة وتجربة عربية واضحة.",tag:"تطوير",location:"M.GH.AL · اليمن",imageUrl:OFFICIAL_PORTRAIT_SRC,isStory:true,likesCount:0,createdAt:"2026-12-04T08:00:00.000Z",mediaType:"image",isReel:false,isDemo:true},
  {id:"demo-waynah",slug:"waynah-yemen-guide",title:"وَيْنَه؟ — دليل محلي يبدأ من اليمن",body:"تصوّر منتج رقمي يربط المحافظات والمديريات والعُزل بالأماكن والخدمات، مع اهتمام بالبيانات الموثوقة وتجربة تعمل بكفاءة مع الاتصال المحدود.",tag:"مشاريع",location:"مشروع وَيْنَه؟ · اليمن",imageUrl:"/assets/projects/waynah.svg",isStory:true,likesCount:0,createdAt:"2026-12-03T08:00:00.000Z",mediaType:"image",isReel:true,projectUrl:"/projects/waynah",isDemo:true},
  {id:"demo-almanar",slug:"almanar-it-journey",title:"محطة أكاديمية — تقنية المعلومات في كلية المنار",body:"توثيق المسار الأكاديمي في تقنية المعلومات، وربط دراسة تحليل النظم وتطوير البرمجيات والحوسبة السحابية بالتطبيق العملي وبناء المنتجات.",tag:"يوميات",location:"كلية المنار للعلوم والتكنولوجيا · اليمن",imageUrl:"/profile-gallery/mghal-professional-poster-01.png",isStory:true,likesCount:0,createdAt:"2026-12-02T08:00:00.000Z",mediaType:"image",isReel:true,projectUrl:"/about",isDemo:true},
 ];

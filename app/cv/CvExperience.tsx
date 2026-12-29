@@ -119,15 +119,82 @@ export default function CvExperience({ locale }: { locale: 'ar' | 'en' }) {
           headers: { Accept: 'application/json' },
         });
         if (!response.ok) throw new Error('CV endpoint unavailable');
-        const data = (await response.json()) as CvPayload;
-        if (data && data.profile) {
+        const raw = (await response.json()) as any;
+        if (raw && raw.profile) {
+          const fallback = buildFallbackCv(locale, selectedVariant);
+          const p = raw.profile || {};
+          const fp = fallback.profile || {};
+          const normalizedProfile = {
+            ...fp,
+            ...p,
+            name: p.name || p.full_name || fp.name,
+            headline: p.headline || p.professional_title || fp.headline,
+            bio: p.bio || p.biography || fp.bio,
+            avatar_url: p.avatar_url || '/profile-gallery/mghal-official-portrait-2026.png',
+          };
+          const normalizedEducation =
+            Array.isArray(raw.education) && raw.education.length
+              ? raw.education.map((e: any) => ({
+                  institution: e.institutionDisplay || (en ? e.institution : e.institution_ar) || e.institution || '',
+                  degree: e.degreeDisplay || (en ? e.degree : e.degree_ar) || e.degree || '',
+                  field: e.fieldDisplay || (en ? e.field_of_study : e.field_of_study_ar) || e.field || '',
+                  period: e.period || (e.start_date ? `${e.start_date}${e.end_date ? ` – ${e.end_date}` : ''}` : ''),
+                  status: e.status === 'in_progress' ? (en ? 'In progress' : 'قيد الدراسة') : e.status || '',
+                }))
+              : fallback.education;
+          const normalizedSkills: string[] =
+            Array.isArray(raw.skills) && raw.skills.length
+              ? (Array.from(
+                  new Set(
+                    raw.skills
+                      .map((s: any) => (typeof s === 'string' ? s : String(s?.name || '').trim()))
+                      .filter(Boolean),
+                  ),
+                ) as string[])
+              : (fallback.skills || []);
+          const normalizedProjects =
+            Array.isArray(raw.projects) && raw.projects.length
+              ? raw.projects.map((proj: any) => ({
+                  slug: proj.slug || proj.id || '',
+                  name: proj.name || proj.title || '',
+                  status: proj.status || '',
+                  summary: proj.summary || proj.short_description || '',
+                  stack: Array.isArray(proj.stack) ? proj.stack : Array.isArray(proj.stack_json) ? proj.stack_json : [],
+                  url: proj.url || proj.repository_url || proj.live_url || '',
+                }))
+              : fallback.projects;
+          const normalizedCerts =
+            Array.isArray(raw.certificates) && raw.certificates.length
+              ? raw.certificates.map((cert: any) => ({
+                  id: cert.id || cert.slug || '',
+                  slug: cert.slug || cert.id || '',
+                  name: cert.name || cert.title || '',
+                  provider: cert.provider || cert.issuer || '',
+                  date: cert.date || (en ? cert.display_date_en : cert.display_date_ar) || cert.issued_at || '',
+                  verification: cert.verification || cert.verification_url || '',
+                }))
+              : fallback.certificates;
+          const normalizedSections = Array.isArray(raw.sections)
+            ? raw.sections.map((sec: any) => ({
+                id: sec.id || sec.section_key || '',
+                title: sec.title || '',
+                items:
+                  Array.isArray(sec.items) && sec.items.length
+                    ? sec.items
+                    : sec.body || sec.subtitle
+                      ? [{ title: sec.subtitle || sec.title || '', description: sec.body || '' }]
+                      : [],
+              }))
+            : [];
           setCv({
-            ...buildFallbackCv(locale, selectedVariant),
-            ...data,
-            projects: data.projects?.length ? data.projects : buildFallbackCv(locale, selectedVariant).projects,
-            certificates: data.certificates?.length ? data.certificates : buildFallbackCv(locale, selectedVariant).certificates,
-            skills: data.skills?.length ? data.skills : buildFallbackCv(locale, selectedVariant).skills,
-            education: data.education?.length ? data.education : buildFallbackCv(locale, selectedVariant).education,
+            ...fallback,
+            ...raw,
+            profile: normalizedProfile,
+            education: normalizedEducation,
+            skills: normalizedSkills,
+            projects: normalizedProjects,
+            certificates: normalizedCerts,
+            sections: normalizedSections,
           });
           setSourceMode('live');
         } else {
@@ -201,7 +268,7 @@ export default function CvExperience({ locale }: { locale: 'ar' | 'en' }) {
           </div>
           <figure className="mghal-cv-portrait">
             <Image
-              src="/profile-gallery/mghal-cultural-portrait-2026.png"
+              src={(profile as any).avatar_url || '/profile-gallery/mghal-official-portrait-2026.png'}
               alt={displayName}
               width={160}
               height={160}
