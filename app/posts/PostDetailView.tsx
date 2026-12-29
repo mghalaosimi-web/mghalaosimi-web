@@ -19,7 +19,7 @@ type ArticleRecord = {
   availableLocales: string[];
 };
 
-const siteUrl = 'https://mghalaosimi-web.vercel.app';
+const siteUrl = 'https://mghalaosimi.pages.dev';
 
 function plainExcerpt(value: string) {
   return value.replace(/\s+/g, ' ').trim().slice(0, 170);

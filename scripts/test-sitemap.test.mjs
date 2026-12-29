@@ -5,7 +5,7 @@ const sitemap=readFileSync(new URL('../public/sitemap.xml',import.meta.url),'utf
 const robots=readFileSync(new URL('../public/robots.txt',import.meta.url),'utf8');
 const rootSitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
 const dynamicSitemapRoute=readFileSync(new URL('../app/public-sitemap.xml/route.ts',import.meta.url),'utf8');
-const base='https://mghalaosimi-web.vercel.app';
+const base='https://mghalaosimi.pages.dev';
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 const locations=new Set(urls);
 const all=["waynah","debwan-live","yemen-ai","mghal-content-os","humanity-system","mghal-digital-os","nasr-market-pro","focusflow","mghal-digital-automation","fixtrack","abdulmalik-store-pro","abdulmalik-store-management","alnasr-supermarket-erp","procurax-enterprise","almanar-college-portal","yemen-universities-student-system","campusos","ciphersphere","academicos"];

@@ -16,7 +16,7 @@ export function localizedSocialMetadata(
  imageAlt='Mohammed Ghaleb Alaosimi — M.GH.AL',
 ):Pick<Metadata,'openGraph'|'twitter'>{
  const localizedPath=locale==='en'?(path==='/'?'/en':`/en${path}`):path;
- const url=`https://mghalaosimi-web.vercel.app${localizedPath}`;
+ const url=`https://mghalaosimi.pages.dev${localizedPath}`;
  return {
   openGraph:{
    type:'website',

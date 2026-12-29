@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-const origin = new URL(process.env.SITE_ORIGIN || 'https://mghalaosimi-web.vercel.app');
+const origin = new URL(process.env.SITE_ORIGIN || 'https://mghalaosimi.pages.dev');
 const userAgent = 'M.GH.AL-Phase1-Live-Verification/1.0';
 const timeoutMs = 20000;
 const failures = [];

@@ -11,7 +11,7 @@ if (!LOCAL_HOSTS.has(parsedDb.hostname)) {
   throw new Error(`Refusing to run mutating security E2E against non-local database host: ${parsedDb.hostname}`);
 }
 
-const ORIGIN = 'https://mghalaosimi-web.vercel.app';
+const ORIGIN = 'https://mghalaosimi.pages.dev';
 const BASE_URL = process.env.BASE_URL || '';
 const RUN_ID = `qasec-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
 const PASSWORD = 'QaSec!TestPass#2026';

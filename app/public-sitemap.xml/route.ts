@@ -1,6 +1,6 @@
 import { getPublicSitemapEntries } from "../../lib/mghal-api-runtime.mjs";
 
-const origin = "https://mghalaosimi-web.vercel.app";
+const origin = "https://mghalaosimi.pages.dev";
 
 function xmlEscape(value: string) {
   return value.replace(/[&<>"']/g, (character) => ({

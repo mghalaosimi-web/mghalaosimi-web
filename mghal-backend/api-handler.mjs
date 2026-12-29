@@ -38,7 +38,7 @@ export async function cleanupExpiredRateLimitKeys(DB, now = Date.now(), state) {
 export default {
  async fetch(request, env) {
   const url = new URL(request.url), path = url.pathname, method = request.method;
-  const allowed = (env.ALLOWED_ORIGINS || "https://mghalaosimi-web.vercel.app").split(",").map(value => value.trim()).filter(Boolean);
+  const allowed = (env.ALLOWED_ORIGINS || "https://mghalaosimi.pages.dev").split(",").map(value => value.trim()).filter(Boolean);
   const origin = request.headers.get("Origin") || "";
   const headers = new Headers({"Vary":"Origin","Access-Control-Allow-Methods":"GET,POST,PATCH,DELETE,OPTIONS","Access-Control-Allow-Headers":"Content-Type,Authorization,X-Visitor-Token","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"strict-origin-when-cross-origin","Cache-Control":"no-store"});
   const previewOrigin = env.VERCEL_ENV === "preview" && typeof env.VERCEL_URL === "string" && origin === `https://${env.VERCEL_URL}`;
@@ -359,8 +359,8 @@ if(path==="/api/diaries"&&method==="POST"){
    return out({authorizationUrl:authUrl.toString()});
   }
   if(path==="/api/public/auth/google/callback"&&method==="GET"){
-   if(env.GOOGLE_AUTH_ENABLED!=="true"||!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET||!env.GOOGLE_REDIRECT_URI||!env.PUBLIC_SITE_URL)return identityRedirect(env.PUBLIC_SITE_URL||"https://mghalaosimi-web.vercel.app","/","failed");
-   const siteUrl=env.PUBLIC_SITE_URL||"https://mghalaosimi-web.vercel.app",state=url.searchParams.get("state")||"";
+   if(env.GOOGLE_AUTH_ENABLED!=="true"||!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET||!env.GOOGLE_REDIRECT_URI||!env.PUBLIC_SITE_URL)return identityRedirect(env.PUBLIC_SITE_URL||"https://mghalaosimi.pages.dev","/","failed");
+   const siteUrl=env.PUBLIC_SITE_URL||"https://mghalaosimi.pages.dev",state=url.searchParams.get("state")||"";
    if(!state||state.length>200)return identityRedirect(siteUrl,"/","failed");
    const now=new Date().toISOString(),tx=await q("DELETE FROM oauth_transactions WHERE state_hash=? AND expires_at>? RETURNING visitor_hash,code_verifier,return_path",await hash(state),now).first();
    if(!tx)return identityRedirect(siteUrl,"/","expired");

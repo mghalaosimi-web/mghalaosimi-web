@@ -80,9 +80,27 @@
         <h1 id="page-title" class="sr-only">لوحة المعلومات</h1>
         <button id="refresh-view" class="btn btn-light btn-sm" type="button">تحديث</button>
       </div>
-    </div>
-  </header>
-
+      <div class="nav-group"><span class="nav-group-title">السيرة والمسارات التعليمية</span>
+        <button class="nav-item" data-view="resume_sections"><span class="nav-icon">26</span>أقسام السيرة الذاتية</button>
+        <button class="nav-item" data-view="profile_links"><span class="nav-icon">27</span>روابط الملف الشخصي</button>
+        <button class="nav-item" data-view="learning_progress"><span class="nav-icon">28</span>التقدم التعليمي</button>
+        <button class="nav-item" data-view="credly_skill_wallet"><span class="nav-icon">29</span>مهارات Credly</button>
+      </div>
+      <div class="nav-group"><span class="nav-group-title">المجتمع والتواصل</span>
+        <button class="nav-item" data-view="followers"><span class="nav-icon">11</span>المتابعون</button>
+        <button class="nav-item" data-view="comments"><span class="nav-icon">12</span>إدارة التعليقات</button>
+        <a class="nav-item" href="/messages"><span class="nav-icon">13</span>رسائل التواصل</a>
+      </div>
+      <div class="nav-group"><span class="nav-group-title">الملفات والحوكمة</span>
+        <button class="nav-item" data-view="media"><span class="nav-icon">14</span>مكتبة الوسائط</button>
+        <button class="nav-item" data-view="users"><span class="nav-icon">15</span>حسابات الإدارة</button>
+        <button class="nav-item" data-view="access"><span class="nav-icon">16</span>الأدوار والصلاحيات</button>
+        <button class="nav-item" data-view="audit"><span class="nav-icon">17</span>سجل التدقيق</button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">18</span>التحليلات</button><button class="nav-item" data-view="seo"><span class="nav-icon">19</span>الفهرسة وSEO</button>
+      </div>
+    </nav>
+    <div class="sidebar-foot"><span class="status-dot"></span><span>حالة اتصال API</span><strong id="api-status">جارٍ الفحص</strong><a href="/" target="_blank" rel="noopener">عرض الموقع ↗</a><button id="logout" class="btn btn-light hidden" type="button">تسجيل الخروج</button></div>
+  </aside>
   <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
   <main id="main-content" class="main">
     <section id="auth-panel" class="auth-wrap">

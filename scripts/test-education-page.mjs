@@ -23,7 +23,7 @@ for (const page of pages) {
   const html = readFileSync(page.path, "utf8");
   for (const value of requiredShared) assert.ok(html.includes(value), `${page.path}: missing ${value}`);
   assert.ok(html.includes(`lang="${page.locale}"`), `${page.path}: wrong language`);
-  assert.ok(html.includes(`href="https://mghalaosimi-web.vercel.app${page.canonical}"`), `${page.path}: canonical mismatch`);
+  assert.ok(html.includes(`href="https://mghalaosimi.pages.dev${page.canonical}"`), `${page.path}: canonical mismatch`);
   assert.ok(html.includes("independent") || html.includes("مستقلة"), `${page.path}: institutional independence missing`);
   assert.ok(html.includes(page.locale === "en" ? "Al-Manar College for Science and Technology" : "كلية المنار للعلوم والتكنولوجيا"), `${page.path}: institution name missing`);
   assert.ok(html.includes("aria-labelledby"), `${page.path}: semantic section labels missing`);
