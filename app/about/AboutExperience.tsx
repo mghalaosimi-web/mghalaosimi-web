@@ -128,19 +128,34 @@ export default function AboutExperience({locale,initialTrack,children}:{locale:L
      <h1>{isEn?"Mohammed Ghaleb Alaosimi":"محمد غالب ناصر العصيمي"}</h1>
      <h2>{t.role}</h2>
      <p>{t.intro}</p>
-     <div className="ab2-facts">{t.facts.map((fact,i)=><span key={i}>{fact}</span>)}</div>
+     <div className="ab2-facts" aria-label={isEn?"Key profile highlights":"أبرز المعلومات المهنية"}>
+      {t.facts.map((fact,i)=>(
+       <div className="ab2-fact-card" key={i}>
+        <span className="ab2-fact-index">{String(i+1).padStart(2,"0")}</span>
+        <span className="ab2-fact-value">{fact}</span>
+       </div>
+      ))}
+     </div>
      <div className="ab2-actions">
       <Link className="ab2-button ab2-button-primary" href={isEn?"/en/cv":"/cv"}><FileText size={16}/>{isEn?"Interactive CV":"السيرة الذاتية التفاعلية"}</Link>
       <a className="ab2-button ab2-button-primary ab2-cv-link" href={isEn?"/en/resume.html":"/resume.html"}><FileText size={16}/>{t.cv}</a>
-      <a className="ab2-button ab2-button-primary" href="/mghal-contact.vcf" download><ArrowDownToLine size={16}/>{t.contact}</a>
-      <button className="ab2-button" type="button" onClick={shareProfile}><Share2 size={16}/>{t.share}</button>
+      <a className="ab2-button" href="/mghal-contact.vcf" download><ArrowDownToLine size={16}/>{t.contact}</a>
       <a className="ab2-button" href="https://github.com/mghalaosimi-web" target="_blank" rel="noreferrer">{t.github}<ExternalLink size={14}/></a>
+      <button className="ab2-button" type="button" onClick={shareProfile}><Share2 size={16}/>{t.share}</button>
      </div>
      {shareMessage?<p className="ab2-feedback" role="status">{shareMessage}</p>:null}
     </div>
     <figure className="ab2-portrait">
-     <Image src={OFFICIAL_PORTRAIT_SRC} alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
-     <figcaption><b>M.GH.AL</b><span>{isEn?"SOFTWARE × SYSTEMS":"هندسة البرمجيات × الأنظمة"}</span></figcaption>
+     <div className="ab2-portrait-frame">
+      <Image src={OFFICIAL_PORTRAIT_SRC} alt={isEn?"Portrait of Mohammed Ghaleb Alaosimi":"الصورة الشخصية لمحمد غالب ناصر العصيمي"} width={640} height={640} priority/>
+     </div>
+     <figcaption className="ab2-portrait-glass">
+      <div>
+       <b>M.GH.AL</b>
+       <small>{isEn?"Software & Systems Architect":"مهندس برمجيات وأنظمة مؤسسية"}</small>
+      </div>
+      <span>{isEn?"YEMEN · IT L3":"اليمن · تقنية معلومات"}</span>
+     </figcaption>
     </figure>
    </section>
    <nav className="ab2-track" aria-label={isEn?"Choose profile journey":"اختر المسار الذي تريد عرضه"}>
