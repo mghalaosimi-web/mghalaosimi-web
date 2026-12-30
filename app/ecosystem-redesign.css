@@ -180,3 +180,7 @@ html[data-mghal-theme=light] .mghal-ip-section p{color:#52627A}
  .mghal-primary-nav{flex-wrap:wrap;align-content:center;gap:3px;}
  .mghal-primary-nav a{min-height:44px;padding:8px 8px;font-size:12px;}
 }
+
+html[data-mghal-theme="light"] .mghal-header .mghal-logo,
+html[data-mghal-theme="light"] .mghal-header .mghal-primary-nav a,
+html[data-mghal-theme="light"] .mghal-header .mghal-language a{color:var(--mghal-color-text)}
