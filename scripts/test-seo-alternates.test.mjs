@@ -62,12 +62,23 @@ test('English static project URLs keep their locale prefix without cookie-based 
  assert.doesNotMatch(middleware,/setEnglishLocale\(/);
 });
 
+test('static homepage HTML declares the Cloudflare origin consistently',()=>{
+ const ar=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+ const en=readFileSync(new URL('../public/en/index.html',import.meta.url),'utf8');
+ for(const [html,canonical] of [[ar,'https://mghalaosimi.pages.dev/'],[en,'https://mghalaosimi.pages.dev/en']]){
+  assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'));
+  assert.ok(html.includes('https://mghalaosimi.pages.dev'));
+  assert.ok(!html.includes('mghalaosimi-web.vercel.app'));
+  assert.ok(!html.includes('mghal.vercel.app'));
+ }
+});
+
 test('all English legacy static project pages are preserved as English HTML routes',()=>{
  const slugs=['waynah','yemen-ai','mghal-content-os','manar-schedule-system','ciphersphere','focusflow','mghal-official-website','almanar-schedule-system'];
  for(const slug of slugs){
   const html=readFileSync(new URL('../public/en/projects/'+slug+'/index.html',import.meta.url),'utf8');
   assert.match(html,/<html lang=['"]en['"]/i,'wrong document language for '+slug);
-  assert.ok(html.includes('https://mghalaosimi-web.vercel.app/en/projects/'+slug),'wrong English canonical for '+slug);
+  assert.ok(html.includes('https://mghalaosimi.pages.dev/en/projects/'+slug),'wrong English canonical for '+slug);
  }
 });
 
